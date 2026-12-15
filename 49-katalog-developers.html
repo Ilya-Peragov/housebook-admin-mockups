@@ -22,9 +22,9 @@
 
   <hb-kpi-grid slot="stats" cols="4">
     <hb-kpi label="Организаций" value="8" data-cnt="dev.exists=1" note="в справочнике застройщиков"></hb-kpi>
-    <hb-kpi label="С допуском" value="5" data-cnt="dev.adm=yes & dev.exists=1" note="из 8 принимают прайс" ring="63"></hb-kpi>
+    <hb-kpi label="С допуском" value="5" data-cnt="dev.adm=yes & dev.exists=1" note="из 8 принимают прайс" ring="63" data-cnt-note="dev.exists=1"></hb-kpi>
     <hb-kpi label="Без допуска" value="3" data-cnt="dev.adm=no,wait & dev.exists=1" note="проекты вне каталога" tone="warn"></hb-kpi>
-    <hb-kpi label="Кабинет активен" value="3" data-cnt="dev.tok=active" note="из 8 вошли в кабинет" ring="38"></hb-kpi>
+    <hb-kpi label="Кабинет активен" value="3" data-cnt="dev.tok=active" note="из 8 вошли в кабинет" ring="38" data-cnt-note="dev.exists=1"></hb-kpi>
   </hb-kpi-grid>
 
   <hb-list-filter-bar slot="filters" search="Название организации" for="dev-list" label="Фильтры организаций">
@@ -105,6 +105,14 @@
         <hb-cell><hb-badge data-f="$.acc" tone="ok">Связана</hb-badge></hb-cell>
         <hb-cell><hb-badge data-f="$.tok" tone="ok">Активен</hb-badge></hb-cell>
       </hb-row>
+      <hb-row key="d9" open="dev-card" data-live-only data-ent="dev:d9" data-show-if="dev:d9.exists=1">
+        <hb-cell sort="Horizon Gate Development"><span class="hbct__l1">Horizon Gate Development</span><span class="hbct__l2">ОАЭ · dv_a3d915</span></hb-cell>
+        <hb-cell sort="4"><span class="hbct__l1">4</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-f="$.admRow">Нет</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">0 из 4</span><span class="hbct__l2">не заполнено: 4</span></hb-cell>
+        <hb-cell><hb-badge tone="ok" data-f="$.acc">Связана</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="ok" data-f="$.tok">Активен</hb-badge></hb-cell>
+      </hb-row>
       <hb-row key="dnew" open="dev-card" data-live-only data-ent="dev:new" data-show-if="dev:new.exists=1">
         <hb-cell sort="new"><span class="hbct__l1" data-f="$.name" data-f-as="text">-</span><span class="hbct__l2">добавлен вручную</span></hb-cell>
         <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
@@ -124,10 +132,10 @@
   <p class="note">Застройщики, зарегистрировавшиеся сами. <hb-info-tip text="Допуск создаёт учётную запись кабинета и связь с организацией, автор и основание пишутся в аудит. Очередь содержит имя, телефон и почту человека, поэтому открыта только кругу верификации."></hb-info-tip></p>
   <hb-kpi-grid cols="3">
     <hb-kpi label="Ждут решения" value="3" data-cnt="devapp.status=wait" note="заявки на кабинет" tone="warn"></hb-kpi>
-    <hb-kpi label="Допущены" value="2" data-cnt="devapp.status=admitted" note="из 3 рассмотренных" ring="67"></hb-kpi>
-    <hb-kpi label="Отклонены" value="1" data-cnt="devapp.status=rejected" note="из 3 рассмотренных"></hb-kpi>
+    <hb-kpi label="Допущены" value="2" data-cnt="devapp.status=admitted" note="из 3 рассмотренных" ring="67" data-note-f="из {cnt:devapp.status=admitted,rejected} рассмотренных"></hb-kpi>
+    <hb-kpi label="Отклонены" value="1" data-cnt="devapp.status=rejected" note="из 3 рассмотренных" data-note-f="из {cnt:devapp.status=admitted,rejected} рассмотренных"></hb-kpi>
   </hb-kpi-grid>
-  <hb-panel title="Ждут решения (3)">
+  <hb-panel title="Ждут решения (3)" data-cnt="devapp.status=wait" data-cnt-target="h2">
     <hb-col-table id="dev-queue" label="Заявки на кабинет, не рассмотренные" min-width="1080px">
       <hb-col key="co" label="Компания" primary width="minmax(200px, 1.2fr)"></hb-col>
       <hb-col key="num" label="Заявка" width="130px"></hb-col>
@@ -252,7 +260,7 @@
   </hb-radio-group>
   <hb-textarea id="da1-why" label="Основание" hint="Не короче 10 знаков" required></hb-textarea>
   <button slot="foot" type="button" class="btn btn--danger" data-open="dev-reject" data-roles="admin rpo mpo mi compl">Отклонить</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="dev-admit" data-roles="admin rpo mpo mi compl" data-act="need:#da1-why; $.basis=#da1-why">Допустить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="dev-admit" data-roles="admin rpo mpo mi compl" data-act="need:#da1-why">Допустить</button>
 </hb-modal>
 
 <hb-modal id="dev-app-2" title="Заявка DA-1041 · Blue Lagoon Estates" size="w" stack>
@@ -289,7 +297,7 @@
   <button slot="foot" type="button" class="btn btn--danger" data-open="dev-reject" data-roles="admin rpo mpo mi compl" data-act="need:#da3-why">Отклонить</button>
 </hb-modal>
 
-<hb-confirm id="dev-admit" title="Допустить в кабинет?" confirm="Допустить" data-act="$.status=admitted; log:$|devapp|check|in|Заявка допущена|Основание: {$.basis}. Создана учётная запись кабинета; toast:Допущен в кабинет: учётная запись и связь с организацией созданы">Создастся учётная запись и связь с организацией, запись в аудите.</hb-confirm>
+<hb-confirm id="dev-admit" title="Допустить в кабинет?" confirm="Допустить" data-act="$.status=admitted; $.basis=#da1-why; dev:d9.exists=1; log:$|devapp|check|in|Заявка допущена|Основание: {#da1-why}. Создана учётная запись кабинета; log:dev:d9|dev|plus|in|Организация заведена из заявки DA-1042|Основание: {#da1-why}; toast:Допущен в кабинет: организация Horizon Gate Development появилась в списке, учётная запись создана">Создастся учётная запись и связь с организацией, запись в аудите.</hb-confirm>
 
 <hb-modal id="dev-reject" title="Отклонить заявку" size="xs" stack data-act="need:#dr-why; $.status=rejected; $.reason=#dr-why; log:$|devapp|x|bad|Заявка отклонена|{#dr-why}; toast:Заявка отклонена, причина видна в рассмотренных">
   <hb-textarea id="dr-why" label="Причина" hint="Не короче 5 знаков, видна в рассмотренных" required></hb-textarea>

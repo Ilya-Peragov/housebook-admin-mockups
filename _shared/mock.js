@@ -89,6 +89,18 @@
     var main = document.querySelector(".kab__page");
     if (main) main.hidden = !!closed;
     if (lock) lock.hidden = !closed;
+    applyRoleEls(r);
+    document.querySelectorAll("[data-mock-role-btn]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-mock-role-btn") === r ? "true" : "false");
+    });
+    if (window.HBShell && window.HBShell.applyRole) window.HBShell.applyRole(r);
+  }
+
+  /* права роли на элементы страницы; вызывается и из live.js после перерисовки шаблонов data-repeat */
+  function applyRoleEls(r) {
+    r = r || role();
+    /* data-hb-except: виден всем, кроме перечисленных ролей (имя клиента в узле дерева: ссылка своим, текст остальным) */
+    document.querySelectorAll("[data-hb-except]").forEach(function (x) { x.hidden = words(x.getAttribute("data-hb-except")).indexOf(r) >= 0; });
     document.querySelectorAll("[data-roles],[data-view]").forEach(function (el) {
       var can = words(el.getAttribute("data-roles"));
       var view = words(el.getAttribute("data-view"));
@@ -103,10 +115,6 @@
       if ("disabled" in el) el.disabled = ro;
       if (ro) el.setAttribute("title", "Только просмотр"); else if (el.getAttribute("title") === "Только просмотр") el.removeAttribute("title");
     });
-    document.querySelectorAll("[data-mock-role-btn]").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-mock-role-btn") === r ? "true" : "false");
-    });
-    if (window.HBShell && window.HBShell.applyRole) window.HBShell.applyRole(r);
   }
 
   function strip() {
@@ -253,15 +261,28 @@
   }
   function iconOf(b) { var u = b.querySelector("use"), h = u && (u.getAttribute("href") || ""); return h ? h.replace(/^#i-/, "") : ""; }
   function labelOfBtn(b) { var sp = b.querySelector("span"); return ((sp && sp.textContent) || b.textContent || "").replace(/\s+/g, " ").trim(); }
+  /* слово пункта без различий формы: «Удалить», «Удалить лид» и «Удалить заявку» это одно действие, «Смена партнёра» и «Сменить партнёра» тоже */
+  function canonLabel(t) {
+    var x = String(t || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (/^удалить/.test(x)) return "удалить";
+    if (/^смен(а|ить) партн/.test(x)) return "смена партнёра";
+    return x;
+  }
+  /* пункт без действия (нет data-act, окна, ссылки): нажимать нечего, в меню не попадает */
+  function hasAction(b) { return !!(b.matches && b.matches("[data-act],[data-open],[aria-controls],[data-card],[data-l-filter],a[href]:not([href='#'])")); }
   function headSources(d) {
     var list = [], icons = {}, labels = {}, fr = d.querySelector(".cardframe iframe"), doc = null;
     try { doc = fr && fr.contentDocument; } catch (e) { doc = null; }
     var m = doc && doc.querySelector("[data-card-head] .hbmenu__l");
-    if (m) Array.prototype.forEach.call(m.querySelectorAll(".hbmenu__i"), function (b) { if (itemLive(b)) { list.push(b); icons[iconOf(b)] = 1; labels[labelOfBtn(b)] = 1; } });
-    /* действия самой шторки списка: пункт, который в карточке уже есть (та же иконка или подпись), не повторяется */
+    /* пункты карточки (в том числе скрытые условием сейчас): одноимённый пункт страницы списка не повторяется, он открыл бы чужую переписку или своё окно */
+    if (m) Array.prototype.forEach.call(m.querySelectorAll(".hbmenu__i"), function (b) {
+      labels[canonLabel(labelOfBtn(b))] = 1;
+      if (itemLive(b)) { list.push(b); icons[iconOf(b)] = 1; }
+    });
+    /* действия самой шторки списка: пункт, который в карточке уже есть (та же иконка или подпись), не повторяется; пункт без действия не показывается */
     Array.prototype.forEach.call(d.querySelectorAll("[data-card-act]"), function (b) {
-      var ic = iconOf(b), lb = labelOfBtn(b);
-      if (itemLive(b) && !labels[lb] && !(ic && icons[ic])) list.push(b);
+      var ic = iconOf(b), lb = canonLabel(labelOfBtn(b));
+      if (itemLive(b) && hasAction(b) && !labels[lb] && !(ic && icons[ic])) list.push(b);
     });
     return list;
   }
@@ -302,7 +323,7 @@
     l.textContent = "";
     src.forEach(function (b) {
       var li = document.createElement("li"); li.setAttribute("role", "none");
-      var it = document.createElement("button"); it.type = "button"; it.setAttribute("role", "menuitem");
+      var it = document.createElement("button"); it.type = "button"; it.setAttribute("role", "menuitem"); it.setAttribute("data-hb-proxy", ""); /* data-hb-*: движок не считает кнопку немой (нет «В демо») */
       it.className = "hbmenu__i" + (/hbmenu__i--danger/.test(b.className) ? " hbmenu__i--danger" : "");
       var ic = iconOf(b); it.innerHTML = (ic && window.HB.ic ? window.HB.ic(ic) : "") + "<span></span>";
       it.querySelector("span").textContent = labelOfBtn(b);
@@ -321,6 +342,11 @@
     setHead(d, eb, title, b0);
     ensureHeadMenu(d);
     doc.documentElement.setAttribute("data-head-moved", ""); /* строка с меню во фрейме больше не рисуется: меню в шапке шторки */
+  }
+  /* карточка во фрейме просит закрыть свою шторку (заявка удалена): закрывается окно, в котором лежит фрейм */
+  function closeCardOf(fr) {
+    var d = fr && fr.closest ? fr.closest("dialog") : null;
+    if (d && window.HB && window.HB.close) window.HB.close(d);
   }
   function resetHead(d) {
     var o = d && d.__head0, head = d && d.querySelector(".drawer__head");
@@ -501,6 +527,6 @@
   }
   document.addEventListener("hb-live-ready", function () { renderBack(); reportHeight(); });
 
-  window.HBMock = { ROLES: ROLES, role: role, applyRole: applyRole, card: CARD, embed: EMBED, syncHead: syncHead, slice: slice, openCard: openCard };
+  window.HBMock = { ROLES: ROLES, role: role, applyRole: applyRole, applyRoleEls: applyRoleEls, card: CARD, embed: EMBED, syncHead: syncHead, closeCardOf: closeCardOf, slice: slice, openCard: openCard };
   document.addEventListener("DOMContentLoaded", function () { strip(); wire(); applyRole(); });
 })();

@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Маркетинг · Рассылки - макет</title>
+<title>Маркетинг · Рассылки</title>
 <link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="marketing" data-tab="broadcasts" data-page-roles="admin rm">
 <div id="sprite"></div>
@@ -10,18 +10,18 @@
 
 
 <hb-kpi-grid cols="4" data-roles="admin rm">
-  <hb-kpi label="Кампании" value="6" data-cnt="bc.exists=1" note="разных меток" meaning="Сколько разных меток utm_campaign знает система: те, по которым пришли отклики, плюс отмеченные вручную." formula="число разных значений utm_campaign среди откликов и ручных записей" source="Лист ожидания, заявки на роль, лиды, партнёры, записи об отправке"></hb-kpi>
-  <hb-kpi label="Отклики" value="187" note="с меткой кампании" meaning="Сколько заявок, лидов и регистраций пришло с меткой кампании. Один человек считается один раз." formula="число записей с непустым utm_campaign по всем источникам" source="Лист ожидания, заявки на роль, лиды, партнёры"></hb-kpi>
+  <hb-kpi label="Кампании" value="6" data-cnt="bc.exists=1" note="разных меток" meaning="Сколько разных меток utm_campaign знает система: те, по которым пришли отклики, плюс отмеченные вручную." formula="число разных значений utm_campaign среди откликов и ручных записей" source="Лист ожидания, заявки на роль, клиентские заявки, партнёры, записи об отправке"></hb-kpi>
+  <hb-kpi label="Отклики" value="187" note="с меткой кампании" meaning="Сколько заявок и регистраций пришло с меткой кампании. Один человек считается один раз." formula="число записей с непустым utm_campaign по всем источникам" source="Лист ожидания, заявки на роль, клиентские заявки, партнёры"></hb-kpi>
   <hb-kpi label="Отправлено" value="10 000" data-cnt-sum="bc.sent & bc.state=sent" note="писем, число из ручных записей" meaning="Сумма писем по тем кампаниям, где число отправки вписали вручную. Система сама этих чисел не знает." formula="сумма вписанных вручную чисел отправки" source="Ручные записи об отправке"></hb-kpi>
   <hb-kpi label="Конверсия" value="1,8%" note="по 4 из 6 кампаний" data-note-f="по {cnt:bc.state=sent & bc.exists=1} из {cnt:bc.exists=1} кампаний" meaning="Какая доля отправленных писем обернулась откликом. Считается только по кампаниям с известным числом отправки." formula="отклики этих кампаний / отправлено по ним" source="Отклики и ручные записи об отправке"></hb-kpi>
 </hb-kpi-grid>
 <p class="note" data-roles="admin rm">Скрыто тестовых откликов: 9.<hb-info-tip text="Лист ожидания фильтром не затронут: правила распознавания тестовых заявок для него нет."></hb-info-tip></p>
 
-<hb-panel title="Кампании" tip="Источники откликов: лист ожидания, заявки на роль, клиентские лиды и регистрации партнёров; число отправленных вписывается вручную. Строка открывает отклики кампании." data-roles="admin rm">
+<hb-panel title="Кампании" tip="Источники откликов: лист ожидания, заявки на роль, клиентские заявки и регистрации партнёров; число отправленных вписывается вручную. Строка открывает отклики кампании." data-roles="admin rm">
     <button slot="actions" type="button" class="btn btn--acc" data-open="bc-send" data-mock-only data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Отметить отправку</button>
     <button slot="actions" type="button" class="btn btn--acc" data-open="bc-new" data-live-only data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Создать рассылку</button>
-  <button slot="actions" type="button" class="btn" data-roles="admin rm" data-act="toast:Выгрузка кампаний в CSV собрана"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить CSV</button>
-  <button slot="actions" type="button" class="btn" data-roles="admin rm" data-act="toast:Список кампаний обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  
+  <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: кампании"><hb-item icon="download" data-roles="admin rm" data-act="toast:Выгрузка кампаний в CSV собрана">Выгрузить CSV</hb-item><hb-item icon="refresh" data-roles="admin rm" data-act="toast:Список кампаний обновлён">Обновить</hb-item></hb-menu>
   <hb-col-table id="bc-list" label="Кампании рассылок" sortable search="Поиск по метке, источнику, каналу" min-width="1200px">
     <hb-col key="campaign" label="Кампания" primary width="minmax(180px, 1.2fr)"></hb-col>
     <hb-col key="src" label="Источник" width="minmax(130px, 1fr)"></hb-col>
@@ -36,7 +36,7 @@
       <hb-cell sort="winter-sale"><span class="hbct__l1">winter-sale-2026</span></hb-cell>
       <hb-cell><span class="hbct__l1">newsletter</span><span class="hbct__l2">email</span></hb-cell>
       <hb-cell sort="4200"><span class="hbct__l1" data-f="$.sent" data-f-as="text">4 200</span><span class="hbct__l2">до 08.12.2026</span></hb-cell>
-      <hb-cell sort="96"><span>96<hb-info-tip text="52 лист ожидания, 31 лид, 13 партнёров"></hb-info-tip></span></hb-cell>
+      <hb-cell sort="96"><span>96<hb-info-tip text="52 лист ожидания, 31 заявка, 13 партнёров"></hb-info-tip></span></hb-cell>
       <hb-cell sort="2.3"><span class="hbct__l1">2,3%</span></hb-cell>
       <hb-cell><span class="hbct__l1">08.12 - 12.12.2026</span></hb-cell>
       <hb-cell><span class="hbct__l1">5 дн., 96</span></hb-cell>
@@ -47,7 +47,7 @@
       <hb-cell sort="agents-nov"><span class="hbct__l1">agents-november</span></hb-cell>
       <hb-cell><span class="hbct__l1">crm</span><span class="hbct__l2">email</span></hb-cell>
       <hb-cell sort="3100"><span class="hbct__l1" data-f="$.sent" data-f-as="text">3 100</span><span class="hbct__l2">до 20.11.2026</span></hb-cell>
-      <hb-cell sort="51"><span>51<hb-info-tip text="44 лид, 7 лист ожидания"></hb-info-tip></span></hb-cell>
+      <hb-cell sort="51"><span>51<hb-info-tip text="44 заявки, 7 лист ожидания"></hb-info-tip></span></hb-cell>
       <hb-cell sort="1.6"><span class="hbct__l1">1,6%</span></hb-cell>
       <hb-cell><span class="hbct__l1">20.11 - 04.12.2026</span></hb-cell>
       <hb-cell><span class="hbct__l1">9 дн., 51</span></hb-cell>
@@ -130,7 +130,7 @@
       <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026, 18:40</span></hb-cell>
       <hb-cell><span class="hbct__l1">Клиент Б.</span></hb-cell>
       <hb-cell><span class="hbct__l1">+7 700 000 00 02</span></hb-cell>
-      <hb-cell><span class="hbct__l1">Лид</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Заявка</span></hb-cell>
       <hb-cell><hb-badge status="in-work"></hb-badge></hb-cell>
     </hb-row>
     <hb-row key="r3" data-ent="bcresp:r3">

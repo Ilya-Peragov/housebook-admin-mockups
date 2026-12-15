@@ -7,7 +7,7 @@
      wcl:*    клиент прогрева (04): phase (холодный, тёплый, почти готов, реактивирован), act (режим прогрева: идёт, пауза, эскалирован, отписан, у менеджера, нет согласия), stuck, changed
      cvd:*    разбор диалога (06): verdict, sent, step, rerun
      page:obzor-*  журнал действий страницы (data-events)
-   Отчёты 02-06 по смыслу статичны: период, разрез, экспорт и «Обновить» дают toast; число данных отчёта не меняется.
+   Отчёты 01-06: период и страна (01), период и партнёр (02) выбирают готовый набор блоков (ovp:*.period, ovp:*.country, ovp:*.partner в data-show-if); суммы в наборах согласованы между плитками, графиками и таблицами. «Свои даты» показывают набор «Месяц».
    Базовые числа живых строк «Требует меня сейчас» (03, live-only) равны числу сущностей в seed других разделов на 14.12.2026 (см. verify/live/wire-obzor.md). */
 HBLiveDefine({
   types: {
@@ -82,12 +82,12 @@ HBLiveDefine({
     "ovp:convo": { period: "Месяц" },
 
     /* ===== 04: клиенты прогрева (канон 14.12.2026: Морозов 58210 на 04 заменён на А. Иванова, Сделка 58485, как на странице 19) ===== */
-    "wcl:ivanov": { phone: "+971 50 000 00 31", name: "А. Иванов", deal: "Сделка 58485", phase: "cold", act: "active", stuck: "1", changed: "0" },
-    "wcl:ahmetova": { phone: "+7 700 000 00 02", name: "Б. Ахметова", deal: "Сделка 58177", phase: "warm", act: "active", stuck: "0", changed: "0" },
-    "wcl:lim": { phone: "+66 80 000 00 03", name: "В. Лим", deal: "Сделка 58102", phase: "hot", act: "active", stuck: "0", changed: "0" },
-    "wcl:orlova": { phone: "+34 600 00 00 04", name: "Г. Орлова", deal: "Сделка 57990", phase: "cold", act: "noconsent", stuck: "1", changed: "0" },
-    "wcl:han": { phone: "+971 50 000 00 05", name: "Д. Хан", deal: "Сделка 57884", phase: "react", act: "active", stuck: "0", changed: "0" },
-    "wcl:novak": { phone: "+971 50 000 00 06", name: "Е. Новак", deal: "Сделка 57712", phase: "cold", act: "paused", stuck: "0", changed: "0" },
+    "wcl:ivanov": { phone: "+971 50 000 00 31", name: "А. Иванов", deal: "Заявка 58485", phase: "cold", act: "active", stuck: "1", changed: "0" },
+    "wcl:ahmetova": { phone: "+7 700 000 00 02", name: "Б. Ахметова", deal: "Заявка 58177", phase: "warm", act: "active", stuck: "0", changed: "0" },
+    "wcl:lim": { phone: "+66 80 000 00 03", name: "В. Лим", deal: "Заявка 58102", phase: "hot", act: "active", stuck: "0", changed: "0" },
+    "wcl:orlova": { phone: "+34 600 00 00 04", name: "Г. Орлова", deal: "Заявка 57990", phase: "cold", act: "noconsent", stuck: "1", changed: "0" },
+    "wcl:han": { phone: "+971 50 000 00 05", name: "Д. Хан", deal: "Заявка 57884", phase: "react", act: "active", stuck: "0", changed: "0" },
+    "wcl:novak": { phone: "+971 50 000 00 06", name: "Е. Новак", deal: "Заявка 57712", phase: "cold", act: "paused", stuck: "0", changed: "0" },
 
     /* ===== 06: разборы диалогов (лента) ===== */
     "cvd:d58104": { deal: "58104", partner: "Phuket Homes Ltd", verdict: "problem", sent: "neg", step: "no", rerun: "0" },

@@ -152,7 +152,7 @@
 <hb-list-screen label="Заявки: Неразобранные" sub-label="Подразделы">
   <p slot="head" class="note">Не подошли ни под одну категорию: нужен ручной разбор</p>
   <hb-option selected data-act="page:unc-list.tab=open; toast:Подраздел: Открытые">Открытые</hb-option>
-  <hb-option count="2" data-cnt="req.r10=1 & req.tstat=new & req.status!=spam,deleted" data-act="page:unc-list.tab=new; toast:Подраздел: Новые">Новые</hb-option>
+  <hb-option count="3" data-cnt="req.r10=1 & req.tstat=new & req.status!=spam,deleted" data-act="page:unc-list.tab=new; toast:Подраздел: Новые">Новые</hb-option>
   <hb-option count="2" data-cnt="req.r10=1 & req.tstat=in-work & req.status!=spam,deleted" data-act="page:unc-list.tab=work; toast:Подраздел: В работе">В работе</hb-option>
   <hb-option count="2" data-cnt="req.r10=1 & req.tstat=done & req.status!=spam,deleted" data-act="page:unc-list.tab=done; toast:Подраздел: Разобранные">Разобранные</hb-option>
 
@@ -269,12 +269,29 @@
         <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">WhatsApp: линия 20</span><span class="hbct__l2">wa / direct</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
         <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" tone="done">Разобрана</hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">Илья Волков</span></hb-cell>
       </hb-row>
+    
+      <hb-row data-ent="unc:ld_e1f44" data-show-if="page:unc-list.tab=open,new; $.status=new; $.card.status!=spam" key="ld_e1f44-n" open="triage">
+        <hb-cell><span class="hbct__l1">11.12 09:31</span></hb-cell><hb-cell><span class="hbct__l1">Клиент М. Соколов</span></hb-cell><hb-cell><span class="hbct__l1">+971 55 000 00 16</span></hb-cell><hb-cell><span class="hbct__l1">m.sokolov@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Источник не распознан</span><span class="hbct__l2">метки нет</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="new"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+        <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=in-work; $.card.tstat=in-work; $.owner=Анна Петрова; $.view=form; log:$|status|user-check|in|Взята в работу|Ответственный: Анна Петрова; toast:Заявка взята в работу, форма разбора открыта; open:triage">Взять</button>
+      </hb-row>
+      <hb-row data-ent="unc:ld_e1f44" data-show-if="page:unc-list.tab=open,work; $.status=in-work; $.card.status!=spam" key="ld_e1f44-w" open="triage">
+        <hb-cell><span class="hbct__l1">11.12 09:31</span></hb-cell><hb-cell><span class="hbct__l1">Клиент М. Соколов</span></hb-cell><hb-cell><span class="hbct__l1">+971 55 000 00 16</span></hb-cell><hb-cell><span class="hbct__l1">m.sokolov@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Источник не распознан</span><span class="hbct__l2">метки нет</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="in-work"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:ld_e1f44" data-show-if="page:unc-list.tab=done; $.status=done" key="ld_e1f44-d" open="triage">
+        <hb-cell><span class="hbct__l1">11.12 09:31</span></hb-cell><hb-cell><span class="hbct__l1">Клиент М. Соколов</span></hb-cell><hb-cell><span class="hbct__l1">+971 55 000 00 16</span></hb-cell><hb-cell><span class="hbct__l1">m.sokolov@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Источник не распознан</span><span class="hbct__l2">метки нет</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" tone="done">Разобрана</hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+      </hb-row>
     </hb-col-table>
   </hb-view>
 
-  <hb-list-foot slot="foot" cursor pager text="Показано 4 из 4" page="1" page-size="50" data-cnt="req.r10=1 & req.tstat=new,in-work & req.status!=spam,deleted" data-show-if="page:unc-list.tab=open"></hb-list-foot>
-  <hb-list-foot slot="foot" cursor pager text="Показано 2 из 2" page="1" page-size="50" data-cnt="req.r10=1 & req.tstat=new & req.status!=spam,deleted" data-show-if="page:unc-list.tab=new"></hb-list-foot>
-  <hb-list-foot slot="foot" cursor pager text="Показано 2 из 2" page="1" page-size="50" data-cnt="req.r10=1 & req.tstat=in-work & req.status!=spam,deleted" data-show-if="page:unc-list.tab=work"></hb-list-foot>
+  <hb-list-foot data-foot-auto="unc-list" slot="foot" cursor pager text="Показано 5 из 5" page="1" page-size="50" data-show-if="page:unc-list.tab=open"></hb-list-foot>
+  <hb-list-foot data-foot-auto="unc-list" slot="foot" cursor pager text="Показано 3 из 3" page="1" page-size="50" data-show-if="page:unc-list.tab=new"></hb-list-foot>
+  <hb-list-foot data-foot-auto="unc-list" slot="foot" cursor pager text="Показано 2 из 2" page="1" page-size="50" data-show-if="page:unc-list.tab=work"></hb-list-foot>
   <hb-list-foot slot="foot" cursor pager text="Показано 2 из 2" page="1" page-size="50" data-cnt="req.r10=1 & req.tstat=done & req.status!=spam,deleted" data-show-if="page:unc-list.tab=done"></hb-list-foot>
 </hb-list-screen>
 

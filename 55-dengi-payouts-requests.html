@@ -17,7 +17,7 @@
 
 <hb-panel title="Заявки" tip="Заявки партнёров на выплату из кошелька: статус, сумма и есть ли подходящая выплата.">
 <button slot="actions" type="button" class="btn" data-act="toast:Список заявок обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
-<button slot="actions" type="button" class="btn" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: заявки на выплату"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать CSV</span></button>
+<hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: заявки"><hb-item icon="download" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: заявки на выплату">Скачать CSV</hb-item></hb-menu>
 <hb-chips label="Статус заявки">
   <hb-option count="21" selected data-l-filter="pr-list|" data-cnt="preq.exists=1">Все</hb-option>
   <hb-option count="3" data-l-filter="pr-list|preq.status=new" data-cnt="preq.status=new">Новая</hb-option>
@@ -235,7 +235,7 @@
     <hb-panel title="История" data-live-only>
       <hb-day-timeline data-events="$" label="История заявки"></hb-day-timeline>
     </hb-panel>
-    <hb-panel title="Действия" data-roles="admin fin compl">
+    <hb-panel title="Действия" data-roles="admin fin compl" data-show-if="$.status=new,work,approved,inbatch,paid">
       <div class="stack">
         <div class="row--gap">
           <button type="button" class="btn btn--acc" data-open="pr-take" data-roles="admin fin compl" data-show-if="$.status=new">В работу</button>
@@ -269,7 +269,7 @@
     <hb-panel title="История">
       <hb-day-timeline data-events="$"><hb-day label="10 декабря"><hb-event type="ok" tone="in" icon="check" title="Новая -> В работе" meta="Финансист Е." time="10:05"></hb-event></hb-day></hb-day-timeline>
     </hb-panel>
-    <hb-panel title="Действия" data-roles="admin fin compl">
+    <hb-panel title="Действия" data-roles="admin fin compl" data-show-if="$.status=new,work,approved,inbatch,paid">
       <div class="stack">
         <div class="row--gap">
           <button type="button" class="btn btn--acc" data-open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</button>
@@ -363,9 +363,9 @@
   <p class="note">Партнёр увидит причину и сможет подать заявку заново.</p>
   <hb-textarea id="pr-reason" label="Причина отказа" rows="3" hint="До 500 знаков." required></hb-textarea>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--danger" data-open="pr-reject-ask" data-roles="admin fin compl" data-act="need:#pr-reason">Отклонить</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-open="pr-reject-ask" data-roles="admin fin compl" data-act="need:#pr-reason; $.reason=#pr-reason">Отклонить</button>
 </hb-modal>
-<hb-confirm id="pr-reject-ask" title="Отклонить заявку?" data-f-title="Отклонить заявку {$.code}?" tone="danger" confirm="Отклонить" data-act="$.status=rejected; $.reason=#pr-reason; $.decided=Сегодня; log:$|preq|x|bad|Заявка отклонена|Причина: {#pr-reason}; toast:Заявка отклонена, партнёр увидит причину">Партнёр увидит причину: «Не подтверждена личность». Из этого состояния назад пути нет.</hb-confirm>
+<hb-confirm id="pr-reject-ask" title="Отклонить заявку?" data-f-title="Отклонить заявку {$.code}?" tone="danger" confirm="Отклонить" data-act="$.status=rejected; $.reason=#pr-reason; $.decided=Сегодня; close:pr-reject; log:$|preq|x|bad|Заявка отклонена|Причина: {#pr-reason}; toast:Заявка отклонена, партнёр увидит причину">Партнёр увидит причину: «<span data-f="$.reason" data-f-as="text">указанная в форме</span>». Из этого состояния назад пути нет.</hb-confirm>
 
 <hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
 <div data-mock-only class="stack">

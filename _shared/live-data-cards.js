@@ -605,6 +605,22 @@
       o.tkind = ch === "b2b" ? "B2B" : (ch === "b2c" || ch === "media" || ch === "site") ? "B2C" : /Sourcer|B2B/.test(ts) ? "B2B" : /B2C/.test(ts) ? "B2C" : "без типа";
     }
     if (e.cc == null) o.cc = ccOf(id, 0);
+    /* leadNo: «Номер» карточки как на проде (leadNumber): номер HB-XXXXX или сделки Bitrix, а внутренний код (ld_..., rq_..., cl_..., PO-...) человеку не показывается, вместо него прочерк */
+    if (e.leadNo == null) o.leadNo = /^(HB-\d+|\d+)$/.test(String(e.number || "")) ? e.number : "-";
+    /* этап (step) по статусу, если не задан: от него зависит список переходов в «Управлении» */
+    if (e.step == null && e.status) {
+      var stMap = { new: "new", qualification: "contact", selection: "selection", "in-work": "selection", showing: "showing", booking: "booking", deal: "spa", won: "won", paused: "paused", lost: "lost", spam: "spam", unclassified: "new" };
+      if (stMap[e.status]) o.step = stMap[e.status];
+    }
+    /* ad: карточка страны или проекта, пришедшая из рекламы (Facebook, Instagram, TikTok), - рекламный лид: ему доступна «Дисквалифицировать» */
+    if (e.ad == null && /^(app|prj):/.test(id) && /^(Facebook|Instagram|TikTok)/i.test(String(e.source || ""))) o.ad = "1";
+    /* hasInfo: у заявки есть что показать в блоке «Сведения» (застройщик, категория передачи, след атрибуции, балл и доля; у Request и лида ещё балл и доля): иначе блока нет, как на проде */
+    if (e.hasInfo == null) {
+      var okInfo = ["developer", "transferCat", "path", "scoreLine"].some(function (f) { return e[f] && e[f] !== "-"; }) || ((e.kind === "request" || e.kind === "lead") && !!(e.score || e.share));
+      o.hasInfo = okInfo ? "1" : "0";
+    }
+    /* что было до спама: «Восстановить из спама» возвращает прежний статус и этап (у заявок, уже лежащих в спаме, это Новая) */
+    if (e.status === "spam") { if (e.prevSt == null) o.prevSt = "new"; if (e.prevStep == null) o.prevStep = "new"; }
     if (e.mpId == null) { var m = /\b(mp-[0-9a-z]+)\b/i.exec(String(e.provider || "")); o.mpId = m ? m[1] : "-"; }
     out[id] = o;
   });

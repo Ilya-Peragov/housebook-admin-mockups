@@ -7,7 +7,7 @@
 
 <p class="note">Ручная проверка реквизитов перед выплатой. <hb-info-tip text="Очередь версий реквизитов партнёров и агентов: не платить на чужой или неподтверждённый счёт. Решаете текущую версию записи; выплата берёт только подтверждённую версию. Ваша роль сверяет имя владельца счёта с документом личности и страну банка с каналом коридора, а затем решает судьбу версии."></hb-info-tip></p>
 
-<hb-notice tone="warn" title="Есть записи приёмочного прогона" icon="flask-conical">Это не деньги клиентов. <hb-info-tip text="Записи заведены приёмочным прогоном (окно 2026-08-07), признак виден по идентификатору записи."></hb-info-tip></hb-notice>
+<hb-notice tone="warn" title="Есть записи приёмочной проверки" icon="flask-conical">Это не деньги клиентов. <hb-info-tip text="Записи заведены приёмочной проверкой (окно 07.08.2026), признак виден по идентификатору записи."></hb-info-tip></hb-notice>
 
 <hb-kpi-grid cols="4">
   <hb-kpi label="В очереди" value="3" data-cnt="payee.review=pending" note="версий ждут проверки"></hb-kpi>
@@ -18,7 +18,7 @@
 
 <hb-panel title="Очередь проверки" tip="Версии реквизитов партнёров и агентов, которые ждут ручной проверки перед выплатой.">
   <button slot="actions" type="button" class="btn btn--s" data-act="toast:Очередь проверки реквизитов обновлена"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
-  <button slot="actions" type="button" class="btn btn--s" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: очередь проверки реквизитов"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать CSV</span></button>
+  <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: очередь проверки"><hb-item icon="download" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: очередь проверки реквизитов">Скачать CSV</hb-item></hb-menu>
   <hb-chips label="Фильтры очереди" multiple><hb-option count="2" data-l-filter="pa-table|payee.flagId=1" data-cnt="payee.flagId=1 & payee.review=pending">Сверка личности</hb-option><hb-option count="1" data-l-filter="pa-table|payee.flagDup=1" data-cnt="payee.flagDup=1 & payee.review=pending">Счёт совпал</hb-option><hb-option count="1" data-l-filter="pa-table|payee.record=held" data-cnt="payee.record=held & payee.review=pending">Остановлена</hb-option></hb-chips>
   <hb-col-table id="pa-table" label="Очередь проверки реквизитов" sortable search="Участник, коридор, банк" min-width="1240px" data-cnt-foot="payee.review=pending">
     <hb-col key="party" label="Участник" primary width="minmax(180px, 1.2fr)"></hb-col>

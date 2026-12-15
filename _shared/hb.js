@@ -235,8 +235,8 @@
   const STATUS = {
     new: ["Новая", "neutral"], unclassified: ["Неразобранная", "warning"], qualification: ["Квалификация", "neutral"],
     "in-work": ["В работе", "inWork"], selection: ["Подбор", "inWork"], showing: ["Показ", "inWork"], booking: ["Бронь", "inWork"],
-    deal: ["Сделка", "won"], won: ["Сделка закрыта", "won"], paused: ["Пауза", "neutral"], overdue: ["Просрочена", "overdue"],
-    lost: ["Потеряна", "refused"], spam: ["Спам", "refused"], deferred: ["Отложенный спрос", "neutral"]
+    deal: ["Покупка", "won"], won: ["Покупка закрыта", "won"], paused: ["Пауза", "neutral"], overdue: ["Просрочена", "overdue"],
+    lost: ["Потеряна", "refused"], spam: ["Спам", "refused"], deferred: ["Отложили покупку", "neutral"]
   };
   function badgeHtml(text, tone, icon) {
     const st = STATUS[tone];
@@ -1672,7 +1672,7 @@
         (note.length ? (note.length === 1 && note[0].nodeType === 3 ? '<p class="tev__s">' + esc(note[0].textContent.trim()) + "</p>" : c.put(note)) : "") + "</div></li>";
     }).join("") + "</ul></div>").join("");
     const tl = '<section class="tline' + (has(el, "lg") ? " tline--lg" : "") + '" aria-label="' + esc(at(el, "label", "История")) + '">' + (has(el, "titled") ? '<p class="tline__h"><span class="eyebrow">' + esc(at(el, "label", "История")) + "</span></p>" : "") + days +
-      '<div data-hb-tl-empty hidden>' + emptyHtml({ icon: "history", title: "Таких событий нет", compact: true }) + "</div></section>";
+      '<div data-hb-tl-empty hidden>' + emptyHtml({ icon: "history", title: at(el, "empty", "Таких событий нет"), compact: true }) + "</div></section>";
     return flt.length ? '<div class="stack stack--s">' + segHtml({ options: flt, aria: "Тип событий", fill: flt.length <= 3 }) + tl + "</div>" : tl;
   }, (root) => {
     const ctl = root.querySelector(":scope > .seg, :scope > .chips");
@@ -2155,7 +2155,7 @@
   def("hb-card-head", (el, c) => {
     const badges = slot(el, "badges"), acts = slot(el, "actions"), note = slot(el, "notice");
     const facts = kids(el, "hb-fact");
-    return '<div class="zk-page"><section class="panel"><div class="zk-row"><div>' + (at(el, "eyebrow") ? '<p class="eyebrow">' + esc(at(el, "eyebrow")) + "</p>" : "") + '<h2 class="h3">' + esc(at(el, "title")) + "</h2></div>" +
+    return '<div class="zk-page"><section class="panel"><div class="zk-row">' + (has(el, "bare") ? "<div></div>" : "<div>" + (at(el, "eyebrow") ? '<p class="eyebrow">' + esc(at(el, "eyebrow")) + "</p>" : "") + '<h2 class="h3">' + esc(at(el, "title")) + "</h2></div>") +
       '<div class="tbar__end zk-row">' + c.put(badges) + c.put(acts) + "</div></div>" + c.put(note) + (facts.length ? factsHtml(el, c, true) : "") + "</section></div>";
   });
 
@@ -2175,7 +2175,7 @@
       fieldHtml({ id: id + "-st", label: "Новый статус", labelId: id + "-st-l", required: true, control: selectHtml({ id: id + "-st", labelId: id + "-st-l", search: false, options: opts.map((o) => Object.assign({}, o, { selected: o.value === cur })) }) }) +
       '<div data-lost-only hidden>' + fieldHtml({ id: id + "-lr", label: "Причина потери", required: true, control: chipsHtml({ options: reasons.map((r) => ({ value: r, text: r, html: esc(r) })), aria: "Причина потери", grid: true, columns: 2, none: true }) }) + "</div>" +
       '<div data-lost-not>' + fieldHtml({ id: id + "-r", label: "Причина смены статуса", required: true, control: '<textarea class="textarea" id="' + id + '-r" rows="2" aria-required="true"></textarea>' }) + "</div>" +
-      fieldHtml({ id: id + "-c", label: "Комментарий", hint: "Необязательно. Уходит в «Заметки», «Историю» и ленту сделки Bitrix24.", control: '<textarea class="textarea" id="' + id + '-c" rows="2"></textarea>' }) +
+      fieldHtml({ id: id + "-c", label: "Комментарий", hint: "Необязательно. Уходит в «Заметки», «Историю» и ленту заявки Bitrix24.", control: '<textarea class="textarea" id="' + id + '-c" rows="2"></textarea>' }) +
       '<p class="note">Локальный партнёр получит уведомление «Housebook изменил статус заявки».</p></div>';
     const curOpt = opts.find((o) => o.value === cur);
     const badge = STATUS[cur] ? badgeHtml("", cur) : badgeHtml(curOpt ? curOpt.text : cur, "inWork");

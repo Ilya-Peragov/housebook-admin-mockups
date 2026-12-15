@@ -6,23 +6,19 @@
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap">
-  <hb-select aria-label="Период" placeholder="Месяц">
-    <hb-option>Неделя</hb-option><hb-option selected>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option>Свои даты</hb-option>
-  </hb-select>
-  <hb-date-range label="Период" preset="last30" compact></hb-date-range>
   <button type="button" class="btn" data-roles="admin rpo mpo" data-act="toast:Список запросов обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
   <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
-  <hb-info-tip text="Период действует на сводку и список запросов по дате отправки. Нерешённые запросы видны всегда, пока ждут решения."></hb-info-tip>
+  <hb-info-tip text="Период и остальные фильтры отбирают запросы списка по дате отправки, типу, Sourcer, статусу, причине и тому, кто решил."></hb-info-tip>
 </div>
-<p class="note">Агент просит открыть закрытую заявку снова. <hb-info-tip text="Одобрение возвращает закрытые карточки заявки в первичный статус NEW своего типа, а не в стадию, из которой их закрыли. Отказ сопровождается причиной, которую прочитает агент. Одно решение на запрос."></hb-info-tip></p>
+<p class="note">Агент просит открыть закрытую заявку снова. <hb-info-tip text="Одобрение возвращает закрытые карточки заявки в первичный статус «Новая» своего типа, а не в стадию, из которой их закрыли. Отказ сопровождается причиной, которую прочитает агент. Одно решение на запрос."></hb-info-tip></p>
 
-<hb-notice icon="info" data-roles="admin rpo mpo">Решение пишется и в Bitrix. <hb-info-tip text="Комментарий в ленту заявки и стадия NEW. Заявка не меняется, пока запрос не решён: до решения она остаётся закрытой, и агент видит в кабинете «Запрос на рассмотрении»."></hb-info-tip></hb-notice>
+<hb-notice icon="info" data-roles="admin rpo mpo">Решение пишется и в Bitrix. <hb-info-tip text="Комментарий в ленту заявки и стадия «Новая». Заявка не меняется, пока запрос не решён: до решения она остаётся закрытой, и агент видит в кабинете «Запрос на рассмотрении»."></hb-info-tip></hb-notice>
 
 <hb-panel data-roles="admin rpo mpo">
   <hb-sec-head title="Сводка запросов" tip="Запросы за период: 8 строк списка. Типы и Sourcer в сумме дают 8, причины считаются по 4 решённым."></hb-sec-head>
   <hb-kpi-grid cols="4">
-    <hb-kpi label="Запросы" value="8" note="за 30 дней" spark="0,0,2,4,2" tip="Мини-график по неделям: 13.11, 20.11, 27.11, 04.12, 11.12."></hb-kpi>
-    <hb-kpi label="Одобряем" value="75%" note="3 из 4 решённых" ring="75" tip="Одобрено целиком 2 и частично 1 из 4 решённых запросов."></hb-kpi>
+    <hb-kpi label="Запросы" value="8" note="всего в списке" spark="0,0,2,4,2" tip="Мини-график по неделям: 13.11, 20.11, 27.11, 04.12, 11.12."></hb-kpi>
+    <hb-kpi label="Одобрено" value="3" note="из 4 решённых" data-cnt="reopen.state=approved,partial" data-note-f="из {cnt:reopen.state=approved,partial,rejected} решённых" tip="Одобрено целиком или частично; считается по решённым запросам и меняется после каждого решения."></hb-kpi>
     <hb-kpi label="Решение за" value="22 ч" note="в среднем" tip="От отправки до решения, по 4 решённым запросам."></hb-kpi>
     <hb-kpi label="Дольше всех" value="2 дня" tone="warn" note="rq_n7d31, с 10.12" tip="Самый старый запрос на рассмотрении."></hb-kpi>
   </hb-kpi-grid>
@@ -30,9 +26,9 @@
     <div class="stack">
       <h3 class="h5">Тип заявки</h3>
       <hb-share-bar label="Запросы по типу заявки" total="8">
-        <hb-option value="3" tone="1">Request</hb-option>
+        <hb-option value="3" tone="1">Запрос</hb-option>
         <hb-option value="3" tone="2">Подбор страны</hb-option>
-        <hb-option value="2" tone="4">Project</hb-option>
+        <hb-option value="2" tone="4">Проект</hb-option>
       </hb-share-bar>
       <h3 class="h5">Причина <hb-info-tip text="Отмечается при решении, поэтому считаются только 4 решённых запроса."></hb-info-tip></h3>
       <hb-share-bar label="Причина переоткрытия" total="4">
@@ -59,17 +55,18 @@
 
   <hb-stat-filters slot="stats" label="Статусы запросов">
     <hb-option data-l-filter="rr-list|reopen.state=review" data-cnt="reopen.state=review" value="pending" count="4" note="ждут решения отдела партнёрки" tone="warn" selected>На рассмотрении</hb-option>
-    <hb-option data-l-filter="rr-list|reopen.state=approved" data-cnt="reopen.state=approved" value="approved" count="2" note="заявка снова в NEW" tone="ok">Одобрено</hb-option>
+    <hb-option data-l-filter="rr-list|reopen.state=approved" data-cnt="reopen.state=approved" value="approved" count="2" note="заявка снова в статусе «Новая»" tone="ok">Одобрено</hb-option>
     <hb-option data-l-filter="rr-list|reopen.state=partial" data-cnt="reopen.state=partial" value="partial" count="1" note="часть карточек не вернулась">Одобрено частично</hb-option>
     <hb-option data-l-filter="rr-list|reopen.state=rejected" data-cnt="reopen.state=rejected" value="rejected" count="1" note="заявка осталась закрытой" tone="err">Отклонено</hb-option>
   </hb-stat-filters>
 
-  <hb-list-filter-bar slot="filters" data-roles="admin rpo mpo" search="Номер, клиент, Sourcer, текст" for="rr-list" label="Фильтры запросов">
-    <hb-filter label="Тип заявки" all="Все типы"><hb-option>Request</hb-option><hb-option>Подбор страны</hb-option><hb-option>Project</hb-option></hb-filter>
-    <hb-filter label="Sourcer" multi><hb-option>Ирина Соколова</hb-option><hb-option>Марат Алиев</hb-option><hb-option>Ольга Ким</hb-option><hb-option>Денис Орлов</hb-option></hb-filter>
-    <hb-filter label="Статус" multi><hb-option>На рассмотрении</hb-option><hb-option>Одобрен</hb-option><hb-option>Одобрен частично</hb-option><hb-option>Отклонён</hb-option></hb-filter>
-    <hb-filter label="Причина" all="Любая"><hb-option>Ошибка менеджера</hb-option><hb-option>Клиент снова готов</hb-option><hb-option>Не отмечена</hb-option></hb-filter>
-    <hb-filter label="Кто решил" all="Все сотрудники"><hb-option>Анна Петрова</hb-option><hb-option>Илья Волков</hb-option><hb-option>Сергей Ким</hb-option></hb-filter>
+  <hb-list-filter-bar slot="filters" data-roles="admin rpo mpo" search="Номер, клиент, Sourcer, текст" for="rr-list" label="Фильтры запросов" data-l-search="client.name,client.phone,number,title,sourcer">
+    <hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
+    <hb-filter data-l-field="atype" label="Тип заявки" all="Все типы"><hb-option value="request">Запрос</hb-option><hb-option value="country">Подбор страны</hb-option><hb-option value="project">Проект</hb-option></hb-filter>
+    <hb-filter data-l-field="sourcer" label="Sourcer" multi><hb-option>Ирина Соколова</hb-option><hb-option>Марат Алиев</hb-option><hb-option>Ольга Ким</hb-option><hb-option>Денис Орлов</hb-option></hb-filter>
+    <hb-filter data-l-field="state" label="Статус" multi><hb-option value="review">На рассмотрении</hb-option><hb-option value="approved">Одобрен</hb-option><hb-option value="partial">Одобрен частично</hb-option><hb-option value="rejected">Отклонён</hb-option></hb-filter>
+    <hb-filter data-l-field="cause" label="Причина" all="Любая"><hb-option value="Ошибка менеджера">Ошибка менеджера</hb-option><hb-option value="Клиент снова готов">Клиент снова готов</hb-option><hb-option value="none">Не отмечена</hb-option></hb-filter>
+    <hb-filter data-l-field="by" label="Кто решил" all="Все сотрудники"><hb-option>Анна Петрова</hb-option><hb-option>Илья Волков</hb-option><hb-option>Сергей Ким</hb-option></hb-filter>
   </hb-list-filter-bar>
 
   <hb-view key="list" label="Список" icon="list" selected>
@@ -87,7 +84,7 @@
 
       <hb-row data-ent="reopen:r-58486" key="r-58486" open="rr-card">
         <hb-cell sort="58486"><span class="hbct__l1">58486</span><span class="hbct__l2">FB-2041 · PO-10631</span></hb-cell>
-        <hb-cell><hb-badge tone="neutral">Request</hb-badge><span class="hbct__l2">3 закрытые страны</span></hb-cell>
+        <hb-cell><hb-badge tone="neutral">Запрос</hb-badge><span class="hbct__l2">3 закрытые страны</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo">Клиент Л. Зайцев</a><span class="hbct__l2" data-roles="admin rpo mpo">+971 50 000 00 45</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="37-agenty-list.html">Ирина Соколова</a><span class="hbct__l2">Prime Realty</span></hb-cell>
         <hb-cell sort="2026-12-11T16:20"><span class="hbct__l1">11.12 16:20</span></hb-cell>
@@ -119,7 +116,7 @@
 
       <hb-row data-ent="reopen:r-30144" key="r-30144" open="rr-card">
         <hb-cell sort="30144"><span class="hbct__l1">HB-30326</span><span class="hbct__l2">FB-2036 · PO-10635</span></hb-cell>
-        <hb-cell><hb-badge tone="neutral">Project</hb-badge><span class="hbct__l2">Dubai Hills Estate · Park Ridge</span></hb-cell>
+        <hb-cell><hb-badge tone="neutral">Проект</hb-badge><span class="hbct__l2">Dubai Hills Estate · Park Ridge</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo">Клиент Л. Зайцев</a><span class="hbct__l2" data-roles="admin rpo mpo">+971 50 000 00 45</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="37-agenty-list.html">Ирина Соколова</a><span class="hbct__l2">Prime Realty</span></hb-cell>
         <hb-cell sort="2026-12-10T18:40"><span class="hbct__l1">10.12 18:40</span></hb-cell>
@@ -135,7 +132,7 @@
 
       <hb-row data-ent="reopen:r-rq-k2m91" key="r-rq-k2m91" open="rr-card">
         <hb-cell sort="0"><span class="hbct__l1">rq_n7d31</span><span class="hbct__l2">Нет в Bitrix · FB-2033</span></hb-cell>
-        <hb-cell><hb-badge tone="neutral">Request</hb-badge><span class="hbct__l2">Без страны</span></hb-cell>
+        <hb-cell><hb-badge tone="neutral">Запрос</hb-badge><span class="hbct__l2">Без страны</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo">Клиент В. Соколов</a><span class="hbct__l2" data-roles="admin rpo mpo">+971 55 000 00 03</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="37-agenty-list.html">Ольга Ким</a><span class="hbct__l2">Kim Estate</span></hb-cell>
         <hb-cell sort="2026-12-10T09:12"><span class="hbct__l1">10.12 09:12</span></hb-cell>
@@ -158,14 +155,14 @@
         <hb-cell><span class="hbct__l1">Продал квартиру, есть бюджет</span></hb-cell>
         <hb-cell><hb-badge tone="won">Одобрен</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="neutral">Клиент снова готов</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Анна Петрова</span><span class="hbct__l2">09.12 10:05 · карточка в NEW</span></hb-cell>
-        <hb-cell><span class="hbct__l1">Записано, стадия NEW</span><span class="hbct__l2">58144</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Анна Петрова</span><span class="hbct__l2">09.12 10:05 · карточка в статусе «Новая»</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Записано, стадия «Новая»</span><span class="hbct__l2">58144</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: запрос по HB-30327"><hb-item icon="inbox" data-roles="admin rpo mpo" open="rr-card">Открыть заявку</hb-item></hb-menu>
       </hb-row>
 
       <hb-row data-ent="reopen:r-58487" key="r-58487" tone="warn" open="rr-card">
         <hb-cell sort="58487"><span class="hbct__l1">58487</span><span class="hbct__l2">FB-2012 · PO-10637</span></hb-cell>
-        <hb-cell><hb-badge tone="neutral">Request</hb-badge><span class="hbct__l2">3 закрытые страны</span></hb-cell>
+        <hb-cell><hb-badge tone="neutral">Запрос</hb-badge><span class="hbct__l2">3 закрытые страны</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo">Клиент Д. Крылов</a><span class="hbct__l2" data-roles="admin rpo mpo">+971 52 000 00 05</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="37-agenty-list.html">Марат Алиев</a><span class="hbct__l2">Alma Invest</span></hb-cell>
         <hb-cell sort="2026-12-05T12:00"><span class="hbct__l1">05.12 12:00</span></hb-cell>
@@ -173,21 +170,21 @@
         <hb-cell><hb-badge tone="warning">Одобрен частично</hb-badge><span class="hbct__l2">Вернулось 2 из 3</span></hb-cell>
         <hb-cell><hb-badge tone="neutral">Ошибка менеджера</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Илья Волков</span><span class="hbct__l2">06.12 09:40 · ответ частичный</span></hb-cell>
-        <hb-cell><span class="hbct__l1">Записано, стадия NEW</span><span class="hbct__l2">58487</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Записано, стадия «Новая»</span><span class="hbct__l2">58487</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: запрос по заявке 58487"><hb-item icon="list-checks" data-roles="admin rpo mpo" open="rr-partial">Итог по карточкам</hb-item><hb-item icon="inbox" data-roles="admin rpo mpo" open="rr-card">Открыть заявку</hb-item></hb-menu>
       </hb-row>
 
       <hb-row data-ent="reopen:r-30133" key="r-30133" open="rr-card">
         <hb-cell sort="30133"><span class="hbct__l1">HB-30328</span><span class="hbct__l2">FB-2004 · PO-10470</span></hb-cell>
-        <hb-cell><hb-badge tone="neutral">Project</hb-badge><span class="hbct__l2">Marina Heights · 2BR</span></hb-cell>
+        <hb-cell><hb-badge tone="neutral">Проект</hb-badge><span class="hbct__l2">Marina Heights · 2BR</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo">Клиент Е. Ветров</a><span class="hbct__l2" data-roles="admin rpo mpo">+971 50 000 00 06</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="37-agenty-list.html">Ирина Соколова</a><span class="hbct__l2">Prime Realty</span></hb-cell>
         <hb-cell sort="2026-12-03T10:15"><span class="hbct__l1">03.12 10:15</span></hb-cell>
         <hb-cell><span class="hbct__l1">Ошибка с планировкой</span></hb-cell>
         <hb-cell><hb-badge tone="won">Одобрен</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="neutral">Ошибка менеджера</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Сергей Ким</span><span class="hbct__l2">04.12 15:20 · карточка в NEW</span></hb-cell>
-        <hb-cell><span class="hbct__l1">Записано, стадия NEW</span><span class="hbct__l2">58488</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Сергей Ким</span><span class="hbct__l2">04.12 15:20 · карточка в статусе «Новая»</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Записано, стадия «Новая»</span><span class="hbct__l2">58488</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: запрос по HB-30328"><hb-item icon="inbox" data-roles="admin rpo mpo" open="rr-card">Открыть заявку</hb-item></hb-menu>
       </hb-row>
 
@@ -206,7 +203,7 @@
       </hb-row>
     </hb-col-table>
   </hb-view>
-  <hb-list-foot slot="foot" from="1" to="8" total="8" page="1" pages="1"></hb-list-foot>
+  <hb-list-foot slot="foot" from="1" to="8" total="8" page="1" pages="1" data-foot-auto="rr-list"></hb-list-foot>
 </hb-list-screen>
 
 <!-- Подробнее о запросе: действия переоткрытия сверху, под ними полная карточка заявки -->
@@ -221,31 +218,31 @@
 <hb-modal id="rr-approve" title="Одобрить переоткрытие" size="m" stack>
   <p class="note" data-mock-only>Request · Клиент Л. Зайцев · от Ирины Соколовой (Prime Realty)</p><p class="note" data-live-only><b data-f="$.title" data-f-as="text"></b>. <span data-f="$.sub" data-f-as="text"></span></p>
   <hb-radio-group id="ra-why" label="Причина" required>
-    <hb-option value="mistake">Ошибка менеджера</hb-option>
-    <hb-option value="ready">Клиент снова готов</hb-option>
+    <hb-option value="Ошибка менеджера">Ошибка менеджера</hb-option>
+    <hb-option value="Клиент снова готов">Клиент снова готов</hb-option>
   </hb-radio-group>
   <hb-textarea id="ra-note" label="Комментарий" placeholder="Что важно знать тем, кто откроет заявку" hint="Необязательно, уйдёт в ленту заявки Bitrix."></hb-textarea>
-  <hb-notice tone="neutral" icon="info" title="Что произойдёт">Карточки и запись вернутся в NEW. <hb-info-tip text="Закрытые карточки заявки вернутся в первичный статус NEW своего типа. В ленту заявки Bitrix запишется комментарий, а этап заявки станет NEW. Sourcer получит уведомление. Карточки, закрытые победой после снятия брони, не вернутся: тогда ответ агенту будет частичным."></hb-info-tip></hb-notice>
+  <hb-notice tone="neutral" icon="info" title="Что произойдёт">Карточки и запись вернутся в статус «Новая». <hb-info-tip text="Закрытые карточки заявки вернутся в первичный статус «Новая» своего типа. В ленту заявки Bitrix запишется комментарий, а этап заявки станет «Новая». Sourcer получит уведомление. Карточки, закрытые победой после снятия брони, не вернутся: тогда ответ агенту будет частичным."></hb-info-tip></hb-notice>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-mock-only data-open="rr-approved-done">Одобрить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t1" data-act="need:#ra-why; $.state=approved; req:58486.status=new; log:req:58486|status|refresh|in|Переоткрыта|Запрос одобрен, заявка снова в NEW. Причина: {#ra-why}. {#ra-note}; log:$|status|check|in|Запрос одобрен|Причина: {#ra-why}; toast:Запрос одобрен: 58486 снова в NEW">Одобрить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t2" data-act="need:#ra-why; $.state=approved; app:HB-30324.status=new; log:app:HB-30324|status|refresh|in|Переоткрыта|Запрос одобрен, заявка снова в NEW. Причина: {#ra-why}. {#ra-note}; log:$|status|check|in|Запрос одобрен|Причина: {#ra-why}; toast:Запрос одобрен: HB-30324 снова в NEW">Одобрить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t3" data-act="need:#ra-why; $.state=approved; prj:30326.status=new; log:prj:30326|status|refresh|in|Переоткрыта|Запрос одобрен, заявка снова в NEW. Причина: {#ra-why}. {#ra-note}; log:$|status|check|in|Запрос одобрен|Причина: {#ra-why}; toast:Запрос одобрен: 30326 снова в NEW">Одобрить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t4" data-act="need:#ra-why; $.state=approved; req:rq_n7d31.status=new; log:req:rq_n7d31|status|refresh|in|Переоткрыта|Запрос одобрен, заявка снова в NEW. Причина: {#ra-why}. {#ra-note}; log:$|status|check|in|Запрос одобрен|Причина: {#ra-why}; toast:Запрос одобрен: rq_n7d31 снова в NEW">Одобрить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-mock-only data-open="rr-approved-done">Одобрить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t1" data-act="need:#ra-why; $.state=approved; $.cause=#ra-why; $.by=Анна Петрова; req:58486.status=new; log:req:58486|status|refresh|in|Переоткрыта|Запрос одобрен, заявка снова в статусе «Новая». Причина: {#ra-why}. {#ra-note}; log:$|status|check|in|Запрос одобрен|Причина: {#ra-why}; toast:Запрос одобрен: 58486 снова в статусе «Новая»">Одобрить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t2" data-act="need:#ra-why; $.state=approved; $.cause=#ra-why; $.by=Анна Петрова; app:HB-30324.status=new; log:app:HB-30324|status|refresh|in|Переоткрыта|Запрос одобрен, заявка снова в статусе «Новая». Причина: {#ra-why}. {#ra-note}; log:$|status|check|in|Запрос одобрен|Причина: {#ra-why}; toast:Запрос одобрен: HB-30324 снова в статусе «Новая»">Одобрить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t3" data-act="need:#ra-why; $.state=approved; $.cause=#ra-why; $.by=Анна Петрова; prj:30326.status=new; log:prj:30326|status|refresh|in|Переоткрыта|Запрос одобрен, заявка снова в статусе «Новая». Причина: {#ra-why}. {#ra-note}; log:$|status|check|in|Запрос одобрен|Причина: {#ra-why}; toast:Запрос одобрен: 30326 снова в статусе «Новая»">Одобрить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t4" data-act="need:#ra-why; $.state=approved; $.cause=#ra-why; $.by=Анна Петрова; req:rq_n7d31.status=new; log:req:rq_n7d31|status|refresh|in|Переоткрыта|Запрос одобрен, заявка снова в статусе «Новая». Причина: {#ra-why}. {#ra-note}; log:$|status|check|in|Запрос одобрен|Причина: {#ra-why}; toast:Запрос одобрен: rq_n7d31 снова в статусе «Новая»">Одобрить</button>
 </hb-modal>
 
 <!-- Отклонить -->
 <hb-modal id="rr-reject" title="Отклонить переоткрытие" size="m" stack>
   <p class="note" data-mock-only>Подбор страны · Клиент Б. Ахметова · от Марата Алиева (Alma Invest)</p><p class="note" data-live-only><b data-f="$.title" data-f-as="text"></b>. <span data-f="$.sub" data-f-as="text"></span></p>
   <hb-radio-group id="rj-why" label="Причина" required>
-    <hb-option value="mistake">Ошибка менеджера</hb-option>
-    <hb-option value="ready">Клиент снова готов</hb-option>
+    <hb-option value="Ошибка менеджера">Ошибка менеджера</hb-option>
+    <hb-option value="Клиент снова готов">Клиент снова готов</hb-option>
   </hb-radio-group>
   <hb-textarea id="rj-note" label="Причина отказа" required placeholder="Почему заявка остаётся закрытой" error="Напишите причину" hint="Текст получит агент."></hb-textarea>
   <hb-notice tone="neutral" icon="info" title="Что произойдёт">Заявка останется закрытой. <hb-info-tip text="Sourcer получит уведомление с причиной отказа. В ленту заявки Bitrix запишется комментарий об отказе, этап заявки не изменится."></hb-info-tip></hb-notice>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-mock-only data-open="rr-rejected-done">Отправить отказ</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t1" data-act="need:#rj-note; $.state=rejected; log:req:58486|status|x|bad|Переоткрытие отклонено|Заявка осталась закрытой. {#rj-note}; log:$|status|x|bad|Запрос отклонён|{#rj-note}; toast:Запрос отклонён: 58486 остаётся закрытой">Отправить отказ</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t2" data-act="need:#rj-note; $.state=rejected; log:app:HB-30324|status|x|bad|Переоткрытие отклонено|Заявка осталась закрытой. {#rj-note}; log:$|status|x|bad|Запрос отклонён|{#rj-note}; toast:Запрос отклонён: HB-30324 остаётся закрытой">Отправить отказ</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t3" data-act="need:#rj-note; $.state=rejected; log:prj:30326|status|x|bad|Переоткрытие отклонено|Заявка осталась закрытой. {#rj-note}; log:$|status|x|bad|Запрос отклонён|{#rj-note}; toast:Запрос отклонён: 30326 остаётся закрытой">Отправить отказ</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t4" data-act="need:#rj-note; $.state=rejected; log:req:rq_n7d31|status|x|bad|Переоткрытие отклонено|Заявка осталась закрытой. {#rj-note}; log:$|status|x|bad|Запрос отклонён|{#rj-note}; toast:Запрос отклонён: rq_n7d31 остаётся закрытой">Отправить отказ</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-mock-only data-open="rr-rejected-done">Отправить отказ</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t1" data-act="need:#rj-note; $.state=rejected; $.cause=#rj-why; $.by=Анна Петрова; log:req:58486|status|x|bad|Переоткрытие отклонено|Заявка осталась закрытой. {#rj-note}; log:$|status|x|bad|Запрос отклонён|{#rj-note}; toast:Запрос отклонён: 58486 остаётся закрытой">Отправить отказ</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t2" data-act="need:#rj-note; $.state=rejected; $.cause=#rj-why; $.by=Анна Петрова; log:app:HB-30324|status|x|bad|Переоткрытие отклонено|Заявка осталась закрытой. {#rj-note}; log:$|status|x|bad|Запрос отклонён|{#rj-note}; toast:Запрос отклонён: HB-30324 остаётся закрытой">Отправить отказ</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t3" data-act="need:#rj-note; $.state=rejected; $.cause=#rj-why; $.by=Анна Петрова; log:prj:30326|status|x|bad|Переоткрытие отклонено|Заявка осталась закрытой. {#rj-note}; log:$|status|x|bad|Запрос отклонён|{#rj-note}; toast:Запрос отклонён: 30326 остаётся закрытой">Отправить отказ</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo" data-show-if="$.tgt=t4" data-act="need:#rj-note; $.state=rejected; $.cause=#rj-why; $.by=Анна Петрова; log:req:rq_n7d31|status|x|bad|Переоткрытие отклонено|Заявка осталась закрытой. {#rj-note}; log:$|status|x|bad|Запрос отклонён|{#rj-note}; toast:Запрос отклонён: rq_n7d31 остаётся закрытой">Отправить отказ</button>
 </hb-modal>
 
 <!-- Итоги решения -->
 <hb-modal id="rr-approved-done" title="Запрос одобрен" size="s" stack>
-  <hb-notice tone="ok" title="Готово" icon="check">Вернулось карточек: 3. <hb-info-tip text="Sourcer получил уведомление. В ленту заявки 58486 записан комментарий, этап заявки: NEW."></hb-info-tip></hb-notice>
+  <hb-notice tone="ok" title="Готово" icon="check">Вернулось карточек: 3. <hb-info-tip text="Sourcer получил уведомление. В ленту заявки 58486 записан комментарий, этап заявки: «Новая»."></hb-info-tip></hb-notice>
 </hb-modal>
 <hb-modal id="rr-rejected-done" title="Запрос отклонён" size="s" stack>
   <hb-notice tone="ok" title="Готово" icon="check">Заявка осталась закрытой. <hb-info-tip text="Sourcer получил причину отказа. В ленту заявки записан комментарий об отказе."></hb-info-tip></hb-notice>
@@ -255,8 +252,8 @@
   <hb-col-table id="rr-partial-table" label="Итог по карточкам" min-width="640px">
     <hb-col key="card" label="Карточка" primary width="minmax(180px, 1fr)"></hb-col>
     <hb-col key="res" label="Результат" width="minmax(260px, 1.4fr)"></hb-col>
-    <hb-row key="p1"><hb-cell><span class="hbct__l1">HB-30121</span><span class="hbct__l2">ОАЭ · Дубай</span></hb-cell><hb-cell><hb-badge tone="won">Вернулась в NEW</hb-badge></hb-cell></hb-row>
-    <hb-row key="p2"><hb-cell><span class="hbct__l1">HB-30122</span><span class="hbct__l2">Таиланд · Пхукет</span></hb-cell><hb-cell><hb-badge tone="won">Вернулась в NEW</hb-badge></hb-cell></hb-row>
+    <hb-row key="p1"><hb-cell><span class="hbct__l1">HB-30121</span><span class="hbct__l2">ОАЭ · Дубай</span></hb-cell><hb-cell><hb-badge tone="won">Вернулась в статус «Новая»</hb-badge></hb-cell></hb-row>
+    <hb-row key="p2"><hb-cell><span class="hbct__l1">HB-30122</span><span class="hbct__l2">Таиланд · Пхукет</span></hb-cell><hb-cell><hb-badge tone="won">Вернулась в статус «Новая»</hb-badge></hb-cell></hb-row>
     <hb-row key="p3" tone="warn"><hb-cell><span class="hbct__l1">HB-30123</span><span class="hbct__l2">Турция · Анталья</span></hb-cell><hb-cell><hb-badge tone="refused">Не вернулась</hb-badge><span class="hbct__l2">победа после снятия брони</span></hb-cell></hb-row>
   </hb-col-table>
   <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="toast:Итог по карточкам просмотрен">Понятно</button>

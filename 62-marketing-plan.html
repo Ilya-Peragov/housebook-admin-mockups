@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Маркетинг · План - макет</title>
+<title>Маркетинг · План</title>
 <link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="marketing" data-tab="plan" data-page-roles="admin rm mar smm">
 <div id="sprite"></div>
@@ -9,8 +9,8 @@
   <button type="button" class="btn btn--acc" data-open="propose-confirm" data-roles="admin rm mar smm"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Предложить план</button>
   <button type="button" data-mock-only class="btn" data-open="plan-item" data-roles="admin rm mar smm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить пункт</button>
   <button type="button" class="btn" data-open="plan-item-new" data-live-only data-roles="admin rm mar smm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить пункт</button>
-  <button type="button" class="btn" data-open="accept-build-confirm" data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Принять и собрать</button>
-  <button type="button" class="btn" data-open="accept-plain-confirm" data-roles="admin rm">Только принять</button>
+  <button type="button" class="btn" data-open="accept-build-confirm" data-roles="admin rm" data-show-if="mkplan:cfg.accepted=0"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Принять и собрать</button>
+  <button type="button" class="btn" data-open="accept-plain-confirm" data-roles="admin rm" data-show-if="mkplan:cfg.accepted=0">Только принять</button>
 </div>
 <p class="note" data-roles="admin rm mar">Расход: до 0,30 $</p>
 
@@ -54,12 +54,12 @@
       <hb-row key="p1" data-ent="mkplan:p1">
         <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Dubai Hills Estate: пост о запуске</span><span class="hbct__l2">Пост, проект: Dubai Hills Estate</span></hb-cell>
         <hb-cell><hb-badge data-f="$.status" tone="muted">Предложено</hb-badge></hb-cell>
-        <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
+        <hb-cell><span class="row--gap" data-show-if="$.status=proposed"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
       </hb-row>
       <hb-row key="p4" data-ent="mkplan:p4" data-live-only>
         <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Новый пункт плана</span><span class="hbct__l2">Пункт добавлен вручную</span></hb-cell>
         <hb-cell><hb-badge tone="muted" data-f="$.status">Предложено</hb-badge></hb-cell>
-        <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
+        <hb-cell><span class="row--gap" data-show-if="$.status=proposed"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
       </hb-row>
     </hb-col-table>
   </hb-panel>
@@ -77,7 +77,7 @@
       <hb-row key="p2" data-ent="mkplan:p2">
         <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Налоги для нерезидента в Таиланде</span><span class="hbct__l2">Статья, тема: налоги для нерезидента</span></hb-cell>
         <hb-cell><hb-badge data-f="$.status" tone="muted">Предложено</hb-badge></hb-cell>
-        <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
+        <hb-cell><span class="row--gap" data-show-if="$.status=proposed"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
       </hb-row>
     </hb-col-table>
   </hb-panel>
@@ -95,7 +95,7 @@
       <hb-row key="p3" data-ent="mkplan:p3">
         <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Пхукет для инвестора: сторис</span><span class="hbct__l2">Сторис, проект: Laguna Residence</span></hb-cell>
         <hb-cell><hb-badge data-f="$.status" tone="muted">Предложено</hb-badge></hb-cell>
-        <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
+        <hb-cell><span class="row--gap" data-show-if="$.status=proposed"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
       </hb-row>
     </hb-col-table>
   </hb-panel>

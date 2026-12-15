@@ -23,7 +23,8 @@
     "Илья Волков": { label: "Илья Волков", tone: "neutral" },
     "Сергей Ким": { label: "Сергей Ким", tone: "neutral" },
     "Дарья Осипова": { label: "Дарья Осипова", tone: "neutral" },
-    "Мария Орлова": { label: "Мария Орлова", tone: "neutral" }
+    "Мария Орлова": { label: "Мария Орлова", tone: "neutral" },
+    "Мария Соколова": { label: "Мария Соколова", tone: "neutral" }
   };
   var partners = {
     "-": { label: "Не назначен", tone: "neutral" },
@@ -62,7 +63,7 @@
       overdue: { label: "Просрочена", status: "overdue" },
       lost: { label: "Потеряна", status: "lost" },
       spam: { label: "Спам", status: "spam" },
-      deferred: { label: "Отложенный спрос", status: "deferred" }
+      deferred: { label: "Отложили покупку", status: "deferred" }
     } },
     stage: { values: {
       "-": { label: "-", tone: "neutral" },
@@ -244,9 +245,9 @@
         partial: { label: "Одобрен частично", tone: "warning" },
         rejected: { label: "Отклонён", tone: "refused" }
       } } } },
-      /* Диалог отложенного спроса, страница 19 */
+      /* Разговор WhatsApp страницы 19 «Отложили покупку» (поле status, как у заявок: в одном списке и разговоры, и заявки на паузе) */
       dconv: { fields: {
-        state: { values: {
+        status: { values: {
           waiting: { label: "Ждёт нашего ответа", tone: "err" },
           postponed: { label: "Отложил покупку", tone: "warn" },
           work: { label: "В работе", tone: "inWork" },
@@ -417,6 +418,7 @@
       "unc:PO-20931": { name: "Клиент А. Лебедев", status: "new", owner: "-", category: "-", apptype: "-", created: "12.12.2026 09:41" },
       "unc:PO-20927": { name: "Клиент Б. Соколова", status: "in-work", owner: "Анна Петрова", category: "-", apptype: "-", created: "12.12.2026 08:15" },
       "unc:PO-20915": { name: "Клиент В. Орлов", status: "in-work", owner: "Илья Волков", category: "-", apptype: "-", created: "11.12.2026 17:02" },
+      "unc:ld_e1f44": { card: "req:ld_e1f44", name: "Клиент М. Соколов", status: "new", owner: "-", category: "-", apptype: "-", created: "11.12.2026 09:31" },
       "unc:PO-20898": { name: "Клиент Д. Ахметов", status: "new", owner: "-", category: "-", apptype: "-", created: "10.12.2026 19:48" },
       "unc:PO-20902": { name: "Клиент Г. Ким", status: "done", owner: "Анна Петрова", category: "-", apptype: "-", created: "11.12.2026 11:30" },
       "unc:PO-20880": { name: "Клиент Е. Титов", status: "done", owner: "Илья Волков", category: "-", apptype: "-", created: "10.12.2026 10:05", bitrix: "failed" },
@@ -450,16 +452,18 @@
       "queue:m-anna": { name: "Анна Петрова", inQueue: "1" }, "queue:m-ilya": { name: "Илья Волков", inQueue: "1" },
       "queue:m-sergey": { name: "Сергей Ким", inQueue: "1" }, "queue:m-darya": { name: "Дарья Осипова", inQueue: "1" },
       "queue:m-maria": { name: "Мария Орлова", inQueue: "0" },
-      "route:rd-0877": { state: "none" }, "route:rd-1544": { state: "timeout" }, "route:rd-1502": { state: "manual" },
-      "route:rd-1488": { state: "refused" }, "route:rd-0912": { state: "assigned" }, "route:rd-0615": { state: "none" },
-      "route:rd-0411": { state: "assigned" },
-      "route:rd-m1": { exists: "0", state: "manual", src: "rd-0877" }, "route:rd-m2": { exists: "0", state: "manual", src: "rd-0615" },
+      "route:rd-0877": { state: "none", out: "nobody", by: "auto", cc: "Таиланд", created: "12.12.2026 08:07" }, "route:rd-1544": { state: "timeout", out: "timeout", by: "auto", cc: "ОАЭ", created: "11.12.2026 17:20" },
+      "route:rd-1502": { state: "manual", out: "assigned", by: "manual", cc: "Испания", created: "11.12.2026 15:02" },
+      "route:rd-1488": { state: "refused", out: "declined", by: "auto", cc: "ОАЭ", created: "10.12.2026 12:08" }, "route:rd-0912": { state: "assigned", out: "assigned", by: "auto", cc: "ОАЭ", created: "10.12.2026 09:12" },
+      "route:rd-0615": { state: "none", out: "nocover", by: "auto", cc: "Турция", created: "10.12.2026 06:15" },
+      "route:rd-0411": { state: "assigned", out: "assigned", by: "auto", cc: "Таиланд", created: "02.08.2026 04:11" },
+      "route:rd-m1": { exists: "0", state: "manual", src: "rd-0877", out: "assigned", by: "manual", cc: "Таиланд", created: "14.12.2026 12:00" }, "route:rd-m2": { exists: "0", state: "manual", src: "rd-0615", out: "assigned", by: "manual", cc: "Турция", created: "14.12.2026 12:00" },
       "conflict:1": { state: "open", kind: "dual" }, "conflict:2": { state: "open", kind: "dual" }, "conflict:3": { state: "open", kind: "identity" },
 
       /* ===== Переоткрытие (18): запросы и их карточки (id по странице 18, переименованы каноном) ===== */
-      "reopen:r-58486": { state: "review", tgt: "t1", title: "Переоткрытие · 58486", sub: "Обращение FB-2041" }, "reopen:r-30142": { state: "review", tgt: "t2", title: "Переоткрытие · HB-30324", sub: "Обращение FB-2038" }, "reopen:r-30144": { state: "review", tgt: "t3", title: "Переоткрытие · HB-30326", sub: "Обращение FB-2036" },
-      "reopen:r-rq-k2m91": { state: "review", tgt: "t4", title: "Переоткрытие · r-rq-k2m91", sub: "Обращение " }, "reopen:r-30119": { state: "approved", tgt: "t5", title: "Переоткрытие · HB-30327", sub: "Обращение FB-2019" }, "reopen:r-58487": { state: "partial", tgt: "t6", title: "Переоткрытие · 58487", sub: "Обращение FB-2012" },
-      "reopen:r-30133": { state: "approved", tgt: "t7", title: "Переоткрытие · HB-30328", sub: "Обращение FB-2004" }, "reopen:r-30127": { state: "rejected", tgt: "t8", title: "Переоткрытие · HB-30329", sub: "Обращение FB-1998" },
+      "reopen:r-58486": { atype: "request", sourcer: "Ирина Соколова", cause: "none", by: "none", created: "11.12.2026 16:20", state: "review", tgt: "t1", title: "Переоткрытие · 58486", sub: "Обращение FB-2041" }, "reopen:r-30142": { atype: "country", sourcer: "Марат Алиев", cause: "none", by: "none", created: "11.12.2026 11:05", state: "review", tgt: "t2", title: "Переоткрытие · HB-30324", sub: "Обращение FB-2038" }, "reopen:r-30144": { atype: "project", sourcer: "Ирина Соколова", cause: "none", by: "none", created: "10.12.2026 18:40", state: "review", tgt: "t3", title: "Переоткрытие · HB-30326", sub: "Обращение FB-2036" },
+      "reopen:r-rq-k2m91": { atype: "request", sourcer: "Ольга Ким", cause: "none", by: "none", created: "10.12.2026 09:12", state: "review", tgt: "t4", title: "Переоткрытие · r-rq-k2m91", sub: "Обращение " }, "reopen:r-30119": { atype: "country", sourcer: "Денис Орлов", cause: "Клиент снова готов", by: "Анна Петрова", created: "08.12.2026 14:30", state: "approved", tgt: "t5", title: "Переоткрытие · HB-30327", sub: "Обращение FB-2019" }, "reopen:r-58487": { atype: "request", sourcer: "Марат Алиев", cause: "Ошибка менеджера", by: "Илья Волков", created: "05.12.2026 12:00", state: "partial", tgt: "t6", title: "Переоткрытие · 58487", sub: "Обращение FB-2012" },
+      "reopen:r-30133": { atype: "project", sourcer: "Ирина Соколова", cause: "Ошибка менеджера", by: "Сергей Ким", created: "03.12.2026 10:15", state: "approved", tgt: "t7", title: "Переоткрытие · HB-30328", sub: "Обращение FB-2004" }, "reopen:r-30127": { atype: "country", sourcer: "Ольга Ким", cause: "Клиент снова готов", by: "Анна Петрова", created: "02.12.2026 17:50", state: "rejected", tgt: "t8", title: "Переоткрытие · HB-30329", sub: "Обращение FB-1998" },
       "req:58486": { kind: "request", status: "lost", chan: "b2b", client: "client:zaitsev", sourcer: "agent:usr_a1c9f2", po: "PO-10631", counted: "0", country: "3 закрытые страны", created: "08.12.2026 10:00" },
       "app:HB-30324": { kind: "country", status: "lost", chan: "b2b", partner: "partner:siam-estate", accept: "-", client: "client:ahmetova", sourcer: "agent:usr_b7e310", po: "PO-10633", country: "Таиланд, Пхукет", counted: "1" },
       "prj:30326": { kind: "project", status: "lost", chan: "b2b", partner: "partner:emirates-homes", accept: "-", client: "client:zaitsev", sourcer: "agent:usr_a1c9f2", po: "PO-10635", country: "Dubai Hills Estate, Park Ridge", counted: "1" },
@@ -469,13 +473,13 @@
       "prj:30328": { kind: "project", status: "new", chan: "b2b", partner: "-", sourcer: "agent:usr_a1c9f2", po: "PO-10470", country: "Marina Heights, 2BR", counted: "1" },
       "app:HB-30329": { kind: "country", status: "lost", chan: "b2b", partner: "-", sourcer: "agent:usr_c04d77", po: "PO-10466", country: "Испания, Марбелья", counted: "1" },
 
-      /* ===== Диалоги отложенного спроса (19) ===== */
-      "dconv:c1": { name: "Клиент А. Иванов", state: "waiting", exception: "1", owner: "Анна Петрова" },
-      "dconv:c2": { name: "Клиент Б. Петров", state: "postponed", exception: "0", owner: "Илья Волков" },
-      "dconv:c3": { name: "Имя не получено", state: "waiting", exception: "1", owner: "-" },
-      "dconv:c4": { name: "Клиент Г. Ахметова", state: "work", exception: "0", owner: "Мария Орлова" },
-      "dconv:c5": { name: "Клиент Д. Волков", state: "pause", exception: "0", owner: "Анна Петрова" },
-      "dconv:c6": { name: "Клиент Е. Мартынова", state: "closed", exception: "0", owner: "Мария Орлова" },
+      /* ===== Разговоры страницы 19 «Отложили покупку» (40 штук: c1-c6 нарисованы в разметке, c7-c40 строит код ниже) ===== */
+      "dconv:c1": { name: "Клиент А. Иванов", phone: "+971 50 000 00 31", status: "waiting", exception: "1", owner: "Анна Петрова", lead: "Чарли (AI-ассистент)", line: "WhatsApp, основная", ready: "R2", noans: "1", today: "1" },
+      "dconv:c2": { name: "Клиент Б. Петров", phone: "+66 80 000 00 32", status: "postponed", exception: "0", owner: "Илья Волков", lead: "Илья Волков", line: "WhatsApp, Таиланд", ready: "R3", noans: "0", today: "0" },
+      "dconv:c3": { name: "Имя не получено", phone: "-", status: "waiting", exception: "1", owner: "-", lead: "никто", line: "Линия не определена", ready: "Не оценена", noans: "1", today: "0" },
+      "dconv:c4": { name: "Клиент Г. Ахметова", phone: "+7 701 000 00 34", status: "work", exception: "0", owner: "Мария Соколова", lead: "Чарли (AI-ассистент)", line: "WhatsApp, основная", ready: "R1", noans: "0", today: "1" },
+      "dconv:c5": { name: "Клиент Д. Волков", phone: "+971 55 000 00 35", status: "pause", exception: "0", owner: "Анна Петрова", lead: "Анна Петрова", line: "WhatsApp, основная", ready: "R2", noans: "0", today: "0" },
+      "dconv:c6": { name: "Клиент Е. Мартынова", phone: "+34 600 000 000", status: "closed", exception: "0", owner: "Мария Соколова", lead: "никто", line: "WhatsApp, основная", ready: "R0", noans: "0", today: "0" },
       "pause:p1": { state: "due" }, "pause:p2": { state: "set" }, "pause:p3": { state: "set" },
       "req:58485": { kind: "request", status: "new", chan: "b2b", client: "client:morozov", counted: "0", country: "ОАЭ" }
     },
@@ -535,6 +539,31 @@
     if (sf) Object.keys(sf).forEach(function (k) { f[k] = sf[k]; });
   });
   ["rq_e1f44c", "rq_e1f44m"].forEach(function (k) { if (extra["req:" + k]) extra["req:" + k].title = "Request rq_e1f44"; });
+  /* Разговоры 19, c7-c40: распределение равно сводке страницы (состояния: ждёт 7, в работе 9, отложил 9, пауза 3, закрыт 11, передан 1; готовность R0 6, R1 11, R2 9, R3 4, R4 1, не оценена 9) */
+  (function () {
+    var st = [], ready = [], rep = function (arr, v, n) { for (var i = 0; i < n; i++) arr.push(v); };
+    rep(st, "waiting", 5); rep(st, "work", 8); rep(st, "postponed", 8); rep(st, "pause", 2); rep(st, "closed", 10); rep(st, "transferred", 1);
+    rep(ready, "R0", 5); rep(ready, "R1", 10); rep(ready, "R2", 7); rep(ready, "R3", 3); rep(ready, "R4", 1); rep(ready, "Не оценена", 8);
+    var sur = ["Громов", "Исаев", "Лаптев", "Макаров", "Никитин", "Овчинников", "Панов", "Рябов", "Савин", "Тихонов", "Ушаков", "Фомин", "Хохлов", "Цветков", "Чернов", "Шубин", "Щербаков", "Яковлев", "Абрамов", "Баранов", "Воронцов", "Гусев", "Дьяков", "Ермолов", "Зуев", "Игнатов", "Калинин", "Лукин", "Мельников", "Носов", "Осипов", "Попов", "Родин", "Сафонов"];
+    var ini = "АБВГДЕЖЗИКЛМНОПРСТУФ".split(""), pre = ["+971 50", "+7 701", "+90 500", "+34 600", "+66 80"];
+    var leads = ["Чарли (AI-ассистент)", "Анна Петрова", "Илья Волков", "Мария Соколова", "никто"], lines = ["WhatsApp, основная", "WhatsApp, Таиланд", "Линия не определена"];
+    var ctry = ["ОАЭ", "Таиланд", "Испания", "Турция"], asks = ["Апартаменты у моря до 400 тыс.", "Вилла для семьи, весной", "Инвестиция с арендой", "Квартира для переезда", "Нужны цены и планировки", "Ипотека или рассрочка", "Участок под строительство", "Дом рядом со школой"];
+    var due = ["сегодня", "14.12.2026", "16.12.2026", "18.12.2026", "22.12.2026", "10.01.2027", "15.02.2027"], what = ["Позвонить", "Написать", "Вернуться к разговору"];
+    var back = ["вчера", "2 дн. назад", "3 дн. назад", "5 дн. назад", "9 дн. назад", "14 дн. назад"];
+    var out = {}, todayLeft = 3;
+    for (var i = 0; i < 34; i++) {
+      var n = i + 7, sx = st[(i * 7) % 34], rx = ready[(i * 11) % 34], ld = leads[i % 5], tod = 0;
+      if (todayLeft && (sx === "waiting" || sx === "work")) { tod = 1; todayLeft--; }
+      var own = ld === "никто" ? "Ответственного нет" : "Ответственный: " + (ld.indexOf("Чарли") === 0 ? "Анна Петрова" : ld);
+      out["dconv:c" + n] = {
+        gen: "1", name: "Клиент " + ini[i % ini.length] + ". " + sur[i], title: "Клиент " + ini[i % ini.length] + ". " + sur[i], sub: "Разговор WhatsApp", pauseUntil: "-", pauseWhy: "-", phone: pre[i % 5] + " 000 00 " + (50 + i), ask: asks[i % 8], status: sx, exception: "0",
+        owner: ld === "никто" ? "-" : (ld.indexOf("Чарли") === 0 ? "Анна Петрова" : ld), lead: ld, ownerLine: own, line: i % 7 === 0 ? lines[2] : lines[i % 2], country: ctry[i % 4], countryLine: "Страна: " + ctry[i % 4],
+        ready: rx, noans: sx === "waiting" ? "1" : "0", today: String(tod), lastIn: "Клиент: " + back[i % 6], lastOut: "Мы: " + (sx === "waiting" ? "не писали" : back[(i + 2) % 6]),
+        msgs: "Сообщений " + (3 + (i * 5) % 14), nextDue: sx === "closed" || sx === "transferred" ? "Не назначен" : "Срок: " + due[i % 7], nextWhat: sx === "closed" || sx === "transferred" ? "" : what[i % 3]
+      };
+    }
+    HBLiveDefine({ seed: out });
+  })();
   /* разговоры 19: заголовок шторки, дата паузы и последний срок возврата (новые поля) */
   Object.keys(S).forEach(function (id) {
     if (id.indexOf("dconv:") !== 0) return;

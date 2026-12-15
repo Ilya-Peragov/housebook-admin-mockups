@@ -25,7 +25,7 @@
         source: { values: { wait: { label: "Из листа ожидания", tone: "info" } } },
         state: { values: {
           "new": { label: "Новая", tone: "muted" }, review: { label: "В разборе", tone: "muted" },
-          awaitAct: { label: "Ждёт активации", tone: "warn" }, rejected: { label: "Отказ", tone: "err" }
+          awaitAct: { label: "Ждёт активации", tone: "warn" }, done: { label: "Подключена", tone: "ok" }, rejected: { label: "Отказ", tone: "err" }
         } },
         step: { values: {
           untaken: { label: "не взята", tone: "warn" }, contact: { label: "Связаться", tone: "neutral" }, interview: { label: "Собеседование", tone: "neutral" },
@@ -61,18 +61,18 @@
 
       /* ===== 31: лист ожидания ===== */
       "wait:w0": { name: "Тимур Р.", state: "taken" }, "wait:w1": { name: "Ана М.", state: "taken" },
-      "wait:w4": { name: "Сомчай П.", state: "taken" }, "wait:w5": { name: "Ёлдаш А.", state: "taken" },
+      "wait:w6": { name: "Карим Л.", state: "pending" }, "wait:w4": { name: "Сомчай П.", state: "taken" }, "wait:w5": { name: "Ёлдаш А.", state: "taken" },
 
       /* ===== 32: заявки на подключение ===== */
       "appl:ra_8f3k21": { name: "Тимур Р.", company: "Skyline Realty FZ-LLC", source: "wait", state: "awaitAct", step: "untaken", taken: "0", proposal: "approve", phone: "+971 50 000 00 11", email: "timur.r@example.com" },
-      "appl:ra_2m9d77": { name: "Ана М.", company: "Costa Homes S.L.", state: "awaitAct", step: "docs", taken: "1", proposal: "approve", docs: "1", phone: "+34 600 000 012", email: "ana.m@example.com" },
+      "appl:ra_2m9d77": { name: "Ана М.", company: "Costa Homes S.L.", state: "done", step: "docs", taken: "1", proposal: "approve", docs: "1", phone: "+34 600 000 012", email: "ana.m@example.com" },
       "appl:ra_5t1c90": { name: "Сомчай П.", company: "Andaman Property Co.", source: "wait", state: "awaitAct", step: "contact", taken: "1", proposal: "approve", phone: "+66 80 000 0015", email: "somchai.p@example.com" },
       "appl:ra_7q4b18": { name: "Ёлдаш А.", company: "Bosphorus Invest", source: "wait", state: "awaitAct", step: "interview", taken: "1", proposal: "approve", phone: "+90 500 000 00 16", email: "yoldash.a@example.com" },
       "appl:ra_9w6e04": { name: "Клиент-партнёр Д.", state: "new", step: "untaken", taken: "0", proposal: "-", phone: "+7 701 000 00 19", email: "d.partner@example.com" },
-      "appl:ra_4k7m12": { name: "Карим Л.", company: "Marina Bay Realty", state: "new", step: "untaken", taken: "0", proposal: "-", phone: "+971 50 000 00 21", email: "karim.l@example.com" },
+      "appl:ra_4k7m12": { exists: "0", name: "Карим Л.", company: "Marina Bay Realty", state: "new", step: "untaken", taken: "0", proposal: "-", phone: "+971 50 000 00 21", email: "karim.l@example.com" },
       "appl:ra_6b2p48": { name: "Лукас Д.", company: "Sunline Estate S.L.", state: "review", step: "docs", taken: "1", proposal: "approve", docs: "1", phone: "+34 600 000 021", email: "lukas.d@example.com" },
       "appl:ra_8c5t63": { name: "Зарина К.", company: "Almaty Home Group", state: "review", step: "contact", taken: "1", proposal: "reject", phone: "+7 700 000 00 23", email: "zarina.k@example.com" },
-      "appl:ra_3n8x55": { name: "Лейла Х.", state: "awaitAct" }, "appl:ra_6p2y19": { name: "Марко Д.", state: "awaitAct" },
+      "appl:ap_41d7a8": { name: "Мария К.", company: "Maria K. Realty", state: "awaitAct", step: "decide", taken: "1", proposal: "approve", docs: "1", phone: "+971 50 000 00 17", email: "maria.k@example.com" },
       "appl:ra_1a4z62": { name: "Рустам Б.", state: "rejected" }, "appl:ra_4d7h30": { name: "Нино К.", state: "rejected" },
 
       /* ===== 33: досье допуска (puser-кандидаты) ===== */
@@ -87,11 +87,11 @@
       "puser:adm-r6": { appId: "ap_6f02d9", decidedAt: "21.11.2026 14:05", uid: "u_8b61e4", regCountry: "KZ", regNo: "BIN 180340012345", site: "https://nurlan-estate.example", name: "Нурлан С.", email: "nurlan.s@example.com", phone: "+7 700 000 00 18", countries: "Казахстан", brands: "Nurlan Estate", org: "Nurlan Estate", kind: "partner", access: "open", idok: "1", docs: "1", training: "1", listed: "1", receives: "1", stepsLeft: "0", leftA: "", leftB: "", basis: "ok", decision: "cleared", place: "T2, основной", langs: "русский, английский" },
 
       /* ===== 34: условия по странам ===== */
-      "terms:tr": { crm: "0", signed: "2025-03-01", until: "2026-02-28", note: "", searchNote: "", country: "Турция", contract: "terminated", royalty: "8%", marketing: "не назначено", crmLabel: "учётки CRM: 0", search: "yes", editNote: "Правка 05.12, u-4f21", created: "1" },
-      "terms:th": { crm: "3", signed: "2026-01-01", until: "2026-12-31", note: "", searchNote: "Сначала согласовать с владельцем", country: "Таиланд", contract: "resign", royalty: "9% или 2000$", marketing: "1500$", crmLabel: "учётки CRM: 3", search: "careful", editNote: "Правка 28.11, u-2c90", created: "1" },
-      "terms:ae": { crm: "5", signed: "2025-06-15", until: "2027-06-14", note: "", searchNote: "", country: "ОАЭ", contract: "signed", royalty: "10%", marketing: "3000$", crmLabel: "учётки CRM: 5", search: "yes", editNote: "Правка 20.11, u-4f21", created: "1" },
-      "terms:es": { crm: "2", signed: "2026-09-01", until: "2027-08-31", note: "", searchNote: "", country: "Испания", contract: "sent", royalty: "7%", marketing: "1000$", crmLabel: "учётки CRM: 2", search: "no", editNote: "Завёл прогон", created: "1" },
-      "terms:pa": { crm: "1", signed: "2025-10-14", until: "2026-10-13", note: "", searchNote: "", country: "Панама", contract: "signed", royalty: "6%", marketing: "не назначено", crmLabel: "учётки CRM: 1", search: "banned", editNote: "Правка 14.10, u-2c90", created: "1" },
+      "terms:tr": { crm: "0", signed: "2025-03-01", until: "2026-02-28", note: "", searchNote: "", country: "Турция", contract: "terminated", royalty: "8%", marketing: "не назначено", crmLabel: "аккаунты CRM: 0", search: "yes", editNote: "Правка 05.12, Анна Петрова", created: "1" },
+      "terms:th": { crm: "3", signed: "2026-01-01", until: "2026-12-31", note: "", searchNote: "Сначала согласовать с владельцем", country: "Таиланд", contract: "resign", royalty: "9% или 2000$", marketing: "1500$", crmLabel: "аккаунты CRM: 3", search: "careful", editNote: "Правка 28.11, Илья Волков", created: "1" },
+      "terms:ae": { crm: "5", signed: "2025-06-15", until: "2027-06-14", note: "", searchNote: "", country: "ОАЭ", contract: "signed", royalty: "10%", marketing: "3000$", crmLabel: "аккаунты CRM: 5", search: "yes", editNote: "Правка 20.11, Анна Петрова", created: "1" },
+      "terms:es": { crm: "2", signed: "2026-09-01", until: "2027-08-31", note: "", searchNote: "", country: "Испания", contract: "sent", royalty: "7%", marketing: "1000$", crmLabel: "аккаунты CRM: 2", search: "no", editNote: "Заведено автоматически", created: "1" },
+      "terms:pa": { crm: "1", signed: "2025-10-14", until: "2026-10-13", note: "", searchNote: "", country: "Панама", contract: "signed", royalty: "6%", marketing: "не назначено", crmLabel: "аккаунты CRM: 1", search: "banned", editNote: "Правка 14.10, Илья Волков", created: "1" },
       "terms:cy": { country: "Кипр", created: "0" }, "terms:me": { country: "Черногория", created: "0" }, "terms:gr": { country: "Греция", created: "0" },
 
       /* ===== 35: правила страны (Таиланд) ===== */

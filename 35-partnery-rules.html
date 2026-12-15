@@ -11,7 +11,7 @@
 <p class="note">Правка поля сразу меняет правила страны. <hb-info-tip text="Номер версии растёт, прежняя версия уходит в архив, изменение записывается в журнал внизу карточки. Деньги здесь только показываются."></hb-info-tip></p>
 
 <hb-kpi-grid cols="4">
-  <hb-kpi label="Страны открыты" value="4 из 6" note="Кипр, Черногория ждут" ring="67" tip="Запущены ОАЭ, Таиланд, Испания и Турция." data-roles="admin rpo"></hb-kpi>
+  <hb-kpi label="Страны открыты" value="4 из 8" note="ещё 4 страны ждут" ring="50" tip="Запущены ОАЭ, Таиланд, Испания и Турция. Кипр, Черногория, Греция и Панама ждут локального партнёра." data-roles="admin rpo"></hb-kpi>
   <hb-kpi label="Версия правил" value="14" note="Таиланд, от 05.12.2026" data-cnt="rules.version=15"></hb-kpi>
   <hb-kpi label="Не решено" value="2" tone="warn" note="значения Таиланда без решения" data-cnt="rl.decided=0"></hb-kpi>
   <hb-kpi label="Правок" value="2" note="в журнале Таиланда" data-cnt="rl.done=1"></hb-kpi>
@@ -26,6 +26,8 @@
       <hb-option note="версия 3 · 14.10">Турция</hb-option>
       <hb-option note="версия 1">Кипр</hb-option>
       <hb-option note="версия 1">Черногория</hb-option>
+      <hb-option note="правил ещё нет">Греция</hb-option>
+      <hb-option note="правил ещё нет">Панама</hb-option>
     </hb-radio-group>
   </hb-panel>
 
@@ -80,7 +82,7 @@
     </hb-panel>
 
     <div class="ov-grid ov-grid--even">
-    <hb-panel title="Деньги и юрлица" tip="Только просмотр. Эти правила правит программист по решению владельца, на экране кнопок правки нет.">
+    <hb-panel title="Деньги и юрлица" tip="Только просмотр. Эти правила меняются по запросу владельца через команду разработки, кнопок правки на экране нет.">
       <hb-col-table id="rules-money" label="Деньги и юрлица" min-width="320px">
         <hb-col key="rule" label="Правило" primary width="minmax(176px, 1fr)"></hb-col>
         <hb-col key="value" label="Значение" nosort width="minmax(150px, 1.2fr)"></hb-col>
@@ -114,14 +116,14 @@
         </hb-row>
         <hb-row key="u2" data-ent="rl:u2">
           <hb-cell><span class="hbct__l1">Ставка налога</span><span class="hbct__l2">1 значение</span></hb-cell>
-          <hb-cell><span class="hbct__l1">Налог при выплате</span><span class="hbct__l2">доля сделки партнёра</span></hb-cell>
-          <hb-cell><span class="hbct__l1">программист</span><span class="hbct__l2">по решению владельца</span></hb-cell>
-          <hb-cell><span class="note">не правится</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Налог при выплате</span><span class="hbct__l2">доля комиссии партнёра</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Команда разработки</span><span class="hbct__l2">по запросу владельца</span></hb-cell>
+          <hb-cell><span class="note">правки нет</span></hb-cell>
         </hb-row>
       </hb-col-table>
     </hb-panel>
 
-    <hb-panel title="Журнал правок этой сессии" data-live-only><hb-day-timeline label="Журнал правок" data-events="rules:th"></hb-day-timeline></hb-panel>
+    <hb-panel title="Журнал правок" data-live-only><hb-day-timeline label="Журнал правок" data-events="rules:th"></hb-day-timeline></hb-panel>
 
     <hb-panel title="Журнал изменений">
       <hb-col-table id="rules-journal" label="Журнал изменений" sortable min-width="1000px">
@@ -140,7 +142,7 @@
           <hb-cell><span class="hbct__l1" data-f="$.lastWhy" data-f-as="text">-</span></hb-cell>
         </hb-row>
         <hb-row key="j14">
-          <hb-cell sort="14"><span class="hbct__l1">05.12.2026 11:20</span><span class="hbct__l2">u-4f21</span></hb-cell>
+          <hb-cell sort="14"><span class="hbct__l1">05.12.2026 11:20</span><span class="hbct__l2">Анна Петрова</span></hb-cell>
           <hb-cell><span class="hbct__l1">13 → 14</span></hb-cell>
           <hb-cell><span class="hbct__l1">Рабочие часы</span></hb-cell>
           <hb-cell><span class="hbct__l1">09:00-18:00</span><span class="hbct__l2">Asia/Bangkok</span></hb-cell>
@@ -148,7 +150,7 @@
           <hb-cell><span class="hbct__l1">Новый график партнёра</span></hb-cell>
         </hb-row>
         <hb-row key="j13">
-          <hb-cell sort="13"><span class="hbct__l1">28.11.2026 16:02</span><span class="hbct__l2">u-2c90</span></hb-cell>
+          <hb-cell sort="13"><span class="hbct__l1">28.11.2026 16:02</span><span class="hbct__l2">Илья Волков</span></hb-cell>
           <hb-cell><span class="hbct__l1">12 → 13</span></hb-cell>
           <hb-cell><span class="hbct__l1">Языки</span></hb-cell>
           <hb-cell><span class="hbct__l1">не решено</span></hb-cell>
@@ -185,12 +187,12 @@
 
 <hb-modal id="rule-sla" title="Сроки ответа: Таиланд" size="w" stack data-roles="admin rpo">
   <p class="note">Сроки действуют для заявок после сохранения.</p>
-  <hb-col-table id="sla-edit" label="Сроки по типам заявок" min-width="760px">
+  <hb-col-table id="sla-edit" label="Сроки по типам заявок" min-width="680px">
     <hb-col key="cls" label="Тип заявки" primary nosort width="minmax(140px, 1fr)"></hb-col>
-    <hb-col key="a" label="Принять, мин" nosort width="140px"></hb-col>
-    <hb-col key="b" label="Ответить, мин" nosort width="140px"></hb-col>
-    <hb-col key="c" label="Напомнить, мин" nosort width="140px"></hb-col>
-    <hb-col key="d" label="Передать, мин" nosort width="140px"></hb-col>
+    <hb-col key="a" label="Принять, мин" nosort width="120px"></hb-col>
+    <hb-col key="b" label="Ответить, мин" nosort width="120px"></hb-col>
+    <hb-col key="c" label="Напомнить, мин" nosort width="120px"></hb-col>
+    <hb-col key="d" label="Передать, мин" nosort width="120px"></hb-col>
     <hb-row key="s1"><hb-cell><span class="hbct__l1">Запрос</span></hb-cell><hb-cell><hb-number-field id="sla-a1" label="Принять, мин" value="15" data-f="$.a1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-b1" label="Ответить, мин" value="30" data-f="$.b1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-c1" label="Напомнить, мин" value="20" data-f="$.c1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-d1" label="Передать, мин" value="60" data-f="$.d1" small></hb-number-field></hb-cell></hb-row>
     <hb-row key="s2"><hb-cell><span class="hbct__l1">Подбор страны</span></hb-cell><hb-cell><hb-number-field id="sla-a2" label="Принять, мин" value="30" data-f="$.a2" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-b2" label="Ответить, мин" value="60" data-f="$.b2" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-c2" label="Напомнить, мин" value="45" data-f="$.c2" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-d2" label="Передать, мин" value="120" data-f="$.d2" small></hb-number-field></hb-cell></hb-row>
   </hb-col-table>
@@ -233,7 +235,7 @@
   <hb-loading shape="table" rows="4" label="Загружаем правила стран"></hb-loading>
   <hb-notice tone="err" icon="circle-alert" title="Список не загружен">Это не значит, что правил нет.</hb-notice>
   <hb-notice tone="err" icon="circle-alert" title="Нет доступа">Раздел открыт админам и РПО.</hb-notice>
-  <hb-empty kind="genuine" icon="inbox" title="Правил стран ещё нет"><span>Пакеты правил заводит служебный прогон.</span></hb-empty>
+  <hb-empty kind="genuine" icon="inbox" title="Правил стран ещё нет"><span>Пакеты правил заводит служебная загрузка.</span></hb-empty>
   <hb-notice tone="ok" icon="check" title="Правило сохранено">Таиланд: версия 15, запись в журнале.</hb-notice>
   <hb-notice tone="warn" icon="triangle-alert" title="Версия устарела">Список обновлён, повторите правку. <hb-info-tip text="Правила страны изменил другой человек, пока было открыто окно."></hb-info-tip></hb-notice>
   <hb-notice tone="err" icon="circle-alert" title="Правило не сохранено">Конец дня раньше начала.</hb-notice>

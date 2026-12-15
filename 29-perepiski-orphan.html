@@ -9,9 +9,9 @@
 
 <div class="row--gap" data-roles="admin rpo mpo mi">
   <hb-seg label="Какие переписки показывать">
-    <hb-option selected data-cnt="orph.bound=0">Все (4)</hb-option>
-    <hb-option data-cnt="orph.bound=0 & orph.channel=partner">Партнёрский (2)</hb-option>
-    <hb-option data-cnt="orph.bound=0 & orph.channel=rest">Остальные (2)</hb-option>
+    <hb-option selected data-act="ui:orph.view=all" data-cnt="orph.bound=0">Все (4)</hb-option>
+    <hb-option data-act="ui:orph.view=partner" data-cnt="orph.bound=0 & orph.channel=partner">Партнёрский (2)</hb-option>
+    <hb-option data-act="ui:orph.view=rest" data-cnt="orph.bound=0 & orph.channel=rest">Остальные (2)</hb-option>
   </hb-seg>
   <button type="button" class="btn" data-act="toast:Список переписок обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Обновить</button>
 </div>
@@ -20,7 +20,7 @@
 
 <hb-notice tone="ok" icon="check" title="Переписка отнесена" data-roles="admin rpo mpo mi" data-show-if="ornote:last.done=1"><span data-f="ornote:last.target" data-f-as="text">HB-30141, Клиент А.</span>: переписка в ленте исполнителя. <hb-info-tip text="Решение записано с Вашим именем и причиной."></hb-info-tip></hb-notice>
 
-<hb-panel title="Партнёрский канал" data-roles="admin rpo mpo mi">
+<hb-panel title="Партнёрский канал" data-roles="admin rpo mpo mi" data-hide-if="ui:orph.view=rest">
 <hb-col-table id="orph-partner" sortable label="Партнёрский канал" min-width="960px">
   <hb-col key="sess" label="Переписка" primary width="minmax(200px, 1.2fr)"></hb-col>
   <hb-col key="basis" label="Основание" width="minmax(200px, 1.2fr)"></hb-col>
@@ -47,7 +47,7 @@
 </hb-col-table>
 </hb-panel>
 
-<hb-panel title="Остальные переписки" data-roles="admin rpo mpo mi">
+<hb-panel title="Остальные переписки" data-roles="admin rpo mpo mi" data-hide-if="ui:orph.view=partner">
 <hb-col-table id="orph-rest" sortable label="Остальные переписки" min-width="960px">
   <hb-col key="sess" label="Переписка" primary width="minmax(200px, 1.2fr)"></hb-col>
   <hb-col key="basis" label="Основание" width="minmax(200px, 1.2fr)"></hb-col>
@@ -77,12 +77,12 @@
 </hb-col-table>
 </hb-panel>
 
-<hb-list-foot from="1" to="4" total="4" page="1" pages="1" page-size="20" data-roles="admin rpo mpo mi" data-cnt="orph.bound=0"></hb-list-foot>
+<hb-list-foot data-foot-auto="orph-partner,orph-rest" from="1" to="4" total="4" page="1" pages="1" page-size="20" data-roles="admin rpo mpo mi"></hb-list-foot>
 
 <hb-drawer id="orph-conv-drawer" title="Переписка OL-5120" eyebrow="Разбор переписки" width="620" data-roles="admin rpo mpo mi" data-f-title="$.title">
   <div class="stack">
     <div data-mock-only>
-    <hb-card-head eyebrow="Открытая линия" title="Переписка OL-5120">
+    <hb-card-head bare>
       <hb-badge slot="badges" tone="err">никому не видна</hb-badge>
       <hb-fact label="Основание">Клиент не определён</hb-fact>
       <hb-fact label="Ждёт с">8 дек, 09:10</hb-fact>
@@ -92,7 +92,7 @@
       <hb-fact label="Сейчас у клиента">нет</hb-fact>
     </hb-card-head>
     </div>
-    <hb-card-head data-live-only eyebrow="Разбор переписки" title="Переписка без хозяина">
+    <hb-card-head data-live-only bare>
       <hb-badge slot="badges" tone="err" data-f="$.bound">Без хозяина</hb-badge>
       <hb-fact label="Переписка"><span data-f="$.code" data-f-as="text">OL-5120</span></hb-fact>
       <hb-fact label="Основание"><span data-f="$.basis" data-f-as="text">Клиент не определён</span></hb-fact>
@@ -133,7 +133,7 @@
 
 <hb-drawer id="orph-partner-drawer" title="Переписка WA-7731" eyebrow="Партнёрский канал" width="560" data-roles="admin rpo mpo mi">
   <div class="stack">
-    <hb-card-head eyebrow="Партнёрский канал" title="Переписка WA-7731">
+    <hb-card-head bare>
       <hb-badge slot="badges" tone="info">Партнёрский канал</hb-badge>
       <hb-badge slot="badges" tone="err">никому не видна</hb-badge>
       <hb-fact label="Основание">Клиент не определён</hb-fact>

@@ -6,16 +6,9 @@
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap" data-roles="admin rpo mpo mi">
-  <hb-select aria-label="Период" placeholder="Всё время">
-    <hb-option>Неделя</hb-option><hb-option>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option selected>Всё время</hb-option><hb-option>Свои даты</hb-option>
-  </hb-select>
-  <hb-date-range label="Период" preset="custom" from="2026-07-01" to="2026-12-12" compact></hb-date-range>
-  <hb-select aria-label="Страна" placeholder="Все страны">
-    <hb-option selected>Все страны</hb-option><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option>
-  </hb-select>
   <button type="button" class="btn" data-roles="admin rpo mpo mi" data-act="toast:Журнал обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
   <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
-  <hb-info-tip text="Период и страна действуют на журнал решений и его сводку. Конфликты и правила очереди показывают состояние на сегодня."></hb-info-tip>
+  <hb-info-tip text="Период, страна, исход и вмешательство отбирают записи журнала решений ниже. Конфликты и правила очереди показывают состояние на сегодня."></hb-info-tip>
 </div>
 
 <p class="note" data-roles="admin rpo mpo mi">Одна запись - одно решение по заявке страны. <hb-info-tip text="Каждая запись относится к одной заявке Подбор страны: у каждой страны клиента своё решение распределения. Записи не правятся: если клиента передали другому, появляется новая запись со ссылкой на прежнюю."></hb-info-tip> Рядом:
@@ -63,9 +56,11 @@
   </div>
 </hb-panel>
 <hb-list-screen label="Журнал распределения">
-  <hb-list-filter-bar slot="filters" search="HB, co_ или партнёр" for="ro-list" label="Фильтры журнала">
-    <hb-filter label="Исход" all="Все исходы"><hb-option>Клиент назначен</hb-option><hb-option>Никто не подошёл</hb-option><hb-option>Нет партнёров</hb-option><hb-option>Двое наравне</hb-option><hb-option>Не принял за срок</hb-option><hb-option>Отказался</hb-option></hb-filter>
-    <hb-filter label="Вмешательство" all="Любые"><hb-option>Вручную</hb-option><hb-option>Автоматически</hb-option></hb-filter>
+  <hb-list-filter-bar slot="filters" search="Номер HB или партнёр" for="ro-list" label="Фильтры журнала">
+    <hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
+    <hb-filter data-l-field="cc" label="Страна" all="Все страны"><hb-option value="ОАЭ">ОАЭ</hb-option><hb-option value="Таиланд">Таиланд</hb-option><hb-option value="Испания">Испания</hb-option><hb-option value="Турция">Турция</hb-option></hb-filter>
+    <hb-filter data-l-field="out" label="Исход" all="Все исходы"><hb-option value="assigned">Клиент назначен</hb-option><hb-option value="nobody">Никто не подошёл</hb-option><hb-option value="nocover">Нет партнёров</hb-option><hb-option value="tie">Двое наравне</hb-option><hb-option value="timeout">Не принял за срок</hb-option><hb-option value="declined">Отказался</hb-option></hb-filter>
+    <hb-filter data-l-field="by" label="Вмешательство" all="Любые"><hb-option value="manual">Вручную</hb-option><hb-option value="auto">Автоматически</hb-option></hb-filter>
   </hb-list-filter-bar>
   <hb-view key="list" label="Список" icon="list" selected>
     <hb-col-table id="ro-list" label="Решения распределения" sortable min-width="980px">
@@ -76,49 +71,49 @@
       <hb-col key="sla" label="Откуда клиент" width="minmax(170px, 1fr)"></hb-col>
 <hb-row data-ent="route:rd-0877" key="rd-0877" open="dec-2">
   <hb-cell sort="nobody"><hb-badge data-f="$.state" tone="overdue">никто не подошёл</hb-badge></hb-cell>
-  <hb-cell sort="HB-30139"><span class="hbct__l1">HB-30139</span><span class="hbct__l2">Подбор страны co_41d0aa</span></hb-cell>
+  <hb-cell sort="HB-30139"><span class="hbct__l1">HB-30139</span><span class="hbct__l2">Подбор страны</span></hb-cell>
   <hb-cell><span class="hbct__l1">Таиланд</span></hb-cell>
   <hb-cell sort="2026-12-12 08:07"><span class="hbct__l1">12.12.2026 08:07</span></hb-cell>
   <hb-cell><span class="hbct__l1">Передача агента</span></hb-cell>
 </hb-row>
 <hb-row data-ent="route:rd-1544" key="rd-1544" open="dec-6">
   <hb-cell sort="timeout"><hb-badge data-f="$.state" tone="overdue">не принял за срок</hb-badge><span class="hbct__l2">Ахмед Рашид, не принял за 15 минут, переназначено на Palm Real Estate</span></hb-cell>
-  <hb-cell sort="HB-30169"><span class="hbct__l1">HB-30169</span><span class="hbct__l2">Подбор страны co_5d19b2</span></hb-cell>
+  <hb-cell sort="HB-30169"><span class="hbct__l1">HB-30169</span><span class="hbct__l2">Подбор страны</span></hb-cell>
   <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
   <hb-cell sort="2026-12-11 17:20"><span class="hbct__l1">11.12.2026 17:20</span></hb-cell>
   <hb-cell><span class="hbct__l1">Реклама, быстрый ответ</span></hb-cell>
 </hb-row>
 <hb-row data-ent="route:rd-1502" key="rd-1502" open="dec-3">
   <hb-cell sort="assigned2"><hb-badge data-f="$.state" tone="won">клиент назначен</hb-badge><span class="hbct__l2">Costa Sol Partners, вручную</span></hb-cell>
-  <hb-cell sort="HB-30122"><span class="hbct__l1">HB-30122</span><span class="hbct__l2">Подбор страны co_0e55d4</span></hb-cell>
+  <hb-cell sort="HB-30122"><span class="hbct__l1">HB-30122</span><span class="hbct__l2">Подбор страны</span></hb-cell>
   <hb-cell><span class="hbct__l1">Испания</span></hb-cell>
   <hb-cell sort="2026-12-11 15:02"><span class="hbct__l1">11.12.2026 15:02</span></hb-cell>
   <hb-cell><span class="hbct__l1">Сайт, форма</span></hb-cell>
 </hb-row>
 <hb-row data-ent="route:rd-1488" key="rd-1488" open="dec-7">
   <hb-cell sort="declined"><hb-badge data-f="$.state" tone="refused">отказался</hb-badge><span class="hbct__l2">Ахмед Рашид, причина «Отказ», дальше Gulf Key Realty</span></hb-cell>
-  <hb-cell sort="HB-30127"><span class="hbct__l1">HB-30127</span><span class="hbct__l2">Подбор страны co_88a0f4</span></hb-cell>
+  <hb-cell sort="HB-30127"><span class="hbct__l1">HB-30127</span><span class="hbct__l2">Подбор страны</span></hb-cell>
   <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
   <hb-cell sort="2026-12-10 12:08"><span class="hbct__l1">10.12.2026 12:08</span></hb-cell>
   <hb-cell><span class="hbct__l1">Передача агента</span></hb-cell>
 </hb-row>
 <hb-row data-ent="route:rd-0912" key="rd-0912" open="dec-1">
   <hb-cell sort="assigned"><hb-badge data-f="$.state" tone="won">клиент назначен</hb-badge><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
-  <hb-cell sort="HB-30141"><span class="hbct__l1">HB-30141</span><span class="hbct__l2">Подбор страны co_8f3a21</span></hb-cell>
+  <hb-cell sort="HB-30141"><span class="hbct__l1">HB-30141</span><span class="hbct__l2">Подбор страны</span></hb-cell>
   <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
   <hb-cell sort="2026-12-10 09:12"><span class="hbct__l1">10.12.2026 09:12</span></hb-cell>
   <hb-cell><span class="hbct__l1">Реклама, быстрый ответ</span></hb-cell>
 </hb-row>
 <hb-row data-ent="route:rd-0615" key="rd-0615" open="dec-4">
   <hb-cell sort="nocover"><hb-badge data-f="$.state" tone="overdue">нет партнёров</hb-badge></hb-cell>
-  <hb-cell sort="HB-30108"><span class="hbct__l1">HB-30108</span><span class="hbct__l2">Подбор страны co_b18e03</span></hb-cell>
+  <hb-cell sort="HB-30108"><span class="hbct__l1">HB-30108</span><span class="hbct__l2">Подбор страны</span></hb-cell>
   <hb-cell><span class="hbct__l1">Турция</span></hb-cell>
   <hb-cell sort="2026-12-10 06:15"><span class="hbct__l1">10.12.2026 06:15</span></hb-cell>
   <hb-cell><span class="hbct__l1">Холодная база</span></hb-cell>
 </hb-row>
 <hb-row data-ent="route:rd-0411" key="rd-0411" open="dec-5">
   <hb-cell sort="assigned3"><hb-badge data-f="$.state" tone="won">клиент назначен</hb-badge><span class="hbct__l2">Siam Estate Co.</span></hb-cell>
-  <hb-cell sort="HB-29004"><span class="hbct__l1">HB-29004</span><span class="hbct__l2">Подбор страны co_93a7c1</span></hb-cell>
+  <hb-cell sort="HB-29004"><span class="hbct__l1">HB-29004</span><span class="hbct__l2">Подбор страны</span></hb-cell>
   <hb-cell><span class="hbct__l1">Таиланд</span></hb-cell>
   <hb-cell sort="2026-08-02 04:11"><span class="hbct__l1">02.08.2026 04:11</span></hb-cell>
   <hb-cell><span class="hbct__l1">Реклама, быстрый ответ</span></hb-cell>
@@ -128,7 +123,7 @@
 <hb-row data-live-only data-ent="route:rd-m2" open="dec-m"><hb-cell><hb-badge data-f="$.state" tone="won">назначено вручную</hb-badge></hb-cell><hb-cell><span class="hbct__l1">HB-30108</span><span class="hbct__l2">Подбор страны</span></hb-cell><hb-cell><span class="hbct__l1">Турция</span></hb-cell><hb-cell><span class="hbct__l1">12.12.2026 сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Назначил сотрудник</span></hb-cell></hb-row>
 </hb-col-table>
   </hb-view>
-  <hb-list-foot slot="foot" cursor text="Показано 7 из 55" page="1" page-size="50"></hb-list-foot>
+  <hb-list-foot slot="foot" cursor text="Показано 7 из 7" page="1" page-size="50" data-foot-auto="ro-list"></hb-list-foot>
 </hb-list-screen>
 </div>
 

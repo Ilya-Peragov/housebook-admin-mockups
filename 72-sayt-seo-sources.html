@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Сайт · SEO · Источники - макет</title>
+<title>Сайт · SEO · Источники</title>
 <link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="sayt" data-tab="seo-sources" data-page-roles="admin rk mk rm mar smm mi">
 <div id="sprite"></div>
@@ -9,7 +9,7 @@
 
 <hb-kpi-grid cols="4">
   <hb-kpi label="Источников" value="7" note="без архивных" data-cnt="ssrc.status=active,paused"></hb-kpi>
-  <hb-kpi label="Активных" value="6" note="из 7, один на паузе" ring="86" data-cnt="ssrc.status=active"></hb-kpi>
+  <hb-kpi label="Активных" value="6" note="работают по расписанию" ring="86" data-cnt="ssrc.status=active"></hb-kpi>
   <hb-kpi label="Опубликовано" value="1 618" note="всего по всем источникам" data-cnt-sum="ssrc.pub"></hb-kpi>
   <hb-kpi label="Диспетчер" value="15 мин" note="интервал запуска"></hb-kpi>
 </hb-kpi-grid>
@@ -50,7 +50,7 @@
 </div>
 
 <hb-panel title="Источники материалов" tip="Сортировка по дате создания, старые сверху. Режим: «Сразу», «Каждые N ч» или cron-строка в UTC. Источник на паузе диспетчер не запускает.">
-  <button slot="actions" type="button" class="btn" data-roles="admin rk mk rm mar smm mi" data-act="toast:Список источников обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: источники"><hb-item icon="refresh" data-roles="admin rk mk rm mar smm mi" data-act="toast:Список источников обновлён">Обновить</hb-item></hb-menu>
   <button slot="actions" type="button" class="btn btn--acc" data-open="m-new" data-roles="admin rk mk rm mar mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить источник</button>
 <hb-col-table id="seo-sources-list" label="Источники материалов" sortable min-width="1120px">
   <hb-col key="name" label="Название" primary width="minmax(200px, 1.4fr)"></hb-col>
@@ -221,21 +221,28 @@
 </div>
 
 <hb-modal id="m-new" title="Новый источник" size="xl" stack data-roles="admin rk mk rm mar mi" data-act="need:#n-name; ssrc:new.name=#n-name; ssrc:new.type=#n-type; ssrc:new.ref=#n-ref; ssrc:new.mode=Каждые {#n-int} ч; ssrc:new.status=active; ssrc:new.pub=0; ssrc:new.last=-; ssrc:new.exists=1; log:page:sayt-seo-sources|status|plus|in|Источник добавлен|{#n-name}; toast:Источник добавлен: {#n-name}">
-  <hb-chips id="n-type" label="Тип источника"><hb-option selected>YouTube</hb-option><hb-option>Telegram-канал</hb-option><hb-option>Кластер ключей</hb-option><hb-option>Новости</hb-option><hb-option>Exa-кластер</hb-option><hb-option>Банк тем</hb-option></hb-chips>
+  <hb-chips id="n-type" label="Тип источника" data-act-change="scfg:srcform.type=@value"><hb-option selected>YouTube</hb-option><hb-option>Telegram-канал</hb-option><hb-option>Кластер ключей</hb-option><hb-option>Новости</hb-option><hb-option>Exa-кластер</hb-option><hb-option>Банк тем</hb-option></hb-chips>
   <hb-text-field id="n-name" label="Название" required></hb-text-field>
+  <div data-show-if="scfg:srcform.type=YouTube">
   <hb-sec-head title="YouTube" tip="Поля меняются по выбранному типу источника. Показан набор для типа YouTube."></hb-sec-head>
   <div class="hb-grid hb-grid--2">
     <hb-text-field id="n-ref" label="Канал YouTube" placeholder="@имя" hint="Знак @ добавится сам" required></hb-text-field>
     <hb-text-field label="Начать с видео" hint="Ссылка или идентификатор, необязательно"></hb-text-field>
     <hb-number-field label="Длительность от" unit="с" value="120" hint="Короткие пропускаются"></hb-number-field>
   </div>
+  </div>
+  <div data-show-if="scfg:srcform.type=Telegram-канал">
   <hb-sec-head title="Telegram-канал" tip="Показывается только при выбранном типе Telegram-канал."></hb-sec-head>
   <hb-text-field label="Канал Telegram" placeholder="имя_канала" hint="Знак @ убирается"></hb-text-field>
+  </div>
+  <div data-show-if="scfg:srcform.type=Кластер ключей">
   <hb-sec-head title="Кластер ключей" tip="Показывается только при выбранном типе Кластер ключей."></hb-sec-head>
   <div class="hb-grid hb-grid--2">
     <hb-text-field label="Код набора" required></hb-text-field>
     <hb-textarea label="Ключевые слова" rows="3" hint="По одному в строке"></hb-textarea>
   </div>
+  </div>
+  <div data-show-if="scfg:srcform.type=Новости">
   <hb-sec-head title="Новости" tip="Режим публикации ставится сам: по расписанию, cron 0 5,9,13,17 * * * (4 прогона в день)."></hb-sec-head>
   <div class="hb-grid hb-grid--2">
     <hb-number-field label="Статей за прогон" value="3"></hb-number-field>
@@ -243,6 +250,8 @@
     <hb-select label="Регион"><hb-option selected>Пхукет</hb-option><hb-option>Таиланд</hb-option><hb-option>Юго-Восточная Азия</hb-option></hb-select>
     <hb-text-field label="Только сайты" hint="Через запятую, пусто - все"></hb-text-field>
   </div>
+  </div>
+  <div data-show-if="scfg:srcform.type=Exa-кластер">
   <hb-sec-head title="Exa-кластер" tip="Выбор подтемы подставляет готовые запросы, название и cron."></hb-sec-head>
   <div class="hb-grid hb-grid--2">
     <hb-select label="Подтема"><hb-option selected>A: зацепка из новостей про Пхукет</hb-option><hb-option>B: интересное об Азии</hb-option><hb-option>C: AI в недвижимости и приглашение на курс</hb-option></hb-select>
@@ -250,7 +259,10 @@
     <hb-textarea label="Запросы Exa" rows="3" hint="По одному в строке"></hb-textarea>
     <hb-link-field label="Ссылка на курс" hint="Только подтема C, в конце статьи"></hb-link-field>
   </div>
+  </div>
+  <div data-show-if="scfg:srcform.type=Банк тем">
   <hb-sec-head title="Банк тем" tip="Настроек нет. Режим ставится сам: cron 0 20 * * * (20:00 UTC, после страновых источников), имя подставляется «Банк тем контент-стратегии»."></hb-sec-head>
+  </div>
   <hb-sec-head title="Публикация"></hb-sec-head>
   <div class="hb-grid hb-grid--2">
     <hb-seg label="Режим"><hb-option selected>Раз в N часов</hb-option><hb-option>Сразу</hb-option><hb-option>По расписанию</hb-option></hb-seg>

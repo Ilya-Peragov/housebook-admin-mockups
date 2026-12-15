@@ -288,6 +288,67 @@ HBLiveDefine({
    },
    "xcfg": {
     "fields": {
+     "mode": {
+      "values": {
+       "off": { "label": "Выключено", "tone": "muted" },
+       "list": { "label": "По списку", "tone": "info" },
+       "all": { "label": "Всем", "tone": "ok" }
+      }
+     },
+     "tg": {
+      "values": {
+       "off": { "label": "Выключено", "tone": "muted" },
+       "list": { "label": "По списку", "tone": "info" },
+       "all": { "label": "Всем", "tone": "ok" }
+      }
+     },
+     "sp": {
+      "values": {
+       "off": { "label": "Выключено", "tone": "muted" },
+       "list": { "label": "По списку", "tone": "info" },
+       "all": { "label": "Всем", "tone": "ok" }
+      }
+     },
+     "vo": {
+      "values": {
+       "off": { "label": "Выключено", "tone": "muted" },
+       "list": { "label": "По списку", "tone": "info" },
+       "all": { "label": "Всем", "tone": "ok" }
+      }
+     },
+     "st": {
+      "values": {
+       "off": { "label": "Выключено", "tone": "muted" },
+       "list": { "label": "По списку", "tone": "info" },
+       "all": { "label": "Всем", "tone": "ok" }
+      }
+     },
+     "cd": {
+      "values": {
+       "off": { "label": "Выключено", "tone": "muted" },
+       "list": { "label": "По списку", "tone": "info" },
+       "all": { "label": "Всем", "tone": "ok" }
+      }
+     },
+     "pu": {
+      "values": {
+       "off": { "label": "Выключено", "tone": "muted" },
+       "list": { "label": "По списку", "tone": "info" },
+       "all": { "label": "Всем", "tone": "ok" }
+      }
+     },
+     "push": {
+      "values": {
+       "1": { "label": "включены", "tone": "ok" },
+       "0": { "label": "выключены", "tone": "muted" }
+      }
+     },
+     "on": {
+      "values": {
+       "1": { "label": "включена", "tone": "ok" },
+       "0": { "label": "выключена", "tone": "muted" }
+      }
+     },
      "gate": {
       "values": {
        "1": {
@@ -307,7 +368,7 @@ HBLiveDefine({
    "page:sistema-staff": {},
    "staff:anna": {
     "name": "Анна Петрова",
-    "email": "anna.p@housebook.test",
+    "email": "anna.petrova@housebook.example",
     "role": "Администратор",
     "dept": "Руководство",
     "subrole": "full",
@@ -1064,6 +1125,7 @@ HBLiveDefine({
     "exists": "0"
    },
    "bx:main": {
+    "qclear": "0",
     "on": "1",
     "checked": "12.12.2026 09:14",
     "diag": "12.12.2026 09:20"
@@ -1084,7 +1146,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "bxmap:f4": {
-    "name": "Источник лида (авто)",
+    "name": "Источник заявки (авто)",
     "on": "1",
     "exists": "1"
    },
@@ -1122,17 +1184,17 @@ HBLiveDefine({
     "sub": "0"
    },
    "bxq:q1": {
-    "op": "Статус сделки 58196 в Bitrix24",
+    "op": "Статус заявки 58196 в Bitrix24",
     "state": "wait",
     "exists": "1"
    },
    "bxq:q2": {
-    "op": "Комментарий к лиду 41872",
+    "op": "Комментарий к неразобранной заявке 41872",
     "state": "wait",
     "exists": "1"
    },
    "bxq:q3": {
-    "op": "Контакт клиента для сделки 58180",
+    "op": "Контакт клиента для заявки 58180",
     "state": "error",
     "exists": "1"
    },
@@ -1180,6 +1242,12 @@ HBLiveDefine({
    },
    "xcfg:app": {
     "mode": "list",
+    "tg": "list",
+    "sp": "list",
+    "vo": "off",
+    "st": "off",
+    "cd": "off",
+    "pu": "off",
     "build": "412",
     "push": "0",
     "bot": "1"
@@ -1432,7 +1500,7 @@ HBLiveDefine({
     "title": "Платёж показывается дважды",
     "role": "Sourcer",
     "filed": "09.12.2026, 16:20",
-    "body": "В карточке сделки один и тот же платёж стоит два раза.",
+    "body": "В карточке заявки один и тот же платёж стоит два раза.",
     "need": "0",
     "sev": "high",
     "brand": "Housebook Pro",
@@ -1498,7 +1566,7 @@ HBLiveDefine({
     "replied": "0",
     "num": "ОС-128",
     "cat": "Спор о комиссии",
-    "title": "Не сошлась комиссия по сделке",
+    "title": "Не сошлась комиссия по покупке",
     "role": "Sourcer",
     "filed": "06.12.2026, 15:40",
     "body": "Комиссия в выплате меньше, чем в договоре.",
@@ -1705,10 +1773,10 @@ HBLiveDefine({
     "replied": "0",
     "num": "ОС-130",
     "cat": "Долго грузится",
-    "title": "Карточка сделки открывается долго",
+    "title": "Карточка заявки открывается долго",
     "role": "Closer",
     "filed": "02.12.2026, 09:30",
-    "body": "Карточка сделки открывается секунд десять.",
+    "body": "Карточка заявки открывается секунд десять.",
     "need": "0",
     "sev": "mid",
     "brand": "Housebook",
@@ -1846,7 +1914,7 @@ HBLiveDefine({
     "title": "Непонятно, где скачать договор",
     "role": "Сотрудник",
     "filed": "12.12.2026, 12:30",
-    "body": "Не нашёл, где в карточке сделки скачать договор.",
+    "body": "Не нашёл, где в карточке заявки скачать договор.",
     "need": "0",
     "sev": "low",
     "brand": "Housebook",

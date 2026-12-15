@@ -12,21 +12,21 @@
 <p class="note">Решение по заявке принимают двое. <hb-info-tip text="Заявки подали сами или взяты из листа ожидания. Первый администратор предлагает решение, подтверждает другой сотрудник: одним человеком одобрить или отклонить нельзя. Очередь обновляется сама раз в 30 секунд."></hb-info-tip></p>
 
 <hb-kpi-grid cols="5">
-  <hb-kpi label="В очереди" value="4" note="заявок ждут решения" data-cnt="appl.state=new,review"></hb-kpi>
-  <hb-kpi label="Новые" value="2" note="ещё не в разборе" ring="50" data-cnt="appl.state=new"></hb-kpi>
+  <hb-kpi label="В очереди" value="3" note="заявок ждут решения" data-cnt="appl.state=new,review"></hb-kpi>
+  <hb-kpi label="Новые" value="1" note="ещё не в разборе" ring="33" data-cnt="appl.state=new"></hb-kpi>
   <hb-kpi label="Ждут второго" value="2" tone="warn" note="второй администратор" tip="Первый администратор предлагает решение, подтверждает другой сотрудник: одним человеком одобрить или отклонить нельзя." data-cnt="appl.proposal=approve,reject & appl.state=review"></hb-kpi>
-  <hb-kpi label="Ждут активации" value="6" note="одобрены, не подключены" href="33-partnery-admission.html" data-roles="admin rpo mpo mi" data-cnt="appl.state=awaitAct"></hb-kpi>
+  <hb-kpi label="Ждут активации" value="4" note="одобрены, не подключены" href="33-partnery-admission.html" data-roles="admin rpo mpo mi" data-cnt="appl.state=awaitAct"></hb-kpi>
   <hb-kpi label="Отказы" value="2" note="за 30 дней" data-roles="admin rpo mpo mi" data-cnt="appl.state=rejected"></hb-kpi>
 </hb-kpi-grid>
 
 <hb-list-screen label="Заявки на подключение">
-  <hb-option count="4" selected data-cnt="appl.state=new,review">В очереди</hb-option>
+  <hb-option count="3" selected data-cnt="appl.state=new,review">В очереди</hb-option>
 
   <hb-list-filter-bar slot="filters" data-roles="admin rpo mpo mi" search="Имя, почта, телефон, компания" for="ra-list" label="Фильтры очереди">
     <hb-filter label="Трек" all="Все треки"><hb-option>Обычная</hb-option><hb-option>Соброкеридж</hb-option></hb-filter>
     <hb-filter label="Статус" all="Все статусы"><hb-option>Новая</hb-option><hb-option>В разборе</hb-option></hb-filter>
     <hb-filter label="Страна" all="Все страны"><hb-option>ОАЭ</hb-option><hb-option>Испания</hb-option><hb-option>Таиланд</hb-option><hb-option>Турция</hb-option><hb-option>Казахстан</hb-option></hb-filter>
-    <p slot="trail" class="note">Всего: <span data-cnt="appl.state=new,review">4</span> · скрыто тестовых: 2</p>
+    <p slot="trail" class="note">Всего: <span data-cnt="appl.state=new,review">3</span> · скрыто тестовых: 2</p>
   </hb-list-filter-bar>
 
   <hb-view key="list" label="Список" icon="list" selected>
@@ -139,37 +139,41 @@
     </hb-col-table>
   </hb-view>
 
-  <hb-list-foot slot="foot" from="1" to="4" total="4" page="1" pages="1" data-cnt="appl.state=new,review"></hb-list-foot>
+  <hb-list-foot slot="foot" from="1" to="3" total="3" page="1" pages="1" data-cnt="appl.state=new,review"></hb-list-foot>
 </hb-list-screen>
 
-<hb-panel title="Ждут активации: 6" data-cnt="appl.state=awaitAct" data-cnt-target="h2" tip="Одобрение решает только, берём ли мы человека. Дальше нужны проверенная личность, документы, обучение и запись в списке локальных партнёров страны. Клиентов человек получит после допуска." data-roles="admin rpo mpo mi">
+<hb-panel title="Ждут активации: 4" data-cnt="appl.state=awaitAct" data-cnt-target="h2" tip="Одобрение решает только, берём ли мы человека. Дальше нужны проверенная личность, документы, обучение и запись в списке локальных партнёров страны. Клиентов человек получит после допуска." data-roles="admin rpo mpo mi">
   <hb-col-table id="ra-await" label="Ждут активации" min-width="760px">
     <hb-col key="name" label="Кандидат" primary width="minmax(180px, 1.2fr)"></hb-col>
     <hb-col key="track" label="Трек" width="190px"></hb-col>
     <hb-col key="who" label="Ответственный" width="170px"></hb-col>
     <hb-col key="act" label="Действия" nosort width="330px"></hb-col>
-    <hb-row key="a1" data-ent="appl:ra_3n8x55" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Лейла Х.</span><span class="hbct__l2">ID ra_3n8x55</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена 09.12 17:10</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
-    <hb-row key="a2" data-ent="appl:ra_6p2y19" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Марко Д.</span><span class="hbct__l2">ID ra_6p2y19</span></hb-cell><hb-cell><span class="hbct__l1">Соброкеридж</span><span class="hbct__l2">одобрена 05.12 12:30</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
     <hb-row key="x-r1" data-ent="appl:ra_8f3k21" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Тимур Р.</span><span class="hbct__l2">ID ra_8f3k21</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена 11.12 16:20</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
-    <hb-row key="x-r2" data-ent="appl:ra_2m9d77" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Ана М.</span><span class="hbct__l2">ID ra_2m9d77</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена 11.12 10:42</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
     <hb-row key="x-r3" data-ent="appl:ra_5t1c90" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Сомчай П.</span><span class="hbct__l2">ID ra_5t1c90</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена 10.12 12:10</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
     <hb-row key="x-r4" data-ent="appl:ra_7q4b18" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Ёлдаш А.</span><span class="hbct__l2">ID ra_7q4b18</span></hb-cell><hb-cell><span class="hbct__l1">Соброкеридж</span><span class="hbct__l2">одобрена 09.12 10:45</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
     <hb-row key="x-r5" data-ent="appl:ra_9w6e04" data-live-only data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Клиент-партнёр Д.</span><span class="hbct__l2">ID ra_9w6e04</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Вы</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
+    <hb-row key="x-r6" data-ent="appl:ap_41d7a8" data-live-only data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Мария К.</span><span class="hbct__l2">ID ap_41d7a8</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена 30.11 15:30</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
+    <hb-row key="x-r7" data-ent="appl:ra_4k7m12" data-live-only data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Карим Л.</span><span class="hbct__l2">ID ra_4k7m12</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Вы</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
+    <hb-row key="x-r8" data-ent="appl:ra_6b2p48" data-live-only data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Лукас Д.</span><span class="hbct__l2">ID ra_6b2p48</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Вы</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
+    <hb-row key="x-r9" data-ent="appl:ra_8c5t63" data-live-only data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Зарина К.</span><span class="hbct__l2">ID ra_8c5t63</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Вы</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
   </hb-col-table>
 </hb-panel>
 
-<hb-panel title="Отказы за 30 дней: 2" data-cnt="appl.state=rejected" data-cnt-target="h2" tip="Только чтение: след письма об отказе." data-roles="admin rpo mpo mi">
-  <hb-col-table id="ra-rej" label="Отказы за 30 дней" min-width="600px">
+<hb-panel title="Отказы за месяц: 2" data-cnt="appl.state=rejected" data-cnt-target="h2" tip="Только чтение: след письма об отказе." data-roles="admin rpo mpo mi">
+  <hb-col-table id="ra-rej" label="Отказы за месяц" min-width="600px">
     <hb-col key="name" label="Кандидат" primary width="minmax(180px, 1.2fr)"></hb-col>
     <hb-col key="track" label="Трек" width="190px"></hb-col>
     <hb-col key="mail" label="Письмо" width="220px"></hb-col>
     <hb-row key="j1" data-ent="appl:ra_1a4z62" data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Рустам Б.</span><span class="hbct__l2">ID ra_1a4z62</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ 02.12 15:42</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: 02.12 15:50</span></hb-cell></hb-row>
     <hb-row key="j2" data-ent="appl:ra_4d7h30" data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Нино К.</span><span class="hbct__l2">ID ra_4d7h30</span></hb-cell><hb-cell><span class="hbct__l1">Соброкеридж</span><span class="hbct__l2">отказ 25.11 10:05</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
     <hb-row key="y-r1" data-ent="appl:ra_8f3k21" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Тимур Р.</span><span class="hbct__l2">ID ra_8f3k21</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
-    <hb-row key="y-r2" data-ent="appl:ra_2m9d77" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Ана М.</span><span class="hbct__l2">ID ra_2m9d77</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
     <hb-row key="y-r3" data-ent="appl:ra_5t1c90" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Сомчай П.</span><span class="hbct__l2">ID ra_5t1c90</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
     <hb-row key="y-r4" data-ent="appl:ra_7q4b18" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Ёлдаш А.</span><span class="hbct__l2">ID ra_7q4b18</span></hb-cell><hb-cell><span class="hbct__l1">Соброкеридж</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
     <hb-row key="y-r5" data-ent="appl:ra_9w6e04" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Клиент-партнёр Д.</span><span class="hbct__l2">ID ra_9w6e04</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
+    <hb-row key="y-r6" data-ent="appl:ap_41d7a8" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Мария К.</span><span class="hbct__l2">ID ap_41d7a8</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
+    <hb-row key="y-r7" data-ent="appl:ra_4k7m12" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Карим Л.</span><span class="hbct__l2">ID ra_4k7m12</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
+    <hb-row key="y-r8" data-ent="appl:ra_6b2p48" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Лукас Д.</span><span class="hbct__l2">ID ra_6b2p48</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
+    <hb-row key="y-r9" data-ent="appl:ra_8c5t63" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Зарина К.</span><span class="hbct__l2">ID ra_8c5t63</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
   </hb-col-table>
 </hb-panel>
 
@@ -184,7 +188,7 @@
     <hb-fact label="Письмо">-</hb-fact>
   </hb-kv>
   <hb-panel title="Сообщение кандидата"><p>Работаем с русскоязычными покупателями 6 лет, хотим получать входящие заявки по Дубаю.</p></hb-panel>
-  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">ОАЭ</hb-fact><hb-fact label="Должность">Директор по продажам</hb-fact><hb-fact label="Город и регионы">Дубай, Абу-Даби</hb-fact><hb-fact label="Сайт">skyline-realty.example</hb-fact><hb-fact label="Основана">2017</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Номер лицензии">RERA-000000</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 50</hb-fact><hb-fact label="Сегменты">новостройки, инвестиционная</hb-fact><hb-fact label="Иностранные покупатели">значительная часть бизнеса</hb-fact><hb-fact label="Языки">русский, английский, арабский</hb-fact><hb-fact label="Какая CRM">Bitrix24</hb-fact><hb-fact label="Интерес">получать клиентов</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Анкета кандидата"><hb-kv><hb-fact label="Страна">ОАЭ</hb-fact><hb-fact label="Должность">Директор по продажам</hb-fact><hb-fact label="Город и регионы">Дубай, Абу-Даби</hb-fact><hb-fact label="Сайт">skyline-realty.example</hb-fact><hb-fact label="Основана">2017</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Номер лицензии">RERA-000000</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 50</hb-fact><hb-fact label="Сегменты">новостройки, инвестиционная</hb-fact><hb-fact label="Иностранные покупатели">значительная часть бизнеса</hb-fact><hb-fact label="Языки">русский, английский, арабский</hb-fact><hb-fact label="Какая CRM">Bitrix24</hb-fact><hb-fact label="Интерес">получать клиентов</hb-fact></hb-kv></hb-panel>
   <hb-panel title="Путь кандидата">
     <div class="stack">
       <p><hb-badge tone="warn">не взята</hb-badge></p>
@@ -211,7 +215,7 @@
     <hb-fact label="Страница входа" full>/pro/network</hb-fact><hb-fact label="Спам">3 из 100</hb-fact>
     <hb-fact label="Письмо">-</hb-fact>
   </hb-kv>
-  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">Испания</hb-fact><hb-fact label="Должность">Владелица</hb-fact><hb-fact label="Город и регионы">Марбелья, Малага</hb-fact><hb-fact label="Команда">меньше 3</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 10</hb-fact><hb-fact label="Сегменты">вторичная, премиум</hb-fact><hb-fact label="Языки">русский, испанский</hb-fact><hb-fact label="Интерес">развивать сеть</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Анкета кандидата"><hb-kv><hb-fact label="Страна">Испания</hb-fact><hb-fact label="Должность">Владелица</hb-fact><hb-fact label="Город и регионы">Марбелья, Малага</hb-fact><hb-fact label="Команда">меньше 3</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 10</hb-fact><hb-fact label="Сегменты">вторичная, премиум</hb-fact><hb-fact label="Языки">русский, испанский</hb-fact><hb-fact label="Интерес">развивать сеть</hb-fact></hb-kv></hb-panel>
   <hb-panel title="Путь кандидата">
     <div class="stack">
       <hb-kv><hb-fact label="Ответственный">Анна Петрова</hb-fact><hb-fact label="Шаг и срок">Документы получены, срок 14.12 18:00</hb-fact></hb-kv>
@@ -235,7 +239,7 @@
     <hb-fact label="Страница входа" full>/pro/closer</hb-fact><hb-fact label="Спам">22 из 100</hb-fact>
     <hb-fact label="Письмо">Отказ: не отправлено</hb-fact>
   </hb-kv>
-  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">Таиланд</hb-fact><hb-fact label="Должность">Менеджер</hb-fact><hb-fact label="Город и регионы">Пхукет</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">нет</hb-fact><hb-fact label="Лет на рынке">1-3 года</hb-fact><hb-fact label="Сегменты">вторичная</hb-fact><hb-fact label="Интерес">передавать своих</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Анкета кандидата"><hb-kv><hb-fact label="Страна">Таиланд</hb-fact><hb-fact label="Должность">Менеджер</hb-fact><hb-fact label="Город и регионы">Пхукет</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">нет</hb-fact><hb-fact label="Лет на рынке">1-3 года</hb-fact><hb-fact label="Сегменты">вторичная</hb-fact><hb-fact label="Интерес">передавать своих</hb-fact></hb-kv></hb-panel>
   <hb-panel title="Путь кандидата">
     <div class="stack">
       <hb-kv><hb-fact label="Ответственный">Илья Волков</hb-fact><hb-fact label="Шаг и срок">Связаться, срок 11.12 12:00 (просрочен)</hb-fact></hb-kv>
@@ -262,7 +266,7 @@
     <hb-fact label="Письмо">Напоминание: 09.12 10:00</hb-fact>
   </hb-kv>
   <hb-panel title="Сообщение кандидата"><p>Есть договоры с застройщиками, готовы подписать соброкериджный договор.</p></hb-panel>
-  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">Турция</hb-fact><hb-fact label="Должность">Коммерческий директор</hb-fact><hb-fact label="Город и регионы">Анталья, Стамбул</hb-fact><hb-fact label="Сайт">bosphorus-invest.example</hb-fact><hb-fact label="Основана">2012</hb-fact><hb-fact label="Команда">больше 10</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Прямые договоры">да</hb-fact><hb-fact label="Заявок в месяц">больше 50</hb-fact><hb-fact label="Какая CRM">другая система</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Анкета кандидата"><hb-kv><hb-fact label="Страна">Турция</hb-fact><hb-fact label="Должность">Коммерческий директор</hb-fact><hb-fact label="Город и регионы">Анталья, Стамбул</hb-fact><hb-fact label="Сайт">bosphorus-invest.example</hb-fact><hb-fact label="Основана">2012</hb-fact><hb-fact label="Команда">больше 10</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Прямые договоры">да</hb-fact><hb-fact label="Заявок в месяц">больше 50</hb-fact><hb-fact label="Какая CRM">другая система</hb-fact></hb-kv></hb-panel>
   <hb-panel title="Путь кандидата">
     <div class="stack">
       <hb-kv><hb-fact label="Ответственный">Анна Петрова</hb-fact><hb-fact label="Шаг и срок">Собеседование, срок 15.12 11:00</hb-fact></hb-kv>
@@ -316,7 +320,7 @@
     <hb-fact label="Письмо">-</hb-fact>
   </hb-kv>
   <hb-panel title="Сообщение кандидата"><p>Продаём в Дубай Марине семь лет, хотим получать входящие заявки по району.</p></hb-panel>
-  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">ОАЭ</hb-fact><hb-fact label="Должность">Директор по продажам</hb-fact><hb-fact label="Город и регионы">Дубай, Абу-Даби</hb-fact><hb-fact label="Сайт">marinabay-realty.example</hb-fact><hb-fact label="Основана">2017</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Номер лицензии">RERA-000000</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 50</hb-fact><hb-fact label="Сегменты">новостройки, инвестиционная</hb-fact><hb-fact label="Иностранные покупатели">значительная часть бизнеса</hb-fact><hb-fact label="Языки">русский, английский, арабский</hb-fact><hb-fact label="Какая CRM">Bitrix24</hb-fact><hb-fact label="Интерес">получать клиентов</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Анкета кандидата"><hb-kv><hb-fact label="Страна">ОАЭ</hb-fact><hb-fact label="Должность">Директор по продажам</hb-fact><hb-fact label="Город и регионы">Дубай, Абу-Даби</hb-fact><hb-fact label="Сайт">marinabay-realty.example</hb-fact><hb-fact label="Основана">2017</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Номер лицензии">RERA-000000</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 50</hb-fact><hb-fact label="Сегменты">новостройки, инвестиционная</hb-fact><hb-fact label="Иностранные покупатели">значительная часть бизнеса</hb-fact><hb-fact label="Языки">русский, английский, арабский</hb-fact><hb-fact label="Какая CRM">Bitrix24</hb-fact><hb-fact label="Интерес">получать клиентов</hb-fact></hb-kv></hb-panel>
   <hb-panel title="Путь кандидата">
     <div class="stack">
       <p><hb-badge tone="warn">не взята</hb-badge></p>
@@ -343,7 +347,7 @@
     <hb-fact label="Страница входа" full>/pro/network</hb-fact><hb-fact label="Спам">4 из 100</hb-fact>
     <hb-fact label="Письмо">-</hb-fact>
   </hb-kv>
-  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">Испания</hb-fact><hb-fact label="Должность">Директор</hb-fact><hb-fact label="Город и регионы">Севилья, Малага</hb-fact><hb-fact label="Команда">меньше 3</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 10</hb-fact><hb-fact label="Сегменты">вторичная, премиум</hb-fact><hb-fact label="Языки">русский, испанский</hb-fact><hb-fact label="Интерес">развивать сеть</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Анкета кандидата"><hb-kv><hb-fact label="Страна">Испания</hb-fact><hb-fact label="Должность">Директор</hb-fact><hb-fact label="Город и регионы">Севилья, Малага</hb-fact><hb-fact label="Команда">меньше 3</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 10</hb-fact><hb-fact label="Сегменты">вторичная, премиум</hb-fact><hb-fact label="Языки">русский, испанский</hb-fact><hb-fact label="Интерес">развивать сеть</hb-fact></hb-kv></hb-panel>
   <hb-panel title="Путь кандидата">
     <div class="stack">
       <hb-kv><hb-fact label="Ответственный">Анна Петрова</hb-fact><hb-fact label="Шаг и срок">Документы получены, срок 16.12 18:00</hb-fact></hb-kv>
@@ -367,7 +371,7 @@
     <hb-fact label="Страница входа" full>/pro/closer</hb-fact><hb-fact label="Спам">31 из 100</hb-fact>
     <hb-fact label="Письмо">Отказ: не отправлено</hb-fact>
   </hb-kv>
-  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">Казахстан</hb-fact><hb-fact label="Должность">Менеджер</hb-fact><hb-fact label="Город и регионы">Алматы</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">нет</hb-fact><hb-fact label="Лет на рынке">1-3 года</hb-fact><hb-fact label="Сегменты">вторичная</hb-fact><hb-fact label="Интерес">передавать своих</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Анкета кандидата"><hb-kv><hb-fact label="Страна">Казахстан</hb-fact><hb-fact label="Должность">Менеджер</hb-fact><hb-fact label="Город и регионы">Алматы</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">нет</hb-fact><hb-fact label="Лет на рынке">1-3 года</hb-fact><hb-fact label="Сегменты">вторичная</hb-fact><hb-fact label="Интерес">передавать своих</hb-fact></hb-kv></hb-panel>
   <hb-panel title="Путь кандидата">
     <div class="stack">
       <hb-kv><hb-fact label="Ответственный">Илья Волков</hb-fact><hb-fact label="Шаг и срок">Связаться, срок 15.12 12:00 (просрочен)</hb-fact></hb-kv>
@@ -444,9 +448,9 @@
 <li>«Одобрить» и «Отклонить» (админ, РПО, МПО, МИ): кнопки в строке и в подвале шторки; «Одобрить» открывает подтверждение первого предложения, «Отклонить» окно с обязательной причиной и пояснением про переписанное письмо.</li>
 <li>«Подтвердить одобрение» / «Подтвердить отказ»: строка 2 (предложил другой администратор, кнопка подтверждения доступна, «Отклонить» погашена); строка 3 (первое решение своё: обе кнопки погашены с подсказкой, плашка «Ждёт второго администратора» в шторке).</li>
 <li>«Править контакты» (админ, РПО, МПО, МИ): в меню строки и в шторке, окно с телефоном и почтой; у заявок в разборе пункт погашен, в шторке пояснение «правятся только у новой заявки»; исходы правки (готово, с оговоркой, отказ) в состояниях.</li>
-<li>Панель пути кандидата: в шторке, ответственный, шаг со сроком и «просрочен» (строка 3), отметки, кнопки «Взять», «Связался», «Назначить собеседование» / «Перенести собеседование» (окно с датой не в прошлом и временем), «Собеседование проведено», «Документы получены»; в таблице колонка «Путь»; «Закрыть активацию» с причиной - в блоке «Ждут активации: 2».</li>
+<li>Панель пути кандидата: в шторке, ответственный, шаг со сроком и «просрочен» (строка 3), отметки, кнопки «Взять», «Связался», «Назначить собеседование» / «Перенести собеседование» (окно с датой не в прошлом и временем), «Собеседование проведено», «Документы получены»; в таблице колонка «Путь»; «Закрыть активацию» с причиной - в блоке «Ждут активации: 4».</li>
 <li>«Экспорт CSV» (админ, РПО, МИ; у МПО скрыта, как сейчас): кнопка в шапке; 12 колонок выгрузки (подана, статус, трек, имя, почта, телефон, компания, страна, страница входа, «Похоже на спам, из 100», сообщение, «Ждёт второго администратора»); колонки «Контакты» и выгрузка закрыты ролям без доступа.</li>
-<li>Блоки «Ждут активации: 2» и «Отказы за 30 дней: 2» (след письма об отказе): только чтение, ссылка «Подключить» на вкладку «Подключение»; вместо плашки «Одобрена, ещё не подключена» плитка «Ждут активации» со ссылкой на «Подключение».</li>
+<li>Блоки «Ждут активации: 4» и «Отказы за месяц: 2» (след письма об отказе): только чтение, ссылка «Подключить» на вкладку «Подключение»; вместо плашки «Одобрена, ещё не подключена» плитка «Ждут активации» со ссылкой на «Подключение».</li>
 <li>Бейджи автоквалификации («подходит» / «нужен разбор», метка приоритета, не решение), статуса, страница входа, «спам: N из 100»; строка 5 без анкеты и без бейджа квалификации.</li>
 <li>Состояния: загрузка, пусто, «Ничего не найдено», ошибки загрузки, решения (названные отказы), правки контактов, отметок пути, выгрузки.</li>
 <li>Вид (проход 13.12.2026): сверху пять плиток (в очереди, новые, ждут второго, ждут активации со ссылкой на «Подключение», отказы); плашка «Одобрена, ещё не подключена» слита с плиткой «Ждут активации» и справкой панели (ссылка «Подключить» осталась в строках панели); в блоках «Ждут активации» и «Отказы» дата ушла под трек.</li>

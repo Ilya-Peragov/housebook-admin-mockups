@@ -8,15 +8,15 @@
 <p class="note" data-roles="admin rpo mpo mi">Одна строка на агента, ждущие сверху.<hb-info-tip text="WhatsApp партнёрского номера, кабинет и Telegram вместе. Номер без карточки агента - отдельная строка. Ждущие менеджера стоят сверху."></hb-info-tip></p>
 
 <hb-kpi-grid cols="3" data-roles="admin rpo mpo mi">
-  <hb-kpi label="Ждут ответа" value="12" tone="warn" note="ещё 3 вне периода, видны за «Всё время»" data-cnt="dlg.state=waiting"></hb-kpi>
+  <hb-kpi label="Ждут ответа" value="3" tone="warn" note="агент написал, ответа нет" data-cnt="dlg.state=waiting"></hb-kpi>
 </hb-kpi-grid>
 
-<hb-list-filter-bar search="Имя, телефон" for="ag-list" label="Фильтры переписок с агентами" data-roles="admin rpo mpo mi">
-  <hb-date-range slot="trail" compact preset="all" label="Период"></hb-date-range>
+<hb-list-filter-bar search="Имя, телефон" for="ag-list" label="Фильтры переписок с агентами" data-l-search="title,sub,company,who,phone" data-roles="admin rpo mpo mi">
+  <hb-filter data-l-period="lastAt" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
+  <hb-check slot="trail" label="Только ждущие" data-l-check="state=waiting"></hb-check>
 </hb-list-filter-bar>
-<hb-switch label="Только ждущие" hint="Без переписок, где последнее слово за отделом" data-roles="admin rpo mpo mi"></hb-switch>
 
-<hb-notice tone="warn" icon="search" title="Переписка из ссылки не найдена" data-roles="admin rpo mpo mi">Проверьте период и поиск.</hb-notice>
+<hb-notice tone="warn" icon="search" title="Переписка из ссылки не найдена" data-mock-only data-roles="admin rpo mpo mi">Проверьте период и поиск.</hb-notice>
 
 <hb-col-table id="ag-list" sortable label="Переписки с агентами" min-width="1100px" data-roles="admin rpo mpo mi">
   <hb-col key="agent" label="Агент" primary width="minmax(220px, 1.3fr)"></hb-col>
@@ -75,7 +75,7 @@
     </hb-menu>
   </hb-row>
 </hb-col-table>
-<hb-list-foot from="1" to="5" total="38" page="1" pages="8" page-size="5" data-roles="admin rpo mpo mi"></hb-list-foot>
+<hb-list-foot data-foot-auto="ag-list" from="1" to="5" total="5" page="1" pages="1" page-size="5" data-roles="admin rpo mpo mi"></hb-list-foot>
 <p class="note" data-roles="admin rpo mpo mi">Всего: 38, показано: 5.</p>
 
 <!-- Общая шторка карточки заявки: ширина 1080 (движок строит 1200, если её нет на странице) -->
@@ -84,7 +84,7 @@
 <hb-drawer id="ag-conv" title="Ирина Соколова" eyebrow="Переписка с агентом" width="560" data-roles="admin rpo mpo mi" data-f-title="$.title">
   <div class="stack">
     <div data-mock-only>
-    <hb-card-head eyebrow="Prime Realty" title="Ирина Соколова">
+    <hb-card-head bare>
       <hb-badge slot="badges" tone="warn">Ждёт ответа</hb-badge>
       <hb-badge slot="badges" tone="err">Позвали человека</hb-badge>
       <hb-badge slot="badges" tone="muted">Отнесена к клиенту</hb-badge>
@@ -92,17 +92,17 @@
       <hb-fact label="Действие отдела">Ответил Анна Петрова, вчера в 09:40</hb-fact>
     </hb-card-head>
     </div>
-    <hb-card-head data-live-only eyebrow="Переписка с агентом" title="Диалог">
+    <hb-card-head data-live-only bare>
       <hb-badge slot="badges" tone="warn" data-f="$.state">Ждёт ответа</hb-badge>
       <hb-badge slot="badges" tone="err" data-f="$.human" data-show-if="$.human=1">Позвали человека</hb-badge>
       <hb-badge slot="badges" tone="muted" data-f="$.bound" data-show-if="$.bound=1">Отнесена к клиенту</hb-badge>
       <hb-fact label="Агент"><span data-f="$.title" data-f-as="text">Ирина Соколова</span></hb-fact>
       <hb-fact label="Компания и заявка"><span data-f="$.sub" data-f-as="text">Prime Realty · HB-30141</span></hb-fact>
-      <hb-fact label="Связанная заявка" data-show-if="$.card"><button type="button" class="btn btn--s btn--quiet" data-roles="admin rpo mpo mi" data-card="$.card">Открыть карточку заявки</button></hb-fact>
       <hb-fact label="Ведёт"><span data-f="$.owner" data-f-as="label">Анна Петрова</span></hb-fact>
       <hb-fact label="Действие отдела"><span data-f="$.lastWho" data-f-as="text">Ответил Анна Петрова</span>, <span data-f="$.lastWhen" data-f-as="text">вчера, 09:40</span></hb-fact>
     </hb-card-head>
     <div class="row--gap">
+      <button type="button" class="btn" data-roles="admin rpo mpo mi" data-show-if="$.card" data-card="$.card">Открыть карточку заявки</button>
       <button type="button" class="btn" data-roles="admin rpo mpo mi" data-show-if="$.state=waiting,answered,toclose,finished" data-act="$.state=work; $.owner=Анна Петрова; $.lastWho=Взял в работу {$.owner}; $.lastWhen=сегодня; log:$|take|user-check|in|Взята в работу|Ведёт Анна Петрова; toast:Переписка взята в работу"><svg class="ic" aria-hidden="true"><use href="#i-user-check"/></svg>Взять в работу</button>
       <button type="button" class="btn" data-roles="admin rpo mpo mi" data-show-if="$.state=work" data-act="$.state=waiting; $.owner=-; $.lastWho=Снята отметка «в работе»; $.lastWhen=сегодня; log:$|state|x|in|Отметка снята|Переписка снова ждёт ответа; toast:Отметка «в работе» снята"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Снять отметку</button>
     </div>

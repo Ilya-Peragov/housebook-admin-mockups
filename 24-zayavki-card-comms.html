@@ -11,10 +11,14 @@
     <hb-card-head data-card-head eyebrow="Заявка" title="Клиент" data-f-sub="Заявка · {$.tkind}" data-f-title="$.client.name">
       <hb-badge slot="badges" status="new" data-f="$.status"></hb-badge>
       <hb-menu slot="actions" icon-only label="Ещё" aria-label="Действия заявки">
-        <hb-item icon="ban" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.status!=spam" open="cs-spam">Отметить как спам</hb-item>
-        <hb-item icon="check" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.status=spam" data-act="$.status=new; $.step=new; log:$|status|check|in|Заявка восстановлена из спама|Статус: Новая; toast:Заявка восстановлена из спама">Восстановить из спама</hb-item>
-        <hb-item icon="ban" data-roles="admin rpo mpo mi" data-show-if="$.tkind=B2C" open="cs-disq">Дисквалифицировать</hb-item>
-        <hb-item icon="users" data-roles="admin" data-show-if="$.partner!=-" open="cs-unassign">Снять исполнителя</hb-item>
+        <hb-item icon="message-circle" data-roles="admin rpo mpo mi" data-act="tab:cs-client">Открыть чат</hb-item>
+        <hb-item icon="message-circle" data-roles="admin rpo mpo mi" data-show-if="$.sourcer; $.sourcer!=-" data-act="tab:cs-sourcer">Написать агенту</hb-item>
+        <hb-item icon="message-circle" data-roles="admin rpo mpo mi" data-show-if="$.partner; $.partner!=-" data-act="tab:cs-closer">Написать Closer</hb-item>
+        <hb-item icon="arrow-left-right" data-roles="admin rpo mpo" data-show-if="$.partner; $.partner!=-; $.step!=won,lost,spam" open="cs-swap">Сменить партнёра</hb-item>
+        <hb-item icon="users" data-roles="admin" data-show-if="$.partner; $.partner!=-" open="cs-unassign">Снять исполнителя</hb-item>
+        <hb-item icon="ban" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.step!=spam" open="cs-spam">Отметить как спам</hb-item>
+        <hb-item icon="check" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.step=spam" open="cs-unspam">Восстановить из спама</hb-item>
+        <hb-item icon="shield-alert" data-roles="admin rpo mpo mi" data-show-if="$.ad=1; $.step!=lost,spam" open="cs-disq">Дисквалифицировать</hb-item>
         <hb-item icon="trash-2" tone="danger" data-roles="admin rpo mi" data-view="fin" open="cs-del">Удалить заявку</hb-item>
       </hb-menu>
       <hb-fact label="Страна" data-show-if="$.kind=country"><span data-f="$.head" data-f-as="text">-</span></hb-fact>
@@ -25,7 +29,7 @@
       <hb-panel title="Основная информация">
         <hb-kv>
           <hb-fact label="ID заявки" data-f="$.po">-</hb-fact>
-          <hb-fact label="Номер" data-f="$.number">-</hb-fact>
+          <hb-fact label="Номер" data-f="$.leadNo">-</hb-fact>
           <hb-fact label="ID в Bitrix" data-f="$.bitrix">-</hb-fact>
           <hb-fact label="ID медиапартнёра" data-f="$.mpId">-</hb-fact>
           <hb-fact label="Провайдер" data-f="$.provider">-</hb-fact>
@@ -43,7 +47,7 @@
           <hb-fact label="Создана из" data-show-if="$.createdFrom" data-f="$.createdFrom">-</hb-fact>
         </hb-kv>
       </hb-panel>
-      <hb-panel title="Сведения" data-roles="admin fin rpo mpo mi">
+      <hb-panel title="Сведения" data-roles="admin fin rpo mpo mi" data-show-if="$.hasInfo=1">
         <hb-menu slot="actions" icon-only label="Ещё" aria-label="Действия блока Сведения" data-roles="admin fin rpo mpo mi">
           <hb-item icon="info" data-roles="admin fin rpo mpo mi" open="cs-why">Почему столько</hb-item>
           <hb-item icon="pencil" data-roles="admin rpo mpo mi" data-view="fin" open="cs-fix-share">Поправить долю</hb-item>
@@ -62,7 +66,7 @@
       </hb-panel>
       <hb-panel title="Клиент и запрос">
         <hb-menu slot="actions" icon-only label="Ещё" aria-label="Действия блока Клиент и запрос" data-roles="admin rpo mpo mi" data-show-if="$.addAt; $.addAt!=-">
-          <hb-item icon="user-plus" data-open="cs-add-live">Агент дополняет заявку (демо)</hb-item>
+          <hb-item icon="user-plus" data-roles="admin rpo mpo mi" data-open="cs-add-live">Агент дополнил заявку</hb-item>
         </hb-menu>
         <button slot="actions" type="button" class="btn btn--s" data-open="cs-edit-client" data-roles="admin rpo mpo mi" data-view="fin"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button>
         <div class="stack stack--s">
@@ -82,7 +86,7 @@
           <hb-fact label="Квиз: объект" data-show-if="$.quizObject; $.quizObject!=-" data-f="$.quizObject">-</hb-fact>
           <hb-fact label="Квиз: срок" data-show-if="$.quizTerm; $.quizTerm!=-" data-f="$.quizTerm">-</hb-fact>
           </hb-kv>
-          <hb-seg id="cs-cw" label="Contact With" hint="С кем Closer держит связь по заявке: с клиентом (Client) или с агентом (Agent). Это другое поле, чем «Режим связи»: тот говорит, кто пишет клиенту, ИИ или сотрудник." data-roles="admin rpo mpo mi" data-view="fin" data-f="$.contactWith" data-act-change="$.contactWith=@value; log:$|partner|users|in|Contact With: @label|Closer держит связь: @label; toast:Contact With: @label"><hb-option value="client">Client</hb-option><hb-option value="agent">Agent</hb-option></hb-seg>
+          <hb-seg id="cs-cw" label="Contact With" hint="С кем Closer держит связь по заявке: с клиентом (Client) или с агентом (Agent). Это другое поле, чем «Режим связи»: тот говорит, кто пишет клиенту, ИИ или сотрудник." data-roles="admin rpo mpo mi" data-view="fin" data-f="$.contactWith" data-act-change="$.contactWith=@value; log:$|partner|users|in|Contact With: @label|Closer держит связь: @label; toast:Contact With: @label"><hb-option value="client">Клиент</hb-option><hb-option value="agent">Агент</hb-option></hb-seg>
           <div class="stack stack--s" data-roles="admin fin rpo mpo mi" data-show-if="$.addAt; $.addAt!=-">
           <p class="eyebrow">Дополнение от Sourcer <hb-info-tip text="Агент дополнил уже переданную заявку: данные сохранены в ней и переданы тем, кто её ведёт. У Request со странами это партнёры стран. Если Local Manager нет, а Live Manager есть, дополнение идёт ответственному сотруднику Housebook, как у Request без страны."></hb-info-tip></p>
           <hb-kv>
@@ -99,7 +103,7 @@
       </hb-panel>
       <hb-panel title="Агент" data-roles="admin fin rpo mpo mi" data-show-if="$.sourcer; $.sourcer!=-">
         <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-act="tab:cs-sourcer"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
-        <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="cs-to-agent"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Комментарий агенту</button>
+        <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="message-circle" open="cs-to-agent" data-roles="admin rpo mpo mi">Комментарий агенту</hb-item></hb-menu>
         <hb-kv>
           <hb-fact label="Агент"><a href="37-agenty-list.html" data-roles="admin rpo mpo mi" data-f="$.sourcer.name" data-f-as="text">-</a><span data-hb-except="admin rpo mpo mi" data-f="$.sourcer.name" data-f-as="text">-</span></hb-fact>
           <hb-fact label="Компания"><span data-f="$.sourcer.company" data-f-as="text">-</span></hb-fact>
@@ -145,7 +149,7 @@
             <hb-fact label="Причина отказа" data-show-if="$.step=lost"><span data-f="$.lostReason" data-f-as="label">-</span></hb-fact>
             <hb-fact label="Пауза до" data-show-if="$.step=paused"><span data-f="$.pauseUntil" data-f-as="text">-</span>. <span data-f="$.pauseReason" data-f-as="text">-</span></hb-fact>
           </hb-kv>
-          <hb-select id="cs-st" label="Новый статус" placeholder="Не менять" search="off" data-roles="admin rpo mpo mi" data-view="fin" data-act-change="$.pendSt=@value; toast:-">
+          <hb-select id="cs-st" label="Новый статус" placeholder="Не менять" search="off" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.step=new,contact,selection,showing,booking,spa,paused,lost" data-act-change="$.pendSt=@value; toast:-">
             <hb-option value="contact" data-show-if="$.step=new" data-opt-act="need:#cs-st-reason; log:$|status|check|in|Housebook изменил статус: {$.step} → Установление контакта|Тег состояния: Trying to Reach the Client; $.step=contact; $.status=qualification; $.stage=trying; $.stReason=#cs-st-reason; $.stComment=#cs-st-comment; $.stBy=Вы, только что; toast:Статус: Установление контакта">Установление контакта</hb-option>
             <hb-option value="selection" data-show-if="$.step=contact" data-opt-act="need:#cs-st-reason; log:$|status|check|in|Housebook изменил статус: {$.step} → Подбор|Тег состояния: Preparing Selection; $.step=selection; $.status=selection; $.stage=preparing; $.stReason=#cs-st-reason; $.stComment=#cs-st-comment; $.stBy=Вы, только что; toast:Статус: Подбор">Подбор</hb-option>
             <hb-option value="showing" data-show-if="$.step=selection" data-opt-act="need:#cs-st-reason; log:$|status|check|in|Housebook изменил статус: {$.step} → Показ|Тег состояния: Viewings; $.step=showing; $.status=showing; $.stage=viewings; $.stReason=#cs-st-reason; $.stComment=#cs-st-comment; $.stBy=Вы, только что; toast:Статус: Показ">Показ</hb-option>
@@ -158,13 +162,15 @@
             <hb-option value="unpause" data-show-if="$.step=paused" data-opt-act="$.step=selection; $.status=selection; $.stage=preparing; $.stReason=Срок паузы вышел; $.stComment=0; $.stBy=Вы, только что; log:$|status|timer|ai|Заявка вернулась из паузы|Возвращена в Подбор; toast:Заявка вернулась в работу">Вернуть из паузы</hb-option>
             <hb-option value="reopen" data-show-if="$.step=lost" data-opt-act="$.step=new; $.refused=0; $.status=new; $.stage=-; $.lostReason=-; $.stReason=Карточка возвращена в работу; $.stComment=0; $.stBy=Вы, только что; log:$|status|refresh|in|Карточка возвращена в работу|Статус: Новая; toast:Карточка снова Новая">Вернуть в работу</hb-option>
           </hb-select>
+          <p class="note" data-roles="admin rpo mpo mi" data-show-if="$.step=spam">Заявка в спаме: статус меняется после восстановления (меню «...» в шапке).</p>
+          <p class="note" data-roles="admin rpo mpo mi" data-show-if="$.step=won">Покупка закрыта: статус не меняется.</p>
           <hb-textarea id="cs-st-reason" label="Причина смены статуса" required rows="2" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.pendSt; $.pendSt!=-,lost,paused,unpause,reopen"></hb-textarea>
           <hb-textarea id="cs-st-comment" label="Комментарий" hint="Необязательно. Уходит в «Заметки», «Историю» и ленту заявки Bitrix24." rows="2" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.pendSt; $.pendSt!=-,lost,paused,unpause,reopen"></hb-textarea>
           <hb-select id="cs-lostr" label="Причина отказа" required placeholder="Выберите причину" search="off" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.pendSt=lost"><hb-option value="no-offers">Нет предложений под потребности</hb-option><hb-option value="criteria">Изменились критерии</hb-option><hb-option value="other-country">Выбрал другую страну</hb-option><hb-option value="no-reply">Не выходит на связь</hb-option><hb-option value="not-buying">Не собирался покупать</hb-option><hb-option value="unknown">Неизвестно</hb-option></hb-select>
           <hb-date-pick id="cs-p-date" label="Вернуться" required value="2026-12-20" min="2026-12-13" hint="Срок возврата из паузы" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.pendSt=paused"></hb-date-pick>
           <hb-textarea id="cs-p-reason" label="Причина паузы" required rows="2" placeholder="Почему покупка отложена" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.pendSt=paused"></hb-textarea>
           <div class="row--gap">
-            <button type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-act="toast:Сохранено; chg:#cs-mode,mode|log:$|status|check|in|Режим связи изменён|Режим: {#cs-mode}; $.mode=#cs-mode; opt:#cs-st; $.pendSt=-">Сохранить</button>
+            <button type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-act="toast:Без изменений; chg:#cs-mode,mode|log:$|status|check|in|Режим связи изменён|Режим: {#cs-mode:label}\; toast:Режим связи: {#cs-mode:label}; $.mode=#cs-mode; opt:#cs-st; $.pendSt=-">Сохранить</button>
             <button type="button" class="btn" data-open="cs-status-req" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.partner!=-"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>Запросить статус</button>
           </div>
           <p class="note" data-show-if="$.askedAt; $.askedAt!=-">Последний запрос: <span data-f="$.askedAt" data-f-as="text">-</span>.<hb-info-tip text="Повторный запрос в тот же час новой записи не создаёт. Кнопка видна, только когда назначен партнёр."></hb-info-tip></p>
@@ -182,7 +188,7 @@
             <hb-fact label="Срок принятия" data-show-if="$.accept=accepted; $.acceptSla; $.acceptSla!=-"><span data-f="$.acceptSla" data-f-as="text">-</span> <hb-info-tip text="Срок принятия 15 минут."></hb-info-tip></hb-fact>
           </hb-kv>
           <div class="row--gap" data-show-if="$.accept=waiting" data-roles="admin rpo mpo mi" data-view="fin">
-            <hb-menu label="Для демо: ответ партнёра" icon="user-check" aria-label="Для демо: ответ партнёра">
+            <hb-menu label="Ответ партнёра" icon="user-check" aria-label="Ответ партнёра">
               <hb-item icon="user-check" data-act="$.accept=accepted; $.acceptedAt=14.12.2026 12:05; log:$|partner|user-check|in|Партнёр принял заявку|Принял за 6 минут, заявка закреплена за ним; toast:Партнёр принял заявку">партнёр принял</hb-item>
               <hb-item icon="user-x" data-act="$.accept=refused; $.partner=-; log:$|partner|user-x|bad|Партнёр отказался|Причина: Отказ. Заявка вернулась на распределение; toast:Партнёр отказался">партнёр отказался</hb-item>
               <hb-item icon="timer" data-act="$.accept=timeout; $.partner=-; log:$|partner|timer|bad|Партнёр не принял за 15 минут|Заявка уходит на переназначение; toast:Партнёр не принял за срок">не принял за срок</hb-item>
@@ -210,7 +216,7 @@
             <hb-fact label="Contract" data-show-if="$.stage=draft,spa,spa-pay"><span>Draft, SPA, SPA Payment: ведёт партнёр</span></hb-fact>
           </hb-kv>
           <div class="row--gap" data-view="fin" data-show-if="$.stage=trying,preparing,agreed-booking,booking-signed,booking-paid,draft,spa">
-            <hb-menu label="Для демо: отметка партнёра" icon="check" aria-label="Для демо: отметка партнёра">
+            <hb-menu label="Отметка партнёра" icon="check" aria-label="Отметка партнёра">
               <hb-item icon="check" data-show-if="$.stage=trying" data-act="$.stage=reached; log:$|status|check|ai|Партнёр отметил: Client Reached|Подсостояние шага «Установление контакта»; toast:Подсостояние: Client Reached">партнёр отметил Client Reached</hb-item>
               <hb-item icon="check" data-show-if="$.stage=preparing" data-act="$.stage=waiting; log:$|status|check|ai|Партнёр отметил: Waiting for Client|Подсостояние шага «Подбор»; toast:Подсостояние: Waiting for Client">партнёр отметил Waiting for Client</hb-item>
               <hb-item icon="check" data-show-if="$.stage=agreed-booking" data-act="$.stage=booking-signed; log:$|status|check|ai|Партнёр отметил: Booking Agreement Signed|Подсостояние шага «Бронь»; toast:Подсостояние: Booking Agreement Signed">партнёр отметил Booking Agreement Signed</hb-item>
@@ -250,7 +256,7 @@
             </hb-thread>
             <hb-thread data-show-if="$.kind=country; $.hist!=full" label="Переписка с клиентом" title="Клиент" subtitle="WhatsApp · страновый канал" empty="Сообщений от клиента пока нет" voice attach></hb-thread>
             <hb-thread data-show-if="$.kind=project" label="Переписка с клиентом" title="Клиент" subtitle="WhatsApp · страновый канал" empty="Сообщений от клиента пока нет" voice attach></hb-thread>
-            <hb-thread data-show-if="$.hist!=full" label="Переписка с клиентом" title="Клиент" subtitle="WhatsApp · номер платформы" empty="Сообщений от клиента пока нет" voice attach></hb-thread>
+            <p class="note" data-show-if="$.hist!=full">Чат клиента: <span data-f="$.client.name" data-f-as="text">-</span>, <span data-roles="admin fin rpo mpo mi" data-f="$.client.phone" data-f-as="text">-</span></p>
             <div class="row--gap"><a class="btn btn--s" href="25-zayavki-card-client.html" data-card="$.client" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Досье клиента</a><span class="note">Вся переписка клиента, в том числе WhatsApp.</span></div>
           </div></div></div>
           <div id="cs-sourcer"><div data-roles="admin rpo mpo mi"><div class="stack">
@@ -258,6 +264,7 @@
               <hb-msg from="in" who="Ирина Соколова" time="16:20" day="11 декабря">Клиент просит добавить Португалию, можно ли это сделать без новой передачи?</hb-msg>
               <hb-msg from="staff" who="Анна Петрова" time="16:42">Добавим отдельной заявкой Подбор страны, номер пришлю в ответ.</hb-msg>
             </hb-thread>
+            <p class="note" data-show-if="$.hist!=full">Агент: <span data-f="$.sourcer.name" data-f-as="text">-</span>, <span data-f="$.sourcer.company" data-f-as="text">-</span></p>
             <hb-thread data-show-if="$.kind=project" label="Переписка со Sourcer" title="Sourcer" subtitle="Привязана к этой заявке" empty="Сообщений от Sourcer пока нет" voice attach></hb-thread>
             <hb-thread data-show-if="$.kind=country; $.hist!=full" label="Переписка со Sourcer" title="Sourcer" subtitle="Привязана к этой заявке" empty="Сообщений от Sourcer пока нет" voice attach></hb-thread>
           </div></div></div>
@@ -271,6 +278,7 @@
               <hb-msg from="staff" who="Анна Петрова" time="14:10" day="11 декабря">Housebook added a new project to the application.</hb-msg>
               <hb-msg from="in" who="Ахмед Рашид" time="12:05" day="12 декабря">Клиент подтвердил показ 19 декабря в 12:00.</hb-msg>
             </hb-thread>
+            <p class="note" data-show-if="$.hist!=full">Партнёр: <span data-f="$.partner.closer" data-f-as="text">-</span>, <span data-f="$.partner.name" data-f-as="text">-</span></p>
             <hb-thread data-show-if="$.hist!=full" label="Переписка с Closer" title="Closer" subtitle="Привязана к этой заявке" empty="Сообщений от партнёра пока нет" voice attach></hb-thread>
           </div></div></div>
         </div>
@@ -278,10 +286,10 @@
           <div class="stack stack--s" data-roles="admin rpo mpo mi" data-view="fin">
             <hb-seg id="cs-note-who" label="Что пишем"><hb-option selected>Внутренний</hb-option><hb-option>Команде</hb-option><hb-option>Агенту</hb-option><hb-option>Клоузеру</hb-option></hb-seg>
             <hb-textarea id="cs-note" label="Внутренний комментарий" rows="3" placeholder="Внутренний комментарий" hint="Клиент и партнёр не видят, до 2000 знаков. Уходит в Bitrix24."></hb-textarea>
-            <div class="row--gap"><button type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-act="need:#cs-note; log:$|note|message-circle|in|Заметка ({#cs-note-who})|{#cs-note}; toast:Заметка записана в историю">Добавить</button></div>
+            <div class="row--gap"><button type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-act="need:#cs-note; log:$|note|message-circle|in|Заметка ({#cs-note-who})|{#cs-note}; toast:Заметка записана в историю; clear:#cs-note">Добавить</button></div>
           </div>
           <div data-show-if="$.hist=full; $.kind=country">
-            <hb-day-timeline label="Заметки заявки" data-events="$">
+            <hb-day-timeline label="Заметки заявки" data-events="$" data-events-type="note">
         <hb-day label="12 декабря">
           <hb-event type="note" icon="pencil" title="Причина смены статуса" meta="Анна Петрова" time="10:20">Клиент просил вернуться к выбору объектов. Записано и в ленту заявки Bitrix24.</hb-event>
         </hb-day>
@@ -290,7 +298,7 @@
         </hb-day>
       </hb-day-timeline>
           </div>
-          <hb-day-timeline label="Заметки заявки" data-events="$"></hb-day-timeline>
+          <hb-day-timeline label="Заметки заявки" data-events="$" data-events-type="note"></hb-day-timeline>
           <p class="note" data-show-if="$.hist!=full">Комментариев пока нет.</p>
         </div></div></div>
         <div id="cs-history"><div data-roles="admin fin rpo mpo mi"><div class="stack">
@@ -439,9 +447,10 @@
 
 <hb-modal id="cs-pick" title="Выбрать партнёра" size="m" stack>
   <hb-radio-group label="Как назначить">
-    <hb-option value="manual" selected note="Партнёры с допуском в страну заявки">Вручную</hb-option>
-    <hb-option value="auto" note="Заявка пройдёт стандартное распределение">Распределение</hb-option>
+    <hb-option value="manual" selected>Вручную</hb-option>
+    <hb-option value="auto">Распределение</hb-option>
   </hb-radio-group>
+  <p class="note">Вручную: партнёры с допуском в страну заявки. Распределение: заявка пройдёт стандартное распределение.</p>
   <div data-show-if="$.cc=ОАЭ">
     <hb-select id="cs-pick-p-ae" label="Партнёр" placeholder="Партнёры с допуском в ОАЭ"><hb-option value="partner:emirates-homes" mark="АР" meta="Emirates Homes LLC">Ахмед Рашид</hb-option><hb-option value="partner:gulf-prop" mark="ФХ" meta="Gulf Properties FZ">Фарид Хан</hb-option><hb-option value="partner:marina-brokers" mark="ЛХ" meta="Marina Brokers">Лейла Хассан</hb-option><hb-option value="partner:palm-real" mark="ЛН" meta="Palm Real Estate">Лейла Насер</hb-option><hb-option value="partner:gulf-key" mark="РХ" meta="Gulf Key Realty">Рашид Хан</hb-option></hb-select>
   </div>
@@ -505,7 +514,7 @@
 </hb-modal>
 
 <hb-modal id="cs-disq" title="Дисквалифицировать заявку" size="m" stack data-act="need:#cs-dq-r; $.lostReason=#cs-dq-r; log:$|status|ban|bad|Заявка дисквалифицирована|Заявка закрыта как потерянная. Причина: {$.lostReason}; $.step=lost; $.status=lost; $.stage=-; $.stReason={$.lostReason}; $.stComment=0; $.stBy=Вы, только что; toast:Заявка дисквалифицирована: {$.lostReason}">
-  <hb-select id="cs-dq-r" label="Причина" required>
+  <hb-select id="cs-dq-r" label="Причина" required placeholder="Выберите причину" search="off">
     <hb-option value="bad-phone">Неверный номер</hb-option><hb-option value="dq-nolead">Клиент не оставлял заявку</hb-option><hb-option value="duplicate">Дубль заявки</hb-option><hb-option value="dq-irrelevant">Нерелевантный запрос</hb-option>
   </hb-select>
   <hb-notice icon="info" title="Только по перечню">Для рекламных заявок из перечня.<hb-info-tip text="Обычные заявки закрываются через блок «Статус»."></hb-info-tip></hb-notice>
@@ -513,7 +522,8 @@
   <button slot="foot" type="submit" class="btn btn--danger">Дисквалифицировать</button>
 </hb-modal>
 
-<hb-confirm id="cs-spam" title="Отметить заявку как спам?" confirm="В спам" data-act="$.status=spam; $.step=spam; log:$|status|ban|bad|Заявка отмечена как спам|Ушла во вкладку «Спам»; toast:Заявка отмечена как спам">Заявка уйдёт во вкладку «Спам», вернуть можно.</hb-confirm>
+<hb-confirm id="cs-spam" title="Отметить заявку как спам?" confirm="В спам" data-act="$.prevSt={$.status:raw}; $.prevStep={$.step:raw}; $.status=spam; $.step=spam; log:$|status|ban|bad|Заявка отмечена как спам|Ушла во вкладку «Спам»; toast:Заявка отмечена как спам">Заявка уйдёт во вкладку «Спам», вернуть можно.</hb-confirm>
+<hb-confirm id="cs-unspam" title="Восстановить из спама?" confirm="Восстановить" data-act="$.status={$.prevSt:raw}; $.step={$.prevStep:raw}; log:$|status|check|in|Заявка восстановлена из спама|Статус вернулся: {$.status}; toast:Заявка восстановлена из спама">Заявка вернётся в работу с прежним статусом.</hb-confirm>
 <hb-confirm id="cs-unassign" title="Снять исполнителя?" confirm="Снять" tone="danger" data-act="$.partner=-; $.accept=-; log:$|partner|users|bad|Исполнитель снят|Заявка вернулась на стандартное распределение; toast:Исполнитель снят">Заявка вернётся на стандартное распределение.</hb-confirm>
 <hb-confirm id="cs-del" title="Удалить заявку?" confirm="Удалить" tone="danger" word="УДАЛИТЬ" data-act="$.exists=0; log:$|status|trash-2|bad|Заявка удалена|Ушла в архив; toast:Заявка удалена, лежит в архиве">Заявка уйдёт в архив, тексты клоузеров сотрутся, запись в Bitrix24 удалится. Отменить нельзя.</hb-confirm>
 

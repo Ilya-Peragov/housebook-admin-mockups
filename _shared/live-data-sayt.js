@@ -212,6 +212,7 @@ HBLiveDefine({
    }
   },
   seed: {
+   "scfg:srcform": {"type": "YouTube"},
    "scfg:seo-auto": {
     "on": "1"
    },
@@ -344,6 +345,9 @@ HBLiveDefine({
     "exists": "0"
    },
    "page:sayt-seo-sources": {},
+   "bcap:main": {
+    "n": "3"
+   },
    "tcfg:cap": {
     "value": "12",
     "label": "12 в сутки",

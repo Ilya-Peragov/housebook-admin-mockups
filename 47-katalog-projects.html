@@ -19,8 +19,11 @@
   <button type="button" class="btn" data-roles="admin rk mi" data-act="toast:Выгрузка проектов сформирована: файл готов"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить</button>
 </div>
 
-<hb-notice tone="warn" title="Возможно распродан: 2 проекта" icon="circle-alert" data-roles="admin rk mk mi">
-  Решает человек: «Скрыть» в строке.<hb-info-tip text="Активные карточки, которых нет в выгрузке поставщика два прогона подряд. Автоскрытия нет."></hb-info-tip>
+<hb-notice tone="warn" title="Возможно распродан: 2 проекта" icon="circle-alert" data-roles="admin rk mk mi" data-show-if="cat:p3.pub=1">
+  Решает человек: «Скрыть» в строке.<hb-info-tip text="Активные карточки, которых нет в выгрузке поставщика два обновления подряд. Автоскрытия нет."></hb-info-tip>
+</hb-notice>
+<hb-notice tone="warn" title="Возможно распродан: 1 проект" icon="circle-alert" data-roles="admin rk mk mi" data-live-only data-show-if="cat:p3.pub=0">
+  Решает человек: «Скрыть» в строке.<hb-info-tip text="Активные карточки, которых нет в выгрузке поставщика два обновления подряд. Автоскрытия нет."></hb-info-tip>
 </hb-notice>
 
 <hb-list-screen label="Проекты каталога">
@@ -127,7 +130,7 @@
         <hb-cell sort="395000"><span class="hbct__l1">395 000 EUR</span></hb-cell>
         <hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell>
         <hb-cell sort="2026-11-21"><span class="hbct__l1">21.11.2026</span><span class="hbct__l2">планировки 28.11.2026</span></hb-cell>
-        <hb-cell><hb-switch data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Активен" checked data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note">Возможно распродан <hb-info-tip text="Нет в выгрузке два прогона подряд."></hb-info-tip></span><button type="button" class="btn btn--s" data-open="pj-hide" data-roles="admin rk mk mi">Скрыть</button></hb-cell>
+        <hb-cell><hb-switch data-f="$.pub" data-show-if="$.pub=1" data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Активен" checked data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note" data-show-if="$.pub=1">Возможно распродан <hb-info-tip text="Нет в выгрузке два обновления подряд."></hb-info-tip></span><button type="button" class="btn btn--s" data-open="pj-hide" data-roles="admin rk mk mi" data-show-if="$.pub=1">Скрыть</button><hb-switch data-live-only data-f="$.pub" data-show-if="$.pub=0" data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Скрыт" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note" data-live-only data-show-if="$.pub=0">Скрыт как возможно распроданный</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия проекта Marbella Hills">
           <hb-item data-mock-only icon="star" data-roles="admin rk mk mi" data-view="rpo mpo">В избранные</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=1" data-act="$.fav=0; toast:Убрано из избранных">Из избранных</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=0" data-act="$.fav=1; toast:Добавлено в избранные">В избранные</hb-item>
           <hb-item icon="percent" open="pj-comm">Комиссия</hb-item>
@@ -196,7 +199,7 @@
 </hb-col-table>
   </hb-view>
 
-  <hb-list-foot slot="foot" from="1" to="50" total="1284" page="1" pages="26" page-size="50"></hb-list-foot>
+  <hb-list-foot slot="foot" cursor pager text="Показано 6 из 1 284" page="1" page-size="50"></hb-list-foot>
 </hb-list-screen>
 
 <!-- Карточка проекта: общая для просмотра и правки -->
@@ -209,7 +212,7 @@
       <hb-select id="pc-cor" label="Коридор" small><hb-option selected>ОАЭ: Дубай, новостройки</hb-option><hb-option>ОАЭ: Абу-Даби</hb-option><hb-option>Общий коридор</hb-option></hb-select>
       <button slot="action" type="button" class="btn btn--s" data-open="pj-corridor" data-act="need:#pc-cor">Задать</button>
     </hb-notice>
-    <hb-notice tone="neutral" title="Карточку ведёт синк Core" icon="database">Поля перезаписываются при каждом прогоне.<hb-info-tip text="Название, застройщик, тип, координаты перезаписываются при каждом прогоне. Кроме цен (их ввёл человек), типа объекта и полей со значком «вручную»."></hb-info-tip></hb-notice>
+    <hb-notice tone="neutral" title="Карточку ведёт синк Core" icon="database">Поля перезаписываются при каждой синхронизации.<hb-info-tip text="Название, застройщик, тип, координаты перезаписываются при каждой синхронизации. Кроме цен (их ввёл человек), типа объекта и полей со значком «вручную»."></hb-info-tip></hb-notice>
     <div class="row--gap">
       <button type="button" class="btn" data-open="pj-sources" data-roles="admin rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg>Источники цен</button>
     </div>
@@ -508,7 +511,7 @@
   <hb-row key="i3" open="pj-imp-report" data-live-only data-ent="imp:i3" data-show-if="imp:i3.exists=1"><hb-cell><span class="hbct__l1" data-f="$.url" data-f-as="text">-</span></hb-cell><hb-cell><span class="hbct__l1">Админ</span></hb-cell><hb-cell sort="2026-12-14"><span class="hbct__l1">14.12.2026</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.state" data-f-as="label">идёт разбор</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0,00</span></hb-cell></hb-row>
   <hb-row key="i4" open="pj-imp-report" data-live-only data-ent="imp:i4" data-show-if="imp:i4.exists=1"><hb-cell><span class="hbct__l1" data-f="$.url" data-f-as="text">-</span></hb-cell><hb-cell><span class="hbct__l1">Админ</span></hb-cell><hb-cell sort="2026-12-14"><span class="hbct__l1">14.12.2026</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.state" data-f-as="label">идёт разбор</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0,00</span></hb-cell></hb-row>
     </hb-col-table>
-  <hb-list-foot cursor text="Показано 2 из 300" page="1" has-next page-size="20"></hb-list-foot>
+  <hb-list-foot cursor pager text="Показано 2 из 300" page="1" page-size="20"></hb-list-foot>
   <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Журнал импортов скачан">Скачать журнал</button>
   <button slot="foot" type="button" class="btn btn--acc" data-open="pj-drive" data-roles="admin rk mk">Новый импорт</button>
 </hb-modal>

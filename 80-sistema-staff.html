@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Система · Сотрудники и роли - макет</title>
+<title>Система · Сотрудники и роли</title>
 <link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="sistema" data-tab="staff" data-page-roles="admin">
 <div id="sprite"></div>
@@ -19,7 +19,7 @@
 <hb-kpi-grid cols="4">
   <hb-kpi label="Сотрудники" value="13" note="в панели" data-cnt="staff.role!=Брокер,Партнёр"></hb-kpi>
   <hb-kpi label="Активны" value="11" ring="85" note="из 13, вход открыт" data-cnt="staff.status=active & staff.role!=Брокер,Партнёр" data-cnt-note="staff.role!=Брокер,Партнёр"></hb-kpi>
-  <hb-kpi label="Вход закрыт" value="1" tone="warn" note="удаление не завершено" data-cnt="staff.status=closed & staff.role!=Брокер,Партнёр"></hb-kpi>
+  <hb-kpi label="Вход закрыт" value="1" tone="warn" note="доступ отозван" data-cnt="staff.status=closed & staff.role!=Брокер,Партнёр"></hb-kpi>
   <hb-kpi label="Без пароля" value="1" tone="warn" note="пароль не задан" data-cnt="staff.status=nopass & staff.role!=Брокер,Партнёр"></hb-kpi>
 </hb-kpi-grid>
 
@@ -48,7 +48,7 @@
       <hb-col key="login" label="Вход" width="130px"></hb-col>
 
       <hb-row key="anna" data-ent="staff:anna" data-hide-if="$.role=Брокер,Партнёр" tone="">
-        <hb-cell sort="Петрова"><span class="hbct__l1">Анна Петрова (вы)</span><span class="hbct__l2" data-f="$.email" data-f-as="text">anna.p@housebook.test</span></hb-cell>
+        <hb-cell sort="Петрова"><span class="hbct__l1">Анна Петрова (вы)</span><span class="hbct__l2" data-f="$.email" data-f-as="text">anna.petrova@housebook.example</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.role" data-f-as="label">Администратор</span><span class="hbct__l2" data-f="$.dept" data-f-as="text">Руководство</span></hb-cell>
         <hb-cell><hb-badge data-f="$.subrole" tone="done">Полные права</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.countries" data-f-as="text">Все страны</span></hb-cell>
@@ -346,25 +346,25 @@
 
 </div>
 
-<hb-modal id="st-invite" title="Пригласить сотрудника" size="m" stack data-act="need:#iv-email,#iv-first,#iv-last,#iv-sub; staff:new.email=#iv-email; staff:new.name={#iv-first} {#iv-last}; staff:new.role=#iv-role; staff:new.subrole=#iv-sub; staff:new.status=nopass; staff:new.login=входа не было; staff:new.countries=Все страны; staff:new.dept=Новое приглашение; staff:new.exists=1; log:page:sistema-staff|status|user-plus|in|Сотрудник приглашён|{#iv-first} {#iv-last}, почта {#iv-email}; toast:Приглашение отправлено: {#iv-email}">
+<hb-modal id="st-invite" title="Пригласить сотрудника" size="m" stack data-act="need:#iv-email,#iv-first,#iv-last,#iv-sub; staff:new.email=#iv-email; staff:new.name={#iv-first} {#iv-last}; staff:new.role=#iv-role; staff:new.subrole=#iv-sub; staff:new.status=nopass; staff:new.login=входа не было; staff:new.countries=Все страны; opt:#iv-sub; staff:new.exists=1; log:page:sistema-staff|status|user-plus|in|Сотрудник приглашён|{#iv-first} {#iv-last}, почта {#iv-email}; toast:Приглашение отправлено: {#iv-email}">
   <hb-email-field id="iv-email" label="Почта" placeholder="name@housebook.test" required></hb-email-field>
   <hb-select id="iv-role" label="Роль" required>
-    <hb-option value="admin" selected>Администратор панели</hb-option><hb-option value="developer">Разработчик</hb-option>
+    <hb-option value="Администратор" selected>Администратор панели</hb-option><hb-option value="Разработчик">Разработчик</hb-option>
   </hb-select>
   <hb-text-field id="iv-first" label="Имя" required></hb-text-field>
   <hb-text-field id="iv-last" label="Фамилия" required></hb-text-field>
   <hb-select id="iv-sub" label="Под-роль" placeholder="Выберите под-роль" required>
-    <hb-option value="rpo" meta="Партнёрский отдел">Руководитель партнёрского отдела</hb-option>
-    <hb-option value="mpo" meta="Партнёрский отдел">Менеджер партнёрского отдела</hb-option>
-    <hb-option value="fin" meta="Финансы">Финансист</hb-option>
-    <hb-option value="compl" meta="Финансы, служебная">Проверки и комплаенс</hb-option>
-    <hb-option value="utv" meta="Финансы, служебная">Утверждение выплат</hb-option>
-    <hb-option value="rk" meta="Контент">Руководитель контента</hb-option>
-    <hb-option value="mk" meta="Контент">Менеджер контента</hb-option>
-    <hb-option value="rm" meta="Маркетинг">Руководитель маркетинга</hb-option>
-    <hb-option value="mar" meta="Маркетинг">Маркетолог</hb-option>
-    <hb-option value="smm" meta="Маркетинг">SMM-менеджер</hb-option>
-    <hb-option value="mi" meta="Интеграции">Менеджер интеграций</hb-option>
+    <hb-option value="rpo" data-opt-act="staff:new.dept=Партнёрский отдел" meta="Партнёрский отдел">Руководитель партнёрского отдела</hb-option>
+    <hb-option value="mpo" data-opt-act="staff:new.dept=Партнёрский отдел" meta="Партнёрский отдел">Менеджер партнёрского отдела</hb-option>
+    <hb-option value="fin" data-opt-act="staff:new.dept=Финансы" meta="Финансы">Финансист</hb-option>
+    <hb-option value="compl" data-opt-act="staff:new.dept=Финансы" meta="Финансы, служебная">Проверки и комплаенс</hb-option>
+    <hb-option value="utv" data-opt-act="staff:new.dept=Финансы" meta="Финансы, служебная">Утверждение выплат</hb-option>
+    <hb-option value="rk" data-opt-act="staff:new.dept=Контент" meta="Контент">Руководитель контента</hb-option>
+    <hb-option value="mk" data-opt-act="staff:new.dept=Контент" meta="Контент">Менеджер контента</hb-option>
+    <hb-option value="rm" data-opt-act="staff:new.dept=Маркетинг" meta="Маркетинг">Руководитель маркетинга</hb-option>
+    <hb-option value="mar" data-opt-act="staff:new.dept=Маркетинг" meta="Маркетинг">Маркетолог</hb-option>
+    <hb-option value="smm" data-opt-act="staff:new.dept=Маркетинг" meta="Маркетинг">SMM-менеджер</hb-option>
+    <hb-option value="mi" data-opt-act="staff:new.dept=Интеграции" meta="Интеграции">Менеджер интеграций</hb-option>
   </hb-select>
   <hb-check label="Штатный сотрудник" checked></hb-check>
   <p class="note">Без под-роли кнопка недоступна.<hb-info-tip text="Предвыбранной под-роли нет. Если по почте найден существующий участник, окно попросит подтвердить привязку."></hb-info-tip></p>
@@ -406,22 +406,22 @@
   <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
 </hb-modal>
 
-<hb-modal id="st-role-live" data-live-only data-f-title="Роль и под-роль: {$.name}" data-act="need:#sr-sub,#sr-reason; $.role=#sr-role; $.subrole=#sr-sub; log:page:sistema-staff|status|pencil|in|Роль изменена|{$.name}: {#sr-reason}; toast:Роль сохранена: {$.name}" title="Роль и под-роль" size="m" stack>
+<hb-modal id="st-role-live" data-live-only data-f-title="Роль и под-роль: {$.name}" data-act="need:#sr-sub,#sr-reason; $.role=#sr-role; $.subrole=#sr-sub; opt:#sr-sub; log:page:sistema-staff|status|pencil|in|Роль изменена|{$.name}: {#sr-reason}; toast:Роль сохранена: {$.name}" title="Роль и под-роль" size="m" stack>
   <hb-seg id="sr-role" label="Роль" data-f="$.role">
     <hb-option selected>Администратор</hb-option><hb-option>Брокер</hb-option><hb-option>Партнёр</hb-option><hb-option>Разработчик</hb-option>
   </hb-seg>
   <hb-select id="sr-sub" label="Под-роль" required data-f="$.subrole">
-    <hb-option value="rpo" meta="Партнёрский отдел">Руководитель партнёрского отдела</hb-option>
-    <hb-option value="mpo" meta="Партнёрский отдел">Менеджер партнёрского отдела</hb-option>
-    <hb-option value="fin" meta="Финансы">Финансист</hb-option>
-    <hb-option value="compl" meta="Финансы, служебная">Проверки и комплаенс</hb-option>
-    <hb-option value="utv" meta="Финансы, служебная">Утверждение выплат</hb-option>
-    <hb-option value="rk" meta="Контент">Руководитель контента</hb-option>
-    <hb-option value="mk" meta="Контент">Менеджер контента</hb-option>
-    <hb-option value="rm" meta="Маркетинг">Руководитель маркетинга</hb-option>
-    <hb-option value="mar" meta="Маркетинг">Маркетолог</hb-option>
-    <hb-option value="smm" meta="Маркетинг">SMM-менеджер</hb-option>
-    <hb-option value="mi" meta="Интеграции">Менеджер интеграций</hb-option>
+    <hb-option value="rpo" data-opt-act="$.dept=Партнёрский отдел" meta="Партнёрский отдел">Руководитель партнёрского отдела</hb-option>
+    <hb-option value="mpo" data-opt-act="$.dept=Партнёрский отдел" meta="Партнёрский отдел">Менеджер партнёрского отдела</hb-option>
+    <hb-option value="fin" data-opt-act="$.dept=Финансы" meta="Финансы">Финансист</hb-option>
+    <hb-option value="compl" data-opt-act="$.dept=Финансы" meta="Финансы, служебная">Проверки и комплаенс</hb-option>
+    <hb-option value="utv" data-opt-act="$.dept=Финансы" meta="Финансы, служебная">Утверждение выплат</hb-option>
+    <hb-option value="rk" data-opt-act="$.dept=Контент" meta="Контент">Руководитель контента</hb-option>
+    <hb-option value="mk" data-opt-act="$.dept=Контент" meta="Контент">Менеджер контента</hb-option>
+    <hb-option value="rm" data-opt-act="$.dept=Маркетинг" meta="Маркетинг">Руководитель маркетинга</hb-option>
+    <hb-option value="mar" data-opt-act="$.dept=Маркетинг" meta="Маркетинг">Маркетолог</hb-option>
+    <hb-option value="smm" data-opt-act="$.dept=Маркетинг" meta="Маркетинг">SMM-менеджер</hb-option>
+    <hb-option value="mi" data-opt-act="$.dept=Интеграции" meta="Интеграции">Менеджер интеграций</hb-option>
   </hb-select>
   <hb-textarea id="sr-reason" label="Причина" placeholder="Почему меняется роль" required></hb-textarea>
   <hb-notice tone="warn" title="Внешняя роль без возврата">Из брокера или партнёра обратно не вернуть.<hb-info-tip text="Администратором внешнего контрагента не сделать, поэтому вернуть сотрудника из роли брокера или партнёра этим окном нельзя. Свою роль менять нельзя."></hb-info-tip></hb-notice>

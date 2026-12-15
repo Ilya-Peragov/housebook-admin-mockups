@@ -6,30 +6,51 @@
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap" data-roles="admin fin rpo mpo rk mk rm mar mi">
-  <hb-select aria-label="Период" placeholder="Месяц" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act-change="ovp:speed.period=@value; log:page:obzor-speed|filter|filter|sys|Период отчёта|{@value}; toast:Период: {@value}. Данные отчёта в демо не меняются">
+  <hb-select aria-label="Период" placeholder="Месяц" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act-change="ovp:speed.period=@value; log:page:obzor-speed|filter|filter|sys|Период отчёта|{@value}; toast:Период: {@value}">
     <hb-option>Неделя</hb-option><hb-option selected>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option>Свои даты</hb-option>
   </hb-select>
-  <hb-date-range label="Период" preset="last30" compact data-roles="admin fin rpo mpo rk mk rm mar mi" data-act-change="log:page:obzor-speed|filter|filter|sys|Даты отчёта изменены|Свои даты периода; toast:Даты периода изменены. Данные отчёта в демо не меняются"></hb-date-range>
+  <hb-date-range label="Период" preset="last30" compact data-roles="admin fin rpo mpo rk mk rm mar mi" data-act-change="ovp:speed.period=Месяц; log:page:obzor-speed|filter|filter|sys|Даты отчёта изменены|Свои даты периода; toast:Свои даты: показан готовый период Месяц"></hb-date-range>
   <hb-seg label="Плотность строк" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act-change="ovp:speed.density=@value; toast:Плотность строк: {@value}"><hb-option selected>Обычные</hb-option><hb-option>Компактные</hb-option></hb-seg>
 </div>
 
 <hb-notice tone="warn" title="Данные временно недоступны" data-roles="admin fin rpo mpo rk mk rm mar mi" data-show-if="ovp:speed.stale=1">Показаны данные из кэша на 09:40. <hb-info-tip text="Bitrix24 не ответил на запрос истории стадий."></hb-info-tip><button slot="action" type="button" class="btn btn--s" data-act="ovp:speed.stale=0; log:page:obzor-speed|refresh|refresh|sys|Данные обновлены|История стадий Bitrix24 получена заново; toast:Данные обновлены: Bitrix24 ответил, плашка о кэше убрана"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button></hb-notice>
 
-<hb-sec-head title="Скорость реакции и цикл сделки" tip="Реакция: время от входа сделки в «Новый лид» до перевода в «Первый звонок». Сделки, созданные сразу в «Первом звонке» (бот чата ставит обе стадии в одну секунду), в реакцию не входят."></hb-sec-head>
+<hb-sec-head title="Скорость реакции и цикл заявки" tip="Реакция: время от входа заявки в «Новая» до перевода в «Первый звонок». Заявки, созданные сразу в «Первом звонке» (бот чата ставит обе стадии в одну секунду), в реакцию не входят."></hb-sec-head>
 
-<hb-kpi-grid cols="5" data-roles="admin fin rpo mpo rk mk rm mar mi">
-  <hb-kpi label="Первый звонок" value="18 мин" note="медиана" tone="warn" spark="31,24,19,22,15,18" meaning="Медиана времени от входа сделки в «Новый лид» до перевода в «Первый звонок». Только сделки, где клиент ждал дольше 60 секунд. Светофор: до 15 мин зелёный, до 60 жёлтый. Мини-график - медиана по неделям" formula="Медиана (вход в «Первый звонок» минус вход в «Новый лид»)" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
-  <hb-kpi label="До работы" value="2 ч 10 мин" note="от первого звонка" meaning="Сколько проходит между первым звонком и переводом сделки в работу" formula="Медиана (вход в «В работе» минус вход в «Первый звонок»)" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
-  <hb-kpi label="Дни в работе" value="9 дн" note="медиана" meaning="Для сделок, которые ещё в работе, считается до сегодняшнего момента" formula="Медиана времени в стадии «В работе»" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
-  <hb-kpi label="Долгие ответы" value="16" note="дольше часа" tone="err" meaning="Число сделок, где первый ответ партнёра занял больше 60 минут. Светофор: 0 зелёный, 1-5 жёлтый, больше 5 красный" formula="Число сделок с реакцией больше 60 минут" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
-  <hb-kpi label="Охват" value="212" note="из 240 сделок" ring="88" tip="История стадий найдена по 212 из 240 сделок периода. Реакция замерена по 58 сделкам (141 создана сразу в «Первом звонке» из чатов и звонков), переход в работу по 96, цикл по 74."></hb-kpi>
+<hb-kpi-grid data-show-if="ovp:speed.period=Неделя" cols="5" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-kpi label="Первый звонок" value="22 мин" note="медиана" tone="warn" spark="23,19,26,21,12,22" meaning="Медиана времени от входа заявки в «Новая» до перевода в «Первый звонок». Только заявки, где клиент ждал дольше 60 секунд. Светофор: до 15 мин зелёный, до 60 жёлтый. Мини-график - медиана по неделям" formula="Медиана (вход в «Первый звонок» минус вход в «Новая»)" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="До работы" value="2 ч 13 мин" note="от первого звонка" meaning="Сколько проходит между первым звонком и переводом заявки в работу" formula="Медиана (вход в «В работе» минус вход в «Первый звонок»)" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Дни в работе" value="9 дн" note="медиана" meaning="Для заявок, которые ещё в работе, считается до сегодняшнего момента" formula="Медиана времени в стадии «В работе»" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Долгие ответы" value="5" note="дольше часа" tone="warn" meaning="Число заявок, где первый ответ партнёра занял больше 60 минут. Светофор: 0 зелёный, 1-5 жёлтый, больше 5 красный" formula="Число заявок с реакцией больше 60 минут" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Охват" value="53" note="из 60 заявок" ring="88" tip="История стадий найдена по 53 из 60 заявок периода. Реакция замерена по 13 заявкам (35 создана сразу в «Первом звонке» из чатов и звонков), переход в работу по 24, цикл по 18."></hb-kpi>
+</hb-kpi-grid>
+<hb-kpi-grid data-show-if="ovp:speed.period=Месяц,Свои даты" cols="5" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-kpi label="Первый звонок" value="18 мин" note="медиана" tone="warn" spark="31,24,19,22,15,18" meaning="Медиана времени от входа заявки в «Новая» до перевода в «Первый звонок». Только заявки, где клиент ждал дольше 60 секунд. Светофор: до 15 мин зелёный, до 60 жёлтый. Мини-график - медиана по неделям" formula="Медиана (вход в «Первый звонок» минус вход в «Новая»)" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="До работы" value="2 ч 10 мин" note="от первого звонка" meaning="Сколько проходит между первым звонком и переводом заявки в работу" formula="Медиана (вход в «В работе» минус вход в «Первый звонок»)" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Дни в работе" value="9 дн" note="медиана" meaning="Для заявок, которые ещё в работе, считается до сегодняшнего момента" formula="Медиана времени в стадии «В работе»" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Долгие ответы" value="16" note="дольше часа" tone="err" meaning="Число заявок, где первый ответ партнёра занял больше 60 минут. Светофор: 0 зелёный, 1-5 жёлтый, больше 5 красный" formula="Число заявок с реакцией больше 60 минут" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Охват" value="212" note="из 240 заявок" ring="88" tip="История стадий найдена по 212 из 240 заявок периода. Реакция замерена по 54 заявкам (141 создана сразу в «Первом звонке» из чатов и звонков), переход в работу по 96, цикл по 74."></hb-kpi>
+</hb-kpi-grid>
+<hb-kpi-grid data-show-if="ovp:speed.period=Квартал" cols="5" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-kpi label="Первый звонок" value="19 мин" note="медиана" tone="warn" spark="18,12,17,23,24,19" meaning="Медиана времени от входа заявки в «Новая» до перевода в «Первый звонок». Только заявки, где клиент ждал дольше 60 секунд. Светофор: до 15 мин зелёный, до 60 жёлтый. Мини-график - медиана по неделям" formula="Медиана (вход в «Первый звонок» минус вход в «Новая»)" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="До работы" value="2 ч 4 мин" note="от первого звонка" meaning="Сколько проходит между первым звонком и переводом заявки в работу" formula="Медиана (вход в «В работе» минус вход в «Первый звонок»)" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Дни в работе" value="7 дн" note="медиана" meaning="Для заявок, которые ещё в работе, считается до сегодняшнего момента" formula="Медиана времени в стадии «В работе»" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Долгие ответы" value="41" note="дольше часа" tone="err" meaning="Число заявок, где первый ответ партнёра занял больше 60 минут. Светофор: 0 зелёный, 1-5 жёлтый, больше 5 красный" formula="Число заявок с реакцией больше 60 минут" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Охват" value="615" note="из 696 заявок" ring="88" tip="История стадий найдена по 615 из 696 заявок периода. Реакция замерена по 154 заявкам (409 создана сразу в «Первом звонке» из чатов и звонков), переход в работу по 278, цикл по 215."></hb-kpi>
+</hb-kpi-grid>
+<hb-kpi-grid data-show-if="ovp:speed.period=Год" cols="5" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-kpi label="Первый звонок" value="19 мин" note="медиана" tone="warn" spark="27,20,24,26,26,19" meaning="Медиана времени от входа заявки в «Новая» до перевода в «Первый звонок». Только заявки, где клиент ждал дольше 60 секунд. Светофор: до 15 мин зелёный, до 60 жёлтый. Мини-график - медиана по неделям" formula="Медиана (вход в «Первый звонок» минус вход в «Новая»)" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="До работы" value="1 ч 59 мин" note="от первого звонка" meaning="Сколько проходит между первым звонком и переводом заявки в работу" formula="Медиана (вход в «В работе» минус вход в «Первый звонок»)" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Дни в работе" value="10 дн" note="медиана" meaning="Для заявок, которые ещё в работе, считается до сегодняшнего момента" formula="Медиана времени в стадии «В работе»" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Долгие ответы" value="189" note="дольше часа" tone="err" meaning="Число заявок, где первый ответ партнёра занял больше 60 минут. Светофор: 0 зелёный, 1-5 жёлтый, больше 5 красный" formula="Число заявок с реакцией больше 60 минут" source="Bitrix24, история стадий, воронка 0"></hb-kpi>
+  <hb-kpi label="Охват" value="2438" note="из 2760 заявок" ring="88" tip="История стадий найдена по 2438 из 2760 заявок периода. Реакция замерена по 647 заявкам (1622 создана сразу в «Первом звонке» из чатов и звонков), переход в работу по 1104, цикл по 851."></hb-kpi>
 </hb-kpi-grid>
 <p class="note" data-roles="admin fin rpo mpo rk mk rm mar mi">Скрыто тестовых: 7.</p>
 
-<hb-panel data-roles="admin fin rpo mpo rk mk rm mar mi">
-  <hb-sec-head title="Тренд по неделям" tip="Медиана реакции по неделям (неделя от понедельника); подсказка над точкой: медиана. Справа - партнёры по тем же порогам 15 и 60 минут."></hb-sec-head>
+<hb-panel data-show-if="ovp:speed.period=Неделя" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-sec-head title="Тренд по дням" tip="Медиана реакции по дням; подсказка над точкой: медиана. Справа - партнёры по тем же порогам 15 и 60 минут."></hb-sec-head>
   <div class="ov-grid">
-    <hb-line-chart label="Медиана первого ответа по неделям, минут" name="Медиана, мин" values="31,24,19,22,15,18" labels="02.11|09.11|16.11|23.11|30.11|07.12"></hb-line-chart>
+    <hb-line-chart label="Медиана первого ответа, минут" name="Медиана, мин" values="23,23,19,26,21,12,22" labels="06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
       <h3 class="h5">Статус партнёров</h3>
       <hb-share-bar label="Статус партнёров" total="7">
@@ -38,7 +59,31 @@
         <hb-option value="2" tone="err">Красная зона</hb-option>
         <hb-option value="1" tone="muted">Без оценки</hb-option>
       </hb-share-bar>
-      <h3 class="h5">Медиана, мин <hb-info-tip text="Медиана первого ответа партнёра в минутах. Bosphorus Invest без данных: сделок нет."></hb-info-tip></h3>
+      <h3 class="h5">Медиана, мин <hb-info-tip text="Медиана первого ответа партнёра в минутах. Bosphorus Invest без данных: заявок нет."></hb-info-tip></h3>
+      <hb-bar-list label="Медиана первого ответа по партнёрам, минут">
+        <hb-option value="181">Phuket Homes Ltd</hb-option>
+        <hb-option value="63">Dubai Prime Estates</hb-option>
+        <hb-option value="45">Antalya Prime</hb-option>
+        <hb-option value="26">Costa Sol Partners</hb-option>
+        <hb-option value="9">Siam Estate Co.</hb-option>
+        <hb-option value="6">Emirates Homes LLC</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
+<hb-panel data-show-if="ovp:speed.period=Месяц,Свои даты" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-sec-head title="Тренд по неделям" tip="Медиана реакции по неделям (неделя от понедельника); подсказка над точкой: медиана. Справа - партнёры по тем же порогам 15 и 60 минут."></hb-sec-head>
+  <div class="ov-grid">
+    <hb-line-chart label="Медиана первого ответа, минут" name="Медиана, мин" values="31,24,19,22,15,18" labels="02.11|09.11|16.11|23.11|30.11|07.12"></hb-line-chart>
+    <div class="stack">
+      <h3 class="h5">Статус партнёров</h3>
+      <hb-share-bar label="Статус партнёров" total="7">
+        <hb-option value="2" tone="ok">Норма</hb-option>
+        <hb-option value="2" tone="warn">Внимание</hb-option>
+        <hb-option value="2" tone="err">Красная зона</hb-option>
+        <hb-option value="1" tone="muted">Без оценки</hb-option>
+      </hb-share-bar>
+      <h3 class="h5">Медиана, мин <hb-info-tip text="Медиана первого ответа партнёра в минутах. Bosphorus Invest без данных: заявок нет."></hb-info-tip></h3>
       <hb-bar-list label="Медиана первого ответа по партнёрам, минут">
         <hb-option value="183">Phuket Homes Ltd</hb-option>
         <hb-option value="74">Dubai Prime Estates</hb-option>
@@ -50,17 +95,87 @@
     </div>
   </div>
 </hb-panel>
+<hb-panel data-show-if="ovp:speed.period=Квартал" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-sec-head title="Тренд по неделям" tip="Медиана реакции по неделям (неделя от понедельника); подсказка над точкой: медиана. Справа - партнёры по тем же порогам 15 и 60 минут."></hb-sec-head>
+  <div class="ov-grid">
+    <hb-line-chart label="Медиана первого ответа, минут" name="Медиана, мин" values="18,27,13,24,17,17,14,18,12,17,23,24,19" labels="19.09|26.09|03.10|10.10|17.10|24.10|31.10|07.11|14.11|21.11|28.11|05.12|12.12"></hb-line-chart>
+    <div class="stack">
+      <h3 class="h5">Статус партнёров</h3>
+      <hb-share-bar label="Статус партнёров" total="7">
+        <hb-option value="2" tone="ok">Норма</hb-option>
+        <hb-option value="2" tone="warn">Внимание</hb-option>
+        <hb-option value="2" tone="err">Красная зона</hb-option>
+        <hb-option value="1" tone="muted">Без оценки</hb-option>
+      </hb-share-bar>
+      <h3 class="h5">Медиана, мин <hb-info-tip text="Медиана первого ответа партнёра в минутах. Bosphorus Invest без данных: заявок нет."></hb-info-tip></h3>
+      <hb-bar-list label="Медиана первого ответа по партнёрам, минут">
+        <hb-option value="195">Phuket Homes Ltd</hb-option>
+        <hb-option value="84">Dubai Prime Estates</hb-option>
+        <hb-option value="38">Antalya Prime</hb-option>
+        <hb-option value="23">Costa Sol Partners</hb-option>
+        <hb-option value="11">Siam Estate Co.</hb-option>
+        <hb-option value="5">Emirates Homes LLC</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
+<hb-panel data-show-if="ovp:speed.period=Год" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-sec-head title="Тренд по месяцам" tip="Медиана реакции по месяцам; подсказка над точкой: медиана. Справа - партнёры по тем же порогам 15 и 60 минут."></hb-sec-head>
+  <div class="ov-grid">
+    <hb-line-chart label="Медиана первого ответа, минут" name="Медиана, мин" values="27,12,25,11,13,11,27,20,24,26,26,19" labels="янв|фев|мар|апр|май|июн|июл|авг|сен|окт|ноя|дек"></hb-line-chart>
+    <div class="stack">
+      <h3 class="h5">Статус партнёров</h3>
+      <hb-share-bar label="Статус партнёров" total="7">
+        <hb-option value="2" tone="ok">Норма</hb-option>
+        <hb-option value="2" tone="warn">Внимание</hb-option>
+        <hb-option value="2" tone="err">Красная зона</hb-option>
+        <hb-option value="1" tone="muted">Без оценки</hb-option>
+      </hb-share-bar>
+      <h3 class="h5">Медиана, мин <hb-info-tip text="Медиана первого ответа партнёра в минутах. Bosphorus Invest без данных: заявок нет."></hb-info-tip></h3>
+      <hb-bar-list label="Медиана первого ответа по партнёрам, минут">
+        <hb-option value="204">Phuket Homes Ltd</hb-option>
+        <hb-option value="68">Dubai Prime Estates</hb-option>
+        <hb-option value="37">Antalya Prime</hb-option>
+        <hb-option value="26">Costa Sol Partners</hb-option>
+        <hb-option value="10">Siam Estate Co.</hb-option>
+        <hb-option value="7">Emirates Homes LLC</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
 
-<hb-panel data-roles="admin fin rpo mpo rk mk rm mar mi">
+<hb-panel data-show-if="ovp:speed.period=Неделя" data-roles="admin fin rpo mpo rk mk rm mar mi">
 <hb-sec-head title="Скорость партнёров" tip="Медиана первого ответа. Только партнёры из списка локальных партнёров: не удалены, активны, не партнёры-владельцы.">
   <button type="button" class="btn btn--s" data-roles="admin fin rpo rk rm mi" data-act="log:page:obzor-speed|export|download|sys|Выгрузка CSV|Скорость партнёров, период {ovp:speed.period}; toast:Файл CSV сформирован: скорость партнёров, {ovp:speed.period}"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить CSV</button>
 </hb-sec-head>
 
-<hb-col-table id="speed-partners" label="Скорость ответа партнёров" sortable search="Найти партнёра" min-width="860px" data-roles="admin fin rpo mpo rk mk rm mar mi">
+<hb-col-table id="speed-partners-Неделя" label="Скорость ответа партнёров" sortable search="Найти партнёра" min-width="860px" data-roles="admin fin rpo mpo rk mk rm mar mi">
   <hb-col key="partner" label="Партнёр" primary width="minmax(200px, 1.6fr)"></hb-col>
   <hb-col key="med" label="Медиана" numeric width="130px"></hb-col>
   <hb-col key="p90" label="90-й процентиль" numeric width="160px"></hb-col>
-  <hb-col key="n" label="Сделок" numeric width="90px"></hb-col>
+  <hb-col key="n" label="Заявок" numeric width="90px"></hb-col>
+  <hb-col key="slow" label="Дольше часа" numeric width="140px"></hb-col>
+  <hb-col key="none" label="Без ответа" numeric width="110px"></hb-col>
+  <hb-col key="st" label="Статус" width="140px"></hb-col>
+  <hb-row key="p1"><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell sort="6"><span class="hbct__l1">6 мин</span></hb-cell><hb-cell sort="14"><span class="hbct__l1">14 мин</span></hb-cell><hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="inWork">Норма</hb-badge></hb-cell></hb-row>
+  <hb-row key="p2"><hb-cell><span class="hbct__l1">Siam Estate Co.</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell sort="9"><span class="hbct__l1">9 мин</span></hb-cell><hb-cell sort="32"><span class="hbct__l1">32 мин</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="inWork">Норма</hb-badge></hb-cell></hb-row>
+  <hb-row key="p3" tone="warn"><hb-cell><span class="hbct__l1">Costa Sol Partners</span><span class="hbct__l2">Испания</span></hb-cell><hb-cell sort="26"><span class="hbct__l1">26 мин</span></hb-cell><hb-cell sort="92"><span class="hbct__l1">1 ч 32 мин</span></hb-cell><hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="warning">Внимание</hb-badge></hb-cell></hb-row>
+  <hb-row key="p4" tone="warn"><hb-cell><span class="hbct__l1">Antalya Prime</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell sort="45"><span class="hbct__l1">45 мин</span></hb-cell><hb-cell sort="138"><span class="hbct__l1">2 ч 18 мин</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="warning">Внимание</hb-badge></hb-cell></hb-row>
+  <hb-row key="p5" tone="err"><hb-cell><span class="hbct__l1">Dubai Prime Estates</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell sort="63"><span class="hbct__l1">1 ч 3 мин</span></hb-cell><hb-cell sort="269"><span class="hbct__l1">4 ч 29 мин</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="refused">Красная зона</hb-badge></hb-cell></hb-row>
+  <hb-row key="p6" tone="err"><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell sort="181"><span class="hbct__l1">3 ч 1 мин</span></hb-cell><hb-cell sort="560"><span class="hbct__l1">9 ч 20 мин</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="refused">Красная зона</hb-badge></hb-cell></hb-row>
+  <hb-row key="p7"><hb-cell><span class="hbct__l1">Bosphorus Invest</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell sort="99999"><span class="hbct__l1">нет данных</span></hb-cell><hb-cell sort="99999"><span class="hbct__l1">нет данных</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="neutral">Без оценки</hb-badge></hb-cell></hb-row>
+</hb-col-table>
+</hb-panel>
+<hb-panel data-show-if="ovp:speed.period=Месяц,Свои даты" data-roles="admin fin rpo mpo rk mk rm mar mi">
+<hb-sec-head title="Скорость партнёров" tip="Медиана первого ответа. Только партнёры из списка локальных партнёров: не удалены, активны, не партнёры-владельцы.">
+  <button type="button" class="btn btn--s" data-roles="admin fin rpo rk rm mi" data-act="log:page:obzor-speed|export|download|sys|Выгрузка CSV|Скорость партнёров, период {ovp:speed.period}; toast:Файл CSV сформирован: скорость партнёров, {ovp:speed.period}"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить CSV</button>
+</hb-sec-head>
+
+<hb-col-table id="speed-partners-Месяц" label="Скорость ответа партнёров" sortable search="Найти партнёра" min-width="860px" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-col key="partner" label="Партнёр" primary width="minmax(200px, 1.6fr)"></hb-col>
+  <hb-col key="med" label="Медиана" numeric width="130px"></hb-col>
+  <hb-col key="p90" label="90-й процентиль" numeric width="160px"></hb-col>
+  <hb-col key="n" label="Заявок" numeric width="90px"></hb-col>
   <hb-col key="slow" label="Дольше часа" numeric width="140px"></hb-col>
   <hb-col key="none" label="Без ответа" numeric width="110px"></hb-col>
   <hb-col key="st" label="Статус" width="140px"></hb-col>
@@ -73,34 +188,118 @@
   <hb-row key="p7"><hb-cell><span class="hbct__l1">Bosphorus Invest</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell sort="99999"><span class="hbct__l1">нет данных</span></hb-cell><hb-cell sort="99999"><span class="hbct__l1">нет данных</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="neutral">Без оценки</hb-badge></hb-cell></hb-row>
 </hb-col-table>
 </hb-panel>
+<hb-panel data-show-if="ovp:speed.period=Квартал" data-roles="admin fin rpo mpo rk mk rm mar mi">
+<hb-sec-head title="Скорость партнёров" tip="Медиана первого ответа. Только партнёры из списка локальных партнёров: не удалены, активны, не партнёры-владельцы.">
+  <button type="button" class="btn btn--s" data-roles="admin fin rpo rk rm mi" data-act="log:page:obzor-speed|export|download|sys|Выгрузка CSV|Скорость партнёров, период {ovp:speed.period}; toast:Файл CSV сформирован: скорость партнёров, {ovp:speed.period}"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить CSV</button>
+</hb-sec-head>
+
+<hb-col-table id="speed-partners-Квартал" label="Скорость ответа партнёров" sortable search="Найти партнёра" min-width="860px" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-col key="partner" label="Партнёр" primary width="minmax(200px, 1.6fr)"></hb-col>
+  <hb-col key="med" label="Медиана" numeric width="130px"></hb-col>
+  <hb-col key="p90" label="90-й процентиль" numeric width="160px"></hb-col>
+  <hb-col key="n" label="Заявок" numeric width="90px"></hb-col>
+  <hb-col key="slow" label="Дольше часа" numeric width="140px"></hb-col>
+  <hb-col key="none" label="Без ответа" numeric width="110px"></hb-col>
+  <hb-col key="st" label="Статус" width="140px"></hb-col>
+  <hb-row key="p1"><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell sort="5"><span class="hbct__l1">5 мин</span></hb-cell><hb-cell sort="12"><span class="hbct__l1">12 мин</span></hb-cell><hb-cell sort="42"><span class="hbct__l1">42</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="inWork">Норма</hb-badge></hb-cell></hb-row>
+  <hb-row key="p2"><hb-cell><span class="hbct__l1">Siam Estate Co.</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell sort="11"><span class="hbct__l1">11 мин</span></hb-cell><hb-cell sort="37"><span class="hbct__l1">37 мин</span></hb-cell><hb-cell sort="24"><span class="hbct__l1">24</span></hb-cell><hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="inWork">Норма</hb-badge></hb-cell></hb-row>
+  <hb-row key="p3" tone="warn"><hb-cell><span class="hbct__l1">Costa Sol Partners</span><span class="hbct__l2">Испания</span></hb-cell><hb-cell sort="23"><span class="hbct__l1">23 мин</span></hb-cell><hb-cell sort="85"><span class="hbct__l1">1 ч 25 мин</span></hb-cell><hb-cell sort="30"><span class="hbct__l1">30</span></hb-cell><hb-cell sort="8"><span class="hbct__l1">8</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="warning">Внимание</hb-badge></hb-cell></hb-row>
+  <hb-row key="p4" tone="warn"><hb-cell><span class="hbct__l1">Antalya Prime</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell sort="38"><span class="hbct__l1">38 мин</span></hb-cell><hb-cell sort="113"><span class="hbct__l1">1 ч 53 мин</span></hb-cell><hb-cell sort="25"><span class="hbct__l1">25</span></hb-cell><hb-cell sort="8"><span class="hbct__l1">8</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="warning">Внимание</hb-badge></hb-cell></hb-row>
+  <hb-row key="p5" tone="err"><hb-cell><span class="hbct__l1">Dubai Prime Estates</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell sort="84"><span class="hbct__l1">1 ч 24 мин</span></hb-cell><hb-cell sort="342"><span class="hbct__l1">5 ч 42 мин</span></hb-cell><hb-cell sort="19"><span class="hbct__l1">19</span></hb-cell><hb-cell sort="12"><span class="hbct__l1">12</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="refused">Красная зона</hb-badge></hb-cell></hb-row>
+  <hb-row key="p6" tone="err"><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell sort="195"><span class="hbct__l1">3 ч 15 мин</span></hb-cell><hb-cell sort="553"><span class="hbct__l1">9 ч 13 мин</span></hb-cell><hb-cell sort="14"><span class="hbct__l1">14</span></hb-cell><hb-cell sort="10"><span class="hbct__l1">10</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="refused">Красная зона</hb-badge></hb-cell></hb-row>
+  <hb-row key="p7"><hb-cell><span class="hbct__l1">Bosphorus Invest</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell sort="99999"><span class="hbct__l1">нет данных</span></hb-cell><hb-cell sort="99999"><span class="hbct__l1">нет данных</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="neutral">Без оценки</hb-badge></hb-cell></hb-row>
+</hb-col-table>
+</hb-panel>
+<hb-panel data-show-if="ovp:speed.period=Год" data-roles="admin fin rpo mpo rk mk rm mar mi">
+<hb-sec-head title="Скорость партнёров" tip="Медиана первого ответа. Только партнёры из списка локальных партнёров: не удалены, активны, не партнёры-владельцы.">
+  <button type="button" class="btn btn--s" data-roles="admin fin rpo rk rm mi" data-act="log:page:obzor-speed|export|download|sys|Выгрузка CSV|Скорость партнёров, период {ovp:speed.period}; toast:Файл CSV сформирован: скорость партнёров, {ovp:speed.period}"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить CSV</button>
+</hb-sec-head>
+
+<hb-col-table id="speed-partners-Год" label="Скорость ответа партнёров" sortable search="Найти партнёра" min-width="860px" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-col key="partner" label="Партнёр" primary width="minmax(200px, 1.6fr)"></hb-col>
+  <hb-col key="med" label="Медиана" numeric width="130px"></hb-col>
+  <hb-col key="p90" label="90-й процентиль" numeric width="160px"></hb-col>
+  <hb-col key="n" label="Заявок" numeric width="90px"></hb-col>
+  <hb-col key="slow" label="Дольше часа" numeric width="140px"></hb-col>
+  <hb-col key="none" label="Без ответа" numeric width="110px"></hb-col>
+  <hb-col key="st" label="Статус" width="140px"></hb-col>
+  <hb-row key="p1"><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell sort="7"><span class="hbct__l1">7 мин</span></hb-cell><hb-cell sort="17"><span class="hbct__l1">17 мин</span></hb-cell><hb-cell sort="168"><span class="hbct__l1">168</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="inWork">Норма</hb-badge></hb-cell></hb-row>
+  <hb-row key="p2"><hb-cell><span class="hbct__l1">Siam Estate Co.</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell sort="10"><span class="hbct__l1">10 мин</span></hb-cell><hb-cell sort="34"><span class="hbct__l1">34 мин</span></hb-cell><hb-cell sort="111"><span class="hbct__l1">111</span></hb-cell><hb-cell sort="14"><span class="hbct__l1">14</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="inWork">Норма</hb-badge></hb-cell></hb-row>
+  <hb-row key="p3" tone="warn"><hb-cell><span class="hbct__l1">Costa Sol Partners</span><span class="hbct__l2">Испания</span></hb-cell><hb-cell sort="26"><span class="hbct__l1">26 мин</span></hb-cell><hb-cell sort="87"><span class="hbct__l1">1 ч 27 мин</span></hb-cell><hb-cell sort="135"><span class="hbct__l1">135</span></hb-cell><hb-cell sort="43"><span class="hbct__l1">43</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="warning">Внимание</hb-badge></hb-cell></hb-row>
+  <hb-row key="p4" tone="warn"><hb-cell><span class="hbct__l1">Antalya Prime</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell sort="37"><span class="hbct__l1">37 мин</span></hb-cell><hb-cell sort="114"><span class="hbct__l1">1 ч 54 мин</span></hb-cell><hb-cell sort="100"><span class="hbct__l1">100</span></hb-cell><hb-cell sort="35"><span class="hbct__l1">35</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="warning">Внимание</hb-badge></hb-cell></hb-row>
+  <hb-row key="p5" tone="err"><hb-cell><span class="hbct__l1">Dubai Prime Estates</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell sort="68"><span class="hbct__l1">1 ч 8 мин</span></hb-cell><hb-cell sort="288"><span class="hbct__l1">4 ч 48 мин</span></hb-cell><hb-cell sort="73"><span class="hbct__l1">73</span></hb-cell><hb-cell sort="44"><span class="hbct__l1">44</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="refused">Красная зона</hb-badge></hb-cell></hb-row>
+  <hb-row key="p6" tone="err"><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell sort="204"><span class="hbct__l1">3 ч 24 мин</span></hb-cell><hb-cell sort="573"><span class="hbct__l1">9 ч 33 мин</span></hb-cell><hb-cell sort="60"><span class="hbct__l1">60</span></hb-cell><hb-cell sort="53"><span class="hbct__l1">53</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="refused">Красная зона</hb-badge></hb-cell></hb-row>
+  <hb-row key="p7"><hb-cell><span class="hbct__l1">Bosphorus Invest</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell sort="99999"><span class="hbct__l1">нет данных</span></hb-cell><hb-cell sort="99999"><span class="hbct__l1">нет данных</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="neutral">Без оценки</hb-badge></hb-cell></hb-row>
+</hb-col-table>
+</hb-panel>
 
 <hb-panel data-roles="admin fin rpo mpo rk mk rm mar mi">
-<hb-sec-head title="Лиды без дела (4)" tip="Сделки в работе («Первый звонок», «В работе», «Горячий»), у которых в таймлайне Bitrix нет ни одного будущего дела. Сначала те, у кого дело уже просрочено."></hb-sec-head>
-<hb-col-table id="speed-problem" label="Проблемные лиды" min-width="760px" data-roles="admin fin rpo mpo rk mk rm mar mi">
-  <hb-col key="deal" label="Сделка" primary width="minmax(180px, 1.4fr)"></hb-col>
+<hb-sec-head title="Заявки без дела (4)" tip="Заявки в работе («Первый звонок», «В работе», «Горячий»), у которых в таймлайне Bitrix нет ни одного будущего дела. Сначала те, у кого дело уже просрочено."></hb-sec-head>
+<p class="note" data-roles="admin fin rpo mpo rk mk rm mar mi">Снимок на сейчас, период не действует.</p>
+<hb-col-table id="speed-problem" label="Проблемные заявки" min-width="760px" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-col key="deal" label="Заявка" primary width="minmax(180px, 1.4fr)"></hb-col>
   <hb-col key="partner" label="Партнёр" width="minmax(160px, 1.2fr)"></hb-col>
   <hb-col key="stage" label="Стадия" width="130px"></hb-col>
   <hb-col key="src" label="Источник" width="140px"></hb-col>
   <hb-col key="late" label="Дело" width="170px"></hb-col>
   <hb-col key="go" label="Bitrix" width="150px"></hb-col>
-  <hb-row key="l1" tone="warn"><hb-cell><span class="hbct__l1">Сделка 58104</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Prime Estates</span></hb-cell><hb-cell><span class="hbct__l1">В работе</span></hb-cell><hb-cell><span class="hbct__l1">Сайт</span></hb-cell><hb-cell><span class="hbct__l1">просрочено с 03.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Сделка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
-  <hb-row key="l2" tone="warn"><hb-cell><span class="hbct__l1">Сделка 58087</span></hb-cell><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span></hb-cell><hb-cell><span class="hbct__l1">Первый звонок</span></hb-cell><hb-cell><span class="hbct__l1">Telegram</span></hb-cell><hb-cell><span class="hbct__l1">просрочено с 05.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Сделка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
-  <hb-row key="l3"><hb-cell><span class="hbct__l1">Сделка 58190</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell><hb-cell><span class="hbct__l1">Горячий</span></hb-cell><hb-cell><span class="hbct__l1">Реклама Meta</span></hb-cell><hb-cell><span class="hbct__l1">дел нет</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Сделка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
-  <hb-row key="l4"><hb-cell><span class="hbct__l1">Сделка 58203</span></hb-cell><hb-cell><span class="hbct__l1">Costa Sol Partners</span></hb-cell><hb-cell><span class="hbct__l1">В работе</span></hb-cell><hb-cell><span class="hbct__l1">Агент</span></hb-cell><hb-cell><span class="hbct__l1">дел нет</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Сделка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="l1" tone="warn"><hb-cell><span class="hbct__l1">Заявка 58104</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Prime Estates</span></hb-cell><hb-cell><span class="hbct__l1">В работе</span></hb-cell><hb-cell><span class="hbct__l1">Сайт</span></hb-cell><hb-cell><span class="hbct__l1">просрочено с 03.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="l2" tone="warn"><hb-cell><span class="hbct__l1">Заявка 58087</span></hb-cell><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span></hb-cell><hb-cell><span class="hbct__l1">Первый звонок</span></hb-cell><hb-cell><span class="hbct__l1">Telegram</span></hb-cell><hb-cell><span class="hbct__l1">просрочено с 05.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="l3"><hb-cell><span class="hbct__l1">Заявка 58190</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell><hb-cell><span class="hbct__l1">Горячий</span></hb-cell><hb-cell><span class="hbct__l1">Реклама Meta</span></hb-cell><hb-cell><span class="hbct__l1">дел нет</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="l4"><hb-cell><span class="hbct__l1">Заявка 58203</span></hb-cell><hb-cell><span class="hbct__l1">Costa Sol Partners</span></hb-cell><hb-cell><span class="hbct__l1">В работе</span></hb-cell><hb-cell><span class="hbct__l1">Агент</span></hb-cell><hb-cell><span class="hbct__l1">дел нет</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
 </hb-col-table>
 </hb-panel>
 
-<hb-panel data-roles="admin fin rpo mpo rk mk rm mar mi">
-<hb-sec-head title="Топ провалов" tip="Сделки, взятые в «Первый звонок» позже чем через 4 часа или вообще без ответа."></hb-sec-head>
-<hb-col-table id="speed-worst" label="Топ провалов" min-width="760px" data-roles="admin fin rpo mpo rk mk rm mar mi">
-  <hb-col key="deal" label="Сделка" primary width="minmax(180px, 1.4fr)"></hb-col>
+<hb-panel data-show-if="ovp:speed.period=Неделя" data-roles="admin fin rpo mpo rk mk rm mar mi">
+<hb-sec-head title="Топ провалов" tip="Заявки, взятые в «Первый звонок» позже чем через 4 часа или вообще без ответа."></hb-sec-head>
+<hb-col-table id="speed-worst-Неделя" label="Топ провалов" min-width="760px" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-col key="deal" label="Заявка" primary width="minmax(180px, 1.4fr)"></hb-col>
   <hb-col key="partner" label="Партнёр" width="minmax(160px, 1.2fr)"></hb-col>
   <hb-col key="frt" label="Ответ" width="170px"></hb-col>
   <hb-col key="created" label="Создана" width="130px"></hb-col>
   <hb-col key="go" label="Bitrix" width="150px"></hb-col>
-  <hb-row key="w1"><hb-cell><span class="hbct__l1">Сделка 57921</span></hb-cell><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 9 ч 20 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">28.11.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Сделка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
-  <hb-row key="w2"><hb-cell><span class="hbct__l1">Сделка 58012</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Prime Estates</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 6 ч 5 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">01.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Сделка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
-  <hb-row key="w3"><hb-cell><span class="hbct__l1">Сделка 58066</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 4 ч 40 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">03.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Сделка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+    <hb-row key="w1"><hb-cell><span class="hbct__l1">Заявка 58402</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 8 ч 48 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">07.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="w2"><hb-cell><span class="hbct__l1">Заявка 58066</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 8 ч 15 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">08.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="w3"><hb-cell><span class="hbct__l1">Заявка 58377</span></hb-cell><hb-cell><span class="hbct__l1">Costa Sol Partners</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 4 ч 54 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">12.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+</hb-col-table>
+</hb-panel>
+<hb-panel data-show-if="ovp:speed.period=Месяц,Свои даты" data-roles="admin fin rpo mpo rk mk rm mar mi">
+<hb-sec-head title="Топ провалов" tip="Заявки, взятые в «Первый звонок» позже чем через 4 часа или вообще без ответа."></hb-sec-head>
+<hb-col-table id="speed-worst-Месяц" label="Топ провалов" min-width="760px" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-col key="deal" label="Заявка" primary width="minmax(180px, 1.4fr)"></hb-col>
+  <hb-col key="partner" label="Партнёр" width="minmax(160px, 1.2fr)"></hb-col>
+  <hb-col key="frt" label="Ответ" width="170px"></hb-col>
+  <hb-col key="created" label="Создана" width="130px"></hb-col>
+  <hb-col key="go" label="Bitrix" width="150px"></hb-col>
+    <hb-row key="w1"><hb-cell><span class="hbct__l1">Заявка 57921</span></hb-cell><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 9 ч 20 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">28.11.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="w2"><hb-cell><span class="hbct__l1">Заявка 58012</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Prime Estates</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 6 ч 5 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">01.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="w3"><hb-cell><span class="hbct__l1">Заявка 58066</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 4 ч 40 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">03.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+</hb-col-table>
+</hb-panel>
+<hb-panel data-show-if="ovp:speed.period=Квартал" data-roles="admin fin rpo mpo rk mk rm mar mi">
+<hb-sec-head title="Топ провалов" tip="Заявки, взятые в «Первый звонок» позже чем через 4 часа или вообще без ответа."></hb-sec-head>
+<hb-col-table id="speed-worst-Квартал" label="Топ провалов" min-width="760px" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-col key="deal" label="Заявка" primary width="minmax(180px, 1.4fr)"></hb-col>
+  <hb-col key="partner" label="Партнёр" width="minmax(160px, 1.2fr)"></hb-col>
+  <hb-col key="frt" label="Ответ" width="170px"></hb-col>
+  <hb-col key="created" label="Создана" width="130px"></hb-col>
+  <hb-col key="go" label="Bitrix" width="150px"></hb-col>
+    <hb-row key="w1"><hb-cell><span class="hbct__l1">Заявка 57921</span></hb-cell><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 8 ч 56 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">02.10.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="w2"><hb-cell><span class="hbct__l1">Заявка 58415</span></hb-cell><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 5 ч 58 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">08.10.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="w3"><hb-cell><span class="hbct__l1">Заявка 58066</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 4 ч 20 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">24.11.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+</hb-col-table>
+</hb-panel>
+<hb-panel data-show-if="ovp:speed.period=Год" data-roles="admin fin rpo mpo rk mk rm mar mi">
+<hb-sec-head title="Топ провалов" tip="Заявки, взятые в «Первый звонок» позже чем через 4 часа или вообще без ответа."></hb-sec-head>
+<hb-col-table id="speed-worst-Год" label="Топ провалов" min-width="760px" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-col key="deal" label="Заявка" primary width="minmax(180px, 1.4fr)"></hb-col>
+  <hb-col key="partner" label="Партнёр" width="minmax(160px, 1.2fr)"></hb-col>
+  <hb-col key="frt" label="Ответ" width="170px"></hb-col>
+  <hb-col key="created" label="Создана" width="130px"></hb-col>
+  <hb-col key="go" label="Bitrix" width="150px"></hb-col>
+    <hb-row key="w1"><hb-cell><span class="hbct__l1">Заявка 58012</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Prime Estates</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 9 ч 54 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">07.02.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="w2"><hb-cell><span class="hbct__l1">Заявка 58377</span></hb-cell><hb-cell><span class="hbct__l1">Costa Sol Partners</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 9 ч 12 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">19.09.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
+  <hb-row key="w3"><hb-cell><span class="hbct__l1">Заявка 58066</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell><hb-cell><hb-badge tone="refused">FRT 8 ч 35 мин</hb-badge></hb-cell><hb-cell><span class="hbct__l1">04.12.2026</span></hb-cell><hb-cell><a class="btn btn--link btn--s" href="#bitrix" target="_blank" rel="noopener" data-roles="admin fin rpo mpo rk mk rm mar mi" data-act="toast:Заявка открыта в Bitrix24 в новой вкладке (в демо внешняя ссылка не ведёт на сайт Bitrix24)">В Bitrix<svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a></hb-cell></hb-row>
 </hb-col-table>
 </hb-panel>
 
@@ -114,7 +313,7 @@
 <div class="stack" data-mock-only>
   <hb-loading shape="tiles"></hb-loading>
   <hb-loading shape="table" rows="4"></hb-loading>
-  <hb-empty kind="genuine" icon="inbox" title="За период строк нет">Не было сделок с замеренной реакцией.</hb-empty>
+  <hb-empty kind="genuine" icon="inbox" title="За период строк нет">Не было заявок с замеренной реакцией.</hb-empty>
   <hb-empty kind="filtered" icon="search-x" title="Партнёр не найден">Проверьте название или сбросьте поиск.</hb-empty>
   <hb-notice tone="err" title="Отчёт не загрузился">Сетевая ошибка, обновите страницу.</hb-notice>
   <hb-empty kind="restricted" icon="lock" title="Нет доступа к отчётам">Закрыто для SMM, Компл. и Утв.</hb-empty>

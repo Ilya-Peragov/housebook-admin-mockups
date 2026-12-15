@@ -25,7 +25,7 @@
   </div>
 </hb-panel>
 
-<hb-panel title="Повторный вход" tip="Вход в раздел действует пятнадцать минут и записывается в журнал. Это замена второму утверждающему: без свежего входа сервер утверждение не примет.">
+<hb-panel title="Повторный вход" data-roles="fin utv" tip="Вход в раздел действует пятнадцать минут и записывается в журнал. Это замена второму утверждающему: без свежего входа сервер утверждение не примет.">
   <button slot="actions" type="button" class="btn" data-open="po-step-ok" data-roles="fin utv" data-act="need:#po-pass; sess:stepup.ok=1; log:sess:stepup|auth|lock|in|Повторный вход выполнен|Вход в раздел действует 15 минут"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>Войти</span></button>
   <div class="stack">
     <hb-text-field id="po-pass" type="password" label="Пароль аккаунта" data-roles="fin utv" hint="Причина отказа не раскрывается."></hb-text-field>
@@ -85,19 +85,19 @@
 <hb-kpi-grid cols="3">
   <hb-kpi label="На проверке" value="2" note="заявки на выплату" tone="warn" data-cnt="preq.status=work"></hb-kpi>
   <hb-kpi label="Одобрено" value="0" note="ждут включения в партию" data-cnt="preq.status=approved"></hb-kpi>
-  <hb-kpi label="В партии USD" value="0" note="уйдут провайдеру" data-cnt="preq.status=inbatch,paid"></hb-kpi>
+  <hb-kpi label="Заявки в партии USD" value="0" note="из этого раздела, уйдут провайдеру" data-cnt="preq.status=inbatch,paid"></hb-kpi>
 </hb-kpi-grid>
 <hb-panel title="Заявки на выплату: одобрение" tip="Заявка проходит путь: новая, на проверке (вкладка «Заявки»), одобрена здесь, в партии (вкладка «Партии»), выплачена. Одобряют финансист и роль «Утверждение выплат», администратор только смотрит.">
   <hb-col-table id="po-requests" label="Заявки на выплату на проверке" min-width="760px">
     <hb-col key="p" label="Партнёр" primary width="minmax(180px, 1.2fr)"></hb-col>
     <hb-col key="a" label="Сумма" numeric width="150px"></hb-col>
     <hb-col key="d" label="Подана" width="170px"></hb-col>
-    <hb-col key="g" label="Решение" width="minmax(220px, 1.2fr)"></hb-col>
+    <hb-col key="g" label="Решение" width="minmax(220px, 1.2fr)" data-roles="fin utv"></hb-col>
     <hb-row key="r1" data-ent="preq:r1" data-show-if="preq:r1.status=work">
       <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Ирина С.</span><span class="hbct__l2">код 4F7A-0201</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">7 400,00 USD</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">12.12.2026, 09:42</span></hb-cell>
-      <hb-cell>
+      <hb-cell data-roles="fin utv">
         <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
         <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
       </hb-cell>
@@ -106,7 +106,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Марат А.</span><span class="hbct__l2">код 4F7A-0188</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">5 200,00 USD</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">11.12.2026, 17:05</span></hb-cell>
-      <hb-cell>
+      <hb-cell data-roles="fin utv">
         <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
         <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
       </hb-cell>
@@ -115,7 +115,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Ольга К.</span><span class="hbct__l2">код 4F7A-0175</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">148 000,00 THB</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">10.12.2026, 11:20</span></hb-cell>
-      <hb-cell>
+      <hb-cell data-roles="fin utv">
         <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
         <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
       </hb-cell>
@@ -124,7 +124,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Денис О.</span><span class="hbct__l2">код 4F7A-0162</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">3 850,00 USD</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">09.12.2026, 14:12</span></hb-cell>
-      <hb-cell>
+      <hb-cell data-roles="fin utv">
         <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
         <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
       </hb-cell>
@@ -133,7 +133,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Сергей К.</span><span class="hbct__l2">код 4F7A-0149</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">1 500,00 USD</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">08.12.2026, 10:31</span></hb-cell>
-      <hb-cell>
+      <hb-cell data-roles="fin utv">
         <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
         <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
       </hb-cell>
@@ -142,7 +142,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Анна П.</span><span class="hbct__l2">код 4F7A-0131</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">2 100,00 EUR</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">05.12.2026, 12:00</span></hb-cell>
-      <hb-cell>
+      <hb-cell data-roles="fin utv">
         <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
         <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
       </hb-cell>
@@ -151,7 +151,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Илья В.</span><span class="hbct__l2">код 4F7A-0117</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">900,00 USD</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">03.12.2026, 16:48</span></hb-cell>
-      <hb-cell>
+      <hb-cell data-roles="fin utv">
         <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
         <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
       </hb-cell>
@@ -160,7 +160,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Партнёр без имени</span><span class="hbct__l2">код 4F7A-0098</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">600,00 AED</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">28.11.2026, 09:15</span></hb-cell>
-      <hb-cell>
+      <hb-cell data-roles="fin utv">
         <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
         <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
       </hb-cell>
@@ -190,14 +190,14 @@
 
 <hb-panel title="Журнал смен типа" tip="Журнал смен Application Type и пересчёта комиссии для апрува (ТЗ кабинета Sourcer, раздел «Изменение уровня заявки»). Суммы и доли приходят из расчёта системы: интерфейс комиссию не считает, а только показывает до и после. Видит и одобряет администратор.">
   <hb-switch slot="actions" label="Только ждущие" data-roles="admin fin utv" data-l-filter="rc-log|rcl.status=wait"></hb-switch>
-  <hb-col-table id="rc-log" label="Журнал смен типа заявки" min-width="1100px">
+  <hb-col-table id="rc-log" label="Журнал смен типа заявки" min-width="1180px">
   <hb-col key="when" label="Когда" sortable width="170px"></hb-col>
   <hb-col key="app" label="Заявка" primary width="120px"></hb-col>
   <hb-col key="type" label="Тип" width="minmax(200px, 1.2fr)"></hb-col>
-  <hb-col key="who" label="Кто сменил" width="minmax(180px, 1fr)"></hb-col>
+  <hb-col key="who" label="Кто сменил" width="minmax(260px, 1.4fr)"></hb-col>
   <hb-col key="share" label="Доля Sourcer" width="130px"></hb-col>
   <hb-col key="sum" label="Комиссия" width="minmax(160px, 1fr)"></hb-col>
-  <hb-col key="st" label="Состояние" width="minmax(200px, 1.2fr)"></hb-col>
+  <hb-col key="st" label="Состояние" width="minmax(220px, 1.2fr)"></hb-col>
   <hb-row key="r6" data-ent="rcl:r6">
     <hb-cell sort="r6"><span class="hbct__l1">13.12.2026, 10:24</span></hb-cell>
     <hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30141" data-card="app:HB-30141">HB-30141</a></hb-cell>
@@ -212,7 +212,7 @@
     <hb-cell sort="r5"><span class="hbct__l1">13.12.2026, 09:02</span></hb-cell>
     <hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30142" data-card="app:HB-30142">HB-30142</a></hb-cell>
     <hb-cell><span class="hbct__l1">Request → Country Selection</span></hb-cell>
-    <hb-cell><span class="hbct__l1">Система</span><span class="hbct__l2">автоповышение по правилу ТЗ</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Система</span><span class="hbct__l2">автоповышение по правилу уровней</span></hb-cell>
     <hb-cell><span class="hbct__l1">30% → 40%</span></hb-cell>
     <hb-cell><span class="hbct__l1">1 100 USD → 1 450 USD</span></hb-cell>
     <hb-cell><hb-badge tone="warning" icon="clock" data-f="$.status">Ждёт</hb-badge><span class="hbct__l2" data-f="$.note" data-f-as="text"></span></hb-cell>
@@ -232,7 +232,7 @@
     <hb-cell sort="r3"><span class="hbct__l1">11.12.2026, 12:15</span></hb-cell>
     <hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30150" data-card="app:HB-30150">HB-30150</a></hb-cell>
     <hb-cell><span class="hbct__l1">Request → Country Selection</span></hb-cell>
-    <hb-cell><span class="hbct__l1">Система</span><span class="hbct__l2">автоповышение по правилу ТЗ</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Система</span><span class="hbct__l2">автоповышение по правилу уровней</span></hb-cell>
     <hb-cell><span class="hbct__l1">30% → 40%</span></hb-cell>
     <hb-cell><span class="hbct__l1">900 USD → 1 200 USD</span></hb-cell>
     <hb-cell><hb-badge tone="won" icon="circle-check" data-f="$.status">Одобрено</hb-badge><span class="hbct__l2" data-f="$.note" data-f-as="text">Админ Анна Петрова, 11.12.2026, 15:30</span></hb-cell>
@@ -272,7 +272,7 @@
 </hb-panel>
 </div>
 
-<hb-confirm id="po-approve-confirm" title="Утвердить выплату?" tone="danger" confirm="Утвердить" data-act="batch:usd-2026-12-A.status=approved; batch:usd-2026-12-A.approvedAt=Сегодня; batch:usd-2026-12-A.approvedBy=Сегодня, после повторного входа; binstr:i1.status=issued; binstr:i2.status=issued; binstr:i1.tries=1; binstr:i2.tries=1; log:batch:usd-2026-12-A|batch|check|in|Партия утверждена|Основание: {#po-basis}. Инструкции выданы провайдеру; open:po-approved">Партия pb_2026-12-A_usd_01 уйдёт провайдеру на выплату, отменить нельзя.</hb-confirm>
+<hb-confirm id="po-approve-confirm" title="Утвердить выплату?" tone="danger" confirm="Утвердить" data-act="batch:usd-2026-12-A.status=approved; batch:usd-2026-12-A.approvedAt=Сегодня; batch:usd-2026-12-A.approvedBy=Сегодня, после повторного входа; binstr:i1.status=issued; binstr:i2.status=issued; binstr:i1.tries=1; binstr:i2.tries=1; batch:usd-2026-12-A.basis=#po-basis; log:batch:usd-2026-12-A|batch|check|in|Партия утверждена|Основание: {#po-basis}. Инструкции выданы провайдеру; open:po-approved">Партия pb_2026-12-A_usd_01 уйдёт провайдеру на выплату, отменить нельзя.</hb-confirm>
 <hb-confirm id="po-id-confirm" title="Подтвердить личность партнёра?" tone="neutral" confirm="Подтвердить" data-act="ptid:pt_30418.status=confirmed; ptid:pt_30418.method=#po-how; log:ptid:pt_30418|ptid|shield|in|Личность подтверждена|Способ: {#po-how}. {#po-what}; toast:Личность партнёра подтверждена: из отказов сервера строка pt_30418 ушла">Партнёру станут доступны выплаты. <hb-info-tip text="Способ и ваша строка проверки запишутся в журнал."></hb-info-tip></hb-confirm>
 <hb-confirm id="po-id-withdraw" title="Снять подтверждение личности?" tone="danger" confirm="Снять" data-act="ptid:pt_30418.status=not-confirmed; ptid:pt_30418.method=-; log:ptid:pt_30418|ptid|shield|bad|Подтверждение личности снято|Причина: {#po-why}; toast:Подтверждение снято: выплаты партнёру будут отсеиваться">Выплаты партнёру будут отсеиваться.</hb-confirm>
 <hb-confirm id="rc-approve" title="Одобрить пересчёт комиссии?" data-f-title="Одобрить пересчёт комиссии по {$.app}?" tone="neutral" confirm="Одобрить" data-act="$.status=approved; $.note=Сегодня, пересчёт принят; log:$|rcl|check|in|Пересчёт комиссии одобрен|Комиссия по заявке обновлена; toast:Пересчёт одобрен">Комиссия по заявке станет такой, как в расчёте системы. <hb-info-tip text="Суммы считает система, интерфейс их не пересчитывает. Решение и ваше имя запишутся в журнал."></hb-info-tip></hb-confirm>
@@ -288,14 +288,14 @@
     <hb-fact label="Сумма к выплате"><span data-cnt-sum="preq.usd & preq.status=inbatch,paid">48 250</span> USD</hb-fact>
     <hb-fact label="Получателей"><span data-cnt="preq.status=inbatch,paid">14</span></hb-fact>
     <hb-fact label="Утвердил"><span data-f="batch:usd-2026-12-A.approvedBy" data-f-as="text">Ирина Ф., 12.12.2026, 11:05</span></hb-fact>
-    <hb-fact label="Основание">Сверка с реестром от 11.12</hb-fact>
+    <hb-fact label="Основание"><span data-f="batch:usd-2026-12-A.basis" data-f-as="text">Сверка с реестром от 11.12</span></hb-fact>
   </hb-kv>
   <hb-col-table id="po-approved-tbl" label="Реестр инструкций провайдеру" min-width="520px">
     <hb-col key="p" label="Получатель" primary width="minmax(160px, 1.2fr)"></hb-col>
     <hb-col key="s" label="Сумма, USD" numeric width="130px"></hb-col>
     <hb-col key="st" label="Состояние" width="160px"></hb-col>
-    <hb-row key="a1" data-ent="binstr:i1"><hb-cell><span class="hbct__l1">Ирина С.</span></hb-cell><hb-cell sort="7400"><span class="hbct__l1">7 400</span></hb-cell><hb-cell><hb-badge status="in-work" data-f="$.status">Выдана провайдеру</hb-badge></hb-cell></hb-row>
-    <hb-row key="a2" data-ent="binstr:i2"><hb-cell><span class="hbct__l1">Марат А.</span></hb-cell><hb-cell sort="5200"><span class="hbct__l1">5 200</span></hb-cell><hb-cell><hb-badge status="in-work" data-f="$.status">Выдана провайдеру</hb-badge></hb-cell></hb-row>
+    <hb-row key="a1" data-ent="binstr:i1"><hb-cell><span class="hbct__l1">Тимофей Л.</span></hb-cell><hb-cell sort="7100"><span class="hbct__l1">7 100</span></hb-cell><hb-cell><hb-badge status="in-work" data-f="$.status">Выдана провайдеру</hb-badge></hb-cell></hb-row>
+    <hb-row key="a2" data-ent="binstr:i2"><hb-cell><span class="hbct__l1">Нина Ф.</span></hb-cell><hb-cell sort="6400"><span class="hbct__l1">6 400</span></hb-cell><hb-cell><hb-badge status="in-work" data-f="$.status">Выдана провайдеру</hb-badge></hb-cell></hb-row>
   </hb-col-table>
 </hb-modal>
 <hb-modal id="rc-reject" title="Отклонить пересчёт" size="m" stack data-f-title="Отклонить пересчёт по {$.app}" data-act="need:#rc-reason; $.status=rejected; $.reason=#rc-reason; $.note=Причина: {#rc-reason}; log:$|rcl|x|bad|Пересчёт комиссии отклонён|{#rc-reason}; toast:Пересчёт отклонён: комиссия осталась прежней">

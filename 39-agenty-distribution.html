@@ -10,8 +10,10 @@
 <hb-notice icon="info" title="Экран открыт на просмотр" data-hb-except="admin rpo">Менять настройку может руководитель отдела. <hb-info-tip text="Настройку меняют руководитель партнёрского отдела (Дарья Осипова) и полный администратор. Дежурного ставит сотрудник партнёрского отдела. Вам видно, как раскладываются регистрации, и можно построить план переназначения"></hb-info-tip></hb-notice>
 
 <hb-kpi-grid cols="4" data-roles="admin rpo mpo rm mar mi">
-  <hb-kpi label="Сегодня" value="12.12.2026" note="дата распределения"></hb-kpi>
-  <hb-kpi label="Получатель" value="Илья Волков" note="следующая регистрация"></hb-kpi>
+  <hb-kpi label="Сегодня" value="14.12.2026" note="дата распределения"></hb-kpi>
+  <hb-kpi label="Получатель" value="Илья Волков" note="следующая регистрация по кругу" tip="Получатель назначается по очереди и может отличаться от дежурного: дежурный отвечает за срочные вопросы." data-show-if="queue:main.mode=rotation"></hb-kpi>
+  <hb-kpi label="Получатель" value="Анна Петрова" note="все регистрации одному" data-live-only data-show-if="queue:main.mode=single"></hb-kpi>
+  <hb-kpi label="Получатель" value="По графику" note="круг по названным в периоде" data-live-only data-show-if="queue:main.mode=schedule"></hb-kpi>
   <hb-kpi label="В отделе" value="5" note="менеджеров"></hb-kpi>
   <hb-kpi label="В очереди" value="4" note="из 5 менеджеров" ring="80" data-cnt="queue.inQueue=1"></hb-kpi>
 </hb-kpi-grid>
@@ -19,11 +21,11 @@
 <div class="ov-grid">
 <hb-panel title="Состав очереди" tip="Кто участвует в распределении новых регистраций. Снятая галочка выводит сотрудника из очереди во всех режимах, включая график, но не трогает под-роль и доступы: сотрудник по-прежнему менеджер партнёрского отдела и видит свои карточки, просто круг его пропускает. Уже закреплённые за ним люди и организации остаются за ним; снять такое закрепление можно на карточке" data-roles="admin rpo mpo rm mar mi">
   <div class="stack">
-    <hb-check data-f="$.inQueue" checked data-ent="queue:m-anna" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">Анна Петрова, anna.petrova@housebook.example <hb-badge tone="ok">Дежурный</hb-badge></hb-check>
-    <hb-check data-f="$.inQueue" data-ent="queue:m-ilya" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" label="Илья Волков, ilya.volkov@housebook.example" checked data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"></hb-check>
-    <hb-check data-f="$.inQueue" data-ent="queue:m-sergey" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" label="Сергей Ким, sergey.kim@housebook.example" checked data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"></hb-check>
+    <hb-check data-f="$.inQueue" checked data-ent="queue:m-anna" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">Анна Петрова, anna.petrova@housebook.example <hb-badge tone="ok" data-show-if="queue:main.onduty=Анна Петрова">Дежурный</hb-badge></hb-check>
+    <hb-check data-f="$.inQueue" data-ent="queue:m-ilya" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" checked data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">Илья Волков, ilya.volkov@housebook.example <hb-badge tone="ok" data-show-if="queue:main.onduty=Илья Волков">Дежурный</hb-badge></hb-check>
+    <hb-check data-f="$.inQueue" data-ent="queue:m-sergey" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" checked data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">Сергей Ким, sergey.kim@housebook.example <hb-badge tone="ok" data-show-if="queue:main.onduty=Сергей Ким">Дежурный</hb-badge></hb-check>
     <hb-check data-f="$.inQueue" data-ent="queue:m-maria" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">Мария Орлова, maria.orlova@housebook.example <hb-badge tone="warn">снят с очереди</hb-badge></hb-check>
-    <hb-check data-f="$.inQueue" data-ent="queue:m-darya" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" label="Дарья Осипова, daria.osipova@housebook.example" checked data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"></hb-check>
+    <hb-check data-f="$.inQueue" data-ent="queue:m-darya" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" checked data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">Дарья Осипова, daria.osipova@housebook.example <hb-badge tone="ok" data-show-if="queue:main.onduty=Дарья Осипова">Дежурный</hb-badge></hb-check>
   </div>
   <p class="note" data-hb-except="admin rpo">Состав меняют руководитель отдела и администратор.</p>
   <hb-sec-head title="История состава"></hb-sec-head>
@@ -38,7 +40,7 @@
 </hb-panel>
 <div class="stack">
 <hb-panel title="Дежурный сегодня" tip="Кто сегодня на связи по срочным вопросам. Рядом с его именем на экранах появляется пометка «Дежурный», и утреннее сообщение о зависших заявках называет его по имени. Дежурство ставится на один день и само сменяется в полночь" data-roles="admin rpo mpo rm mar mi">
-  <button slot="actions" type="button" class="btn btn--s" data-open="duty-clear" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Снять дежурство</button>
+  <button slot="actions" type="button" class="btn btn--s" data-open="duty-clear" data-roles="admin rpo mpo" data-show-if="queue:main.onduty!=-"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Снять дежурство</button>
   <p data-ent="queue:main" data-hide-if="$.onduty=-">Дежурит <b data-f="$.onduty" data-f-as="text">Анна Петрова</b> <span class="note">· назначил(а) Дарья Осипова</span></p>
   <hb-select data-ent="queue:main" data-f="$.onduty" data-act-change="$.onduty=@value; log:$|duty|user-check|in|Дежурный назначен|{@value}; toast:Дежурит {@value}" label="Кто дежурит" placeholder="Выберите сотрудника" data-roles="admin rpo mpo rm mar mi" data-view="rm mar mi">
     <hb-option value="Анна Петрова" mark="АП" selected>Анна Петрова</hb-option>
@@ -49,9 +51,9 @@
   <p class="note" data-hb-except="admin rpo mpo">Дежурного ставит партнёрский отдел.</p>
 </hb-panel>
 <hb-panel title="Режим" tip="«Все на одного»: все новые регистрации уходят одному сотруднику, для больничных и отпусков разом. «По графику»: периоды с датами, внутри периода круг идёт только по названным сотрудникам. Оба варианта показаны ниже в «Состояниях макета»" data-roles="admin rpo mpo rm mar mi">
-  <button slot="actions" type="button" class="btn btn--s" data-open="dist-revert" data-roles="admin rpo">Вернуть сохранённое</button>
+  <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: режим"><hb-item open="dist-revert" data-roles="admin rpo">Вернуть сохранённое</hb-item></hb-menu>
   <button slot="actions" type="button" class="btn btn--acc" data-open="dist-save" data-roles="admin rpo">Сохранить</button>
-  <hb-seg label="Режим" data-ent="queue:main" data-f="$.mode" data-act-change="$.mode=@value; log:$|mode|settings|in|Режим выбран, не сохранён|{@value}" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">
+  <hb-seg label="Режим" data-ent="queue:main" data-f="$.mode" data-act-change="$.mode=@value; log:$|mode|settings|in|Режим выбран, не сохранён|{@value}; toast:Режим выбран, нажмите «Сохранить», чтобы он вступил в силу" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">
     <hb-option value="rotation" selected>По очереди</hb-option><hb-option value="single">Все на одного</hb-option><hb-option value="schedule">По графику</hb-option>
   </hb-seg>
   <p class="note">Регистрации идут менеджерам по кругу, это режим по умолчанию.</p>
@@ -61,7 +63,7 @@
 </div>
 
 <hb-panel title="Незакреплённые карточки" tip="Карточки агентов и локальных партнёров без ответственного. Сухой просмотр («Показать план») показывает, кому что достанется, и ничего не записывает, пока не нажата «Переназначить»" data-roles="admin rpo mpo rm mar mi">
-  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo rm mar mi" data-act="toast:План построен: 4 карточки, ничего не изменено"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Показать план</button>
+  <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: нераспределённые"><hb-item icon="refresh-cw" data-roles="admin rpo mpo rm mar mi" data-act="toast:План построен: 4 карточки, ничего не изменено">Показать план</hb-item></hb-menu>
   <button slot="actions" type="button" class="btn btn--s" data-open="dist-reassign" data-roles="admin rpo">Переназначить 4</button>
   <p class="note">Ещё 2 карточки без ответственного оставлены руками, план их не трогает.</p>
   <hb-col-table id="dist-plan" label="План переназначения" sortable>

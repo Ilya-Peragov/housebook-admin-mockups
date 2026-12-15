@@ -195,6 +195,11 @@
     var cs = el.classList && el.classList.contains("cs") ? el : el.closest && el.closest(".cs");
     if (cs && window.HB && window.HB.selectValue) {
       var v = window.HB.selectValue(cs);
+      /* «Новое значение» в списке с addable: берём текст из соседнего поля, а не служебный код */
+      if (v === "__new") {
+        var nin = cs.nextElementSibling;
+        return nin && nin.hasAttribute && nin.hasAttribute("data-hb-new") ? nin.value.trim() : "";
+      }
       return Array.isArray(v) ? v.join(", ") : str(v).trim();
     }
     var pressed = el.querySelectorAll ? el.querySelectorAll('[aria-pressed="true"]') : [];
@@ -214,19 +219,33 @@
     return valueOf(el);
   }
 
+  /* {#id:label} - подпись выбранного варианта (сегмент, список), а не его значение: «Голос AI» вместо voice-ai */
+  function labelVal(id) {
+    var el = doc && doc.getElementById(id);
+    if (!el) return "";
+    var pressed = el.querySelector ? el.querySelector('[aria-pressed="true"]') : null;
+    if (pressed) return pressed.textContent.replace(/\s+/g, " ").trim();
+    var cs = el.classList && el.classList.contains("cs") ? el : (el.closest && el.closest(".cs")) || (el.querySelector && el.querySelector(".cs"));
+    var li = cs && cs.querySelector('.cs__opt[aria-selected="true"]');
+    var nm = li && (li.querySelector(".cs__t,.cs__n") || li);
+    return nm ? nm.textContent.replace(/\s+/g, " ").trim() : readVal(id);
+  }
   /* ---------- подстановки {#id} {$.field} {ent.field} {@value} в текстах ---------- */
   function fmt(text, env) {
     return str(text).replace(/\{([^{}]+)\}/g, function (m, expr) {
       expr = expr.trim();
+      /* {$.поле:raw} - значение поля как оно хранится (ключ словаря), а не подпись: так «до спама» запоминает статус и возвращает его же */
+      var raw = /:raw$/.test(expr);
+      if (raw) expr = expr.replace(/:raw$/, "");
       if (expr === "@value") return env && env.value != null ? str(env.value) : "";
-      if (expr.charAt(0) === "#") return readVal(expr.slice(1));
+      if (expr.charAt(0) === "#") return /:label$/.test(expr) ? labelVal(expr.slice(1).replace(/:label$/, "")) : readVal(expr.slice(1));
       if (expr === "$") return resolveEnt("$", env && env.el);
       var ref = splitRef(expr);
       if (!ref) return m;
       var ent = resolveEnt(ref.ent, env && env.el);
       if (!ent) return "";
       var v = get(ent, ref.field), d = valueDef(ent, ref.field, v);
-      return d && d.label ? d.label : v;
+      return !raw && d && d.label ? d.label : v;
     });
   }
 
@@ -239,7 +258,7 @@
     out.push(cur);
     return out.map(function (x) { return x.replace(/\\;/g, ";").trim(); }).filter(Boolean);
   }
-  var KW = ["need", "toast", "log", "open", "go", "each", "tab"];
+  var KW = ["need", "toast", "log", "open", "go", "each", "tab", "close", "clear"];
   function parseOp(op) {
     if (op === "close") return { k: "close" };
     var i = op.indexOf(":");
@@ -333,11 +352,20 @@
   function expandOpt(ops, ctxEl) {
     var out = [];
     ops.forEach(function (o) {
+      /* if:#id=значение|операторы и ifnot:... - операторы выполняются, только если поле ввода #id равно (не равно) значению;
+         телефоны и числа сравниваются по цифрам; несколько операторов внутри через \; */
+      var q = /^(if|ifnot):\s*#?([^=\s|]+)\s*=\s*([^|]*)\|([\s\S]+)$/.exec(o);
+      if (q) {
+        var a1 = readVal(q[2]).trim(), b1 = q[3].trim(), dg = /^[+\d][\d\s()+-]*$/.test(b1);
+        var hit = dg ? a1.replace(/\D/g, "") === b1.replace(/\D/g, "") && !!a1 : a1.toLowerCase() === b1.toLowerCase();
+        if ((q[1] === "if") === hit) splitOps(q[4]).forEach(function (x) { out.push(x); });
+        return;
+      }
       var c = /^chg:\s*#?([^,\s|]+)\s*,\s*([^|\s]+)\s*\|([\s\S]+)$/.exec(o);
       if (c) {
         var v = readVal(c[1]), e = ctxEnt(ctxEl);
         var cur = e ? get(e, c[2]) : "", el0 = doc.getElementById(c[1]), base = cur || (el0 && el0.__base !== undefined ? el0.__base : v); /* не трогали и поля нет: значит не менялось */
-        if (v && v !== "-" && e && v !== base) out.push(c[3].trim());
+        if (v && v !== "-" && e && v !== base) splitOps(c[3]).forEach(function (x) { out.push(x); }); /* несколько операторов внутри ветки пишутся через \; */
         return;
       }
       var m = /^opt:\s*#?([^\s;]+)\s*$/.exec(o);
@@ -398,11 +426,22 @@
         continue;
       }
       if (op.k === "toast") { res.toast = sub(op.arg); continue; }
+      if (op.k === "clear") {
+        /* clear:#id[,#id2] - очистить текстовое поле (поле заметки после «Добавить»); ставится после log и toast, которые читают значение */
+        op.arg.split(",").forEach(function (cid) {
+          var ce = doc.getElementById(cid.trim().replace(/^#/, ""));
+          if (!ce) { warn("clear: нет поля с id «" + cid.trim() + "»", ctxEl); return; }
+          var cf = ce.matches("textarea,input") ? ce : ce.querySelector("textarea,input:not([type=hidden])");
+          if (cf) { cf.value = ""; cf.dispatchEvent(new Event("input", { bubbles: true })); }
+        });
+        continue;
+      }
       if (op.k === "tab") {
         /* tab:ID - вкладка (id кнопки, либо id панели, которой она управляет); tab:ID_ГРУППЫ|ключ - вкладка с ключом в блоке вкладок с этим id */
         var tparts = op.arg.split("|"), tid2 = tparts[0].trim().replace(/^#/, ""), tkey = tparts.length > 1 ? tparts.slice(1).join("|").trim() : "";
         var tbtn = findTab(tid2, tkey);
-        if (!tbtn) warn("tab: вкладка «" + op.arg + "» не найдена", ctxEl); else tbtn.click();
+        if (!tbtn) warn("tab: вкладка «" + op.arg + "» не найдена", ctxEl);
+        else { tbtn.click(); try { tbtn.scrollIntoView({ block: "nearest" }); } catch (e) { /* silent-ok: прокрутка необязательна */ } }
         continue;
       }
       if (op.k === "each") {
@@ -423,7 +462,7 @@
         res.opened = openDlg(op.arg.replace(/^#/, ""), ent, ctxEl) || res.opened;
         continue;
       }
-      if (op.k === "close") { var cd = dlgOf(ctxEl); if (cd) { closeDlg(cd); res.closed = true; } continue; }
+      if (op.k === "close") { var cd = op.arg ? doc.getElementById(op.arg.replace(/^#/, "")) : dlgOf(ctxEl); if (cd) { closeDlg(cd); if (!op.arg) res.closed = true; } continue; }
       if (op.k === "go") {
         var parts2 = op.arg.split("#"), file = parts2[0].trim(), hash = parts2.slice(1).join("#").trim();
         var here = (location.pathname.split("/").pop() || "");
@@ -448,6 +487,10 @@
   /* ---------- toast ---------- */
   function toast(text, kind) {
     if (!doc || !doc.body || !text || text === "-") return; /* «toast:-» гасит и сообщение по умолчанию */
+    /* карточка во фрейме шторки удалена действием и шторка закрывается: сообщение показывает родитель (фрейм сейчас уберут) */
+    try {
+      if (CARD && window.frameElement && window.parent !== window && !exists(CARD) && window.parent.HBLive && window.parent.HBLive.toast) { window.parent.HBLive.toast(text, kind); return; }
+    } catch (e) { /* silent-ok: родитель недоступен, сообщение остаётся во фрейме */ }
     var box = doc.getElementById("hbl-toasts");
     if (!box) {
       box = doc.createElement("div");
@@ -475,6 +518,8 @@
     doc.querySelectorAll("[data-ent],[data-show-if],[data-hide-if]").forEach(function (el) {
       var off = false, e = el.getAttribute("data-ent");
       if (e && e.charAt(0) !== "$" && !exists(e)) off = true;
+      /* заявка, отмеченная спамом, уходит из всех списков, кроме страницы «Спам» (и карточка самой заявки остаётся: у неё CARD) */
+      if (!off && !CARD && e && /^(req|app|prj):/.test(e) && get(e, "status") === "spam" && doc.body && doc.body.getAttribute("data-tab") !== "spam" && doc.body.getAttribute("data-tab") !== "sorting") off = true;
       var si = el.getAttribute("data-show-if"), hi = el.getAttribute("data-hide-if");
       if (!off && si != null) { var c1 = el.__liveShow && el.__liveShow.src === si ? el.__liveShow.c : (el.__liveShow = { src: si, c: parseConds(si, ";", el, "data-show-if") }).c; if (!condsHold(c1, el)) off = true; }
       if (!off && hi != null) { var c2 = el.__liveHide && el.__liveHide.src === hi ? el.__liveHide.c : (el.__liveHide = { src: hi, c: parseConds(hi, ";", el, "data-hide-if") }).c; if (c2.length && condsHold(c2, el)) off = true; }
@@ -772,6 +817,9 @@
       var ents = eventsOf(el), all = [];
       ents.forEach(function (e) { (store.events[e] || []).forEach(function (ev) { all.push(ev); }); });
       all.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+      /* data-events-type="note": на ленте только события этих типов (вкладка «Заметки» карточки не показывает смену статуса и запросы) */
+      var evTypes = String(el.getAttribute("data-events-type") || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+      if (evTypes.length) all = all.filter(function (ev) { return evTypes.indexOf(ev.type) >= 0; });
       var synth = null;
       if (!all.length && ents.length === 1) {
         var tl0 = el.matches(".tline") ? el : el.querySelector(".tline");
@@ -806,6 +854,16 @@
         el.querySelectorAll("[data-live-day]").forEach(function (x) { x.remove(); });
         var d2 = buildDay(plain, synth ? synth.label : undefined); d2.setAttribute("data-live-day", "");
         el.insertBefore(d2, el.firstChild);
+      }
+      if (tl && !el.querySelector(".thread")) {
+        /* пустая лента: текст кита «Действий пока не было» вместо одного заголовка блока */
+        var emp = tl.querySelector("[data-hb-tl-empty]");
+        if (emp) {
+          var hasEv = !!tl.querySelector(".tev");
+          emp.hidden = hasEv;
+          var et = emp.querySelector(".empty__t");
+          if (et && !hasEv && et.textContent === "Таких событий нет") et.textContent = "Действий пока не было";
+        }
       }
       var chats = el.querySelectorAll(".cc-chat");
       if (chats.length && msgs.length) {
@@ -871,6 +929,20 @@
     return ok ? out : null;
   }
   function applyTitles() {
+    /* data-f-aria="Изменить правило «{$.name}»": подпись кнопки для скринридера по данным сущности */
+    doc.querySelectorAll("[data-f-aria]").forEach(function (b) {
+      var at = titleText(b.getAttribute("data-f-aria"), b);
+      if (at != null) b.setAttribute("aria-label", at);
+    });
+    /* строка списка с перестановкой (hb-sort): подписи «Перетащить/Выше/Ниже» берут имя из данных, если заголовок строки привязан (data-f) */
+    doc.querySelectorAll(".sy-srow").forEach(function (li) {
+      var nb = li.querySelector(".sy-brow__t b[data-f]"), nm = nb && nb.textContent.trim();
+      if (!nm) return;
+      [[".sy-grip", "Перетащить: "], ["[data-hb-up]", "Выше: "], ["[data-hb-down]", "Ниже: "]].forEach(function (p) {
+        var bt = li.querySelector(p[0]);
+        if (bt) bt.setAttribute("aria-label", p[1] + nm);
+      });
+    });
     doc.querySelectorAll("[data-f-title],[data-f-sub]").forEach(function (d) {
       if (d.hasAttribute("data-head-card")) return; /* шапку этой шторки ведёт карточка во фрейме (mock.js, syncHead) */
       var t = d.getAttribute("data-f-title"), sub = d.getAttribute("data-f-sub");
@@ -968,6 +1040,34 @@
     });
   }
 
+  /* ---------- подвал по видимым строкам: data-foot-auto="ID таблицы" на hb-list-foot (15.12.2026, fix-A1) ----------
+     «Показано N из N» (или «Показано 1-N из N», или текст с одним числом): N = число строк таблицы, не скрытых ни условием показа,
+     ни плиткой, ни фильтром и поиском; пересчитывается при любом действии, фильтре и поиске. Серые строки «Уже в работе» не считаются. */
+  function applyAutoFoot() {
+    doc.querySelectorAll("[data-foot-auto]").forEach(function (f0) {
+      var f = f0.classList.contains("clfoot") ? f0 : f0.querySelector(".clfoot");
+      var n = f && f.querySelector(".clfoot__n"), kept = 0, found = 0;
+      if (!n) return;
+      f0.getAttribute("data-foot-auto").split(",").forEach(function (id) {
+        var tb = doc.getElementById(id.trim());
+        if (!tb) return;
+        found++;
+        Array.prototype.forEach.call(tb.querySelectorAll(".hbct__row"), function (r) {
+          var hid = false, p = r;
+          while (p && p !== tb) { if (p.matches(".is-live-off,.is-live-flt,.is-live-qf,[hidden],[data-live-hide]")) { hid = true; break; } p = p.parentElement; }
+          if (!hid && tb.closest(".is-live-off,[data-live-hide]")) hid = true;
+          if (!hid && !r.classList.contains("hbct__row--foreign") && !r.querySelector(".hbct__fgn")) kept++;
+        });
+      });
+      if (!found) return;
+      var cur = n.textContent;
+      if (cur !== f.__afOut) f.__afOrig = cur;
+      var out = qFootText(f.__afOrig || cur, kept);
+      if (cur !== out) n.textContent = out;
+      f.__afOut = out;
+    });
+  }
+
   /* ---------- фильтры: data-l-filter="ID_ТАБЛИЦЫ|app.status=new" ---------- */
   var filt = {};
   function parseFilter(el) {
@@ -1000,8 +1100,8 @@
     var f = parseFilter(el);
     if (!f) return;
     filt[f.id] = (filt[f.id] || "") === f.src ? "" : f.src;
-    applyFilters();
-    setTimeout(applyFilters, 0); /* после собственных переключателей hb.js (aria-pressed у плиток и чипов) */
+    applyFilters(); applyAutoFoot();
+    setTimeout(function () { applyFilters(); applyAutoFoot(); }, 0); /* после собственных переключателей hb.js (aria-pressed у плиток и чипов) */
   }
 
   /* ---------- менеджер партнёра в узле дерева: hb-node data-f-mgr="$.partner.closer" ----------
@@ -1084,7 +1184,7 @@
   }
   function qBars() {
     return Array.prototype.filter.call(doc.querySelectorAll(".hblbar"), function (b) {
-      return b.hasAttribute("data-l-search") || b.querySelector(".cs[data-l-field],.cs[data-l-period],.cs[data-l-text]");
+      return b.hasAttribute("data-l-search") || b.querySelector(".cs[data-l-field],.cs[data-l-period],.cs[data-l-text],.check[data-l-check]");
     });
   }
   function qSpec(bar) {
@@ -1096,6 +1196,13 @@
       if (cs.hasAttribute("data-l-text")) spec.terms.push({ kind: "t", alts: [].concat.apply([], vals.map(function (v) { return v.split("||").map(qNorm); })) });
       else if (fld) spec.terms.push({ kind: "f", own: cs.hasAttribute("data-l-own"), path: fld.slice(fld.indexOf("|") + 1).trim(), alts: [].concat.apply([], vals.map(function (v) { return v.split("||"); })) });
       else if (vals[0] !== "custom") spec.terms.push({ kind: "p", path: cs.getAttribute("data-l-period"), days: Number(vals[0]) });
+    });
+    /* флажок в строке фильтров: hb-check data-l-check="поле=значение" (отмечен - берутся только сущности с таким значением поля) */
+    Array.prototype.forEach.call(bar.querySelectorAll(".check[data-l-check]"), function (ck) {
+      var ci = ck.querySelector("input"), cs0 = ck.getAttribute("data-l-check"), k = cs0.indexOf("=");
+      if (!ci || !ci.checked || k < 0) return;
+      spec.terms.push({ kind: "f", own: ck.hasAttribute("data-l-own"), path: cs0.slice(0, k).trim(), alts: cs0.slice(k + 1).split("||") });
+      var rs = bar.querySelector(".hblbar__reset"); if (rs) rs.hidden = false;
     });
     var inp = bar.querySelector(".hblbar__q input");
     if (inp) {
@@ -1188,7 +1295,7 @@
       em.hidden = !(spec.on && seen > 0 && kept === 0);
       Array.prototype.forEach.call(scope.querySelectorAll(".clfoot"), function (f) {
         var n = f.querySelector(".clfoot__n");
-        if (!n) return;
+        if (!n || f.hasAttribute("data-foot-auto")) return;
         var cur = n.textContent;
         if (cur !== f.__qfOut) f.__qfOrig = cur;
         if ((spec.on || tileOn) && !f.closest("[hidden],.is-live-off,[data-live-hide]")) {
@@ -1201,6 +1308,7 @@
         }
       });
     });
+    applyAutoFoot();
   }
   var formTimer = 0;
   function formSoon() { clearTimeout(formTimer); formTimer = setTimeout(applyForm, 0); }
@@ -1374,11 +1482,15 @@
   /* ---------- общий проход ---------- */
   function apply() {
     if (!doc || !isLive()) return;
-    [applyRepeats, applyPanels, applyFields, applyManagers, applyTitles, applyControls, applyVisibility, applyCounters, applyFootCounters, applyEvents, applyFilters, applyForm, markSelfNode].forEach(function (step) {
+    [applyRepeats, applyPanels, applyFields, applyManagers, applyTitles, applyControls, applyVisibility, applyCounters, applyFootCounters, applyEvents, applyFilters, applyForm, applyAutoFoot, markSelfNode].forEach(function (step) {
       try { step(); } catch (e) { warn("ошибка применения привязок (" + step.name + "): " + (e && e.message)); }
     });
+    /* элементы, нарисованные шаблонами data-repeat уже после загрузки, получают права роли (data-roles, data-view) как остальные */
+    try { if (window.HBMock && window.HBMock.applyRoleEls) window.HBMock.applyRoleEls(); } catch (e) { /* silent-ok: без mock.js роли не применяются */ }
     /* карточка во фрейме шторки сообщает родителю надзаголовок, имя клиента и плашку этапа (шапка шторки как на проде) */
     try { if (window.frameElement && window.parent !== window && window.parent.HBMock && window.parent.HBMock.syncHead) window.parent.HBMock.syncHead(window.frameElement); } catch (e) { /* silent-ok: чужой origin, шапка остаётся прежней */ }
+    /* заявка удалена (exists=0) из шторки: шторка закрывается, строка уходит из списков (удаление, спам: карточка не остаётся пустой) */
+    try { if (CARD && /^(req|app|prj):/.test(CARD) && !exists(CARD) && window.frameElement && window.parent !== window && window.parent.HBMock && window.parent.HBMock.closeCardOf) window.parent.HBMock.closeCardOf(window.frameElement); } catch (e) { /* silent-ok: чужой origin, шторка остаётся открытой */ }
   }
   function isLive() { return doc && doc.documentElement.getAttribute("data-mock-mode") === "live"; }
 
@@ -1444,7 +1556,7 @@
       var dlg = dlgOf(holder);
       var res = run(actsOf(holder), holder);
       if (!res.ok) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-      if (!res.toast && res.changed && !res.nav) toast("Готово: " + label(holder), "ok");
+      if (!res.toast && res.changed && !res.nav && !res.opened && !holder.hasAttribute("data-open")) toast("Готово: " + label(holder), "ok");
       if (holder.matches("a")) { var h = holder.getAttribute("href"); if (!h || h === "#" || res.nav) e.preventDefault(); }
       /* шторка (hb-drawer) после действия кнопки остаётся открытой и перерисовывается на месте; окна и подтверждения закрываются */
       if (dlg && !res.opened && !res.nav && !res.closed && !holder.hasAttribute("data-keep") && !holder.matches("[type=submit]") && !dlg.classList.contains("drawer")) closeDlg(dlg);
@@ -1547,11 +1659,39 @@
     if (doc) location.reload();
   }
 
+  /* ---------- ссылка на клиента в строке списка открывает досье в общей шторке (fix-A1, 15.12.2026) ----------
+     a[href^="25-zayavki-card-client.html"]: клиент берётся у сущности строки (поле client или client её карточки), если имя совпало с текстом ссылки,
+     иначе по имени среди client:*. Нет такого клиента - ссылка работает как обычная. Ctrl, Cmd, Shift и фреймы шторок не затрагиваются. */
+  function clientOfLink(a) {
+    var nm = a.textContent.trim(), ent = ctxEnt(a), cl = ent ? get(ent, "client") : "", card;
+    if ((!cl || cl === "-") && ent) { card = get(ent, "card"); cl = card && card !== ent ? get(card, "client") : ""; }
+    if (/^client:/.test(cl) && exists(cl) && get(cl, "name") === nm) return cl;
+    var byName = entitiesOf("client").filter(function (e) { return exists(e) && get(e, "name") === nm; })[0];
+    return byName || (/^client:/.test(cl) && exists(cl) ? cl : "");
+  }
+  function onClientLink(e) {
+    if ((e.button || 0) !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var on25 = /25-zayavki-card-client/.test(location.pathname);
+    var a = e.target && e.target.closest ? e.target.closest(on25 ? 'a[href="#card"]' : 'a[href^="25-zayavki-card-client.html"]') : null;
+    if (!a || a.closest(".cardframe,.is-readonly,[disabled]") || /[?&]embed=1/.test(location.search)) return;
+    if (on25 && a.classList.contains("btn")) {
+      var sec = doc.getElementById("card");
+      if (sec && sec.scrollIntoView) { e.preventDefault(); sec.scrollIntoView({ block: "start" }); }
+      return;
+    }
+    if (!window.HBMock || !window.HBMock.openCard) return;
+    var id = clientOfLink(a);
+    if (!id) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    window.HBMock.openCard(id, a);
+  }
+
   function init() {
     if (!isLive()) return;
     data();
     hideMockStates();
     setupCard();
+    window.addEventListener("click", onClientLink, true);
     window.addEventListener("click", onClick, true);
     window.addEventListener("submit", onSubmit, true);
     doc.addEventListener("hb-submit", onHbSubmit);
@@ -1559,7 +1699,11 @@
     doc.addEventListener("hb-change", onChange);
     doc.addEventListener("hb-change", formSoon);
     doc.addEventListener("input", function (e) { if (e.target && e.target.closest && e.target.closest(".hblbar")) formSoon(); });
-    doc.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest(".hblbar__reset,.pill,.seg>button,[data-l-filter]")) formSoon(); });
+    doc.addEventListener("click", function (e) {
+      var rb = e.target && e.target.closest && e.target.closest(".hblbar__reset");
+      if (rb) Array.prototype.forEach.call(rb.closest(".hblbar").querySelectorAll(".check[data-l-check] input"), function (i) { i.checked = false; });
+      if (e.target && e.target.closest && e.target.closest(".hblbar__reset,.pill,.seg>button,[data-l-filter]")) formSoon();
+    });
     doc.addEventListener("hb-send", onSend);
     doc.addEventListener("input", function (e) { if (e.target && e.target.closest) clearErr(e.target); });
     /* карточка во фрейме или чужая вкладка меняют то же хранилище: перечитываем и перерисовываем (событие storage приходит из другого документа) */

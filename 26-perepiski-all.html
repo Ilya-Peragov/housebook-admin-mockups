@@ -12,9 +12,9 @@
 <p class="note">Слева диалоги, справа лента.<hb-info-tip text="Одна строка на агента и на номер без карточки, ждущие ответа сверху. Справа лента выбранного диалога с вкладками каналов. Клиентские переписки по закрытым покупкам живут на вкладке «Клиенты»."></hb-info-tip></p>
 
 <hb-kpi-grid cols="3" data-roles="admin rpo mpo mi">
-  <hb-kpi label="Ждут ответа" value="12" tone="warn" note="агент написал, ответа нет" data-cnt="dlg.state=waiting"></hb-kpi>
-  <hb-kpi label="К закрытию" value="4" note="три дня тишины" data-cnt="dlg.state=toclose"></hb-kpi>
-  <hb-kpi label="Позвали человека" value="3" tone="err" note="Charlie передал человеку" data-cnt="dlg.human=1"></hb-kpi>
+  <hb-kpi label="Ждут ответа" value="3" tone="warn" note="агент написал, ответа нет" data-cnt="dlg.state=waiting"></hb-kpi>
+  <hb-kpi label="К закрытию" value="1" note="три дня тишины" data-cnt="dlg.state=toclose"></hb-kpi>
+  <hb-kpi label="Позвали человека" value="2" tone="err" note="Charlie передал человеку" data-cnt="dlg.human=1"></hb-kpi>
 </hb-kpi-grid>
 
 <div class="hb-grid hb-grid--2 hb-grid--top">
@@ -22,12 +22,11 @@
   <hb-panel title="Диалоги" data-roles="admin rpo mpo mi">
     <div class="stack">
       <hb-seg label="Какие диалоги показывать" data-roles="admin rpo mpo mi"><hb-option selected>Мои диалоги</hb-option><hb-option>Все диалоги</hb-option></hb-seg>
-      <hb-notice icon="user" data-roles="admin rpo mpo mi">Ждут ответа вне «Моих»: 5. Они в «Все диалоги».</hb-notice>
+      <hb-notice icon="user" data-roles="admin rpo mpo mi">Ждут ответа вне «Моих»: 2. Они в «Все диалоги».</hb-notice>
       <hb-search-field placeholder="Имя, телефон, идентификатор или фраза" for="pp-list" data-roles="admin rpo mpo mi"></hb-search-field>
       <hb-chips label="Какие беседы показывать" data-roles="admin rpo mpo mi">
-        <hb-option selected data-l-filter="pp-list|">Все (24)</hb-option><hb-option data-l-filter="pp-list|dlg.unread=1" data-cnt="dlg.unread=1">Непрочитанные (6)</hb-option><hb-option data-l-filter="pp-list|dlg.state=waiting" data-cnt="dlg.state=waiting">Нужен ответ (12)</hb-option><hb-option data-l-filter="pp-list|dlg.human=1" data-cnt="dlg.human=1">Позвали человека (3)</hb-option><hb-option data-l-filter="pp-list|dlg.state=toclose" data-cnt="dlg.state=toclose">Требуют закрытия (4)</hb-option>
+        <hb-option selected data-l-filter="pp-list|" data-cnt="dlg.state=waiting,work,toclose,finished,bitrix,refused">Все (8)</hb-option><hb-option data-l-filter="pp-list|dlg.unread=1" data-cnt="dlg.unread=1">Непрочитанные (1)</hb-option><hb-option data-l-filter="pp-list|dlg.state=waiting" data-cnt="dlg.state=waiting">Нужен ответ (3)</hb-option><hb-option data-l-filter="pp-list|dlg.human=1" data-cnt="dlg.human=1">Позвали человека (2)</hb-option><hb-option data-l-filter="pp-list|dlg.state=toclose" data-cnt="dlg.state=toclose">Требуют закрытия (1)</hb-option><hb-option data-l-filter="pp-list|dlg.state=finished,bitrix,refused" data-cnt="dlg.state=finished,bitrix,refused">Завершённые (3)</hb-option>
       </hb-chips>
-      <hb-switch label="Завершённые (18)" data-roles="admin rpo mpo mi"></hb-switch>
       <hb-col-table id="pp-list" label="Диалоги с агентами" min-width="420px" data-roles="admin rpo mpo mi" data-ctx-panel="pp-detail">
         <hb-col key="agent" label="Агент" primary width="minmax(200px, 1fr)"></hb-col>
         <hb-col key="state" label="Состояние" width="152px"></hb-col>
@@ -121,7 +120,7 @@
           </hb-menu>
         </hb-row>
       </hb-col-table>
-      <hb-list-foot from="1" to="8" total="24" page="1" pages="1" data-roles="admin rpo mpo mi"></hb-list-foot>
+      <hb-list-foot data-foot-auto="pp-list" from="1" to="8" total="8" page="1" pages="1" data-roles="admin rpo mpo mi"></hb-list-foot>
     </div>
   </hb-panel>
 
@@ -330,7 +329,7 @@
 <li>Искать: поле поиска «Имя, телефон, идентификатор или фраза» над списком.</li>
 <li>Фильтры Все, Непрочитанные, Нужен ответ, Позвали человека, Требуют закрытия со счётчиками: чипы над списком.</li>
 <li>«Мои / Все диалоги»: сегмент над списком; под ним плашка «Ждут ответа вне «Моих»».</li>
-<li>Показывать завершённые: переключатель «Завершённые (18)» под чипами.</li>
+<li>Показывать завершённые: чип «Завершённые» в ряду чипов.</li>
 <li>«Ответить через» WhatsApp: выбор канала со сроком окна суток, подпись «без имени сотрудника», кнопка «Шаблон WhatsApp» вне окна суток (одноимённое окно).</li>
 <li>«Ответить через» Кабинет и Telegram, приложить файл, эмодзи: тот же выбор канала; строка ввода ленты с скрепкой (картинка, PDF), подпись «отдел партнёров».</li>
 <li>«Ответить через» WhatsApp Additional: пункт выбора «линия 28, окна нет», вкладка ленты «WhatsApp Additional».</li>

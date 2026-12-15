@@ -99,12 +99,12 @@
           cancelled: { label: "Бронь отменена", status: "lost" }
         } },
         contract: { values: {
-          draft: { label: "Draft", tone: "neutral" },
-          spa: { label: "SPA", tone: "ok" },
-          deal: { label: "Deal", tone: "ok" },
-          lost: { label: "Lost", tone: "err" }
+          draft: { label: "Черновик", tone: "neutral" },
+          spa: { label: "Договор SPA", tone: "ok" },
+          deal: { label: "Покупка", tone: "ok" },
+          lost: { label: "Отказ", tone: "err" }
         } },
-        viewing: { values: { done: { label: "Viewing Completed", tone: "ok" }, cancel: { label: "Viewing Cancelled", tone: "warn" } } },
+        viewing: { values: { done: { label: "Показ состоялся", tone: "ok" }, cancel: { label: "Показ отменён", tone: "warn" } } },
         expiring: flag01({ label: "Истекает", tone: "warn" }),
         noterm: flag01({ label: "Без срока", tone: "neutral" })
       } },
@@ -117,10 +117,11 @@
           refused: { label: "Отказ", tone: "err" }
         } },
         contract: { values: {
-          spa: { label: "SPA", tone: "ok" },
-          deal: { label: "Deal", tone: "ok" },
-          lost: { label: "Lost", tone: "err" }
+          spa: { label: "Договор SPA", tone: "ok" },
+          deal: { label: "Покупка", tone: "ok" },
+          lost: { label: "Отказ", tone: "err" }
         } },
+        viewing: { values: { done: { label: "Показ состоялся", tone: "ok" }, cancel: { label: "Показ отменён", tone: "warn" }, none: { label: "-", tone: "neutral" } } },
         suff: { values: { "1": { label: "Да", tone: "ok" }, "0": { label: "Нет", tone: "warn" } } },
         nodocs: flag01({ label: "Нет документов", tone: "warn" })
       } },
@@ -130,17 +131,17 @@
 
     seed: {
       /* ===== 26 и 28: диалоги с агентами ===== */
-      "dlg:d1": { key: "d1", company: "Prime Realty", channels: "WhatsApp, Telegram, Кабинет", msgs: "9", reqText: "Запрос 58210", state: "waiting", owner: "Анна Петрова", human: "1", unread: "1", bound: "0", title: "Ирина Соколова", sub: "Prime Realty · HB-30141", lastWho: "Ответил Анна Петрова", lastWhen: "вчера, 09:40", comment: "Агент ждёт подтверждения показа от партнёра." },
-      "dlg:d2": { key: "d2", company: "Alma Invest", channels: "Telegram", msgs: "2", reqText: "Заявка HB-30160", state: "waiting", owner: "-", human: "1", unread: "0", bound: "1", title: "Марат Алиев", sub: "Alma Invest · HB-30160", lastWho: "Комментарий Илья Волков", lastWhen: "вчера, 16:20", comment: "-" },
-      "dlg:d3": { key: "d3", company: "Номер без карточки", channels: "WhatsApp", msgs: "1", reqText: "Нет, номер без карточки", state: "waiting", owner: "-", human: "0", unread: "0", bound: "0", title: "+7 700 000 00 42", sub: "Номер без карточки", lastWho: "-", lastWhen: "-", comment: "-" },
-      "dlg:d4": { key: "d4", company: "Kim Estate", channels: "Кабинет, WhatsApp Additional", msgs: "2", reqText: "Заявка HB-30194", state: "work", owner: "Анна Петрова", human: "0", unread: "0", bound: "0", title: "Ольга Ким", sub: "Kim Estate · HB-30194", lastWho: "Взял в работу Сергей Ким", lastWhen: "вчера, 12:05", comment: "-" },
-      "dlg:d5": { key: "d5", company: "Orlov Estate", channels: "Кабинет", msgs: "2", reqText: "Заявка HB-30118", state: "toclose", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate · HB-30118", lastWho: "Ответил Анна Петрова", lastWhen: "8 дек, 15:10", comment: "-" },
-      "dlg:d6": { key: "d6", company: "Orlov Estate", channels: "WhatsApp Additional", msgs: "1", reqText: "Заявка HB-30152, покупка закрыта", state: "finished", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate · HB-30152", lastWho: "-", lastWhen: "-", comment: "-" },
-      "dlg:d7": { key: "d7", company: "Белов Недвижимость", channels: "Telegram", msgs: "2", reqText: "Заявка HB-30331, закрыта в Bitrix24", state: "bitrix", owner: "-", human: "0", unread: "0", bound: "0", title: "Артём Белов", sub: "Белов Недвижимость · HB-30331", lastWho: "-", lastWhen: "-", comment: "-" },
-      "dlg:d8": { key: "d8", company: "Prime Realty", channels: "Кабинет", msgs: "1", reqText: "Заявка HB-30119, отказ по заявке", state: "refused", owner: "-", human: "0", unread: "0", bound: "0", title: "Ирина Соколова", sub: "Prime Realty · HB-30119", lastWho: "-", lastWhen: "-", comment: "-" },
+      "dlg:d1": { lastAt: "12.12.2026 10:42", key: "d1", company: "Prime Realty", channels: "WhatsApp, Telegram, Кабинет", msgs: "9", reqText: "Запрос 58210", state: "waiting", owner: "Анна Петрова", human: "1", unread: "1", bound: "0", title: "Ирина Соколова", sub: "Prime Realty · HB-30141", lastWho: "Ответил Анна Петрова", lastWhen: "вчера, 09:40", comment: "Агент ждёт подтверждения показа от партнёра." },
+      "dlg:d2": { lastAt: "12.12.2026 10:15", key: "d2", company: "Alma Invest", channels: "Telegram", msgs: "2", reqText: "Заявка HB-30160", state: "waiting", owner: "-", human: "1", unread: "0", bound: "1", title: "Марат Алиев", sub: "Alma Invest · HB-30160", lastWho: "Комментарий Илья Волков", lastWhen: "вчера, 16:20", comment: "-" },
+      "dlg:d3": { lastAt: "12.12.2026 09:58", key: "d3", company: "Номер без карточки", channels: "WhatsApp", msgs: "1", reqText: "Нет, номер без карточки", state: "waiting", owner: "-", human: "0", unread: "0", bound: "0", title: "+7 700 000 00 42", sub: "Номер без карточки", lastWho: "-", lastWhen: "-", comment: "-" },
+      "dlg:d4": { lastAt: "11.12.2026 18:20", key: "d4", company: "Kim Estate", channels: "Кабинет, WhatsApp Additional", msgs: "2", reqText: "Заявка HB-30194", state: "work", owner: "Анна Петрова", human: "0", unread: "0", bound: "0", title: "Ольга Ким", sub: "Kim Estate · HB-30194", lastWho: "Взял в работу Сергей Ким", lastWhen: "вчера, 12:05", comment: "-" },
+      "dlg:d5": { lastAt: "08.12.2026 12:00", key: "d5", company: "Orlov Estate", channels: "Кабинет", msgs: "2", reqText: "Заявка HB-30118", state: "toclose", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate · HB-30118", lastWho: "Ответил Анна Петрова", lastWhen: "8 дек, 15:10", comment: "-" },
+      "dlg:d6": { lastAt: "04.12.2026 15:00", key: "d6", company: "Orlov Estate", channels: "WhatsApp Additional", msgs: "1", reqText: "Заявка HB-30152, покупка закрыта", state: "finished", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate · HB-30152", lastWho: "-", lastWhen: "-", comment: "-" },
+      "dlg:d7": { lastAt: "01.12.2026 11:30", key: "d7", company: "Белов Недвижимость", channels: "Telegram", msgs: "2", reqText: "Заявка HB-30331, закрыта в Bitrix24", state: "bitrix", owner: "-", human: "0", unread: "0", bound: "0", title: "Артём Белов", sub: "Белов Недвижимость · HB-30331", lastWho: "-", lastWhen: "-", comment: "-" },
+      "dlg:d8": { lastAt: "28.11.2026 10:10", key: "d8", company: "Prime Realty", channels: "Кабинет", msgs: "1", reqText: "Заявка HB-30119, отказ по заявке", state: "refused", owner: "-", human: "0", unread: "0", bound: "0", title: "Ирина Соколова", sub: "Prime Realty · HB-30119", lastWho: "-", lastWhen: "-", comment: "-" },
       "dlg:b2": { state: "toclose", owner: "-", human: "0", unread: "0", bound: "0", title: "Ольга Ким", sub: "Kim Estate", lastWho: "-", lastWhen: "-", comment: "-" },
       "dlg:b3": { state: "toclose", owner: "-", human: "0", unread: "0", bound: "0", title: "+7 700 000 00 17", sub: "Номер без карточки", lastWho: "-", lastWhen: "-", comment: "-" },
-      "dlg:a5": { key: "a5", state: "answered", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate", lastWho: "Ответил Анна Петрова", lastWhen: "8 дек, 15:10", comment: "-" },
+      "dlg:a5": { lastAt: "08.12.2026 15:10", key: "a5", state: "answered", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate", lastWho: "Ответил Анна Петрова", lastWhen: "8 дек, 15:10", comment: "-" },
 
       /* ===== 27: клиентские сессии ===== */
       "cls:c1": { key: "c1", outcome: "Покупка", country: "ОАЭ", reqText: "Подбор страны HB-30141", phone: "+971 50 000 00 01", state: "waiting", title: "Клиент А. Морозов", sub: "HB-30141 · ОАЭ" },
@@ -160,31 +161,39 @@
       "orph:p2": { bound: "0", channel: "partner", code: "WA-7702", basis: "По последней активности", wait: "10 дек, 15:05", replies: "3", line: "WhatsApp партнёров", phone: "без телефона", title: "Переписка WA-7702", sub: "Партнёрский канал" },
       "orph:r1": { bound: "0", channel: "rest", code: "OL-5120", basis: "Клиент не определён", wait: "8 дек, 09:10", replies: "9", line: "Открытая линия", phone: "+971 50 000 00 11", title: "Переписка OL-5120", sub: "Разбор переписки" },
       "orph:r2": { bound: "0", channel: "rest", code: "WA-7688", basis: "По последней активности", wait: "11 дек, 13:40", replies: "4", line: "WhatsApp", phone: "+971 50 000 00 22", title: "Переписка WA-7688", sub: "Разбор переписки" },
+      "ui:orph": { view: "all" },
       "ornote:last": { done: "0", target: "HB-30141, Клиент А." },
 
       /* ===== 20: брони (строки реестра) ===== */
-      "bk:HB-30199": { status: "booking", bkRow: "1", phase: "agreed", state: "active", contract: "draft", tag: "Agreed to Paid Booking", viewing: "done", expiring: "1", noterm: "0", title: "HB-30199", sub: "Клиент Н. Громов · Dubai Hills Estate" },
-      "bk:HB-30144": { status: "booking", bkRow: "1", phase: "signed", state: "active", contract: "draft", tag: "Booking Agreement Signed", viewing: "done", expiring: "1", noterm: "0", title: "HB-30144", sub: "Клиент Е. Мартынова · Marbella Heights" },
-      "bk:HB-30288": { status: "booking", bkRow: "1", phase: "paid", state: "active", contract: "draft", tag: "Booking Payment Completed", viewing: "done", expiring: "0", noterm: "0", title: "HB-30288", sub: "Клиент Д. Крылов · Aqua Residences" },
-      "bk:HB-30310": { status: "booking", bkRow: "1", phase: "agreed", state: "active", contract: "draft", tag: "Agreed to Paid Booking", viewing: "done", expiring: "0", noterm: "0", title: "HB-30310", sub: "Скрыто · Tejo Gardens" },
-      "bk:HB-30153": { status: "booking", bkRow: "1", phase: "signed", state: "active", contract: "draft", tag: "Booking Agreement Signed", viewing: "cancel", expiring: "1", noterm: "0", title: "HB-30153", sub: "Клиент Т. Белова · Blue Marina Phuket" },
-      "bk:HB-30200": { status: "booking", bkRow: "1", phase: "lost", state: "active", contract: "lost", tag: "отказ по договору", viewing: "done", expiring: "0", noterm: "0", title: "HB-30200", sub: "Клиент Р. Захаров · Creek Harbour Tower" },
-      "bk:HB-30201": { status: "booking", bkRow: "1", phase: "none", state: "active", contract: "draft", tag: "тег не задан", viewing: "done", expiring: "0", noterm: "1", title: "HB-30201", sub: "Клиент С. Ким · Limassol Bay" },
-      "bk:HB-30162": { status: "booking", bkRow: "1", phase: "spa", state: "active", contract: "spa", tag: "SPA (Main Agreement)", viewing: "done", expiring: "0", noterm: "0", title: "HB-30162", sub: "Клиент О. Лебедева · Konyaalti Sky" },
+      "bk:HB-30199": { cc: "ОАЭ", ptn: "Emirates Homes LLC", bdate: "03.12.2026", status: "booking", bkRow: "1", phase: "agreed", state: "active", contract: "draft", tag: "Agreed to Paid Booking", viewing: "done", expiring: "1", noterm: "0", title: "HB-30199", sub: "Клиент Н. Громов · Dubai Hills Estate" },
+      "bk:HB-30144": { cc: "Испания", ptn: "Costa Homes", bdate: "05.12.2026", status: "booking", bkRow: "1", phase: "signed", state: "active", contract: "draft", tag: "Booking Agreement Signed", viewing: "done", expiring: "1", noterm: "0", title: "HB-30144", sub: "Клиент Е. Мартынова · Marbella Heights" },
+      "bk:HB-30288": { cc: "Турция", ptn: "Antalya Prime", bdate: "08.12.2026", status: "booking", bkRow: "1", phase: "paid", state: "active", contract: "draft", tag: "Booking Payment Completed", viewing: "done", expiring: "0", noterm: "0", title: "HB-30288", sub: "Клиент Д. Крылов · Aqua Residences" },
+      "bk:HB-30310": { cc: "Португалия", ptn: "Lisboa Homes", bdate: "09.12.2026", status: "booking", bkRow: "1", phase: "agreed", state: "active", contract: "draft", tag: "Agreed to Paid Booking", viewing: "done", expiring: "0", noterm: "0", title: "HB-30310", sub: "Скрыто · Tejo Gardens" },
+      "bk:HB-30153": { cc: "Таиланд", ptn: "Siam Estate Co.", bdate: "10.12.2026", status: "booking", bkRow: "1", phase: "signed", state: "active", contract: "draft", tag: "Booking Agreement Signed", viewing: "cancel", expiring: "1", noterm: "0", title: "HB-30153", sub: "Клиент Т. Белова · Blue Marina Phuket" },
+      "bk:HB-30200": { cc: "ОАЭ", ptn: "Emirates Homes LLC", bdate: "11.12.2026", status: "booking", bkRow: "1", phase: "lost", state: "active", contract: "lost", tag: "отказ по договору", viewing: "done", expiring: "0", noterm: "0", title: "HB-30200", sub: "Клиент Р. Захаров · Creek Harbour Tower" },
+      "bk:HB-30201": { cc: "Кипр", ptn: "Cyprus Prime", bdate: "11.12.2026", status: "booking", bkRow: "1", phase: "none", state: "active", contract: "draft", tag: "тег не задан", viewing: "done", expiring: "0", noterm: "1", title: "HB-30201", sub: "Клиент С. Ким · Limassol Bay" },
+      "bk:HB-30162": { cc: "Турция", ptn: "Antalya Prime", bdate: "12.12.2026", status: "booking", bkRow: "1", phase: "spa", state: "active", contract: "spa", tag: "SPA (Main Agreement)", viewing: "done", expiring: "0", noterm: "0", title: "HB-30162", sub: "Клиент О. Лебедева · Konyaalti Sky" },
 
       /* ===== 21: сделки ===== */
-      "deal:HB-30202": { status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA Payment", suff: "1", nodocs: "0", fullTxt: "03.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30202", sub: "Клиент П. Данилов · Dubai Hills Estate" },
-      "deal:HB-30088": { status: "deal", dealRow: "1", state: "paid", contract: "deal", tag: "покупка полностью оплачена", suff: "1", nodocs: "0", fullTxt: "Оплачена полностью", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30088", sub: "Клиент Б. Ахметова · Laguna Views" },
-      "deal:HB-29977": { status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "0", nodocs: "1", fullTxt: "20.05.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29977", sub: "Клиент В. Кузнецов · Marbella Hills" },
-      "deal:HB-29850": { status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA Payment", suff: "1", nodocs: "1", fullTxt: "12.02.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29850", sub: "Клиент Г. Лебедев · Business Bay Tower" },
-      "deal:HB-29702": { status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "0", nodocs: "1", fullTxt: "02.05.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29702", sub: "Клиент Д. Романова · Antalya Coast" },
+      "deal:HB-30202": { cc: "ОАЭ", ptn: "Emirates Homes LLC", viewing: "done", spad: "03.12.2026", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA Payment", suff: "1", nodocs: "0", fullTxt: "03.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30202", sub: "Клиент П. Данилов · Dubai Hills Estate" },
+      "deal:HB-30088": { cc: "Таиланд", ptn: "Siam Estate Co.", viewing: "done", spad: "28.11.2026", status: "deal", dealRow: "1", state: "paid", contract: "deal", tag: "покупка полностью оплачена", suff: "1", nodocs: "0", fullTxt: "Оплачена полностью", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30088", sub: "Клиент Б. Ахметова · Laguna Views" },
+      "deal:HB-29977": { cc: "Испания", ptn: "Costa Sol Partners", viewing: "done", spad: "20.11.2026", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "0", nodocs: "1", fullTxt: "20.05.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29977", sub: "Клиент В. Кузнецов · Marbella Hills" },
+      "deal:HB-29850": { cc: "ОАЭ", ptn: "Emirates Homes LLC", viewing: "cancel", spad: "12.11.2026", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA Payment", suff: "1", nodocs: "1", fullTxt: "12.02.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29850", sub: "Клиент Г. Лебедев · Business Bay Tower" },
+      "deal:HB-29702": { cc: "Турция", ptn: "Antalya Prime", viewing: "done", spad: "02.11.2026", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "0", nodocs: "1", fullTxt: "02.05.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29702", sub: "Клиент Д. Романова · Antalya Coast" },
       "deal:ref": { state: "refused", reason: "-" },
-      "deal:HB-30199": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30199" },
-      "deal:HB-30144": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30144" },
-      "deal:HB-30288": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30288" },
-      "deal:HB-30310": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30310" },
-      "deal:HB-30153": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30153" },
-      "deal:HB-30201": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30201" },
+      "deal:HB-30112": { cc: "ОАЭ", ptn: "Emirates Homes LLC", viewing: "done", spad: "25.11.2026", status: "lost", dealRow: "1", state: "refused", contract: "lost", reason: "Перевыбор юнита", refusedAt: "09.12.2026", card: "app:HB-30112" },
+      "deal:HB-30104": { cc: "ОАЭ", ptn: "Emirates Homes LLC", viewing: "done", spad: "20.11.2026", status: "lost", dealRow: "1", state: "refused", contract: "lost", reason: "Перевыбор юнита", refusedAt: "08.12.2026", card: "app:HB-30104" },
+      "deal:HB-30095": { cc: "Таиланд", ptn: "Siam Estate Co.", viewing: "done", spad: "10.11.2026", status: "lost", dealRow: "1", state: "refused", contract: "lost", reason: "Расторжение", refusedAt: "07.12.2026", card: "app:HB-30095" },
+      "deal:HB-30071": { cc: "Испания", ptn: "Costa Sol Partners", viewing: "cancel", spad: "05.11.2026", status: "lost", dealRow: "1", state: "refused", contract: "lost", reason: "Не договорились по условиям договора", refusedAt: "04.12.2026", card: "app:HB-30071" },
+      "deal:HB-30049": { cc: "Турция", ptn: "Antalya Prime", viewing: "none", spad: "28.10.2026", status: "lost", dealRow: "1", state: "refused", contract: "lost", reason: "Повторное обращение, дубль заявки", refusedAt: "03.12.2026", card: "app:HB-30049" },
+      "deal:HB-30033": { cc: "ОАЭ", ptn: "Emirates Homes LLC", viewing: "done", spad: "18.10.2026", status: "lost", dealRow: "1", state: "refused", contract: "lost", reason: "Нет подходящего лота", refusedAt: "01.12.2026", card: "app:HB-30033" },
+      "deal:HB-30018": { cc: "Таиланд", ptn: "Siam Estate Co.", viewing: "done", spad: "02.10.2026", status: "lost", dealRow: "1", state: "refused", contract: "lost", reason: "Неизвестно", refusedAt: "28.11.2026", card: "app:HB-30018" },
+      "deal:HB-30199": { cc: "ОАЭ", ptn: "Emirates Homes LLC", viewing: "none", spad: "14.12.2026", exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30199" },
+      "deal:HB-30144": { cc: "Испания", ptn: "Costa Homes", viewing: "none", spad: "14.12.2026", exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30144" },
+      "deal:HB-30288": { cc: "Турция", ptn: "Antalya Prime", viewing: "none", spad: "14.12.2026", exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30288" },
+      "deal:HB-30310": { cc: "Португалия", ptn: "Lisboa Homes", viewing: "none", spad: "14.12.2026", exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30310" },
+      "deal:HB-30153": { cc: "Таиланд", ptn: "Siam Estate Co.", viewing: "none", spad: "14.12.2026", exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30153" },
+      "deal:HB-30201": { cc: "Кипр", ptn: "Cyprus Prime", viewing: "none", spad: "14.12.2026", exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30201" },
 
       /* ===== 25: связать заявку с клиентом ===== */
       "lnk:rq_p4t77": { linked: "0", merge: "1", title: "rq_p4t77" },

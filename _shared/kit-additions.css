@@ -235,7 +235,7 @@ html[data-card-embed] [data-card-head] { padding: 0; border: 0; background: none
 /* ДОБАВКА В КИТ: шапка шторки с карточкой (mock.js, syncHead и foldActs). Меню «...» карточки и собственные кнопки шторки списка переехали в меню шапки шторки:
    строка с меню во фрейме и строка кнопок над карточкой не рисуются, лишнего отступа сверху нет. */
 html[data-head-moved] [data-card-head] > .zk-row { display: none; }
-html[data-head-moved][data-card-embed] [data-card-head]:not(:has(.kv, hb-kv)) { display: none; }
+html[data-head-moved][data-card-embed] [data-card-head]:not(:has(.kv > :not(.is-live-off, [hidden]), hb-kv > :not(.is-live-off, [hidden]))) { display: none; }
 dialog.drawer [data-card-act], dialog.drawer [data-card-act-box] { display: none !important; }
 dialog.drawer .row--gap:has([data-card-act], [data-card-act-box]):not(:has(> :not([data-card-act], [data-card-act-box]))) { display: none; }
 .drawer__head .hbmenu[data-head-menu] { flex: none; order: 2; }
@@ -253,3 +253,38 @@ dialog.drawer .row--gap:has([data-card-act], [data-card-act-box]):not(:has(> :no
 /* ДОБАВКА В КИТ: кнопки блока (hb-panel, slot="actions") одна группа справа от заголовка (HBR-461, 15.12.2026). Раньше кнопки были отдельными элементами строки заголовка и разъезжались: одна посередине, одна справа, одна под заголовком. Группа с промежутком 8 переносится под заголовок целиком, кнопки не растягиваются. */
 :where(.hb) .sec__head--row > .sec__acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-inline-start: auto; min-width: 0; }
 :where(.hb) .sec__head--row > .sec__acts > .btn, :where(.hb) .sec__head--row > .sec__acts > .hbmenu { flex: none; width: auto; }
+
+/* ДОБАВКА В КИТ: пункт списка с пояснением (hb-option meta, например отдел у под-роли) (15.12.2026). Раньше подпись и пояснение шли подряд без промежутка («Менеджер контентаКонтент»). Подпись слева, пояснение справа и серым, как у списков в `hb-kab-when.css`. */
+:where(.hb) .cs__opt.has-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+:where(.hb) .cs__opt.has-meta > .cs__ot { min-width: 0; }
+:where(.hb) .cs__meta { flex: none; color: var(--hb-ink-3); font: 400 var(--hb-fs-cap)/18px var(--font-ui); }
+
+/* ДОБАВКА В КИТ: кнопка эмодзи поля сообщения 40 px (находка проверки 15.12.2026: 32 px против сетки 40). Кнопка занимает всю высоту поля у правого края. */
+:where(.hb) .mcomp__emo { inset-inline-end: 0; bottom: 0; }
+.hb .mcomp__emo .hbmenu > .btn { width: var(--hb-h-m); height: var(--hb-h-m); min-height: var(--hb-h-m); }
+
+/* ДОБАВКА В КИТ: строка правила с бейджем статуса (источники заявок, 81-84).
+   Блок действий строки имеет фиксированную ширину: стрелки, бейдж и «Повторить» стоят на одних местах,
+   карандаш, корзина и переключатель прижаты вправо и не смещаются от ширины бейджа. */
+:where(.hb) .sy-brow__a:has(> .badge) { flex: none; width: 672px; justify-content: flex-start; }
+:where(.hb) .sy-brow__a:has(> .badge) > .badge { flex: none; min-width: 186px; justify-content: center; }
+:where(.hb) .sy-brow__a:has(> .badge) > .badge ~ .badge { min-width: 0; }
+:where(.hb) .sy-brow__a:has(> .badge) > .btn--icon[aria-label^="Изменить"] { margin-left: auto; }
+
+/* меню «...», в котором роль или состояние скрыли все пункты, не рисуется: пустой кнопки «...» нет */
+.hbmenu:not(:has(.hbmenu__i:not([hidden], .is-live-off))) { display: none; }
+
+/* ДОБАВКА В КИТ: дерево стран в карточке Request (22) стоит в колонке шириной около 500px, где четыре колонки строки (1fr 240 188 150) сжимают
+   блок партнёра до 30px и режут слова. В такой колонке строка встаёт столбиком, как на узком экране: клиент и страна, статус, партнёр, кнопки. */
+body[data-tab="card-request"] .zk-page .zk-hr { grid-template-columns: minmax(0, 1fr); gap: 8px; height: auto; }
+body[data-tab="card-request"] .zk-page .zk-hcell, body[data-tab="card-request"] .zk-page .zk-hb { grid-column: 1 / -1; }
+body[data-tab="card-request"] .zk-page .zk-hcell .zk-hh, body[data-tab="card-request"] .zk-page .zk-hr .zk-hn, body[data-tab="card-request"] .zk-page .zk-hr .zk-hm { white-space: normal; }
+body[data-tab="card-request"] .zk-page .zk-hs, body[data-tab="card-request"] .zk-page .zk-hg { padding-left: 0; border-left: 0; align-self: start; }
+body[data-tab="card-request"] .zk-page .zk-hg { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 8px; }
+body[data-tab="card-request"] .zk-page .zk-hs { justify-content: flex-start; }
+body[data-tab="card-request"] .zk-page .zk-hr .zk-hb { flex-direction: row; flex-wrap: wrap; }
+body[data-tab="card-request"] .zk-page .zk-hg { padding-left: 32px; }
+
+/* ДОБАВКА В КИТ: кнопка эмодзи в поле сообщения и чип файла (в сообщении и в поле) стояли 32px; высота нажимаемого 40px (--hb-h-m), на всех страницах с перепиской */
+:is(.agm, .cc-host, .cc-chat) .mcomp__emo .btn { width: var(--hb-h-m); min-width: var(--hb-h-m); height: var(--hb-h-m); min-height: var(--hb-h-m); }
+:is(.agm, .cc-host, .cc-chat) :is(.bub, .mcomp__files) .btn.btn--s:not(.btn--icon):not(.voice__btn) { height: var(--hb-h-m); min-height: var(--hb-h-m); }

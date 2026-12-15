@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Маркетинг · Расходы и подключения - макет</title>
+<title>Маркетинг · Расходы и подключения</title>
 <link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="marketing" data-tab="ops" data-page-roles="admin rm mar">
 <div id="sprite"></div>
@@ -12,7 +12,7 @@
 <hb-panel title="Расходы" tip="Месяц считается по всемирному времени. Суммы хранятся в миллионных долях доллара, до центов округляются только при показе." data-roles="admin rm mar">
   <button slot="actions" type="button" class="btn btn--s" data-roles="admin rm mar" data-act="toast:Расходы пересчитаны"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
   <div class="stack">
-    <p class="note">Месяц 2026-12, по всемирному времени</p>
+    <p class="note">Месяц: декабрь 2026, по всемирному времени</p>
     <hb-kpi-grid cols="3">
       <hb-kpi label="Потрачено" value="412,30 $" tone="warn" note="за месяц, 90% потолка"></hb-kpi>
       <hb-kpi label="Резерв" value="38,50 $" note="под задачи в работе"></hb-kpi>
@@ -136,13 +136,13 @@
 
 <hb-panel title="Подключения" tip="Состояние внешних сервисов, от которых зависят платные и публикующие задачи. Сторож проверяет их по расписанию, пробы бесплатные, внешним людям ничего не уходит." data-roles="admin rm mar">
   <button slot="actions" type="button" class="btn btn--s" data-roles="admin rm mar" data-act="toast:Состояние подключений обновлено"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
-  <button slot="actions" type="button" class="btn btn--s" data-roles="admin" data-act="mkconn:publora.status=ok; mkconn:cut.status=ok; mkjob:j3.status=queued; log:mkconn:publora|ops|activity|in|Подключения проверены|Publora и сервис нарезки отвечают, ждавшие задачи вернулись из паузы; toast:Подключения проверены, ждавшие задачи вернулись из паузы"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg><span>Проверить</span></button>
+  <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: подключения"><hb-item icon="activity" data-roles="admin" data-act="mkconn:publora.status=ok; mkconn:cut.status=ok; mkjob:j3.status=queued; log:mkconn:publora|ops|activity|in|Подключения проверены|Publora и сервис нарезки отвечают, ждавшие задачи вернулись из паузы; toast:Подключения проверены, ждавшие задачи вернулись из паузы">Проверить</hb-item></hb-menu>
   <div class="stack">
     <hb-fresh label="Сторож проверял" time="2026-12-12T10:30" age="12.12.2026, 10:30"></hb-fresh>
     <hb-kpi-grid cols="3">
       <hb-kpi label="Работают" value="4" data-cnt="mkconn.status=ok" ring="50" note="из 8 подключений"></hb-kpi>
-      <hb-kpi label="Не отвечают" value="2" data-cnt="mkconn.status=down" tone="err" note="Publora и сервис нарезки"></hb-kpi>
-      <hb-kpi label="Ждут" value="3" data-cnt="mkjob.status=wait" tone="warn" note="задач ждёт подключения"></hb-kpi>
+      <hb-kpi label="Не отвечают" value="2" data-cnt="mkconn.status=down" tone="err" note="сервисы без ответа"></hb-kpi>
+      <hb-kpi label="Ждут" value="1" data-cnt="mkjob.status=wait" tone="warn" note="задач ждут подключения"></hb-kpi>
     </hb-kpi-grid>
     <hb-col-table id="integrations" label="Подключения кабинета маркетинга" min-width="860px">
       <hb-col key="name" label="Подключение" primary width="minmax(180px, 1fr)"></hb-col>
@@ -203,7 +203,7 @@
 
 <hb-panel title="Публикации" tip="Аккаунты сервиса Publora, в которые уходят посты. Новые аккаунты после обновления списка выключены. LinkedIn, Bluesky и Mastodon пропускаются." data-roles="admin rm mar">
   <button slot="actions" type="button" class="btn btn--s" data-roles="admin rm mar" data-act="toast:Список аккаунтов перечитан"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
-  <button slot="actions" type="button" class="btn btn--s" data-roles="admin" data-act="log:mkconn:publora|ops|download|sys|Список аккаунтов обновлён|Новых: 1, пропало: 1; toast:Список аккаунтов обновлён: новых 1, пропало 1"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Синхронизировать</span></button>
+  <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: публикации"><hb-item icon="download" data-roles="admin" data-act="log:mkconn:publora|ops|download|sys|Список аккаунтов обновлён|Новых: 1, пропало: 1; toast:Список аккаунтов обновлён: новых 1, пропало 1">Синхронизировать</hb-item></hb-menu>
   <div class="stack">
     <hb-fresh label="Список обновлён" time="2026-12-12T08:00" age="12.12.2026, 08:00"></hb-fresh>
     <hb-col-table id="accounts" label="Аккаунты публикации" min-width="920px">

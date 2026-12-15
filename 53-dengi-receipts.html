@@ -25,8 +25,8 @@
 <div id="rc-queue" class="stack">
   <hb-kpi-grid cols="3">
     <hb-kpi label="Ждут" value="4" data-cnt="rcpt.status=wait,fxwait" note="подтверждения, вся очередь" meaning="Поступления в состоянии «ждёт подтверждения» и прежнем состоянии до перехода." formula="Число строк очереди." source="commission_receipts"></hb-kpi>
-    <hb-kpi label="С расхождением" value="2" data-cnt="rcpt.delta=under,over & rcpt.status=wait,fxwait" ring="50" tone="warn" note="из 4 строк очереди" meaning="Сумма по документу не совпала с ожидаемой." formula="Строки, где расхождение не равно нулю." source="commission_receipts"></hb-kpi>
-    <hb-kpi label="Ждут курса" value="1" data-cnt="rcpt.status=fxwait" ring="25" tone="warn" note="из 4 строк очереди" meaning="Курс валюты документа на дату не записан, пересчёт в доллары невозможен." formula="Строки в состоянии «ждёт курса валюты»." source="fx_rates"></hb-kpi>
+    <hb-kpi label="С расхождением" value="2" data-cnt="rcpt.delta=under,over & rcpt.status=wait,fxwait" ring="50" tone="warn" note="из 4 строк очереди" data-note-f="из {cnt:rcpt.status=wait,fxwait} строк очереди" meaning="Сумма по документу не совпала с ожидаемой." formula="Строки, где расхождение не равно нулю." source="commission_receipts"></hb-kpi>
+    <hb-kpi label="Ждут курса" value="1" data-cnt="rcpt.status=fxwait" ring="25" tone="warn" note="из 4 строк очереди" data-note-f="из {cnt:rcpt.status=wait,fxwait} строк очереди" meaning="Курс валюты документа на дату не записан, пересчёт в доллары невозможен." formula="Строки в состоянии «ждёт курса валюты»." source="fx_rates"></hb-kpi>
   </hb-kpi-grid>
   <hb-chips label="Фильтры очереди" multiple><hb-option count="2" data-l-filter="rc-queue-table|rcpt.delta=under,over" data-cnt="rcpt.delta=under,over & rcpt.status=wait,fxwait">С расхождением</hb-option><hb-option count="1" data-l-filter="rc-queue-table|rcpt.status=fxwait" data-cnt="rcpt.status=fxwait">Ждут курса</hb-option></hb-chips>
   <hb-col-table id="rc-queue-table" label="Очередь подтверждения" sortable search="Покупка, плательщик или документ" min-width="1100px" data-cnt-foot="rcpt.status=wait,fxwait">
@@ -301,8 +301,8 @@
   </hb-col-table>
   </hb-panel>
 
-  <hb-panel title="Без ожидания · 3" data-cnt="rexp.phase=none" data-cnt-target="h2" tip="Закрытые сделки, по которым ожидание комиссии не заведено (до ста строк).">
-  <hb-col-table id="rc-noexp-table" label="Закрытые сделки без ожидания комиссии" sortable min-width="1100px">
+  <hb-panel title="Без ожидания · 3" data-cnt="rexp.phase=none" data-cnt-target="h2" tip="Закрытые покупки, по которым ожидание комиссии не заведено (до ста строк).">
+  <hb-col-table id="rc-noexp-table" label="Закрытые покупки без ожидания комиссии" sortable min-width="1100px">
     <hb-col key="req" label="Заявка" primary width="130px"></hb-col>
     <hb-col key="prj" label="Проект" width="minmax(170px, 1fr)"></hb-col>
     <hb-col key="unit" label="Юнит" width="100px"></hb-col>
@@ -316,7 +316,7 @@
       <hb-cell sort="2026-12-03"><span class="hbct__l1">03.12.2026</span></hb-cell>
       <hb-cell sort="420000"><span class="hbct__l1">420 000 USD</span></hb-cell>
       <hb-cell sort="не заведено"><hb-badge tone="muted">не заведено</hb-badge><span class="hbct__l2" data-hb-except="admin fin">нужна финансовая роль</span></hb-cell>
-      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сделки HB-30118" data-roles="admin fin">
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30118" data-roles="admin fin">
         <hb-item icon="plus" open="rc-expect" data-roles="admin fin">Завести ожидание</hb-item>
       </hb-menu>
     </hb-row>
@@ -327,7 +327,7 @@
       <hb-cell sort="2026-11-27"><span class="hbct__l1">27.11.2026</span></hb-cell>
       <hb-cell sort="310000"><span class="hbct__l1">310 000 USD</span></hb-cell>
       <hb-cell sort="не заведено"><hb-badge tone="muted">не заведено</hb-badge><span class="hbct__l2" data-hb-except="admin fin">нужна финансовая роль</span></hb-cell>
-      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сделки HB-30102" data-roles="admin fin">
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30102" data-roles="admin fin">
         <hb-item icon="plus" open="rc-expect" data-roles="admin fin">Завести ожидание</hb-item>
       </hb-menu>
     </hb-row>
@@ -338,7 +338,7 @@
       <hb-cell sort="2026-11-21"><span class="hbct__l1">21.11.2026</span></hb-cell>
       <hb-cell sort="285000"><span class="hbct__l1">285 000 EUR</span></hb-cell>
       <hb-cell sort="не заведено"><hb-badge tone="muted">не заведено</hb-badge><span class="hbct__l2" data-hb-except="admin fin">нужна финансовая роль</span></hb-cell>
-      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сделки HB-30096" data-roles="admin fin">
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30096" data-roles="admin fin">
         <hb-item icon="plus" open="rc-expect" data-roles="admin fin">Завести ожидание</hb-item>
       </hb-menu>
     </hb-row>
@@ -376,7 +376,7 @@
   <button slot="foot" type="button" class="btn btn--acc" data-open="rc-confirm-ask" data-roles="fin compl" data-act="need:#rcf-doc,#rcf-sum">Подтвердить</button>
 </hb-drawer>
 
-<hb-confirm id="rc-confirm-ask" title="Подтвердить поступление PU-2041?" data-f-title="Подтвердить поступление {$.code}?" confirm="Подтвердить" data-act="$.status=confirmed; $.doc=#rcf-doc; log:$|rcpt|check|in|Поступление подтверждено|Документ {#rcf-doc}, сумма {#rcf-sum}. Запущены начисления долей (EVT-221); log:$|audit|shield|sys|Запись в журнале аудита|EVT-221: поступление подтверждено; toast:Поступление подтверждено, начисления долей запущены">Запишутся событие EVT-221 и запись в журнал аудита, начнётся расчёт долей агентам и локальным партнёрам.</hb-confirm>
+<hb-confirm id="rc-confirm-ask" title="Подтвердить поступление PU-2041?" data-f-title="Подтвердить поступление {$.code}?" confirm="Подтвердить" data-act="$.status=confirmed; $.doc=#rcf-doc; close:rc-confirm; close:rc-view; log:$|rcpt|check|in|Поступление подтверждено|Документ {#rcf-doc}, сумма {#rcf-sum}. Запущены начисления долей (EVT-221); log:$|audit|shield|sys|Запись в журнале аудита|EVT-221: поступление подтверждено; toast:Поступление подтверждено, начисления долей запущены">Запишутся событие EVT-221 и запись в журнал аудита, начнётся расчёт долей агентам и локальным партнёрам.</hb-confirm>
 
 <hb-modal id="rc-draft" title="Завести поступление" size="m" stack>
   <p class="note">Создаётся черновик без начислений. <hb-info-tip text="Состояние «ждёт подтверждения». Повтор той же записи дубль не создаёт."></hb-info-tip></p>
@@ -396,10 +396,10 @@
 </hb-modal>
 
 <hb-modal id="rc-expect" title="Завести ожидание комиссии" size="m" stack>
-  <p class="note">График предложен по закрытой сделке.</p>
-  <hb-kv><hb-fact label="Сделка"><span data-f="$.title" data-f-as="text">HB-30118, Park Ridge, юнит 1204</span></hb-fact><hb-fact label="Предложено">31 500 USD по графику комиссии</hb-fact></hb-kv>
+  <p class="note">График предложен по закрытой покупке.</p>
+  <hb-kv><hb-fact label="Покупка"><span data-f="$.title" data-f-as="text">HB-30118, Park Ridge, юнит 1204</span></hb-fact><hb-fact label="Предложено">31 500 USD по графику комиссии</hb-fact></hb-kv>
   <hb-money-field id="rx-sum" label="Сумма" currency="USD" required></hb-money-field>
-  <hb-select id="rx-ev" label="Событие" required><hb-option>Сделка закрыта</hb-option><hb-option>Ввод в эксплуатацию</hb-option><hb-option>Платёж покупателя</hb-option></hb-select>
+  <hb-select id="rx-ev" label="Событие" required><hb-option>Покупка закрыта</hb-option><hb-option>Ввод в эксплуатацию</hb-option><hb-option>Платёж покупателя</hb-option></hb-select>
   <hb-date-pick id="rx-due" label="Срок оплаты" required></hb-date-pick>
   <hb-money-field id="rx-sum2" label="Сумма ещё раз" currency="USD" hint="Повторите сумму для подтверждения." required></hb-money-field>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-hb-close data-roles="admin fin" data-act="need:#rx-sum,#rx-ev,#rx-due,#rx-sum2; $.sum={#rx-sum} USD; $.due=#rx-due; $.event=#rx-ev; $.phase=await; $.exists=1; log:$|rexp|plus|in|Ожидание комиссии заведено|{#rx-sum} USD, событие «{#rx-ev}», срок {#rx-due}; toast:Ожидание комиссии заведено: строка во вкладке «Ждём оплату»">Завести ожидание</button>
@@ -408,10 +408,10 @@
 <hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
 <div data-mock-only class="stack">
   <hb-empty kind="genuine" icon="inbox" title="Очередь подтверждения пуста">Денежный контур не включён или все поступления уже подтверждены.</hb-empty>
-  <hb-empty kind="genuine" icon="clock" title="Ожиданий от застройщиков нет">Все закрытые сделки закрыты платёжными документами.</hb-empty>
+  <hb-empty kind="genuine" icon="clock" title="Ожиданий от застройщиков нет">Все закрытые покупки закрыты платёжными документами.</hb-empty>
   <hb-empty kind="filtered" icon="search" title="Ничего не найдено">Измените поиск или снимите чипы.</hb-empty>
-  <hb-notice tone="ok" title="Поступление подтверждено" icon="check">Начисления долей по сделке запущены.</hb-notice>
-  <hb-notice tone="warn" title="Начисления отложены" icon="triangle-alert">Поступление подтверждено, проверьте сделку.</hb-notice>
+  <hb-notice tone="ok" title="Поступление подтверждено" icon="check">Начисления долей по покупке запущены.</hb-notice>
+  <hb-notice tone="warn" title="Начисления отложены" icon="triangle-alert">Поступление подтверждено, проверьте покупку.</hb-notice>
   <hb-notice tone="err" title="Аудит не записан (207)" icon="circle-alert">Поступление подтверждено, но запись в журнал аудита не сохранилась.</hb-notice>
   <hb-notice tone="err" title="Подтвердить нельзя" icon="circle-alert">Вы получатель одной из строк начисления. Отказ записан в аудит.</hb-notice>
   <hb-notice tone="err" title="Такая запись уже была заведена раньше" icon="circle-alert">Повтор поступления дубль не создаёт.</hb-notice>

@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Заявки · Отложенный спрос - макет</title>
+<title>Заявки · Отложили покупку - макет</title>
 <link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="zayavki" data-tab="deferred" data-page-roles="admin fin rpo mpo mi">
 <div id="sprite"></div>
@@ -10,7 +10,7 @@
   <hb-fresh label="Реестр обновлён" time="2026-12-12T10:47" age="3 мин назад"></hb-fresh>
   <hb-info-tip text="Периода у реестра нет: плитки и сводка показывают состояние на сейчас, движение считается за последние 7 дней."></hb-info-tip>
 </div>
-<p class="note">Разговоры WhatsApp, не заявки. <hb-info-tip text="Обращения из WhatsApp и возврат к клиентам. Плитки считают разговоры реестра, а не заявки."></hb-info-tip></p>
+<p class="note">Разговоры WhatsApp и заявки на паузе. <hb-info-tip text="Обращения из WhatsApp и возврат к клиентам, а также заявки, которым в карточке поставили паузу: вернули в работу, и строка уходит отсюда. Откуда строка, видно в колонке «Откуда»."></hb-info-tip></p>
 
 <hb-panel data-roles="admin fin rpo mpo mi">
   <hb-sec-head title="Сводка по прогреву" tip="Только абсолютные числа, без процентов. Готовность и доступность автомату в сумме дают все 40 разговоров реестра. Движение считается за 7 дней."></hb-sec-head>
@@ -50,15 +50,12 @@
   </div>
 </hb-panel>
 
-<hb-list-screen label="Отложенный спрос">
-  <hb-option count="40" selected data-l-filter="df-list|">Все разговоры</hb-option>
-  <hb-option count="9" data-l-filter="df-list|dconv.state=postponed,pause">Отложили покупку</hb-option>
-
+<hb-list-screen label="Отложили покупку">
   <hb-stat-filters slot="stats" label="Счётчики разговоров">
-    <hb-option data-l-filter="df-list|dconv.state=waiting" value="needs-answer" count="7" note="Клиент написал, мы ещё не ответили" tone="warn">Нужен наш ответ</hb-option>
-    <hb-option data-l-filter="df-list|dconv.state=waiting,work" value="today" count="5" note="Назначенные действия на сегодня и просроченные">Связаться сегодня</hb-option>
-    <hb-option data-l-filter="df-list|dconv.state=postponed,pause" value="deferred" count="9" note="Клиент подтвердил, что вернётся позже">Отложили покупку</hb-option>
-    <hb-option data-l-filter="df-list|" value="all" count="40" note="Все обращения текущей выборки" selected>Всего разговоров</hb-option>
+    <hb-option data-l-filter="df-list|dconv,app,req,prj.status=waiting" data-cnt="dconv,app,req,prj.status=waiting" value="needs-answer" count="7" note="Клиент написал, мы ещё не ответили" tone="warn">Нужен наш ответ</hb-option>
+    <hb-option data-l-filter="df-list|dconv,app,req,prj.today=1" data-cnt="dconv,app,req,prj.today=1" value="today" count="5" note="Назначенные действия на сегодня и просроченные">Связаться сегодня</hb-option>
+    <hb-option data-l-filter="df-list|dconv,app,req,prj.status=postponed,pause,paused,deferred" data-cnt="dconv,app,req,prj.status=postponed,pause,paused,deferred" value="deferred" count="16" note="Клиент вернётся позже; в том числе заявки на паузе">Отложили покупку</hb-option>
+    <hb-option data-l-filter="df-list|" data-cnt="dconv,app,req,prj.status=waiting,work,postponed,pause,paused,deferred,closed,transferred" value="all" count="44" note="Разговоры и заявки на паузе" selected>Всего</hb-option>
   </hb-stat-filters>
 
   <div slot="stats" class="ov-grid ov-grid--even">
@@ -95,21 +92,23 @@
   </hb-panel>
   </div>
 
-  <hb-list-filter-bar slot="filters" search="Имя, телефон или номер заявки" for="df-list" label="Отбор разговоров" data-roles="admin fin rpo mpo mi">
-    <hb-filter label="Состояние" all="Все состояния"><hb-option>Ждёт нашего ответа</hb-option><hb-option>В работе</hb-option><hb-option>Отложил покупку</hb-option><hb-option>Пауза до даты</hb-option><hb-option>Закрыт</hb-option></hb-filter>
-    <hb-filter label="Кто ведёт" all="Все исполнители"><hb-option>Чарли (AI-ассистент)</hb-option><hb-option>Анна Петрова</hb-option><hb-option>Илья Волков</hb-option><hb-option>Мария Соколова</hb-option><hb-option>Никто не назначен</hb-option></hb-filter>
-    <hb-filter label="Линия" all="Все линии"><hb-option>WhatsApp, основная</hb-option><hb-option>WhatsApp, Таиланд</hb-option><hb-option>Линия не определена</hb-option></hb-filter>
-    <hb-filter label="Страна" all="Все страны"><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option></hb-filter>
-    <hb-filter label="Готовность" all="Любая готовность"><hb-option>R0</hb-option><hb-option>R1</hb-option><hb-option>R2</hb-option><hb-option>R3</hb-option><hb-option>R4</hb-option><hb-option>Не оценена (9)</hb-option></hb-filter>
-    <hb-check slot="trail" label="Без ответа"></hb-check>
-    <hb-check slot="trail" label="Есть исключения"></hb-check>
+  <hb-list-filter-bar slot="filters" search="Имя, телефон или номер заявки" for="df-list" label="Отбор строк" data-roles="admin fin rpo mpo mi">
+    <hb-filter data-l-text label="Откуда" all="Любая строка"><hb-option value="Разговор WhatsApp">Разговор WhatsApp</hb-option><hb-option value="Заявка на паузе">Заявка на паузе</hb-option></hb-filter>
+    <hb-filter data-l-field="status" label="Состояние" all="Все состояния"><hb-option value="waiting">Ждёт нашего ответа</hb-option><hb-option value="work">В работе</hb-option><hb-option value="postponed||deferred">Отложил покупку</hb-option><hb-option value="pause||paused">Пауза</hb-option><hb-option value="closed">Закрыт</hb-option><hb-option value="transferred">Передан партнёру</hb-option></hb-filter>
+    <hb-filter data-l-text label="Кто ведёт" all="Все исполнители"><hb-option value="Ведёт: Чарли">Чарли (AI-ассистент)</hb-option><hb-option value="Ведёт: Анна Петрова">Анна Петрова</hb-option><hb-option value="Ведёт: Илья Волков">Илья Волков</hb-option><hb-option value="Ведёт: Мария Соколова">Мария Соколова</hb-option><hb-option value="Ведёт: никто">Никто не назначен</hb-option></hb-filter>
+    <hb-filter data-l-field="line" label="Линия" all="Все линии"><hb-option value="WhatsApp, основная">WhatsApp, основная</hb-option><hb-option value="WhatsApp, Таиланд">WhatsApp, Таиланд</hb-option><hb-option value="Линия не определена">Линия не определена</hb-option></hb-filter>
+    <hb-filter data-l-text label="Страна" all="Все страны"><hb-option value="Страна: ОАЭ">ОАЭ</hb-option><hb-option value="Страна: Таиланд">Таиланд</hb-option><hb-option value="Страна: Испания">Испания</hb-option><hb-option value="Страна: Турция">Турция</hb-option></hb-filter>
+    <hb-filter data-l-text label="Готовность" all="Любая готовность"><hb-option value="R0">R0</hb-option><hb-option value="R1">R1</hb-option><hb-option value="R2">R2</hb-option><hb-option value="R3">R3</hb-option><hb-option value="R4">R4</hb-option><hb-option value="Не оценена">Не оценена</hb-option></hb-filter>
+    <hb-check slot="trail" label="Без ответа" data-l-check="noans=1"></hb-check>
+    <hb-check slot="trail" label="Есть исключения" data-l-check="exception=1"></hb-check>
   </hb-list-filter-bar>
 
   <p class="note" slot="notice">Автопрогрев выключен. <hb-info-tip text="Платформа сама сообщений не отправляет."></hb-info-tip></p>
   <hb-notice slot="notice" tone="warn" icon="triangle-alert" title="Синхронизация неполная">Без истории 2, с ошибкой связки 1, устаревших 3.</hb-notice>
 
-  <hb-col-table id="df-list" label="Отложенный спрос" sortable min-width="1480px">
+  <hb-col-table id="df-list" label="Отложили покупку" sortable min-width="1600px">
     <hb-col key="client" label="Клиент" primary width="minmax(200px, 1.1fr)"></hb-col>
+    <hb-col key="from" label="Откуда" width="minmax(130px, 0.7fr)"></hb-col>
     <hb-col key="ask" label="Обращение" width="minmax(260px, 1.6fr)"></hb-col>
     <hb-col key="state" label="Состояние" width="minmax(220px, 1.2fr)"></hb-col>
     <hb-col key="ready" label="Готовность" width="minmax(170px, 1fr)"></hb-col>
@@ -118,8 +117,9 @@
     <hb-col key="next" label="Следующий шаг" width="minmax(190px, 1fr)"></hb-col>
       <hb-row data-ent="dconv:c1" key="c1" open="df-card-1">
         <hb-cell sort="Клиент А. Иванов"><span class="hbct__l1">Клиент А. Иванов</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+971 50 000 00 31</span><span class="hbct__l2">58485</span></hb-cell>
-        <hb-cell><span class="hbct__l1">Апартаменты в Дубае до 300 тыс.</span></hb-cell>
-        <hb-cell sort="Ждёт нашего ответа"><hb-badge data-f="$.state" tone="err">Ждёт нашего ответа</hb-badge><span class="hbct__l2">Ведёт: Чарли (AI-ассистент)</span><span class="hbct__l2">Ответственный: Анна Петрова</span></hb-cell>
+        <hb-cell sort="Разговор WhatsApp"><hb-badge tone="info">Разговор</hb-badge><span class="hbct__l2">WhatsApp</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Апартаменты в Дубае до 300 тыс.</span><span class="hbct__l2">Страна: ОАЭ</span></hb-cell>
+        <hb-cell sort="Ждёт нашего ответа"><hb-badge data-f="$.status" tone="err">Ждёт нашего ответа</hb-badge><span class="hbct__l2">Ведёт: Чарли (AI-ассистент)</span><span class="hbct__l2">Ответственный: Анна Петрова</span></hb-cell>
         <hb-cell sort="R2"><hb-badge tone="inWork">R2</hb-badge><hb-badge tone="err">Просит живого человека</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Клиент: 2 ч назад</span><span class="hbct__l2">Мы: не писали</span></hb-cell>
         <hb-cell><span class="hbct__l1">Сообщений 3</span><span class="hbct__l2">Звонки 0/0</span></hb-cell>
@@ -127,8 +127,9 @@
       </hb-row>
       <hb-row data-ent="dconv:c2" key="c2" open="df-card-2">
         <hb-cell sort="Клиент Б. Петров"><span class="hbct__l1">Клиент Б. Петров</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+66 80 000 00 32</span></hb-cell>
-        <hb-cell><span class="hbct__l1">Квартира на Пхукете весной</span></hb-cell>
-        <hb-cell sort="Отложил покупку"><hb-badge data-f="$.state" tone="warn">Отложил покупку</hb-badge><span class="hbct__l2">Ведёт: Илья Волков</span><span class="hbct__l2">Ответственный: Илья Волков</span></hb-cell>
+        <hb-cell sort="Разговор WhatsApp"><hb-badge tone="info">Разговор</hb-badge><span class="hbct__l2">WhatsApp</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Квартира на Пхукете весной</span><span class="hbct__l2">Страна: Таиланд</span></hb-cell>
+        <hb-cell sort="Отложил покупку"><hb-badge data-f="$.status" tone="warn">Отложил покупку</hb-badge><span class="hbct__l2">Ведёт: Илья Волков</span><span class="hbct__l2">Ответственный: Илья Волков</span></hb-cell>
         <hb-cell sort="R3"><hb-badge tone="won">R3</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Клиент: 3 дн. назад</span><span class="hbct__l2">Мы: 3 дн. назад</span></hb-cell>
         <hb-cell><span class="hbct__l1">Сообщений 11</span><span class="hbct__l2">WABA 2 · звонки 2/1</span></hb-cell>
@@ -136,8 +137,9 @@
       </hb-row>
       <hb-row data-ent="dconv:c3" key="c3" open="df-card-2">
         <hb-cell sort="Имя не получено"><span class="hbct__l1">Имя не получено</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">Номер не получен</span><hb-badge tone="warn">Есть исключение</hb-badge></hb-cell>
+        <hb-cell sort="Разговор WhatsApp"><hb-badge tone="info">Разговор</hb-badge><span class="hbct__l2">WhatsApp</span></hb-cell>
         <hb-cell><span class="hbct__l1">Здравствуйте, это Housebook?</span></hb-cell>
-        <hb-cell sort="Ждёт нашего ответа"><hb-badge data-f="$.state" tone="err">Ждёт нашего ответа</hb-badge><span class="hbct__l2">Ведёт: никто</span><span class="hbct__l2">Ответственного нет</span></hb-cell>
+        <hb-cell sort="Ждёт нашего ответа"><hb-badge data-f="$.status" tone="err">Ждёт нашего ответа</hb-badge><span class="hbct__l2">Ведёт: никто</span><span class="hbct__l2">Ответственного нет</span></hb-cell>
         <hb-cell sort="Не оценена"><span class="note">Не оценена</span></hb-cell>
         <hb-cell><span class="hbct__l1">Клиент: 40 мин назад</span><span class="hbct__l2">Мы: не писали</span></hb-cell>
         <hb-cell><span class="hbct__l1">нет сведений</span></hb-cell>
@@ -145,8 +147,9 @@
       </hb-row>
       <hb-row data-ent="dconv:c4" key="c4" open="df-card-1">
         <hb-cell sort="Клиент Г. Ахметова"><span class="hbct__l1">Клиент Г. Ахметова</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+7 701 000 00 34</span></hb-cell>
-        <hb-cell><span class="hbct__l1">Испания или Турция, ипотека</span></hb-cell>
-        <hb-cell sort="В работе"><hb-badge data-f="$.state" tone="inWork">В работе</hb-badge><span class="hbct__l2">Ведёт: Чарли (AI-ассистент)</span><span class="hbct__l2">Ответственный: Мария Соколова</span></hb-cell>
+        <hb-cell sort="Разговор WhatsApp"><hb-badge tone="info">Разговор</hb-badge><span class="hbct__l2">WhatsApp</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Испания или Турция, ипотека</span><span class="hbct__l2">Страна: Испания</span></hb-cell>
+        <hb-cell sort="В работе"><hb-badge data-f="$.status" tone="inWork">В работе</hb-badge><span class="hbct__l2">Ведёт: Чарли (AI-ассистент)</span><span class="hbct__l2">Ответственный: Мария Соколова</span></hb-cell>
         <hb-cell sort="R1"><hb-badge tone="inWork">R1</hb-badge><span class="hbct__l2">Оценка неполная <hb-info-tip text="Удержания и срочность не прочитаны."></hb-info-tip></span></hb-cell>
         <hb-cell><span class="hbct__l1">Клиент: вчера</span><span class="hbct__l2">Мы: вчера</span></hb-cell>
         <hb-cell><span class="hbct__l1">Сообщений 6</span><span class="hbct__l2">Звонки 1/0</span></hb-cell>
@@ -154,8 +157,9 @@
       </hb-row>
       <hb-row data-ent="dconv:c5" key="c5" open="df-card-2">
         <hb-cell sort="Клиент Д. Волков"><span class="hbct__l1">Клиент Д. Волков</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+971 55 000 00 35</span></hb-cell>
-        <hb-cell><span class="hbct__l1">Помещение в Дубай Марине</span></hb-cell>
-        <hb-cell sort="Пауза до даты"><hb-badge data-f="$.state" tone="warn">Пауза до даты</hb-badge><span class="hbct__l2">Ведёт: Анна Петрова</span><span class="hbct__l2">Ответственный: Анна Петрова</span></hb-cell>
+        <hb-cell sort="Разговор WhatsApp"><hb-badge tone="info">Разговор</hb-badge><span class="hbct__l2">WhatsApp</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Помещение в Дубай Марине</span><span class="hbct__l2">Страна: ОАЭ</span></hb-cell>
+        <hb-cell sort="Пауза до даты"><hb-badge data-f="$.status" tone="warn">Пауза до даты</hb-badge><span class="hbct__l2">Ведёт: Анна Петрова</span><span class="hbct__l2">Ответственный: Анна Петрова</span></hb-cell>
         <hb-cell sort="R2"><hb-badge tone="inWork">R2</hb-badge><span class="hbct__l2">Ждём документы от клиента</span></hb-cell>
         <hb-cell><span class="hbct__l1">Клиент: 5 дн. назад</span><span class="hbct__l2">Мы: 2 дн. назад</span></hb-cell>
         <hb-cell><span class="hbct__l1">Сообщений 9</span><span class="hbct__l2">Звонки 1/1</span></hb-cell>
@@ -163,16 +167,47 @@
       </hb-row>
       <hb-row data-ent="dconv:c6" key="c6" open="df-card-1">
         <hb-cell sort="Клиент Е. Мартынова"><span class="hbct__l1">Клиент Е. Мартынова</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+34 600 000 000</span></hb-cell>
-        <hb-cell><span class="hbct__l1">Передумала покупать</span></hb-cell>
-        <hb-cell sort="Закрыт"><hb-badge data-f="$.state" tone="won">Закрыт</hb-badge><span class="hbct__l2">Ведёт: никто</span><span class="hbct__l2">Ответственный: Мария Соколова</span></hb-cell>
+        <hb-cell sort="Разговор WhatsApp"><hb-badge tone="info">Разговор</hb-badge><span class="hbct__l2">WhatsApp</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Передумала покупать</span><span class="hbct__l2">Страна: Испания</span></hb-cell>
+        <hb-cell sort="Закрыт"><hb-badge data-f="$.status" tone="won">Закрыт</hb-badge><span class="hbct__l2">Ведёт: никто</span><span class="hbct__l2">Ответственный: Мария Соколова</span></hb-cell>
         <hb-cell sort="R0"><hb-badge tone="refused">R0</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Клиент: 12 дн. назад</span><span class="hbct__l2">Мы: 12 дн. назад</span></hb-cell>
         <hb-cell><span class="hbct__l1">Сообщений 5</span><span class="hbct__l2">Звонки 0/0</span></hb-cell>
         <hb-cell><span class="hbct__l1">Не назначен</span><span class="hbct__l2"></span></hb-cell>
       </hb-row>
+      <template data-repeat="dconv|gen=1 & status=postponed,pause"><hb-row data-ent="$" key="{$}" open="df-card-2">
+        <hb-cell sort="{$.name}"><span class="hbct__l1">{$.name}</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">{$.phone}</span></hb-cell>
+        <hb-cell sort="Разговор WhatsApp"><hb-badge tone="info">Разговор</hb-badge><span class="hbct__l2">WhatsApp</span></hb-cell>
+        <hb-cell><span class="hbct__l1">{$.ask}</span><span class="hbct__l2">{$.countryLine}</span></hb-cell>
+        <hb-cell sort="{$.status}"><hb-badge data-f="$.status" tone="neutral">-</hb-badge><span class="hbct__l2">Ведёт: {$.lead}</span><span class="hbct__l2">{$.ownerLine}</span></hb-cell>
+        <hb-cell sort="{$.ready}"><span class="hbct__l1">{$.ready}</span></hb-cell>
+        <hb-cell><span class="hbct__l1">{$.lastIn}</span><span class="hbct__l2">{$.lastOut}</span></hb-cell>
+        <hb-cell><span class="hbct__l1">{$.msgs}</span></hb-cell>
+        <hb-cell><span class="hbct__l1">{$.nextDue}</span><span class="hbct__l2">{$.nextWhat}</span></hb-cell>
+      </hb-row></template>
+      <template data-repeat="dconv|gen=1 & status=waiting,work,closed,transferred"><hb-row data-ent="$" key="{$}" open="df-card-1">
+        <hb-cell sort="{$.name}"><span class="hbct__l1">{$.name}</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">{$.phone}</span></hb-cell>
+        <hb-cell sort="Разговор WhatsApp"><hb-badge tone="info">Разговор</hb-badge><span class="hbct__l2">WhatsApp</span></hb-cell>
+        <hb-cell><span class="hbct__l1">{$.ask}</span><span class="hbct__l2">{$.countryLine}</span></hb-cell>
+        <hb-cell sort="{$.status}"><hb-badge data-f="$.status" tone="neutral">-</hb-badge><span class="hbct__l2">Ведёт: {$.lead}</span><span class="hbct__l2">{$.ownerLine}</span></hb-cell>
+        <hb-cell sort="{$.ready}"><span class="hbct__l1">{$.ready}</span></hb-cell>
+        <hb-cell><span class="hbct__l1">{$.lastIn}</span><span class="hbct__l2">{$.lastOut}</span></hb-cell>
+        <hb-cell><span class="hbct__l1">{$.msgs}</span></hb-cell>
+        <hb-cell><span class="hbct__l1">{$.nextDue}</span><span class="hbct__l2">{$.nextWhat}</span></hb-cell>
+      </hb-row></template>
+      <template data-repeat="app,req,prj|status=paused"><hb-row data-ent="$" key="{$}" data-card="$">
+        <hb-cell sort="{$.client.name}"><span class="hbct__l1">{$.client.name}</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">{$.client.phone}</span><span class="hbct__l2">{$.number}</span></hb-cell>
+        <hb-cell sort="Заявка на паузе"><hb-badge tone="neutral">Заявка</hb-badge><span class="hbct__l2">на паузе</span></hb-cell>
+        <hb-cell><span class="hbct__l1">{$.head}</span><span class="hbct__l2">Страна: {$.country}</span></hb-cell>
+        <hb-cell sort="Пауза"><hb-badge data-f="$.status" status="paused"></hb-badge><span class="hbct__l2">Пауза поставлена в карточке заявки</span></hb-cell>
+        <hb-cell sort="Не оценена"><span class="note">Не оценена</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Заявка с {$.created}</span></hb-cell>
+        <hb-cell><span class="hbct__l1">нет сведений</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Вернуться: {$.pauseUntil}</span><span class="hbct__l2">{$.pauseReason}</span></hb-cell>
+      </hb-row></template>
   </hb-col-table>
 
-  <hb-list-foot slot="foot" cursor text="Показано 6 из 40 разговоров" page="1"></hb-list-foot>
+  <hb-list-foot slot="foot" cursor text="Показано 44 из 44" page="1" data-foot-auto="df-list"></hb-list-foot>
 </hb-list-screen>
 
 <!-- Общая шторка карточки заявки: ширина 1080 (движок строит 1200, если её нет на странице) -->
@@ -189,7 +224,7 @@
       <hb-fact label="Ответственный">Анна Петрова</hb-fact>
       <hb-fact label="Возраст обращения">2 ч</hb-fact>
       <hb-fact label="ID в Bitrix">58485</hb-fact>
-    </hb-card-head></div><div data-live-only class="stack stack--s"><div class="row--gap"><hb-badge data-f="$.state" status="new"></hb-badge></div><hb-kv two-cols><hb-fact label="Клиент" data-f="$.name">-</hb-fact><hb-fact label="Состояние" data-f="$.state" data-f-as="label">-</hb-fact><hb-fact label="Ответственный" data-f="$.owner" data-f-as="label">-</hb-fact><hb-fact label="Пауза до" data-show-if="$.pauseUntil!=-" data-f="$.pauseUntil">-</hb-fact><hb-fact label="Причина паузы" data-show-if="$.pauseUntil!=-" data-f="$.pauseWhy">-</hb-fact></hb-kv><div class="row--gap" data-roles="admin rpo mpo mi"><button type="button" class="btn btn--s btn--acc" data-show-if="$.state=postponed,pause,closed,transferred" data-act="$.state=work; log:$|status|check|in|Возврат в работу|Разговор вернулся в работу; toast:Разговор вернулся в работу">Вернуть в работу</button><button type="button" class="btn btn--s" data-show-if="$.state=postponed,pause" data-act="open:df-pause">Продлить паузу</button></div></div>
+    </hb-card-head></div><div data-live-only class="stack stack--s"><div class="row--gap"><hb-badge data-f="$.status" status="new"></hb-badge></div><hb-kv two-cols><hb-fact label="Клиент" data-f="$.name">-</hb-fact><hb-fact label="Состояние" data-f="$.status" data-f-as="label">-</hb-fact><hb-fact label="Ответственный" data-f="$.owner" data-f-as="label">-</hb-fact><hb-fact label="Пауза до" data-show-if="$.pauseUntil!=-" data-f="$.pauseUntil">-</hb-fact><hb-fact label="Причина паузы" data-show-if="$.pauseUntil!=-" data-f="$.pauseWhy">-</hb-fact></hb-kv><div class="row--gap" data-roles="admin rpo mpo mi"><button type="button" class="btn btn--s btn--acc" data-show-if="$.status=postponed,pause,closed,transferred" data-act="$.status=work; log:$|status|check|in|Возврат в работу|Разговор вернулся в работу; toast:Разговор вернулся в работу">Вернуть в работу</button><button type="button" class="btn btn--s" data-show-if="$.status=postponed,pause" data-act="open:df-pause">Продлить паузу</button></div></div>
     <hb-notice tone="warn" icon="triangle-alert" title="Разговор в очереди исключений">Прямая просьба живого общения: клиент ждёт нашего ответа.</hb-notice>
     <hb-next-step tone="warn" label="Следующий шаг" source="Допуск канала: окно суток открыто, шаблоны не нужны">Позвонить клиенту. Срок: 12.12.2026. Причина: клиент просит живого человека.</hb-next-step>
     <hb-sec-head title="Запланированные шаги"></hb-sec-head>
@@ -272,7 +307,7 @@
       <hb-fact label="Ответственный">Илья Волков</hb-fact>
       <hb-fact label="Отложен">64 дн., вернуться 15.02.2027</hb-fact>
       <hb-fact label="ID в Bitrix">58191</hb-fact>
-    </hb-card-head></div><div data-live-only class="stack stack--s"><div class="row--gap"><hb-badge data-f="$.state" status="new"></hb-badge></div><div class="row--gap" data-roles="admin rpo mpo mi"><button type="button" class="btn btn--s btn--acc" data-show-if="$.state=postponed,pause,closed,transferred" data-act="$.state=work; log:$|status|check|in|Возврат в работу|Разговор вернулся в работу; toast:Разговор вернулся в работу">Вернуть в работу</button><button type="button" class="btn btn--s" data-show-if="$.state=postponed,pause" data-act="open:df-pause">Продлить паузу</button></div></div>
+    </hb-card-head></div><div data-live-only class="stack stack--s"><div class="row--gap"><hb-badge data-f="$.status" status="new"></hb-badge></div><div class="row--gap" data-roles="admin rpo mpo mi"><button type="button" class="btn btn--s btn--acc" data-show-if="$.status=postponed,pause,closed,transferred" data-act="$.status=work; log:$|status|check|in|Возврат в работу|Разговор вернулся в работу; toast:Разговор вернулся в работу">Вернуть в работу</button><button type="button" class="btn btn--s" data-show-if="$.status=postponed,pause" data-act="open:df-pause">Продлить паузу</button></div></div>
 
     <hb-next-step label="Следующий шаг" source="Допуск канала: окно суток закрыто, нужен шаблон">Вернуться к разговору. Срок: 15.02.2027. Причина: клиент попросил вернуться позже.</hb-next-step>
     <hb-sec-head title="Запланированные шаги"></hb-sec-head>
@@ -337,7 +372,7 @@
 <hb-modal id="df-reply" title="Ответ своими словами" size="m" stack>
   <p class="note">Окно суток открыто: клиент писал 2 ч назад. <hb-info-tip text="WhatsApp пускает письмо своими словами только сутки после сообщения клиента."></hb-info-tip></p>
   <hb-textarea id="dr-msg" label="Сообщение" required rows="4" placeholder="например, добрый день! Цены на эти квартиры пришлю сегодня до вечера" hint="Эмодзи доступны, до 1000 знаков"></hb-textarea>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отправить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dr-msg; $.state=work; log:$|msg|message-square|in|Ответ отправлен клиенту|{#dr-msg}; toast:Ответ отправлен, разговор в работе">Отправить</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отправить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dr-msg; $.status=work; log:$|msg|message-square|in|Ответ отправлен клиенту|{#dr-msg}; toast:Ответ отправлен, разговор в работе">Отправить</button>
   <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
 </hb-modal>
 
@@ -346,7 +381,7 @@
     <hb-option meta="RU">Цены и планировки</hb-option><hb-option meta="RU">Возвращаемся к вопросу</hb-option><hb-option meta="EN">Price list</hb-option>
   </hb-select>
   <p class="note">Кому: +971 50 000 00 31, язык: русский. Предпросмотр: «Добрый день, Клиент А.! Возвращаемся к вашему вопросу о квартирах в Дубае.»</p>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отправить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dt-tpl; $.state=work; log:$|msg|message-square|in|Отправлен шаблон|{#dt-tpl}; toast:Шаблон отправлен: {#dt-tpl}">Отправить</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отправить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dt-tpl; $.status=work; log:$|msg|message-square|in|Отправлен шаблон|{#dt-tpl}; toast:Шаблон отправлен: {#dt-tpl}">Отправить</button>
   <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
 </hb-modal>
 
@@ -370,14 +405,14 @@
   <p class="note">Клиент вернётся позже: дата контакта обязательна.</p>
   <hb-date-pick id="dd-date" label="Дата контакта" required value="2027-02-15" min="2026-12-13"></hb-date-pick>
   <hb-textarea id="dd-note" label="Заметка" hint="По желанию" rows="2"></hb-textarea>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отложить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="$.state=postponed; log:$|status|timer|wa|Отложил покупку|Дата контакта: {#dd-date}. {#dd-note}; toast:Покупка отложена до {#dd-date}">Отложить</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отложить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="$.status=postponed; log:$|status|timer|wa|Отложил покупку|Дата контакта: {#dd-date}. {#dd-note}; toast:Покупка отложена до {#dd-date}">Отложить</button>
   <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
 </hb-modal>
 
 <hb-modal id="df-pause" title="Пауза до даты" size="s" stack>
   <hb-date-pick id="dp-date" label="Пауза до" required value="2026-12-20" min="2026-12-13"></hb-date-pick>
   <hb-text-field id="dp-why" label="Чего ждём" required placeholder="например, ждём документы от клиента" hint="Причина обязательна"></hb-text-field>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Поставить паузу</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dp-why,#dp-date; $.state=pause; $.pauseUntil=#dp-date; $.pauseWhy=#dp-why; log:$|status|timer|wa|Пауза до даты|До {#dp-date}: {#dp-why}; toast:Пауза поставлена до {#dp-date}">Поставить паузу</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Поставить паузу</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dp-why,#dp-date; $.status=pause; $.pauseUntil=#dp-date; $.pauseWhy=#dp-why; log:$|status|timer|wa|Пауза до даты|До {#dp-date}: {#dp-why}; toast:Пауза поставлена до {#dp-date}">Поставить паузу</button>
   <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
 </hb-modal>
 
@@ -387,7 +422,7 @@
   </hb-select>
   <hb-textarea id="dc-note" label="Заметка" hint="По желанию" rows="2"></hb-textarea>
   <button type="button" class="btn btn--link" data-open="df-close-ban">Вариант «Не писать»</button>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Закрыть разговор</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dc-why; $.state=closed; log:$|status|x|bad|Разговор закрыт|{#dc-why}. {#dc-note}; toast:Разговор закрыт: {#dc-why}">Закрыть разговор</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Закрыть разговор</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dc-why; $.status=closed; log:$|status|x|bad|Разговор закрыт|{#dc-why}. {#dc-note}; toast:Разговор закрыт: {#dc-why}">Закрыть разговор</button>
   <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
 </hb-modal>
 
@@ -395,14 +430,14 @@
   <hb-select id="db-why" label="Причина" required><hb-option selected>Просил больше не писать</hb-option><hb-option>Передумал покупать</hb-option></hb-select>
   <hb-notice tone="warn" icon="triangle-alert" title="Клиент попадёт в реестр отказавшихся">Прогрев остановится, разговор закроется. <hb-info-tip text="Живой журнал прогрева остановится, потом разговор закроется. Обратно этими кнопками это не снимается."></hb-info-tip></hb-notice>
   <hb-textarea id="db-note" label="Заметка" hint="По желанию" rows="2"></hb-textarea>
-  <button data-mock-only slot="foot" type="button" class="btn btn--danger" data-hb-close>Запретить сообщения</button><button slot="foot" type="button" class="btn btn--danger" data-live-only data-act="need:#db-why; $.state=closed; log:$|status|ban|bad|Сообщения запрещены|{#db-why}. Клиент в реестре отказавшихся; toast:Клиент добавлен в реестр отказавшихся">Запретить сообщения</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--danger" data-hb-close>Запретить сообщения</button><button slot="foot" type="button" class="btn btn--danger" data-live-only data-act="need:#db-why; $.status=closed; log:$|status|ban|bad|Сообщения запрещены|{#db-why}. Клиент в реестре отказавшихся; toast:Клиент добавлен в реестр отказавшихся">Запретить сообщения</button>
   <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
 </hb-modal>
 
 <hb-modal id="df-transfer" title="Передать партнёру" size="m" stack>
   <p class="note">Заведёт заявку страны, партнёра выберет распределение. <hb-info-tip text="Передача заводит заявку страны (Подбор страны) со своим ID, номером HB и статусом и отдаёт её назначению. Сама никого не назначает. Request создаётся в Bitrix, его номер - номер заявки Request."></hb-info-tip></p>
   <hb-textarea id="dtr-note" label="Для исполнителя" rows="3"></hb-textarea>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Завести заявку</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="$.state=transferred; log:$|status|users|in|Передан партнёру|Заведена заявка страны. {#dtr-note}; toast:Заявка страны заведена, разговор передан партнёру">Завести заявку</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Завести заявку</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="$.status=transferred; log:$|status|users|in|Передан партнёру|Заведена заявка страны. {#dtr-note}; toast:Заявка страны заведена, разговор передан партнёру">Завести заявку</button>
   <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
 </hb-modal>
 
