@@ -1,0 +1,39 @@
+/*
+ * «Тарифы» в телефонном каркасе приложения агента: список (AppTariffs.tsx), регламент проекта (AppTariff.tsx) и общий
+ * «Регламент» (AppTariffRules.tsx); замысел приложения агента, запрос 18; импорт из этих файлов. Вид по принятому макету
+ * (maket/js/screens/tariffs.js, tariff.js; maket/css/s-comm.css: .tf-sh). Блоки те же, что у страниц сайта (HbHeatBlocks,
+ * hb-kab-ag-tariffs.css, hb-kab-ag-pak-g.css): здесь только то, чем телефонная подача отличается. Все правила под .kab--app:
+ * страницы сайта и прежняя рамка на любой ширине не меняются. Цвета и шрифты только токенами кита; hb-kab.css, hb.css,
+ * hb-app.css и файлы страниц сайта не меняются.
+ */
+
+/* ---------- список: доля справа от названия, стрелка за ней (макет .tf-sh) ----------
+   Общее правило строк телефона (hb-app-screens.css, .app-rows) ставит сумму под текст; у тарифа доля - главное в строке,
+   поэтому она справа, по правому краю, а «за горячего клиента» под числом. */
+:where(.hb) .kab--app .app-tf__list.app-rows .drow__main { grid-template-columns: minmax(0, 1fr) auto auto; }
+:where(.hb) .kab--app .app-tf__list.app-rows .drow__main > .drow__x { grid-column: 2; grid-row: 1; justify-content: flex-end; }
+:where(.hb) .kab--app .app-tf__list.app-rows .drow__main > .ic { grid-column: 3; grid-row: 1; }
+:where(.hb) .kab--app .app-tf__list .mn { align-items: flex-end; text-align: end; }
+
+/* ---------- регламент проекта ---------- */
+/* название проекта в шапке целиком, переносом, а не многоточием (как имя клиента у карточки заявки): только на этом экране */
+:where(.hb) .kab--app:has(.app-tf--card) .kab__back + h1 { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+:where(.hb) .kab--app .app-tf__sub { margin: 0; }
+:where(.hb) .kab--app .app-tf .app-tf__open { width: 100%; }
+
+/* ---------- матрица «тип заявки x горячесть» на телефоне ----------
+   Кит до 639 перестраивает матрицу: подпись типа строкой во всю ширину, под ней три клетки с подписью горячести, шапки нет.
+   Правило страниц сайта (.kab--agent .tf .hm__r, четыре колонки) перебивает его, и на телефоне три клетки вставали в колонки
+   1-3 из четырёх, четвёртая пустовала. Здесь возвращается телефонный вид кита: три равные колонки, холодная база одной. */
+@media (max-width: 639px) {
+  :where(.hb) .kab--app .app-tf .hm .hm__r { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :where(.hb) .kab--app .app-tf .hm .hm__r--cold { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- «Регламент»: раздел по якорю «Что значит горячий» целиком под шапкой (приёмка 7, Н9) ----------
+   Переход из регламента проекта прокручивает к разделу «Как сделать клиента горячим» (`#r-hot-s`, use-tariffs.ts; Next по
+   адресу ищет `#r-hot`). Отступ прокрутки у страницы общий (hb.css: var(--hb-top-h) + 12, на телефоне 72), а шапка второго
+   уровня каркаса выше: 90 под системной полосой (hb-app.css: 4 сверху, строка 4 + «назад» 44 + заголовок 30 + 2, 6 снизу).
+   Разница и зазор 16 добираются отступом самого раздела: его верх встаёт на 16 ниже шапки. */
+:where(.hb) .kab--app .app-tf--rules #r-hot-s,
+:where(.hb) .kab--app .app-tf--rules #r-hot { scroll-margin-top: calc(90px + var(--hb-safe-top, env(safe-area-inset-top, 0px)) + 16px - var(--hb-top-h) - 12px); }

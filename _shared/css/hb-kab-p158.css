@@ -1,0 +1,87 @@
+/* Экран «Клиенты» партнёра, пакет П158 (замечания Б1-13...Б1-28 от 02.12.2026). Свой файл, чтобы не трогать общие `hb-kab-client-card.css` и `hb-list-bar.css`.
+   Только токены кита. */
+
+/* Б1-27: поиск до 360 и фильтры с порядком в ОДНОЙ строке, зазоры по 16 (компьютер). Телефон остаётся как есть: поиск и кнопка «Фильтры». */
+@media (min-width: 768px) {
+  .hb .cl158__bar .hblbar { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; margin-bottom: 16px; } /* П199: поиск у верха ряда, а не по центру: перенос «Этапа» и «Столбцов» на вторую строку не сдвигает поиск */
+  .hb .cl158 { gap: 16px; } /* П199: под вкладками и видом - 16 (канон группировки), было 16 + 28 */
+  .hb .cl158__bar .hblbar__q { flex: 0 1 240px; width: auto; max-width: 240px; } /* 05.12.2026: при 360 и затем 280 на 1440 ru кнопка «Этап» одна уходила на вторую строку (шесть контролов с зазорами 819 при ряде около 813-828, HBR-471 Н25); 240 даёт запас около 40 и на длинное «Порядок: Обновлено» */
+  .hb .cl158__bar .hblbar__row { flex: 1 1 0; min-width: 0; } /* П195, сверка С2: базис 0, чтобы ряд списка (с «Столбцами» и «Этапом») и ряд доски одинаково стояли рядом с поиском и общие контролы не прыгали под поиск при смене вида */
+}
+
+/* 05.12.2026: на 768-1279 (содержимое 448-704) поиск 280 и шесть контролов не делятся на ряды ровно: «Этап» оставался один на третьей строке (1024). Поиск (до 360) занимает свою строку, фильтры под ним делят всю ширину. */
+@media (min-width: 768px) and (max-width: 1439px) {
+  .hb .cl158__bar .hblbar__q { flex: 1 1 100%; max-width: 360px; }
+  .hb .cl158__bar .hblbar__row { flex: 1 1 100%; }
+}
+
+/* 05.12.2026, проверка поезда 111: на 768 фильтры (содержимое 448) шли по ширине текста, и «Этап» оставался один в третьем ряду. На 768-1439 контролы в сетку из двух равных колонок (ячейка 220 на 768, около 350 на 1279: подпись с многоточием помещается и на ru, и на en);
+   при нечётном числе последний контрол занимает весь ряд, «Сбросить» всегда своим рядом после него. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hb .cl158__bar .hblbar__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .hb .cl158__bar .hblbar__row .cs { width: auto; }
+  .hb .cl158__bar .hblbar__row .cs__btn { width: 100%; max-width: 100%; }
+  .hb .cl158__bar .hblbar__row .cs:nth-child(odd):is(:last-child, :nth-last-child(2):has(+ .hblbar__reset)) { grid-column: 1 / -1; }
+  .hb .cl158__bar .hblbar__row .hblbar__reset { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* 05.12.2026: на 1024-1439 три колонки (шесть фильтров = 3+3, две строки вместо трёх на ноутбуках 1280-1366). Ячейка на 1024 около 230 (содержимое 704): подписи en и ru («Temperature: All», «Температура: Все») около 170 с шевроном, длинные значения режутся многоточием.
+   Остаток растягивается на оставшиеся ячейки ряда: один лишний - на три, два лишних - на две; «Сбросить» своим рядом. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .hb .cl158__bar .hblbar__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .hb .cl158__bar .hblbar__row .cs { width: auto; }
+  .hb .cl158__bar .hblbar__row .cs__btn { width: 100%; max-width: 100%; }
+  .hb .cl158__bar .hblbar__row .cs:nth-child(3n + 1):is(:last-child, :nth-last-child(2):has(+ .hblbar__reset)) { grid-column: 1 / -1; }
+  .hb .cl158__bar .hblbar__row .cs:nth-child(3n + 2):is(:last-child, :nth-last-child(2):has(+ .hblbar__reset)) { grid-column: 2 / -1; }
+  .hb .cl158__bar .hblbar__row .hblbar__reset { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* Б1-13 / Б1-26: «N просрочено» - кнопка-фильтр в подзаголовке, нажатая выглядит выбранной. */
+.hb .cl158__due { display: inline-flex; align-items: center; min-height: 32px; padding: 0 8px; border-radius: var(--hb-r-pill); border: 1px solid var(--hb-line); background: var(--hb-paper); color: var(--hb-err); font: 600 var(--hb-fs-small)/var(--hb-lh-small) var(--font-ui); cursor: pointer; }
+.hb .cl158__due[aria-pressed="true"] { border-color: var(--hb-err); background: color-mix(in srgb, var(--hb-err) 12%, var(--hb-paper)); }
+@media (pointer: coarse) { .hb .cl158__due { min-height: 40px; } }
+
+/* Б1-22: пустая колонка доски - узкая полоса с названием и «0»; карточки в ней нечего показывать. */
+.hb .cl158 .clb__col--empty { flex: 0 0 44px; justify-items: center; padding: 8px 4px; gap: 8px; }
+.hb .cl158 .clb__col--empty .clb__h { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 8px; padding: 0; }
+.hb .cl158 .clb__col--empty .clb__h > span:first-child { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; color: var(--hb-ink-3); }
+/* Подпись под бюджетом в шапке колонки и состояние этапа в полосе карточки доски - в одну строку, без переноса («Контакт состоялся»). */
+.hb .cl158 .clb .cl__bs { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb .cl158 .clb .cl__bt { flex: none; white-space: nowrap; }
+
+/* Б1-23: карточка клиента на телефоне и доске - «Проект / Агент / Обновлена» одной строкой, пустые значения скрыты вместе с подписью,
+   цвет полосы только у просрочки (красный), без персикового и зелёного. */
+.hb .cl158 :is(.cl__list, .clb) .cl .cl__kv { display: flex; flex-wrap: wrap; column-gap: 8px; row-gap: 0; padding-top: 8px; }
+.hb .cl158 :is(.cl__list, .clb) .cl .cl__kv dt:has(+ dd:empty) { display: none; }
+.hb .cl158 :is(.cl__list, .clb) .cl .cl__kv dt:nth-of-type(3) { margin-inline-end: 4px; }
+.hb .cl158 :is(.cl__list, .clb) .cl .cl__kv dd:empty { display: none; }
+.hb .cl158 :is(.cl__list, .clb) .cl .cl__kv dd:not(:last-of-type):not(:empty)::after { content: " \00B7"; color: var(--hb-ink-3); }
+.hb .cl158 :is(.cl__list, .clb) .cl[data-tone="warn"],
+.hb .cl158 :is(.cl__list, .clb) .cl[data-tone="ok"] { --band: var(--hb-sunken); --bc: var(--hb-ink); }
+
+/* Вне брифа (робот 78Б): длинный бейдж этапа («Установление контакта») налезал на соседнюю колонку; в таблице «Клиенты» он переносится внутри своей ячейки. */
+.hb .cl158 .hbct__c .badge { flex: 0 1 auto; max-width: 100%; min-width: 0; white-space: normal; text-align: left; }
+
+/* Телефон: «Список / Доска» в одной flex-строке с кнопкой «Фильтры» (форму общей строки фильтров делаем `display: contents`: поиск, ряд кнопок и переключатель - соседи в одном контейнере, ничего не перекрывается, «Сбросить» переносится внутри своего ряда). */
+@media (max-width: 767px) {
+  .hb .cl158__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 0; }
+  .hb .cl158__bar .hblbar { display: contents; }
+  /* П199: поиск не уже ~180, «Фильтры» на этом экране значком с числом (подпись остаётся для чтения с экрана), вид рядом. */
+  .hb .cl158__bar .hblbar__q { flex: 1 1 180px; min-width: 0; }
+  .hb .cl158__bar .hblbar__row { flex: none; }
+  .hb .cl158__bar .hblbar__row > .btn:has(> .hblbar__lbl) { padding: 0 12px; }
+  .hb .cl158__bar .hblbar__lbl { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Сверка С1: «Список / Доска» справа в одной строке с поиском и «Фильтры», кнопки уже обычных, поиск уступает место; итог по высоте как до П195 (вид не добавляет строки). */
+  .hb .cl158__bar > .clview { flex: none; }
+  .hb .cl158__bar > .clview .seg button { padding: 0 8px; }
+  /* Б1-13: зазоры между рядами 8 вместо 28; «Список / Доска» (П195) стоит отдельной строкой под вкладками статуса */
+  .hb .cl158 { gap: 8px; }
+  .hb .cl158 .clstatus { margin: 0; }
+}
+
+/* Б1-28: нет телефона - значок звонка на своём месте, неактивный (подсказка «Нет телефона»). */
+.hb .cl158 .hbct__slot > .btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+
+/* Б1-24: вкладка «По клиентам» - карточка клиента на телефоне раскрывается касанием по ней. */
+.hb .cl158 .agt-card[data-tap] { cursor: pointer; }
+.hb .cl158 .agt-card[data-tap] .cl__acts .hbct__slot--main { flex-basis: 100%; }

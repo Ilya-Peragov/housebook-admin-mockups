@@ -1,0 +1,65 @@
+/*
+ * Шторка «Спутника» в телефонном каркасе приложения агента: VoiceSheet (src/components/partner/voice/VoiceSheet.tsx, импорт
+ * оттуда), замысел помощника агента, разделы 5.1-5.6, запрос 3; вид по принятому макету (maket/js/screens/voice.js,
+ * css/s-voice.css). Новый общий блок (context/kit.md, «Новые компоненты»). Шторка - нижний лист кита (HbDrawer bottom,
+ * dialog#app-assistant); здесь только то, чем она отличается от листа кита. Цвета токенами кита.
+ *
+ * ВЫСОТА. Лист той высоты, какую даёт кит (до 80 процентов, отступление 12 раздела 5.6), но считается от видимой части
+ * окна - высоты оболочки --hb-kab-h (в окне Telegram её ставит адаптер, src/lib/app-shell/telegram.ts), без неё от окна
+ * раскладки. Высоту окна браузера здесь не брать (100vh, 100dvh): окно Telegram выше видимой части, и нижний край листа со
+ * строкой ввода уехал бы за край. Поэтому и низ листа стоит у низа оболочки. С открытой клавиатурой лист ставит в видимую
+ * часть окна сам VoiceSheet.tsx (visualViewport, sheetBox), как форма передачи и переписка «Сообщений».
+ */
+:where(.hb) .kab--app #app-assistant {
+  bottom: calc(100% - var(--hb-kab-h, 100%));
+  max-height: calc(var(--hb-kab-h, 100%) * .8);
+}
+
+/* шапка: «Спутник» и строкой ниже «AI-консультант» гарнитурой интерфейса */
+:where(.hb) #app-assistant .asst-sheet__sub { display: block; color: var(--hb-ink-3); font: 400 var(--hb-fs-small)/18px var(--font-ui); }
+
+/* подвал со строкой ввода: низ над безопасной зоной системы и Telegram (Bot API 8.0) */
+:where(.hb) .kab--app #app-assistant > .drawer__foot { padding-bottom: max(12px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px)); }
+
+/*
+ * Живой голос (запрос голоса 4): кнопка микрофона рядом со строкой ввода, нижний ряд разговора (слово состояния, микрофон,
+ * «Текстом», «Завершить»), расшифровка обеих сторон над лентой, лист согласия и ожидание закрытия прошлого разговора.
+ * Вид по макету (css/s-voice.css: .vc-st, .vc-cons-v, .vc-wait); при «уменьшить движение» анимаций нет вовсе.
+ */
+/* Обёртка растягивается на всю ширину низа шторки: без этого поле ввода оставалось шириной по умолчанию, справа пустое место. */
+:where(.hb) #app-assistant .asst-sheet__foot { display: flex; flex: 1 1 auto; align-items: center; gap: var(--hb-sp-2); min-width: 0; }
+:where(.hb) #app-assistant .asst-sheet__foot > .asst__bar { flex: 1 1 auto; min-width: 0; }
+:where(.hb) #app-assistant .asst-mic { flex: none; }
+
+:where(.hb) #app-assistant .asst-voice-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--hb-sp-2); }
+:where(.hb) #app-assistant .asst-voice-bar__st { display: flex; align-items: center; gap: var(--hb-sp-2); min-width: 0; color: var(--hb-ink); font-size: var(--hb-fs-ui); line-height: 22px; }
+:where(.hb) #app-assistant .asst-voice-bar__st .ic { flex: none; color: var(--hb-accent); }
+:where(.hb) #app-assistant .asst-voice-bar__st.is-muted .ic,
+:where(.hb) #app-assistant .asst-voice-bar__st.is-wait .ic { color: var(--hb-ink-3); }
+:where(.hb) #app-assistant .asst-voice-bar__acts { display: flex; align-items: center; gap: var(--hb-sp-2); }
+
+:where(.hb) #app-assistant .asst-live { display: grid; gap: var(--hb-sp-1); margin-bottom: var(--hb-sp-3); padding: var(--hb-sp-2) var(--hb-sp-3); border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); }
+:where(.hb) #app-assistant .asst-live > p { color: var(--hb-ink-2); font-size: var(--hb-fs-small); line-height: 20px; overflow-wrap: anywhere; }
+:where(.hb) #app-assistant .asst-live > p > b { color: var(--hb-ink); font-weight: 600; }
+
+:where(.hb) #app-assistant .asst-voice { margin-bottom: var(--hb-sp-3); }
+/* значок листа согласия: и в шторке, и в блоке диктовки наверху формы передачи (dialog#t-form, запрос голоса 10) */
+:where(.hb) :is(#app-assistant, #t-form) .asst-voice__ic { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: var(--hb-r-pill); background: var(--hb-tint); color: var(--hb-accent); }
+:where(.hb) #app-assistant .asst-voice__wait { display: flex; align-items: center; gap: var(--hb-sp-2); margin-bottom: var(--hb-sp-3); color: var(--hb-ink-2); font-size: var(--hb-fs-small); line-height: 20px; }
+:where(.hb) #app-assistant .asst-sheet > .notice { margin-bottom: var(--hb-sp-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.hb) #app-assistant .asst-voice__wait .spinner { animation: none; }
+}
+
+/*
+ * Состояние разговора (запрос голоса 6): спокойное движение только у значка слова и только при
+ * prefers-reduced-motion: no-preference, как в макете (css/s-voice.css: vc-breathe у «Слушаю», vc-turn у «Думаю»); сроки из
+ * токенов движения кита. При «уменьшить движение» остаются значок и слово.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.hb) #app-assistant .asst-voice-bar__st.is-listen .ic { animation: asst-voice-breathe calc(var(--hb-dur-3) * 3) var(--hb-ease) infinite alternate; }
+  :where(.hb) #app-assistant .asst-voice-bar__st.is-think .ic { animation: asst-voice-turn calc(var(--hb-dur-3) * 4) linear infinite; }
+}
+@keyframes asst-voice-breathe { to { transform: scale(1.12); } }
+@keyframes asst-voice-turn { to { transform: rotate(1turn); } }

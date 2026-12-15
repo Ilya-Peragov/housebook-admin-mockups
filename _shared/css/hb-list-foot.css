@@ -1,0 +1,26 @@
+/* Подвал списка (HbListFoot) в кабинетах агента и партнёра: «Показано X-Y из Z» слева, страницы и размер страницы справа; на телефоне столбиком, страницы компактно (назад, «2 из 7», вперёд). */
+.hb .clfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.hb .clfoot__n { margin: 0; font-size: var(--hb-fs-small); line-height: var(--hb-lh-small); color: var(--hb-ink-3); font-variant-numeric: tabular-nums; }
+.hb .clfoot__end { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.hb .clfoot__pg { display: flex; align-items: center; gap: 4px; }
+.hb .clfoot__nums { display: flex; align-items: center; gap: 4px; }
+.hb .clfoot__gap { padding: 0 4px; color: var(--hb-ink-3); }
+.hb .clfoot__num { min-width: 32px; justify-content: center; font-variant-numeric: tabular-nums; }
+.hb .clfoot__num.is-on { background: var(--hb-sunken); color: var(--hb-ink); font-weight: 600; }
+.hb .clfoot__of { display: none; font-size: var(--hb-fs-small); color: var(--hb-ink-2); font-variant-numeric: tabular-nums; padding: 0 8px; white-space: nowrap; }
+/* Компьютер: номера страниц и «По N» в одной строке (select не растягивается на всю ширину и не уходит строкой ниже). */
+@media (min-width: 768px) {
+  .hb .clfoot__end { flex-wrap: nowrap; }
+  .hb .clfoot__end .cs { flex: none; width: auto; }
+}
+@media (max-width: 767px) {
+  .hb .clfoot { flex-direction: column; align-items: stretch; }
+  .hb .clfoot__end { flex-direction: column; align-items: stretch; }
+  .hb .clfoot__pg { justify-content: space-between; }
+  .hb .clfoot__nums { display: none; }
+  .hb .clfoot__of { display: inline; }
+  .hb .clfoot__end .btn--icon { min-width: 40px; min-height: 40px; justify-content: center; }
+  .hb .clfoot__end .cs, .hb .clfoot__end .cs__btn { width: 100%; justify-content: center; min-height: 40px; }
+}
+/* Подвал с курсором (HbCursorFoot): «Страница N» вместо «N из M». Без `:where`, чтобы перекрыть `display: none` у `.clfoot__of` на компьютере. */
+.hb .clfoot__pg .hbcursor__page { display: inline; }

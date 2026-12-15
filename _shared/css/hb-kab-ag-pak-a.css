@@ -1,0 +1,63 @@
+/* Этап 2, пакет А (Заявки и деньги): размеры статичных блоков по макету maket-2. Только под корнем кабинета агента; переключаемые элементы
+   (кнопки, вкладки, поля, фильтры) не затрагиваются. Карта сети не трогается. Цвета и шрифты - токены --hb-*. */
+
+/* Главная: сетка и карточки блоков (шапка 52, тело 14/18) */
+:where(.hb) .kab--agent .hgrid { gap: 16px; }
+:where(.hb) .kab--agent .hcard__h { min-height: 52px; padding: 8px 16px; }
+:where(.hb) .kab--agent .hcard__b { padding: 12px 16px 16px; }
+
+/* Заявки: плотность строк таблицы (14/20, шапка 11px капсом) */
+:where(.hb) .kab--agent .zk-page .tbl th { padding: 8px 8px; font-size: var(--hb-fs-min); line-height: 16px; letter-spacing: .05em; text-transform: uppercase; }
+:where(.hb) .kab--agent .zk-page .tbl td { padding: 8px 8px; font-size: var(--hb-fs-small, 14px); line-height: 20px; }
+:where(.hb) .kab--agent .zk-page .tbl th:first-child, :where(.hb) .kab--agent .zk-page .tbl td:first-child { padding-left: 12px; }
+
+/* Карточка заявки: поля двумя колонками, строка 9px, колонки через 40 */
+:where(.hb) .kab--agent .zk-page .zk-kv2 { column-gap: 40px; }
+:where(.hb) .kab--agent .zk-page .zk-kv2 > div { padding-block: 8px; }
+@media (max-width: 899px) {
+  :where(.hb) .kab--agent .zk-page .zk-kv2 { column-gap: 0; }
+}
+
+/* Главная, «Ваш доход» (макет kabinet.html): заголовок 16/24, плитка 14/18, сумма 28/32 со знаком валюты мелко сразу за числом, подпись жирная ниже. */
+:where(.hb) .kab--agent .hmoney > h2.h4 { font-size: var(--hb-fs-text); line-height: 24px; }
+:where(.hb) .kab--agent .hmoney .sstrip--lg > div { padding: 12px 16px; }
+:where(.hb) .kab--agent .hmoney .sstrip--lg b { font-size: 28px; line-height: 32px; }
+/* Глобальное `.sstrip span { display: block }` (hb-kab-lead.css) делало знак валюты и пару блоками: «$» уходил отдельной строкой даже на широкой плитке. Пара «число + знак» - одна неразрывная строка, знак по базовой линии числа. */
+:where(.hb) .kab--agent .hmoney__pair { display: inline; white-space: nowrap; font: inherit; color: inherit; }
+:where(.hb) .kab--agent .hmoney__cur { display: inline; white-space: nowrap; line-height: inherit; margin-inline-start: 0; font-size: var(--hb-fs-small); font-weight: 500; letter-spacing: 0; color: var(--hb-ink-2); }
+
+/* Главная, блоки ниже: строки воронки 36 (14/20), низ воронки 12/18 */
+:where(.hb) .kab--agent .fnr { min-height: 36px; font-size: var(--hb-fs-small); line-height: 20px; }
+:where(.hb) .kab--agent .fnr .lrow__m { font-size: var(--hb-fs-small); }
+:where(.hb) .kab--agent .hcard__f { padding: 12px 16px; }
+:where(.hb) .kab--agent .hcard__f span, :where(.hb) .kab--agent .hcard__f b { font-size: var(--hb-fs-small); }
+
+/* Главная, «Ссылка для клиентов»: «Открыть как клиент» в одну строку с полем (макет), на узких ширинах отдельной строкой */
+:where(.hb) .kab--agent .linkbar__row > a:last-child { flex: 0 0 auto; }
+@media (max-width: 899px) {
+  :where(.hb) .kab--agent .linkbar__row > a:last-child { flex: 1 1 100%; }
+}
+
+/* Деньги: кошелёк 16/24 и радиус 16, группы с заголовком 16/24, карточки сделок 14/20 через 8, пояснения 14/20 */
+:where(.hb) .kab--agent .wallet { padding: 16px 24px; border-radius: var(--hb-r-xl); }
+:where(.hb) .kab--agent .agrp > h3 { font-size: var(--hb-fs-text); line-height: 24px; }
+:where(.hb) .kab--agent .agrp .dlist { gap: 8px; }
+:where(.hb) .kab--agent .agrp .dpath.dpath--c { --dp-py: 14px; --dp-px: 20px; }
+:where(.hb) .kab--agent .agrp .dpath { padding: 12px 20px; border-radius: var(--hb-r-xl); }
+:where(.hb) .kab--agent .agrp .dpath__who { font-size: var(--hb-fs-small); line-height: 20px; }
+
+/* Карточка заявки: блок «Сейчас» строкой (текст слева, действие справа), без пустой колонки значка; на телефоне действие ниже */
+:where(.hb) .kab--agent .zk-page .nstep--lg:not(:has(> .ic)) { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 16px; align-items: center; }
+:where(.hb) .kab--agent .zk-page .nstep--lg:not(:has(> .ic)) > :not(.nstep__act) { grid-column: 1; }
+:where(.hb) .kab--agent .zk-page .nstep--lg:not(:has(> .ic)) > .nstep__act { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+:where(.hb) .kab--agent .zk-page .nstep--lg:not(:has(> .ic)) .nstep__t { font-size: var(--hb-fs-lead); line-height: 24px; font-weight: 600; }
+@media (max-width: 640px) {
+  :where(.hb) .kab--agent .zk-page .nstep--lg:not(:has(> .ic)) { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb) .kab--agent .zk-page .nstep--lg:not(:has(> .ic)) > .nstep__act { grid-column: 1; grid-row: auto; margin-top: 8px; }
+}
+
+/* Карточка заявки: хлебные крошки над заголовком, шапка ниже на 8 */
+:where(.hb) .kab--agent .zk-page > .crumbs { margin-bottom: 8px; }
+
+/* Суммы кабинета с валютой (<data class="money">, экран «Деньги» и карточки): число и знак не рвутся. */
+:where(.hb) .kab--agent data.money { white-space: nowrap; }

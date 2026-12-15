@@ -1,0 +1,51 @@
+/* Экран агента: content. Файл создан заранее волной 0 (подключён в HbKabRoot): пакет экрана пишет сюда только свои стили, на токенах --hb-*. */
+
+/* «Контент» агента (/partner/stories, AgentContentHome) по доске materialy.json: сетка готовых материалов (.mgrid,
+   .mcard) и плитки создания (.gcards, .gcard). Правила из kit-novoe.css макета (блоки mgrid, mcard, gcards, gcard, их
+   адаптив и «Сетки карточек: одна высота ряда»), размеры как в макете, цвета на токенах кита. Общие блоки доски
+   (sechead, fpills, codeline, pgx-row, pgx-help) - в ките, hb-kab-agent.css п.10. Корень .agc. */
+
+/* Сетка готовых материалов: до 1099 одна колонка, с 1200 четыре. 1100-1199: в макете остаток «Денег»
+   (minmax(0, 1fr) 380px, плитки разной ширины), здесь две равные колонки. */
+:where(.hb) .agc .mgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 1099px) { :where(.hb) .agc .mgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1200px) { :where(.hb) .agc .mgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+:where(.hb) .agc .agc__skel { display: block; height: 320px; border-radius: var(--hb-r-l); }
+
+/* Плитка материала: превью 132 с кругом 56 и значком, тело колонкой, кнопки прижаты к низу (линия кнопок общая в ряду). */
+:where(.hb) .agc .mcard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+:where(.hb) .agc .mcard__pv { display: grid; place-items: center; height: 132px; background: var(--hb-sunken); color: var(--hb-ink-2); }
+:where(.hb) .agc .mcard__pv--video { background: var(--hb-tint); color: var(--hb-accent-text); }
+/* Превью готового ролика (.mcard__pv--play, кнопка): обложка или первый кадр на всю плитку, круг со значком «играть» сверху; окно просмотра (.mcard__player) стоит в той же ветке .agc. */
+:where(.hb) .agc .mcard__pv--play { position: relative; width: 100%; padding: 0; border: 0; overflow: hidden; cursor: pointer; font: inherit; }
+:where(.hb) .agc .mcard__pv--play :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+:where(.hb) .agc .mcard__pv--play > span { position: relative; }
+:where(.hb) .agc .mcard__pv--play:focus-visible { outline-offset: -3px; }
+:where(.hb) .agc .mcard__player { display: block; width: 100%; max-height: 70dvh; border-radius: var(--hb-r-m); background: var(--hb-sunken); }
+/* Обложка 4:5 в низкой плитке: показана середина кадра. По верху плитка выходила чёрной у тёмных кадров на свою тему, где верхняя треть пустая (дев, 20.11). */
+:where(.hb) .agc .mcard__pv--cover { position: relative; overflow: hidden; }
+:where(.hb) .agc .mcard__pv--cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+:where(.hb) .agc :is(.mcard__pv--text, .mcard__pv--pdf) { background: var(--hb-page); }
+:where(.hb) .agc .mcard__pv > span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--hb-paper); box-shadow: var(--hb-e1); }
+:where(.hb) .agc .mcard__pv .ic { width: 24px; height: 24px; }
+:where(.hb) .agc .mcard__b { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+:where(.hb) .agc .mcard__b > :is(p, h3) { margin: 0; }
+:where(.hb) .agc .mcard__t { margin: 0; font: 600 var(--hb-fs-min)/16px var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--hb-ink-2); } /* бейдж без капса (B7, V2021): вид «Карусель · RU» как у .badge--txt */
+:where(.hb) .agc .mcard h3 { font-size: var(--hb-fs-card); line-height: var(--hb-lh-card); }
+:where(.hb) .agc .mcard__d { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .agc .mcard__a { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+
+/* Плитки «Свой пост, сторис или ролик»: три колонки, до 1099 две, до 560 одна; кнопка-ссылка прижата к низу. */
+:where(.hb) .agc .gcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+@media (max-width: 1099px) { :where(.hb) .agc .gcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { :where(.hb) .agc .gcards { grid-template-columns: minmax(0, 1fr); } }
+:where(.hb) .agc .gcard { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+@media (max-width: 899px) { :where(.hb) .agc .gcard { padding: 16px; } }
+:where(.hb) .agc .gcard > :is(h3, p) { margin: 0; }
+:where(.hb) .agc .gcard > .btn { align-self: flex-start; margin-top: auto; }
+:where(.hb) .agc .gcard__i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--hb-r-m); background: var(--hb-tint); color: var(--hb-accent-text); }
+
+/* Окна экрана: кнопки подвала с промежутком 12, как в макете (.modal .modal__foot). */
+:where(.hb) .agc .modal__foot { gap: 12px; }
+:where(.hb) .agc .zoom__stage--pdf { padding: 0 16px 16px; touch-action: auto; cursor: default; }
+:where(.hb) .agc .zoom__stage--pdf iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; background: #fff; }

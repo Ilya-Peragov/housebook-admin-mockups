@@ -1,0 +1,22 @@
+/*
+ * «Команда» в телефонном каркасе приложения агента: AppTeam (src/components/partner/app/AppTeam.tsx), замысел приложения
+ * агента, запрос 21; вид по принятому макету (maket/js/screens/team.js). Экран собран из строк кита (.drows .app-rows,
+ * HbDataRow, HbAvatar), шторки кита (HbDrawer снизу) и прежних окон раздела: здесь только то, чем телефонная подача
+ * отличается от узкого экрана сайта. Все правила под .kab--app: прежняя страница «Команды» на компьютере и на телефоне вне
+ * каркаса не меняется. Цвета токенами кита; высоту окна браузера здесь не брать.
+ */
+
+/* длинные почты и имена переносятся, а не растягивают строку и шторку на 360 и 390 */
+:where(.hb) .kab--app :is(.app-team, .app-team__sheet) { overflow-wrap: anywhere; }
+
+/* шторка сотрудника: метки «Сотрудник» и «Ещё не входил» одной строкой с переносом, почта сразу под ними */
+:where(.hb) .kab--app .app-team__tags { display: flex; flex-wrap: wrap; gap: var(--hb-sp-2); margin: 0; }
+:where(.hb) .kab--app .app-team__mail { margin: 0; }
+
+/* счётчики сотрудника в шторке: по два в ряд на любой ширине окна (окно Telegram на компьютере шире телефона, а сетка
+   кита .stats переходит на две колонки только по ширине окна браузера) */
+:where(.hb) .kab--app .app-team__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hb-sp-3); margin-block: var(--hb-sp-1); }
+:where(.hb) .kab--app .app-team__stats > .stat > span { white-space: nowrap; }
+
+/* обёртка окон сайта на экране (перехват ссылок внутри окон, AppTeam): своей коробки нет, раскладку экрана не трогает */
+:where(.hb) .kab--app .app-team__layers { display: contents; }

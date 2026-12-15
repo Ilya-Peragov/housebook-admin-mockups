@@ -1,0 +1,35 @@
+/*
+ * «Контент» в телефонном каркасе приложения агента: AppContent и AppMaterial (src/components/partner/app/), замысел
+ * приложения агента, запрос 19; вид по принятому макету (maket/js/screens/content.js, правила .ct-* в css/s-projects.css).
+ * Окно «Новый материал», окна «Поделиться», «Удалить», просмотр ролика и блоки экрана материала - прежние блоки раздела
+ * (их правила .agc* в hb-kab-ag-content.css): здесь только плитки материалов, ряд «Скачать / Поделиться» и обложки. Все
+ * правила под .kab--app: прежняя страница «Контента» на компьютере и на телефоне вне каркаса не меняется. Цвета токенами
+ * кита; высоту окна браузера здесь не брать.
+ */
+
+/* длинные названия материалов и проектов переносятся, а не растягивают страницу на 360 и 390 */
+:where(.hb) .kab--app .app-content { min-width: 0; overflow-wrap: anywhere; }
+
+/* порядок материалов: кнопка справа под чипами вида, как в макете */
+:where(.hb) .kab--app .app-content__order { display: flex; justify-content: flex-end; }
+
+/* свои материалы плитками: две колонки, обложка, вид и язык, название, «Поделиться» внизу плитки */
+:where(.hb) .kab--app .app-content__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .kab--app .app-content__tile { display: grid; gap: 8px; align-content: start; padding: 0 0 12px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-xl); background: var(--hb-paper); overflow: hidden; }
+:where(.hb) .kab--app .app-content__tile > .btn { width: auto; margin: 0 12px; }
+:where(.hb) .kab--app .app-content__open { display: grid; gap: 4px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+:where(.hb) .kab--app .app-content__ph { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 8px; background: var(--hb-sunken); color: var(--hb-ink-2); overflow: hidden; }
+:where(.hb) .kab--app .app-content__ph--video { background: var(--hb-tint); color: var(--hb-accent-text); }
+:where(.hb) .kab--app .app-content__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+:where(.hb) .kab--app .app-content__k { padding: 0 12px; font: 500 var(--hb-fs-min)/16px var(--font-ui); color: var(--hb-ink-3); }
+:where(.hb) .kab--app .app-content__t { display: -webkit-box; min-height: 40px; padding: 0 12px; overflow: hidden; font: 600 var(--hb-fs-ui)/20px var(--font-ui); color: var(--hb-ink); -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+:where(.hb) .kab--app .app-content__s { padding: 0 12px; font: 400 var(--hb-fs-cap)/18px var(--font-ui); color: var(--hb-ink-2); }
+
+/* экран материала: «Скачать» и «Поделиться» в ряд, обложка гида и превью ролика во всю ширину */
+:where(.hb) .kab--app .app-content__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+:where(.hb) .kab--app .app-content__cover { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: var(--hb-r-xl); background: var(--hb-sunken); color: var(--hb-ink-2); overflow: hidden; }
+:where(.hb) .kab--app .app-content__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+:where(.hb) .kab--app .app-content__video > .mcard__pv { height: auto; aspect-ratio: 16 / 10; border-radius: var(--hb-r-xl); overflow: hidden; }
+
+/* генератор - прежний компонент как есть: широкое внутри него не даёт странице горизонтальной прокрутки */
+:where(.hb) .kab--app .app-content__gen { max-width: 100%; overflow-x: clip; }

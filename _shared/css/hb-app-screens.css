@@ -1,0 +1,162 @@
+/*
+ * Экраны телефонного каркаса кабинета агента по итогам приёмок 3 и 4 (запрос П2 приложения агента): «Заявки» и карточка
+ * заявки (AppRequests.tsx, AppRequest.tsx), «Главная», прежний «Обзор» (AppOverview.tsx и AppHomeBlocks.tsx), «Подборки»
+ * (AppCollections.tsx), «Объекты» (AppObjects.tsx); импорт из этих файлов. Вид по принятому макету (maket/css/s-core.css: .rq-row, .rc-acts, .rc-fix;
+ * maket/css/app.css: .chips--scroll, .ah__h--l2, .ah__h--greet). Все правила под .kab--app: прежняя рамка и сайт на любой
+ * ширине не меняются. Цвета, шрифты и скругления только токенами кита; hb-kab.css, hb.css и hb-app.css не меняются.
+ */
+
+/* ---------- строки кита в списках телефона (.app-rows): карточка цельная ----------
+   Кит до 539 переносит стрелку «›» и кнопки строки отдельными строками под текстом (hb-kab-agent.css, .drow), и карточка
+   выглядела разорванной (приёмки 3 и 4: «Подборки», «Обзор»). Здесь значок слева, текст, стрелка и кнопки стоят в одну строку:
+   стрелка справа по центру, кнопки справа сверху, сумма или время под текстом. */
+:where(.hb) .kab--app .app-rows .drow { flex-wrap: nowrap; }
+:where(.hb) .kab--app .app-rows .drow__main { display: grid; flex: 1 1 0; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; }
+:where(.hb) .kab--app .app-rows .drow__main > .drow__b { grid-column: 1; }
+:where(.hb) .kab--app .app-rows .drow__main > .drow__x { grid-column: 1; flex-basis: auto; justify-content: flex-start; }
+:where(.hb) .kab--app .app-rows .drow__main > .ic { grid-column: 2; grid-row: 1 / span 2; }
+:where(.hb) .kab--app .app-rows .drow__acts { flex: none; flex-basis: auto; flex-wrap: nowrap; align-self: flex-start; gap: 4px; }
+
+/* ---------- «Заявки»: карточка заявки в списке (макет .rq-row) ---------- */
+/* значок типа сверху слева, строки карточки одна под другой */
+:where(.hb) .kab--app .app-rq-list .drow { align-items: flex-start; padding-block: 12px; }
+:where(.hb) .kab--app .app-rq-card__line { display: block; }
+:where(.hb) .kab--app .app-rq-card__st { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-block: 4px 4px; }
+/* подпись группы «По статусу»: название статуса и число заявок, как разделитель строк сайта */
+:where(.hb) .kab--app .app-rq-list__grp { margin: 8px 0 0; padding: 0 4px; font: 600 var(--hb-fs-small)/20px var(--font-ui); color: var(--hb-ink-2); }
+/* карточка плотнее по макету (.rq-row, запрос П4 по приёмке 6): стрелки нет (нажимается вся карточка), значок переписки в
+   правом верхнем углу, строки под заголовком на всю ширину текста; заголовок не заходит под значок. Замер 24.11.2026 на 390:
+   ширина строк 184 -> 274, «Проверка приложения 4» в одну строку, карточка 168 -> около 145 вместе со сроком закрепления */
+:where(.hb) .kab--app .app-rq-list .drow__main { grid-template-columns: minmax(0, 1fr); }
+:where(.hb) .kab--app .app-rq-list .drow__main > .ic { display: none; }
+:where(.hb) .kab--app .app-rq-list .drow__acts { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; }
+:where(.hb) .kab--app .app-rq-list .drow__t { padding-inline-end: 44px; }
+
+/* над списком по макету (requests.js: .rq-sq, .rq-fl, .rq-tools; запрос П4 по приёмке 6): поиск во всю ширину, «Все фильтры» и
+   «Показано N из M» одной строкой, «Список / Иерархия» и порядок одной строкой. Прежде пять строк, около 400 px над списком и
+   две карточки на первом экране 390x844; по замеру макета с этими правилами список начинается около 304, видно три карточки */
+:where(.hb) .kab--app .zk-page:has(> .app-rq-tools) { gap: 8px; }
+:where(.hb) .kab--app .zk-page > .fbar--list { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 12px; }
+:where(.hb) .kab--app .zk-page > .fbar--list > .fbar__q { grid-column: 1 / -1; }
+:where(.hb) .kab--app .zk-page > .fbar--list .fbtn--all { width: auto; height: 44px; min-height: 44px; }
+:where(.hb) .kab--app .app-rq-count { margin: 0; min-width: 0; text-align: end; font: 400 var(--hb-fs-small)/20px var(--font-ui); color: var(--hb-ink-2); }
+:where(.hb) .kab--app .app-rq-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+:where(.hb) .kab--app .app-rq-tools > .seg { flex: none; }
+/* вид высотой со строку (44, как «Все фильтры» и порядок), а не 54: так же ужат вид у каталога кита на телефоне (.fmeta .view) */
+:where(.hb) .kab--app .app-rq-tools > .seg > button { min-height: 38px; }
+:where(.hb) .kab--app .app-rq-tools .cs { width: auto; min-width: 0; }
+:where(.hb) .kab--app .app-rq-tools .cs__btn { height: 44px; min-height: 44px; }
+/* фильтры за одной кнопкой (запрос М15): поиск на остаток строки, «Фильтры» справа по ширине подписи; чипы выбранного одной
+   прокручиваемой строкой (.chips--scroll кита), «Показано N из M» отдельной строкой слева. Над списком 128 px вместо 304 */
+:where(.hb) .kab--app .app-rq-bar { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; }
+:where(.hb) .kab--app .app-rq-bar > .search { flex: 1 1 0; }
+:where(.hb) .kab--app .zk-page > .app-rq-count { text-align: start; }
+
+/* ---------- карточка заявки ---------- */
+/* имя клиента в шапке целиком, переносом (макет .ah__h--l2), а не многоточием: только на этом экране */
+:where(.hb) .kab--app:has(.app-rq) .kab__back + h1 { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+
+/* срок закрепления клиента полосой под «Сейчас» (макет .rc-fix) */
+:where(.hb) .kab--app .app-rq .app-rq__fix { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 16px; border-radius: var(--hb-r-l); background: var(--hb-tint); color: var(--hb-accent-text); font: 500 var(--hb-fs-small)/20px var(--font-ui); }
+:where(.hb) .kab--app .app-rq .app-rq__fix > .ic { flex: none; width: var(--hb-ic-m); height: var(--hb-ic-m); }
+
+/* действия одним рядом по четыре (макет .rc-acts, .rc-a): значок в круге 56, подпись под ним. Кнопки и окна те же, что на
+   сайте; вид кнопки меняется только внутри ряда. Список итогов «Добавить страну» и слова о сбое переписки встают строкой под рядом. */
+:where(.hb) .kab--app .app-rq .app-rq__acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 12px 4px; }
+:where(.hb) .kab--app .app-rq .app-rq__acts > :is(ul, span, p) { grid-column: 1 / -1; order: 1; }
+:where(.hb) .kab--app .app-rq .app-rq__acts > :is(a, button).btn { flex-direction: column; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0; height: auto; min-height: 44px; padding: 0; border: 0; border-radius: var(--hb-r-m); background: none; box-shadow: none; color: var(--hb-ink-2); font: 500 var(--hb-fs-min)/16px var(--font-ui); text-align: center; white-space: normal; }
+:where(.hb) .kab--app .app-rq .app-rq__acts > .btn > .ic { box-sizing: border-box; width: 56px; height: 56px; padding: 16px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-xl); background: var(--hb-paper); color: var(--hb-accent-text); transition: transform var(--hb-dur-1); }
+:where(.hb) .kab--app .app-rq .app-rq__acts > .btn--acc { color: var(--hb-ink); font-weight: 600; }
+:where(.hb) .kab--app .app-rq .app-rq__acts > .btn--acc > .ic { border-color: var(--hb-accent); background: var(--hb-accent); color: var(--hb-on-accent); }
+:where(.hb) .kab--app .app-rq .app-rq__acts > .btn:active > .ic { transform: scale(.94); }
+:where(.hb) .kab--app .app-rq .app-rq__acts > .btn:focus-visible { outline: var(--hb-ring); outline-offset: var(--hb-ring-off); }
+@media (prefers-reduced-motion: reduce) { :where(.hb) .kab--app .app-rq .app-rq__acts > .btn > .ic { transition: none; } }
+
+/* ---------- «Главная» (прежний «Обзор»): приветствие с датой (макет .ah__date, .ah__h--greet) ---------- */
+:where(.hb) .kab--app .app-ov__hi { display: grid; gap: 4px; }
+:where(.hb) .kab--app .app-ov__date { margin: 0; font: 400 var(--hb-fs-small)/20px var(--font-ui); color: var(--hb-ink-3); }
+:where(.hb) .kab--app .app-ov__hello { margin: 0; font: 600 24px/30px var(--font-display); letter-spacing: -.01em; color: var(--hb-ink); overflow-wrap: anywhere; }
+/* карточка «Вышла новая версия приложения»: радиус карточки по B1 (14-16), у плашки кита 12 (запрос М10а) */
+:where(.hb) .kab--app .app-ov__upd > .notice { border-radius: var(--hb-r-l); }
+
+/* ---------- «Главная»: строка помощника, подсказки, плитки действий (макет home.js, s-core.css: .h-ask, .h-hints, .h-acts,
+   .h-act; замысел «Главная, приветствие, умения», разделы 4.3 и 4.4; AppHomeBlocks.tsx) ----------
+   Строка помощника .app-ask: карточка-пилюля с двумя кнопками, текст слева, микрофон кругом акцента справа. Пока дверь состояния
+   помощника не ответила, кнопки и подсказки недоступны, а вид их не меняется: затенение на доли секунды мигало бы при каждом
+   открытии. Подсказки стоят группой .app-ask-hints (fieldset ради disabled на все кнопки разом; рамки и полей у группы нет).
+   Плитка действия .app-act: кнопка-карточка, значок в квадрате подложки акцента, название, строка состояния; место под строку
+   состояния держится всегда (две строки), поэтому пришедший ответ двери не сдвигает экран. Сетка .app-acts - две равные колонки. */
+:where(.hb) .kab--app .app-ask { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 8px 8px 8px 4px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-pill); background: var(--hb-paper); box-shadow: var(--hb-e1); }
+:where(.hb) .kab--app .app-ask__t { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; min-height: 40px; padding: 0 8px 0 12px; border: 0; border-radius: var(--hb-r-pill); background: none; color: var(--hb-ink-2); font: 500 var(--hb-fs-ui)/20px var(--font-ui); text-align: start; cursor: pointer; }
+:where(.hb) .kab--app .app-ask__t > .ic { flex: none; width: var(--hb-ic-m); height: var(--hb-ic-m); color: var(--hb-accent-text); }
+:where(.hb) .kab--app .app-ask__t > span { min-width: 0; }
+:where(.hb) .kab--app .app-ask__mic { display: grid; flex: none; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--hb-accent); color: var(--hb-on-accent); cursor: pointer; transition: background-color var(--hb-dur-1); }
+:where(.hb) .kab--app .app-ask__mic > .ic { width: var(--hb-ic-m); height: var(--hb-ic-m); }
+:where(.hb) .kab--app :is(.app-ask__t, .app-ask__mic):disabled { cursor: default; }
+:where(.hb) .kab--app .app-ask__t:where(:not(:disabled)):active { background: var(--hb-sunken); }
+:where(.hb) .kab--app .app-ask__mic:where(:not(:disabled)):active { background: var(--hb-accent-hover); }
+:where(.hb) .kab--app :is(.app-ask__t, .app-ask__mic):focus-visible { outline: var(--hb-ring); outline-offset: var(--hb-ring-off); }
+@media (hover: hover) {
+  :where(.hb) .kab--app .app-ask__t:where(:not(:disabled)):hover { background: var(--hb-sunken); }
+  :where(.hb) .kab--app .app-ask__mic:where(:not(:disabled)):hover { background: var(--hb-accent-hover); }
+}
+/* подсказки: группа без рамки и полей; ширина группы не больше ширины экрана (у fieldset по умолчанию min-content, и сетка
+   подсказок распирала бы экран на 360); поля кнопки уже кита, длинная подпись переносится внутри кнопки, а не режется */
+:where(.hb) .kab--app .app-ask-hints { min-width: 0; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+:where(.hb) .kab--app .app-ask-hints > .chips--grid > .pill { padding-inline: 8px; }
+:where(.hb) .kab--app .app-ask-hints:disabled .pill { cursor: default; }
+/* ряд из трёх (app-ask-hints--3, работающий владелец) в одну строку до ширины 344, подписи не режутся и не сокращаются: поля
+   кнопки 4 и промежуток 6 дают «Мои выплаты» (90,7 px при 14) место 95,3 на 360 (было 90, и подпись падала на вторую строку,
+   приёмка выпуска на стенде); на 344 места 90, а английской «Daily summary» (95,4 px при 14) не хватает и 95,3 на 360, поэтому
+   до 374 подписи ряда 13 px (84,2 и 88,6 px). Замер 28.11.2026 шрифтами проекта */
+:where(.hb) .kab--app .app-ask-hints--3 > .chips--grid { gap: 8px; }
+:where(.hb) .kab--app .app-ask-hints--3 > .chips--grid > .pill { padding-inline: 4px; }
+@media (max-width: 374px) { :where(.hb) .kab--app .app-ask-hints--3 > .chips--grid > .pill { font-size: 13px; } }
+
+:where(.hb) .kab--app .app-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+:where(.hb) .kab--app .app-act { display: grid; align-content: start; justify-items: start; gap: 4px; min-width: 0; min-height: 124px; padding: 12px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-xl); background: var(--hb-paper); box-shadow: var(--hb-e1); color: var(--hb-ink); font: inherit; text-align: start; cursor: pointer; transition: background-color var(--hb-dur-1); }
+:where(.hb) .kab--app .app-act:active { background: var(--hb-sunken); }
+:where(.hb) .kab--app .app-act:focus-visible { outline: var(--hb-ring); outline-offset: var(--hb-ring-off); }
+:where(.hb) .kab--app .app-act__ic { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 8px; border-radius: var(--hb-r-l); background: var(--hb-tint); color: var(--hb-accent-text); }
+:where(.hb) .kab--app .app-act__ic > .ic { width: var(--hb-ic-l); height: var(--hb-ic-l); }
+:where(.hb) .kab--app .app-act__t { font: 600 16px/21px var(--font-display); color: var(--hb-ink); overflow-wrap: anywhere; }
+:where(.hb) .kab--app .app-act__s { display: block; justify-self: stretch; min-width: 0; min-height: 36px; font: 400 var(--hb-fs-cap)/18px var(--font-ui); color: var(--hb-ink-3); overflow-wrap: anywhere; }
+:where(.hb) .kab--app .app-act__ok { font-weight: 600; color: var(--hb-accent-text); }
+/* «Мой сайт»: состояние первой строкой, адрес второй одной строкой с многоточием в конце (макет .h-act__s), а не переносом по
+   дефисам на три строки (приёмка выпуска на стенде); две строки - то самое место, которое строка состояния держит всегда, плитка
+   не прыгает. Строка состояния во всю ширину плитки (justify-self выше), иначе адрес без переноса растянул бы её за край */
+:where(.hb) .kab--app .app-act__s > b, :where(.hb) .kab--app .app-act__u { display: block; }
+:where(.hb) .kab--app .app-act__u { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media (hover: hover) { :where(.hb) .kab--app .app-act:hover { background: var(--hb-sunken); } }
+@media (prefers-reduced-motion: reduce) { :where(.hb) .kab--app :is(.app-act, .app-ask__mic) { transition: none; } }
+
+/* лист «Моя ссылка»: ссылка под заголовком целиком, переносом (строки листа - строки «Ещё», hb-app-more.css); лист рисуется
+   на месте, внутри каркаса, поэтому правило под .kab--app, как у остальных правил файла */
+
+/* ---------- «Подборки» ---------- */
+/* карточка без стрелки (нажимается вся), кнопки «Отправить» и «Ещё» столбиком справа от текста (макет .co-card) */
+:where(.hb) .kab--app .app-cols .drow { align-items: flex-start; }
+:where(.hb) .kab--app .app-cols .drow__main > .ic { display: none; }
+:where(.hb) .kab--app .app-cols .drow__acts { flex-direction: column; }
+/* ряд вкладок прокручивается до краёв экрана (макет .chips--scroll): обрезанная краем экрана вкладка показывает, что ряд
+   листается пальцем. Поля экрана каркаса - 16 (hb-app.css, .kab__main) */
+:where(.hb) .kab--app .app-cols__tabs { margin-inline: -16px; }
+:where(.hb) .kab--app .app-cols__tabs > .chips--scroll { padding-inline: 16px; scroll-padding-inline: 16px; }
+
+/* ---------- «Объекты»: шторка «Все фильтры» в границах экрана на 360 (дефект Д9 приёмки 4) ----------
+   Две кнопки низа без переноса («Сбросить фильтры» и «Показать N») давали колонке шторки 376 при окне 360, и вся шторка
+   съезжала вбок. Колонка шторки не шире окна, кнопки низа, которым тесно в одной строке, встают друг под другом во всю ширину.
+   То же у листа «Фильтры» экрана «Заявки» (#app-rq-filters, запрос М15): тот же элемент, то же правило. */
+:where(.hb) .kab--app #ao-filters[open] { grid-template-columns: minmax(0, 1fr); }
+:where(.hb) .kab--app #ao-filters > .drawer__foot { flex-wrap: wrap; }
+:where(.hb) .kab--app #ao-filters > .drawer__foot > .btn { flex: 1 1 auto; }
+:where(.hb) .kab--app #app-rq-filters[open] { grid-template-columns: minmax(0, 1fr); }
+:where(.hb) .kab--app #app-rq-filters > .drawer__foot { flex-wrap: wrap; }
+:where(.hb) .kab--app #app-rq-filters > .drawer__foot > .btn { flex: 1 1 auto; }
+
+/* Узкие экраны (360): шрифт кнопок на шаг меньше, чтобы подписи не рвались на 3 строки. Токены размера кита, окна тоже (они стоят вне рамки, поэтому
+   под .hb:has(.kab--app), а не под .kab--app). Лежит здесь, а не в hb-app.css: там at-правил нет. */
+@media (max-width: 374px) { .hb:has(.kab--app) .btn { font-size: var(--hb-fs-small); } }
+@media (max-width: 374px) { .hb:has(.kab--app) .btn--l { font-size: var(--hb-fs-ui); } }
+@media (max-width: 374px) { .hb:has(.kab--app) .btn--s { font-size: var(--hb-fs-cap); } }
+@media (max-width: 374px) { .hb:has(.kab--app) .btn--xs { font-size: var(--hb-fs-min); } }

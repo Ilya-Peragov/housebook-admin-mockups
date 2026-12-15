@@ -1,0 +1,350 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маркетинг · Расходы и подключения - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="marketing" data-tab="ops" data-page-roles="admin rm mar">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Расходы, подключения, публикации и очередь задач.<hb-info-tip text="Потолки расходов, состояние внешних сервисов, аккаунты публикации и очередь задач кабинета маркетинга."></hb-info-tip></p>
+
+<hb-notice tone="warn" icon="alert-triangle" title="Израсходовано больше 80% потолка" data-roles="admin rm mar" data-show-if="mkcfg:spend.over=1">Платные сборки продолжатся до исчерпания потолка месяца.</hb-notice>
+
+<hb-panel title="Расходы" tip="Месяц считается по всемирному времени. Суммы хранятся в миллионных долях доллара, до центов округляются только при показе." data-roles="admin rm mar">
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rm mar" data-act="toast:Расходы пересчитаны"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
+  <div class="stack">
+    <p class="note">Месяц 2026-12, по всемирному времени</p>
+    <hb-kpi-grid cols="3">
+      <hb-kpi label="Потрачено" value="412,30 $" tone="warn" note="за месяц, 90% потолка"></hb-kpi>
+      <hb-kpi label="Резерв" value="38,50 $" note="под задачи в работе"></hb-kpi>
+      <hb-kpi label="Потолок" value="500,00 $" note="на месяц, все виды"></hb-kpi>
+    </hb-kpi-grid>
+    <hb-col-table id="spend-kinds" label="Расход по видам" min-width="860px">
+      <hb-col key="kind" label="Вид" primary width="minmax(160px, 1fr)"></hb-col>
+      <hb-col key="spent" label="Потрачено" width="130px" numeric></hb-col>
+      <hb-col key="res" label="Зарезервировано" width="150px" numeric></hb-col>
+      <hb-col key="cap" label="Потолок" width="130px" numeric></hb-col>
+      <hb-col key="share" label="Доля потолка" width="minmax(200px, 1fr)"></hb-col>
+      <hb-row key="all">
+        <hb-cell><span class="hbct__l1">Все виды</span><span class="hbct__l2">общий потолок месяца</span></hb-cell>
+        <hb-cell><span class="hbct__l1">412,30 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">38,50 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">500,00 $</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">90% потолка</hb-badge><hb-progress value="90" label="Расход против потолка"></hb-progress></hb-cell>
+      </hb-row>
+      <hb-row key="text">
+        <hb-cell><span class="hbct__l1">Текст</span></hb-cell>
+        <hb-cell><span class="hbct__l1">96,40 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">4,00 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">200,00 $</span></hb-cell>
+        <hb-cell><hb-badge tone="ok">50% потолка</hb-badge><hb-progress value="50" label="Расход против потолка"></hb-progress></hb-cell>
+      </hb-row>
+      <hb-row key="img" tone="warn">
+        <hb-cell><span class="hbct__l1">Картинки</span></hb-cell>
+        <hb-cell><span class="hbct__l1">141,20 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">12,50 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">170,00 $</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">90% потолка</hb-badge><hb-progress value="90" label="Расход против потолка"></hb-progress></hb-cell>
+      </hb-row>
+      <hb-row key="video" tone="err">
+        <hb-cell><span class="hbct__l1">Видео</span></hb-cell>
+        <hb-cell><span class="hbct__l1">120,00 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">0,00 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">120,00 $</span></hb-cell>
+        <hb-cell><hb-badge tone="err">Потолок исчерпан</hb-badge><hb-progress value="100" label="Расход против потолка"></hb-progress></hb-cell>
+      </hb-row>
+      <hb-row key="voice">
+        <hb-cell><span class="hbct__l1">Голос</span></hb-cell>
+        <hb-cell><span class="hbct__l1">32,80 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">22,00 $</span></hb-cell>
+        <hb-cell><span class="hbct__l2">только общий</span></hb-cell>
+        <hb-cell><span class="hbct__l2">без своего потолка</span></hb-cell>
+      </hb-row>
+      <hb-row key="asr">
+        <hb-cell><span class="hbct__l1">Расшифровка</span></hb-cell>
+        <hb-cell><span class="hbct__l1">11,10 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">0,00 $</span></hb-cell>
+        <hb-cell><span class="hbct__l2">только общий</span></hb-cell>
+        <hb-cell><span class="hbct__l2">без своего потолка</span></hb-cell>
+      </hb-row>
+      <hb-row key="cut">
+        <hb-cell><span class="hbct__l1">Нарезка</span></hb-cell>
+        <hb-cell><span class="hbct__l1">10,80 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">0,00 $</span></hb-cell>
+        <hb-cell><span class="hbct__l2">только общий</span></hb-cell>
+        <hb-cell><span class="hbct__l2">без своего потолка</span></hb-cell>
+      </hb-row>
+    </hb-col-table>
+
+    <hb-sec-head title="Потолки" tip="Пустое общее поле закрывает платные задачи. Пустое поле вида оставляет только общий потолок. Доллары от 0 до 100 000, точность до шести знаков." data-roles="admin rm mar"></hb-sec-head>
+    <div class="hb-grid hb-grid--2">
+      <hb-money-field id="cap-all" label="Общий потолок" value="500" currency="USD" hint="До 100 000 $" data-roles="admin" data-view="rm mar"></hb-money-field>
+      <hb-money-field id="cap-text" label="Текст" value="200" currency="USD" hint="До 100 000 $" data-roles="admin" data-view="rm mar"></hb-money-field>
+      <hb-money-field id="cap-img" label="Картинки" value="170" currency="USD" hint="До 100 000 $" data-roles="admin" data-view="rm mar"></hb-money-field>
+      <hb-money-field id="cap-video" label="Видео" value="120" currency="USD" hint="До 100 000 $" data-roles="admin" data-view="rm mar"></hb-money-field>
+      <hb-money-field id="cap-voice" label="Голос" currency="USD" hint="До 100 000 $" data-roles="admin" data-view="rm mar"></hb-money-field>
+      <hb-money-field id="cap-asr" label="Расшифровка" currency="USD" hint="До 100 000 $" data-roles="admin" data-view="rm mar"></hb-money-field>
+      <hb-money-field id="cap-cut" label="Нарезка" currency="USD" hint="До 100 000 $" data-roles="admin" data-view="rm mar"></hb-money-field>
+      <hb-money-field id="cap-oth" label="Другое" currency="USD" hint="До 100 000 $" data-roles="admin" data-view="rm mar"></hb-money-field>
+    </div>
+    <div class="row--gap">
+      <button type="button" class="btn btn--acc" data-roles="admin" data-act="need:#cap-all; mkcfg:spend.cap=#cap-all; mkcfg:spend.over=0; log:mkcfg:spend|ops|check|in|Потолки сохранены|Общий потолок {#cap-all} $, прежние и новые числа записаны в журнал; toast:Потолки сохранены, предупреждение о 80% снято"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button>
+    </div>
+
+    <hb-sec-head title="Строки расхода" data-roles="admin rm mar"></hb-sec-head>
+    <hb-col-table id="spend-lines" label="Строки расхода: последние 100 за месяц" sortable min-width="860px">
+      <hb-col key="when" label="Когда" width="150px"></hb-col>
+      <hb-col key="kind" label="Вид" width="130px"></hb-col>
+      <hb-col key="who" label="Кто" primary width="minmax(180px, 1fr)"></hb-col>
+      <hb-col key="est" label="Оценка" width="110px" numeric></hb-col>
+      <hb-col key="fact" label="Факт" width="110px" numeric></hb-col>
+      <hb-col key="state" label="Состояние" width="130px"></hb-col>
+      <hb-row key="r1" data-ent="mkspl:r1">
+        <hb-cell sort="2026-12-12T10:41"><span class="hbct__l1">12.12.2026, 10:41</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Картинки</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Сборка материала</span><span class="hbct__l2">Dubai Hills Estate: пост о запуске</span></hb-cell>
+        <hb-cell><span class="hbct__l1">4,20 $</span></hb-cell>
+        <hb-cell><span class="hbct__l2" data-f="$.fact" data-f-as="text">ждёт</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="neutral">В резерве</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="r2" data-ent="mkspl:r2">
+        <hb-cell sort="2026-12-12T09:15"><span class="hbct__l1">12.12.2026, 09:15</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Текст</span></hb-cell>
+        <hb-cell><span class="hbct__l1">План недели</span><span class="hbct__l2">Неделя 50</span></hb-cell>
+        <hb-cell><span class="hbct__l1">0,80 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">0,64 $</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="ok">Списано</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="r3" data-ent="mkspl:r3">
+        <hb-cell sort="2026-12-11T17:02"><span class="hbct__l1">11.12.2026, 17:02</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Видео</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Ролик по проекту</span><span class="hbct__l2">Park Ridge, обзор</span></hb-cell>
+        <hb-cell><span class="hbct__l1">18,00 $</span></hb-cell>
+        <hb-cell><span class="hbct__l1">17,40 $</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="ok">Списано</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="r4" data-ent="mkspl:r4">
+        <hb-cell sort="2026-12-11T12:30"><span class="hbct__l1">11.12.2026, 12:30</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Голос</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Дубляж</span><span class="hbct__l2">Ролик Business Bay</span></hb-cell>
+        <hb-cell><span class="hbct__l1">6,00 $</span></hb-cell>
+        <hb-cell><span class="hbct__l2">снято</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="muted">Снято</hb-badge></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </div>
+</hb-panel>
+
+<hb-panel title="Подключения" tip="Состояние внешних сервисов, от которых зависят платные и публикующие задачи. Сторож проверяет их по расписанию, пробы бесплатные, внешним людям ничего не уходит." data-roles="admin rm mar">
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rm mar" data-act="toast:Состояние подключений обновлено"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin" data-act="mkconn:publora.status=ok; mkconn:cut.status=ok; mkjob:j3.status=queued; log:mkconn:publora|ops|activity|in|Подключения проверены|Publora и сервис нарезки отвечают, ждавшие задачи вернулись из паузы; toast:Подключения проверены, ждавшие задачи вернулись из паузы"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg><span>Проверить</span></button>
+  <div class="stack">
+    <hb-fresh label="Сторож проверял" time="2026-12-12T10:30" age="12.12.2026, 10:30"></hb-fresh>
+    <hb-kpi-grid cols="3">
+      <hb-kpi label="Работают" value="4" data-cnt="mkconn.status=ok" ring="50" note="из 8 подключений"></hb-kpi>
+      <hb-kpi label="Не отвечают" value="2" data-cnt="mkconn.status=down" tone="err" note="Publora и сервис нарезки"></hb-kpi>
+      <hb-kpi label="Ждут" value="3" data-cnt="mkjob.status=wait" tone="warn" note="задач ждёт подключения"></hb-kpi>
+    </hb-kpi-grid>
+    <hb-col-table id="integrations" label="Подключения кабинета маркетинга" min-width="860px">
+      <hb-col key="name" label="Подключение" primary width="minmax(180px, 1fr)"></hb-col>
+      <hb-col key="state" label="Состояние" width="200px"></hb-col>
+      <hb-col key="ok" label="Удачная проверка" width="minmax(200px, 1fr)"></hb-col>
+      <hb-col key="err" label="Ошибка" width="minmax(200px, 1fr)"></hb-col>
+      <hb-row key="anthropic" data-ent="mkconn:anthropic">
+        <hb-cell><span class="hbct__l1">Anthropic</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="ok">Работает</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">12.12.2026, 10:30</span></hb-cell>
+        <hb-cell><span class="hbct__l2">нет</span></hb-cell>
+      </hb-row>
+      <hb-row key="openai" data-ent="mkconn:openai">
+        <hb-cell><span class="hbct__l1">OpenAI</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="ok">Работает</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">12.12.2026, 10:30</span></hb-cell>
+        <hb-cell><span class="hbct__l2">нет</span></hb-cell>
+      </hb-row>
+      <hb-row key="img" data-ent="mkconn:img">
+        <hb-cell><span class="hbct__l1">Служба картинок</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="ok">Работает</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">12.12.2026, 10:30</span></hb-cell>
+        <hb-cell><span class="hbct__l2">нет</span></hb-cell>
+      </hb-row>
+      <hb-row key="publora" tone="err" data-ent="mkconn:publora">
+        <hb-cell><span class="hbct__l1">Publora</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="err" icon="alert-triangle">Не отвечает с 09:12</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">12.12.2026, 09:00</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Нет ответа в срок</span></hb-cell>
+      </hb-row>
+      <hb-row key="worker" data-ent="mkconn:worker">
+        <hb-cell><span class="hbct__l1">Воркер роликов</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="ok">Работает</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">12.12.2026, 10:30</span></hb-cell>
+        <hb-cell><span class="hbct__l2">нет</span></hb-cell>
+      </hb-row>
+      <hb-row key="cut" tone="warn" data-ent="mkconn:cut">
+        <hb-cell><span class="hbct__l1">Сервис нарезки</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="warn" icon="alert-triangle">Не отвечает с 08:40</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">12.12.2026, 08:30</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Сервис недоступен</span></hb-cell>
+      </hb-row>
+      <hb-row key="eleven" data-ent="mkconn:eleven">
+        <hb-cell><span class="hbct__l1">ElevenLabs</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="muted">Ещё не проверялось</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l2">проверок не было</span></hb-cell>
+        <hb-cell><span class="hbct__l2">нет</span></hb-cell>
+      </hb-row>
+      <hb-row key="train" data-ent="mkconn:train">
+        <hb-cell><span class="hbct__l1">Учебное</span><span class="hbct__l2">только на стенде</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="muted">На стенде выключено</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l2">-</span></hb-cell>
+        <hb-cell><span class="hbct__l2">нет</span></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </div>
+</hb-panel>
+
+<hb-panel title="Публикации" tip="Аккаунты сервиса Publora, в которые уходят посты. Новые аккаунты после обновления списка выключены. LinkedIn, Bluesky и Mastodon пропускаются." data-roles="admin rm mar">
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rm mar" data-act="toast:Список аккаунтов перечитан"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin" data-act="log:mkconn:publora|ops|download|sys|Список аккаунтов обновлён|Новых: 1, пропало: 1; toast:Список аккаунтов обновлён: новых 1, пропало 1"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Синхронизировать</span></button>
+  <div class="stack">
+    <hb-fresh label="Список обновлён" time="2026-12-12T08:00" age="12.12.2026, 08:00"></hb-fresh>
+    <hb-col-table id="accounts" label="Аккаунты публикации" min-width="920px">
+      <hb-col key="name" label="Аккаунт" primary width="minmax(200px, 1fr)"></hb-col>
+      <hb-col key="chan" label="Канал" width="130px"></hb-col>
+      <hb-col key="lang" label="Языки" width="minmax(220px, 1fr)"></hb-col>
+      <hb-col key="state" label="Состояние" width="210px"></hb-col>
+      <hb-col key="sw" label="Публиковать" width="140px" data-roles="admin"></hb-col>
+      <hb-row key="a1" data-ent="mkacct:a1">
+        <hb-cell><span class="hbct__l1">Housebook Global</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Telegram</span></hb-cell>
+        <hb-cell><hb-chips data-act-change="toast:Языки аккаунта сохранены" label="Языки аккаунта Housebook Global" multiple data-roles="admin"><hb-option selected>Русский</hb-option><hb-option>Английский</hb-option></hb-chips><span class="hbct__l1" data-hb-except="admin">Русский</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.on" tone="ok">Включён</hb-badge></hb-cell>
+        <hb-cell><hb-switch aria-label="Публиковать в Housebook Global" data-act-change="$.on=@value; log:mkacct:a1|ops|send|sys|Публикация в аккаунт переключена|Аккаунт {$.on}; toast:Настройка аккаунта сохранена" checked data-roles="admin"></hb-switch></hb-cell>
+      </hb-row>
+      <hb-row key="a2" data-ent="mkacct:a2">
+        <hb-cell><span class="hbct__l1">housebook.global</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Instagram</span></hb-cell>
+        <hb-cell><hb-chips data-act-change="toast:Языки аккаунта сохранены" label="Языки аккаунта housebook.global" multiple data-roles="admin"><hb-option>Русский</hb-option><hb-option selected>Английский</hb-option></hb-chips><span class="hbct__l1" data-hb-except="admin">Английский</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.on" tone="ok">Включён</hb-badge></hb-cell>
+        <hb-cell><hb-switch aria-label="Публиковать в housebook.global" data-act-change="$.on=@value; log:mkacct:a2|ops|send|sys|Публикация в аккаунт переключена|Аккаунт {$.on}; toast:Настройка аккаунта сохранена" checked data-roles="admin"></hb-switch></hb-cell>
+      </hb-row>
+      <hb-row key="a3" data-ent="mkacct:a3">
+        <hb-cell><span class="hbct__l1">Housebook Estate</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Facebook</span></hb-cell>
+        <hb-cell><hb-chips data-act-change="toast:Языки аккаунта сохранены" label="Языки аккаунта Housebook Estate" multiple data-roles="admin"><hb-option>Русский</hb-option><hb-option>Английский</hb-option></hb-chips><span class="hbct__l1" data-hb-except="admin">Любой язык</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.on" tone="muted">Выключен</hb-badge></hb-cell>
+        <hb-cell><hb-switch aria-label="Публиковать в Housebook Estate" data-act-change="$.on=@value; log:mkacct:a3|ops|send|sys|Публикация в аккаунт переключена|Аккаунт {$.on}; toast:Настройка аккаунта сохранена" data-roles="admin"></hb-switch></hb-cell>
+      </hb-row>
+      <hb-row key="a4" tone="warn" data-ent="mkacct:a4">
+        <hb-cell><span class="hbct__l1">Housebook Thai</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Telegram</span></hb-cell>
+        <hb-cell><hb-chips data-act-change="toast:Языки аккаунта сохранены" label="Языки аккаунта Housebook Thai" multiple data-roles="admin"><hb-option>Русский</hb-option><hb-option selected>Английский</hb-option></hb-chips><span class="hbct__l1" data-hb-except="admin">Английский</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="warn" icon="alert-triangle">Переподключить</hb-badge></hb-cell>
+        <hb-cell><hb-switch aria-label="Публиковать в Housebook Thai" disabled reason="Требует переподключения в Publora: включить нельзя, выключить можно" data-roles="admin"></hb-switch></hb-cell>
+      </hb-row>
+      <hb-row key="a5" tone="err" data-ent="mkacct:a5">
+        <hb-cell><span class="hbct__l1">Housebook Old</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Instagram</span></hb-cell>
+        <hb-cell><hb-chips data-act-change="toast:Языки аккаунта сохранены" label="Языки аккаунта Housebook Old" multiple data-roles="admin"><hb-option>Русский</hb-option><hb-option>Английский</hb-option></hb-chips><span class="hbct__l1" data-hb-except="admin">Любой язык</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="err">Нет в сервисе</hb-badge></hb-cell>
+        <hb-cell><hb-switch aria-label="Публиковать в Housebook Old" disabled reason="Пропал из сервиса: включить нельзя, выключить можно" data-roles="admin"></hb-switch></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </div>
+</hb-panel>
+
+<hb-panel title="Очередь задач" tip="Последние 100 задач всех материалов. Пока есть задача с ходом, список перечитывается раз в 2 секунды." data-roles="admin rm mar">
+  <hb-col-table id="jobs" label="Очередь задач кабинета маркетинга" min-width="1000px">
+    <hb-col key="job" label="Задача" primary width="minmax(240px, 1.4fr)"></hb-col>
+    <hb-col key="state" label="Состояние" width="170px"></hb-col>
+    <hb-col key="prog" label="Ход" width="130px"></hb-col>
+    <hb-col key="go" label="" width="minmax(240px, 1fr)"></hb-col>
+    <hb-row key="j1" data-ent="mkjob:j1">
+      <hb-cell><span class="hbct__l1">Сборка материала</span><span class="hbct__l2">12.12.2026, 10:41 · Dubai Hills Estate</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="inWork">Выполняется</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">2 из 4</span><hb-progress value="50" label="Ход задачи: 2 из 4"></hb-progress></hb-cell>
+      <hb-cell><span class="row--gap"><button data-act="$.status=done; mat:dubai-hills-launch-post.build=none; mkspl:r1.status=charged; mkspl:r1.fact=4,10 $; log:$|ops|check|in|Сборка материала завершена|Пост о запуске Dubai Hills собран, резерв списан; toast:Сборка завершена: материал вышел из сборки, расход списан" type="button" class="btn btn--s" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="job-cancel" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="j2" data-ent="mkjob:j2">
+      <hb-cell><span class="hbct__l1">План недели</span><span class="hbct__l2">12.12.2026, 10:20 · Неделя 51</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="muted">В очереди</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l2">не начата</span></hb-cell>
+      <hb-cell><span class="row--gap"><button data-act="$.status=running; log:$|ops|refresh|sys|План недели взят в работу|Задача вышла из очереди; toast:Задача взята в работу" type="button" class="btn btn--s" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="job-cancel" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="j3" tone="warn" data-ent="mkjob:j3">
+      <hb-cell><span class="hbct__l1">Публикация</span><span class="hbct__l2">12.12.2026, 09:12 · Анталья, Telegram</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="warn" icon="alert-triangle">Ждёт подключения</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l2">пауза</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="job-cancel" data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span><span class="hbct__l2" data-hb-except="admin rm">нет права<hb-info-tip text="Публикациями управляют роли с правом публикации."></hb-info-tip></span></hb-cell>
+    </hb-row>
+    <hb-row key="j4" tone="err" data-ent="mkjob:j4">
+      <hb-cell><span class="hbct__l1">Ролик по проекту</span><span class="hbct__l2">11.12.2026, 17:02</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="err" icon="alert-triangle">Сбой</hb-badge><hb-info-tip text="Временный сбой: служба роликов не ответила."></hb-info-tip></hb-cell>
+      <hb-cell><span class="hbct__l1">3 из 5</span></hb-cell>
+      <hb-cell><button data-act="$.status=running; log:$|ops|refresh|sys|Повтор задачи|Ролик поставлен в очередь заново; toast:Задача запущена заново" type="button" class="btn btn--s" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Повторить</button></hb-cell>
+    </hb-row>
+    <hb-row key="j5" tone="err" data-ent="mkjob:j5">
+      <hb-cell><span class="hbct__l1">Расшифровка</span><span class="hbct__l2">11.12.2026, 14:48</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="err" icon="alert-triangle">Ошибка</hb-badge><hb-info-tip text="Результат не пришёл в срок."></hb-info-tip></hb-cell>
+      <hb-cell><span class="hbct__l2">без повтора</span></hb-cell>
+      <hb-cell></hb-cell>
+    </hb-row>
+    <hb-row key="j6" data-ent="mkjob:j6">
+      <hb-cell><span class="hbct__l1">Нарезка видео</span><span class="hbct__l2">11.12.2026, 11:05 · Park Ridge, обзор</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="ok">Готово</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">5 из 5</span></hb-cell>
+      <hb-cell><a class="btn btn--s" href="#result-1" data-roles="admin rm mar" data-act="toast:Результат нарезки скачан"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать</a></hb-cell>
+    </hb-row>
+    <hb-row key="j7" data-ent="mkjob:j7">
+      <hb-cell><span class="hbct__l1">Заполнение промо-набора</span><span class="hbct__l2">10.12.2026, 16:30 · Набор «Рассрочка в ОАЭ»</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="muted">Отменена</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l2">остановлена</span></hb-cell>
+      <hb-cell></hb-cell>
+    </hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<hb-confirm id="job-cancel" title="Отменить задачу?" data-f-title="Отменить задачу «{$.kind}»?" tone="danger" confirm="Отменить задачу" data-roles="admin rm mar" data-act="$.status=cancelled; log:$|ops|x|bad|Задача отменена|Задача остановлена в кабинете; toast:Задача отменена">Задача остановится в кабинете.<hb-info-tip text="Если она уже ушла во внешний сервис, он может её доделать."></hb-info-tip></hb-confirm>
+
+<h2 data-mock-only>Состояния макета</h2>
+
+<hb-notice tone="warn" icon="alert-triangle" title="Потолок не задан: платные задачи закрыты" data-roles="admin rm mar" data-mock-only>Задайте потолок в форме «Потолки».</hb-notice>
+<hb-notice tone="err" icon="alert-triangle" title="Потолок месяца исчерпан" data-roles="admin rm mar" data-mock-only>Платные задачи закрыты до нового месяца.</hb-notice>
+<hb-notice tone="ok" icon="check" title="Потолки сохранены" data-roles="admin" data-mock-only>Прежние и новые числа записаны в журнал.</hb-notice>
+<hb-notice tone="err" icon="alert-triangle" title="Тестовой учётке нельзя" data-roles="admin" data-mock-only>Вне стенда потолки не сохраняются.</hb-notice>
+<hb-notice tone="warn" icon="alert-triangle" title="Проверяли меньше минуты назад" data-roles="admin" data-mock-only>Проверка не чаще раза в минуту.</hb-notice>
+<hb-notice tone="ok" icon="check" title="Подключения проверены" data-roles="admin" data-mock-only>Ждавшие задачи вернулись из паузы.</hb-notice>
+<hb-notice tone="warn" icon="alert-triangle" title="Ключ сервиса публикаций не задан" data-roles="admin rm mar" data-mock-only>Публикации не уйдут до добавления ключа.</hb-notice>
+<hb-notice tone="ok" icon="check" title="Список обновлён" data-roles="admin" data-mock-only>Новых: 1, пропало: 1.<hb-info-tip text="Новые аккаунты выключены."></hb-info-tip></hb-notice>
+<hb-notice tone="err" icon="alert-triangle" title="Список успели изменить" data-roles="admin" data-mock-only>Мы перечитали его, повторите действие.</hb-notice>
+<hb-notice tone="err" icon="alert-triangle" title="Слишком частая проверка" data-roles="admin rm mar" data-mock-only>«Проверить» доступна раз в 10 секунд.</hb-notice>
+<hb-empty icon="inbox" title="В этом месяце строк расхода нет" compact data-roles="admin rm mar" data-mock-only></hb-empty>
+<hb-empty icon="inbox" title="Аккаунтов публикации пока нет" compact data-roles="admin rm mar" data-mock-only>Список загружает полный администратор.</hb-empty>
+<hb-empty icon="inbox" title="Задач пока нет" compact data-roles="admin rm mar" data-mock-only></hb-empty>
+<hb-fresh state="stale" label="Сторож проверял" time="2026-12-12T08:10" age="12.12.2026, 08:10: молчит больше 90 минут" data-roles="admin rm mar" data-mock-only></hb-fresh>
+<hb-fresh state="fail" label="Сторож по расписанию ещё не проверял" data-roles="admin rm mar" data-mock-only></hb-fresh>
+<hb-loading shape="table" rows="3" data-mock-only></hb-loading>
+<hb-empty kind="error" title="Не удалось загрузить блок" compact data-mock-only>Сервер не ответил.<button slot="action" type="button" class="btn btn--s" data-act="toast:Блок перечитан">Обновить</button></hb-empty>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть «Расходы», «Подключения», «Публикации» (аккаунты), «Очередь задач» (admin, РМ и МАР смотрят; остальным страница закрыта, SMM на неё не пускают): четыре панели одного экрана сверху вниз, без вкладок; у первых трёх своя кнопка «Обновить».</li>
+<li>«Сохранить» (только admin): панель «Расходы», форма из восьми денежных полей (общий потолок и семь видов: Текст, Картинки, Видео, Голос, Расшифровка, Нарезка, Другое); у РМ и МАР поля видны выключенными, кнопки нет; результаты в «Состояниях макета» («Потолки сохранены», отказ для тестовой учётки).</li>
+<li>«Проверить» (только admin): кнопка в шапке панели «Подключения», ответ о проверке меньше минуты назад и успешной проверке в «Состояниях макета»; метка «Сторож проверял...» под заголовком.</li>
+<li>«Синхронизировать» (только admin): кнопка в шапке панели «Публикации»; ответ «Список обновлён...» и «Список успели изменить» в «Состояниях макета».</li>
+<li>Выключатель и языки аккаунта публикации (только admin): колонки «Языки» (чипы) и «Публиковать» (переключатель); РМ и МАР видят список с языками текстом и без выключателей (колонка выключателей для них скрыта); у пропавшего из сервиса и требующего переподключения включить нельзя, выключить можно.</li>
+<li>Очередь задач: «Проверить», «Отменить», «Повторить», «Скачать» (admin, РМ, МАР): кнопки в строках по состоянию задачи, подтверждение «Отменить задачу?»; у задачи вида «Публикация» кнопки только у admin и РМ (МАР публикациями не управляет), как в справочнике (lockedKinds).</li>
+<li>Плашки расхода: «Израсходовано больше 80% потолка» вверху, «Потолок не задан» и «Потолок месяца исчерпан» в состояниях; строки по видам с долей потолка бейджем (90%, исчерпан), «Все виды» при общем потолке.</li>
+<li>Таблица «Строки расхода» (последние 100 за месяц; Когда с сортировкой, Вид, Кто, Оценка, Факт, Состояние: «В резерве», «Списано», «Снято») и пустая «В этом месяце строк расхода нет».</li>
+<li>Подключения: все семь служб и «Учебное» на стенде, состояния «Работает», «Не отвечает с...», «На стенде выключено», «Ещё не проверялось», последняя удачная проверка, класс последней ошибки; внизу «Задач ждёт подключения: N».</li>
+<li>Состояния: пусто (строки расхода, аккаунты, задачи), загрузка, ошибка блока, плашка «Ключ сервиса публикаций не задан», метка сторожа устарела или ещё не проверял.</li>
+<li>Вид (проход 13.12.2026): сводка «Расход месяца» стала тремя плитками; в «Подключениях» три плитки (работают 4 из 8 с кольцом, не отвечают 2, ждут 3: заменили строку «Задач ждёт подключения: 3»); плашка «Как читаются потолки» ушла в «i» заголовка «Потолки»; вводная строка получила «i». Полосы хода и доли потолка в таблицах не тронуты.</li>
+<li>Пунктов BIT-145 для этой страницы нет, держимся таблице прав и справочнику.</li>
+<li>Доля потолка в «Расход по видам» - бейдж и hb-progress; ход задач в очереди - «2 из 4» и hb-progress. Метки «Сторож проверял» и «Список обновлён» - hb-fresh, в состояниях hb-fresh state="stale" и state="fail".</li>
+<li>НУЖЕН КОМПОНЕНТ: цвет полосы расхода против потолка (серая, жёлтая от 80%, красная при исчерпании); hb-progress одного цвета, поэтому тон дан бейджем рядом.</li>
+<li>НУЖЕН КОМПОНЕНТ: гибкая ячейка таблицы с переключателем и чипами (проверить, что hb-switch и hb-chips внутри hb-cell держат раскладку на узкой ширине).</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: класс grid--2 заменён на hb-grid hb-grid--2, убран несуществующий тон info у бейджей и плашки (В резерве, Выполняется), кнопкам «Обновить» добавлены data-roles, заголовки блоков переведены на hb-sec-head, добавлены состояния метки сторожа (устарела, не проверял), в НУЖЕН КОМПОНЕНТ дописана полоса хода задач ; нужны компоненты: полоса расхода против потолка и хода задач, метка свежести hb-fresh, переключатель и чипы в ячейке таблицы ; не исправить: нет -->
+</body></html>

@@ -1,0 +1,70 @@
+/*
+ * Карточка объекта в телефонном каркасе приложения агента: AppObject (src/components/partner/app/AppObject.tsx), замысел
+ * приложения агента, запрос 9; вид по принятому макету (maket/js/screens/object.js). Блоки те же, что у страницы объекта
+ * сайта (ObjectBody.tsx, hb-kab-ag-objects.css, hb-kab-ag-v2b.css): здесь только то, чем телефонная подача отличается.
+ * Все правила под .kab--app .app-obj: страница объекта на компьютере и на телефоне вне каркаса не меняется. Цвета и радиусы
+ * токенами кита, размеры числами шкалы кита и каркаса (hb-app.css).
+ *
+ * Высоту окна браузера здесь не брать (100vh, 100dvh): в окне Telegram окно выше видимой части. Закреплённые действия
+ * ставятся от низа видимой части окна по высоте нижнего ряда каркаса, которую задаёт hb-app.css, а не по высоте окна.
+ */
+
+/* одна колонка на любой ширине: в окне Telegram на компьютере карточка тоже телефонная (сайт от 900 ставит факты и долю
+   рядом, планировки в три колонки, похожие по 300) */
+:where(.hb) .kab--app .app-obj .obj-side,
+:where(.hb) .kab--app .app-obj .obj-layouts .drows,
+:where(.hb) .kab--app .app-obj .obj-similar { grid-template-columns: minmax(0, 1fr); }
+
+/* строка под шапкой: место и стадия слева, переключатель доли справа (на сайте они в шапке страницы, здесь название - в шапке
+   каркаса) */
+:where(.hb) .kab--app .app-obj__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; }
+:where(.hb) .kab--app .app-obj__place { flex: 1 1 auto; min-width: 0; margin: 0; font-size: var(--hb-fs-text); line-height: 22px; color: var(--hb-ink-2); }
+:where(.hb) .kab--app .app-obj__place > span { overflow-wrap: anywhere; }
+:where(.hb) .kab--app .app-obj__head > .btn--icon { margin-inline-start: auto; min-width: 44px; min-height: 44px; }
+
+/* главные действия «Отправить клиенту» и «В подборку»: закреплены внизу экрана над нижним рядом каркаса.
+   Ряд каркаса (hb-app.css, hb-kab.css): черта 1 + отступ 4 + место 60 (круг «Передать» 60 со сдвигом -26) + нижний отступ
+   max(4px, безопасная зона системы, безопасная зона Telegram); круг «Передать» выступает над чертой ряда на 17.
+   Отсюда 65 + 17 + зазор 8 = 90 над нижним отступом: панель не заходит ни под ряд, ни под круг. Клавиатуры на этом экране
+   нет: поля ввода живут только в окнах (выбор подборки, отправка), а окна лежат поверх панели. */
+:where(.hb) .kab--app .app-obj__acts {
+  position: sticky;
+  bottom: calc(90px + max(4px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px)));
+  z-index: var(--hb-z-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--hb-line);
+  border-radius: var(--hb-r-l);
+  background: var(--hb-paper);
+  box-shadow: var(--hb-e-pop);
+}
+/* кнопки делят строку; обе не помещаются в одну строку (длинные слова чужого языка) - каждая во всю ширину своей строкой */
+:where(.hb) .kab--app .app-obj__acts > .btn { flex: 1 1 auto; justify-content: center; min-height: 44px; padding-inline: 12px; white-space: nowrap; }
+/* узкий телефон (360): без значков обе подписи встают в одну строку (замер 24.11.2026: со значками 340 при ширине 310) */
+@container kab (max-width: 379px) {
+  :where(.hb) .kab--app .app-obj__acts > .btn > .ic { display: none; }
+}
+
+/* кнопка PDF после «Бронь и оплата»: во всю ширину, как на телефоне сайта, но правило только для самих кнопок ряда, а не
+   для всего внутри. Ряд сайта .obj-acts на телефоне растягивал каждую .btn потомков (.obj-acts .btn, hb-kab-ag-objects.css),
+   в том числе крестик и кнопки окна «PDF-презентация», которое лежит в ряду: крестик шириной 306 вылезал за край окна
+   (приёмка 5, дефект Д12). */
+:where(.hb) .kab--app .app-obj__pdf > .btn { flex: 1 1 100%; justify-content: center; min-height: 44px; white-space: nowrap; }
+
+/* галерея: листание пальцем средствами платформы (HbGallery swipe, приёмка 5, дефект Д10) - полоса кадров во всю ширину
+   крупного кадра с привязкой прокрутки, по кадру на шаг; полоса прокрутки не рисуется, прокрутка не уходит в страницу */
+:where(.hb) .kab--app .gallery__track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+:where(.hb) .kab--app .gallery__track::-webkit-scrollbar { display: none; }
+:where(.hb) .kab--app .gallery__slide { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+/* подпись кадра лежит поверх полосы: смахивание, начатое на подписи, тоже листает */
+:where(.hb) .kab--app .gallery__track ~ .gallery__cap { pointer-events: none; }

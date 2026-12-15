@@ -1,0 +1,439 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Деньги · Поступления комиссии - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="dengi" data-tab="receipts" data-page-roles="admin fin rpo mpo compl">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Сверка комиссии от застройщиков. <hb-info-tip text="Застройщик заплатил комиссию, и деньги пришли в ожидаемой сумме. Подтверждает один человек (схема «один подтверждающий»). Подтверждённое поступление запускает расчёт долей агентам и локальным партнёрам."></hb-info-tip></p>
+
+<div class="row--gap">
+  <button type="button" class="btn btn--acc" data-open="rc-draft" data-ctx="rcpt:PU-new" data-roles="fin"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Завести поступление</button>
+  <button type="button" class="btn" data-act="toast:Данные обновлены: очередь и ожидания актуальны"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <button type="button" class="btn" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: очередь подтверждения и ожидания"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button>
+</div>
+
+<hb-notice tone="neutral" title="Вам открыт только просмотр" icon="lock" data-roles="rpo mpo">Заводит поступления финансист, подтверждают финансист и комплаенс.</hb-notice>
+<hb-notice tone="neutral" title="Вам открыты ожидание и выгрузка" icon="lock" data-roles="admin">Поступления заводит финансист, подтверждают финансист и комплаенс.</hb-notice>
+<hb-notice tone="neutral" title="Вам открыты подтверждение и выгрузка" icon="lock" data-roles="compl">Черновик поступления заводит финансист.</hb-notice>
+
+<hb-tabs label="Поступления комиссии">
+  <hb-tab panel="rc-queue" selected count="4" data-cnt="rcpt.status=wait,fxwait">Очередь подтверждения</hb-tab>
+  <hb-tab panel="rc-await" count="4" data-cnt="rexp.phase=ontime,overdue,nosum,srv,await">Ждём оплату</hb-tab>
+</hb-tabs>
+
+<div id="rc-queue" class="stack">
+  <hb-kpi-grid cols="3">
+    <hb-kpi label="Ждут" value="4" data-cnt="rcpt.status=wait,fxwait" note="подтверждения, вся очередь" meaning="Поступления в состоянии «ждёт подтверждения» и прежнем состоянии до перехода." formula="Число строк очереди." source="commission_receipts"></hb-kpi>
+    <hb-kpi label="С расхождением" value="2" data-cnt="rcpt.delta=under,over & rcpt.status=wait,fxwait" ring="50" tone="warn" note="из 4 строк очереди" meaning="Сумма по документу не совпала с ожидаемой." formula="Строки, где расхождение не равно нулю." source="commission_receipts"></hb-kpi>
+    <hb-kpi label="Ждут курса" value="1" data-cnt="rcpt.status=fxwait" ring="25" tone="warn" note="из 4 строк очереди" meaning="Курс валюты документа на дату не записан, пересчёт в доллары невозможен." formula="Строки в состоянии «ждёт курса валюты»." source="fx_rates"></hb-kpi>
+  </hb-kpi-grid>
+  <hb-chips label="Фильтры очереди" multiple><hb-option count="2" data-l-filter="rc-queue-table|rcpt.delta=under,over" data-cnt="rcpt.delta=under,over & rcpt.status=wait,fxwait">С расхождением</hb-option><hb-option count="1" data-l-filter="rc-queue-table|rcpt.status=fxwait" data-cnt="rcpt.status=fxwait">Ждут курса</hb-option></hb-chips>
+  <hb-col-table id="rc-queue-table" label="Очередь подтверждения" sortable search="Покупка, плательщик или документ" min-width="1100px" data-cnt-foot="rcpt.status=wait,fxwait">
+    <hb-col key="buy" label="Покупка" primary width="minmax(220px, 1.4fr)"></hb-col>
+    <hb-col key="part" label="Часть графика" width="130px"></hb-col>
+    <hb-col key="payer" label="Плательщик" width="minmax(200px, 1fr)"></hb-col>
+    <hb-col key="sum" label="Сумма" numeric width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="diff" label="Расхождение" width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="date" label="Дата" width="120px"></hb-col>
+    <hb-col key="st" label="Состояние" width="minmax(150px, 1fr)"></hb-col>
+    <hb-row key="PU-2041" open="rc-view" data-ent="rcpt:PU-2041" data-show-if="rcpt:PU-2041.status!=confirmed">
+      <hb-cell sort="PU-2041"><span class="hbct__l1">PU-2041</span><span class="hbct__l2">Park Ridge, юнит 1204</span></hb-cell>
+      <hb-cell sort="1"><span class="hbct__l1">Часть 1 из 2</span></hb-cell>
+      <hb-cell sort="Emirates Developments LLC"><span class="hbct__l1">Emirates Developments LLC</span></hb-cell>
+      <hb-cell sort="42000"><span class="hbct__l1">42 000,00 AED</span><span class="hbct__l2">около 11 440 USD</span></hb-cell>
+      <hb-cell sort="0"><hb-badge tone="ok">совпало</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026</span></hb-cell>
+      <hb-cell sort="ждёт подтверждения"><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления PU-2041" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl" data-show-if="$.status=wait">Подтвердить</hb-item>
+        <hb-item icon="refresh" data-roles="fin compl" data-live-only data-show-if="$.status=fxwait" data-act="$.status=wait; log:$|rcpt|refresh|in|Курс на дату документа записан|Курс THB на 09.12.2026 внесён, подтверждение доступно; toast:Курс на дату документа записан, поступление можно подтверждать">Записать курс на дату</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-2038" open="rc-view" data-ent="rcpt:PU-2038" data-show-if="rcpt:PU-2038.status!=confirmed">
+      <hb-cell sort="PU-2038"><span class="hbct__l1">PU-2038</span><span class="hbct__l2">Marina Bay Towers, юнит 807</span></hb-cell>
+      <hb-cell sort="1"><span class="hbct__l1">Часть 1 из 1</span></hb-cell>
+      <hb-cell sort="Gulf Prime Development"><span class="hbct__l1">Gulf Prime Development</span></hb-cell>
+      <hb-cell sort="28500"><span class="hbct__l1">28 500,00 USD</span><hb-badge tone="warning">недоплата</hb-badge></hb-cell>
+      <hb-cell sort="-1500"><span class="hbct__l1">-1 500,00 USD</span><span class="hbct__l2">вне допуска</span></hb-cell>
+      <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span></hb-cell>
+      <hb-cell sort="ждёт подтверждения"><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления PU-2038" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl" data-show-if="$.status=wait">Подтвердить</hb-item>
+        <hb-item icon="refresh" data-roles="fin compl" data-live-only data-show-if="$.status=fxwait" data-act="$.status=wait; log:$|rcpt|refresh|in|Курс на дату документа записан|Курс THB на 09.12.2026 внесён, подтверждение доступно; toast:Курс на дату документа записан, поступление можно подтверждать">Записать курс на дату</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-2036" open="rc-view" data-ent="rcpt:PU-2036" data-show-if="rcpt:PU-2036.status!=confirmed">
+      <hb-cell sort="PU-2036"><span class="hbct__l1">PU-2036</span><span class="hbct__l2">Siam Beach Residences, вилла 12</span></hb-cell>
+      <hb-cell sort="2"><span class="hbct__l1">Часть 2 из 2</span></hb-cell>
+      <hb-cell sort="Siam Estate Holding"><span class="hbct__l1">Siam Estate Holding</span></hb-cell>
+      <hb-cell sort="610000"><span class="hbct__l1">610 000,00 THB</span><span class="hbct__l2">курс не записан</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">нельзя оценить</span><hb-badge tone="muted">курсовая разница</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12.2026</span></hb-cell>
+      <hb-cell sort="ждёт курса валюты"><hb-badge tone="muted" data-f="$.status">ждёт курса валюты</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления PU-2036" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl" data-show-if="$.status=wait">Подтвердить</hb-item>
+        <hb-item icon="refresh" data-roles="fin compl" data-live-only data-show-if="$.status=fxwait" data-act="$.status=wait; log:$|rcpt|refresh|in|Курс на дату документа записан|Курс THB на 09.12.2026 внесён, подтверждение доступно; toast:Курс на дату документа записан, поступление можно подтверждать">Записать курс на дату</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-2033" open="rc-view" data-ent="rcpt:PU-2033" data-show-if="rcpt:PU-2033.status!=confirmed">
+      <hb-cell sort="PU-2033"><span class="hbct__l1">PU-2033</span><span class="hbct__l2">Costa Sol Gardens, апартаменты 3B</span></hb-cell>
+      <hb-cell sort="1"><span class="hbct__l1">Часть 1 из 3</span></hb-cell>
+      <hb-cell sort="Costa Sol Partners SL"><span class="hbct__l1">Costa Sol Partners SL</span></hb-cell>
+      <hb-cell sort="19400"><span class="hbct__l1">19 400,00 EUR</span><span class="hbct__l2">около 20 300 USD</span><hb-badge tone="warning">переплата</hb-badge></hb-cell>
+      <hb-cell sort="400"><span class="hbct__l1">+400,00 EUR</span><span class="hbct__l2">в допуске</span></hb-cell>
+      <hb-cell sort="2026-12-08"><span class="hbct__l1">08.12.2026</span></hb-cell>
+      <hb-cell sort="ждёт подтверждения"><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления PU-2033" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl" data-show-if="$.status=wait">Подтвердить</hb-item>
+        <hb-item icon="refresh" data-roles="fin compl" data-live-only data-show-if="$.status=fxwait" data-act="$.status=wait; log:$|rcpt|refresh|in|Курс на дату документа записан|Курс THB на 09.12.2026 внесён, подтверждение доступно; toast:Курс на дату документа записан, поступление можно подтверждать">Записать курс на дату</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-new" open="rc-view" data-live-only data-ent="rcpt:PU-new" data-show-if="rcpt:PU-new.status!=confirmed">
+      <hb-cell><span class="hbct__l1" data-f="$.buy" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.part" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sumText" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.deltaText" data-f-as="text">нет</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.date" data-f-as="text">Сегодня</span></hb-cell>
+      <hb-cell><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления PU-new" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl">Подтвердить</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-2050" open="rc-view" data-live-only data-ent="rcpt:PU-2050" data-show-if="rcpt:PU-2050.status!=confirmed">
+      <hb-cell><span class="hbct__l1" data-f="$.buy" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.part" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sumText" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.deltaText" data-f-as="text">нет</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.date" data-f-as="text">Сегодня</span></hb-cell>
+      <hb-cell><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления PU-2050" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl">Подтвердить</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-2047" open="rc-view" data-live-only data-ent="rcpt:PU-2047" data-show-if="rcpt:PU-2047.status!=confirmed">
+      <hb-cell><span class="hbct__l1" data-f="$.buy" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.part" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sumText" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.deltaText" data-f-as="text">нет</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.date" data-f-as="text">Сегодня</span></hb-cell>
+      <hb-cell><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления PU-2047" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl">Подтвердить</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-2044" open="rc-view" data-live-only data-ent="rcpt:PU-2044" data-show-if="rcpt:PU-2044.status!=confirmed">
+      <hb-cell><span class="hbct__l1" data-f="$.buy" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.part" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sumText" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.deltaText" data-f-as="text">нет</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.date" data-f-as="text">Сегодня</span></hb-cell>
+      <hb-cell><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления PU-2044" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl">Подтвердить</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-2040" open="rc-view" data-live-only data-ent="rcpt:PU-2040" data-show-if="rcpt:PU-2040.status!=confirmed">
+      <hb-cell><span class="hbct__l1" data-f="$.buy" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.part" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sumText" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.deltaText" data-f-as="text">нет</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.date" data-f-as="text">Сегодня</span></hb-cell>
+      <hb-cell><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления PU-2040" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl">Подтвердить</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30118" open="rc-view" data-live-only data-ent="rcpt:HB-30118" data-show-if="rcpt:HB-30118.status!=confirmed">
+      <hb-cell><span class="hbct__l1" data-f="$.buy" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.part" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sumText" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.deltaText" data-f-as="text">нет</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.date" data-f-as="text">Сегодня</span></hb-cell>
+      <hb-cell><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления HB-30118" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl">Подтвердить</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30102" open="rc-view" data-live-only data-ent="rcpt:HB-30102" data-show-if="rcpt:HB-30102.status!=confirmed">
+      <hb-cell><span class="hbct__l1" data-f="$.buy" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.part" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sumText" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.deltaText" data-f-as="text">нет</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.date" data-f-as="text">Сегодня</span></hb-cell>
+      <hb-cell><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления HB-30102" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl">Подтвердить</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30096" open="rc-view" data-live-only data-ent="rcpt:HB-30096" data-show-if="rcpt:HB-30096.status!=confirmed">
+      <hb-cell><span class="hbct__l1" data-f="$.buy" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.part" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sumText" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.deltaText" data-f-as="text">нет</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.date" data-f-as="text">Сегодня</span></hb-cell>
+      <hb-cell><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления HB-30096" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl">Подтвердить</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-NEWX" open="rc-view" data-live-only data-ent="rcpt:PU-NEWX" data-show-if="rcpt:PU-NEWX.status!=confirmed">
+      <hb-cell><span class="hbct__l1" data-f="$.buy" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.part" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sumText" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.deltaText" data-f-as="text">нет</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.date" data-f-as="text">Сегодня</span></hb-cell>
+      <hb-cell><hb-badge tone="warning" data-f="$.status">ждёт подтверждения</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия поступления PU-NEWX" data-roles="fin compl">
+        <hb-item icon="check" open="rc-confirm" data-roles="fin compl">Подтвердить</hb-item>
+      </hb-menu>
+    </hb-row>
+  </hb-col-table>
+  <hb-list-foot from="1" to="4" total="4" page="1" pages="1"></hb-list-foot>
+</div>
+
+<div id="rc-await" class="stack">
+  <hb-panel title="Ожидаемые поступления" tip="Комиссии, которые застройщик ещё должен оплатить: сумма, срок и отметка о просрочке.">
+  <button slot="actions" type="button" class="btn" data-open="rc-expect" data-ctx="rexp:PU-NEW" data-roles="admin fin"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Завести ожидание</span></button>
+  <hb-col-table id="rc-await-table" label="Ожидаемые поступления" sortable search="Покупка или застройщик" min-width="1100px">
+    <hb-col key="buy" label="Покупка" primary width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="dev" label="Застройщик" width="minmax(170px, 1fr)"></hb-col>
+    <hb-col key="exp" label="Ждём" numeric width="minmax(150px, 1fr)"></hb-col>
+    <hb-col key="due" label="Срок" width="120px"></hb-col>
+    <hb-col key="mark" label="Отметка" width="minmax(170px, 1fr)"></hb-col>
+    <hb-row key="PU-2050" data-ent="rexp:PU-2050" data-show-if="rexp:PU-2050.phase!=received">
+      <hb-cell sort="PU-2050"><span class="hbct__l1">PU-2050</span><span class="hbct__l2">Dubai Hills Estate, юнит 22</span></hb-cell>
+      <hb-cell sort="Emirates Developments LLC"><span class="hbct__l1">Emirates Developments LLC</span></hb-cell>
+      <hb-cell sort="31500"><span class="hbct__l1">31 500,00 USD</span></hb-cell>
+      <hb-cell sort="2026-12-20"><span class="hbct__l1">20.12.2026</span></hb-cell>
+      <hb-cell sort="в срок"><hb-badge tone="ok">в срок</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия ожидания PU-2050">
+        <hb-item icon="check" open="rc-draft" data-roles="fin" data-mock-only>Поступила</hb-item>
+        <hb-item icon="check" data-roles="fin" data-live-only data-act="rexp:PU-2050.phase=received; rcpt:PU-2050.exists=1; rcpt:PU-2050.status=wait; log:rcpt:PU-2050|rcpt|receipt|in|Поступление заведено из ожидания|Черновик в очереди подтверждения; log:rexp:PU-2050|rexp|check|in|Деньги поступили|Ожидание закрыто, поступление ушло в очередь; toast:Поступление PU-2050 в очереди подтверждения">Поступила</hb-item>
+        <hb-item icon="eye" open="rc-view">Подробнее</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-2047" data-ent="rexp:PU-2047" data-show-if="rexp:PU-2047.phase!=received">
+      <hb-cell sort="PU-2047"><span class="hbct__l1">PU-2047</span><span class="hbct__l2">Park Ridge, юнит 1411</span></hb-cell>
+      <hb-cell sort="Emirates Developments LLC"><span class="hbct__l1">Emirates Developments LLC</span></hb-cell>
+      <hb-cell sort="24800"><span class="hbct__l1">24 800,00 USD</span></hb-cell>
+      <hb-cell sort="2026-12-05"><span class="hbct__l1">05.12.2026</span></hb-cell>
+      <hb-cell sort="просрочено"><hb-badge tone="error">просрочено на 7 дней</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия ожидания PU-2047">
+        <hb-item icon="check" open="rc-draft" data-roles="fin" data-mock-only>Поступила</hb-item>
+        <hb-item icon="check" data-roles="fin" data-live-only data-act="rexp:PU-2047.phase=received; rcpt:PU-2047.exists=1; rcpt:PU-2047.status=wait; log:rcpt:PU-2047|rcpt|receipt|in|Поступление заведено из ожидания|Черновик в очереди подтверждения; log:rexp:PU-2047|rexp|check|in|Деньги поступили|Ожидание закрыто, поступление ушло в очередь; toast:Поступление PU-2047 в очереди подтверждения">Поступила</hb-item>
+        <hb-item icon="eye" open="rc-view">Подробнее</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-2044" data-ent="rexp:PU-2044" data-show-if="rexp:PU-2044.phase!=received">
+      <hb-cell sort="PU-2044"><span class="hbct__l1">PU-2044</span><span class="hbct__l2">Marina Bay Towers, юнит 1502</span></hb-cell>
+      <hb-cell sort="Gulf Prime Development"><span class="hbct__l1">Gulf Prime Development</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">сумма не известна</span></hb-cell>
+      <hb-cell sort="2026-12-28"><span class="hbct__l1">28.12.2026</span></hb-cell>
+      <hb-cell sort="ожидание без суммы"><hb-badge tone="muted">ожидание без суммы</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия ожидания PU-2044">
+        <hb-item icon="check" open="rc-draft" data-roles="fin" data-mock-only>Поступила</hb-item>
+        <hb-item icon="check" data-roles="fin" data-live-only data-act="rexp:PU-2044.phase=received; rcpt:PU-2044.exists=1; rcpt:PU-2044.status=wait; log:rcpt:PU-2044|rcpt|receipt|in|Поступление заведено из ожидания|Черновик в очереди подтверждения; log:rexp:PU-2044|rexp|check|in|Деньги поступили|Ожидание закрыто, поступление ушло в очередь; toast:Поступление PU-2044 в очереди подтверждения">Поступила</hb-item>
+        <hb-item icon="eye" open="rc-view">Подробнее</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-2040" data-ent="rexp:PU-2040" data-show-if="rexp:PU-2040.phase!=received">
+      <hb-cell sort="PU-2040"><span class="hbct__l1">PU-2040</span><span class="hbct__l2">Antalya Lux Park, юнит 18</span></hb-cell>
+      <hb-cell sort="Antalya Prime"><span class="hbct__l1">Antalya Prime</span></hb-cell>
+      <hb-cell sort="15200"><span class="hbct__l1">15 200,00 EUR</span></hb-cell>
+      <hb-cell sort="2026-12-15"><span class="hbct__l1">15.12.2026</span></hb-cell>
+      <hb-cell sort="отказ сервера"><span class="hbct__l1">Отказ сервера</span><span class="hbct__l2">часть графика закрыта</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия ожидания PU-2040">
+        <hb-item icon="check" open="rc-draft" data-roles="fin" data-mock-only>Поступила</hb-item>
+        <hb-item icon="check" data-roles="fin" data-live-only data-act="rexp:PU-2040.phase=received; rcpt:PU-2040.exists=1; rcpt:PU-2040.status=wait; log:rcpt:PU-2040|rcpt|receipt|in|Поступление заведено из ожидания|Черновик в очереди подтверждения; log:rexp:PU-2040|rexp|check|in|Деньги поступили|Ожидание закрыто, поступление ушло в очередь; toast:Поступление PU-2040 в очереди подтверждения">Поступила</hb-item>
+        <hb-item icon="eye" open="rc-view">Подробнее</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30118-e" data-live-only data-ent="rexp:HB-30118" data-show-if="rexp:HB-30118.phase=await">
+      <hb-cell><span class="hbct__l1">HB-30118</span><span class="hbct__l2">Park Ridge, юнит 1204</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sum" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.due" data-f-as="text">-</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.phase">в срок</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия ожидания HB-30118">
+        <hb-item icon="check" data-roles="fin" data-act="$.phase=received; rcpt:HB-30118.exists=1; rcpt:HB-30118.status=wait; rcpt:HB-30118.sumText={$.sum}; rcpt:HB-30118.date={$.due}; log:rcpt:HB-30118|rcpt|receipt|in|Поступление заведено из ожидания|Черновик в очереди подтверждения; toast:Поступление в очереди подтверждения">Поступила</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30102-e" data-live-only data-ent="rexp:HB-30102" data-show-if="rexp:HB-30102.phase=await">
+      <hb-cell><span class="hbct__l1">HB-30102</span><span class="hbct__l2">Siam Beach Residences, вилла 12</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sum" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.due" data-f-as="text">-</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.phase">в срок</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия ожидания HB-30102">
+        <hb-item icon="check" data-roles="fin" data-act="$.phase=received; rcpt:HB-30102.exists=1; rcpt:HB-30102.status=wait; rcpt:HB-30102.sumText={$.sum}; rcpt:HB-30102.date={$.due}; log:rcpt:HB-30102|rcpt|receipt|in|Поступление заведено из ожидания|Черновик в очереди подтверждения; toast:Поступление в очереди подтверждения">Поступила</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30096-e" data-live-only data-ent="rexp:HB-30096" data-show-if="rexp:HB-30096.phase=await">
+      <hb-cell><span class="hbct__l1">HB-30096</span><span class="hbct__l2">Costa Sol Gardens, 3B</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sum" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.due" data-f-as="text">-</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.phase">в срок</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия ожидания HB-30096">
+        <hb-item icon="check" data-roles="fin" data-act="$.phase=received; rcpt:HB-30096.exists=1; rcpt:HB-30096.status=wait; rcpt:HB-30096.sumText={$.sum}; rcpt:HB-30096.date={$.due}; log:rcpt:HB-30096|rcpt|receipt|in|Поступление заведено из ожидания|Черновик в очереди подтверждения; toast:Поступление в очереди подтверждения">Поступила</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PU-NEW-e" data-live-only data-ent="rexp:PU-NEW" data-show-if="rexp:PU-NEW.phase=await">
+      <hb-cell><span class="hbct__l1">Новое ожидание</span><span class="hbct__l2">заведено вручную</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.payer" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.sum" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.due" data-f-as="text">-</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.phase">в срок</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия ожидания PU-NEW">
+        <hb-item icon="check" data-roles="fin" data-act="$.phase=received; rcpt:PU-NEWX.exists=1; rcpt:PU-NEWX.status=wait; rcpt:PU-NEWX.sumText={$.sum}; rcpt:PU-NEWX.date={$.due}; log:rcpt:PU-NEWX|rcpt|receipt|in|Поступление заведено из ожидания|Черновик в очереди подтверждения; toast:Поступление в очереди подтверждения">Поступила</hb-item>
+      </hb-menu>
+    </hb-row>
+  </hb-col-table>
+  </hb-panel>
+
+  <hb-panel title="Без ожидания · 3" data-cnt="rexp.phase=none" data-cnt-target="h2" tip="Закрытые сделки, по которым ожидание комиссии не заведено (до ста строк).">
+  <hb-col-table id="rc-noexp-table" label="Закрытые сделки без ожидания комиссии" sortable min-width="1100px">
+    <hb-col key="req" label="Заявка" primary width="130px"></hb-col>
+    <hb-col key="prj" label="Проект" width="minmax(170px, 1fr)"></hb-col>
+    <hb-col key="unit" label="Юнит" width="100px"></hb-col>
+    <hb-col key="closed" label="Закрыта" width="120px"></hb-col>
+    <hb-col key="price" label="Цена" numeric width="minmax(140px, 1fr)"></hb-col>
+    <hb-col key="exp" label="Ожидание" width="minmax(210px, 1.2fr)"></hb-col>
+    <hb-row key="HB-30118" data-ent="rexp:HB-30118" data-show-if="rexp:HB-30118.phase=none">
+      <hb-cell sort="30118"><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30118" data-card="app:HB-30118">HB-30118</a></hb-cell>
+      <hb-cell sort="Park Ridge"><span class="hbct__l1">Park Ridge</span></hb-cell>
+      <hb-cell sort="1204"><span class="hbct__l1">1204</span></hb-cell>
+      <hb-cell sort="2026-12-03"><span class="hbct__l1">03.12.2026</span></hb-cell>
+      <hb-cell sort="420000"><span class="hbct__l1">420 000 USD</span></hb-cell>
+      <hb-cell sort="не заведено"><hb-badge tone="muted">не заведено</hb-badge><span class="hbct__l2" data-hb-except="admin fin">нужна финансовая роль</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сделки HB-30118" data-roles="admin fin">
+        <hb-item icon="plus" open="rc-expect" data-roles="admin fin">Завести ожидание</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30102" data-ent="rexp:HB-30102" data-show-if="rexp:HB-30102.phase=none">
+      <hb-cell sort="30102"><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30102" data-card="app:HB-30102">HB-30102</a></hb-cell>
+      <hb-cell sort="Siam Beach Residences"><span class="hbct__l1">Siam Beach Residences</span></hb-cell>
+      <hb-cell sort="12"><span class="hbct__l1">вилла 12</span></hb-cell>
+      <hb-cell sort="2026-11-27"><span class="hbct__l1">27.11.2026</span></hb-cell>
+      <hb-cell sort="310000"><span class="hbct__l1">310 000 USD</span></hb-cell>
+      <hb-cell sort="не заведено"><hb-badge tone="muted">не заведено</hb-badge><span class="hbct__l2" data-hb-except="admin fin">нужна финансовая роль</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сделки HB-30102" data-roles="admin fin">
+        <hb-item icon="plus" open="rc-expect" data-roles="admin fin">Завести ожидание</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30096" data-ent="rexp:HB-30096" data-show-if="rexp:HB-30096.phase=none">
+      <hb-cell sort="30096"><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30096" data-card="app:HB-30096">HB-30096</a></hb-cell>
+      <hb-cell sort="Costa Sol Gardens"><span class="hbct__l1">Costa Sol Gardens</span></hb-cell>
+      <hb-cell sort="3"><span class="hbct__l1">3B</span></hb-cell>
+      <hb-cell sort="2026-11-21"><span class="hbct__l1">21.11.2026</span></hb-cell>
+      <hb-cell sort="285000"><span class="hbct__l1">285 000 EUR</span></hb-cell>
+      <hb-cell sort="не заведено"><hb-badge tone="muted">не заведено</hb-badge><span class="hbct__l2" data-hb-except="admin fin">нужна финансовая роль</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сделки HB-30096" data-roles="admin fin">
+        <hb-item icon="plus" open="rc-expect" data-roles="admin fin">Завести ожидание</hb-item>
+      </hb-menu>
+    </hb-row>
+  </hb-col-table>
+  </hb-panel>
+</div>
+
+<hb-drawer id="rc-view" title="Поступление PU-2041" eyebrow="Подробнее" width="560" data-f-title="Поступление {$.code}">
+  <hb-kv>
+    <hb-fact label="Покупка"><span data-f="$.buy" data-f-as="text">PU-2041, Park Ridge, юнит 1204</span></hb-fact>
+    <hb-fact label="Часть графика"><span data-f="$.part" data-f-as="text">Часть 1 из 2</span></hb-fact>
+    <hb-fact label="Плательщик"><span data-f="$.payer" data-f-as="text">Emirates Developments LLC</span></hb-fact>
+    <hb-fact label="Сумма по документу"><span data-f="$.sumText" data-f-as="text">42 000,00 AED (около 11 440 USD)</span></hb-fact>
+    <hb-fact label="Ожидали"><span data-f="$.expected" data-f-as="text">11 440 USD</span></hb-fact>
+    <hb-fact label="Расхождение"><span data-f="$.deltaText" data-f-as="text">нет</span></hb-fact>
+    <hb-fact label="Номер документа"><span data-f="$.doc" data-f-as="text">PP-884120</span></hb-fact>
+    <hb-fact label="Дата документа"><span data-f="$.date" data-f-as="text">11.12.2026</span></hb-fact>
+    <hb-fact label="Состояние"><span data-f="$.status" data-f-as="label">ждёт подтверждения</span></hb-fact>
+  </hb-kv>
+  <hb-day-timeline data-events="$"><hb-day label="11 декабря"><hb-event type="ok" tone="in" icon="receipt" title="Черновик поступления заведён" meta="Финансист Е." time="16:20"></hb-event></hb-day></hb-day-timeline>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="rc-confirm" data-roles="fin compl" data-show-if="$.status=wait">Подтвердить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="fin compl" data-live-only data-show-if="$.status=fxwait" data-keep data-act="$.status=wait; log:$|rcpt|refresh|in|Курс на дату документа записан|Курс внесён, подтверждение доступно; toast:Курс на дату документа записан, поступление можно подтверждать">Записать курс на дату</button>
+</hb-drawer>
+
+<hb-drawer id="rc-confirm" title="Подтвердить поступление" eyebrow="PU-2041" width="560" data-f-sub="$.code">
+  <div class="stack">
+    <hb-notice tone="warn" title="Подтверждение запускает начисления долей" icon="triangle-alert">Отменить нельзя, только исправить отдельной записью. <hb-info-tip text="Подтверждает один человек. Если вы получатель одной из строк начисления, сервер откажет."></hb-info-tip></hb-notice>
+    <hb-kv><hb-fact label="Покупка"><span data-f="$.buy" data-f-as="text">PU-2041, Park Ridge, юнит 1204</span></hb-fact><hb-fact label="Плательщик"><span data-f="$.payer" data-f-as="text">Emirates Developments LLC</span></hb-fact><hb-fact label="Ожидали"><span data-f="$.expected" data-f-as="text">42 000,00 AED</span></hb-fact></hb-kv>
+    <hb-text-field id="rcf-doc" label="Номер документа" value="PP-884120" required></hb-text-field>
+    <hb-money-field id="rcf-sum" label="Сумма по документу" currency="AED" hint="Введите заново с документа." required></hb-money-field>
+    <hb-textarea id="rcf-why" label="Причина расхождения" rows="3" hint="Если расхождение вне допуска."></hb-textarea>
+    <hb-switch label="Открыть следующее" hint="После подтверждения" checked></hb-switch>
+  </div>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="rc-confirm-ask" data-roles="fin compl" data-act="need:#rcf-doc,#rcf-sum">Подтвердить</button>
+</hb-drawer>
+
+<hb-confirm id="rc-confirm-ask" title="Подтвердить поступление PU-2041?" data-f-title="Подтвердить поступление {$.code}?" confirm="Подтвердить" data-act="$.status=confirmed; $.doc=#rcf-doc; log:$|rcpt|check|in|Поступление подтверждено|Документ {#rcf-doc}, сумма {#rcf-sum}. Запущены начисления долей (EVT-221); log:$|audit|shield|sys|Запись в журнале аудита|EVT-221: поступление подтверждено; toast:Поступление подтверждено, начисления долей запущены">Запишутся событие EVT-221 и запись в журнал аудита, начнётся расчёт долей агентам и локальным партнёрам.</hb-confirm>
+
+<hb-modal id="rc-draft" title="Завести поступление" size="m" stack>
+  <p class="note">Создаётся черновик без начислений. <hb-info-tip text="Состояние «ждёт подтверждения». Повтор той же записи дубль не создаёт."></hb-info-tip></p>
+  <hb-remote-select id="rcd-buy" label="Покупка" source="закрытые покупки" placeholder="Найдите покупку" required></hb-remote-select>
+  <hb-select id="rcd-part" label="Часть графика" required><hb-option>Часть 1 из 2</hb-option><hb-option>Часть 2 из 2</hb-option></hb-select>
+  <hb-text-field id="rcd-payer" label="Плательщик" required></hb-text-field>
+  <hb-money-field id="rcd-sum" label="Сумма" currency="AED" required></hb-money-field>
+  <hb-select id="rcd-cur" label="Валюта" required><hb-option selected>AED</hb-option><hb-option>USD</hb-option><hb-option>EUR</hb-option><hb-option>THB</hb-option></hb-select>
+  <hb-date-pick id="rcd-date" label="Дата документа" past hint="Будущая дата недоступна" required></hb-date-pick>
+  <hb-text-field label="Категория покупки" hint="Снимок из покупки."></hb-text-field>
+  <hb-text-field id="rcd-doc" label="Номер документа" required></hb-text-field>
+  <hb-select label="Вид документа" required><hb-option>Платёжное поручение</hb-option><hb-option>Выписка банка</hb-option><hb-option>Акт</hb-option></hb-select>
+  <hb-link-field label="Ссылка на файл" placeholder="https://"></hb-link-field>
+  <hb-text-field label="Отпечаток файла"></hb-text-field>
+  <hb-textarea label="Примечание" rows="2"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-hb-close data-roles="fin" data-act="need:#rcd-payer,#rcd-sum,#rcd-doc; $.exists=1; $.status=wait; $.part=#rcd-part; $.payer=#rcd-payer; $.sumText={#rcd-sum} {#rcd-cur}; $.doc=#rcd-doc; log:$|rcpt|receipt|in|Черновик поступления заведён|Документ {#rcd-doc}, сумма {#rcd-sum} {#rcd-cur}; toast:Черновик поступления заведён, он вверху очереди подтверждения">Завести черновик</button>
+</hb-modal>
+
+<hb-modal id="rc-expect" title="Завести ожидание комиссии" size="m" stack>
+  <p class="note">График предложен по закрытой сделке.</p>
+  <hb-kv><hb-fact label="Сделка"><span data-f="$.title" data-f-as="text">HB-30118, Park Ridge, юнит 1204</span></hb-fact><hb-fact label="Предложено">31 500 USD по графику комиссии</hb-fact></hb-kv>
+  <hb-money-field id="rx-sum" label="Сумма" currency="USD" required></hb-money-field>
+  <hb-select id="rx-ev" label="Событие" required><hb-option>Сделка закрыта</hb-option><hb-option>Ввод в эксплуатацию</hb-option><hb-option>Платёж покупателя</hb-option></hb-select>
+  <hb-date-pick id="rx-due" label="Срок оплаты" required></hb-date-pick>
+  <hb-money-field id="rx-sum2" label="Сумма ещё раз" currency="USD" hint="Повторите сумму для подтверждения." required></hb-money-field>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-hb-close data-roles="admin fin" data-act="need:#rx-sum,#rx-ev,#rx-due,#rx-sum2; $.sum={#rx-sum} USD; $.due=#rx-due; $.event=#rx-ev; $.phase=await; $.exists=1; log:$|rexp|plus|in|Ожидание комиссии заведено|{#rx-sum} USD, событие «{#rx-ev}», срок {#rx-due}; toast:Ожидание комиссии заведено: строка во вкладке «Ждём оплату»">Завести ожидание</button>
+</hb-modal>
+
+<hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
+<div data-mock-only class="stack">
+  <hb-empty kind="genuine" icon="inbox" title="Очередь подтверждения пуста">Денежный контур не включён или все поступления уже подтверждены.</hb-empty>
+  <hb-empty kind="genuine" icon="clock" title="Ожиданий от застройщиков нет">Все закрытые сделки закрыты платёжными документами.</hb-empty>
+  <hb-empty kind="filtered" icon="search" title="Ничего не найдено">Измените поиск или снимите чипы.</hb-empty>
+  <hb-notice tone="ok" title="Поступление подтверждено" icon="check">Начисления долей по сделке запущены.</hb-notice>
+  <hb-notice tone="warn" title="Начисления отложены" icon="triangle-alert">Поступление подтверждено, проверьте сделку.</hb-notice>
+  <hb-notice tone="err" title="Аудит не записан (207)" icon="circle-alert">Поступление подтверждено, но запись в журнал аудита не сохранилась.</hb-notice>
+  <hb-notice tone="err" title="Подтвердить нельзя" icon="circle-alert">Вы получатель одной из строк начисления. Отказ записан в аудит.</hb-notice>
+  <hb-notice tone="err" title="Такая запись уже была заведена раньше" icon="circle-alert">Повтор поступления дубль не создаёт.</hb-notice>
+  <hb-loading shape="table" rows="4" label="Загружаем поступления."></hb-loading>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить поступления">Попробуйте обновить.<button slot="action" type="button" class="btn btn--s">Обновить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа к поступлениям">Раздел для финансов и партнёрского отдела. <hb-info-tip text="Открыт администратору, финансисту, комплаенсу, руководителю и менеджеру партнёрского отдела."></hb-info-tip></hb-empty>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка «Смотреть Очередь подтверждения и Ждём от застройщика» (Админ, ФИН, РПО, МПО, Компл.): data-page-roles admin fin rpo mpo compl; вкладки «Очередь подтверждения» и «Ждём оплату» со счётчиками, поиск, чипы «С расхождением» и «Ждут курса», столбцы и плашки расхождения как в текущей странице, кнопка «Обновить», карточка поступления (строка и пункт меню «Подробнее»).</li>
+<li>Строка «Завести поступление (черновик) и Поступила из Ждём» (только ФИН): кнопка в шапке, пункт «Поступила» в меню строк вкладки «Ждём оплату», окно «Завести поступление» со всеми полями; у Админа, РПО, МПО, Компл. кнопок нет (было: видны, сервер 403), вместо них плашки «Вам открыт только просмотр».</li>
+<li>Строка «Подтвердить поступление» (ФИН, Компл.): пункт «Подтвердить» в меню строки и в карточке, шторка с полями «Номер документа», «Сумма по документу», «Причина расхождения», переключатель следующего, подтверждение перед записью; Админ, РПО, МПО не видят (было: видели); меню строки очереди им не показано, карточку открывает сама строка. Результаты (подтверждено, отсрочка начислений, 207, отказ получателю строки) в состояниях.</li>
+<li>Строка «Завести ожидание» (Админ, ФИН): кнопка над таблицей «Ждём оплату», группа «Без ожидания · 3» с пунктом в меню строки (меню только у Админа и ФИН, заявка открывается ссылкой HB в строке), окно с суммой, событием, сроком и повторным вводом суммы; остальным вместо кнопки надпись «нужна финансовая роль», строка с отказом сервера показана в таблице.</li>
+<li>Строка «Скачать CSV» (Админ, ФИН, Компл.): кнопка в шапке страницы, у остальных скрыта.</li>
+<li>Вид (проход 13.12.2026): сводка очереди стала плитками (ждут, с расхождением, ждут курса, у двух последних кольцо от 4 строк очереди); таблицы вкладки «Ждём оплату» собраны в панели, кнопка «Завести ожидание» переехала в кнопки панели, группа «Без ожидания · 3» стала панелью; плитки сходятся с таблицей очереди.</li>
+<li>Устаревший подзаголовок «подтверждено ли это вторым» заменён текстом про схему «один подтверждающий». Пункты BIT-145: нет отдельных.</li>
+<li>Полная карточка в шторке (14.12.2026): клик по заявке открывает широкую шторку с полной карточкой этой заявки (страница 22 или 23 внутри шторки, без перехода); короткая сводка и ссылка «Полная карточка» убраны, кнопки действий строки остались над карточкой. </li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 5/5, пунктов BIT-145 0/0, самописного: 0, исправлено: тексты плашек «только просмотр» для РПО, МПО и Админа (подтверждает также комплаенс); нужны компоненты: нет; не исправить: нет -->
+</body></html>

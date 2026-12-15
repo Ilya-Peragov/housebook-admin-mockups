@@ -1,0 +1,289 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Агенты · Подборки - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="agenty" data-tab="collections" data-page-roles="admin rpo mpo">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Все клиентские подборки: показано 128 из 131. <hb-info-tip text="Что агенты и локальные партнёры отправили клиентам и открыл ли клиент. Скрыто тестовых: 3."></hb-info-tip></p>
+
+<hb-panel title="Воронка конверсии" tip="От созданной подборки до реакции клиента за выбранный период. Кнопка «Архив» открывает убранные подборки, только admin и rpo.">
+  <button slot="actions" type="button" class="btn" data-open="col-archive-list" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg>Архив</button>
+  <hb-kpi-grid cols="4" label="Воронка конверсии">
+    <hb-kpi label="Создано" value="128" note="100%" data-cnt="coll.state=draft,sent,open,react,pub"></hb-kpi>
+    <hb-kpi label="Отправлено" value="94" note="73% от созданных" ring="73"></hb-kpi>
+    <hb-kpi label="Открыто" value="61" note="65% от отправленных" ring="65"></hb-kpi>
+    <hb-kpi label="С реакциями" value="27" note="44% от открытых" ring="44"></hb-kpi>
+  </hb-kpi-grid>
+  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+</hb-panel>
+
+<hb-list-screen label="Клиентские подборки">
+  <hb-option count="128" selected data-cnt="coll.state=draft,sent,open,react,pub">Все подборки</hb-option>
+
+  <hb-kpi-grid slot="stats" cols="3">
+    <hb-kpi label="Сегодня" value="4" note="создано подборок"></hb-kpi>
+    <hb-kpi label="За неделю" value="19" note="создано подборок"></hb-kpi>
+    <hb-kpi label="За месяц" value="57" note="создано подборок"></hb-kpi>
+  </hb-kpi-grid>
+
+  <hb-list-filter-bar slot="filters" search="Название, клиент или автор" for="col-list" label="Фильтры подборок">
+    <hb-filter label="Статус" all="Все статусы">
+      <hb-option>Черновик</hb-option><hb-option>Отправлена</hb-option><hb-option>Открыта</hb-option><hb-option>С реакциями</hb-option>
+    </hb-filter>
+    <hb-filter label="Автор" all="Все авторы" data-roles="admin">
+      <hb-option>Локальные партнёры</hb-option><hb-option>Агенты</hb-option><hb-option>ИИ-консьерж</hb-option>
+    </hb-filter>
+    <hb-date-range slot="trail" compact preset="last30"></hb-date-range>
+  </hb-list-filter-bar>
+
+  <hb-view key="list" label="Список" icon="list" selected>
+    <hb-col-table id="col-list" label="Клиентские подборки" sortable min-width="1012px">
+      <hb-col key="title" label="Подборка" primary width="minmax(232px, 1.4fr)"></hb-col>
+      <hb-col key="author" label="Автор" width="minmax(170px, 1fr)"></hb-col>
+      <hb-col key="items" label="Объектов" numeric width="96px"></hb-col>
+      <hb-col key="views" label="Просмотры" numeric width="104px"></hb-col>
+      <hb-col key="react" label="Реакции" width="112px"></hb-col>
+      <hb-col key="status" label="Статус" width="136px"></hb-col>
+      <hb-col key="upd" label="Обновлена" width="112px"></hb-col>
+      <hb-row key="c1" open="col-editor" data-ent="coll:c1" data-show-if="$.state!=archived">
+        <hb-cell sort="Дубай для семьи Клиента А."><span class="hbct__l1" data-f="$.title" data-f-as="text">Дубай для семьи Клиента А.</span><span class="hbct__l2">Клиент: <span data-f="$.client" data-f-as="text">Клиент А.</span></span></hb-cell>
+        <hb-cell><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">Prime Realty, партнёр</span></hb-cell>
+        <hb-cell sort="8"><span class="hbct__l1">8</span></hb-cell>
+        <hb-cell sort="41"><span class="hbct__l1">41</span></hb-cell>
+        <hb-cell sort="6"><span class="hbct__l1">6 / 1</span><span class="hbct__l2">за / против</span></hb-cell>
+        <hb-cell><hb-badge tone="ok" data-f="$.state">Опубликована</hb-badge></hb-cell>
+        <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия подборки Дубай для семьи Клиента А." data-roles="admin rpo mpo">
+          <hb-item icon="pencil" open="col-editor" data-roles="admin rpo mpo">Открыть и править</hb-item>
+          <hb-item icon="trash-2" tone="danger" open="col-archive" data-roles="admin rpo">В архив</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row key="c2" open="col-editor" data-ent="coll:c2" data-show-if="$.state!=archived">
+        <hb-cell sort="Таиланд: Пхукет, 3 виллы"><span class="hbct__l1" data-f="$.title" data-f-as="text">Таиланд: Пхукет, 3 виллы</span><span class="hbct__l2">Клиент: <span data-f="$.client" data-f-as="text">Клиент Б.</span></span></hb-cell>
+        <hb-cell><span class="hbct__l1">Марат Алиев</span><span class="hbct__l2">Alma Invest, агент</span></hb-cell>
+        <hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell>
+        <hb-cell sort="23"><span class="hbct__l1">23</span></hb-cell>
+        <hb-cell sort="3"><span class="hbct__l1">3 / 0</span><span class="hbct__l2">за / против</span></hb-cell>
+        <hb-cell><hb-badge tone="ok" data-f="$.state">С реакциями</hb-badge></hb-cell>
+        <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия подборки Таиланд: Пхукет, 3 виллы" data-roles="admin rpo mpo">
+          <hb-item icon="pencil" open="col-editor" data-roles="admin rpo mpo">Открыть и править</hb-item>
+          <hb-item icon="trash-2" tone="danger" open="col-archive" data-roles="admin rpo">В архив</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row key="c3" open="col-editor" data-ent="coll:c3" data-show-if="$.state!=archived">
+        <hb-cell sort="Испания у моря, до 400 тыс. EUR"><span class="hbct__l1" data-f="$.title" data-f-as="text">Испания у моря, до 400 тыс. EUR</span><span class="hbct__l2">Клиент: <span data-f="$.client" data-f-as="text">Клиент В.</span></span></hb-cell>
+        <hb-cell><span class="hbct__l1">Ольга Ким</span><span class="hbct__l2">Kim Estate, ИИ-консьерж</span></hb-cell>
+        <hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell>
+        <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+        <hb-cell sort="0"><span class="hbct__l1">0 / 0</span><span class="hbct__l2">за / против</span></hb-cell>
+        <hb-cell><hb-badge tone="muted" data-f="$.state">Черновик</hb-badge></hb-cell>
+        <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия подборки Испания у моря, до 400 тыс. EUR" data-roles="admin rpo mpo">
+          <hb-item icon="pencil" open="col-editor" data-roles="admin rpo mpo">Открыть и править</hb-item>
+          <hb-item icon="trash-2" tone="danger" open="col-archive" data-roles="admin rpo">В архив</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row key="c4" open="col-editor" data-ent="coll:c4" data-show-if="$.state!=archived">
+        <hb-cell sort="Инвестиции в ОАЭ, доходность"><span class="hbct__l1" data-f="$.title" data-f-as="text">Инвестиции в ОАЭ, доходность</span><span class="hbct__l2">Клиент: <span data-f="$.client" data-f-as="text">Клиент Г.</span></span></hb-cell>
+        <hb-cell><span class="hbct__l1">Денис Орлов</span><span class="hbct__l2">Orlov Estate, агент</span></hb-cell>
+        <hb-cell sort="4"><span class="hbct__l1">4</span></hb-cell>
+        <hb-cell sort="12"><span class="hbct__l1">12</span></hb-cell>
+        <hb-cell sort="2"><span class="hbct__l1">2 / 2</span><span class="hbct__l2">за / против</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-f="$.state">Открыта</hb-badge></hb-cell>
+        <hb-cell sort="2026-12-08"><span class="hbct__l1">08.12.2026</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия подборки Инвестиции в ОАЭ, доходность" data-roles="admin rpo mpo">
+          <hb-item icon="pencil" open="col-editor" data-roles="admin rpo mpo">Открыть и править</hb-item>
+          <hb-item icon="trash-2" tone="danger" open="col-archive" data-roles="admin rpo">В архив</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row key="c5" open="col-editor" data-ent="coll:c5" data-show-if="$.state!=archived">
+        <hb-cell sort="Турция: Анталья, рассрочка"><span class="hbct__l1" data-f="$.title" data-f-as="text">Турция: Анталья, рассрочка</span><span class="hbct__l2">Клиент: <span data-f="$.client" data-f-as="text">Клиент Д.</span></span></hb-cell>
+        <hb-cell><span class="hbct__l1">Анна Петрова</span><span class="hbct__l2">Emirates Homes, партнёр</span></hb-cell>
+        <hb-cell sort="7"><span class="hbct__l1">7</span></hb-cell>
+        <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+        <hb-cell sort="0"><span class="hbct__l1">0 / 0</span><span class="hbct__l2">за / против</span></hb-cell>
+        <hb-cell><hb-badge tone="neutral" data-f="$.state">Отправлена</hb-badge></hb-cell>
+        <hb-cell sort="2026-12-06"><span class="hbct__l1">06.12.2026</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия подборки Турция: Анталья, рассрочка" data-roles="admin rpo mpo">
+          <hb-item icon="pencil" open="col-editor" data-roles="admin rpo mpo">Открыть и править</hb-item>
+          <hb-item icon="trash-2" tone="danger" open="col-archive" data-roles="admin rpo">В архив</hb-item>
+        </hb-menu>
+      </hb-row>
+    </hb-col-table>
+  </hb-view>
+
+  <hb-list-foot slot="foot" from="1" to="5" total="128" page="1" pages="3" page-size="50" data-cnt="coll.state=draft,sent,open,react,pub"></hb-list-foot>
+</hb-list-screen>
+
+<div class="ov-grid">
+<hb-panel title="Топ авторов подборок" tip="Пять авторов с наибольшим числом подборок за период." data-roles="admin">
+  <hb-col-table id="col-authors" label="Топ авторов подборок" sortable min-width="640px">
+    <hb-col key="n" label="Место" width="80px"></hb-col>
+    <hb-col key="a" label="Автор" primary width="minmax(240px, 1.4fr)"></hb-col>
+    <hb-col key="c" label="Создано" numeric width="120px"></hb-col>
+    <hb-col key="o" label="Открытий" numeric width="110px"></hb-col>
+    <hb-col key="r" label="Реакций" numeric width="110px"></hb-col>
+      <hb-row key="a1">
+        <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">Prime Realty, партнёр</span></hb-cell>
+        <hb-cell sort="14"><span class="hbct__l1">14 создано</span></hb-cell>
+        <hb-cell sort="126"><span class="hbct__l1">126</span></hb-cell>
+        <hb-cell sort="19"><span class="hbct__l1">19</span></hb-cell>
+      </hb-row>
+      <hb-row key="a2">
+        <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Марат Алиев</span><span class="hbct__l2">Alma Invest, агент</span></hb-cell>
+        <hb-cell sort="11"><span class="hbct__l1">11 создано</span></hb-cell>
+        <hb-cell sort="88"><span class="hbct__l1">88</span></hb-cell>
+        <hb-cell sort="12"><span class="hbct__l1">12</span></hb-cell>
+      </hb-row>
+      <hb-row key="a3">
+        <hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Ольга Ким</span><span class="hbct__l2">Kim Estate, ИИ-консьерж</span></hb-cell>
+        <hb-cell sort="9"><span class="hbct__l1">9 создано</span></hb-cell>
+        <hb-cell sort="54"><span class="hbct__l1">54</span></hb-cell>
+        <hb-cell sort="8"><span class="hbct__l1">8</span></hb-cell>
+      </hb-row>
+      <hb-row key="a4">
+        <hb-cell sort="4"><span class="hbct__l1">4</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Денис Орлов</span><span class="hbct__l2">Orlov Estate, агент</span></hb-cell>
+        <hb-cell sort="6"><span class="hbct__l1">6 создано</span></hb-cell>
+        <hb-cell sort="37"><span class="hbct__l1">37</span></hb-cell>
+        <hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell>
+      </hb-row>
+      <hb-row key="a5">
+        <hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Анна Петрова</span><span class="hbct__l2">Emirates Homes, партнёр</span></hb-cell>
+        <hb-cell sort="4"><span class="hbct__l1">4 создано</span></hb-cell>
+        <hb-cell sort="21"><span class="hbct__l1">21</span></hb-cell>
+        <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
+      </hb-row>
+  </hb-col-table>
+</hb-panel>
+<hb-panel title="Источники" tip="Только для полного администратора. Подборок за период по тому, кто их создал: локальные партнёры, агенты и ИИ-консьерж; сумма равна 128." data-roles="admin">
+  <hb-share-bar label="Источники подборок" total="128" data-roles="admin">
+    <hb-option value="61" tone="1">Агенты</hb-option>
+    <hb-option value="52" tone="2">Партнёры</hb-option>
+    <hb-option value="15" tone="3">ИИ-консьерж</hb-option>
+  </hb-share-bar>
+</hb-panel>
+</div>
+
+<hb-drawer id="col-editor" title="Редактирование подборки" data-f-title="{$.title}" eyebrow="Подборка клиента" width="760">
+  <hb-card-head data-f-title="$.title" eyebrow="Подборка" title="Дубай для семьи Клиента А.">
+    <hb-badge slot="badges" tone="ok" data-f="$.state">Опубликована</hb-badge>
+    <hb-fact label="Автор"><span data-f="$.author" data-f-as="text">Ирина Соколова, Prime Realty</span> <hb-info-tip text="Владельца сменить нельзя"></hb-info-tip></hb-fact>
+  </hb-card-head>
+
+  <hb-text-field label="Ссылка" value="https://housebook.example.com/c/Xk3p9" data-f="$.link" copy readonly data-roles="admin rpo mpo"></hb-text-field>
+
+  <hb-panel title="Клиент">
+    <div class="stack">
+      <div class="hb-grid hb-grid--2">
+        <hb-text-field id="ce-client" label="Имя клиента" value="Клиент А." data-f="$.client" required data-roles="admin rpo mpo"></hb-text-field>
+        <hb-text-field id="ce-title" label="Название подборки" value="Дубай для семьи Клиента А." data-f="$.title" required data-roles="admin rpo mpo"></hb-text-field>
+        <hb-email-field id="ce-mail" label="Email клиента" value="client-a@example.com" data-f="$.clientEmail" data-roles="admin rpo mpo"></hb-email-field>
+        <hb-phone-field label="Телефон клиента" country="AE" data-roles="admin rpo mpo"></hb-phone-field>
+      </div>
+      <hb-textarea id="ce-msg" label="Личное обращение" rows="4" data-f="$.msg" value="Здравствуйте! Подобрали для вас несколько проектов в Дубае рядом со школами." data-roles="admin rpo mpo"></hb-textarea>
+      <div class="row--gap"><button type="button" class="btn" data-roles="admin rpo mpo" data-act="log:$|coll|sparkles|ai|Текст подборки написан ИИ|Черновик описания добавлен; toast:ИИ написал черновик описания подборки"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Написать с ИИ</button></div>
+      <div class="hb-grid hb-grid--2">
+        <hb-select id="ce-lang" label="Язык" data-f="$.lang" data-roles="admin rpo mpo"><hb-option value="ru" selected>Русский</hb-option><hb-option value="en">English</hb-option><hb-option value="ar">العربية</hb-option></hb-select>
+      <hb-select id="ce-cur" label="Валюта" required data-f="$.cur" data-roles="admin rpo mpo"><hb-option value="USD" selected>USD</hb-option><hb-option value="EUR">EUR</hb-option><hb-option value="THB">THB</hb-option><hb-option value="AED">AED</hb-option><hb-option value="SAR">SAR</hb-option><hb-option value="TRY">TRY</hb-option><hb-option value="GEL">GEL</hb-option><hb-option value="AZN">AZN</hb-option><hb-option value="IDR">IDR</hb-option><hb-option value="CLP">CLP</hb-option><hb-option value="RUB">RUB</hb-option><hb-option value="VND">VND</hb-option></hb-select>
+      </div>
+    </div>
+  </hb-panel>
+
+  <hb-panel title="Объекты">
+    <hb-remote-select label="Добавить проект" source="/api/admin/collections/projects-lookup" placeholder="Найти проект по названию" data-roles="admin rpo mpo">
+      <hb-option meta="ОАЭ, Дубай">Dubai Hills Estate · Park Ridge</hb-option><hb-option meta="ОАЭ, Дубай">Creek Harbour · Palace</hb-option>
+    </hb-remote-select>
+    <hb-sort-list label="Объекты в подборке">
+      <hb-item name="Dubai Hills Estate · Park Ridge" note="ОАЭ, Дубай, от 420 000 USD"><button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo" data-act="log:$|coll|x|in|Объект убран из подборки|Объект больше не в подборке; toast:Объект убран из подборки"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Убрать</button></hb-item>
+      <hb-item name="Creek Harbour · Palace" note="ОАЭ, Дубай, от 510 000 USD"><button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo" data-act="log:$|coll|x|in|Объект убран из подборки|Объект больше не в подборке; toast:Объект убран из подборки"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Убрать</button></hb-item>
+      <hb-item name="Meydan · Sobha One" note="ОАЭ, Дубай, от 380 000 USD"><button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo" data-act="log:$|coll|x|in|Объект убран из подборки|Объект больше не в подборке; toast:Объект убран из подборки"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Убрать</button></hb-item>
+    </hb-sort-list>
+  </hb-panel>
+
+  <hb-panel title="Реакции" tip="Показываются, когда подборка сохранена и в ней есть объекты.">
+    <hb-badge slot="actions" tone="warn">Новое</hb-badge>
+    <hb-col-table id="col-react" label="Реакции клиента" min-width="520px">
+      <hb-col key="o" label="Объект" primary width="minmax(220px, 1.5fr)"></hb-col>
+      <hb-col key="r" label="Реакция" width="140px"></hb-col>
+      <hb-col key="d" label="Когда" width="120px"></hb-col>
+      <hb-row key="x1"><hb-cell><span class="hbct__l1">Dubai Hills Estate · Park Ridge</span></hb-cell><hb-cell><hb-badge tone="ok" icon="thumbs-up">Нравится</hb-badge></hb-cell><hb-cell><span class="hbct__l1">11.12.2026</span></hb-cell></hb-row>
+      <hb-row key="x2"><hb-cell><span class="hbct__l1">Creek Harbour · Palace</span></hb-cell><hb-cell><hb-badge tone="err" icon="thumbs-down">Не нравится</hb-badge></hb-cell><hb-cell><span class="hbct__l1">11.12.2026</span></hb-cell></hb-row>
+      <hb-row key="x3"><hb-cell><span class="hbct__l1">Meydan · Sobha One</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+    </hb-col-table>
+  </hb-panel>
+
+  <button slot="foot" type="button" class="btn" data-roles="admin rpo mpo" data-act="need:#ce-title; $.client=#ce-client; $.title=#ce-title; $.clientEmail=#ce-mail; $.msg=#ce-msg; $.lang=#ce-lang; $.cur=#ce-cur; log:$|coll|save|in|Подборка сохранена|Правки записаны; toast:Подборка сохранена">Сохранить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo mpo" data-act="$.state=pub; log:$|coll|send|in|Подборка опубликована|Клиент видит подборку; toast:Подборка опубликована" data-hide-if="$.state=pub"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button>
+  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: подборка"><hb-item icon="printer" data-roles="admin rpo mpo" data-act="toast:PDF подборки сформирован">PDF</hb-item><hb-item icon="eye-off" data-roles="admin rpo mpo" data-show-if="$.state=pub,react,open,sent" data-act="$.state=draft; log:$|coll|eye-off|bad|Подборка снята с публикации|Подборка вернулась в черновик; toast:Подборка снята с публикации">Снять с публикации</hb-item><hb-item icon="trash-2" tone="danger" open="col-archive" data-roles="admin rpo">В архив</hb-item></hb-menu>
+</hb-drawer>
+
+<hb-drawer id="col-archive-list" title="Архив подборок" eyebrow="Только администратор и РПО" width="760">
+  <hb-col-table id="col-arch" label="Архив подборок" min-width="640px">
+    <hb-col key="t" label="Подборка" primary width="minmax(200px, 1.3fr)"></hb-col>
+    <hb-col key="a" label="Автор" width="minmax(140px, 1fr)"></hb-col>
+    <hb-col key="d" label="В архиве" width="minmax(150px, 1fr)"></hb-col>
+    <hb-col key="r" label="" width="120px"></hb-col>
+      <hb-row key="r1" data-ent="coll:r1" data-show-if="$.state=archived">
+        <hb-cell><span class="hbct__l1">Греция: Афины, золотая виза</span><span class="hbct__l2">Клиент: Клиент Е.</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Ирина Соколова</span></hb-cell>
+        <hb-cell><span class="hbct__l1">с 03.12.2026</span><span class="hbct__l2">убрал: Анна Петрова</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-open="col-restore" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Вернуть</button></hb-cell>
+      </hb-row>
+      <hb-row key="r2" data-ent="coll:r2" data-show-if="$.state=archived">
+        <hb-cell><span class="hbct__l1">Грузия: Батуми, апарт-отели</span><span class="hbct__l2">Клиент: Клиент Ж.</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Марат Алиев</span></hb-cell>
+        <hb-cell><span class="hbct__l1">с 27.11.2026</span><span class="hbct__l2">убрал: Илья Волков</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-open="col-restore" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Вернуть</button></hb-cell>
+      </hb-row>
+        <hb-row key="ar-c1" data-ent="coll:c1" data-live-only data-show-if="$.state=archived"><hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Дубай для семьи Клиента А.</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.author" data-f-as="text">-</span></hb-cell><hb-cell><span class="hbct__l1">Сегодня</span></hb-cell><hb-cell><button type="button" class="btn btn--s" data-open="col-restore" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Вернуть</button></hb-cell></hb-row>
+        <hb-row key="ar-c2" data-ent="coll:c2" data-live-only data-show-if="$.state=archived"><hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Таиланд: Пхукет, 3 виллы</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.author" data-f-as="text">-</span></hb-cell><hb-cell><span class="hbct__l1">Сегодня</span></hb-cell><hb-cell><button type="button" class="btn btn--s" data-open="col-restore" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Вернуть</button></hb-cell></hb-row>
+        <hb-row key="ar-c3" data-ent="coll:c3" data-live-only data-show-if="$.state=archived"><hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Испания у моря, до 400 тыс. EUR</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.author" data-f-as="text">-</span></hb-cell><hb-cell><span class="hbct__l1">Сегодня</span></hb-cell><hb-cell><button type="button" class="btn btn--s" data-open="col-restore" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Вернуть</button></hb-cell></hb-row>
+        <hb-row key="ar-c4" data-ent="coll:c4" data-live-only data-show-if="$.state=archived"><hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Инвестиции в ОАЭ, доходность</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.author" data-f-as="text">-</span></hb-cell><hb-cell><span class="hbct__l1">Сегодня</span></hb-cell><hb-cell><button type="button" class="btn btn--s" data-open="col-restore" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Вернуть</button></hb-cell></hb-row>
+        <hb-row key="ar-c5" data-ent="coll:c5" data-live-only data-show-if="$.state=archived"><hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Турция: Анталья, рассрочка</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.author" data-f-as="text">-</span></hb-cell><hb-cell><span class="hbct__l1">Сегодня</span></hb-cell><hb-cell><button type="button" class="btn btn--s" data-open="col-restore" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Вернуть</button></hb-cell></hb-row>
+  </hb-col-table>
+</hb-drawer>
+
+<hb-confirm id="col-archive" data-act="$.state=archived; log:$|coll|trash-2|bad|Подборка убрана в архив|Строка ушла из списка; toast:Подборка убрана в архив" title="Убрать подборку в архив?" tone="danger" confirm="В архив">Подборка «Дубай для семьи Клиента А.» пропадёт из списка. Вернуть можно из «Архива».</hb-confirm>
+<hb-confirm id="col-restore" data-act="$.state=draft; log:$|coll|history|in|Подборка возвращена из архива|Подборка вернулась черновиком; toast:Подборка возвращена из архива черновиком" title="Вернуть подборку из архива?" confirm="Вернуть">Подборка снова появится в списке; действие попадёт в журнал.</hb-confirm>
+
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-loading shape="table" rows="5"></hb-loading>
+  <hb-empty kind="genuine" icon="folder" title="Подборок пока нет">Подборки появятся, когда агенты и партнёры соберут их для клиентов.</hb-empty>
+  <hb-empty kind="filtered" icon="search-x" title="Ничего не найдено">Смените период, статус или автора.</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Подборки не загружены">Это сбой, а не пустой список.<button slot="action" type="button" class="btn">Обновить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа">Вкладка «Подборки» закрыта для вашей роли.</hb-empty>
+  <hb-notice tone="ok" icon="check" title="Ссылка скопирована">Подборка опубликована, ссылку выдал сервер.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Подборка в архиве">Вернуть можно из «Архива».</hb-notice>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть список, воронку, топ авторов, карточку и реакции клиента: admin, rpo, mpo в data-page-roles. Список, воронка, шапка, плитки периода; «Топ авторов» и плитки по источникам только admin; карточка и реакции в шторке «Редактирование подборки».</li>
+<li>Править подборку и «Сохранить» (в т. ч. текст клиенту через ИИ): поля, «Написать с ИИ», состав объектов и «Сохранить» в шторке, data-roles admin rpo mpo.</li>
+<li>«Опубликовать» (клиентская ссылка): кнопка в подвале шторки, admin rpo mpo; выданная ссылка в поле «Ссылка» шторки с копированием; печатная версия PDF рядом.</li>
+<li>«В архив»: кнопка в шторке и пункт меню строки, подтверждение «Убрать подборку в архив?», data-roles admin rpo (у МПО закрыто, было открыто).</li>
+<li>Вернуть из архива («Архив»): кнопка в шапке панели «Воронка конверсии» и шторка «Архив подборок» с «Вернуть» и подтверждением, admin rpo (у МПО закрыто, было открыто).</li>
+<li>Сохраняется то, что есть сейчас: подпись «Все клиентские подборки: показано N из M» (скрыто тестовых - в подсказке «i»), период с «за всё время», плитки Сегодня, За неделю, За месяц, плитки по источникам, воронка Создано, Отправлено, Открыто, С реакциями, топ авторов, список (название и клиент в колонке «Подборка», автор, объекты, просмотры, реакции за и против, статус, обновлена), постранично по 50.</li>
+<li>Поля редактора: имя клиента, название, email, телефон, личное обращение, язык, валюта (12 валют), выбор проектов с поиском, реакции с бейджем «Новое», ссылка. Владельца сменить нельзя: указано в шапке шторки. Новая подборка: тот же редактор с пустыми полями (адрес /new), отдельной кнопки на списке нет.</li>
+<li>Контакты клиента (email, телефон) видны ролям admin rpo mpo, маркетингу страница закрыта целиком.</li>
+<li>Пустота, фильтры без результата, загрузка, ошибка чтения, нет доступа, ссылка скопирована, подборка в архиве: блок «Состояния макета».</li>
+<li>Пунктов BIT-145 нет.</li>
+<li>НУЖЕН КОМПОНЕНТ: выбор проектов в подборку (ProjectPicker) с поиском и карточками объектов; поставлены hb-remote-select и hb-sort-list.</li>
+<li>НУЖЕН КОМПОНЕНТ: цветной значок реакции (нравится, не нравится) в ячейке; поставлен hb-badge с иконкой.</li>
+  <li>Вид (проход 13.12.2026): плитки периода (создано) и воронки с кольцами; воронка стала панелью над списком с кнопкой «Архив» (admin, rpo) в шапке и меткой свежести; под списком рядом «Топ авторов подборок» (сортируется) и «Источники» (доли 61, 52 и 15 из 128 вместо трёх плиток; плитка «Локальные партнёры» теперь «Партнёры»), обе только админу; в шторке редактирования поля клиента парами (имя и название, почта и телефон, язык и валюта).</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 5/5, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось; нужны компоненты: выбор проектов в подборку с поиском и карточками объектов, цветной значок реакции в ячейке; не исправить: нет -->
+</body></html>

@@ -1,0 +1,335 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Деньги · Выплаты · Споры о доле - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="dengi" data-tab="payouts-disputes" data-page-roles="admin fin rpo compl">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <button type="button" class="btn btn--s" data-roles="admin fin rpo compl" data-act="toast:Очереди споров обновлены"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <button type="button" class="btn btn--s btn--acc" data-live-only data-roles="admin fin compl" data-show-if="sdisp:sd4.exists=0" data-act="sdisp:sd4.exists=1; sdisp:sd4.status=open; log:sdisp:sd4|sdisp|alert-triangle|wa|Спор о доле открыт|Подал Sourcer Марат А., доля 40%, срок 7 дней; toast:Спор о доле открыт: он в очереди, покупки по нему остановлены"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Открыть спор</button>
+</div>
+
+<hb-notice icon="lock" title="Споры о доле решают другие" data-roles="rpo">Категории и споры о комиссии решаете и Вы. <hb-info-tip text="Решение по спору о доле принимают комплаенс, финансист и полный администратор. Ваша роль видит очередь, потому что остановка по спору вынимает строки из выплатной партии."></hb-info-tip></hb-notice>
+
+<hb-kpi-grid cols="4" data-roles="admin fin rpo compl">
+  <hb-kpi label="Споры о доле" value="3" data-cnt="sdisp.status=open" note="ждут разбора" tone="warn"></hb-kpi>
+  <hb-kpi label="Категории" value="2" data-cnt="catq.status=pending" note="ждут решения"></hb-kpi>
+  <hb-kpi label="Споры о комиссии" value="2" data-cnt="csd.status=open" note="от партнёров"></hb-kpi>
+  <hb-kpi label="Разобрано само" value="37" note="платформой, без человека" tip="Каждая претензия проверялась сверкой с записями и подтвердила действующую долю. Здесь только то, что сверкой не закрылось."></hb-kpi>
+</hb-kpi-grid>
+
+<hb-panel title="Споры о доле" tip="Только споры, которые машинная проверка не закрыла. Остановка по спору вынимает строки остатка из выплатной партии, пока спор не разобран." data-roles="admin fin rpo compl">
+<hb-col-table id="sd-queue" label="Очередь споров о доле" sortable min-width="980px" data-roles="admin fin rpo compl">
+  <hb-col key="share" label="Доля" width="150px"></hb-col>
+  <hb-col key="side" label="Подал" width="minmax(150px, 1fr)"></hb-col>
+  <hb-col key="claims" label="Претензий" numeric width="110px"></hb-col>
+  <hb-col key="held" label="Остановлено" numeric width="140px"></hb-col>
+  <hb-col key="opened" label="Подан" width="130px"></hb-col>
+  <hb-col key="due" label="Срок" width="140px"></hb-col>
+  <hb-row key="sd1" open="sd-card-1" data-ent="sdisp:sd1" data-show-if="sdisp:sd1.status=open">
+    <hb-cell sort="4375"><span class="hbct__l1">43,75%</span><span class="hbct__l2">co_8f2a41</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Sourcer</span><span class="hbct__l2">Ирина С.</span></hb-cell>
+    <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
+    <hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell>
+    <hb-cell sort="2026-12-08"><span class="hbct__l1">08.12.2026</span></hb-cell>
+    <hb-cell sort="2026-12-15"><span class="hbct__l1">15.12.2026</span></hb-cell>
+  </hb-row>
+  <hb-row key="sd2" tone="warn" open="sd-card-2" data-ent="sdisp:sd2" data-show-if="sdisp:sd2.status=open">
+    <hb-cell sort="3500"><span class="hbct__l1">35%</span><span class="hbct__l2">co_71c0d9</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Closer</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
+    <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+    <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+    <hb-cell sort="2026-12-04"><span class="hbct__l1">04.12.2026</span></hb-cell>
+    <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">срок сегодня</span></hb-cell>
+  </hb-row>
+  <hb-row key="sd3" open="sd-card-1" data-ent="sdisp:sd3" data-show-if="sdisp:sd3.status=open">
+    <hb-cell sort="5000"><span class="hbct__l1">50%</span><span class="hbct__l2">co_3b9e57</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Сотрудник платформы</span></hb-cell>
+    <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+    <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
+    <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span></hb-cell>
+    <hb-cell sort="2026-12-17"><span class="hbct__l1">17.12.2026</span></hb-cell>
+  </hb-row>
+  <hb-row key="sd4" open="sd-card-1" data-live-only data-ent="sdisp:sd4" data-show-if="sdisp:sd4.status=open">
+    <hb-cell sort="4000"><span class="hbct__l1">40%</span><span class="hbct__l2">co_5d1c88</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Sourcer</span><span class="hbct__l2">Марат А.</span></hb-cell>
+    <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Сегодня</span></hb-cell>
+    <hb-cell><span class="hbct__l1">через 7 дней</span></hb-cell>
+  </hb-row>
+</hb-col-table>
+</hb-panel>
+
+<hb-panel title="Категории заявок" tip="Понижение категории ниже заявленной агентом, внесённое Closer, не действует, пока его не подтвердит платформа. До решения действует категория по фактам агента, а начисление по заявке ждёт." data-roles="admin fin rpo compl">
+<p class="note" data-roles="admin fin rpo compl">Решение за 5 рабочих дней. <hb-info-tip text="Само по сроку ничего не решается, но после него каждый день уходит сигнал, пока решения нет."></hb-info-tip></p>
+<hb-col-table id="cat-queue" label="Очередь категорий заявок" sortable min-width="1040px" data-roles="admin fin rpo compl">
+  <hb-col key="kind" label="Что ждёт" width="minmax(190px, 1.2fr)"></hb-col>
+  <hb-col key="marker" label="Карточка" width="130px"></hb-col>
+  <hb-col key="cat" label="Категория" width="minmax(200px, 1.3fr)"></hb-col>
+  <hb-col key="delta" label="Доля агента" width="170px"></hb-col>
+  <hb-col key="closer" label="Closer" width="minmax(140px, 1fr)"></hb-col>
+  <hb-col key="due" label="Решить до" width="130px"></hb-col>
+  <hb-row key="c1" tone="warn" open="cat-card-1" data-ent="catq:c1" data-show-if="catq:c1.status=pending">
+    <hb-cell><span class="hbct__l1">Понижение</span><span class="hbct__l2">ждёт подтверждения</span></hb-cell>
+    <hb-cell><span class="hbct__l1">HB-30141</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Страна, горячий</span><span class="hbct__l2">понижено до: Страна, тёплый</span></hb-cell>
+    <hb-cell><span class="hbct__l1">45% - 35%</span><span class="hbct__l2">-10 п.п.</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Emirates Homes LLC</span></hb-cell>
+    <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12.2026</span></hb-cell>
+  </hb-row>
+  <hb-row key="c2" open="cat-card-2" data-ent="catq:c2" data-show-if="catq:c2.status=pending">
+    <hb-cell><span class="hbct__l1">Спор агента</span></hb-cell>
+    <hb-cell><span class="hbct__l1">HB-30142</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Проект, горячий</span><span class="hbct__l2">понижено до: Проект, тёплый</span></hb-cell>
+    <hb-cell><span class="hbct__l1">50% - 40%</span><span class="hbct__l2">-10 п.п.</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Siam Estate Co.</span></hb-cell>
+    <hb-cell sort="2026-12-16"><span class="hbct__l1">16.12.2026</span></hb-cell>
+  </hb-row>
+</hb-col-table>
+</hb-panel>
+
+<hb-panel title="Понижения Closer" tip="Ежемесячный отчёт: сколько решений по категории принял каждый Closer и сколько из них понижений. Подтверждено, отклонено, не решено: решения платформы; отменено: спором агента." data-roles="admin fin rpo compl">
+  <hb-select label="Месяц" size="t" data-roles="admin fin rpo compl">
+    <hb-option value="2026-12" selected>Декабрь 2026</hb-option><hb-option value="2026-11">Ноябрь 2026</hb-option><hb-option value="2026-10">Октябрь 2026</hb-option>
+  </hb-select>
+  <hb-col-table id="lowering-report" label="Доля понижений по ролям Closer" sortable min-width="960px">
+    <hb-col key="closer" label="Closer" primary width="minmax(170px, 1.2fr)"></hb-col>
+    <hb-col key="actions" label="Решений" numeric width="110px"></hb-col>
+    <hb-col key="lowered" label="Понижений" numeric width="120px"></hb-col>
+    <hb-col key="share" label="Доля" numeric width="100px"></hb-col>
+    <hb-col key="approved" label="Подтверждено" numeric width="140px"></hb-col>
+    <hb-col key="rejected" label="Отклонено" numeric width="120px"></hb-col>
+    <hb-col key="lapsed" label="Не решено" numeric width="120px"></hb-col>
+    <hb-col key="cancelled" label="Отменено" numeric width="110px"></hb-col>
+    <hb-col key="open" label="Ждут" numeric width="100px"></hb-col>
+    <hb-row key="r1"><hb-cell><span class="hbct__l1">Emirates Homes LLC</span></hb-cell><hb-cell sort="18"><span class="hbct__l1">18</span></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell><hb-cell sort="33"><span class="hbct__l1">33%</span></hb-cell><hb-cell sort="3"><span class="hbct__l1" data-cnt="catq.outcome=approve & catq.closer=emirates">3</span></hb-cell><hb-cell sort="1"><span class="hbct__l1" data-cnt="catq.outcome=reject & catq.closer=emirates">1</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell sort="1"><span class="hbct__l1" data-cnt="catq.status=pending & catq.closer=emirates">1</span></hb-cell></hb-row>
+    <hb-row key="r2"><hb-cell><span class="hbct__l1">Siam Estate Co.</span></hb-cell><hb-cell sort="11"><span class="hbct__l1">11</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell sort="18"><span class="hbct__l1">18%</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+    <hb-row key="r3"><hb-cell><span class="hbct__l1">Costa Sol Partners</span></hb-cell><hb-cell sort="7"><span class="hbct__l1">7</span></hb-cell><hb-cell sort="4"><span class="hbct__l1">4</span></hb-cell><hb-cell sort="57"><span class="hbct__l1">57%</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<hb-panel title="Споры о комиссии" tip="Споры партнёров о категории и доле комиссии: причина, чего просит партнёр, вложение." data-roles="admin fin rpo compl">
+<hb-col-table id="csd-queue" label="Споры партнёров о комиссии" sortable min-width="940px" data-roles="admin fin rpo compl">
+  <hb-col key="marker" label="Карточка" width="150px"></hb-col>
+  <hb-col key="partner" label="Партнёр" width="minmax(160px, 1.2fr)"></hb-col>
+  <hb-col key="reason" label="Причина" width="minmax(160px, 1fr)"></hb-col>
+  <hb-col key="ask" label="Просит" width="minmax(170px, 1fr)"></hb-col>
+  <hb-col key="opened" label="Подан" width="120px"></hb-col>
+  <hb-col key="file" label="Вложение" width="120px"></hb-col>
+  <hb-row key="d1" open="csd-card-1" data-ent="csd:d1" data-show-if="csd:d1.status=open">
+    <hb-cell><span class="hbct__l1">HB-30141</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Emirates Homes LLC</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Теплота клиента</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Проект, горячий</span><span class="hbct__l2">доля агента 45%</span></hb-cell>
+    <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12.2026</span></hb-cell>
+    <hb-cell><hb-badge tone="neutral">есть файл</hb-badge></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по спору HB-30141">
+      <hb-item icon="download" data-act="toast:Вложение к спору HB-30141 скачано">Скачать вложение</hb-item>
+    </hb-menu>
+  </hb-row>
+  <hb-row key="d2" open="csd-card-1" data-ent="csd:d2" data-show-if="csd:d2.status=open">
+    <hb-cell><span class="hbct__l1">HB-30142</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Siam Estate Co.</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Не мой клиент</span></hb-cell>
+    <hb-cell><span class="hbct__l1">-</span></hb-cell>
+    <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span></hb-cell>
+    <hb-cell><span class="hbct__l1">-</span></hb-cell>
+  </hb-row>
+</hb-col-table>
+</hb-panel>
+
+<hb-panel title="Закрытые споры о доле" data-live-only tip="Решённые споры. Открыть снова можно, пока покупки не ушли в партию.">
+  <hb-col-table id="sd-closed" label="Закрытые споры о доле" min-width="760px">
+    <hb-col key="share" label="Доля" primary width="170px"></hb-col>
+    <hb-col key="side" label="Подал" width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="out" label="Исход" width="200px"></hb-col>
+    <hb-col key="act" label="Действие" width="160px"></hb-col>
+    <hb-row key="sd1" data-ent="sdisp:sd1" data-show-if="sdisp:sd1.status=closed">
+      <hb-cell><span class="hbct__l1">43,75%</span><span class="hbct__l2" data-f="$.card" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.side" data-f-as="text">Sourcer, Ирина С.</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.outcome">закрыт</hb-badge></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-roles="admin fin compl" data-act="$.status=open; $.held=1; log:$|sdisp|refresh|wa|Спор открыт заново|Спор вернулся в очередь; toast:Спор открыт заново: он снова в очереди">Открыть снова</button></hb-cell>
+    </hb-row>
+    <hb-row key="sd2" data-ent="sdisp:sd2" data-show-if="sdisp:sd2.status=closed">
+      <hb-cell><span class="hbct__l1">35%</span><span class="hbct__l2" data-f="$.card" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.side" data-f-as="text">Closer, Emirates Homes LLC</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.outcome">закрыт</hb-badge></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-roles="admin fin compl" data-act="$.status=open; $.held=1; log:$|sdisp|refresh|wa|Спор открыт заново|Спор вернулся в очередь; toast:Спор открыт заново: он снова в очереди">Открыть снова</button></hb-cell>
+    </hb-row>
+    <hb-row key="sd3" data-ent="sdisp:sd3" data-show-if="sdisp:sd3.status=closed">
+      <hb-cell><span class="hbct__l1">50%</span><span class="hbct__l2" data-f="$.card" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.side" data-f-as="text">Сотрудник платформы</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.outcome">закрыт</hb-badge></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-roles="admin fin compl" data-act="$.status=open; $.held=1; log:$|sdisp|refresh|wa|Спор открыт заново|Спор вернулся в очередь; toast:Спор открыт заново: он снова в очереди">Открыть снова</button></hb-cell>
+    </hb-row>
+    <hb-row key="sd4" data-ent="sdisp:sd4" data-show-if="sdisp:sd4.status=closed">
+      <hb-cell><span class="hbct__l1">40%</span><span class="hbct__l2" data-f="$.card" data-f-as="text">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.side" data-f-as="text">Sourcer, Марат А.</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.outcome">закрыт</hb-badge></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-roles="admin fin compl" data-act="$.status=open; $.held=1; log:$|sdisp|refresh|wa|Спор открыт заново|Спор вернулся в очередь; toast:Спор открыт заново: он снова в очереди">Открыть снова</button></hb-cell>
+    </hb-row>
+  </hb-col-table>
+  <hb-notice tone="neutral" icon="info" title="Закрытых споров нет" data-show-if="sdisp:sd1.status!=closed; sdisp:sd2.status!=closed; sdisp:sd3.status!=closed; sdisp:sd4.status!=closed">Решение записывается в шторке спора кнопкой «Записать решение».</hb-notice>
+</hb-panel>
+
+<p class="note" data-roles="admin fin rpo compl">Рядом: <a href="54-dengi-payouts-batches.html">выплатные партии</a>.</p>
+
+<hb-drawer id="sd-card-1" title="Оспаривается доля 43,75%" eyebrow="Спор о доле · co_8f2a41" width="640" data-f-title="Оспаривается доля {$.share}" data-f-sub="Спор о доле · {$.card}">
+  <hb-kv two-cols>
+    <hb-fact label="Карточка клиента"><span data-f="$.card" data-f-as="text">co_8f2a41</span></hb-fact>
+    <hb-fact label="Подал"><span data-f="$.side" data-f-as="text">Sourcer, Ирина С.</span></hb-fact>
+    <hb-fact label="Подан"><span data-f="$.filed" data-f-as="text">08.12.2026, 14:05</span></hb-fact>
+    <hb-fact label="Срок разбора"><span data-f="$.due" data-f-as="text">15.12.2026</span></hb-fact>
+    <hb-fact label="Остановлено покупок"><span data-f="$.held" data-f-as="text">3</span></hb-fact>
+  </hb-kv>
+  <hb-sec-head title="Претензии" tip="Что оспаривается и на что ссылается подавший."></hb-sec-head>
+  <hb-panel title="Строка доказательства не должна была влиять на долю" data-show-if="$.card=co_8f2a41">
+    <p class="note">ev_20418_03</p>
+    <p class="note">«Клиент сказал, что решение примет сам, без брокера»</p>
+    <p class="note">Подавший считает верной долю 37,5%</p>
+    <p class="note">Платформа проверила: проверить машиной было нечем: решает человек</p>
+  </hb-panel>
+  <hb-panel title="Цитаты, на которой построена строка, в исходном разговоре нет" data-show-if="$.card=co_8f2a41">
+    <p class="note">ev_20418_07</p>
+    <p class="note">Платформа проверила: ссылаться не на что: такой строки в расчёте нет</p>
+  </hb-panel>
+  <hb-panel title="Претензия" data-live-only data-show-if="$.card!=co_8f2a41">
+    <p class="note" data-f="$.claimTitle">-</p>
+    <p class="note" data-f="$.claimNote">-</p>
+  </hb-panel>
+  <hb-notice tone="ok" icon="circle-check" title="Решение записано" hidden data-roles="admin fin compl">Остановка по спору снимается.</hb-notice>
+  <hb-notice tone="ok" icon="circle-check" title="Решение записано" data-live-only data-show-if="$.status=closed">Исход: <span data-f="$.outcome" data-f-as="label">-</span>. Остановка по спору снята.</hb-notice>
+  <hb-sec-head title="Решение" data-roles="admin fin compl"></hb-sec-head>
+  <div class="stack" data-roles="admin fin compl" data-show-if="$.status=open">
+    <div class="hb-grid hb-grid--2">
+      <hb-select id="sd1-out" label="Исход разбора" required>
+        <hb-option value="rejected" selected>отказано</hb-option><hb-option value="upheld">в пользу подавшего</hb-option>
+      </hb-select>
+      <hb-text-field id="sd1-share" label="Итоговая доля" unit="б. п." placeholder="4375" hint="Пусто: доля не меняется."></hb-text-field>
+    </div>
+    <hb-textarea id="sd1-why" label="Основание решения" required hint="Без него решение нечитаемо."></hb-textarea>
+    <hb-panel title="Обоснование смены шага" tip="Спрашивается только когда доля действительно меняется.">
+      <hb-chips label="Виды источника" multiple>
+        <hb-option>Запись разговора</hb-option><hb-option>Сообщение в мессенджере</hb-option><hb-option>Решение сотрудника</hb-option>
+      </hb-chips>
+      <div class="hb-grid hb-grid--2">
+        <hb-text-field label="Второй участник" placeholder="идентификатор" hint="Подтверждает смену шага."></hb-text-field>
+        <hb-text-field label="Его роль" placeholder="кто он в решении" hint="Пишется в журнал."></hb-text-field>
+      </div>
+    </hb-panel>
+  </div>
+  <hb-notice icon="lock" title="Решение не Ваше" data-roles="rpo">Решают комплаенс, финансист и полный администратор.</hb-notice>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin fin compl" data-show-if="$.status=open" data-act="need:#sd1-why; $.outcome=#sd1-out; $.status=closed; $.held=0; log:$|sdisp|check|in|Решение по спору записано|Исход: {$.outcome}. {#sd1-why}; toast:Решение записано: спор закрыт, остановка покупок снята"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Записать решение</button>
+</hb-drawer>
+
+<hb-drawer id="sd-card-2" title="Оспаривается доля 35%" eyebrow="Спор о доле · co_71c0d9" width="640" data-f-title="Оспаривается доля {$.share}" data-f-sub="Спор о доле · {$.card}">
+  <hb-kv two-cols>
+    <hb-fact label="Карточка клиента"><span data-f="$.card" data-f-as="text">co_71c0d9</span></hb-fact>
+    <hb-fact label="Подал"><span data-f="$.side" data-f-as="text">Closer, Emirates Homes LLC</span></hb-fact>
+    <hb-fact label="Подан"><span data-f="$.filed" data-f-as="text">04.12.2026, 09:40</span></hb-fact>
+    <hb-fact label="Срок разбора"><span data-f="$.due" data-f-as="text">12.12.2026</span></hb-fact>
+    <hb-fact label="Остановлено покупок"><span data-f="$.held" data-f-as="text">1</span></hb-fact>
+  </hb-kv>
+  <hb-panel title="Доля посчитана не по той ступени">
+    <p class="note">Подавший считает верной долю 40%</p>
+    <p class="note">Платформа проверила: подтверждена ошибка платформы</p>
+  </hb-panel>
+  <hb-notice icon="lock" title="Решение не Ваше" data-roles="rpo">Решают комплаенс, финансист и полный администратор.</hb-notice>
+  <hb-notice tone="ok" icon="circle-check" title="Решение записано" data-live-only data-show-if="$.status=closed">Исход: <span data-f="$.outcome" data-f-as="label">-</span>. Остановка по спору снята.</hb-notice>
+  <div class="stack" data-roles="admin fin compl" data-show-if="$.status=open">
+    <hb-select id="sd2-out" label="Исход разбора" required><hb-option value="rejected">отказано</hb-option><hb-option value="upheld" selected>в пользу подавшего</hb-option></hb-select>
+    <hb-text-field id="sd2-share" label="Итоговая доля" unit="б. п." value="4000"></hb-text-field>
+    <hb-textarea id="sd2-why" label="Основание решения" required></hb-textarea>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin fin compl" data-show-if="$.status=open" data-act="need:#sd2-why; $.outcome=#sd2-out; $.status=closed; $.held=0; log:$|sdisp|check|in|Решение по спору записано|Исход: {$.outcome}. {#sd2-why}; toast:Решение записано: спор закрыт, остановка покупок снята">Записать решение</button>
+</hb-drawer>
+
+<hb-drawer id="cat-card-1" title="Понижение: HB-30141" eyebrow="Категория заявки" width="640">
+  <hb-kv two-cols>
+    <hb-fact label="По фактам">Страна, горячий: агент 45%, Closer 35%, платформа 20%</hb-fact>
+    <hb-fact label="Closer предлагает">Страна, тёплый: агент 35%, Closer 40%, платформа 25%</hb-fact>
+    <hb-fact label="Closer">Emirates Homes LLC</hb-fact>
+    <hb-fact label="Слово Closer">09.12.2026, 16:12</hb-fact>
+    <hb-fact label="Решить до">14.12.2026</hb-fact>
+    <hb-fact label="Факты агента">бюджет назван, срок покупки до 3 месяцев, просмотр назначен</hb-fact>
+  </hb-kv>
+  <hb-sec-head title="Причина Closer"></hb-sec-head>
+  <p class="note">Клиент отложил просмотр и не отвечает на сообщения вторую неделю.</p>
+  <hb-sec-head title="Решение" data-roles="admin fin rpo compl"></hb-sec-head>
+  <div class="stack" data-roles="admin fin rpo compl">
+    <hb-select id="cc1-out" label="Решение" required>
+      <hb-option value="approve" selected>Подтвердить понижение</hb-option><hb-option value="reject">Отклонить понижение</hb-option>
+    </hb-select>
+    <hb-textarea id="cc1-why" label="Причина решения" required hint="Пишется в журнал категории."></hb-textarea>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin fin rpo compl" data-act="need:#cc1-why; $.outcome=#cc1-out; $.status=closed; log:$|catq|check|in|Решение по категории записано|{#cc1-why}; log:app:HB-30141|category|users|in|Категория заявки пересмотрена|Решение записано (раздел «Выплаты», споры); toast:Решение по категории HB-30141 записано; close">Записать решение</button>
+</hb-drawer>
+
+<hb-drawer id="cat-card-2" title="Спор агента: HB-30142" eyebrow="Категория заявки" width="640">
+  <hb-kv two-cols>
+    <hb-fact label="По фактам">Проект, горячий: агент 50%, Closer 30%, платформа 20%</hb-fact>
+    <hb-fact label="Действует">Проект, тёплый: агент 40%, Closer 35%, платформа 25%</hb-fact>
+    <hb-fact label="Closer">Siam Estate Co.</hb-fact>
+    <hb-fact label="Слово Closer">02.12.2026, 11:30</hb-fact>
+    <hb-fact label="Решить до">16.12.2026</hb-fact>
+  </hb-kv>
+  <hb-sec-head title="Причина Closer"></hb-sec-head>
+  <p class="note">Бюджет клиента ниже заявленного агентом.</p>
+  <hb-sec-head title="Спор агента (10.12.2026, 09:15)"></hb-sec-head>
+  <p class="note">Агент причину не написал.</p>
+  <div class="stack" data-roles="admin fin rpo compl">
+    <hb-select id="cc2-out" label="Решение" required>
+      <hb-option value="uphold" selected>Оставить понижение</hb-option><hb-option value="restore">Вернуть категорию</hb-option>
+    </hb-select>
+    <hb-textarea id="cc2-why" label="Причина решения" required></hb-textarea>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin fin rpo compl" data-act="need:#cc2-why; $.outcome=#cc2-out; $.status=closed; log:$|catq|check|in|Решение по категории записано|{#cc2-why}; log:app:HB-30142|category|users|in|Категория заявки пересмотрена|Решение записано (раздел «Выплаты», споры); toast:Решение по категории HB-30142 записано; close">Записать решение</button>
+</hb-drawer>
+
+<hb-drawer id="csd-card-1" title="Спор о комиссии: HB-30141" eyebrow="Спор партнёра" width="640" data-f-title="Спор о комиссии: {$.cardApp}" data-f-sub="Спор партнёра, {$.partner}">
+  <hb-kv two-cols>
+    <hb-fact label="Партнёр"><span data-f="$.partner" data-f-as="text">Emirates Homes LLC</span></hb-fact>
+    <hb-fact label="Причина"><span data-f="$.reason" data-f-as="text">Теплота клиента</span></hb-fact>
+    <hb-fact label="Партнёр просит"><span data-f="$.ask" data-f-as="text">Проект, горячий: агент 45%</span></hb-fact>
+    <hb-fact label="Карточка клиента"><a href="25-zayavki-card-client.html" data-f="$.cardApp" data-f-as="text">HB-30141</a></hb-fact>
+  </hb-kv>
+  <hb-sec-head title="Описание"></hb-sec-head>
+  <p class="note" data-f="$.desc">Клиент подтвердил покупку и внёс бронь, категория должна быть горячей.</p>
+  <button type="button" class="btn btn--s" data-roles="admin fin rpo compl" data-act="toast:Вложение к спору скачано"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать вложение</button>
+  <div class="stack" data-roles="admin fin rpo compl">
+    <hb-select id="cd1-out" label="Решение" required>
+      <hb-option value="accept" selected>Принять: категория меняется</hb-option><hb-option value="reject">Отклонить: категория остаётся</hb-option>
+    </hb-select>
+    <hb-textarea id="cd1-why" label="Комментарий партнёру" required hint="Партнёр увидит его в ответе."></hb-textarea>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin fin rpo compl" data-act="need:#cd1-why; $.outcome=#cd1-out; $.status=closed; log:$|csd|check|in|Спор о комиссии решён|{$.outcome}. Комментарий партнёру: {#cd1-why}; toast:Решение по спору записано, партнёр увидит комментарий">Записать решение</button>
+</hb-drawer>
+
+<hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
+<div data-mock-only class="hb-grid hb-grid--2">
+  <hb-empty icon="circle-check" title="Разбирать нечего">Все споры платформа закрыла сама.</hb-empty>
+  <hb-empty icon="inbox" title="Решений никто не ждёт" compact>За месяц Closer слова по категориям не говорил.</hb-empty>
+  <hb-empty kind="error" title="Не удалось прочитать споры" compact>Данные не изменены.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа">Споры о доле видят администратор, финансист, комплаенс и руководитель партнёрского отдела.</hb-empty>
+</div>
+<hb-loading data-mock-only shape="list" rows="4"></hb-loading>
+
+<section class="mock-notes">
+  <h2>Что на макете</h2>
+  <ul>
+    <li>Смотреть очередь споров, категории заявок, споры о комиссии, отчёт по понижениям: admin, fin, rpo, compl (страница открыта им; МПО и остальным закрыта). Таблица очереди споров о доле, таблица категорий, отчёт с выбором месяца, таблица споров о комиссии, число закрытых машиной.</li>
+    <li>«Записать решение» по спору о доле: форма в шторке спора (исход, итоговая доля, основание, обоснование смены шага) только у admin, fin, compl; у РПО вместо формы плашка «Решение не Ваше».</li>
+    <li>Решение по категории заявки и по спору о комиссии (с вложением): формы в шторках и кнопка «Скачать вложение» у admin, fin, rpo, compl (РПО: в таблице было смотр., сервер да, по плану решает).</li>
+    <li>Справочник: очередь раскрывается карточкой (карточка клиента, дата подачи, остановлено покупок, претензии с цитатами, заявленной долей и вердиктом машины), срок разбора, 5 рабочих дней на категорию, обновление, ссылка на партии, три пустых и ошибочных состояния.</li>
+    <li>Состояния: нет споров, нет решений, ошибка чтения с «Повторить», нет доступа, загрузка. Пунктов BIT-145 нет.</li>
+    <li>Карточка клиента Утв. и остальным закрыта; контакты клиента на странице не показываются.</li>
+    <li>Вид (проход 13.12.2026): плашка «Платформа разобрала сама: 37 споров» стала плиткой «Разобрано само» (пояснение в «i»), рядом плитки с числом споров о доле, категорий и споров о комиссии (сходятся с таблицами); три очереди собраны в панели с подсказками вместо заголовка секции.</li>
+    <li>НУЖЕН КОМПОНЕНТ: выбор месяца (в текущей админке AdminKitMonth), поставлен hb-select с месяцами.</li>
+  </ul>
+</section>
+
+</div></main></div>
+<!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: подписи-абзацы p/b в карточках заменены на hb-sec-head; нужны компоненты: выбор месяца (AdminKitMonth в текущей админке, на макете hb-select) ; не исправить: нет -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script></body></html>

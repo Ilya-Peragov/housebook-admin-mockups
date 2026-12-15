@@ -1,0 +1,608 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маркетинг · Публикации - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="marketing" data-tab="publish" data-page-roles="admin rm mar smm">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Выпуск утверждённых материалов в соцсети через Publora. <hb-info-tip text="Что ждёт выхода, что отправляется, что вышло. Пока что-то отправляется, экран сам перечитывает списки раз в 5 секунд."></hb-info-tip></p>
+
+<hb-kpi-grid cols="3" data-roles="admin rm mar smm">
+  <hb-kpi label="Ждут выхода" value="3" note="утверждены, не вышли" data-mock-only></hb-kpi>
+  <hb-kpi label="Ждут выхода" value="2" note="утверждены, не вышли" data-live-only data-cnt="mat.stage=publication & mat.archived=0 & mat.pub=-"></hb-kpi>
+  <hb-kpi label="Отправляются" value="4" tone="warn" note="1 завис дольше 60 секунд" data-cnt="mat.pub=planned,sending,stuck,passed" data-show-if="mat:pub-s3.pub=stuck"></hb-kpi>
+  <hb-kpi label="Отправляются" value="4" tone="warn" note="идут без зависаний" data-cnt="mat.pub=planned,sending,stuck,passed" data-live-only data-show-if="mat:pub-s3.pub!=stuck"></hb-kpi>
+  <hb-kpi label="Вышло" value="50" note="последние выходы" data-cnt="mat.pub=done"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-tabs label="Что показать">
+  <hb-tab panel="pub-wait" count="3" selected data-mock-only>Ждут выхода</hb-tab>
+  <hb-tab id="pub-wait-live-t" panel="pub-wait" count="2" selected data-live-only data-cnt="mat.stage=publication & mat.archived=0 & mat.pub=-">Ждут выхода</hb-tab>
+  <hb-tab panel="pub-send" count="4" data-cnt="mat.pub=planned,sending,stuck,passed">Отправляются</hb-tab>
+  <hb-tab panel="pub-done" count="50" data-cnt="mat.pub=done">Вышло</hb-tab>
+</hb-tabs>
+
+<div id="pub-wait">
+  <hb-panel title="Ждут выхода" tip="До 200 утверждённых материалов на стадии «Публикация», архивные не показываются.">
+  <hb-col-table id="wait-list" label="Материалы, которые ждут выхода" min-width="720px">
+    <hb-col key="title" label="Материал" primary width="minmax(260px, 1.6fr)"></hb-col>
+    <hb-col key="go" label="" width="200px"></hb-col>
+    <hb-row key="w1" data-mock-only>
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Dubai Hills Estate: пост о запуске</a><span class="hbct__l2">Пост, Версия 3, Слайдов: 0</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-post" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="w2" data-mock-only>
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Рассрочка в ОАЭ: карусель</a><span class="hbct__l2">Карусель, Версия 2, Слайдов: 12</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-warn" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="w3" data-mock-only>
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Пхукет для инвестора: сторис</a><span class="hbct__l2">Сторис, Версия 1, Слайдов: 5</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" disabled data-tip="Сторис публикуется вручную: скачайте слайды на вкладке «Готовый материал» и отметьте выход" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="w4" data-mock-only>
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Коста-дель-Соль: статья для блога</a><span class="hbct__l2">Статья, Версия 4, Слайдов: 0</span></hb-cell>
+      <hb-cell><span class="hbct__l2">Вручную</span><hb-info-tip text="Выход статьи отмечается вручную в карточке материала."></hb-info-tip></hb-cell>
+    </hb-row>
+    <hb-row key="wl-dubai-first-purchase" data-ent="mat:dubai-first-purchase" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Дубай: 5 причин для первой покупки</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Карусель</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-phuket-rent-tax" data-ent="mat:phuket-rent-tax" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Пхукет: налоги на аренду</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Статья</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><span class="hbct__l2">Вручную</span><hb-info-tip text="Выход статьи отмечается вручную в карточке материала."></hb-info-tip></hb-cell>
+    </hb-row>
+    <hb-row key="wl-video-dubai-hills" data-ent="mat:video-dubai-hills" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Ролик: Dubai Hills Estate</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Видео</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-stories-aed-rate" data-ent="mat:stories-aed-rate" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Сторис: курс дирхама</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Сторис</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" disabled data-tip="Сторис публикуется вручную: скачайте слайды и отметьте выход в карточке материала" data-roles="admin rm smm" data-act="toast:Сторис публикуется вручную: отметьте выход в карточке материала"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-letter-month-agents" data-ent="mat:letter-month-agents" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Письмо: итоги месяца для агентов</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Письмо</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-idea-villas-sea" data-ent="mat:idea-villas-sea" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Идея: подборка вилл у моря</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Пост</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-dubai-hills-launch-post" data-ent="mat:dubai-hills-launch-post" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Dubai Hills Estate: пост о запуске</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Пост</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-installment-uae-carousel" data-ent="mat:installment-uae-carousel" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Рассрочка в ОАЭ: карусель</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Карусель</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-phuket-investor-stories" data-ent="mat:phuket-investor-stories" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Пхукет для инвестора: сторис</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Сторис</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" disabled data-tip="Сторис публикуется вручную: скачайте слайды и отметьте выход в карточке материала" data-roles="admin rm smm" data-act="toast:Сторис публикуется вручную: отметьте выход в карточке материала"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-costa-del-sol-article" data-ent="mat:costa-del-sol-article" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Коста-дель-Соль: статья</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Статья</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><span class="hbct__l2">Вручную</span><hb-info-tip text="Выход статьи отмечается вручную в карточке материала."></hb-info-tip></hb-cell>
+    </hb-row>
+    <hb-row key="wl-antalya-video" data-ent="mat:antalya-video" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Анталья: видео по проекту</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Видео</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-dubai-buy-before-year-end" data-ent="mat:dubai-buy-before-year-end" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Дубай: что купить до конца года</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Пост</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-thailand-nonresident-tax" data-ent="mat:thailand-nonresident-tax" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Таиланд: налоги для нерезидента</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Статья</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><span class="hbct__l2">Вручную</span><hb-info-tip text="Выход статьи отмечается вручную в карточке материала."></hb-info-tip></hb-cell>
+    </hb-row>
+    <hb-row key="wl-marbella-three-villas" data-ent="mat:marbella-three-villas" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Марбелья: три виллы у моря</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Карусель</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-cyprus-residency" data-ent="mat:cyprus-residency" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Кипр: ВНЖ через покупку</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Сторис</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" disabled data-tip="Сторис публикуется вручную: скачайте слайды и отметьте выход в карточке материала" data-roles="admin rm smm" data-act="toast:Сторис публикуется вручную: отметьте выход в карточке материала"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-phuket-kata-video" data-ent="mat:phuket-kata-video" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Пхукет: обзор района Ката</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Видео</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-antalya-market-numbers" data-ent="mat:antalya-market-numbers" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Анталья: рынок в цифрах</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Пост</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-idea-dubai-rent" data-ent="mat:idea-dubai-rent" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Идея: рынок аренды в Дубае</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Пост</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-plan-turkey-citizenship" data-ent="mat:plan-turkey-citizenship" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Турция: гражданство через недвижимость</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Статья</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><span class="hbct__l2">Вручную</span><hb-info-tip text="Выход статьи отмечается вручную в карточке материала."></hb-info-tip></hb-cell>
+    </hb-row>
+    <hb-row key="wl-plan-spain-golden-visa" data-ent="mat:plan-spain-golden-visa" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Испания: золотая виза сегодня</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Пост</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-plan-cyprus-taxes" data-ent="mat:plan-cyprus-taxes" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Кипр: налоги владельца</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Статья</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><span class="hbct__l2">Вручную</span><hb-info-tip text="Выход статьи отмечается вручную в карточке материала."></hb-info-tip></hb-cell>
+    </hb-row>
+    <hb-row key="wl-plan-agents-webinar" data-ent="mat:plan-agents-webinar" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Вебинар для агентов: итоги года</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Презентация</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+    <hb-row key="wl-translate-thai-guide" data-ent="mat:translate-thai-guide" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Гид по Пхукету, перевод на английский</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Статья</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><span class="hbct__l2">Вручную</span><hb-info-tip text="Выход статьи отмечается вручную в карточке материала."></hb-info-tip></hb-cell>
+    </hb-row>
+    <hb-row key="wl-approval-yearend-offer" data-ent="mat:approval-yearend-offer" data-live-only data-show-if="$.stage=publication; $.pub=-; $.archived=0">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">Итоги года: что купили клиенты</a><span class="hbct__l2"><span data-f="$.kind" data-f-as="text">Пост</span>, версия <span data-f="$.version" data-f-as="text">1</span></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="release-live" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button></hb-cell>
+    </hb-row>
+  </hb-col-table>
+  </hb-panel>
+</div>
+
+<div id="pub-send" hidden>
+  <hb-panel title="Отправляются" tip="До 200 незавершённых задач. В очереди, в работе, на паузе. Кнопки «Перенести» и «Отменить» только у публикации, которая ещё не передана сервису и не на паузе; «Перенести» только у запланированной на будущее.">
+  <hb-col-table id="send-list" label="Задачи публикации, которые не завершены" sortable min-width="900px">
+    <hb-col key="title" label="Материал" primary width="minmax(260px, 1.5fr)"></hb-col>
+    <hb-col key="step" label="Шаг" width="170px"></hb-col>
+    <hb-col key="n" label="Ход" width="90px"></hb-col>
+    <hb-col key="go" label="" width="300px"></hb-col>
+    <hb-row key="s1" data-ent="mat:pub-s1" data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1">Dubai Hills Estate: пост о запуске</span><span class="hbct__l2">Telegram, русский, выход 14.12.2026 в 10:00</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.pub" tone="muted" icon="clock">Запланировано</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span><hb-progress value="0" label="Ход отправки: 0 из 1"></hb-progress></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="resched" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Перенести</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="s2" data-ent="mat:pub-s2" data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1">Рассрочка в ОАЭ: карусель</span><span class="hbct__l2">Instagram, английский</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.pub" tone="muted" icon="send">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">4 из 7</span><hb-progress value="57" label="Ход отправки: 4 из 7"></hb-progress></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="s3" tone="warn" data-ent="mat:pub-s3" data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1">Анталья: пост о районе</span><span class="hbct__l2">Telegram, русский, сейчас</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.pub" tone="warn" icon="alert-triangle">Завис</hb-badge><span class="hbct__l2">дольше 60 секунд</span></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span><hb-progress value="0" label="Ход отправки: 0 из 1"></hb-progress></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, она в списке «Вышло»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="s4" data-ent="mat:pub-s4" data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1">Пхукет: пост про виллы</span><span class="hbct__l2">Facebook, английский</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.pub" tone="info" icon="send">Передано сервису</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">1 из 1</span><hb-progress value="100" label="Ход отправки: 1 из 1"></hb-progress></hb-cell>
+      <hb-cell><span class="hbct__l2">Уже у сервиса</span><hb-info-tip text="Отменить нельзя: пост уже передан сервису."></hb-info-tip></hb-cell>
+    </hb-row>
+    <hb-row key="sl-dubai-first-purchase" data-ent="mat:dubai-first-purchase" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Дубай: 5 причин для первой покупки</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-phuket-rent-tax" data-ent="mat:phuket-rent-tax" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Пхукет: налоги на аренду</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-video-dubai-hills" data-ent="mat:video-dubai-hills" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Ролик: Dubai Hills Estate</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-stories-aed-rate" data-ent="mat:stories-aed-rate" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Сторис: курс дирхама</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-letter-month-agents" data-ent="mat:letter-month-agents" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Письмо: итоги месяца для агентов</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-idea-villas-sea" data-ent="mat:idea-villas-sea" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Идея: подборка вилл у моря</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-dubai-hills-launch-post" data-ent="mat:dubai-hills-launch-post" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Dubai Hills Estate: пост о запуске</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-installment-uae-carousel" data-ent="mat:installment-uae-carousel" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Рассрочка в ОАЭ: карусель</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-phuket-investor-stories" data-ent="mat:phuket-investor-stories" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Пхукет для инвестора: сторис</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-costa-del-sol-article" data-ent="mat:costa-del-sol-article" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Коста-дель-Соль: статья</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-antalya-video" data-ent="mat:antalya-video" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Анталья: видео по проекту</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-dubai-buy-before-year-end" data-ent="mat:dubai-buy-before-year-end" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Дубай: что купить до конца года</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-thailand-nonresident-tax" data-ent="mat:thailand-nonresident-tax" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Таиланд: налоги для нерезидента</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-marbella-three-villas" data-ent="mat:marbella-three-villas" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Марбелья: три виллы у моря</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-cyprus-residency" data-ent="mat:cyprus-residency" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Кипр: ВНЖ через покупку</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-phuket-kata-video" data-ent="mat:phuket-kata-video" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Пхукет: обзор района Ката</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-antalya-market-numbers" data-ent="mat:antalya-market-numbers" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Анталья: рынок в цифрах</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-idea-dubai-rent" data-ent="mat:idea-dubai-rent" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Идея: рынок аренды в Дубае</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-plan-turkey-citizenship" data-ent="mat:plan-turkey-citizenship" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Турция: гражданство через недвижимость</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-plan-spain-golden-visa" data-ent="mat:plan-spain-golden-visa" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Испания: золотая виза сегодня</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-plan-cyprus-taxes" data-ent="mat:plan-cyprus-taxes" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Кипр: налоги владельца</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-plan-agents-webinar" data-ent="mat:plan-agents-webinar" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Вебинар для агентов: итоги года</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-translate-thai-guide" data-ent="mat:translate-thai-guide" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Гид по Пхукету, перевод на английский</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+    <hb-row key="sl-approval-yearend-offer" data-ent="mat:approval-yearend-offer" data-live-only data-show-if="$.pub=planned,sending,stuck,passed">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Итоги года: что купили клиенты</span><span class="hbct__l2">через сервис, по выбранным аккаунтам</span></hb-cell>
+      <hb-cell><hb-badge tone="info" icon="send" data-f="$.pub">Отправляем слайды</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">0 из 1</span></hb-cell>
+      <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.stage=result; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, материал на стадии «Результат»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm" data-show-if="$.pub!=passed"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+    </hb-row>
+  </hb-col-table>
+  </hb-panel>
+</div>
+
+<div id="pub-done" hidden>
+  <hb-panel title="Последние выходы" tip="Последние 50 выходов, без архивных.">
+  <hb-col-table id="done-list" label="Последние выходы" sortable min-width="900px">
+    <hb-col key="title" label="Материал" primary width="minmax(260px, 1.5fr)"></hb-col>
+    <hb-col key="where" label="Площадка" width="minmax(220px, 1.2fr)"></hb-col>
+    <hb-col key="how" label="Способ" width="140px"></hb-col>
+    <hb-col key="at" label="Вышло" width="150px"></hb-col>
+    <hb-row key="d1">
+      <hb-cell><span class="hbct__l1">Laguna Residence: пост о старте продаж</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><a class="hbct__l2" href="#">t.me/housebook_ru/412</a></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-12T09:40"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">09:40</span></hb-cell>
+    </hb-row>
+    <hb-row key="d2">
+      <hb-cell><span class="hbct__l1">Рассрочка в Дубае: карусель</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Instagram, английский</span><a class="hbct__l2" href="#">instagram.com/p/C0000000000</a></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-11T18:05"><span class="hbct__l1">11.12.2026</span><span class="hbct__l2">18:05</span></hb-cell>
+    </hb-row>
+    <hb-row key="d3">
+      <hb-cell><span class="hbct__l1">Пхукет для инвестора: сторис</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Instagram, русский</span><a class="hbct__l2" href="#">instagram.com/stories/housebook/000</a></hb-cell>
+      <hb-cell><hb-badge tone="ok">Вручную</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-10T12:20"><span class="hbct__l1">10.12.2026</span><span class="hbct__l2">12:20</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-dubai-first-purchase" data-ent="mat:dubai-first-purchase" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Дубай: 5 причин для первой покупки</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-phuket-rent-tax" data-ent="mat:phuket-rent-tax" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Пхукет: налоги на аренду</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-video-dubai-hills" data-ent="mat:video-dubai-hills" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Ролик: Dubai Hills Estate</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-stories-aed-rate" data-ent="mat:stories-aed-rate" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Сторис: курс дирхама</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-letter-month-agents" data-ent="mat:letter-month-agents" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Письмо: итоги месяца для агентов</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-idea-villas-sea" data-ent="mat:idea-villas-sea" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Идея: подборка вилл у моря</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-dubai-hills-launch-post" data-ent="mat:dubai-hills-launch-post" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Dubai Hills Estate: пост о запуске</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-installment-uae-carousel" data-ent="mat:installment-uae-carousel" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Рассрочка в ОАЭ: карусель</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-phuket-investor-stories" data-ent="mat:phuket-investor-stories" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Пхукет для инвестора: сторис</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-costa-del-sol-article" data-ent="mat:costa-del-sol-article" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Коста-дель-Соль: статья</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-antalya-video" data-ent="mat:antalya-video" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Анталья: видео по проекту</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-dubai-buy-before-year-end" data-ent="mat:dubai-buy-before-year-end" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Дубай: что купить до конца года</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-thailand-nonresident-tax" data-ent="mat:thailand-nonresident-tax" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Таиланд: налоги для нерезидента</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-marbella-three-villas" data-ent="mat:marbella-three-villas" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Марбелья: три виллы у моря</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-cyprus-residency" data-ent="mat:cyprus-residency" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Кипр: ВНЖ через покупку</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-phuket-kata-video" data-ent="mat:phuket-kata-video" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Пхукет: обзор района Ката</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-antalya-market-numbers" data-ent="mat:antalya-market-numbers" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Анталья: рынок в цифрах</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-idea-dubai-rent" data-ent="mat:idea-dubai-rent" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Идея: рынок аренды в Дубае</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-plan-turkey-citizenship" data-ent="mat:plan-turkey-citizenship" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Турция: гражданство через недвижимость</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-plan-spain-golden-visa" data-ent="mat:plan-spain-golden-visa" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Испания: золотая виза сегодня</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-plan-cyprus-taxes" data-ent="mat:plan-cyprus-taxes" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Кипр: налоги владельца</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-plan-agents-webinar" data-ent="mat:plan-agents-webinar" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Вебинар для агентов: итоги года</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-translate-thai-guide" data-ent="mat:translate-thai-guide" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Гид по Пхукету, перевод на английский</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-approval-yearend-offer" data-ent="mat:approval-yearend-offer" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Итоги года: что купили клиенты</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-pub-s1" data-ent="mat:pub-s1" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Dubai Hills Estate: пост о запуске</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-pub-s2" data-ent="mat:pub-s2" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Рассрочка в ОАЭ: карусель</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-pub-s3" data-ent="mat:pub-s3" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Анталья: пост о районе</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+    <hb-row key="dl-pub-s4" data-ent="mat:pub-s4" data-live-only data-show-if="$.pub=done">
+      <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Пхукет: пост про виллы</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Telegram, русский</span><span class="hbct__l2">ссылка на пост появится после сверки</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Через сервис</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14T12:00"><span class="hbct__l1">Сегодня</span></hb-cell>
+    </hb-row>
+  </hb-col-table>
+  </hb-panel>
+</div>
+
+<hb-modal data-mock-only id="release-post" title="Опубликовать: Dubai Hills Estate: пост о запуске" size="m" stack data-roles="admin rm smm">
+  <hb-chips label="Русская версия" multiple>
+    <hb-option selected>Telegram, Housebook</hb-option>
+    <hb-option disabled>Instagram, housebook.global</hb-option>
+    <hb-option>Facebook, Housebook</hb-option>
+  </hb-chips>
+  <p class="note">Instagram нет в плане материала. <hb-info-tip text="Показаны включённые аккаунты Publora без пометки «переподключить»."></hb-info-tip></p>
+  <hb-chips label="Английская версия" multiple>
+    <hb-option>Telegram, Housebook Global</hb-option>
+    <hb-option disabled>X, housebook_global</hb-option>
+  </hb-chips>
+  <p class="note">X: подпись длиннее 280 знаков.</p>
+  <hb-radio-group label="Когда" row>
+    <hb-option selected>Сейчас</hb-option>
+    <hb-option>Дата и время</hb-option>
+  </hb-radio-group>
+  <hb-when label="Выход" min="2026-12-12" time="10:00" hint="До 60 суток, по часам компьютера"></hb-when>
+  <p class="note">«Сейчас»: выход через две минуты. <hb-info-tip text="Точность около пяти минут. После передачи сервису публикацию в кабинете отменить нельзя; запланированную до срока можно отменить или перенести."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Опубликовать</button>
+</hb-modal>
+
+<hb-modal data-mock-only id="release-warn" title="Опубликовать: Рассрочка в ОАЭ: карусель" size="m" stack data-roles="admin rm smm">
+  <hb-notice tone="warn" icon="alert-triangle" title="Пост уйдёт текстом без вложений">Файлы вне комплекта слайдов (2) сервис не отправит.</hb-notice>
+  <hb-notice tone="warn" icon="alert-triangle" title="Уже вышло в Telegram, русский: 11.12.2026">Опубликовать ещё раз?</hb-notice>
+  <hb-notice tone="err" icon="alert-triangle" title="Карусель без комплекта слайдов">Опубликуйте вручную и отметьте выход в карточке.</hb-notice>
+  <hb-chips label="Русская версия" multiple>
+    <hb-option selected>Telegram, Housebook</hb-option>
+    <hb-option disabled>Instagram, housebook.global</hb-option>
+  </hb-chips>
+  <p class="note">Instagram: не больше 10 слайдов, у материала 12.</p>
+  <hb-radio-group label="Когда" row>
+    <hb-option>Сейчас</hb-option>
+    <hb-option selected>Дата и время</hb-option>
+  </hb-radio-group>
+  <hb-when label="Выход" value="2026-12-15" min="2026-12-12" time="10:00"></hb-when>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Опубликовать</button>
+</hb-modal>
+
+<hb-modal id="release-live" title="Опубликовать материал" size="m" stack data-roles="admin rm smm" data-live-only data-act="need:#rl-acc; $.pub=sending; $.whenKind=now; $.changed=Сегодня; log:$|publish|send|in|Публикация поставлена в очередь|Через сервис: {#rl-acc}; toast:Публикация поставлена в очередь, она в «Отправляются»">
+  <p class="note"><b data-f="$.title" data-f-as="text">Материал</b></p>
+  <hb-multi-select id="rl-acc" label="Аккаунты" placeholder="Хотя бы один"><hb-option>Telegram, Housebook</hb-option><hb-option disabled note="подключение не отвечает">Instagram, housebook.global</hb-option><hb-option>Facebook, Housebook</hb-option></hb-multi-select>
+  <hb-radio-group label="Когда" row data-act-change="$.whenKind=@value"><hb-option value="now" selected>Сейчас</hb-option><hb-option value="later">Дата и время</hb-option></hb-radio-group>
+  <hb-when label="Выход" min="2026-12-12" time="10:00" hint="До 60 суток, по часам компьютера" data-show-if="$.whenKind=later"></hb-when>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Опубликовать</button>
+</hb-modal>
+
+<hb-modal id="resched" title="Перенести публикацию" data-f-title="Перенести публикацию: {$.title}" size="xs" stack data-roles="admin rm smm" data-act="$.pub=planned; log:$|publish|calendar|sys|Публикация перенесена|Новый срок записан в задачу; toast:Публикация перенесена">
+  <hb-when label="Выход" value="2026-12-14" min="2026-12-12" required time="10:00"></hb-when>
+  <p class="note">Аккаунт и язык остаются, срок до 60 суток.</p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Перенести</button>
+</hb-modal>
+
+<hb-confirm id="cancel-confirm" title="Отменить публикацию?" data-f-title="Отменить публикацию: {$.title}?" confirm="Отменить публикацию" data-roles="admin rm smm" data-act="$.pub=-; log:$|publish|x|bad|Публикация отменена|Материал вернулся в «Ждут выхода»; toast:Публикация отменена, материал снова ждёт выхода">Пост не уйдёт, материал останется в «Ждут выхода».</hb-confirm>
+
+<h2 data-mock-only>Состояния макета</h2>
+<hb-empty icon="inbox" title="Нечего публиковать" compact data-mock-only>Утвердите материал в «Контенте».</hb-empty>
+<hb-empty icon="inbox" title="Сейчас ничего не отправляется" compact data-mock-only></hb-empty>
+<hb-empty icon="inbox" title="Выходов пока нет" compact data-mock-only></hb-empty>
+<hb-loading shape="table" rows="3" data-mock-only></hb-loading>
+<hb-empty kind="error" title="Не удалось загрузить" compact data-mock-only>Сервер не ответил.<button slot="action" type="button" class="btn btn--s">Обновить</button></hb-empty>
+<hb-notice tone="err" icon="alert-triangle" title="Отменить нельзя" data-roles="admin rm smm" data-mock-only>Публикация уже у сервиса (ALREADY_SENT).</hb-notice>
+<hb-notice tone="warn" icon="alert-triangle" title="Не удалось перенести" data-roles="admin rm smm" data-mock-only>Время вне 60 суток или публикация уже идёт.</hb-notice>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть «Ждут выхода», «Отправляются», «Вышло» (admin rm mar smm): три вкладки-списка под одним переключателем «Что показать» с числами; у МАР кнопок действий нет.</li>
+<li>«Опубликовать» (аккаунты, язык, «Сейчас» или дата): кнопка в строке «Ждут выхода» (admin rm smm), окно «Опубликовать» с чипами аккаунтов по языкам, причинами погашенных аккаунтов, выбором «Сейчас» / «Дата и время»; второе окно с предупреждениями «Пост уйдёт текстом без вложений», «Уже вышло в Telegram, русский: ...» («Опубликовать ещё раз?»), «Карусель без комплекта слайдов»; у сторис кнопка серая с подсказкой, у статьи кнопки нет.</li>
+<li>«Отменить» и «Перенести»: кнопки в строках «Отправляются» (admin rm smm), подтверждение «Отменить публикацию?», окно «Перенести публикацию»; у переданной сервису кнопок нет; отказы «Отменить нельзя» (ALREADY_SENT) и «Не удалось перенести» показаны плашками в состояниях.</li>
+<li>«Проверить» у зависшей публикации: кнопка в строке с плашкой «Завис» и пометкой «дольше 60 секунд» (admin rm smm); экран сам подталкивает раз в 15 секунд.</li>
+<li>Расхождение «Повторить»: на экране кнопки «Повторить» нет; по плану дверь для МАР закрывается на сервере, как у «Отменить».</li>
+<li>Состояния: три пустых списка, загрузка, ошибка загрузки.</li>
+<li>Пунктов BIT-145 нет.</li>
+<li>Главная кнопка одна на экран: в строках «Опубликовать» вторичная; в окне «Опубликовать: Рассрочка» одна главная «Опубликовать», в том числе при плашках-предупреждениях.</li>
+<li>Выбор даты в окнах «Опубликовать» и «Перенести публикацию» - hb-when (HbWhenPicker): дата и время в одном ряду, строка итога.</li>
+<li>Ход отправки в строках «Отправляются» - текст «N из M» и hb-progress под ним.</li>
+<li>Вид (проход 13.12.2026): над вкладками три плитки (ждут выхода, отправляются с пометкой о зависшей, вышло); таблицы вкладок стали панелями, сноски под таблицами ушли в «i» панелей; у «Отправляются» и «Вышло» включена сортировка. Ход отправки hb-progress не менялся.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (расхождений не найдено) ; нужны компоненты: HbDateTimePick (дата и время вместе); полоса хода отправки слайдов ; не исправить: нет -->
+</body></html>

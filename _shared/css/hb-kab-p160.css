@@ -1,0 +1,30 @@
+/* П160 «Подборки»: строка списка (два действия, один бейдж, подстрока), поле обращения мастера без уголка, нижняя панель мастера на телефоне (Б1-46, Б1-47, Б1-48, Б1-50, Б1-53, Б1-54). */
+/* Строка: имя, состояние клиента, два действия. Специфичность выше правил `.kab--agent .plist > .pcard` (v2b) и контейнерных столбцов, без их правки. */
+:where(.hb) .plist > li.pcard.pcard--p160 { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; grid-template-areas: "who see acts"; gap: 8px 24px; align-items: center; }
+:where(.hb) .plist > li.pcard.pcard--p160 > .pcard__who { grid-area: who; }
+:where(.hb) .plist > li.pcard.pcard--p160 > .pcard__see { grid-area: see; display: grid; }
+:where(.hb) .plist > li.pcard.pcard--p160 > .pcard__acts { grid-area: acts; justify-self: end; }
+/* Бейдж, точка новизны и число объектов в одну строку (Б1-54). */
+:where(.hb) .pcard__who .pcard__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--hb-fs-small); line-height: var(--hb-lh-small); }
+:where(.hb) .pcard__who .pcard__pin { flex: none; }
+/* Телефон и узкий каркас (П176, D7: карточка 245-281 вместо 150): имя, клиент и подстрока фактов на всю ширину, ниже в одной строке «открыта ...» слева и действия справа. Столбец имени больше не сжат кнопкой «Поделиться». */
+@media (max-width: 1099px) {
+  :where(.hb) .plist > li.pcard.pcard--p160 { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who who" "see acts"; gap: 4px 12px; align-items: center; }
+  :where(.hb) .plist > li.pcard.pcard--p160 > .pcard__see > p { margin: 0; }
+  /* П181, D7: 176 -> около 150 на 390. Плотнее внутри карточки (отступы 12, строки имени и клиента ближе), данные и действия те же. Выбранная карточка: рамка 2 px, отступ меньше на 1. */
+  :where(.hb) .plist > li.pcard.pcard--p160 { padding: 12px 16px; gap: 0 12px; }
+  :where(.hb) .plist > li.pcard.pcard--p160.is-sel { padding: 12px 16px; }
+  /* Агент: рамки у выбранной строки нет (v2b: border 0 + полоса), отступы как у обычной; боковые отступы агента сохранены (16/20, на узком контейнере 12/16). */
+  :where(.hb) .kab--agent .plist > li.pcard.pcard--p160, :where(.hb) .kab--agent .plist > li.pcard.pcard--p160.is-sel { padding: 12px 20px 12px 16px; }
+  @container kab (max-width: 899px) {
+    :where(.hb) .kab--agent .plist > li.pcard.pcard--p160, :where(.hb) .kab--agent .plist > li.pcard.pcard--p160.is-sel { padding: 12px 16px 12px 12px; }
+  }
+  :where(.hb) .plist > li.pcard.pcard--p160 > .pcard__who { gap: 4px; }
+  :where(.hb) .plist > li.pcard.pcard--p160 > .pcard__who p { line-height: var(--hb-lh-small); }
+}
+/* Поле личного обращения мастера: высота по тексту, без браузерного уголка (Б1-53). */
+:where(.hb) .textarea.cwz__msg { resize: none; field-sizing: content; }
+/* Нижняя панель мастера на телефоне: «Черновик» рядом с «Далее» (Б1-50). */
+:where(.hb) .pbar__row { display: flex; align-items: center; gap: 8px; width: 100%; }
+:where(.hb) .pbar__row > .btn--acc { flex: 1 1 auto; min-width: 0; }
+:where(.hb) .pbar__row > .btn:not(.btn--acc) { flex: none; }

@@ -1,0 +1,166 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обзор · Отчёты · Номера - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="obzor" data-tab="otchety-nums" data-page-roles="admin fin rpo mpo rk mk rm mar mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-select aria-label="Период" placeholder="Месяц" data-act-change="ovp:nums.period=@value; log:page:obzor-nums|filter|filter|sys|Период отчёта|{@value}; toast:Период: {@value}. Данные отчёта в демо не меняются">
+    <hb-option>Неделя</hb-option><hb-option selected>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option>Свои даты</hb-option>
+  </hb-select>
+  <hb-date-range label="Период" preset="last30" compact data-act-change="log:page:obzor-nums|filter|filter|sys|Даты отчёта изменены|Свои даты периода; toast:Даты периода изменены. Данные отчёта в демо не меняются"></hb-date-range>
+  <hb-info-tip text="Репутация всех исходящих номеров аккаунта Twilio за выбранный период. Номера на этой странице не меняются и не отключаются: экран только показывает репутацию."></hb-info-tip>
+</div>
+
+<hb-notice tone="err" title="Есть номера под риском блокировки" data-roles="admin fin rpo mpo rk mk rm mar mi">Снизьте обзвон с номера «Таиланд, линия 1». <hb-info-tip text="Операторы начинают помечать его как «Spam Likely»."></hb-info-tip></hb-notice>
+<hb-notice tone="warn" title="Нет отчётов Insights" data-roles="admin fin rpo mpo rk mk rm mar mi">Оценка есть не у всех номеров. <hb-info-tip text="Включите Advanced Features (Voice Insights) в консоли Twilio, чтобы видеть репутацию номеров."></hb-info-tip></hb-notice>
+
+<hb-kpi-grid cols="4" data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-kpi label="Звонков" value="1 283" note="6 номеров за период" tip="Сумма звонков всех исходящих номеров, включая номер без отчёта Insights."></hb-kpi>
+  <hb-kpi label="Отвечают" value="46%" note="среднее по звонкам" ring="46" tip="Доля завершённых звонков по пяти номерам с отчётом Insights, взвешенная по числу звонков."></hb-kpi>
+  <hb-kpi label="Короткие" value="17%" tone="warn" note="короче 10 секунд" ring="17" tip="Доля звонков короче 10 секунд по пяти номерам с отчётом, взвешенная по числу звонков. Порог осторожности 15%, красная зона больше 30%."></hb-kpi>
+  <hb-kpi label="Блокировки" value="6" tone="err" note="у 1 номера из 6" tip="Блокировки оператора за период. Больше нуля у номера - красная зона."></hb-kpi>
+</hb-kpi-grid>
+
+<hb-panel data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-sec-head title="Сравнение номеров" tip="Каждая полоса - один показатель по всем номерам, порядок номеров везде одинаковый. У номера «Резервный» отчёта Insights ещё нет, он есть только в «Звонках»."></hb-sec-head>
+  <div class="ov-grid ov-grid--even">
+    <div class="stack">
+      <h3 class="h5">Отвечают <hb-info-tip text="Доля завершённых звонков. Меньше 15% при объёме от 20 звонков - красная зона."></hb-info-tip></h3>
+      <hb-bar-list label="Отвечают, доля звонков" max="100">
+        <hb-option value="62%">Основной</hb-option>
+        <hb-option value="54%">ОАЭ, линия 1</hb-option>
+        <hb-option value="38%">ОАЭ, линия 2</hb-option>
+        <hb-option value="12%" tone="err">Таиланд, линия 1</hb-option>
+        <hb-option value="47%">Испания, линия 1</hb-option>
+      </hb-bar-list>
+    </div>
+    <div class="stack">
+      <h3 class="h5">Звонков</h3>
+      <hb-bar-list label="Звонков за период">
+        <hb-option value="412">Основной</hb-option>
+        <hb-option value="287">ОАЭ, линия 1</hb-option>
+        <hb-option value="196">ОАЭ, линия 2</hb-option>
+        <hb-option value="231">Таиланд, линия 1</hb-option>
+        <hb-option value="154">Испания, линия 1</hb-option>
+        <hb-option value="3">Резервный</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+  <div class="ov-grid ov-grid--even">
+    <div class="stack">
+      <h3 class="h5">Короткие звонки <hb-info-tip text="Звонки короче 10 секунд: 15-30% осторожно, больше 30% красная зона."></hb-info-tip></h3>
+      <hb-bar-list label="Короткие звонки, доля" max="100">
+        <hb-option value="8%">Основной</hb-option>
+        <hb-option value="12%">ОАЭ, линия 1</hb-option>
+        <hb-option value="22%" tone="warn">ОАЭ, линия 2</hb-option>
+        <hb-option value="37%" tone="err">Таиланд, линия 1</hb-option>
+        <hb-option value="17%" tone="warn">Испания, линия 1</hb-option>
+      </hb-bar-list>
+    </div>
+    <div class="stack">
+      <h3 class="h5">Долгие звонки <hb-info-tip text="Доля звонков длиннее минуты: признак настоящих разговоров. Чем больше, тем лучше."></hb-info-tip></h3>
+      <hb-bar-list label="Долгие звонки, доля" max="100">
+        <hb-option value="41%">Основной</hb-option>
+        <hb-option value="33%">ОАЭ, линия 1</hb-option>
+        <hb-option value="19%">ОАЭ, линия 2</hb-option>
+        <hb-option value="9%">Таиланд, линия 1</hb-option>
+        <hb-option value="28%">Испания, линия 1</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+  <div class="ov-grid ov-grid--even">
+    <div class="stack">
+      <h3 class="h5">Похожи на робота <hb-info-tip text="Звонки, которые оператор считает автоматическими: больше 3% осторожно."></hb-info-tip></h3>
+      <hb-bar-list label="Похожи на робота, доля">
+        <hb-option value="1%">Основной</hb-option>
+        <hb-option value="2%">ОАЭ, линия 1</hb-option>
+        <hb-option value="5%" tone="warn">ОАЭ, линия 2</hb-option>
+        <hb-option value="11%" tone="warn">Таиланд, линия 1</hb-option>
+        <hb-option value="1%">Испания, линия 1</hb-option>
+      </hb-bar-list>
+    </div>
+    <div class="stack">
+      <h3 class="h5">Блокировки <hb-info-tip text="Блокировки оператора: больше нуля - красная зона."></hb-info-tip></h3>
+      <hb-bar-list label="Блокировки оператора">
+        <hb-option value="0">Основной</hb-option>
+        <hb-option value="0">ОАЭ, линия 1</hb-option>
+        <hb-option value="0">ОАЭ, линия 2</hb-option>
+        <hb-option value="6" tone="err">Таиланд, линия 1</hb-option>
+        <hb-option value="0">Испания, линия 1</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
+
+<hb-panel data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-sec-head title="Состояние номеров" tip="Состояние считается по порогам показателей. У номера без отчёта Insights состояния нет."></hb-sec-head>
+  <div class="ov-grid ov-grid--even">
+    <div class="stack">
+      <h3 class="h5">Состояние</h3>
+      <hb-share-bar label="Состояние номеров" total="6">
+        <hb-option value="2" tone="ok">Норма</hb-option>
+        <hb-option value="2" tone="warn">Осторожно</hb-option>
+        <hb-option value="1" tone="err">Риск блокировки</hb-option>
+        <hb-option value="1" tone="muted">Нет отчёта</hb-option>
+      </hb-share-bar>
+    </div>
+    <div class="stack">
+      <h3 class="h5">STIR/SHAKEN <hb-info-tip text="Подтверждение номера оператором. Всё, кроме A / Full, - осторожно."></hb-info-tip></h3>
+      <hb-share-bar label="STIR/SHAKEN по номерам" total="6">
+        <hb-option value="3" tone="ok">A / Full</hb-option>
+        <hb-option value="1" tone="warn">B / Partial</hb-option>
+        <hb-option value="1" tone="err">C / None</hb-option>
+        <hb-option value="1" tone="muted">Нет отчёта</hb-option>
+      </hb-share-bar>
+    </div>
+  </div>
+  <hb-col-table id="nums-tbl" label="Номера и причины" sortable min-width="600px">
+      <hb-col key="n" label="Номер" primary width="minmax(180px, 1.2fr)"></hb-col>
+      <hb-col key="st" label="Состояние" width="170px"></hb-col>
+      <hb-col key="why" label="Причины" nosort width="minmax(220px, 1.6fr)"></hb-col>
+      <hb-row key="th1" tone="err"><hb-cell><span class="hbct__l1">Таиланд, линия 1</span><span class="hbct__l2">+66 2 000 01 04</span></hb-cell><hb-cell sort="3"><hb-badge tone="refused">Риск блокировки</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких больше 30%</span><span class="hbct__l2">Есть блокировки оператора · Отвечают меньше 15%</span></hb-cell></hb-row>
+      <hb-row key="ae2" tone="warn"><hb-cell><span class="hbct__l1">ОАЭ, линия 2</span><span class="hbct__l2">+971 4 000 01 03</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 22% при пороге 15%</span><span class="hbct__l2">Похожих на робота 5% при пороге 3% · STIR/SHAKEN не A / Full</span></hb-cell></hb-row>
+      <hb-row key="es1" tone="warn"><hb-cell><span class="hbct__l1">Испания, линия 1</span><span class="hbct__l2">+34 900 000 105</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 17% при пороге 15%</span></hb-cell></hb-row>
+      <hb-row key="main"><hb-cell><span class="hbct__l1">Основной исходящий</span><span class="hbct__l2">+1 555 010 01 01</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
+      <hb-row key="ae1"><hb-cell><span class="hbct__l1">ОАЭ, линия 1</span><span class="hbct__l2">+971 4 000 01 02</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
+      <hb-row key="res"><hb-cell><span class="hbct__l1">Резервный (новый)</span><span class="hbct__l2">+90 212 000 01 06</span></hb-cell><hb-cell sort="0"><span class="hbct__l2">нет отчёта</span></hb-cell><hb-cell><span class="hbct__l1">Отчёта Insights ещё нет</span><span class="hbct__l2">Звонков 3</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<div data-live-only>
+<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
+  <hb-day-timeline label="Журнал действий" data-events="page:obzor-nums"></hb-day-timeline>
+</hb-panel>
+</div>
+
+<h2 class="h4" data-mock-only>Состояния макета</h2>
+<div class="stack" data-mock-only>
+  <hb-loading shape="tiles"></hb-loading>
+  <hb-empty kind="genuine" icon="inbox" title="Номеров нет">Номера появятся здесь из консоли Twilio.</hb-empty>
+  <hb-notice tone="warn" title="Телефония недоступна">Настроить её может администратор платформы.</hb-notice>
+  <hb-notice tone="err" title="Отчёт не загрузился">Сетевая ошибка, обновите страницу.</hb-notice>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа к отчётам">Закрыто для SMM, Компл. и Утв.</hb-empty>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка «Смотреть карточки номеров, менять период (номера не меняются и не отключаются)»: период одной строкой, как на Сводке (список «Месяц» и даты), плитки, «Сравнение номеров» полосами, «Состояние номеров» таблицей с долями. Кнопок изменения и отключения номеров нет. Страница открыта Админ, ФИН, РПО, МПО, РК, МК, РМ, МАР, МИ; SMM и Компл./Утв. закрыто (состояние «Нет доступа»).</li>
+<li>Служебная роль Фин. приравнена к ФИН (код fin): видит страницу.</li>
+<li>Плитки: «Звонков» (сумма по всем 6 номерам = 1 283), кольца «Отвечают» 46% и «Короткие» 17% (среднее по 5 номерам с отчётом, вес по звонкам), «Блокировки» 6.</li>
+<li>«Сравнение номеров»: шесть полос вместо шести карточек фактов - отвечают, звонков, короткие (&lt;10 с), долгие (&gt;60 с), похожи на робота, блокировки; порядок номеров во всех полосах одинаковый; пороги каждого показателя (прежний блок «Показатели») - в «i» у заголовка полосы. Номер без отчёта есть только в «Звонках»: метрики без числа скрываются.</li>
+<li>«Состояние номеров»: сверху доли состояний и STIR/SHAKEN (по 6 номеров), под ними таблица на всю ширину (номер, телефон, бейдж Норма / Осторожно / Риск блокировки, текстовые причины по порогам; у номера без отчёта Insights бейджа нет). Таблица оставлена: причины текстом и сортировка по состоянию.</li>
+<li>Плашки: красная «Есть номера под риском блокировки», жёлтая «Нет отчётов Insights», жёлтая «Телефония недоступна»; пустота «Номеров нет»; загрузка; ошибка сети; нет доступа.</li>
+<li>Период по умолчанию на макете - последние 30 дней («Месяц»), как считает сервер (в текущей админке подпись «Сегодня», цифры за 30 дней - расхождение не переносится).</li>
+<li>Телефоны клиентов на странице не показываются, только номера компании.</li>
+<li>Пунктов BIT-145 у вкладки нет: выполнено по таблице прав и справочнику текущей админки.</li>
+<li>Компоненты: hb-kpi-grid и hb-kpi (плитки с кольцом), hb-bar-list (сравнение номеров), hb-share-bar (доли состояний и STIR/SHAKEN), hb-col-table (причины). Прежняя потребность в карточке номера закрыта полосами и таблицей.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 1/1, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось ; нужны компоненты: карточка номера с бейджем и метриками; сетка карточек по три в ряд ; не исправить: нет -->
+</body></html>

@@ -1,0 +1,401 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Деньги · Выплаты · Заявки на выплату - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="dengi" data-tab="payouts-requests" data-page-roles="admin fin compl">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Заявки партнёров на выплату из кошелька. <hb-info-tip text="Сюда попадают только заявки, принятые отделом. Кнопки закрывают заявку, выплату они не создают: выплату собирает партия."></hb-info-tip></p>
+
+<hb-notice tone="warn" title="Список обрезан" icon="triangle-alert" data-mock-only data-roles="admin fin compl">Показаны последние 1000 заявок. <hb-info-tip text="Старые заявки ищите через поиск после закрытия свежих."></hb-info-tip></hb-notice>
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Новые" value="3" data-cnt="preq.status=new" ring="14" tone="warn" note="из 21, ждут решения" meaning="Заявки, по которым отдел ещё не принял решения." formula="Заявки без поля решения." source="payout_requests"></hb-kpi>
+  <hb-kpi label="В работе" value="2" data-cnt="preq.status=work,approved,inbatch" ring="10" note="из 21, взяты отделом" meaning="Заявки, которые взяты в работу и ещё не закрыты." formula="Заявки в состоянии «в работе»." source="payout_requests"></hb-kpi>
+  <hb-kpi label="Обработаны" value="14" data-cnt="preq.status=done,paid" ring="67" note="из 21, закрыты" meaning="Закрытые заявки: выплата проведена или решена вне заявки." formula="Заявки в состоянии «обработана»." source="payout_requests"></hb-kpi>
+  <hb-kpi label="Отклонены" value="2" data-cnt="preq.status=rejected" ring="10" note="из 21" meaning="Заявки, отклонённые с причиной. Партнёр видит причину отказа." formula="Заявки в состоянии «отклонена»." source="payout_requests"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-panel title="Заявки" tip="Заявки партнёров на выплату из кошелька: статус, сумма и есть ли подходящая выплата.">
+<button slot="actions" type="button" class="btn" data-act="toast:Список заявок обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
+<button slot="actions" type="button" class="btn" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: заявки на выплату"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать CSV</span></button>
+<hb-chips label="Статус заявки">
+  <hb-option count="21" selected data-l-filter="pr-list|" data-cnt="preq.exists=1">Все</hb-option>
+  <hb-option count="3" data-l-filter="pr-list|preq.status=new" data-cnt="preq.status=new">Новая</hb-option>
+  <hb-option count="2" data-l-filter="pr-list|preq.status=work,approved,inbatch" data-cnt="preq.status=work,approved,inbatch">В работе</hb-option>
+  <hb-option count="14" data-l-filter="pr-list|preq.status=done,paid" data-cnt="preq.status=done,paid">Обработана</hb-option>
+  <hb-option count="2" data-l-filter="pr-list|preq.status=rejected" data-cnt="preq.status=rejected">Отклонена</hb-option>
+</hb-chips>
+
+<hb-col-table id="pr-list" label="Заявки на выплату" sortable search="Имя или код партнёра" min-width="960px" data-roles="admin fin compl" data-cnt-foot="preq.exists=1">
+  <hb-col key="owner" label="Партнёр" primary width="minmax(200px, 1.4fr)"></hb-col>
+  <hb-col key="sum" label="Сумма" numeric width="minmax(140px, 1fr)"></hb-col>
+  <hb-col key="date" label="Подана" width="150px"></hb-col>
+  <hb-col key="state" label="Статус" width="140px"></hb-col>
+  <hb-col key="hint" label="Выплата" width="minmax(150px, 1fr)"></hb-col>
+  <hb-row key="r1" open="pr-new" data-ent="preq:r1">
+    <hb-cell sort="ирина с."><span class="hbct__l1">Ирина С.</span><span class="hbct__l2">код 4F7A-0201</span></hb-cell>
+    <hb-cell sort="7400"><span class="hbct__l1">7 400,00 USD</span></hb-cell>
+    <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">09:42</span></hb-cell>
+    <hb-cell sort="1"><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Ирины С.">
+      <hb-item icon="check" open="pr-take" data-roles="admin fin compl" data-show-if="$.status=new">В работу</hb-item>
+      <hb-item icon="check" open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</hb-item>
+      <hb-item icon="x" tone="danger" open="pr-reject" data-roles="admin fin compl" data-show-if="$.status=new,work,approved">Отклонить</hb-item>
+      <hb-item icon="arrow-right" data-roles="admin fin compl" data-live-only data-show-if="$.status=work" data-act="go:57-dengi-payouts-approval.html">К одобрению</hb-item>
+      <hb-item icon="layers" data-roles="admin fin compl" data-live-only data-show-if="$.status=approved,inbatch,paid" data-act="go:54-dengi-payouts-batches.html">К партии</hb-item>
+    </hb-menu>
+  </hb-row>
+  <hb-row key="r2" open="pr-new" data-ent="preq:r2">
+    <hb-cell sort="марат а."><span class="hbct__l1">Марат А.</span><span class="hbct__l2">код 4F7A-0188</span></hb-cell>
+    <hb-cell sort="5200"><span class="hbct__l1">5 200,00 USD</span></hb-cell>
+    <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026</span><span class="hbct__l2">17:05</span></hb-cell>
+    <hb-cell sort="1"><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Марата А.">
+      <hb-item icon="check" open="pr-take" data-roles="admin fin compl" data-show-if="$.status=new">В работу</hb-item>
+      <hb-item icon="check" open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</hb-item>
+      <hb-item icon="x" tone="danger" open="pr-reject" data-roles="admin fin compl" data-show-if="$.status=new,work,approved">Отклонить</hb-item>
+      <hb-item icon="arrow-right" data-roles="admin fin compl" data-live-only data-show-if="$.status=work" data-act="go:57-dengi-payouts-approval.html">К одобрению</hb-item>
+      <hb-item icon="layers" data-roles="admin fin compl" data-live-only data-show-if="$.status=approved,inbatch,paid" data-act="go:54-dengi-payouts-batches.html">К партии</hb-item>
+    </hb-menu>
+  </hb-row>
+  <hb-row key="r3" open="pr-new" data-ent="preq:r3">
+    <hb-cell sort="ольга к."><span class="hbct__l1">Ольга К.</span><span class="hbct__l2">код 4F7A-0175</span></hb-cell>
+    <hb-cell sort="148000"><span class="hbct__l1">148 000,00 THB</span></hb-cell>
+    <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span><span class="hbct__l2">11:20</span></hb-cell>
+    <hb-cell sort="1"><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Ольги К.">
+      <hb-item icon="check" open="pr-take" data-roles="admin fin compl" data-show-if="$.status=new">В работу</hb-item>
+      <hb-item icon="check" open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</hb-item>
+      <hb-item icon="x" tone="danger" open="pr-reject" data-roles="admin fin compl" data-show-if="$.status=new,work,approved">Отклонить</hb-item>
+      <hb-item icon="arrow-right" data-roles="admin fin compl" data-live-only data-show-if="$.status=work" data-act="go:57-dengi-payouts-approval.html">К одобрению</hb-item>
+      <hb-item icon="layers" data-roles="admin fin compl" data-live-only data-show-if="$.status=approved,inbatch,paid" data-act="go:54-dengi-payouts-batches.html">К партии</hb-item>
+    </hb-menu>
+  </hb-row>
+  <hb-row key="r4" open="pr-work" data-ent="preq:r4">
+    <hb-cell sort="денис о."><span class="hbct__l1">Денис О.</span><span class="hbct__l2">код 4F7A-0162</span></hb-cell>
+    <hb-cell sort="3850"><span class="hbct__l1">3 850,00 USD</span></hb-cell>
+    <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12.2026</span><span class="hbct__l2">14:12</span></hb-cell>
+    <hb-cell sort="2"><hb-badge status="in-work" data-f="$.status">В работе</hb-badge></hb-cell>
+    <hb-cell sort="1"><hb-badge tone="ok">от 11.12.2026</hb-badge></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Дениса О.">
+      <hb-item icon="check" open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</hb-item>
+      <hb-item icon="x" tone="danger" open="pr-reject" data-roles="admin fin compl" data-show-if="$.status=new,work,approved">Отклонить</hb-item>
+      <hb-item icon="arrow-right" data-roles="admin fin compl" data-live-only data-show-if="$.status=work" data-act="go:57-dengi-payouts-approval.html">К одобрению</hb-item>
+      <hb-item icon="layers" data-roles="admin fin compl" data-live-only data-show-if="$.status=approved,inbatch,paid" data-act="go:54-dengi-payouts-batches.html">К партии</hb-item>
+    </hb-menu>
+  </hb-row>
+  <hb-row key="r5" open="pr-work" data-ent="preq:r5">
+    <hb-cell sort="сергей к."><span class="hbct__l1">Сергей К.</span><span class="hbct__l2">код 4F7A-0149</span></hb-cell>
+    <hb-cell sort="1500"><span class="hbct__l1">1 500,00 USD</span></hb-cell>
+    <hb-cell sort="2026-12-08"><span class="hbct__l1">08.12.2026</span><span class="hbct__l2">10:31</span></hb-cell>
+    <hb-cell sort="2"><hb-badge status="in-work" data-f="$.status">В работе</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Сергея К.">
+      <hb-item icon="check" open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</hb-item>
+      <hb-item icon="x" tone="danger" open="pr-reject" data-roles="admin fin compl" data-show-if="$.status=new,work,approved">Отклонить</hb-item>
+      <hb-item icon="arrow-right" data-roles="admin fin compl" data-live-only data-show-if="$.status=work" data-act="go:57-dengi-payouts-approval.html">К одобрению</hb-item>
+      <hb-item icon="layers" data-roles="admin fin compl" data-live-only data-show-if="$.status=approved,inbatch,paid" data-act="go:54-dengi-payouts-batches.html">К партии</hb-item>
+    </hb-menu>
+  </hb-row>
+  <hb-row key="r6" open="pr-closed" data-ent="preq:r6">
+    <hb-cell sort="анна п."><span class="hbct__l1">Анна П.</span><span class="hbct__l2">код 4F7A-0131</span></hb-cell>
+    <hb-cell sort="2100"><span class="hbct__l1">2 100,00 EUR</span></hb-cell>
+    <hb-cell sort="2026-12-05"><span class="hbct__l1">05.12.2026</span><span class="hbct__l2">12:00</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="1"><hb-badge tone="ok">от 08.12.2026</hb-badge></hb-cell>
+  </hb-row>
+  <hb-row key="r7" open="pr-rejected" data-ent="preq:r7">
+    <hb-cell sort="илья в."><span class="hbct__l1">Илья В.</span><span class="hbct__l2">код 4F7A-0117</span></hb-cell>
+    <hb-cell sort="900"><span class="hbct__l1">900,00 USD</span></hb-cell>
+    <hb-cell sort="2026-12-03"><span class="hbct__l1">03.12.2026</span><span class="hbct__l2">16:48</span></hb-cell>
+    <hb-cell sort="4"><hb-badge status="lost" data-f="$.status">Отклонена</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r8" open="pr-closed-anon" data-ent="preq:r8">
+    <hb-cell sort="партнёр без имени"><span class="hbct__l1">Партнёр без имени</span><span class="hbct__l2">код 4F7A-0098</span></hb-cell>
+    <hb-cell sort="600"><span class="hbct__l1">600,00 AED</span></hb-cell>
+    <hb-cell sort="2026-11-28"><span class="hbct__l1">28.11.2026</span><span class="hbct__l2">09:15</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r9" open="pr-closed" data-live-only data-ent="preq:r9">
+    <hb-cell sort="алексей р."><span class="hbct__l1">Алексей Р.</span><span class="hbct__l2">код 4F7A-0090</span></hb-cell>
+    <hb-cell sort="1200"><span class="hbct__l1">1 200,00 USD</span></hb-cell>
+    <hb-cell sort="2026-11-26"><span class="hbct__l1">26.11.2026</span><span class="hbct__l2">10:05</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r10" open="pr-closed" data-live-only data-ent="preq:r10">
+    <hb-cell sort="мария т."><span class="hbct__l1">Мария Т.</span><span class="hbct__l2">код 4F7A-0086</span></hb-cell>
+    <hb-cell sort="2450"><span class="hbct__l1">2 450,00 USD</span></hb-cell>
+    <hb-cell sort="2026-11-25"><span class="hbct__l1">25.11.2026</span><span class="hbct__l2">15:40</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r11" open="pr-closed" data-live-only data-ent="preq:r11">
+    <hb-cell sort="игорь н."><span class="hbct__l1">Игорь Н.</span><span class="hbct__l2">код 4F7A-0081</span></hb-cell>
+    <hb-cell sort="31000"><span class="hbct__l1">31 000,00 THB</span></hb-cell>
+    <hb-cell sort="2026-11-24"><span class="hbct__l1">24.11.2026</span><span class="hbct__l2">09:12</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r12" open="pr-closed" data-live-only data-ent="preq:r12">
+    <hb-cell sort="светлана д."><span class="hbct__l1">Светлана Д.</span><span class="hbct__l2">код 4F7A-0077</span></hb-cell>
+    <hb-cell sort="1750"><span class="hbct__l1">1 750,00 EUR</span></hb-cell>
+    <hb-cell sort="2026-11-22"><span class="hbct__l1">22.11.2026</span><span class="hbct__l2">13:25</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r13" open="pr-closed" data-live-only data-ent="preq:r13">
+    <hb-cell sort="павел г."><span class="hbct__l1">Павел Г.</span><span class="hbct__l2">код 4F7A-0072</span></hb-cell>
+    <hb-cell sort="4100"><span class="hbct__l1">4 100,00 USD</span></hb-cell>
+    <hb-cell sort="2026-11-21"><span class="hbct__l1">21.11.2026</span><span class="hbct__l2">11:08</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r14" open="pr-closed" data-live-only data-ent="preq:r14">
+    <hb-cell sort="екатерина л."><span class="hbct__l1">Екатерина Л.</span><span class="hbct__l2">код 4F7A-0068</span></hb-cell>
+    <hb-cell sort="700"><span class="hbct__l1">700,00 USD</span></hb-cell>
+    <hb-cell sort="2026-11-19"><span class="hbct__l1">19.11.2026</span><span class="hbct__l2">17:30</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r15" open="pr-closed" data-live-only data-ent="preq:r15">
+    <hb-cell sort="тимур б."><span class="hbct__l1">Тимур Б.</span><span class="hbct__l2">код 4F7A-0063</span></hb-cell>
+    <hb-cell sort="2900"><span class="hbct__l1">2 900,00 AED</span></hb-cell>
+    <hb-cell sort="2026-11-18"><span class="hbct__l1">18.11.2026</span><span class="hbct__l2">12:02</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r16" open="pr-closed" data-live-only data-ent="preq:r16">
+    <hb-cell sort="наталья ш."><span class="hbct__l1">Наталья Ш.</span><span class="hbct__l2">код 4F7A-0059</span></hb-cell>
+    <hb-cell sort="1050"><span class="hbct__l1">1 050,00 USD</span></hb-cell>
+    <hb-cell sort="2026-11-15"><span class="hbct__l1">15.11.2026</span><span class="hbct__l2">10:44</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r17" open="pr-closed" data-live-only data-ent="preq:r17">
+    <hb-cell sort="георгий м."><span class="hbct__l1">Георгий М.</span><span class="hbct__l2">код 4F7A-0054</span></hb-cell>
+    <hb-cell sort="3300"><span class="hbct__l1">3 300,00 USD</span></hb-cell>
+    <hb-cell sort="2026-11-13"><span class="hbct__l1">13.11.2026</span><span class="hbct__l2">16:15</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r18" open="pr-closed" data-live-only data-ent="preq:r18">
+    <hb-cell sort="дарья ф."><span class="hbct__l1">Дарья Ф.</span><span class="hbct__l2">код 4F7A-0049</span></hb-cell>
+    <hb-cell sort="950"><span class="hbct__l1">950,00 EUR</span></hb-cell>
+    <hb-cell sort="2026-11-11"><span class="hbct__l1">11.11.2026</span><span class="hbct__l2">09:58</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r19" open="pr-closed" data-live-only data-ent="preq:r19">
+    <hb-cell sort="руслан к."><span class="hbct__l1">Руслан К.</span><span class="hbct__l2">код 4F7A-0044</span></hb-cell>
+    <hb-cell sort="5600"><span class="hbct__l1">5 600,00 USD</span></hb-cell>
+    <hb-cell sort="2026-11-09"><span class="hbct__l1">09.11.2026</span><span class="hbct__l2">14:20</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r20" open="pr-closed" data-live-only data-ent="preq:r20">
+    <hb-cell sort="оксана в."><span class="hbct__l1">Оксана В.</span><span class="hbct__l2">код 4F7A-0040</span></hb-cell>
+    <hb-cell sort="1300"><span class="hbct__l1">1 300,00 USD</span></hb-cell>
+    <hb-cell sort="2026-11-06"><span class="hbct__l1">06.11.2026</span><span class="hbct__l2">11:30</span></hb-cell>
+    <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+  <hb-row key="r21" open="pr-rejected" data-live-only data-ent="preq:r21">
+    <hb-cell sort="виктор с."><span class="hbct__l1">Виктор С.</span><span class="hbct__l2">код 4F7A-0036</span></hb-cell>
+    <hb-cell sort="800"><span class="hbct__l1">800,00 USD</span></hb-cell>
+    <hb-cell sort="2026-11-04"><span class="hbct__l1">04.11.2026</span><span class="hbct__l2">15:05</span></hb-cell>
+    <hb-cell sort="4"><hb-badge status="lost" data-f="$.status">Отклонена</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+  </hb-row>
+</hb-col-table>
+<hb-list-foot data-mock-only cursor text="Показано 8 из 21" page="1" has-next page-size="200" data-roles="admin fin compl"></hb-list-foot>
+<hb-list-foot data-live-only cursor text="Показано 21 из 21" page="1" page-size="200" data-roles="admin fin compl" data-cnt="preq.exists=1"></hb-list-foot>
+</hb-panel>
+
+<hb-drawer id="pr-new" title="Заявка на выплату" eyebrow="Ирина С." width="520" data-f-title="Заявка на выплату {$.code}" data-f-sub="$.partner">
+  <div class="stack">
+    <hb-panel title="Заявка">
+      <hb-kv two-cols>
+        <hb-fact label="Партнёр"><span data-f="$.partner" data-f-as="text">Ирина С.</span></hb-fact>
+        <hb-fact label="Сумма"><span data-f="$.amount" data-f-as="text">7 400,00 USD</span></hb-fact>
+        <hb-fact label="Подана"><span data-f="$.filed" data-f-as="text">12.12.2026, 09:42</span></hb-fact>
+        <hb-fact label="Статус"><span data-f="$.status" data-f-as="label">Новая</span></hb-fact>
+        <hb-fact label="Решение" data-live-only data-show-if="$.status=done,rejected,paid"><span data-f="$.decided" data-f-as="text">-</span></hb-fact>
+        <hb-fact label="Причина отказа" full data-live-only data-show-if="$.status=rejected"><span data-f="$.reason" data-f-as="text">-</span></hb-fact>
+      </hb-kv>
+      <div class="row--gap">
+        <a class="btn btn--s" href="30-partnery-list.html">К партнёру</a>
+      </div>
+    </hb-panel>
+    <hb-panel title="История" data-live-only>
+      <hb-day-timeline data-events="$" label="История заявки"></hb-day-timeline>
+    </hb-panel>
+    <hb-panel title="Действия" data-roles="admin fin compl">
+      <div class="stack">
+        <div class="row--gap">
+          <button type="button" class="btn btn--acc" data-open="pr-take" data-roles="admin fin compl" data-show-if="$.status=new">В работу</button>
+          <button type="button" class="btn" data-open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</button>
+          <button type="button" class="btn btn--danger" data-open="pr-reject" data-roles="admin fin compl" data-show-if="$.status=new,work,approved">Отклонить</button>
+          <button type="button" class="btn btn--acc" data-roles="admin fin compl" data-live-only data-show-if="$.status=work" data-act="go:57-dengi-payouts-approval.html">К одобрению</button>
+          <button type="button" class="btn" data-roles="admin fin compl" data-live-only data-show-if="$.status=approved,inbatch,paid" data-act="go:54-dengi-payouts-batches.html">К партии</button>
+        </div>
+      </div>
+    </hb-panel>
+  </div>
+</hb-drawer>
+
+<hb-drawer id="pr-work" title="Заявка на выплату" eyebrow="Денис О." width="520" data-f-title="Заявка на выплату {$.code}" data-f-sub="$.partner">
+  <div class="stack">
+    <hb-panel title="Заявка">
+      <hb-kv two-cols>
+        <hb-fact label="Партнёр"><span data-f="$.partner" data-f-as="text">Денис О.</span></hb-fact>
+        <hb-fact label="Сумма"><span data-f="$.amount" data-f-as="text">3 850,00 USD</span></hb-fact>
+        <hb-fact label="Подана"><span data-f="$.filed" data-f-as="text">09.12.2026, 14:12</span></hb-fact>
+        <hb-fact label="Статус"><span data-f="$.status" data-f-as="label">В работе</span></hb-fact>
+        <hb-fact label="Решение" data-live-only data-show-if="$.status=done,rejected,paid"><span data-f="$.decided" data-f-as="text">-</span></hb-fact>
+        <hb-fact label="Причина отказа" full data-live-only data-show-if="$.status=rejected"><span data-f="$.reason" data-f-as="text">-</span></hb-fact>
+      </hb-kv>
+      <div class="row--gap">
+        <a class="btn btn--s" href="30-partnery-list.html">К партнёру</a>
+        <a class="btn btn--s" href="54-dengi-payouts-batches.html" data-roles="admin fin compl">К партии</a>
+      </div>
+      <hb-notice icon="info" title="Есть выплата от 11.12.2026" data-roles="admin fin compl">Инструкция PI-77120 в той же валюте. <hb-info-tip text="Это подсказка: закрывает заявку кнопка «Обработана»."></hb-info-tip></hb-notice>
+    </hb-panel>
+    <hb-panel title="История">
+      <hb-day-timeline data-events="$"><hb-day label="10 декабря"><hb-event type="ok" tone="in" icon="check" title="Новая -> В работе" meta="Финансист Е." time="10:05"></hb-event></hb-day></hb-day-timeline>
+    </hb-panel>
+    <hb-panel title="Действия" data-roles="admin fin compl">
+      <div class="stack">
+        <div class="row--gap">
+          <button type="button" class="btn btn--acc" data-open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</button>
+          <button type="button" class="btn btn--danger" data-open="pr-reject" data-roles="admin fin compl" data-show-if="$.status=new,work,approved">Отклонить</button>
+          <button type="button" class="btn btn--acc" data-roles="admin fin compl" data-live-only data-show-if="$.status=work" data-act="go:57-dengi-payouts-approval.html">К одобрению</button>
+          <button type="button" class="btn" data-roles="admin fin compl" data-live-only data-show-if="$.status=approved,inbatch,paid" data-act="go:54-dengi-payouts-batches.html">К партии</button>
+        </div>
+      </div>
+    </hb-panel>
+  </div>
+</hb-drawer>
+
+<hb-drawer id="pr-closed" title="Заявка на выплату" eyebrow="Анна П." width="520" data-f-title="Заявка на выплату {$.code}" data-f-sub="$.partner">
+  <div class="stack">
+    <hb-panel title="Заявка">
+      <hb-kv two-cols>
+        <hb-fact label="Партнёр"><span data-f="$.partner" data-f-as="text">Анна П.</span></hb-fact>
+        <hb-fact label="Сумма"><span data-f="$.amount" data-f-as="text">2 100,00 EUR</span></hb-fact>
+        <hb-fact label="Подана"><span data-f="$.filed" data-f-as="text">05.12.2026, 12:00</span></hb-fact>
+        <hb-fact label="Статус"><span data-f="$.status" data-f-as="label">Обработана</span></hb-fact>
+        <hb-fact label="Решение"><span data-f="$.decided" data-f-as="text">08.12.2026, 15:30</span></hb-fact>
+      </hb-kv>
+      <div class="row--gap">
+        <a class="btn btn--s" href="30-partnery-list.html">К партнёру</a>
+        <a class="btn btn--s" href="54-dengi-payouts-batches.html" data-roles="admin fin compl">К партии</a>
+      </div>
+    </hb-panel>
+    <hb-panel title="История">
+      <hb-day-timeline data-events="$">
+        <hb-day label="8 декабря"><hb-event type="ok" tone="in" icon="check" title="В работе -> Обработана" meta="Финансист Е." time="15:30"></hb-event></hb-day>
+        <hb-day label="6 декабря"><hb-event type="ok" tone="in" icon="check" title="Новая -> В работе" meta="Финансист Е." time="09:50"></hb-event></hb-day>
+      </hb-day-timeline>
+    </hb-panel>
+    <div class="row--gap" data-live-only><button type="button" class="btn btn--s" data-act="toast:Код заявки {$.code} скопирован"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать код заявки</button></div>
+    <hb-notice icon="info">Заявка закрыта, из этого состояния назад пути нет.</hb-notice>
+  </div>
+</hb-drawer>
+
+<hb-drawer id="pr-closed-anon" title="Заявка на выплату" eyebrow="Партнёр без имени" width="520" data-f-title="Заявка на выплату {$.code}" data-f-sub="$.partner">
+  <div class="stack">
+    <hb-panel title="Заявка">
+      <hb-kv two-cols>
+        <hb-fact label="Партнёр"><span data-f="$.partner" data-f-as="text">Партнёр без имени</span></hb-fact>
+        <hb-fact label="Код партнёра"><span data-f="$.code" data-f-as="text">4F7A-0098</span></hb-fact>
+        <hb-fact label="Сумма"><span data-f="$.amount" data-f-as="text">600,00 AED</span></hb-fact>
+        <hb-fact label="Подана"><span data-f="$.filed" data-f-as="text">28.11.2026, 09:15</span></hb-fact>
+        <hb-fact label="Статус"><span data-f="$.status" data-f-as="label">Обработана</span></hb-fact>
+        <hb-fact label="Решение"><span data-f="$.decided" data-f-as="text">30.11.2026, 10:20</span></hb-fact>
+      </hb-kv>
+      <div class="row--gap">
+        <a class="btn btn--s" href="30-partnery-list.html">К партнёру</a>
+      </div>
+    </hb-panel>
+    <hb-panel title="История">
+      <hb-day-timeline data-events="$">
+        <hb-day label="30 ноября"><hb-event type="ok" tone="in" icon="check" title="Новая -> Обработана" meta="Финансист Е." time="10:20"></hb-event></hb-day>
+      </hb-day-timeline>
+    </hb-panel>
+    <div class="row--gap" data-live-only><button type="button" class="btn btn--s" data-act="toast:Код заявки {$.code} скопирован"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать код заявки</button></div>
+    <hb-notice icon="info">Заявка закрыта, из этого состояния назад пути нет.</hb-notice>
+  </div>
+</hb-drawer>
+
+<hb-drawer id="pr-rejected" title="Заявка на выплату" eyebrow="Илья В." width="520" data-f-title="Заявка на выплату {$.code}" data-f-sub="$.partner">
+  <div class="stack">
+    <hb-panel title="Заявка">
+      <hb-kv two-cols>
+        <hb-fact label="Партнёр"><span data-f="$.partner" data-f-as="text">Илья В.</span></hb-fact>
+        <hb-fact label="Сумма"><span data-f="$.amount" data-f-as="text">900,00 USD</span></hb-fact>
+        <hb-fact label="Подана"><span data-f="$.filed" data-f-as="text">03.12.2026, 16:48</span></hb-fact>
+        <hb-fact label="Статус"><span data-f="$.status" data-f-as="label">Отклонена</span></hb-fact>
+        <hb-fact label="Причина отказа" full><span data-f="$.reason" data-f-as="text">Не подтверждена личность. Подтвердите её в карточке и подайте заявку снова.</span></hb-fact>
+        <hb-fact label="Решение"><span data-f="$.decided" data-f-as="text">04.12.2026, 11:02</span></hb-fact>
+      </hb-kv>
+      <div class="row--gap">
+        <a class="btn btn--s" href="30-partnery-list.html">К партнёру</a>
+      </div>
+    </hb-panel>
+    <hb-panel title="История">
+      <hb-day-timeline data-events="$"><hb-day label="4 декабря"><hb-event type="err" tone="in" icon="x" title="Новая -> Отклонена: не подтверждена личность" meta="Финансист Е." time="11:02"></hb-event></hb-day></hb-day-timeline>
+    </hb-panel>
+    <div class="row--gap" data-live-only><button type="button" class="btn btn--s" data-act="toast:Код заявки {$.code} скопирован"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать код заявки</button></div>
+    <hb-notice icon="info">Заявка закрыта. Партнёр может подать новую заявку.</hb-notice>
+  </div>
+</hb-drawer>
+
+<hb-confirm id="pr-take" title="Взять заявку в работу?" data-f-title="Взять заявку {$.code} в работу?" tone="neutral" confirm="В работу" data-act="$.status=work; log:$|preq|check|in|Новая → В работе|Заявка взята в работу; toast:Заявка в работе, партнёр уведомлён">Партнёр получит уведомление.</hb-confirm>
+<hb-confirm id="pr-done-ask" title="Отметить заявку обработанной?" data-f-title="Отметить заявку {$.code} обработанной?" tone="neutral" confirm="Обработана" data-act="$.status=done; $.decided=Сегодня; log:$|preq|check|in|Заявка обработана|Закрыта кнопкой, выплата не создавалась; toast:Заявка обработана: назад пути нет">Назад пути нет, выплату кнопка не создаёт.</hb-confirm>
+
+<hb-modal id="pr-reject" title="Отклонить заявку" size="m" stack data-f-title="Отклонить заявку {$.code}">
+  <p class="note">Партнёр увидит причину и сможет подать заявку заново.</p>
+  <hb-textarea id="pr-reason" label="Причина отказа" rows="3" hint="До 500 знаков." required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-open="pr-reject-ask" data-roles="admin fin compl" data-act="need:#pr-reason">Отклонить</button>
+</hb-modal>
+<hb-confirm id="pr-reject-ask" title="Отклонить заявку?" data-f-title="Отклонить заявку {$.code}?" tone="danger" confirm="Отклонить" data-act="$.status=rejected; $.reason=#pr-reason; $.decided=Сегодня; log:$|preq|x|bad|Заявка отклонена|Причина: {#pr-reason}; toast:Заявка отклонена, партнёр увидит причину">Партнёр увидит причину: «Не подтверждена личность». Из этого состояния назад пути нет.</hb-confirm>
+
+<hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
+<div data-mock-only class="stack">
+  <hb-notice tone="warn" title="Уведомление не доставлено" icon="triangle-alert" data-roles="admin fin compl">Заявка 4F7A-0192 обработана, напишите партнёру вручную.</hb-notice>
+  <hb-notice tone="ok" title="Заявка: В работе" icon="check" data-roles="admin fin compl">Заявка 4F7A-0188 взята в работу, партнёр уведомлён.</hb-notice>
+</div>
+<div data-mock-only class="hb-grid hb-grid--2">
+  <hb-empty icon="wallet" title="Заявок пока нет">Заявка партнёра появится здесь.</hb-empty>
+  <hb-empty kind="filtered" icon="search-x" title="Ничего не найдено">Нет заявок по этому имени или коду партнёра.</hb-empty>
+  <hb-empty kind="error" title="Не удалось прочитать заявки" compact>Сервер не ответил.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа">Заявки на выплату видят администратор, финансист и комплаенс.</hb-empty>
+</div>
+<hb-loading data-mock-only shape="table" rows="5"></hb-loading>
+
+<section class="mock-notes">
+  <h2>Что на макете</h2>
+  <ul>
+    <li>Смотреть заявки партнёров, историю, чипы статусов: таблица заявок с поиском, чипы Все, Новая, В работе, Обработана, Отклонена со счётчиками, плитки по статусам, шторки заявки с историей (admin, fin, compl; остальным страница закрыта).</li>
+    <li>«В работу»: пункт меню строки и кнопка в шторке новой заявки, с подтверждением; у заявок в работе и закрытых кнопки нет (переходы: новая -> в работе, обработана, отклонена; из конечных назад нельзя).</li>
+    <li>«Обработана»: пункт меню и кнопка шторки, подтверждение сообщает, что выплату кнопка не создаёт.</li>
+    <li>«Отклонить»: окно с обязательной причиной до 500 знаков (партнёр видит её в кошельке), подтверждение в красном тоне; причина также видна в шторке отклонённой заявки и в истории.</li>
+    <li>«Скачать CSV»: кнопка в шапке, только admin, fin, compl.</li>
+    <li>Справочник: столбцы Партнёр, Сумма, Подана, Статус; имя пустое - печатается «Партнёр без имени» с кодом; ссылки «К партнёру» и «К партии» (только когда найдена подходящая исполненная выплата, подсказка «Есть выплата от ...», решает кнопка).</li>
+    <li>Справочник: предупреждение «список обрезан» (окно 1000 заявок), подвал «Показать ещё» по 200, предупреждение о недоставленном уведомлении партнёру (код 207), плашка об успешном переходе.</li>
+    <li>Состояния: пусто, ничего не найдено, ошибка чтения с «Повторить», нет доступа, загрузка. Пунктов BIT-145 нет.</li>
+    <li>Вид (проход 13.12.2026): плитки по статусам с кольцом от 21 заявки, чипы, таблица и подвал собраны в панель «Заявки», «Обновить» и «Скачать CSV» переехали в кнопки панели; предупреждение о недоставленном уведомлении и плашка об успешном переходе перенесены в «Состояния макета», наверху осталась одна плашка «Список обрезан».</li>
+  <li>НУЖЕН КОМПОНЕНТ: нет, всё из библиотеки.</li>
+  </ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: строка «Партнёр без имени» открывала шторку другой заявки (Анна П. со ссылкой на партию), добавлена своя шторка без ссылки на партию; нужны компоненты: нет; не исправить: нет -->
+</body></html>

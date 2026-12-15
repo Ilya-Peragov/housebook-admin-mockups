@@ -1,0 +1,497 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявки · Распределение - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="zayavki" data-tab="routing" data-page-roles="admin rpo mpo rm mar mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap" data-roles="admin rpo mpo mi">
+  <hb-select aria-label="Период" placeholder="Всё время">
+    <hb-option>Неделя</hb-option><hb-option>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option selected>Всё время</hb-option><hb-option>Свои даты</hb-option>
+  </hb-select>
+  <hb-date-range label="Период" preset="custom" from="2026-07-01" to="2026-12-12" compact></hb-date-range>
+  <hb-select aria-label="Страна" placeholder="Все страны">
+    <hb-option selected>Все страны</hb-option><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option>
+  </hb-select>
+  <button type="button" class="btn" data-roles="admin rpo mpo mi" data-act="toast:Журнал обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+  <hb-info-tip text="Период и страна действуют на журнал решений и его сводку. Конфликты и правила очереди показывают состояние на сегодня."></hb-info-tip>
+</div>
+
+<p class="note" data-roles="admin rpo mpo mi">Одна запись - одно решение по заявке страны. <hb-info-tip text="Каждая запись относится к одной заявке Подбор страны: у каждой страны клиента своё решение распределения. Записи не правятся: если клиента передали другому, появляется новая запись со ссылкой на прежнюю."></hb-info-tip> Рядом:
+  <a class="btn btn--link btn--t" href="32-partnery-applications.html" data-roles="admin rpo mpo mi">Подключения</a> ·
+  <a class="btn btn--link btn--t" href="30-partnery-list.html" data-roles="admin rpo mpo mi">Партнёры</a> ·
+  <a class="btn btn--link btn--t" href="29-perepiski-orphan.html" data-roles="admin rpo mpo mi">Разбор переписки</a></p>
+
+<hb-notice icon="info" data-roles="rm mar">Вам открыт только просмотр правил очереди. <hb-info-tip text="Вкладка «Правила очереди». Журнал решений и конфликты для вашей роли закрыты."></hb-info-tip></hb-notice>
+
+<hb-tabs label="Разделы распределения">
+  <hb-tab panel="ro-decisions" selected data-roles="admin rpo mpo mi">Решения</hb-tab>
+  <hb-tab panel="ro-conflicts" count="3" data-roles="admin rpo mpo mi">Конфликты</hb-tab>
+  <hb-tab panel="ro-rules">Правила очереди</hb-tab>
+</hb-tabs>
+
+<div id="ro-decisions" class="stack" data-roles="admin rpo mpo mi">
+<hb-panel data-roles="admin rpo mpo mi">
+  <hb-sec-head title="Сводка решений" tip="Записи журнала за период и по стране сверху: одна запись - одно решение по заявке Подбор страны. Исходы в сумме дают все записи, страны тоже."></hb-sec-head>
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="Решения" value="55" note="записей журнала" spark="4,7,9,10,11,14" tip="Сколько решений распределения записано за период. Мини-график по месяцам."></hb-kpi>
+    <hb-kpi label="Назначено" value="38" note="из 55 решений" ring="69" tip="Ещё пять записей это переназначения после того, как партнёр не принял заявку за срок (3) или отказался (2). В «Назначено» и «Не назначено» они не входят."></hb-kpi>
+    <hb-kpi label="Вручную" value="6" note="из 55, вмешался человек" ring="11" tip="Записи, где сотрудник заменил решение автомата: поля «Вмешался» и «Причина» в шторке."></hb-kpi>
+    <hb-kpi label="Не назначено" value="12" tone="warn" note="из 55 решений" ring="22" tip="Никто не подошёл, нет партнёров или двое наравне: такие заявки ждут ручного решения."></hb-kpi>
+  </hb-kpi-grid>
+  <div class="ov-grid">
+    <hb-line-chart label="Решения по месяцам" name="Решения" values="4,7,9,10,11,14" labels="июль|август|сентябрь|октябрь|ноябрь|декабрь"></hb-line-chart>
+    <div class="stack">
+      <h3 class="h5">Исходы</h3>
+      <hb-share-bar label="Исходы решений" total="55">
+        <hb-option value="38" tone="ok">Клиент назначен</hb-option>
+        <hb-option value="7" tone="warn">Никто не подошёл</hb-option>
+        <hb-option value="4" tone="err">Нет партнёров</hb-option>
+        <hb-option value="1" tone="muted">Двое наравне</hb-option>
+        <hb-option value="3" tone="warn">Не принял за срок</hb-option>
+        <hb-option value="2" tone="err">Отказался</hb-option>
+      </hb-share-bar>
+      <h3 class="h5">Страны</h3>
+      <hb-bar-list label="Решения по странам">
+        <hb-option value="24" note="44%">ОАЭ</hb-option>
+        <hb-option value="15" note="27%">Таиланд</hb-option>
+        <hb-option value="10" note="18%">Испания</hb-option>
+        <hb-option value="6" note="11%" tone="warn">Турция</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
+<hb-list-screen label="Журнал распределения">
+  <hb-list-filter-bar slot="filters" search="HB, co_ или партнёр" for="ro-list" label="Фильтры журнала">
+    <hb-filter label="Исход" all="Все исходы"><hb-option>Клиент назначен</hb-option><hb-option>Никто не подошёл</hb-option><hb-option>Нет партнёров</hb-option><hb-option>Двое наравне</hb-option><hb-option>Не принял за срок</hb-option><hb-option>Отказался</hb-option></hb-filter>
+    <hb-filter label="Вмешательство" all="Любые"><hb-option>Вручную</hb-option><hb-option>Автоматически</hb-option></hb-filter>
+  </hb-list-filter-bar>
+  <hb-view key="list" label="Список" icon="list" selected>
+    <hb-col-table id="ro-list" label="Решения распределения" sortable min-width="980px">
+      <hb-col key="outcome" label="Решение" primary width="minmax(240px, 1.4fr)"></hb-col>
+      <hb-col key="co" label="Заявка страны" width="minmax(200px, 1.1fr)"></hb-col>
+      <hb-col key="country" label="Страна" width="110px"></hb-col>
+      <hb-col key="when" label="Когда" width="150px"></hb-col>
+      <hb-col key="sla" label="Откуда клиент" width="minmax(170px, 1fr)"></hb-col>
+<hb-row data-ent="route:rd-0877" key="rd-0877" open="dec-2">
+  <hb-cell sort="nobody"><hb-badge data-f="$.state" tone="overdue">никто не подошёл</hb-badge></hb-cell>
+  <hb-cell sort="HB-30139"><span class="hbct__l1">HB-30139</span><span class="hbct__l2">Подбор страны co_41d0aa</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Таиланд</span></hb-cell>
+  <hb-cell sort="2026-12-12 08:07"><span class="hbct__l1">12.12.2026 08:07</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Передача агента</span></hb-cell>
+</hb-row>
+<hb-row data-ent="route:rd-1544" key="rd-1544" open="dec-6">
+  <hb-cell sort="timeout"><hb-badge data-f="$.state" tone="overdue">не принял за срок</hb-badge><span class="hbct__l2">Ахмед Рашид, не принял за 15 минут, переназначено на Palm Real Estate</span></hb-cell>
+  <hb-cell sort="HB-30169"><span class="hbct__l1">HB-30169</span><span class="hbct__l2">Подбор страны co_5d19b2</span></hb-cell>
+  <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+  <hb-cell sort="2026-12-11 17:20"><span class="hbct__l1">11.12.2026 17:20</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Реклама, быстрый ответ</span></hb-cell>
+</hb-row>
+<hb-row data-ent="route:rd-1502" key="rd-1502" open="dec-3">
+  <hb-cell sort="assigned2"><hb-badge data-f="$.state" tone="won">клиент назначен</hb-badge><span class="hbct__l2">Costa Sol Partners, вручную</span></hb-cell>
+  <hb-cell sort="HB-30122"><span class="hbct__l1">HB-30122</span><span class="hbct__l2">Подбор страны co_0e55d4</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Испания</span></hb-cell>
+  <hb-cell sort="2026-12-11 15:02"><span class="hbct__l1">11.12.2026 15:02</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Сайт, форма</span></hb-cell>
+</hb-row>
+<hb-row data-ent="route:rd-1488" key="rd-1488" open="dec-7">
+  <hb-cell sort="declined"><hb-badge data-f="$.state" tone="refused">отказался</hb-badge><span class="hbct__l2">Ахмед Рашид, причина «Отказ», дальше Gulf Key Realty</span></hb-cell>
+  <hb-cell sort="HB-30127"><span class="hbct__l1">HB-30127</span><span class="hbct__l2">Подбор страны co_88a0f4</span></hb-cell>
+  <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+  <hb-cell sort="2026-12-10 12:08"><span class="hbct__l1">10.12.2026 12:08</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Передача агента</span></hb-cell>
+</hb-row>
+<hb-row data-ent="route:rd-0912" key="rd-0912" open="dec-1">
+  <hb-cell sort="assigned"><hb-badge data-f="$.state" tone="won">клиент назначен</hb-badge><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
+  <hb-cell sort="HB-30141"><span class="hbct__l1">HB-30141</span><span class="hbct__l2">Подбор страны co_8f3a21</span></hb-cell>
+  <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+  <hb-cell sort="2026-12-10 09:12"><span class="hbct__l1">10.12.2026 09:12</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Реклама, быстрый ответ</span></hb-cell>
+</hb-row>
+<hb-row data-ent="route:rd-0615" key="rd-0615" open="dec-4">
+  <hb-cell sort="nocover"><hb-badge data-f="$.state" tone="overdue">нет партнёров</hb-badge></hb-cell>
+  <hb-cell sort="HB-30108"><span class="hbct__l1">HB-30108</span><span class="hbct__l2">Подбор страны co_b18e03</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Турция</span></hb-cell>
+  <hb-cell sort="2026-12-10 06:15"><span class="hbct__l1">10.12.2026 06:15</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Холодная база</span></hb-cell>
+</hb-row>
+<hb-row data-ent="route:rd-0411" key="rd-0411" open="dec-5">
+  <hb-cell sort="assigned3"><hb-badge data-f="$.state" tone="won">клиент назначен</hb-badge><span class="hbct__l2">Siam Estate Co.</span></hb-cell>
+  <hb-cell sort="HB-29004"><span class="hbct__l1">HB-29004</span><span class="hbct__l2">Подбор страны co_93a7c1</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Таиланд</span></hb-cell>
+  <hb-cell sort="2026-08-02 04:11"><span class="hbct__l1">02.08.2026 04:11</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Реклама, быстрый ответ</span></hb-cell>
+</hb-row>
+
+    <hb-row data-live-only data-ent="route:rd-m1" open="dec-m"><hb-cell><hb-badge data-f="$.state" tone="won">назначено вручную</hb-badge></hb-cell><hb-cell><span class="hbct__l1">HB-30139</span><span class="hbct__l2">Подбор страны</span></hb-cell><hb-cell><span class="hbct__l1">Таиланд</span></hb-cell><hb-cell><span class="hbct__l1">12.12.2026 сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Назначил сотрудник</span></hb-cell></hb-row>
+<hb-row data-live-only data-ent="route:rd-m2" open="dec-m"><hb-cell><hb-badge data-f="$.state" tone="won">назначено вручную</hb-badge></hb-cell><hb-cell><span class="hbct__l1">HB-30108</span><span class="hbct__l2">Подбор страны</span></hb-cell><hb-cell><span class="hbct__l1">Турция</span></hb-cell><hb-cell><span class="hbct__l1">12.12.2026 сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Назначил сотрудник</span></hb-cell></hb-row>
+</hb-col-table>
+  </hb-view>
+  <hb-list-foot slot="foot" cursor text="Показано 7 из 55" page="1" page-size="50"></hb-list-foot>
+</hb-list-screen>
+</div>
+
+<hb-drawer id="dec-1" title="Клиента ведёт: Emirates Homes LLC" eyebrow="Запись распределения · клиент назначен" width="1080">
+<div class="stack">
+<div class="row--gap"><hb-badge tone="won">клиент назначен</hb-badge></div>
+<div class="hb-grid hb-grid--3">
+<div class="stack stack--s"><p class="eyebrow">Кого рассматривали</p><div class="row--gap"><hb-badge tone="neutral">Emirates Homes LLC</hb-badge><hb-badge tone="neutral">Gulf Property Group</hb-badge><hb-badge tone="neutral">Al Noor Realty</hb-badge><hb-badge tone="neutral">Dubai Prime Agents</hb-badge><hb-badge tone="warning">Участник pt_7a41 (не опознан)</hb-badge></div></div><div class="stack stack--s"><p class="eyebrow">Кто подошёл</p><div class="row--gap"><hb-badge tone="neutral">Emirates Homes LLC</hb-badge><hb-badge tone="neutral">Gulf Property Group</hb-badge></div></div><div class="stack stack--s"><p class="eyebrow">Кто не подошёл</p><div class="row--gap"><hb-badge tone="neutral">Al Noor Realty</hb-badge><hb-badge tone="neutral">Dubai Prime Agents</hb-badge><hb-badge tone="warning">Участник pt_7a41 (не опознан)</hb-badge></div></div>
+</div>
+<div class="stack stack--s"><p class="eyebrow">Что проверяли</p>
+<hb-col-table id="dec-1-chk" label="Что проверяли" min-width="640px">
+  <hb-col key="chk" label="Проверка" primary width="minmax(260px, 1.6fr)"></hb-col>
+  <hb-col key="res" label="Что сделали" width="minmax(200px, 1.2fr)"></hb-col>
+  <hb-col key="n" label="Сняла" numeric width="90px"></hb-col>
+  <hb-row key="dec-1-chk-0"><hb-cell><span class="hbct__l1">Проверка личности</span><span class="hbct__l2">личность не проверяли: 1</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell></hb-row>
+  <hb-row key="dec-1-chk-1"><hb-cell><span class="hbct__l1">Допуск к стране</span><span class="hbct__l2">не работает в этой стране: 2</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell></hb-row>
+  <hb-row key="dec-1-chk-2"><hb-cell><span class="hbct__l1">Язык общения</span><span class="hbct__l2">нет общего языка с клиентом: 1</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell></hb-row>
+  <hb-row key="dec-1-chk-3"><hb-cell><span class="hbct__l1">Занятость клиента</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+  <hb-row key="dec-1-chk-4"><hb-cell><span class="hbct__l1">Нагрузка партнёра</span></hb-cell><hb-cell><span class="hbct__l1">пока не проверяем</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+</hb-col-table>
+<p class="note">Причины хранятся числом, без имён. <hb-info-tip text="Видно, сколько человек сняла каждая проверка и по каким причинам, но не видно, кого именно сняла какая. У записей старше 11 августа 2026 разбивки нет вовсе."></hb-info-tip></p>
+</div>
+<hb-kv two-cols>
+<hb-fact label="Откуда клиент">Реклама, быстрый ответ</hb-fact>
+<hb-fact label="Версия распределения">routing-v4.2</hb-fact>
+<hb-fact label="Номер записи"><code>rd_20261210_0912</code></hb-fact>
+<hb-fact label="Заявка страны"><code>co_8f3a21</code></hb-fact>
+<hb-fact label="Тип места">основное</hb-fact>
+</hb-kv>
+<div class="row--gap" data-live-only data-roles="admin rpo mpo"><button type="button" class="btn btn--s" data-act="log:$|status|triangle-alert|ai|Запись отмечена на проверку|Сотрудник пометил запись для разбора; toast:Запись отмечена на проверку"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg>Отметить на проверку</button></div><hb-day-timeline label="История записи" data-live-only data-events="$"></hb-day-timeline>
+<hb-sec-head title="Заявка страны"></hb-sec-head>
+<div class="cardframe" data-card="$.card"></div>
+</div>
+</hb-drawer>
+<hb-drawer id="dec-2" title="Никто не подошёл" eyebrow="Запись распределения · клиент не назначен" width="1080">
+<div class="stack">
+<div class="row--gap"><hb-badge tone="overdue">никто не подошёл</hb-badge></div>
+<hb-notice tone="warn" icon="triangle-alert" title="Ждёт ручного решения">«Нагрузка партнёра» без правила никого не пропустила. <hb-info-tip text="Правило очереди меняют РПО и полный администратор."></hb-info-tip></hb-notice>
+<div class="hb-grid hb-grid--3">
+<div class="stack stack--s"><p class="eyebrow">Кого рассматривали</p><div class="row--gap"><hb-badge tone="neutral">Siam Estate Co.</hb-badge><hb-badge tone="neutral">Phuket Homes Ltd.</hb-badge></div></div><div class="stack stack--s"><p class="eyebrow">Кто подошёл</p><p class="note">никто</p></div><div class="stack stack--s"><p class="eyebrow">Кто не подошёл</p><div class="row--gap"><hb-badge tone="neutral">Siam Estate Co.</hb-badge><hb-badge tone="neutral">Phuket Homes Ltd.</hb-badge></div></div>
+</div>
+<div class="stack stack--s"><p class="eyebrow">Что проверяли</p>
+<hb-col-table id="dec-2-chk" label="Что проверяли" min-width="640px">
+  <hb-col key="chk" label="Проверка" primary width="minmax(260px, 1.6fr)"></hb-col>
+  <hb-col key="res" label="Что сделали" width="minmax(200px, 1.2fr)"></hb-col>
+  <hb-col key="n" label="Сняла" numeric width="90px"></hb-col>
+  <hb-row key="dec-2-chk-0"><hb-cell><span class="hbct__l1">Проверка личности</span><span class="hbct__l2">срок проверки личности истёк: 1</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell></hb-row>
+  <hb-row key="dec-2-chk-1"><hb-cell><span class="hbct__l1">Допуск к стране</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+  <hb-row key="dec-2-chk-2"><hb-cell><span class="hbct__l1">Язык общения</span><span class="hbct__l2">нет общего языка с клиентом: 1</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell></hb-row>
+  <hb-row key="dec-2-chk-3"><hb-cell><span class="hbct__l1">Занятость клиента</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+  <hb-row key="dec-2-chk-4"><hb-cell><span class="hbct__l1">Нагрузка партнёра</span></hb-cell><hb-cell><span class="hbct__l1">правило не настроено</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+</hb-col-table>
+<p class="note">Причины хранятся числом, без имён. <hb-info-tip text="Видно, сколько человек сняла каждая проверка и по каким причинам, но не видно, кого именно сняла какая. У записей старше 11 августа 2026 разбивки нет вовсе."></hb-info-tip></p>
+</div>
+<hb-kv two-cols>
+<hb-fact label="Откуда клиент">Передача агента</hb-fact>
+<hb-fact label="Версия распределения">routing-v4.2</hb-fact>
+<hb-fact label="Номер записи"><code>rd_20261212_0877</code></hb-fact>
+<hb-fact label="Заявка страны"><code>co_41d0aa</code></hb-fact>
+</hb-kv>
+<div class="stack stack--s" data-live-only data-roles="admin rpo mpo" data-show-if="$.state=none"><p class="eyebrow">Назначить вручную</p><hb-select id="ma-p-m1" label="Партнёр" placeholder="Выберите партнёра" required><hb-option value="Siam Estate Co.">Siam Estate Co.</hb-option><hb-option value="Phuket Homes Ltd.">Phuket Homes Ltd.</hb-option><hb-option value="Antalya Prime">Antalya Prime</hb-option><hb-option value="Emirates Homes LLC">Emirates Homes LLC</hb-option></hb-select><hb-textarea id="ma-w-m1" label="Причина" rows="2" required placeholder="Почему решили вручную"></hb-textarea><div class="row--gap"><button type="button" class="btn btn--acc" data-act="need:#ma-p-m1,#ma-w-m1; $.state=manual; route:rd-m1.exists=1; log:$|status|user|in|Назначено вручную|Партнёр: {#ma-p-m1}. {#ma-w-m1}; toast:Назначено вручную: {#ma-p-m1}, в журнале новая запись">Назначить</button></div></div><hb-day-timeline label="История записи" data-live-only data-events="$"></hb-day-timeline>
+<hb-sec-head title="Заявка страны"></hb-sec-head>
+<div class="cardframe" data-card="$.card"></div>
+</div>
+</hb-drawer>
+<hb-drawer id="dec-3" title="Клиента ведёт: Costa Sol Partners" eyebrow="Запись распределения · назначено вручную" width="1080">
+<div class="stack">
+<div class="row--gap"><hb-badge tone="won">клиент назначен</hb-badge><hb-badge tone="warning">вручную</hb-badge></div>
+<div class="hb-grid hb-grid--3">
+<div class="stack stack--s"><p class="eyebrow">Кого рассматривали</p><div class="row--gap"><hb-badge tone="neutral">Costa Sol Partners</hb-badge><hb-badge tone="neutral">Iberia Homes SL</hb-badge></div></div><div class="stack stack--s"><p class="eyebrow">Кто подошёл</p><div class="row--gap"><hb-badge tone="neutral">Iberia Homes SL</hb-badge></div></div><div class="stack stack--s"><p class="eyebrow">Кто не подошёл</p><div class="row--gap"><hb-badge tone="neutral">Costa Sol Partners</hb-badge></div></div>
+</div>
+<div class="stack stack--s"><p class="eyebrow">Что проверяли</p>
+<hb-col-table id="dec-3-chk" label="Что проверяли" min-width="640px">
+  <hb-col key="chk" label="Проверка" primary width="minmax(260px, 1.6fr)"></hb-col>
+  <hb-col key="res" label="Что сделали" width="minmax(200px, 1.2fr)"></hb-col>
+  <hb-col key="n" label="Сняла" numeric width="90px"></hb-col>
+  <hb-row key="dec-3-chk-0"><hb-cell><span class="hbct__l1">Проверка личности</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+  <hb-row key="dec-3-chk-1"><hb-cell><span class="hbct__l1">Допуск к стране</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+  <hb-row key="dec-3-chk-2"><hb-cell><span class="hbct__l1">Язык общения</span><span class="hbct__l2">нет общего языка с клиентом: 1</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell></hb-row>
+  <hb-row key="dec-3-chk-3"><hb-cell><span class="hbct__l1">Занятость клиента</span></hb-cell><hb-cell><span class="hbct__l1">проверили</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+</hb-col-table>
+<p class="note">Причины хранятся числом, без имён. <hb-info-tip text="Видно, сколько человек сняла каждая проверка и по каким причинам, но не видно, кого именно сняла какая. У записей старше 11 августа 2026 разбивки нет вовсе."></hb-info-tip></p>
+</div>
+<hb-kv two-cols>
+<hb-fact label="Откуда клиент">Сайт, форма</hb-fact>
+<hb-fact label="Версия распределения">routing-v4.2</hb-fact>
+<hb-fact label="Номер записи"><code>rd_20261211_1502</code></hb-fact>
+<hb-fact label="Заменило"><code>rd_20261211_1344</code></hb-fact>
+<hb-fact label="Вмешался">Анна Петрова</hb-fact>
+<hb-fact label="Причина">Клиент просил испаноговорящего партнёра</hb-fact>
+<hb-fact label="Снятые рубежи">language_no_common</hb-fact>
+</hb-kv>
+<div class="row--gap" data-live-only data-roles="admin rpo mpo"><button type="button" class="btn btn--s" data-act="log:$|status|triangle-alert|ai|Запись отмечена на проверку|Сотрудник пометил запись для разбора; toast:Запись отмечена на проверку"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg>Отметить на проверку</button></div><hb-day-timeline label="История записи" data-live-only data-events="$"></hb-day-timeline>
+<hb-sec-head title="Заявка страны"></hb-sec-head>
+<div class="cardframe" data-card="$.card"></div>
+</div>
+</hb-drawer>
+<hb-drawer id="dec-4" title="Для этой страны никто не настроен" eyebrow="Запись распределения · страна без партнёров" width="1080">
+<div class="stack">
+<div class="row--gap"><hb-badge tone="overdue">нет партнёров</hb-badge></div>
+<hb-notice icon="info">Для Турции нет партнёров. <a class="btn btn--link btn--t" href="30-partnery-list.html" data-roles="admin rpo mpo mi">Локальные партнёры</a>.</hb-notice>
+<div class="hb-grid hb-grid--3">
+<div class="stack stack--s"><p class="eyebrow">Кого рассматривали</p><p class="note">никого</p></div><div class="stack stack--s"><p class="eyebrow">Кто подошёл</p><p class="note">никто</p></div><div class="stack stack--s"><p class="eyebrow">Кто не подошёл</p><p class="note">никто</p></div>
+</div>
+<div class="stack stack--s"><p class="eyebrow">Что проверяли</p>
+<hb-col-table id="dec-4-chk" label="Что проверяли" min-width="640px">
+  <hb-col key="chk" label="Проверка" primary width="minmax(260px, 1.6fr)"></hb-col>
+  <hb-col key="res" label="Что сделали" width="minmax(200px, 1.2fr)"></hb-col>
+  <hb-col key="n" label="Сняла" numeric width="90px"></hb-col>
+  <hb-row key="dec-4-chk-0"><hb-cell><span class="hbct__l1">Допуск к стране</span></hb-cell><hb-cell><span class="hbct__l1">правило не настроено</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+</hb-col-table>
+<p class="note">Причины хранятся числом, без имён. <hb-info-tip text="Видно, сколько человек сняла каждая проверка и по каким причинам, но не видно, кого именно сняла какая. У записей старше 11 августа 2026 разбивки нет вовсе."></hb-info-tip></p>
+</div>
+<hb-kv two-cols>
+<hb-fact label="Откуда клиент">Холодная база</hb-fact>
+<hb-fact label="Версия распределения">routing-v4.2</hb-fact>
+<hb-fact label="Номер записи"><code>rd_20261210_0615</code></hb-fact>
+<hb-fact label="Заявка страны"><code>co_b18e03</code></hb-fact>
+</hb-kv>
+<div class="stack stack--s" data-live-only data-roles="admin rpo mpo" data-show-if="$.state=none"><p class="eyebrow">Назначить вручную</p><hb-select id="ma-p-m2" label="Партнёр" placeholder="Выберите партнёра" required><hb-option value="Siam Estate Co.">Siam Estate Co.</hb-option><hb-option value="Phuket Homes Ltd.">Phuket Homes Ltd.</hb-option><hb-option value="Antalya Prime">Antalya Prime</hb-option><hb-option value="Emirates Homes LLC">Emirates Homes LLC</hb-option></hb-select><hb-textarea id="ma-w-m2" label="Причина" rows="2" required placeholder="Почему решили вручную"></hb-textarea><div class="row--gap"><button type="button" class="btn btn--acc" data-act="need:#ma-p-m2,#ma-w-m2; $.state=manual; route:rd-m2.exists=1; log:$|status|user|in|Назначено вручную|Партнёр: {#ma-p-m2}. {#ma-w-m2}; toast:Назначено вручную: {#ma-p-m2}, в журнале новая запись">Назначить</button></div></div><hb-day-timeline label="История записи" data-live-only data-events="$"></hb-day-timeline>
+<hb-sec-head title="Заявка страны"></hb-sec-head>
+<div class="cardframe" data-card="$.card"></div>
+</div>
+</hb-drawer>
+<hb-drawer id="dec-5" title="Клиента ведёт: Siam Estate Co." eyebrow="Запись распределения · до 11.08.2026" width="1080">
+<div class="stack">
+<div class="row--gap"><hb-badge tone="won">клиент назначен</hb-badge></div>
+<div class="hb-grid hb-grid--3">
+<div class="stack stack--s"><p class="eyebrow">Кого рассматривали</p><div class="row--gap"><hb-badge tone="neutral">Siam Estate Co.</hb-badge><hb-badge tone="neutral">Phuket Homes Ltd.</hb-badge></div></div><div class="stack stack--s"><p class="eyebrow">Кто подошёл</p><div class="row--gap"><hb-badge tone="neutral">Siam Estate Co.</hb-badge></div></div><div class="stack stack--s"><p class="eyebrow">Кто не подошёл</p><div class="row--gap"><hb-badge tone="neutral">Phuket Homes Ltd.</hb-badge></div></div>
+</div>
+<div class="stack stack--s"><p class="eyebrow">Что проверяли</p>
+<hb-empty kind="genuine" icon="clock" title="Разбивки по проверкам нет" compact>Запись сделана до 11 августа 2026: тогда проверки поимённо и числом не сохранялись.</hb-empty>
+</div>
+<hb-kv two-cols>
+<hb-fact label="Откуда клиент">Реклама, быстрый ответ</hb-fact>
+<hb-fact label="Версия распределения">routing-v3.9</hb-fact>
+<hb-fact label="Номер записи"><code>rd_20260802_0411</code></hb-fact>
+</hb-kv>
+<div class="row--gap" data-live-only data-roles="admin rpo mpo"><button type="button" class="btn btn--s" data-act="log:$|status|triangle-alert|ai|Запись отмечена на проверку|Сотрудник пометил запись для разбора; toast:Запись отмечена на проверку"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg>Отметить на проверку</button></div><hb-day-timeline label="История записи" data-live-only data-events="$"></hb-day-timeline>
+<hb-sec-head title="Заявка страны"></hb-sec-head>
+<div class="cardframe" data-card="$.card"></div>
+</div>
+</hb-drawer>
+
+
+<hb-drawer id="dec-6" title="Партнёр не принял заявку за 15 минут" eyebrow="Запись распределения · переназначено" width="1080">
+<div class="stack">
+<div class="row--gap"><hb-badge tone="overdue">не принял за срок</hb-badge></div>
+<hb-notice tone="warn" icon="triangle-alert" title="Заявка ушла другому партнёру">Ахмед Рашид не нажал «Взять в работу» за 15 минут. <hb-info-tip text="Система сама переназначила заявку следующему партнёру по очереди. У прежнего партнёра она появилась во вкладке «Потерянные» с причиной «Не принята в работу в течение 15 минут»; принять её обратно он не может."></hb-info-tip></hb-notice>
+<hb-kv two-cols>
+<hb-fact label="Была у партнёра">Ахмед Рашид (Emirates Homes LLC)</hb-fact>
+<hb-fact label="Назначена">11.12.2026 17:05</hb-fact>
+<hb-fact label="Срок принятия">15 минут, до 17:20</hb-fact>
+<hb-fact label="Исход">Не принята за срок</hb-fact>
+<hb-fact label="Переназначена">Лейла Насер (Palm Real Estate), 11.12.2026 17:20</hb-fact>
+<hb-fact label="Откуда клиент">Реклама, быстрый ответ</hb-fact>
+<hb-fact label="Номер записи"><code>rd_20261211_1544</code></hb-fact>
+<hb-fact label="Заменило"><code>rd_20261211_1498</code></hb-fact>
+<hb-fact label="Заявка страны"><code>co_5d19b2</code></hb-fact>
+</hb-kv>
+<div class="row--gap" data-live-only data-roles="admin rpo mpo"><button type="button" class="btn btn--s" data-act="log:$|status|triangle-alert|ai|Запись отмечена на проверку|Сотрудник пометил запись для разбора; toast:Запись отмечена на проверку"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg>Отметить на проверку</button></div><hb-day-timeline label="История записи" data-live-only data-events="$"></hb-day-timeline>
+<hb-sec-head title="Заявка страны"></hb-sec-head>
+<div class="cardframe" data-card="$.card"></div>
+</div>
+</hb-drawer>
+<hb-drawer id="dec-7" title="Партнёр отказался от заявки" eyebrow="Запись распределения · отказ партнёра" width="1080">
+<div class="stack">
+<div class="row--gap"><hb-badge tone="refused">отказался</hb-badge></div>
+<hb-notice tone="warn" icon="triangle-alert" title="Заявка ушла другому партнёру">Ахмед Рашид нажал «Отказаться» в 12:08. <hb-info-tip text="Кнопка «Отказаться» есть у партнёра, пока заявка не принята и есть другие подходящие партнёры. Причина записывается как «Отказ», в «Потерянных» у партнёра заявка видна с этой причиной."></hb-info-tip></hb-notice>
+<hb-kv two-cols>
+<hb-fact label="Была у партнёра">Ахмед Рашид (Emirates Homes LLC)</hb-fact>
+<hb-fact label="Назначена">10.12.2026 11:56</hb-fact>
+<hb-fact label="Исход">Отказался</hb-fact>
+<hb-fact label="Причина">Отказ</hb-fact>
+<hb-fact label="Переназначена">Рашид Хан (Gulf Key Realty), 10.12.2026 12:08</hb-fact>
+<hb-fact label="Откуда клиент">Передача агента</hb-fact>
+<hb-fact label="Номер записи"><code>rd_20261210_1488</code></hb-fact>
+<hb-fact label="Заменило"><code>rd_20261210_1461</code></hb-fact>
+<hb-fact label="Заявка страны"><code>co_88a0f4</code></hb-fact>
+</hb-kv>
+<div class="row--gap" data-live-only data-roles="admin rpo mpo"><button type="button" class="btn btn--s" data-act="log:$|status|triangle-alert|ai|Запись отмечена на проверку|Сотрудник пометил запись для разбора; toast:Запись отмечена на проверку"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg>Отметить на проверку</button></div><hb-day-timeline label="История записи" data-live-only data-events="$"></hb-day-timeline>
+<hb-sec-head title="Заявка страны"></hb-sec-head>
+<div class="cardframe" data-card="$.card"></div>
+</div>
+</hb-drawer>
+<div id="ro-conflicts" class="stack" data-roles="admin rpo mpo mi">
+  <hb-kpi-grid cols="3">
+    <hb-kpi data-cnt="conflict.state=open & conflict.kind=dual" label="Открытых конфликтов" value="2" tone="err" note="клиент у двух партнёров" tip="Один клиент у двух партнёров в одной стране."></hb-kpi>
+    <hb-kpi data-cnt="conflict.state=open & conflict.kind=identity" label="Спорная личность" value="1" tone="warn" note="телефон не сошёлся"></hb-kpi>
+    <hb-kpi label="Дольше всех" value="1 д 15 ч" note="висит без разбора" tip="Самый старый неразобранный случай из карточек ниже."></hb-kpi>
+  </hb-kpi-grid>
+  <p class="note">Проверка каждые 15 минут. <hb-info-tip text="Один клиент в двух странах у разных партнёров конфликтом не считается: страны это отдельные заявки Подбор страны."></hb-info-tip></p>
+
+  <hb-panel data-ent="conflict:1" data-show-if="$.state=open">
+  <hb-sec-head data-mock-only title="У двух партнёров в одной стране" tip="Две заявки Подбор страны одного клиента в одной стране ведут разные партнёры"><a class="btn btn--s" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Открыть клиента</a></hb-sec-head><hb-sec-head data-live-only title="У двух партнёров в одной стране: ОАЭ" tip="Две заявки Подбор страны одного клиента в одной стране ведут разные партнёры"><a class="btn btn--s" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Открыть клиента</a></hb-sec-head>
+    <div class="stack stack--s">
+      <p class="note">страна ОАЭ · найдено 11.12.2026 14:20 · висит 22 ч</p>
+      <hb-kv>
+        <hb-fact label="HB-30118 · co_5d19e2" full>ведёт Emirates Homes LLC · назначено 10.12.2026 09:12</hb-fact>
+        <hb-fact label="HB-30127 · co_88a0f4" full>ведёт Gulf Key Realty · назначено 11.12.2026 13:48</hb-fact>
+      </hb-kv>
+      <div><button type="button" class="btn btn--s" data-open="ro-resolve" data-roles="admin rpo mpo">Разобрано</button></div>
+    </div>
+  </hb-panel>
+
+  <hb-panel data-ent="conflict:2" data-show-if="$.state=open">
+  <hb-sec-head data-mock-only title="У двух партнёров в одной стране" tip="Две заявки Подбор страны одного клиента в одной стране ведут разные партнёры"><a class="btn btn--s" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Открыть клиента</a></hb-sec-head><hb-sec-head data-live-only title="У двух партнёров в одной стране: Таиланд" tip="Две заявки Подбор страны одного клиента в одной стране ведут разные партнёры"><a class="btn btn--s" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Открыть клиента</a></hb-sec-head>
+    <div class="stack stack--s">
+      <p class="note">страна ОАЭ · найдено 12.12.2026 07:35 · висит 2 ч</p>
+      <hb-kv>
+        <hb-fact label="HB-30133 · co_a3f610" full>ведёт Gulf Key Realty · назначено 06.12.2026 09:47</hb-fact>
+        <hb-fact label="HB-30136 · co_a3f611" full>ведёт Palm Real Estate · назначено 12.12.2026 07:29</hb-fact>
+      </hb-kv>
+      <div><button type="button" class="btn btn--s" data-open="ro-resolve" data-roles="admin rpo mpo">Разобрано</button></div>
+    </div>
+  </hb-panel>
+
+  <hb-panel data-ent="conflict:3" data-show-if="$.state=open">
+  <hb-sec-head title="Личность не сошлась по телефону" tip="Обращение пришло с телефоном, который ведёт к другому участнику"><div class="row--gap">
+      <a class="btn btn--s" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Участник 1</a>
+      <a class="btn btn--s" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Участник 2</a>
+    </div></hb-sec-head>
+    <div class="stack stack--s">
+      <p>Телефон ведёт к другому участнику, чем указан в обращении.</p>
+      <p class="note">с 10.12.2026 18:05 · висит 1 д 15 ч · обращений за этим: 3</p>
+      <p class="note">обращения: PO-20931, PO-20927, PO-20915</p>
+      <div><button type="button" class="btn btn--s" data-open="ro-resolve" data-roles="admin rpo mpo">Разобрано</button></div>
+    </div>
+  </hb-panel>
+
+  <hb-notice icon="info" data-roles="mi">«Разобрано» ставят РПО, МПО и администратор.</hb-notice>
+</div>
+
+<div id="ro-rules" class="stack">
+  <hb-notice icon="info" data-roles="admin rpo">Правила меняют РПО и администратор. <hb-info-tip text="Прежний флаг «руководитель партнёрского отдела» в учётке больше не нужен."></hb-info-tip></hb-notice>
+  <hb-notice icon="lock" data-roles="mpo rm mar mi">Вам доступны просмотр и «Показать план». <hb-info-tip text="Менять правила и переназначать карточки могут РПО и полный администратор."></hb-info-tip></hb-notice>
+
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="Сегодня" value="12.12.2026" note="режим «По очереди»"></hb-kpi>
+    <hb-kpi label="Следующий менеджер" value="Илья Волков" note="по текущему режиму"></hb-kpi>
+    <hb-kpi label="В отделе" value="5" note="менеджеров"></hb-kpi>
+    <hb-kpi data-cnt="queue.inQueue=1" label="В очереди" value="4" note="из 5, один снят" ring="80"></hb-kpi>
+  </hb-kpi-grid>
+
+  <hb-panel>
+  <hb-sec-head title="Состав очереди" tip="Снятая галочка выводит менеджера из очереди во всех режимах, но закреплённых за ним людей не забирает"></hb-sec-head>
+    <div class="stack stack--s">
+      <hb-check data-act-change="queue:m-anna.inQueue=@value; log:queue:main|config|users|sys|Состав очереди изменён|Анна Петрова: @value (1 в очереди, 0 снят); toast:Состав очереди изменён: Анна Петрова" checked data-roles="admin rpo" data-view="mpo rm mar mi"></hb-check>
+      <hb-check data-act-change="queue:m-ilya.inQueue=@value; log:queue:main|config|users|sys|Состав очереди изменён|Илья Волков: @value (1 в очереди, 0 снят); toast:Состав очереди изменён: Илья Волков" checked data-roles="admin rpo" data-view="mpo rm mar mi"></hb-check>
+      <hb-check data-act-change="queue:m-sergey.inQueue=@value; log:queue:main|config|users|sys|Состав очереди изменён|Сергей Ким: @value (1 в очереди, 0 снят); toast:Состав очереди изменён: Сергей Ким" checked data-roles="admin rpo" data-view="mpo rm mar mi"></hb-check>
+      <hb-check data-act-change="queue:m-darya.inQueue=@value; log:queue:main|config|users|sys|Состав очереди изменён|Дарья Осипова: @value (1 в очереди, 0 снят); toast:Состав очереди изменён: Дарья Осипова" checked data-roles="admin rpo" data-view="mpo rm mar mi"></hb-check>
+      <hb-check data-act-change="queue:m-maria.inQueue=@value; log:queue:main|config|users|sys|Состав очереди изменён|Мария Орлова: @value (1 в очереди, 0 снят); toast:Состав очереди изменён: Мария Орлова" data-roles="admin rpo" data-view="mpo rm mar mi"></hb-check>
+      <p class="note">Состав изменил: Анна Петрова, 05.12.2026 17:40.</p>
+    </div>
+  </hb-panel>
+
+  <hb-panel>
+  <hb-sec-head title="Режим" tip="Как новые регистрации раскладываются между менеджерами отдела"></hb-sec-head>
+    <div class="stack">
+      <hb-radio-group data-act-change="queue:main.mode=@value; log:queue:main|config|settings|sys|Режим очереди|Режим: @value; toast:Режим очереди: @value" label="Режим" data-roles="admin rpo" data-view="mpo rm mar mi">
+        <hb-option value="rotation" selected note="По кругу, режим по умолчанию.">По очереди</hb-option>
+        <hb-option value="single" note="Все регистрации одному сотруднику.">Все на одного</hb-option>
+        <hb-option value="schedule" note="В периоде круг только по названным.">По графику</hb-option>
+      </hb-radio-group>
+      <hb-select data-act-change="queue:main.single=@value; toast:Принимает всё: @value" label="Принимает всё" placeholder="Выберите сотрудника" data-roles="admin rpo" data-view="mpo rm mar mi">
+        <hb-option mark="АП">Анна Петрова</hb-option><hb-option mark="ИВ">Илья Волков</hb-option><hb-option mark="СК">Сергей Ким</hb-option>
+      </hb-select>
+      <p class="eyebrow">График</p>
+      <div class="hb-grid hb-grid--3">
+        <hb-date-range label="Период" preset="custom" from="2026-12-15" to="2026-12-31" data-roles="admin rpo" data-view="mpo rm mar mi"></hb-date-range>
+        <hb-multi-select label="Кто распределяет" data-roles="admin rpo" data-view="mpo rm mar mi">
+          <hb-option selected>Илья Волков</hb-option><hb-option selected>Сергей Ким</hb-option><hb-option>Анна Петрова</hb-option><hb-option>Дарья Осипова</hb-option>
+        </hb-multi-select>
+        <hb-select label="Пометка" data-roles="admin rpo" data-view="mpo rm mar mi">
+          <hb-option selected>Отпуск</hb-option><hb-option>Больничный</hb-option><hb-option>Командировка</hb-option>
+        </hb-select>
+      </div>
+      <div class="row--gap" data-roles="admin rpo" data-view="mpo rm mar mi">
+        <button type="button" class="btn btn--s" data-act="log:queue:main|config|calendar|sys|Период добавлен в график|Новый период графика добавлен; toast:Период добавлен в график"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить период</button>
+      </div>
+      <hb-notice tone="warn" icon="triangle-alert" title="В графике дыра">13.12.2026 - 14.12.2026 никто не назван. <hb-info-tip text="Регистрации этих дней пойдут по общему кругу."></hb-info-tip></hb-notice>
+      <div class="row--gap">
+        <button type="button" class="btn btn--acc" data-roles="admin rpo" data-view="mpo rm mar mi" data-act="log:queue:main|config|settings|sys|Правила очереди сохранены|Режим, состав и график записаны; toast:Правила очереди сохранены">Сохранить</button>
+        <button type="button" class="btn" data-roles="admin rpo" data-view="mpo rm mar mi" data-act="queue:main.mode=rotation; queue:m-anna.inQueue=1; queue:m-ilya.inQueue=1; queue:m-sergey.inQueue=1; queue:m-darya.inQueue=1; queue:m-maria.inQueue=0; log:queue:main|config|history|sys|Возврат к сохранённому|Правила очереди возвращены; toast:Возвращено сохранённое состояние очереди">Вернуть сохранённое</button>
+      </div>
+      <p class="note">Последняя правка: Анна Петрова, 05.12.2026 17:42.</p>
+    </div>
+  </hb-panel>
+
+  <hb-panel>
+  <hb-sec-head title="Незакреплённые карточки" tip="Карточки агентов и локальных партнёров без ответственного"></hb-sec-head>
+    <div class="stack stack--s">
+      <p>Без ответственного: <b data-f="queue:main.unpinned" data-f-as="text">7</b> карточек.</p>
+      <div class="row--gap">
+        <button type="button" class="btn" data-open="ro-plan" data-roles="admin rpo mpo rm mar mi" data-act="toast:План собран: сухой просмотр, ничего не записано">Показать план</button>
+      </div>
+    </div>
+  </hb-panel>
+</div>
+
+<hb-drawer id="dec-m" title="Назначено вручную" eyebrow="Запись распределения · назначено вручную" width="1080" data-live-only><div class="stack"><div class="row--gap"><hb-badge data-f="$.state" tone="won">назначено вручную</hb-badge></div><hb-notice icon="info" title="Решение сотрудника">Запись создана при ручном назначении на странице журнала.</hb-notice><hb-day-timeline label="История записи" data-events="$"></hb-day-timeline><hb-sec-head title="Заявка страны"></hb-sec-head>
+<div class="cardframe" data-card="$.card"></div>
+</div><button slot="foot" type="button" class="btn" data-roles="admin rpo mpo" data-show-if="$.src=rd-0877" data-act="route:rd-0877.state=none; $.exists=0; log:route:rd-0877|status|history|in|Ручное назначение отменено|Запись снова в списке «Никто не подошёл»; toast:Ручное назначение отменено, запись вернулась в «Никто не подошёл»">Отменить назначение</button><button slot="foot" type="button" class="btn" data-roles="admin rpo mpo" data-show-if="$.src=rd-0615" data-act="route:rd-0615.state=none; $.exists=0; log:route:rd-0615|status|history|in|Ручное назначение отменено|Запись снова в списке «Никто не подошёл»; toast:Ручное назначение отменено, запись вернулась в «Никто не подошёл»">Отменить назначение</button></hb-drawer>
+<hb-modal id="ro-resolve" title="Отметить разобранным" size="s">
+  <div class="stack">
+    <hb-textarea id="rs-why" label="Что решили" hint="Кто остаётся, что сделано." rows="3" required placeholder="Например: остаётся Emirates Homes LLC, вторая заявка передана ему"></hb-textarea>
+    <p class="note">Отметку отменить нельзя. <hb-info-tip text="Запись получит автора, время и причину. Заявки здесь не переназначаются: кто остаётся, решает человек существующей дверью."></hb-info-tip></p>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo mpo" data-act="need:#rs-why; $.state=resolved; log:$|status|check|in|Случай разобран|{#rs-why}; toast:Случай отмечен разобранным, убран из списка открытых">Отметить</button>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+</hb-modal>
+
+<hb-modal id="ro-plan" title="План переназначения" size="m">
+  <div class="stack">
+    <p class="note">Сухой просмотр: ничего не записано. <hb-info-tip text="Применение возможно только при свежем плане: если очередь изменилась, план покажется заново."></hb-info-tip></p>
+    <hb-col-table id="ro-plan-t" label="План переназначения" min-width="560px">
+      <hb-col key="who" label="Кто" primary width="minmax(200px, 1.4fr)"></hb-col>
+      <hb-col key="kind" label="Вид" width="140px"></hb-col>
+      <hb-col key="to" label="Достанется" width="minmax(160px, 1fr)"></hb-col>
+      <hb-row key="p1"><hb-cell><span class="hbct__l1">Prime Realty</span></hb-cell><hb-cell><span class="hbct__l1">Агент</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell></hb-row>
+      <hb-row key="p2"><hb-cell><span class="hbct__l1">Siam Estate Co.</span></hb-cell><hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell><hb-cell><span class="hbct__l1">Сергей Ким</span></hb-cell></hb-row>
+      <hb-row key="p3"><hb-cell><span class="hbct__l1">Dubai Prime Agents</span></hb-cell><hb-cell><span class="hbct__l1">Агент</span></hb-cell><hb-cell><span class="hbct__l1">Дарья Осипова</span></hb-cell></hb-row>
+    </hb-col-table>
+    <p class="note">Показаны 3 из 7 карточек.</p>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="ro-reassign" data-roles="admin rpo" data-act="toast:План свежий, подтвердите закрепление">Переназначить 7</button>
+</hb-modal>
+
+<hb-confirm id="ro-reassign" title="Закрепить 7 карточек по плану?" confirm="Переназначить 7" data-act="queue:main.unpinned=0; log:queue:main|config|users|sys|Карточки закреплены по плану|Переназначено 7 карточек; toast:Закреплено 7 карточек по плану, незакреплённых нет">Откатить можно только обратным переназначением.</hb-confirm>
+
+<div data-mock-only><h2 class="h4">Состояния макета</h2>
+<div class="stack">
+  <hb-empty kind="genuine" icon="route" title="Клиентов ещё никому не распределяли">Первая запись появится с первым клиентом.</hb-empty>
+  <hb-empty kind="genuine" icon="check" title="Открытых конфликтов нет">Спорной личности тоже нет.</hb-empty>
+  <hb-loading shape="table" rows="4"></hb-loading>
+  <hb-notice tone="err" icon="circle-alert" title="Не удалось загрузить журнал">Сервер не ответил. Нажмите «Обновить».</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Уже разобрано другим">Список обновлён.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="План изменился">Круг сдвинулся, посмотрите план заново.</hb-notice>
+</div></div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Верх страницы как на Сводке: период (по умолчанию «Всё время», даты с первой записи журнала), страна, «Обновить», время данных и «i». Фильтр «Страна» перенесён сюда из строки фильтров журнала, в строке фильтров остались «Исход» и «Вмешательство». Верх видят Админ, РПО, МПО, МИ.</li>
+<li>Сводка над журналом (панель «Сводка решений», Админ, РПО, МПО, МИ, как журнал): плитки «Решения» 55 с мини-графиком по месяцам, «Назначено» 38 из 55, «Вручную» 6 из 55, «Не назначено» 12 из 55 (кольца долей); график решений по месяцам (4+7+9+10+11+14 = 55); полоса исходов 38+7+4+1+3+2 = 55 (как пункты фильтра «Исход»); страны 24+15+10+6 = 55. Итог 55 сходится с подвалом «Показано 7 из 55» (в сумму входят пять записей об исходах принятия партнёром: три «не принял за срок» и два «отказался»; в плитки «Назначено» и «Не назначено» они не входят, это в «i» плитки «Назначено»).</li>
+<li>Смотреть «Решения»: вкладка «Решения», журнал таблицей, строка журнала открывает шторку (отдельной кнопки «Подробнее» нет): «Кого рассматривали», «Кто подошёл», «Кто не подошёл», таблица «Что проверяли» (проверка, что сделали, «Сняла», причины отсева под названием), поля «Откуда клиент», «Версия распределения», «Номер записи», «Заменило», «Вмешался», «Причина», «Снятые рубежи» (рубежи, снятые правом). Семь записей: назначен, никто не подошёл, не принял за срок, ручное вмешательство, отказался, страна без настроенных партнёров, запись старше 11.08.2026 без разбивки. Админ, РПО, МПО, МИ.</li>
+<li>Смотреть «Конфликты»: вкладка с числом, плитки hb-kpi «Открытых конфликтов» 2, «Спорная личность» 1 (вместе 3, как число на вкладке) и «Дольше всех» (самый старый случай из карточек), карточки «У двух партнёров в одной стране» (заявки Country Selection с HB-номером и co_ ID, кто ведёт, когда назначено) и «Личность не сошлась по телефону» (причина, с какого времени, число и номера обращений). Админ, РПО, МПО, МИ.</li>
+<li>«Обновить», ссылки «Подключения», «Партнёры», «Разбор переписки», «Открыть клиента» и «Участник 1», «Участник 2»: кнопка в шапке и ссылки под ней, у карточек конфликтов. Админ, РПО, МПО, МИ.</li>
+<li>«Разобрано» и «Отметить разобранным»: кнопка на карточках конфликтов открывает окно с обязательным полем «Что решили», запись получает автора, время и причину, переназначения нет. Админ, РПО, МПО; у МИ кнопки нет, вместо неё плашка (как сейчас, решение 633).</li>
+<li>Настройка очереди (вкладка «Правила очереди»): плитки hb-kpi «Сегодня», «Следующий менеджер», «В отделе», «В очереди» 4 из 5 с кольцом (вместо полосы hb-stat-strip), «Состав очереди» флажками, режим «По очереди / Все на одного / По графику» с периодами, «Сохранить», «Вернуть сохранённое», «Показать план» (окно с таблицей Кто, Вид, Достанется), «Переназначить 7» (окно плана и подтверждение). Решение 3: менять могут РПО и полный администратор, прежний флаг руководителя убран, плашка это говорит. МПО, МИ смотрят: поля и «Сохранить» выключены, «Показать план» работает. РМ и МАР видят то же на экране «Агенты, Распределение регистраций» (<a href="39-agenty-distribution.html">файл 39</a>), на эту страницу у них входа нет. Это тот же экран, что в «Агентах»: вместе с ним меняется компонент.</li>
+<li>Дежурный на сегодня остался на экране «Агенты, Распределение регистраций» и в таблице прав этой вкладки не значится.</li>
+<li>Решения владельца по заявкам: каждая запись журнала ссылается на заявку своей страны Country Selection (HB-номер и ID co_), у Request своей записи нет; передача клиента на несколько стран даёт отдельные записи.</li>
+<li>Состояния: пустой журнал, пустые конфликты, загрузка, ошибка загрузки, «Запись уже разобрана другим», «План изменился» под заголовком «Состояния макета».</li>
+<li>Роли РМ и МАР: в таблице прав у строки настройки очереди стоит «смотр.», поэтому страница им открыта (data-page-roles), но видна только вкладка «Правила очереди» с полями в режиме просмотра и «Показать план»; журнал и конфликты скрыты.</li>
+<li>Пунктов BIT-145 нет, держимся таблицы прав и справочника.</li>
+<li>НУЖЕН КОМПОНЕНТ: нет. Участники в шторке показаны бейджами hb-badge вместо плашек pill; шторка заменила раскрывающиеся строки &lt;details&gt; журнала.</li>
+<li>НОВОЕ BIT-145 V6 п.28, 29, 79, 80 (13.12.2026): исход «не принял за срок» в журнале решений (бейдж из двух слов, «за 15 минут, переназначено на ...» во второй строке ячейки): строка rd-1544 (HB-30169, партнёр Ахмед Рашид не принял, дальше Palm Real Estate) и шторка «Партнёр не принял заявку за 15 минут» (кто был, когда назначена, срок, кому переназначена); пункт фильтра «Исход», доля «Не принял за срок» (3) в полосе исходов. Записи создаёт система сама, правок и кнопок нет. Админ, РПО, МПО, МИ, как журнал.</li>
+<li>НОВОЕ BIT-145 V6 п.81 (13.12.2026): исход «отказался» (причина «Отказ» во второй строке ячейки и в шторке): строка rd-1488 (HB-30127, Ахмед Рашид нажал «Отказаться», дальше Gulf Key Realty) и шторка «Партнёр отказался от заявки»; пункт фильтра «Исход», доля «Отказался» (2) в полосе исходов. Тот же исход виден партнёру во вкладке «Потерянные» (страница Closer, 16).</li>
+<li>НОВОЕ BIT-145 V6 (правка после проверки 13.12.2026): запись HB-30141 приведена к карточке 23 (заявка co_8f3a21, назначена Emirates Homes LLC 10.12.2026 09:12, строка стоит по времени между записями 10.12 12:08 и 06:15); у HB-30127 ID страны co_88a0f4 как в карточке конфликта ниже, отказ в 12:08 через 12 минут после назначения в 11:56 (срок принятия 15 минут). Фильтр «Исход» и бейджи называют исходы «Не принял за срок» и «Отказался».</li>
+<li>Данные приведены к канону 14.12.2026: очередь распределения как на странице 39 (режим «По очереди», следующий менеджер Илья Волков, состав Анна Петрова, Илья Волков, Сергей Ким, Дарья Осипова в очереди, Мария Орлова снята; в отделе 5, в очереди 4); партнёр Costa Sol Inmobiliaria заменён на Costa Sol Partners.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 5/5, пунктов BIT-145 0/0, самописного: 0, исправлено: страница открыта РМ и МАР (смотр. в строке настройки очереди), журнал, конфликты, ссылки и кнопка «Обновить» скрыты от них, поля правил и «Показать план» открыты им на просмотр ; нужны компоненты: нет ; не исправить: нет -->
+</body></html>

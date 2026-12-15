@@ -1,0 +1,123 @@
+/* Этап 2, пакет Б «Объекты» переноса кабинета агента на maket-2 (18.11.2026): карточки каталога, карточка объекта, подборки.
+   Цвета и шрифты наши (--hb-*). Все правила под `:where(.hb) .kab--agent`: публичный каталог и страницы объекта вне /partner не получают ничего.
+   Кнопки, переключатели, поля, фильтры, чипы-пилюли и кнопка выбора на фото карточки (.ocard__pick) не меняются, только статика. */
+
+/* 1. Карточка каталога .ocard (HbObjectCard, макет .ob-card): скругление 16, рамка 1 px внутренней тенью (поверх фото она не видна, как в макете),
+   наведение добавляет тень, выбранная - рамка 2 px акцента. Поля тела 12/16/14, название 16/22, строки места в одну строку с многоточием, цена 18/24. */
+:where(.hb) .kab--agent .ogrid { gap: 16px; }
+:where(.hb) .kab--agent .ocard { border: 0; border-radius: var(--hb-r-xl); box-shadow: inset 0 0 0 1px var(--hb-line); transition: box-shadow var(--hb-dur-1, .15s); }
+@media (hover: hover) { :where(.hb) .kab--agent .ocard:hover { box-shadow: inset 0 0 0 1px var(--hb-line), var(--hb-e2); } }
+/* Кольцо выбора и фокуса рисует ::after поверх фото: внутренняя тень лежит под фото и сверху и по бокам не видна. */
+:where(.hb) .kab--agent .ocard::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; }
+:where(.hb) .kab--agent .ocard.is-sel::after, :where(.hb) .kab--agent .ocard:has(.pt-stretch:focus-visible)::after { box-shadow: inset 0 0 0 2px var(--hb-sel-bd); }
+/* Метка на фото: пилюля на белом, подпись 12/16 без прописных (зелёная у «Готов»), отступ 10. */
+:where(.hb) .kab--agent .ocard__tag { left: 10px; top: 10px; padding: 4px 8px; border-radius: var(--hb-r-pill); font: 600 var(--hb-fs-min)/16px var(--font-display); letter-spacing: 0; text-transform: none; }
+:where(.hb) .kab--agent .ocard__tag:not(.badge--ok) { background: var(--hb-paper); color: var(--hb-ink); }
+:where(.hb) .kab--agent .ocard__b { gap: 4px; padding: 12px 16px 12px; }
+:where(.hb) .kab--agent .ocard__b > h3 { line-height: 22px; }
+:where(.hb) .kab--agent .ocard__w > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
+:where(.hb) .kab--agent .ocard__p { margin-top: 8px; font-size: 18px; line-height: 24px; }
+:where(.hb) .kab--agent .aprice__o { font-size: var(--hb-fs-cap); line-height: 18px; color: var(--hb-ink-2); }
+:where(.hb) .kab--agent .ocard__s { margin-top: 8px; padding: 8px 8px; border-radius: 8px; }
+:where(.hb) .kab--agent .ocard__s b { font-size: var(--hb-fs-small); }
+@container kab (max-width: 899px) {
+  :where(.hb) .kab--agent .ogrid { gap: 12px; }
+  :where(.hb) .kab--agent .ocard__pic { height: 168px; }
+}
+
+/* 2. Карточка объекта (макет k-obekt): «Коротко» и «Ваша доля» рядом от 900, на телефоне друг под другом; крошки 14/20. */
+:where(.hb) .kab--agent .obj-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--hb-sp-4); }
+@container kab (min-width: 900px) {
+  :where(.hb) .kab--agent .obj-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hb-sp-4); align-items: stretch; }
+  :where(.hb) .kab--agent .obj-side > :only-child { grid-column: 1 / -1; }
+}
+:where(.hb) .kab--agent .crumbs { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .kab--agent .crumbs a { display: inline-flex; align-items: center; min-height: 32px; padding: 0; font-family: var(--font-display); font-weight: 600; }
+:where(.hb) .kab--agent .crumbs [aria-current] { color: var(--hb-ink); }
+/* Длинное название не переносит строку и не ломает ширину: звено режется многоточием (19.11.2026). */
+:where(.hb) .kab--agent .crumbs ol { flex-wrap: nowrap; min-width: 0; }
+:where(.hb) .kab--agent .crumbs li { flex: none; }
+:where(.hb) .kab--agent .crumbs li:last-child { flex: 0 1 auto; min-width: 0; }
+:where(.hb) .kab--agent .crumbs li:last-child > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container kab (max-width: 899px) {
+  /* Телефон: одна ссылка на родителя «‹ Раздел» (предпоследнее звено), без названия (в шапке оно и так есть). */
+  :where(.hb) .kab--agent .crumbs li:not(:nth-last-child(2), :only-child) { display: none; }
+  :where(.hb) .kab--agent .crumbs li:not(:only-child)::before { content: ""; width: 6px; height: 6px; border: 0; border-left: 1.5px solid var(--hb-control); border-bottom: 1.5px solid var(--hb-control); transform: rotate(45deg); }
+  :where(.hb) .kab--agent .crumbs a { min-height: 44px; }
+}
+
+/* 3. Список подборок (макет .kp-list): одна панель, строки через линию, без отдельных карточек. Поиск и пилюли как у партнёра (решение владельца 28.11.2026), без своих правил кабинета агента. */
+:where(.hb) .kab--agent .plist { gap: 0; overflow: hidden; border: 1px solid var(--hb-line); border-radius: var(--hb-r-xl); background: var(--hb-paper); }
+:where(.hb) .kab--agent .plist > .pcard { gap: 4px 16px; padding: 16px 20px 16px 16px; border: 0; border-radius: 0; background: none; }
+:where(.hb) .kab--agent .plist > .pcard + .pcard { border-top: 1px solid var(--hb-line); }
+/* Статусы подборки («Есть отзыв», «Новый отзыв») стоят в одну строку и переносятся только при нехватке места; строка просмотров на своей строке во всю ширину колонки. Средней колонке даём место, чтобы строка просмотров на 1440 не переносилась и строки списка были одной высоты (21.11.2026). */
+:where(.hb) .kab--agent .plist > .pcard .pcard__see { display: flex; flex-flow: row wrap; align-items: center; gap: 4px 8px; }
+:where(.hb) .kab--agent .plist > .pcard .pcard__see > p { flex: 0 0 100%; }
+/* До 1279 px каркаса ряд действий (328 px) не помещается третьей колонкой: имя и состояние сжимались в узкий многострочный текст (1024, 01.12.2026), поэтому ряд уходит отдельной строкой справа. */
+@container kab (min-width: 900px) {
+  :where(.hb) .kab--agent .plist > .pcard { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  :where(.hb) .kab--agent .plist > .pcard > .pcard__acts { grid-column: 1 / -1; }
+}
+@container kab (min-width: 1280px) {
+  :where(.hb) .kab--agent .plist > .pcard { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 328px; }
+  :where(.hb) .kab--agent .plist > .pcard > .pcard__acts { grid-column: auto; }
+}
+/* Строка подборки нажимается целиком: подсветка при наведении. Правило выше (background: none) весомее общего `.pcard--open:hover` из hb-kab-ag-collections.css, поэтому без этой строки наведение фон не меняло (находка 19.11.2026). */
+@media (hover: hover) { :where(.hb) .kab--agent .plist > .pcard--open:hover { background: var(--hb-tint); } }
+:where(.hb) .kab--agent .plist > .pcard.is-sel { padding: 16px 20px 16px 16px; border-width: 0; background: var(--hb-tint); box-shadow: inset 3px 0 0 var(--hb-accent); }
+:where(.hb) .kab--agent .plist > .pcard + .pcard.is-sel { border-top: 1px solid var(--hb-line); }
+@container kab (max-width: 899px) {
+  :where(.hb) .kab--agent .plist > .pcard { padding: 16px 16px 16px 12px; }
+}
+
+/* 4. Карточка подборки (макет k-podborka): действия обычным рядом кнопок, плитки показателей с подписью прописными, объекты одной панелью через линию. */
+:where(.hb) .kab--agent .cd-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+:where(.hb) .kab--agent .cd-stats .stat > span { font: 600 var(--hb-fs-min)/16px var(--font-display); letter-spacing: .04em; text-transform: uppercase; color: var(--hb-ink-2); }
+:where(.hb) .kab--agent .cd-items { gap: 0; margin: 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--hb-line); border-radius: var(--hb-r-xl); background: var(--hb-paper); }
+:where(.hb) .kab--agent .cd-items > li { padding: 16px 20px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+:where(.hb) .kab--agent .cd-items > li + li { border-top: 1px solid var(--hb-line); }
+
+/* Панель над каталогом (макет `.ob-meta`, решение владельца 18.11.2026 16:10: одна линия). Замер на dev (18.11.2026, живые шрифты): шесть частей занимают 1058 px плюс зазоры, то есть
+   ~1090 px колонки при компактных отступах; колонка = ширина кабинета минус ~320 (меню и поля). Значит, одна линия физически получается от кабинета ~1420 (окно 1440 с полосой прокрутки); на 1024-1280 колонка 700-960 px и
+   шести частей в ней не уместить без потери подписей (кнопка с подписью «Сначала большая доля» одна 211 px).
+   Прежняя правка (16:48, затем «до 1600») при нехватке места прижимала правую группу ВПРАВО второй строкой, а «Показывать долю» падала на третью: владелец увидел счётчик слева сверху и
+   органы управления справа внизу, «разошлись на разные строчки» (повторная жалоба 18.11.2026 вечером). Теперь: от 1420 одна линия (счётчик, «Выбрать все» слева, вид, сортировка, цены, доля справа);
+   от 900 до 1419 ровно две строки, обе слева: «Найдено / Выбрать все» и «Показывать долю» справа в первой, вид, сортировка и цены началом слева во второй (568 px, влезает в колонку от 1000).
+   Обёртки группы у нас нет: перенос даёт разрыв строки `::after`. На телефоне остаётся прежняя раскладка. */
+@container kab (min-width: 900px) {
+  :where(.hb) .kab--agent .fmeta:has(.view) { gap: 4px 8px; min-height: 40px; }
+  :where(.hb) .kab--agent .fmeta:has(.view)::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  :where(.hb) .kab--agent .fmeta:has(.view) > * { order: 1; margin-top: 0; }
+  :where(.hb) .kab--agent .fmeta:has(.view) > .view { order: 3; margin-left: 0; height: auto; }
+  :where(.hb) .kab--agent .fmeta:has(.view) > .fmeta__sort { order: 4; margin-left: 0; }
+  :where(.hb) .kab--agent .fmeta:has(.view) > .fmeta__cur { order: 5; }
+  :where(.hb) .kab--agent .fmeta:has(.view) > .switch { order: 1; margin-left: auto; }
+  :where(.hb) .kab--agent .fmeta .view > button { flex: none; min-width: 40px; padding: 0 8px; gap: 8px; font-weight: 600; font-size: var(--hb-fs-small); }
+  :where(.hb) .kab--agent .fmeta :is(.fmeta__sort, .fmeta__cur) .cs__btn { padding-right: 28px; }
+}
+@container kab (min-width: 1420px) {
+  :where(.hb) .kab--agent .fmeta:has(.view)::after { content: none; }
+  :where(.hb) .kab--agent .fmeta:has(.view) > .view { margin-left: auto; }
+  :where(.hb) .kab--agent .fmeta:has(.view) > .switch { order: 6; margin-left: 0; }
+}
+
+/* Телефон: значки вида «Списком / На карте» без подписей (пункт /qa AG-99). Сегментное правило кабинета (hb-kab-ag-v2.css, п. 10) стоит позже и той же силы,
+   поэтому прежнее `font-size: 0; gap: 0` из hb-kab-ag-objects.css на нём проигрывало; здесь сила выше, сегмент не ослабляется. Порог по ширине кабинета (оболочка .kab на всю ширину экрана, то же число, что у прежнего правила по экрану). */
+@container kab (max-width: 899px) {
+  :where(.hb) .kab--agent .fmeta .view > button { gap: 0; font-size: 0; }
+}
+
+/* Блок «Ваша доля» на странице объекта (HbMoneyBlock, правка владельца 18.11.2026): внутри зелёной панели короткий блок `.sh` сам был второй
+   плашкой с полем 16, поэтому строка доли, кнопка и ступени стояли на 35 px от края, а «Правило брони» на 19. Эталон - «Правило брони»: поля даёт
+   только панель (по бокам 18), верх и низ те же 18, внутренняя плашка и её поле убраны, зазор над раскрывашкой один (gap панели). */
+:where(.hb) .kab--agent .panel--tint:has(> .sh) { padding-block: 16px; }
+:where(.hb) .kab--agent .panel--tint > .sh { padding: 0; border-radius: 0; background: none; }
+
+/* Описание на странице объекта (правка владельца 18.11.2026). Причины: обрезка `.p-desc--clamp` лежит только в pages/catalog.css, который грузят публичные страницы
+   каталога, в кабинете её не было и текст всегда шёл целиком при живой кнопке «Подробнее»; ширину абзаца ограничивал `.hb-prose` (max-width 680), справа в панели
+   оставалась пустота. Обрезка 5 строк как `.ok-desc.is-clamp` макета k-obekt, абзац на всю панель. Кнопка показывается только при реальной обрезке (HbProjectDescription). */
+:where(.hb) .kab--agent .obj-pub .p-desc { max-width: none; }
+:where(.hb) .kab--agent .obj-pub .p-desc--clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+
+/* Кабинет без круга Спутника (местный партнёр, /broker): запас под круг внизу страницы не нужен, пустоты нет. */
+:where(.hb) .kab--agent:not(:has(.sputnik)) > .kab__main:not(:has(> .agm)) { padding-bottom: var(--hb-sp-5); }

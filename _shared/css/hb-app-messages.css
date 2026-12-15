@@ -1,0 +1,38 @@
+/*
+ * «Сообщения» и чат в телефонном каркасе приложения агента: AppMessages (src/components/partner/app/AppMessages.tsx),
+ * замысел приложения агента, запрос 14; вид по принятому макету (maket/js/screens/messages.js, chat.js).
+ * Экран собран из прежних блоков раздела (.agm, ThreadList, ChatView, hb-kab-ag-messages.css): здесь только то, чем
+ * телефонная подача отличается от узкого экрана сайта. Все правила под .kab--app и .agm--app либо .app-msgs__*: прежняя
+ * страница «Сообщений» на компьютере и на телефоне вне каркаса не меняется. Цвета токенами кита, размеры числами шкалы кита.
+ *
+ * Высоту окна браузера здесь не брать (100vh, 100dvh): в окне Telegram окно выше видимой части. Переписка тянется до низа
+ * оболочки (.kab: min-height var(--hb-kab-h), в Telegram её ставит адаптер), а с открытой клавиатурой её низ по видимой
+ * части окна ставит AppMessages.tsx (chatFit), как окно формы передачи (AppTransfer.tsx).
+ */
+
+/* одна колонка на любой ширине (в окне Telegram на компьютере экран тоже телефонный): список и переписка по очереди */
+:where(.hb) .kab--app .agm.agm--app { grid-template-columns: minmax(0, 1fr); }
+:where(.hb) .kab--app .agm.agm--app > .agm__l { border-inline-end: 0; }
+:where(.hb) .kab--app .agm.agm--app.agm--chat > .agm__l { display: none; }
+
+/* список: поля телефона и на ширине компьютера, вкладки «Сообщения | Уведомления» над карточкой списка */
+:where(.hb) .kab--app > .kab__main:has(> .agm.agm--app.agm--list) { gap: 12px; padding: 16px 16px 12px; }
+
+/* переписка: во всю ширину и высоту области экрана, без рамки карточки и без запаса снизу (нижнего ряда нет) */
+:where(.hb) .kab--app > .kab__main:has(> .agm.agm--app.agm--chat) { gap: 0; padding: 0; }
+:where(.hb) .kab--app > .kab__main > .agm.agm--app.agm--chat { min-height: 0; border: 0; border-radius: 0; }
+
+/* шапка переписки: имя и «‹ Сообщения» стоят в шапке каркаса, здесь остаётся строка пояснения (роль, менеджер, заявка) */
+:where(.hb) .kab--app .agm.agm--app .dh { min-height: 0; padding: 8px 16px; }
+:where(.hb) .kab--app .agm.agm--app .dh > :is(.btn--icon, .avatar) { display: none; }
+:where(.hb) .kab--app .agm.agm--app .dh b { display: none; }
+
+/* строка ввода: места под круг «Спутника» в каркасе нет; низ над безопасной зоной системы и Telegram (Bot API 8.0) */
+:where(.hb) .kab--app .agm.agm--app .mcomp { padding: 8px 12px max(8px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px)); }
+
+/* вкладка «Уведомления»: та же лента, что в слое колокольчика, карточкой; строки во всю ширину карточки */
+:where(.hb) .kab--app .panel.app-msgs__ntf { gap: 8px; padding: 12px 0 4px; }
+:where(.hb) .kab--app .app-msgs__ntf > :is(.contact, .note) { padding-inline: 16px; }
+
+/* вкладки «Сообщения» и «Контакты» в карточке списка: по 50% ширины, содержимое по центру */
+:where(.hb) .kab--app .agm__tabs .tabs__list [role="tab"] { flex: 1 1 0; min-width: 0; justify-content: center; }

@@ -1,0 +1,23 @@
+/*
+ * Движение телефонного каркаса в приложении из магазина (запрос М10б; HbAppFrame, hb-app-pull.tsx). Все правила стоят под
+ * признаками, которые ставит только среда native: data-hb-enter на области экрана (переход вперёд на экран со стрелкой «назад»;
+ * значение - платформа) и data-hb-pull на корне каркаса (у экрана есть обновление потягиванием). В браузере и в окне Telegram
+ * признаков нет, и ни одно правило не совпадает. Шапка и нижний ряд не двигаются: движется только область экрана.
+ *
+ * iPhone и iPad: область въезжает справа (от 28% ширины к нулю) с проявлением, 260 мс, плавное замедление (кривая кита
+ * --hb-ease). Android: короткое проявление со сдвигом снизу на 12 px, 180 мс. Возврат, жест от края и смена вкладки - без
+ * движения (признака нет). При системной настройке «уменьшить движение» движения нет вовсе.
+ */
+@keyframes hb-app-enter-ios { from { opacity: 0; transform: translateX(28%); } }
+@keyframes hb-app-enter-android { from { opacity: 0; transform: translateY(12px); } }
+:where(.hb) .kab--app > .kab__main[data-hb-enter="ios"] { animation: hb-app-enter-ios 260ms var(--hb-ease); }
+:where(.hb) .kab--app > .kab__main[data-hb-enter="android"] { animation: hb-app-enter-android 180ms var(--hb-ease); }
+/* въезд справа не даёт странице листаться вбок, пока область за правым краем */
+:where(.hb) .kab--app:has(> .kab__main[data-hb-enter="ios"]) { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { :where(.hb) .kab--app > .kab__main[data-hb-enter] { animation: none; } }
+
+/* Обновление потягиванием: страница не тянется целиком за пальцем (прокручивается документ, поэтому правило на корне), над
+   содержимым кольцо загрузки кита .spinner (при «уменьшить движение» кит рисует его тремя точками без вращения). */
+html:has(.hb .kab--app[data-hb-pull]) { overscroll-behavior-y: contain; }
+:where(.hb) .kab--app[data-hb-pull] > .kab__main > .kab__pull { display: flex; justify-content: center; padding: 4px 0; color: var(--hb-ink-3); }
+:where(.hb) .kab--app[data-hb-pull] > .kab__main > .kab__pull[data-state="armed"] { color: var(--hb-ink-2); }

@@ -1,0 +1,254 @@
+/* Календарь партнёра, вариант B (макеты `kalendar-B` и `kalendar-B-m`, решение владельца 27.11.2026). Только токены кита.
+   Панель управления, месяц с пилюлями и «+N ещё», неделя по часам, повестка, строка события, выбор месяца, скелет, плавная смена периода. */
+.hb .kc { display: grid; grid-template-columns: minmax(0, 1fr) clamp(288px, 30vw, 340px); gap: 24px; align-items: start; --kc-h: 118px; --kc-top: 30px; --kc-lane: 24px; --kc-bh: 20px; }
+.hb .kc__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+/* панель управления не распирает колонку: у grid-ребёнка автоминимум = min-content, из-за него сетка месяца на 1024 была шире колонки (П106) */
+.hb .kc__main > * { min-width: 0; }
+.hb .kc__stage { position: relative; min-width: 0; }
+.hb .kc__stage { transition: opacity var(--hb-dur-1, 0.14s) ease; }
+.hb .kc__stage.is-busy { opacity: 0.6; }
+.hb .kc__stage.is-next { animation: kc-next var(--hb-dur-2, 0.22s) ease; }
+.hb .kc__stage.is-prev { animation: kc-prev var(--hb-dur-2, 0.22s) ease; }
+@keyframes kc-next { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes kc-prev { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hb .kc__stage.is-next, .hb .kc__stage.is-prev, .hb .kc__pop { animation: none; } }
+
+/* панель управления */
+.hb .kc__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hb .kc__mp { position: relative; }
+.hb .kc__nav { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hb .kc__tt { display: inline-flex; align-items: center; gap: 8px; min-width: 160px; justify-content: center; margin: 0; min-height: var(--hb-h-m); padding: 4px 8px; border: 0; border-radius: var(--hb-r-s); background: transparent; color: var(--hb-ink); cursor: pointer; font: 600 var(--hb-fs-h4, 20px)/var(--hb-lh-h4, 28px) var(--font-display, inherit); }
+@media (hover: hover) { .hb .kc__tt:hover { background: var(--hb-sunken); } }
+/* HBR-471 Н26: заголовок периода в одну строку от 768, иначе «30 нояб. - 6 дек. 2026» на 1024 (колонка 373, нужно 375) переносился и сдвигал полосу «Список / Неделя / Месяц» на 24; на 900-1099 колонка узкая, шрифт 18 как на телефоне (запас около 55 на длинные подписи других языков) */
+@media (min-width: 768px) { .hb .kc__tt { white-space: nowrap; } }
+@media (min-width: 900px) and (max-width: 1099px) { .hb .kc__tt { font-size: 18px; } }
+/* HBR-471 Н26: на 900-1359 (до 1359 и «Месяц» с панелью под сеткой) навигация занимает весь первый ряд, полоса «Список / Неделя / Месяц» всегда во втором (у левого края): её место не зависит от ширины колонки, а та зависит от вида (в «Неделе» карточка дня уходит под сетку) */
+@media (min-width: 900px) and (max-width: 1359px) { .hb .kc__bar > .kc__nav { flex: 1 0 100%; } }
+.hb .kc__tt[aria-expanded="true"] .ic { transform: rotate(180deg); }
+.hb .kc__ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hb .kc__seg { display: inline-flex; padding: 4px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-pill); background: var(--hb-paper); }
+.hb .kc__seg button { min-height: 32px; padding: 0 12px; border: 0; border-radius: var(--hb-r-pill); background: transparent; color: var(--hb-ink-2); cursor: pointer; font: 500 var(--hb-fs-small)/20px var(--font-ui); }
+.hb .kc__seg button[aria-pressed="true"] { background: var(--hb-tint); color: var(--hb-accent-text); font-weight: 600; }
+/* фильтры: чипы кита «Название · N» (`HbChips`), точка вида несёт цвет события из токенов */
+.hb .kc__fl { display: inline-flex; align-items: center; gap: 8px; }
+.hb .kc__fl i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--kc-c); }
+
+/* виды событий: цвет полосы и фона */
+.hb .kc .is-task { --kc-c: var(--hb-ink-2); --kc-b: var(--hb-sunken); }
+.hb .kc .is-viewing { --kc-c: var(--hb-accent); --kc-b: var(--hb-tint); }
+.hb .kc .is-pause { --kc-c: var(--hb-orange); --kc-b: color-mix(in srgb, var(--hb-orange) 14%, var(--hb-paper)); }
+
+/* месяц */
+.hb .kc__dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; border-bottom: 1px solid var(--hb-line); }
+.hb .kc__dow span { padding: 8px; font: 600 var(--hb-fs-cap)/18px var(--font-ui); color: var(--hb-ink-2); text-transform: capitalize; }
+.hb .kc__grid { border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); overflow: hidden; }
+.hb .kc__body { position: relative; }
+.hb .kc__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: var(--kc-h); }
+.hb .kc__cell { position: relative; min-width: 0; border-right: 1px solid var(--hb-line); border-bottom: 1px solid var(--hb-line); }
+.hb .kc__cell:nth-child(7n) { border-right: 0; }
+.hb .kc__d { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px; width: 100%; height: 100%; margin: 0; padding: 4px; border: 0; border-radius: 0; background: var(--hb-paper); color: var(--hb-ink); text-align: left; font: inherit; cursor: pointer; overflow: hidden; }
+@media (hover: hover) { .hb .kc__d:hover { background: var(--hb-sunken); } }
+.hb .kc__d.is-out { background: var(--hb-page-cab); }
+.hb .kc__d[aria-pressed="true"] { background: var(--hb-tint); box-shadow: inset 0 0 0 2px var(--hb-accent); z-index: 1; }
+.hb .kc__n { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-width: 26px; height: 26px; margin: 0 0 0 4px; border-radius: 13px; font: 600 var(--hb-fs-small)/var(--hb-lh-small) var(--font-ui); font-variant-numeric: tabular-nums; }
+.hb .kc__d.is-out .kc__n { color: var(--hb-ink-3); }
+.hb .kc__d.is-today .kc__n { background: var(--hb-accent); color: var(--hb-on-accent); }
+.hb .kc__c { position: absolute; top: 8px; right: 8px; min-width: 22px; height: 22px; padding: 0 8px; border-radius: 11px; background: var(--hb-tint); color: var(--hb-accent-text); font: 600 var(--hb-fs-cap)/22px var(--font-ui); text-align: center; font-variant-numeric: tabular-nums; }
+/* пилюли лежат поверх ячейки ниже числа и полос; сам слой пропускает нажатия на день, кнопки в нём нажимаются */
+.hb .kc__pl { position: absolute; left: 4px; right: 4px; top: calc(var(--kc-top) + var(--bl, 0) * var(--kc-lane)); z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; align-content: start; min-width: 0; pointer-events: none; }
+.hb .kc__pl > * { pointer-events: auto; }
+.hb .kc__p { display: flex; align-items: center; gap: 4px; width: 100%; height: 20px; margin: 0; padding: 0 8px; text-align: left; cursor: pointer; border-left: 3px solid var(--kc-c); border-radius: 6px; background: var(--kc-b); color: var(--hb-ink); font: 500 var(--hb-fs-cap)/20px var(--font-ui); min-width: 0; }
+.hb .kc__p.is-pause { border: 1px dashed var(--hb-control); border-left: 3px solid var(--kc-c); }
+.hb .kc__p.is-done { opacity: 0.62; }
+.hb .kc__p b { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hb .kc__p span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.hb .kc__p .ic { flex: none; width: 12px; height: 12px; color: var(--hb-accent-text); }
+@media (hover: hover) { .hb .kc__p:hover, .hb .kc__more:hover { filter: brightness(0.94); } }
+/* Месяц (решение владельца 06.12.2026): в ячейке до трёх плашек «значок вида, время, название дела» и строка «ещё N»; цвет вида из тех же --kc-c и --kc-b, что у чипов и панели дня, поэтому чипы читаются легендой */
+.hb .kc__pl > .kc__p { overflow: hidden; display: flex; align-items: center; gap: 4px; width: 100%; height: 20px; padding: 0 4px; border: 0; border-left: 3px solid var(--kc-c); border-radius: 6px; background: var(--kc-b); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc-c) 16%, transparent); color: var(--hb-ink); font: 500 var(--hb-fs-min)/20px var(--font-ui); }
+.hb .kc__pl > .kc__p .ic { flex: none; width: 12px; height: 12px; color: var(--kc-c); }
+.hb .kc__pl > .kc__p b { flex: none; }
+.hb .kc__pl > .kc__p span { flex: 1; min-width: 0; }
+/* выполненное: бледное и зачёркнутое */
+.hb .kc__pl > .kc__p.is-done b, .hb .kc__pl > .kc__p.is-done span { text-decoration: line-through; }
+.hb .kc__pl > .kc__more { align-self: auto; justify-self: start; height: 16px; padding: 0 4px; line-height: 16px; font-size: var(--hb-fs-min); }
+/* число событий дня нужно только телефону */
+.hb .kc__cnt { display: none; }
+/* 900-1359: панель дня уходит под сетку (как у «Недели»), иначе ячейка уже 100 px и плашке не хватает места на название */
+@media (min-width: 900px) and (max-width: 1359px) {
+  .hb .kc:has(.kc__days) { grid-template-columns: minmax(0, 1fr); }
+  .hb .kc:has(.kc__days) .kc__side { position: static; }
+}
+.hb .kc__more { align-self: flex-start; margin: 0; padding: 0 8px; border: 0; background: transparent; cursor: pointer; border-radius: 6px; color: var(--hb-accent-text); font: 600 var(--hb-fs-cap)/20px var(--font-ui); }
+.hb .kc__bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: var(--kc-h); pointer-events: none; }
+.hb .kc__bx { pointer-events: auto; align-self: start; margin: calc(var(--kc-top) + var(--l, 0) * var(--kc-lane)) 4px 0; height: var(--kc-bh); min-width: 0; padding: 0 8px; border: 0; border-left: 3px solid var(--kc-c, var(--hb-accent)); border-radius: 6px; background: var(--kc-b, var(--hb-tint)); color: var(--hb-ink); text-align: left; font: 500 var(--hb-fs-cap)/var(--kc-bh) var(--font-ui); cursor: pointer; }
+.hb .kc__bx.is-pause { border: 1px dashed var(--hb-control); border-left: 3px solid var(--kc-c); }
+.hb .kc__bx span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hb .kc__bx.is-done { opacity: 0.62; }
+@media (hover: hover) { .hb .kc__bx:hover { filter: brightness(0.96); } }
+
+/* строка события: панель дня и повестка */
+.hb .kc__side { position: sticky; top: 16px; display: grid; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); align-content: start; }
+.hb .kc__sh { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hb .kc__sh h2 { margin: 0; }
+.hb .kc__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hb .kc__it { display: grid; grid-template-columns: 20px 52px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 8px 12px; border: 1px solid var(--hb-line); border-left: 3px solid var(--kc-c); border-radius: var(--hb-r-m); background: var(--hb-paper); cursor: pointer; }
+@media (hover: hover) { .hb .kc__it:hover { background: var(--hb-sunken); } }
+.hb .kc__it.is-done .kc__tm, .hb .kc__it.is-done .kc__tx { opacity: 0.62; }
+.hb .kc__it.is-over .kc__tm { color: var(--hb-err); }
+.hb .kc__ph { display: grid; place-content: center; width: 20px; height: 24px; color: var(--hb-ink-3); }
+.hb .kc__tm { font: 600 var(--hb-fs-small)/24px var(--font-ui); font-variant-numeric: tabular-nums; color: var(--hb-ink); }
+.hb .kc__tm small { display: block; font: 400 var(--hb-fs-cap)/16px var(--font-ui); color: var(--hb-ink-3); }
+.hb .kc__tx { display: grid; gap: 4px; min-width: 0; font: var(--hb-fs-small)/var(--hb-lh-small) var(--font-ui); }
+.hb .kc__tx b { display: flex; gap: 8px; align-items: flex-start; font-weight: 600; overflow-wrap: break-word; line-height: 24px; }
+.hb .kc__tx b .ic { flex: none; margin-top: 4px; color: var(--hb-ink-3); }
+.hb .kc__tx span { color: var(--hb-ink-2); }
+/* ссылка на клиента как в остальных списках: цвет текста, без подчёркивания, шеврон (П159) */
+.hb .kc__tx .x-lnk { display: inline-flex; align-items: center; gap: 4px; justify-self: start; padding: 0; border: 0; background: none; font: inherit; color: var(--hb-ink); text-decoration: none; cursor: pointer; }
+.hb .kc__tx .x-lnk .ic { flex: none; width: 14px; height: 14px; color: var(--hb-ink-3); }
+.hb .kc__tx .kc__lt { color: var(--hb-ink-3); font: 400 var(--hb-fs-cap)/16px var(--font-ui); }
+.hb .kc__tm small { white-space: nowrap; }
+.hb .kc__act { display: flex; gap: 4px; margin: -4px -8px -4px 0; }
+/* узкая колонка (панель дня, поповер): значки действий второй строкой под текстом, текст не сжимается до слогов */
+.hb .kc__side .kc__it, .hb .kc__ppop .kc__it { grid-template-columns: 20px 52px minmax(0, 1fr); }
+.hb .kc__side .kc__act, .hb .kc__ppop .kc__act { grid-column: 3; justify-self: end; margin: 0 -8px -4px 0; }
+/* от 768 px значки панели дня и поповера стоят на первой строке справа, как в «Списке» (П102): колонка времени уже, зазор меньше; на телефоне прежняя вторая строка */
+@media (min-width: 768px) {
+  .hb .kc__side .kc__it, .hb .kc__ppop .kc__it { grid-template-columns: 20px 44px minmax(0, 1fr) auto; gap: 8px; }
+  .hb .kc__side .kc__act, .hb .kc__ppop .kc__act { grid-column: auto; justify-self: auto; margin: -4px -8px -4px 0; gap: 0; }
+  .hb .kc__side .kc__act .btn, .hb .kc__ppop .kc__act .btn { min-width: 28px; padding-inline: 4px; } /* три значка не сжимают заголовок дела в узкую колонку */
+}
+.hb .kc__act .btn { min-width: 32px; }
+.hb .kc__it > .check { align-items: center; min-height: 24px; } /* флажок по центру первой строки названия (24 px) */
+
+/* неделя */
+/* П159: сетка недели 0:00-24:00 в прокручиваемой рамке; шапка и «весь день» прилипают сверху, `useWeekScroll` ставит 8:00 (сдвиг равен минутам в пикселях) */
+.hb .kc__ws { --kw-hh: 63px; position: relative; max-height: min(72vh, 760px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+.hb .kc__ws .kw { border: 0; border-radius: 0; overflow: visible; }
+.hb .kc__ws .kw__h { position: sticky; top: 0; z-index: 5; height: var(--kw-hh); box-sizing: border-box; background: var(--hb-paper); }
+.hb .kc__ws .kw__h button { align-content: center; padding-block: 0; }
+.hb .kc__ws .kw__ad { position: sticky; top: var(--kw-hh); z-index: 5; background: var(--hb-paper); }
+/* HBR-471 B4: колонка дня не уже 88 px (на 1024 было 45 px, события 12-25 px, время «10:» обрезано). Уже недели не сжимаем: рамка листается вбок, ось часов прилипает слева, шапка сверху (как неделя в Google Календаре на телефоне). 56 + 7 * 88 = 672 px: на 390 листается, от 760 помещается целиком. */
+.hb .kc__ws { overflow-x: auto; }
+.hb .kc__ws .kw { min-width: calc(56px + var(--kw-n, 7) * 88px); }
+.hb .kc__ws .kw__h, .hb .kc__ws .kw__ad, .hb .kc__ws .kw__body { grid-template-columns: 56px repeat(var(--kw-n, 7), minmax(88px, 1fr)); }
+.hb .kc__ws .kw__body { overflow: clip; } /* hidden делал бы тело прокручиваемым предком и ломал прилипание оси */
+.hb .kc__ws .kw__h > :first-child, .hb .kc__ws .kw__ad > i, .hb .kc__ws .kw__ax { position: sticky; left: 0; z-index: 4; background: var(--hb-paper); }
+/* Неделя на 900-1199 px: боковая карточка дня уходит под сетку, иначе сетке остаётся около 370 px. */
+@media (max-width: 1199px) {
+  .hb .kc:has(.kc__ws) { grid-template-columns: minmax(0, 1fr); }
+  .hb .kc:has(.kc__ws) .kc__side { position: static; }
+}
+.hb .kw { border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); overflow: hidden; --kw-hr: 52px; }
+.hb .kw__h, .hb .kw__ad, .hb .kw__body { display: grid; grid-template-columns: 56px repeat(var(--kw-n, 7), minmax(0, 1fr)); }
+.hb .kw__h { border-bottom: 1px solid var(--hb-line); }
+.hb .kw__h button { display: grid; justify-items: center; gap: 4px; padding: 8px 0; border: 0; background: transparent; color: var(--hb-ink-2); cursor: pointer; font: 600 var(--hb-fs-cap)/18px var(--font-ui); text-transform: capitalize; }
+@media (hover: hover) { .hb .kw__h button:hover { background: var(--hb-sunken); } }
+.hb .kw__h .kc__n { align-self: auto; margin: 0; color: var(--hb-ink); font-size: 16px; }
+.hb .kw__h .is-today .kc__n { background: var(--hb-accent); color: var(--hb-on-accent); }
+.hb .kw__h button[aria-pressed="true"] { background: var(--hb-tint); }
+.hb .kw__ad { gap: 4px 0; padding: 4px 0; border-bottom: 1px solid var(--hb-line); }
+.hb .kw__ad > i { grid-column: 1; padding: 4px 8px; color: var(--hb-ink-3); font: 500 var(--hb-fs-cap)/20px var(--font-ui); font-style: normal; }
+.hb .kw__ad .kc__p { width: auto; margin: 0 4px; }
+.hb .kw__body { position: relative; overflow: hidden; }
+.hb .kw__ax { position: relative; }
+.hb .kw__ax span { position: absolute; right: 8px; transform: translateY(-50%); color: var(--hb-ink-3); font: 500 var(--hb-fs-cap)/16px var(--font-ui); font-variant-numeric: tabular-nums; }
+.hb .kw__col { position: relative; border-left: 1px solid var(--hb-line); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--kw-hr) - 1px), var(--hb-line) calc(var(--kw-hr) - 1px), var(--hb-line) var(--kw-hr)); }
+.hb .kw__col.is-today { background-color: color-mix(in srgb, var(--hb-tint) 35%, var(--hb-paper)); }
+.hb .kw__slot { position: absolute; left: 0; right: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; }
+.hb .kw__slot:focus-visible { background: color-mix(in srgb, var(--hb-accent) 8%, transparent); }
+@media (hover: hover) { .hb .kw__slot:hover {background: color-mix(in srgb, var(--hb-accent) 8%, transparent);} }
+.hb .kw__slot:focus-visible::after { content: attr(data-t); position: absolute; left: 6px; top: 4px; color: var(--hb-accent-text); font: 600 var(--hb-fs-cap)/16px var(--font-ui); }
+@media (hover: hover) { .hb .kw__slot:hover::after {content: attr(data-t); position: absolute; left: 6px; top: 4px; color: var(--hb-accent-text); font: 600 var(--hb-fs-cap)/16px var(--font-ui);} }
+.hb .kw__e { position: absolute; display: grid; align-content: start; gap: 0; margin: 0; padding: 4px 8px; border: 0; border-left: 3px solid var(--kc-c); border-radius: 6px; background: var(--kc-b); color: var(--hb-ink); text-align: left; overflow: hidden; cursor: pointer; font: 500 var(--hb-fs-cap)/16px var(--font-ui); box-shadow: 0 0 0 1px var(--hb-paper); }
+.hb .kw__e b { display: flex; align-items: center; gap: 4px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb .kw__e span { color: var(--hb-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb .kw__e.is-narrow { padding: 4px 4px; }
+.hb .kw__e.is-narrow.is-tall span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 14px; }
+.hb .kw__e.is-done { opacity: 0.62; }
+/* «+N» вместо тесного ряда событий одного времени (неделя, П97): кнопка выбирает день, список дня справа показывает все события. */
+.hb .kw__more { position: absolute; display: grid; place-items: center; margin: 0; padding: 0; border: 1px solid var(--hb-line); border-radius: 6px; background: var(--hb-sunken); color: var(--hb-ink-2); font: 600 var(--hb-fs-cap)/16px var(--font-ui); cursor: pointer; }
+@media (hover: hover) { .hb .kw__more:hover { background: var(--hb-tint); color: var(--hb-ink); } }
+@media (hover: hover) { .hb .kw__e:hover { filter: brightness(0.96); } }
+.hb .kw__now { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid var(--hb-accent); z-index: 3; pointer-events: none; }
+.hb .kw__now::before { content: ""; position: absolute; left: -5px; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--hb-accent); }
+
+/* повестка */
+.hb .ka { display: grid; gap: 16px; }
+.hb .ka__g { display: grid; gap: 8px; }
+.hb .ka__d { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 0; color: var(--hb-ink); font: 600 var(--hb-fs-small)/20px var(--font-display, inherit); }
+.hb .ka__d::first-letter { text-transform: uppercase; }
+.hb .ka__d small { color: var(--hb-ink-3); font: 400 var(--hb-fs-cap)/18px var(--font-ui); }
+.hb .ka__d.is-over { color: var(--hb-err); }
+.hb .ka .kc__it { grid-template-columns: 20px 64px minmax(0, 1fr) auto; gap: 12px; align-items: start; min-height: 56px; padding: 16px; } /* по первой строке (24 px), а не по центру карточки: 16 + 24 + 16 = 56 */
+
+/* поповер дня и события: у якоря, в пределах экрана (`HbPopover`) */
+.hb .kc__ppop { position: fixed; z-index: var(--hb-z-pop, 20); display: grid; gap: 8px; width: min(360px, calc(100vw - 16px)); max-height: min(420px, calc(100vh - 16px)); overflow: auto; padding: 12px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); box-shadow: var(--hb-e-pop); outline: none; animation: kc-next var(--hb-dur-1, 0.14s) ease; }
+
+/* выбор месяца */
+.hb .kc__pop { position: absolute; top: 100%; left: 50%; translate: -50% 0; z-index: var(--hb-z-pop, 20); display: grid; gap: 8px; width: 268px; margin-top: 4px; padding: 12px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); box-shadow: var(--hb-e-pop); animation: kc-next var(--hb-dur-1, 0.14s) ease; }
+.hb .kc__yr { display: flex; align-items: center; justify-content: space-between; }
+.hb .kc__yr b { font: 600 16px/24px var(--font-display, inherit); font-variant-numeric: tabular-nums; }
+.hb .kc__mg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.hb .kc__mg button { min-height: 40px; border: 0; border-radius: var(--hb-r-s); background: transparent; cursor: pointer; font: 500 var(--hb-fs-small)/20px var(--font-ui); text-transform: capitalize; }
+@media (hover: hover) { .hb .kc__mg button:hover { background: var(--hb-sunken); } }
+.hb .kc__mg button[aria-pressed="true"] { background: var(--hb-tint); color: var(--hb-accent-text); font-weight: 600; }
+
+/* скелет */
+.hb .kc__sk { border-radius: var(--hb-r-s); background: linear-gradient(90deg, var(--hb-sunken) 25%, var(--hb-page-cab) 50%, var(--hb-sunken) 75%); background-size: 200% 100%; animation: kc-sh 1.2s linear infinite; }
+@keyframes kc-sh { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .hb .kc__sk { animation: none; } }
+.hb .kc__sk--c { height: 100%; border-radius: 0; opacity: 0.6; }
+.hb .kc__sk--r { height: 56px; }
+
+/* окно дела */
+/* значок «сегодня» и подписи без капса (B7); главные кнопки страницы и окна 40 на десктопе, 48 только касание (C1: размер идёт из --hb-h-m) */
+.hb .kc__sh .badge { text-transform: none; letter-spacing: normal; }
+.hb .btn.kc__b { min-height: var(--hb-h-m); }
+/* поле поиска в списке клиентов 40 (D2) и строка клиента: инициалы, имя, номер заявки справа */
+.hb .kc__client .cs__q { min-height: var(--hb-h-m); height: var(--hb-h-m); }
+.hb .kc__client .cs__opt.has-meta { display: flex; align-items: center; gap: 8px; }
+.hb .kc__client .cs__ot { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.hb .kc__client .cs__meta { flex: none; color: var(--hb-ink-3); font: 400 var(--hb-fs-cap)/18px var(--font-ui); }
+.hb .kc__client .cs__av { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--hb-tint); color: var(--hb-accent-text); font: 600 12px/1 var(--font-ui); }
+.hb .kc__kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hb .kc__kinds button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 8px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-pill); background: var(--hb-paper); color: var(--hb-ink-2); cursor: pointer; font: 500 var(--hb-fs-small)/20px var(--font-ui); min-width: 0; }
+@media (hover: hover) { .hb .kc__kinds button:hover { background: var(--hb-sunken); } }
+.hb .kc__kinds button[aria-pressed="true"] { background: var(--hb-tint); border-color: var(--hb-accent); color: var(--hb-accent-text); font-weight: 600; }
+
+@media (max-width: 899px) {
+  .hb .kw { --kw-hr: 88px; } /* слот 30 минут = 44 px под палец */
+  .hb .kc { grid-template-columns: minmax(0, 1fr); gap: 16px; --kc-h: 118px; --kc-top: 30px; --kc-lane: 22px; --kc-bh: 18px; }
+  .hb .kc__side { position: static; }
+  .hb .kc--list .kc__side { display: none; }
+}
+@media (max-width: 767px) {
+  .hb .kc { gap: 12px; --kc-h: 80px; --kc-top: 52px; --kc-lane: 10px; --kc-bh: 6px; }
+  .hb .kc__dow span { padding: 8px 0; text-align: center; }
+  .hb .kc__d { align-items: center; padding: 4px 0 0; gap: 4px; }
+  .hb .kc__n { align-self: center; margin: 0; }
+  .hb .kc__c { display: none; }
+  /* на телефоне плашек нет: под числом значок с числом событий (зелёный, если среди них есть показ), нажатие идёт на день */
+  .hb .kc__pl { display: none; }
+  .hb .kc__cnt { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 18px; padding: 0 8px; border-radius: 9px; background: var(--hb-sunken); color: var(--hb-ink-2); font: 600 var(--hb-fs-min)/18px var(--font-ui); font-variant-numeric: tabular-nums; }
+  .hb .kc__cnt.has-viewing { background: var(--hb-paper); color: var(--hb-accent-text); box-shadow: inset 0 0 0 1px var(--hb-accent); }
+  .hb .kc__p { width: 6px; height: 6px; padding: 0; border: 0 !important; border-radius: 50%; background: var(--kc-c); font-size: 0; }
+  .hb .kc__p > * { display: none; }
+  .hb .kc__bx { pointer-events: none; margin-inline: 1px; padding: 0; border-left-width: 0; border-radius: 3px; font-size: 0; background: var(--kc-c, var(--hb-accent)); border-style: none; }
+  .hb .kc__tt { min-width: 0; font-size: 18px; }
+  .hb .kc__ctl { width: 100%; justify-content: space-between; }
+  /* П159: колонка времени 52 (дата «28 нояб.» в одну строку), значки действий в строке заголовка дела, а не второй строкой */
+  .hb .kc__it, .hb .kc__side .kc__it, .hb .kc__ppop .kc__it { grid-template-columns: 24px 52px minmax(0, 1fr) auto; gap: 8px; padding: 8px; }
+  .hb .ka .kc__it { grid-template-columns: 24px 52px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 8px; }
+  .hb .kc__side .kc__act, .hb .kc__ppop .kc__act { grid-column: auto; justify-self: auto; margin: -4px -8px -4px 0; gap: 0; }
+  .hb .kc__side { padding: 12px; }
+  .hb .kc__act .btn { min-width: 40px; }
+  /* касание под палец: переключатель вида, фильтры, стрелки и «Сегодня» (C1, I4) */
+  .hb .kc__seg button, .hb .kc__nav .btn, .hb .kc__ctl .btn { min-height: var(--hb-h-touch, 40px); }
+  .hb .kc__nav .btn { min-width: var(--hb-h-touch, 40px); }
+  /* Колонка часов 44, а не 36: подпись «01:00» (13 px, цифры равной ширины) не помещалась и обрезалась слева на 390. */
+  .hb .kw__h, .hb .kw__ad, .hb .kw__body { grid-template-columns: 44px repeat(var(--kw-n, 7), minmax(0, 1fr)); }
+  .hb .kc__ws .kw { min-width: calc(44px + var(--kw-n, 7) * 88px); }
+  .hb .kc__ws .kw__h, .hb .kc__ws .kw__ad, .hb .kc__ws .kw__body { grid-template-columns: 44px repeat(var(--kw-n, 7), minmax(88px, 1fr)); }
+  .hb .kw__ax span { right: 4px; font-size: var(--hb-fs-cap); }
+}

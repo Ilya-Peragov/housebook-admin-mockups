@@ -1,0 +1,1932 @@
+/* Данные демо раздела Система: HBLiveDefine({types, seed, people}). Загружается из mock.js после live-data.js (список HBLIVE_FILES), только в режиме «Обычная админка».
+   Страницы 80-88. people приведены к штату страницы 80 (Сотрудники и роли): события демо подписываются по роли. Журнал страницы - сущность page:<имя>. */
+HBLiveDefine({
+  people: {
+   "admin": "Анна Петрова",
+   "rpo": "Илья Волков",
+   "mpo": "Сергей Ким",
+   "fin": "Дарья Лебедева",
+   "utv": "Олег Карпов",
+   "compl": "Вера Нестерова",
+   "rk": "Мария Седова",
+   "mk": "Павел Зимин",
+   "rm": "Елена Орлова",
+   "mar": "Тимур Беков",
+   "smm": "Алина Громова",
+   "mi": "Роман Исаев"
+  },
+  types: {
+   "staff": {
+    "fields": {
+     "status": {
+      "values": {
+       "active": {
+        "label": "Активен",
+        "tone": "ok"
+       },
+       "closed": {
+        "label": "Вход закрыт",
+        "tone": "warn"
+       },
+       "nopass": {
+        "label": "Пароль не задан",
+        "tone": "warn"
+       }
+      }
+     },
+     "subrole": {
+      "values": {
+       "full": {
+        "label": "Полные права",
+        "tone": "done"
+       },
+       "rpo": {
+        "label": "Руководитель партнёрского отдела",
+        "tone": "muted"
+       },
+       "mpo": {
+        "label": "Менеджер партнёрского отдела",
+        "tone": "muted"
+       },
+       "fin": {
+        "label": "Финансист",
+        "tone": "muted"
+       },
+       "compl": {
+        "label": "Проверки и комплаенс",
+        "tone": "muted"
+       },
+       "utv": {
+        "label": "Утверждение выплат",
+        "tone": "muted"
+       },
+       "rk": {
+        "label": "Руководитель контента",
+        "tone": "muted"
+       },
+       "mk": {
+        "label": "Менеджер контента",
+        "tone": "muted"
+       },
+       "rm": {
+        "label": "Руководитель маркетинга",
+        "tone": "muted"
+       },
+       "mar": {
+        "label": "Маркетолог",
+        "tone": "muted"
+       },
+       "smm": {
+        "label": "SMM-менеджер",
+        "tone": "muted"
+       },
+       "mi": {
+        "label": "Менеджер интеграций",
+        "tone": "muted"
+       }
+      }
+     },
+     "role": {
+      "values": {
+       "admin": {
+        "label": "Администратор"
+       },
+       "developer": {
+        "label": "Разработчик"
+       },
+       "Администратор": {
+        "label": "Администратор"
+       },
+       "Брокер": {
+        "label": "Брокер"
+       },
+       "Партнёр": {
+        "label": "Партнёр"
+       },
+       "Разработчик": {
+        "label": "Разработчик"
+       }
+      }
+     }
+    }
+   },
+   "srule": {
+    "fields": {
+     "on": {
+      "values": {
+       "1": {
+        "label": "Активно",
+        "tone": "done"
+       },
+       "0": {
+        "label": "Неактивно",
+        "tone": "muted"
+       }
+      }
+     },
+     "outcome": {
+      "values": {
+       "added": {
+        "label": "Добавлено",
+        "tone": "ok"
+       },
+       "exists": {
+        "label": "Уже есть",
+        "tone": "ok"
+       },
+       "nofield": {
+        "label": "Нет поля",
+        "tone": "warn"
+       },
+       "running": {
+        "label": "Идёт",
+        "tone": "muted"
+       }
+      }
+     }
+    }
+   },
+   "bxq": {
+    "fields": {
+     "state": {
+      "values": {
+       "wait": {
+        "label": "Ожидание",
+        "tone": "inWork"
+       },
+       "done": {
+        "label": "Завершено",
+        "tone": "won"
+       },
+       "error": {
+        "label": "Ошибка",
+        "tone": "lost"
+       }
+      }
+     }
+    }
+   },
+   "uacc": {
+    "fields": {
+     "role": {
+      "values": {
+       "Агент": {
+        "label": "Агент",
+        "tone": "muted"
+       },
+       "Локальный партнёр": {
+        "label": "Локальный партнёр",
+        "tone": "muted"
+       },
+       "Застройщик": {
+        "label": "Застройщик",
+        "tone": "muted"
+       }
+      }
+     }
+    }
+   },
+   "alert": {
+    "fields": {
+     "st": {
+      "values": {
+       "open": {
+        "label": "Открыта",
+        "tone": "warn"
+       },
+       "taken": {
+        "label": "Взята",
+        "tone": "done"
+       },
+       "done": {
+        "label": "Разобрана",
+        "tone": "ok"
+       },
+       "muted": {
+        "label": "Заглушена",
+        "tone": "muted"
+       }
+      }
+     }
+    }
+   },
+   "fbk": {
+    "fields": {
+     "sev": {
+      "values": {
+       "crit": {
+        "label": "Критично",
+        "tone": "err"
+       },
+       "high": {
+        "label": "Высокая",
+        "tone": "warn"
+       },
+       "mid": {
+        "label": "Средняя",
+        "tone": "neutral"
+       },
+       "low": {
+        "label": "Низкая",
+        "tone": "neutral"
+       }
+      }
+     },
+     "st": {
+      "values": {
+       "new": {
+        "label": "Новое",
+        "tone": "warn"
+       },
+       "accepted": {
+        "label": "Принято",
+        "tone": "neutral"
+       },
+       "work": {
+        "label": "В работе",
+        "tone": "inWork"
+       },
+       "review": {
+        "label": "На проверке",
+        "tone": "inWork"
+       },
+       "resolved": {
+        "label": "Решено",
+        "tone": "won"
+       },
+       "declined": {
+        "label": "Отклонено",
+        "tone": "refused"
+       },
+       "postponed": {
+        "label": "Отложено",
+        "tone": "muted"
+       },
+       "reopened": {
+        "label": "Переоткрыто",
+        "tone": "warn"
+       }
+      }
+     }
+    }
+   },
+   "fbl": {
+    "fields": {
+     "st": {
+      "values": {
+       "draft": {
+        "label": "Черновик",
+        "tone": "muted"
+       },
+       "pub": {
+        "label": "Опубликовано",
+        "tone": "ok"
+       }
+      }
+     }
+    }
+   },
+   "xcfg": {
+    "fields": {
+     "gate": {
+      "values": {
+       "1": {
+        "label": "включён",
+        "tone": "ok"
+       },
+       "0": {
+        "label": "выключен",
+        "tone": "muted"
+       }
+      }
+     }
+    }
+   }
+  },
+  seed: {
+   "page:sistema-staff": {},
+   "staff:anna": {
+    "name": "Анна Петрова",
+    "email": "anna.p@housebook.test",
+    "role": "Администратор",
+    "dept": "Руководство",
+    "subrole": "full",
+    "countries": "Все страны",
+    "status": "active",
+    "login": "сегодня",
+    "exists": "1"
+   },
+   "staff:ilya": {
+    "name": "Илья Волков",
+    "email": "ilya.v@housebook.test",
+    "role": "Администратор",
+    "dept": "Партнёрский отдел",
+    "subrole": "rpo",
+    "countries": "ОАЭ, Таиланд, Испания",
+    "status": "active",
+    "login": "сегодня, 09:40",
+    "exists": "1"
+   },
+   "staff:sergey": {
+    "name": "Сергей Ким",
+    "email": "sergey.k@housebook.test",
+    "role": "Администратор",
+    "dept": "Партнёрский отдел",
+    "subrole": "mpo",
+    "countries": "ОАЭ",
+    "status": "active",
+    "login": "вчера",
+    "exists": "1"
+   },
+   "staff:daria": {
+    "name": "Дарья Лебедева",
+    "email": "daria.l@housebook.test",
+    "role": "Администратор",
+    "dept": "Финансы",
+    "subrole": "fin",
+    "countries": "Все страны",
+    "status": "active",
+    "login": "сегодня, 08:15",
+    "exists": "1"
+   },
+   "staff:oleg": {
+    "name": "Олег Карпов",
+    "email": "oleg.k@housebook.test",
+    "role": "Администратор",
+    "dept": "Финансы, служебная",
+    "subrole": "utv",
+    "countries": "Все страны",
+    "status": "active",
+    "login": "10.12.2026",
+    "exists": "1"
+   },
+   "staff:vera": {
+    "name": "Вера Нестерова",
+    "email": "vera.n@housebook.test",
+    "role": "Администратор",
+    "dept": "Финансы, служебная",
+    "subrole": "compl",
+    "countries": "Все страны",
+    "status": "closed",
+    "login": "28.11.2026",
+    "exists": "1"
+   },
+   "staff:maria": {
+    "name": "Мария Седова",
+    "email": "maria.s@housebook.test",
+    "role": "Администратор",
+    "dept": "Контент",
+    "subrole": "rk",
+    "countries": "Все страны",
+    "status": "active",
+    "login": "вчера",
+    "exists": "1"
+   },
+   "staff:pavel": {
+    "name": "Павел Зимин",
+    "email": "pavel.z@housebook.test",
+    "role": "Администратор",
+    "dept": "Контент",
+    "subrole": "mk",
+    "countries": "Все страны",
+    "status": "active",
+    "login": "09.12.2026",
+    "exists": "1"
+   },
+   "staff:elena": {
+    "name": "Елена Орлова",
+    "email": "elena.o@housebook.test",
+    "role": "Администратор",
+    "dept": "Маркетинг",
+    "subrole": "rm",
+    "countries": "Все страны",
+    "status": "active",
+    "login": "сегодня, 10:02",
+    "exists": "1"
+   },
+   "staff:timur": {
+    "name": "Тимур Беков",
+    "email": "timur.b@housebook.test",
+    "role": "Администратор",
+    "dept": "Маркетинг",
+    "subrole": "mar",
+    "countries": "Все страны",
+    "status": "nopass",
+    "login": "входа не было",
+    "exists": "1"
+   },
+   "staff:alina": {
+    "name": "Алина Громова",
+    "email": "alina.g@housebook.test",
+    "role": "Администратор",
+    "dept": "Маркетинг",
+    "subrole": "smm",
+    "countries": "Все страны",
+    "status": "active",
+    "login": "вчера",
+    "exists": "1"
+   },
+   "staff:roman": {
+    "name": "Роман Исаев",
+    "email": "roman.i@housebook.test",
+    "role": "Администратор",
+    "dept": "Интеграции",
+    "subrole": "mi",
+    "countries": "Все страны",
+    "status": "active",
+    "login": "сегодня, 07:50",
+    "exists": "1"
+   },
+   "staff:kirill": {
+    "name": "Кирилл Назаров",
+    "email": "kirill.n@housebook.test",
+    "role": "Разработчик",
+    "dept": "Руководство",
+    "subrole": "mi",
+    "countries": "Все страны",
+    "status": "active",
+    "login": "08.12.2026",
+    "exists": "1"
+   },
+   "staff:new": {
+    "name": "Новый сотрудник",
+    "email": "",
+    "role": "Администратор",
+    "dept": "Новое приглашение",
+    "subrole": "mk",
+    "countries": "Все страны",
+    "status": "nopass",
+    "login": "входа не было",
+    "exists": "0"
+   },
+   "srule:m1": {
+    "group": "msg",
+    "name": "WhatsApp ОАЭ: Blue Marina",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "WhatsApp",
+    "line": "@housebook_uae",
+    "number": "",
+    "cond": "шаблон",
+    "value": "Hello! I came across an ad for [Название проекта]...",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Blue Marina",
+    "form": "Click-to-WhatsApp",
+    "prov": "",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m2": {
+    "group": "msg",
+    "name": "Instagram Ads - Direct",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "Instagram",
+    "line": "@housebook_global",
+    "number": "",
+    "cond": "реклама в Direct",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Social Media",
+    "lead": "Instagram",
+    "form": "Instagram Ads - Direct",
+    "prov": "Merab",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m3": {
+    "group": "msg",
+    "name": "Instagram Ads - Lead Form",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "Instagram",
+    "line": "@housebook_global",
+    "number": "",
+    "cond": "лид-форма Instagram",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Social Media",
+    "lead": "Instagram",
+    "form": "Instagram Ads - Lead Form",
+    "prov": "",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m4": {
+    "group": "msg",
+    "name": "Instagram Direct",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "Instagram",
+    "line": "@housebook_global",
+    "number": "",
+    "cond": "любое",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Social Media",
+    "lead": "Instagram",
+    "form": "Instagram Direct",
+    "prov": "",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m5": {
+    "group": "msg",
+    "name": "Facebook Ads - Lead Form",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "Facebook",
+    "line": "любая линия",
+    "number": "",
+    "cond": "лид-форма Facebook",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Social Media",
+    "lead": "Facebook",
+    "form": "Facebook Ads - Lead Form",
+    "prov": "",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m6": {
+    "group": "msg",
+    "name": "Facebook Messenger",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "Facebook Messenger",
+    "line": "@housebook_global",
+    "number": "",
+    "cond": "любое",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Social Media",
+    "lead": "Facebook",
+    "form": "Facebook Messenger",
+    "prov": "",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m7": {
+    "group": "msg",
+    "name": "WhatsApp Таиланд: реклама, к Closer",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "WhatsApp",
+    "line": "@housebook_thailand",
+    "number": "",
+    "cond": "содержит",
+    "value": "villa phuket",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Phuket Villas",
+    "form": "Click-to-WhatsApp",
+    "prov": "",
+    "route": "1",
+    "to": "closer",
+    "funnel": "cs"
+   },
+   "srule:m8": {
+    "group": "msg",
+    "name": "WhatsApp Partnership",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "WhatsApp",
+    "line": "Partnership",
+    "number": "",
+    "cond": "любое",
+    "value": "",
+    "typesrc": "B2B",
+    "cat": "Messengers",
+    "lead": "WhatsApp",
+    "form": "Housebook Partnership",
+    "prov": "",
+    "route": "1",
+    "to": "",
+    "funnel": "b2b"
+   },
+   "srule:m9": {
+    "group": "msg",
+    "name": "Telegram Partnership",
+    "on": "0",
+    "edited": "0",
+    "exists": "1",
+    "channel": "Telegram",
+    "line": "Partnership",
+    "number": "",
+    "cond": "любое",
+    "value": "",
+    "typesrc": "B2B",
+    "cat": "Messengers",
+    "lead": "Telegram",
+    "form": "Telegram Partnership",
+    "prov": "",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m10": {
+    "group": "msg",
+    "name": "WhatsApp Global",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "WhatsApp",
+    "line": "@housebook_global",
+    "number": "",
+    "cond": "любое",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Messengers",
+    "lead": "WhatsApp",
+    "form": "Housebook Global",
+    "prov": "",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m11": {
+    "group": "msg",
+    "name": "WhatsApp Таиланд",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "WhatsApp",
+    "line": "@housebook_thailand",
+    "number": "",
+    "cond": "любое",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Messengers",
+    "lead": "WhatsApp",
+    "form": "Housebook Thailand",
+    "prov": "",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m12": {
+    "group": "msg",
+    "name": "WhatsApp ОАЭ",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "WhatsApp",
+    "line": "@housebook_uae",
+    "number": "",
+    "cond": "любое",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Messengers",
+    "lead": "WhatsApp",
+    "form": "Housebook UAE",
+    "prov": "",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m13": {
+    "group": "msg",
+    "name": "Telegram Client",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "channel": "Telegram",
+    "line": "любая линия",
+    "number": "",
+    "cond": "любое",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Messengers",
+    "lead": "Telegram",
+    "form": "Telegram Client",
+    "prov": "",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m14": {
+    "group": "msg",
+    "name": "WhatsApp: любая линия",
+    "on": "0",
+    "edited": "0",
+    "exists": "1",
+    "channel": "WhatsApp",
+    "line": "любая линия",
+    "number": "",
+    "cond": "любое",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Messengers",
+    "lead": "WhatsApp",
+    "form": "Housebook Global",
+    "prov": "",
+    "route": "0",
+    "to": "",
+    "funnel": ""
+   },
+   "srule:m15": {
+    "channel": "Instagram",
+    "line": "@housebook_global",
+    "number": "",
+    "cond": "реклама в Direct",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Social Media",
+    "lead": "Instagram",
+    "form": "Instagram Ads - Direct",
+    "prov": "Merab",
+    "route": "1",
+    "to": "closer",
+    "funnel": "cs",
+    "name": "Новое правило",
+    "on": "1",
+    "exists": "0",
+    "edited": "0",
+    "group": "msg"
+   },
+   "srule:p1": {
+    "group": "prov",
+    "name": "Провайдер Мераб",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "outcome": "added",
+    "param": "utm_provider",
+    "cond": "содержит",
+    "value": "merab",
+    "prov": "Merab Media"
+   },
+   "srule:p2": {
+    "group": "prov",
+    "name": "Провайдер Нова",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "outcome": "exists",
+    "param": "utm_provider",
+    "cond": "равно",
+    "value": "nova",
+    "prov": "Nova Leads"
+   },
+   "srule:p3": {
+    "group": "prov",
+    "name": "Провайдер Атлас",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "outcome": "nofield",
+    "param": "utm_provider",
+    "cond": "начинается с",
+    "value": "atlas",
+    "prov": "Atlas Digital"
+   },
+   "srule:p4": {
+    "group": "prov",
+    "name": "Провайдер Орион",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "outcome": "running",
+    "param": "utm_provider",
+    "cond": "содержит",
+    "value": "orion",
+    "prov": "Orion Partners"
+   },
+   "srule:p5": {
+    "group": "prov",
+    "name": "Провайдер Дельта",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "param": "utm_provider",
+    "cond": "равно",
+    "value": "delta",
+    "prov": ""
+   },
+   "srule:p6": {
+    "group": "prov",
+    "name": "Провайдер Кларус (старое)",
+    "on": "0",
+    "edited": "0",
+    "exists": "1",
+    "param": "utm_campaign",
+    "cond": "содержит",
+    "value": "clarus",
+    "prov": "Clarus Ads"
+   },
+   "srule:p7": {
+    "group": "prov",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "param": "utm_provider",
+    "cond": "содержит",
+    "value": "",
+    "prov": "Merab Media"
+   },
+   "srule:pl1": {
+    "group": "plat",
+    "name": "Площадка Facebook",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "param": "utm_source",
+    "cond": "равно",
+    "value": "facebook",
+    "plat": "Facebook"
+   },
+   "srule:pl2": {
+    "group": "plat",
+    "name": "Площадка Instagram",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "param": "utm_source",
+    "cond": "равно",
+    "value": "instagram",
+    "plat": "Instagram"
+   },
+   "srule:pl3": {
+    "group": "plat",
+    "name": "Площадка Google",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "param": "utm_source",
+    "cond": "равно",
+    "value": "google",
+    "plat": "Google"
+   },
+   "srule:pl4": {
+    "group": "plat",
+    "name": "Площадка TikTok",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "param": "utm_source",
+    "cond": "равно",
+    "value": "tiktok",
+    "plat": "TikTok"
+   },
+   "srule:pl5": {
+    "group": "plat",
+    "name": "Площадка LinkedIn",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "param": "utm_source",
+    "cond": "равно",
+    "value": "linkedin",
+    "plat": "LinkedIn"
+   },
+   "srule:pl6": {
+    "group": "plat",
+    "name": "Площадка ChatGPT",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "param": "utm_source",
+    "cond": "любое из списка",
+    "value": "chatgpt.com\nchatgpt",
+    "plat": "ChatGPT"
+   },
+   "srule:pl7": {
+    "group": "plat",
+    "name": "Площадка Facebook: meta",
+    "on": "0",
+    "edited": "0",
+    "exists": "1",
+    "param": "utm_source",
+    "cond": "равно",
+    "value": "meta",
+    "plat": "Facebook"
+   },
+   "srule:pl8": {
+    "group": "plat",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "param": "utm_source",
+    "cond": "равно",
+    "value": "pinterest",
+    "plat": "Facebook"
+   },
+   "srule:l1": {
+    "group": "land",
+    "name": "Blue Marina",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "host": "blue-marina.housebook.global",
+    "form1": "blue-marina-quiz",
+    "form2": "blue-marina-contact",
+    "source": "blue-marina",
+    "urlpart": "",
+    "referrer": "eventsmanager.facebook.com",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Blue Marina",
+    "form": "Blue Marina Quiz",
+    "prov": "Merab",
+    "funnel": "cs"
+   },
+   "srule:l2": {
+    "group": "land",
+    "name": "Phuket Villas",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "host": "phuket.housebook.global",
+    "form1": "phuket-quiz",
+    "form2": "",
+    "source": "",
+    "urlpart": "",
+    "referrer": "",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Phuket Villas",
+    "form": "Phuket Villas Quiz",
+    "prov": "",
+    "funnel": "request"
+   },
+   "srule:l3": {
+    "group": "land",
+    "name": "Dubai Creek",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "host": "creek.housebook.global",
+    "form1": "creek-quiz",
+    "form2": "creek-callback",
+    "source": "",
+    "urlpart": "/contact",
+    "referrer": "",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Dubai Creek",
+    "form": "Dubai Creek Quiz",
+    "prov": "Adline",
+    "funnel": ""
+   },
+   "srule:l4": {
+    "group": "land",
+    "name": "Главная Housebook",
+    "on": "1",
+    "edited": "0",
+    "exists": "1",
+    "host": "housebook.global",
+    "form1": "lead-form",
+    "form2": "",
+    "source": "",
+    "urlpart": "",
+    "referrer": "",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Housebook Home",
+    "form": "Homepage Lead Form",
+    "prov": "",
+    "funnel": ""
+   },
+   "srule:l5": {
+    "group": "land",
+    "name": "Poetry Villa (условное)",
+    "on": "0",
+    "edited": "0",
+    "exists": "1",
+    "host": "",
+    "form1": "",
+    "form2": "",
+    "source": "",
+    "urlpart": "",
+    "referrer": "",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Poetry Villa",
+    "form": "Poetry Villa Quiz",
+    "prov": "",
+    "funnel": ""
+   },
+   "srule:l6": {
+    "group": "land",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "host": "",
+    "form1": "",
+    "form2": "",
+    "source": "",
+    "urlpart": "",
+    "referrer": "",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Blue Marina",
+    "form": "Blue Marina Quiz",
+    "prov": "",
+    "funnel": "cs"
+   },
+   "page:sistema-srlog": {},
+   "scfg:srhide": {
+    "on": "0"
+   },
+   "scfg:land-unknown": {
+    "on": "0"
+   },
+   "scfg:bfill": {
+    "done": "0"
+   },
+   "scfg:srchk": {
+    "done": "0"
+   },
+   "adp:new": {
+    "name": "Pinterest",
+    "exists": "0"
+   },
+   "sdict:new": {
+    "name": "Новое значение",
+    "exists": "0"
+   },
+   "bx:main": {
+    "on": "1",
+    "checked": "12.12.2026 09:14",
+    "diag": "12.12.2026 09:20"
+   },
+   "bxmap:f1": {
+    "name": "Имя клиента",
+    "on": "1",
+    "exists": "1"
+   },
+   "bxmap:f2": {
+    "name": "Телефон",
+    "on": "1",
+    "exists": "1"
+   },
+   "bxmap:f3": {
+    "name": "Email",
+    "on": "1",
+    "exists": "1"
+   },
+   "bxmap:f4": {
+    "name": "Источник лида (авто)",
+    "on": "1",
+    "exists": "1"
+   },
+   "bxmap:f5": {
+    "name": "Бюджет",
+    "on": "0",
+    "exists": "1"
+   },
+   "bxmap:f6": {
+    "name": "Комментарии (авто)",
+    "on": "1",
+    "exists": "1"
+   },
+   "bxmap:new": {
+    "name": "Название проекта",
+    "on": "1",
+    "exists": "0"
+   },
+   "bxsub:e1": {
+    "exists": "1"
+   },
+   "bxsub:e2": {
+    "exists": "1"
+   },
+   "bxsub:e3": {
+    "exists": "1"
+   },
+   "bxavail:a1": {
+    "sub": "0"
+   },
+   "bxavail:a2": {
+    "sub": "0"
+   },
+   "bxavail:a3": {
+    "sub": "0"
+   },
+   "bxq:q1": {
+    "op": "Статус сделки 58196 в Bitrix24",
+    "state": "wait",
+    "exists": "1"
+   },
+   "bxq:q2": {
+    "op": "Комментарий к лиду 41872",
+    "state": "wait",
+    "exists": "1"
+   },
+   "bxq:q3": {
+    "op": "Контакт клиента для сделки 58180",
+    "state": "error",
+    "exists": "1"
+   },
+   "bxrun:r3": {
+    "exists": "0"
+   },
+   "page:sistema-bx": {},
+   "uacc:ag0": {
+    "name": "Ирина Соколова",
+    "role": "Агент"
+   },
+   "uacc:ag1": {
+    "name": "Марат Алиев",
+    "role": "Агент"
+   },
+   "uacc:ag2": {
+    "name": "Ольга Ким",
+    "role": "Агент"
+   },
+   "uacc:cl0": {
+    "name": "Emirates Homes LLC (Д. Орлов)",
+    "role": "Локальный партнёр"
+   },
+   "uacc:cl1": {
+    "name": "Siam Estate Co. (Н. Прасерт)",
+    "role": "Локальный партнёр"
+   },
+   "xcfg:cc": {
+    "mode": "list"
+   },
+   "xcfg:site": {
+    "gate": "1"
+   },
+   "xcfg:li": {
+    "on": "1",
+    "published": "0"
+   },
+   "xcfg:carousel": {
+    "on": "1"
+   },
+   "xcfg:wa": {
+    "ae": "+971 50 000 00 10",
+    "th": "Номера нет",
+    "es": "+34 600 000 013"
+   },
+   "xcfg:app": {
+    "mode": "list",
+    "build": "412",
+    "push": "0",
+    "bot": "1"
+   },
+   "xcfg:voice": {
+    "sec": "600",
+    "wal": "75",
+    "shr": "40",
+    "spd": "1.5",
+    "ans": "60",
+    "pck": "10",
+    "len": "300"
+   },
+   "xcfg:an": {
+    "stage": "all"
+   },
+   "xcfg:kyc": {
+    "last": "12.12.2026"
+   },
+   "ccl:cc1": {
+    "name": "d.orlov@partner.test",
+    "exists": "1"
+   },
+   "ccl:cc2": {
+    "name": "n.praset@partner.test",
+    "exists": "1"
+   },
+   "ccl:new": {
+    "name": "новый",
+    "note": "-",
+    "exists": "0"
+   },
+   "car:c1": {
+    "name": "Emirates Homes LLC",
+    "wa": "+971 50 000 00 02",
+    "tg": "https://t.me/emirates_homes",
+    "mx": "",
+    "exists": "1"
+   },
+   "car:c2": {
+    "name": "Siam Estate Co.",
+    "wa": "+66 80 000 00 03",
+    "tg": "",
+    "mx": "",
+    "exists": "1"
+   },
+   "car:new": {
+    "name": "новый",
+    "wa": "",
+    "tg": "",
+    "mx": "",
+    "exists": "0"
+   },
+   "adr:k1": {
+    "name": "it_whatsapp",
+    "mgr": "Анна Петрова",
+    "exists": "1"
+   },
+   "adr:k2": {
+    "name": "th_meta_dec",
+    "mgr": "не назначен",
+    "exists": "1"
+   },
+   "adr:new": {
+    "name": "кампания",
+    "mgr": "менеджер",
+    "exists": "0"
+   },
+   "appl:p1": {
+    "name": "Ирина Соколова",
+    "exists": "1"
+   },
+   "appl:p2": {
+    "name": "Марат Алиев",
+    "exists": "1"
+   },
+   "appl:new": {
+    "name": "новый",
+    "note": "-",
+    "exists": "0"
+   },
+   "page:sistema-settings": {},
+   "alert:a1": {
+    "alert": "Расход рекламы выше лимита",
+    "by": "Никто не взял",
+    "urgent": "1",
+    "esc": "1",
+    "st": "open",
+    "human": "0",
+    "told": "0",
+    "src": "Автоматизация рекламы",
+    "reps": "7",
+    "opened": "12.12.2026, 06:10",
+    "last": "12.12.2026, 10:45",
+    "taken": "Нет",
+    "text": "Кампания Meta №4471: расход выше лимита на 12%, пауза не прошла."
+   },
+   "alert:a2": {
+    "alert": "Очередь Bitrix24 не разбирается",
+    "by": "Никто не взял",
+    "urgent": "0",
+    "esc": "0",
+    "st": "open",
+    "human": "0",
+    "told": "1",
+    "src": "Очередь Bitrix24",
+    "reps": "3",
+    "opened": "12.12.2026, 09:02",
+    "last": "12.12.2026, 10:30",
+    "taken": "Нет",
+    "text": "В очереди 38 событий старше часа."
+   },
+   "alert:a3": {
+    "alert": "Каталог из Core: проекты отсечены",
+    "by": "Claude, обход",
+    "urgent": "0",
+    "esc": "1",
+    "st": "taken",
+    "human": "0",
+    "told": "1",
+    "src": "Загрузка каталога из Core",
+    "reps": "2",
+    "opened": "11.12.2026, 03:00",
+    "last": "11.12.2026, 04:20",
+    "taken": "Claude, обход",
+    "text": "Отсечено 14 проектов без цены."
+   },
+   "alert:a4": {
+    "alert": "Платёж партнёру завис",
+    "by": "Анна Петрова",
+    "urgent": "1",
+    "esc": "0",
+    "st": "taken",
+    "human": "1",
+    "told": "1",
+    "src": "Сторож выплат",
+    "reps": "2",
+    "opened": "12.12.2026, 07:40",
+    "last": "12.12.2026, 07:55",
+    "taken": "Анна Петрова",
+    "text": "Выплата в обработке более 48 часов."
+   },
+   "alert:a5": {
+    "alert": "Проглоченная ошибка записи",
+    "by": "Claude, сессия",
+    "urgent": "0",
+    "esc": "0",
+    "st": "taken",
+    "human": "0",
+    "told": "1",
+    "src": "Сторож проглоченных ошибок",
+    "reps": "1",
+    "opened": "12.12.2026, 08:15",
+    "last": "12.12.2026, 08:30",
+    "taken": "Claude, сессия",
+    "text": "Новое нарушение в коде сверх базы сторожа."
+   },
+   "alert:a6": {
+    "alert": "Письмо агентам не ушло",
+    "by": "Анна Петрова",
+    "urgent": "0",
+    "esc": "0",
+    "st": "done",
+    "human": "1",
+    "told": "1",
+    "src": "Рассылки",
+    "reps": "4",
+    "opened": "10.12.2026, 14:00",
+    "last": "10.12.2026, 16:35",
+    "taken": "Анна Петрова",
+    "text": "Сбой провайдера, повтор прошёл."
+   },
+   "page:sistema-alerts": {},
+   "fbk:147": {
+    "st": "new",
+    "owner": "Не назначен",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-147",
+    "cat": "Не могу работать",
+    "title": "Не открывается карточка заявки",
+    "role": "Closer",
+    "filed": "12.12.2026, 10:45",
+    "body": "После входа нажимаю на заявку HB-30141, окно открывается и сразу закрывается. Работать с клиентами не могу.",
+    "need": "1",
+    "sev": "crit",
+    "brand": "Housebook",
+    "org": "Emirates Homes LLC",
+    "page": "/partner/requests/HB-30141",
+    "sys": "macOS 14",
+    "screen": "1440 x 900",
+    "browser": "Safari 17",
+    "draft": "Исправили открытие карточки заявки: окно больше не закрывается само. Если проблема повторится, напишите нам номер заявки.",
+    "hist": "1",
+    "att": "1"
+   },
+   "fbk:148": {
+    "st": "new",
+    "owner": "Не назначен",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-148",
+    "cat": "Требует разбора",
+    "title": "Обращение без разбора",
+    "role": "Sourcer",
+    "filed": "12.12.2026, 11:02",
+    "body": "Текст обращения ждёт разбора.",
+    "need": "0",
+    "sev": "mid",
+    "brand": "Housebook",
+    "org": "Prime Realty",
+    "page": "/partner/requests",
+    "sys": "Android 14",
+    "screen": "412 x 915",
+    "browser": "Chrome 131 Mobile",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:149": {
+    "st": "new",
+    "owner": "Не назначен",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-149",
+    "cat": "Есть предложение",
+    "title": "Предложение по списку проектов",
+    "role": "Сотрудник",
+    "filed": "12.12.2026, 11:30",
+    "body": "Хочу видеть цену за метр в списке проектов.",
+    "need": "0",
+    "sev": "low",
+    "brand": "Housebook",
+    "org": "Housebook",
+    "page": "/partner/projects",
+    "sys": "iOS 17",
+    "screen": "390 x 844",
+    "browser": "Safari 17 Mobile",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:141": {
+    "st": "accepted",
+    "owner": "Анна Петрова",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-141",
+    "cat": "Работает не так",
+    "title": "Платёж показывается дважды",
+    "role": "Sourcer",
+    "filed": "09.12.2026, 16:20",
+    "body": "В карточке сделки один и тот же платёж стоит два раза.",
+    "need": "0",
+    "sev": "high",
+    "brand": "Housebook Pro",
+    "org": "Prime Realty",
+    "page": "/partner/requests",
+    "sys": "Android 14",
+    "screen": "412 x 915",
+    "browser": "Chrome 131 Mobile",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:139": {
+    "st": "accepted",
+    "owner": "Анна Петрова",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-139",
+    "cat": "Неудобно или непонятно",
+    "title": "Не найти фильтр по странам",
+    "role": "Closer",
+    "filed": "08.12.2026, 12:10",
+    "body": "Фильтр по странам спрятан, искал долго.",
+    "need": "0",
+    "sev": "mid",
+    "brand": "Housebook",
+    "org": "Emirates Homes LLC",
+    "page": "/partner/requests",
+    "sys": "macOS 14",
+    "screen": "1440 x 900",
+    "browser": "Safari 17",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:132": {
+    "st": "work",
+    "owner": "Илья Волков",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-132",
+    "cat": "Ошибка в данных",
+    "title": "Неверная дата сдачи в проекте",
+    "role": "Застройщик",
+    "filed": "08.12.2026, 09:05",
+    "body": "В проекте стоит дата сдачи 2026, а нужна 2027.",
+    "need": "0",
+    "sev": "high",
+    "brand": "Housebook",
+    "org": "Skyline Development",
+    "page": "/partner/projects",
+    "sys": "macOS 14",
+    "screen": "1440 x 900",
+    "browser": "Safari 17",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:128": {
+    "st": "work",
+    "owner": "Илья Волков",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-128",
+    "cat": "Спор о комиссии",
+    "title": "Не сошлась комиссия по сделке",
+    "role": "Sourcer",
+    "filed": "06.12.2026, 15:40",
+    "body": "Комиссия в выплате меньше, чем в договоре.",
+    "need": "0",
+    "sev": "mid",
+    "brand": "Housebook Pro",
+    "org": "Alma Invest",
+    "page": "/partner/payouts",
+    "sys": "iOS 17",
+    "screen": "390 x 844",
+    "browser": "Safari 17 Mobile",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:125": {
+    "st": "review",
+    "owner": "Анна Петрова",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-125",
+    "cat": "Долго грузится",
+    "title": "Список проектов открывается минуту",
+    "role": "Сотрудник",
+    "filed": "05.12.2026, 13:30",
+    "body": "Список проектов грузится около минуты.",
+    "need": "0",
+    "sev": "mid",
+    "brand": "Housebook",
+    "org": "Housebook",
+    "page": "/partner/requests",
+    "sys": "Android 14",
+    "screen": "412 x 915",
+    "browser": "Chrome 131 Mobile",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:118": {
+    "st": "resolved",
+    "owner": "Анна Петрова",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-118",
+    "cat": "Не понимаю, как это работает",
+    "title": "Как считается срок брони",
+    "role": "Sourcer",
+    "filed": "01.12.2026, 10:00",
+    "body": "Не понимаю, как считается срок брони.",
+    "need": "0",
+    "sev": "low",
+    "brand": "Housebook",
+    "org": "Prime Realty",
+    "page": "/partner/requests",
+    "sys": "Windows 11",
+    "screen": "1920 x 1080",
+    "browser": "Chrome 131",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:109": {
+    "st": "declined",
+    "owner": "Сергей Ким",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-109",
+    "cat": "Есть предложение",
+    "title": "Добавить экспорт в Excel",
+    "role": "Closer",
+    "filed": "29.11.2026, 17:20",
+    "body": "Добавьте выгрузку заявок в Excel.",
+    "need": "0",
+    "sev": "low",
+    "brand": "Housebook",
+    "org": "Emirates Homes LLC",
+    "page": "/partner/projects",
+    "sys": "macOS 14",
+    "screen": "1440 x 900",
+    "browser": "Safari 17",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:103": {
+    "st": "reopened",
+    "owner": "Илья Волков",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-103",
+    "cat": "Работает не так",
+    "title": "Статус заявки не меняется",
+    "role": "Sourcer",
+    "filed": "27.11.2026, 11:10",
+    "body": "Статус заявки не меняется после действия.",
+    "need": "0",
+    "sev": "high",
+    "brand": "Housebook Pro",
+    "org": "Alma Invest",
+    "page": "/partner/requests",
+    "sys": "Windows 11",
+    "screen": "1920 x 1080",
+    "browser": "Chrome 131",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:98": {
+    "st": "reopened",
+    "owner": "Илья Волков",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-98",
+    "cat": "Работает не так",
+    "title": "Не сохраняется фильтр заявок",
+    "role": "Sourcer",
+    "filed": "20.11.2026, 17:30",
+    "body": "Фильтр заявок снова не сохраняется после выхода.",
+    "need": "0",
+    "sev": "high",
+    "brand": "Housebook Pro",
+    "org": "Alma Invest",
+    "page": "/partner/requests",
+    "sys": "iOS 17",
+    "screen": "390 x 844",
+    "browser": "Safari 17 Mobile",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:112": {
+    "st": "resolved",
+    "owner": "Илья Волков",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-112",
+    "cat": "Работает не так",
+    "title": "Не уходит уведомление о брони",
+    "role": "Closer",
+    "filed": "29.11.2026, 09:40",
+    "body": "После брони уведомление клиенту не приходит.",
+    "need": "0",
+    "sev": "high",
+    "brand": "Housebook",
+    "org": "Emirates Homes LLC",
+    "page": "/partner/requests",
+    "sys": "Android 14",
+    "screen": "412 x 915",
+    "browser": "Chrome 131 Mobile",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:115": {
+    "st": "resolved",
+    "owner": "Анна Петрова",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-115",
+    "cat": "Не понимаю, как это работает",
+    "title": "Как закрепить клиента за агентом",
+    "role": "Sourcer",
+    "filed": "30.11.2026, 12:00",
+    "body": "Не понимаю, как закрепить клиента за агентом.",
+    "need": "0",
+    "sev": "low",
+    "brand": "Housebook",
+    "org": "Prime Realty",
+    "page": "/partner/requests",
+    "sys": "iOS 17",
+    "screen": "390 x 844",
+    "browser": "Safari 17 Mobile",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:122": {
+    "st": "review",
+    "owner": "Анна Петрова",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-122",
+    "cat": "Неудобно или непонятно",
+    "title": "Мелкий шрифт в таблице выплат",
+    "role": "Сотрудник",
+    "filed": "03.12.2026, 13:05",
+    "body": "В таблице выплат очень мелкий шрифт.",
+    "need": "0",
+    "sev": "low",
+    "brand": "Housebook",
+    "org": "Housebook",
+    "page": "/partner/requests",
+    "sys": "macOS 14",
+    "screen": "1440 x 900",
+    "browser": "Safari 17",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:130": {
+    "st": "work",
+    "owner": "Илья Волков",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-130",
+    "cat": "Долго грузится",
+    "title": "Карточка сделки открывается долго",
+    "role": "Closer",
+    "filed": "02.12.2026, 09:30",
+    "body": "Карточка сделки открывается секунд десять.",
+    "need": "0",
+    "sev": "mid",
+    "brand": "Housebook",
+    "org": "Emirates Homes LLC",
+    "page": "/partner/requests",
+    "sys": "Windows 11",
+    "screen": "1920 x 1080",
+    "browser": "Chrome 131",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:134": {
+    "st": "work",
+    "owner": "Сергей Ким",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-134",
+    "cat": "Спор о комиссии",
+    "title": "Комиссия посчитана без бонуса",
+    "role": "Sourcer",
+    "filed": "03.12.2026, 15:45",
+    "body": "В выплате не учтён бонус по договору с застройщиком.",
+    "need": "0",
+    "sev": "high",
+    "brand": "Housebook Pro",
+    "org": "Alma Invest",
+    "page": "/partner/payouts",
+    "sys": "Android 14",
+    "screen": "412 x 915",
+    "browser": "Chrome 131 Mobile",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:136": {
+    "st": "work",
+    "owner": "Анна Петрова",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-136",
+    "cat": "Ошибка в данных",
+    "title": "Дубль проекта в каталоге",
+    "role": "Застройщик",
+    "filed": "04.12.2026, 11:20",
+    "body": "Проект показан в каталоге два раза с разной ценой.",
+    "need": "0",
+    "sev": "mid",
+    "brand": "Housebook",
+    "org": "Skyline Development",
+    "page": "/partner/projects",
+    "sys": "iOS 17",
+    "screen": "390 x 844",
+    "browser": "Safari 17 Mobile",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:138": {
+    "st": "work",
+    "owner": "Илья Волков",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-138",
+    "cat": "Работает не так",
+    "title": "Фильтр по цене сбрасывается",
+    "role": "Sourcer",
+    "filed": "04.12.2026, 16:00",
+    "body": "После перехода на другую страницу фильтр по цене сбрасывается.",
+    "need": "0",
+    "sev": "high",
+    "brand": "Housebook",
+    "org": "Prime Realty",
+    "page": "/partner/requests",
+    "sys": "Windows 11",
+    "screen": "1920 x 1080",
+    "browser": "Chrome 131",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:143": {
+    "st": "accepted",
+    "owner": "Сергей Ким",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-143",
+    "cat": "Есть предложение",
+    "title": "Показывать срок сдачи в списке",
+    "role": "Sourcer",
+    "filed": "07.12.2026, 10:15",
+    "body": "Хочу видеть срок сдачи прямо в списке проектов.",
+    "need": "0",
+    "sev": "low",
+    "brand": "Housebook Pro",
+    "org": "Alma Invest",
+    "page": "/partner/projects",
+    "sys": "iOS 17",
+    "screen": "390 x 844",
+    "browser": "Safari 17 Mobile",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:144": {
+    "st": "accepted",
+    "owner": "Анна Петрова",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-144",
+    "cat": "Нужно доработать",
+    "title": "Добавить фильтр по застройщику",
+    "role": "Closer",
+    "filed": "07.12.2026, 14:50",
+    "body": "В списке проектов нужен фильтр по застройщику.",
+    "need": "0",
+    "sev": "mid",
+    "brand": "Housebook",
+    "org": "Emirates Homes LLC",
+    "page": "/partner/projects",
+    "sys": "Windows 11",
+    "screen": "1920 x 1080",
+    "browser": "Chrome 131",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:151": {
+    "st": "new",
+    "owner": "Не назначен",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-151",
+    "cat": "Неудобно или непонятно",
+    "title": "Непонятно, где скачать договор",
+    "role": "Сотрудник",
+    "filed": "12.12.2026, 12:30",
+    "body": "Не нашёл, где в карточке сделки скачать договор.",
+    "need": "0",
+    "sev": "low",
+    "brand": "Housebook",
+    "org": "Housebook",
+    "page": "/partner/requests",
+    "sys": "macOS 14",
+    "screen": "1440 x 900",
+    "browser": "Safari 17",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbk:150": {
+    "st": "new",
+    "owner": "Не назначен",
+    "linear": "0",
+    "replied": "0",
+    "num": "ОС-150",
+    "cat": "Ошибка в данных",
+    "title": "Неверная цена за метр в проекте",
+    "role": "Sourcer",
+    "filed": "12.12.2026, 12:05",
+    "body": "В проекте цена за метр указана на 15% ниже, чем в прайсе застройщика.",
+    "need": "0",
+    "sev": "mid",
+    "brand": "Housebook",
+    "org": "Prime Realty",
+    "page": "/partner/projects",
+    "sys": "Windows 11",
+    "screen": "1920 x 1080",
+    "browser": "Chrome 131",
+    "draft": "Мы разобрали обращение и поправили. Если проблема повторится, напишите нам ещё раз и укажите, что именно вы делали.",
+    "hist": "0",
+    "att": "0"
+   },
+   "fbt:t1": {
+    "title": "Исправлено, проверьте",
+    "text": "Мы исправили ошибку. Проверьте, пожалуйста, и напишите, если осталось.",
+    "exists": "1"
+   },
+   "fbt:t2": {
+    "title": "Не будем делать",
+    "text": "Спасибо за идею. Сейчас мы это делать не будем, потому что...",
+    "exists": "1"
+   },
+   "fbt:new": {
+    "title": "Новая заготовка",
+    "text": "-",
+    "exists": "0"
+   },
+   "fbl:log1": {
+    "title": "Статус заявки теперь меняется сразу",
+    "st": "draft",
+    "people": "уйдёт 2 чел.",
+    "exists": "1"
+   },
+   "fbl:log2": {
+    "title": "Список проектов открывается быстрее",
+    "st": "pub",
+    "people": "написали 6 чел.",
+    "exists": "1"
+   },
+   "fbl:log3": {
+    "title": "Новый фильтр по странам в заявках",
+    "st": "pub",
+    "people": "написали 11 чел.",
+    "exists": "1"
+   },
+   "fbl:log4": {
+    "title": "Исправили даты сдачи в каталоге",
+    "st": "draft",
+    "people": "уйдёт 1 чел.",
+    "exists": "1"
+   },
+   "fbl:log5": {
+    "title": "Новая запись",
+    "st": "draft",
+    "people": "уйдёт 2 чел.",
+    "exists": "0"
+   },
+   "page:sistema-feedback": {}
+  }
+});

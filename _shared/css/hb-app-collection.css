@@ -1,0 +1,37 @@
+/*
+ * Мастер подборки в телефонном каркасе приложения агента: AppCollectionWizard (src/components/partner/app/AppCollectionWizard.tsx,
+ * импорт отсюда), замысел приложения агента, запрос 11. Мастер тот же, что на сайте (CollectionWizard, окно #col-wizard на
+ * HbSplitStepModal); здесь только его высота в каркасе. Правило под .kab--app: мастер на сайте и вне каркаса не меняется.
+ *
+ * До 767 кит раскрывает окно мастера во весь экран высотой окна браузера (hb-kab-ag-site.css, .sy-wiz: 100dvh) с липким низом
+ * «Назад / Дальше». В окне Telegram окно браузера выше видимой части, и низ с кнопками уезжал бы за край. Поэтому окно встаёт
+ * сверху и берёт высоту оболочки --hb-kab-h (в окне Telegram её ставит адаптер), без неё - высоту окна раскладки. С открытой
+ * клавиатурой высоту и сдвиг по видимой части окна ставит AppCollectionWizard.tsx (sheetBox, как окно формы передачи).
+ */
+@media (max-width: 767px) {
+  :where(.hb) .kab--app #col-wizard { inset: 0 0 auto 0; margin: 0 0 auto; height: var(--hb-kab-h, 100%); max-height: var(--hb-kab-h, 100%); }
+}
+
+/*
+ * Карточка подборки в каркасе приложения (аудит 29.11.2026): «Изменить» и «Ещё» одной строкой на всю ширину (как .app-obj__acts),
+ * три показателя в одну строку без пустой ячейки (кит до 480 даёт 2 колонки), подписи показателей обычным регистром.
+ * Правила под .kab--app: карточка подборки на сайте и в настольном кабинете не меняется.
+ */
+:where(.hb) .kab--agent.kab--app .cd-acts > :is(.btn, .hbmenu) { flex: 1 1 auto; min-width: 0; }
+:where(.hb) .kab--agent.kab--app .cd-acts > .hbmenu > .btn { width: 100%; }
+:where(.hb) .kab--agent.kab--app .cd-acts > .btn { justify-content: center; }
+:where(.hb) .kab--agent.kab--app .cd-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; background: var(--hb-paper); border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); } /* одна белая карточка, показатели в ряд поровну без рамок и линий между ними (замечание владельца 29.11.2026) */
+:where(.hb) .kab--agent.kab--app .cd-stats .stat { padding: 12px; background: none; border: 0; border-radius: 0; }
+:where(.hb) .kab--agent.kab--app .cd-stats .stat > span { text-transform: none; letter-spacing: 0; }
+
+/*
+ * Подвал мастера подборки в каркасе (аудит 29.11.2026). Шаг 4 («Назад», «Черновик», «Отправить клиенту»): три кнопки в одну строку,
+ * «Назад» компактной кнопкой со стрелкой (подпись остаётся для скринридера). Окно каталога: «Выбрано N из M» и «Готово» в одной строке,
+ * «Готово» занимает остаток ширины. Подвал на сайте не меняется.
+ */
+:where(.hb) .kab--app .sy-wiz__foot:has(> .sy-gap ~ .btn ~ .btn) { flex-wrap: nowrap; gap: 8px; }
+:where(.hb) .kab--app .sy-wiz__foot:has(> .sy-gap ~ .btn ~ .btn) > .sy-gap { flex: none; width: 44px; padding-inline: 0; justify-content: center; }
+:where(.hb) .kab--app .sy-wiz__foot:has(> .sy-gap ~ .btn ~ .btn) > .sy-gap > .sy-gap__ic { display: inline-block; }
+:where(.hb) .kab--app .sy-wiz__foot:has(> .sy-gap ~ .btn ~ .btn) > .sy-gap > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:where(.hb) .kab--app .sy-wiz__foot:has(> .sy-gap ~ .btn ~ .btn) > .btn:not(.sy-gap) { flex: 1 1 0; min-width: 0; padding-inline: 8px; justify-content: center; }
+:where(.hb) .kab--app .sy-cat__f > .btn { flex: 1 1 auto; justify-content: center; }

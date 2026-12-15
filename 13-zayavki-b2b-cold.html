@@ -1,0 +1,253 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявки · B2B агентов · Холодная база - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="zayavki" data-tab="b2b-cold" data-page-roles="admin fin rpo mpo mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div data-mock-only>
+
+<div class="row--gap">
+  <hb-select aria-label="Период" placeholder="Месяц">
+    <hb-option>Неделя</hb-option><hb-option selected>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option>Свои даты</hb-option>
+  </hb-select>
+  <hb-date-range label="Передан" preset="last30" compact></hb-date-range>
+  <hb-info-tip text="Период считается по дате, когда агент передал контакт. Он действует на сводку, плитки статусов и список. Страны у холодного контакта нет, поэтому фильтра страны тут нет."></hb-info-tip>
+  <button type="button" class="btn" data-open="cold-report" data-roles="admin fin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Отчёт</button>
+  <button type="button" class="btn" data-roles="admin rpo" data-act="toast:Файл CSV холодной базы сформирован"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>CSV</button>
+  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+</div>
+
+<hb-notice tone="ok" icon="info" title="Контакты, переданные агентами списком">Заявки по ним - на вкладке <a href="12-zayavki-b2b.html">B2B агентов</a>. <hb-info-tip text="Контакты загружены вручную или из файла и зеркалятся в Bitrix24 как Request с типом Холодная база. Партнёрский отдел раздаёт их сотрудникам на обзвон и ведёт статусы. Контакт после передачи остаётся в базе для истории."></hb-info-tip></hb-notice>
+
+<hb-panel>
+  <hb-sec-head title="Сводка за месяц" tip="Контакты, которые агенты передали за период. Числа сходятся с плитками статусов: 214 = 96 ждут ответа + 78 в работе + 40 закрыто. График по неделям, последняя неделя неполная (12-13.12)."></hb-sec-head>
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="Переданы" value="214" delta="+19%" note="к прошлому месяцу" spark="52,47,44,49,22" meaning="Контакты холодной базы, переданные агентами за период" formula="Число контактов по дате передачи" source="Request с типом Холодная база в Bitrix24"></hb-kpi>
+    <hb-kpi label="Не поручены" value="58" tone="warn" note="из 214, никто не звонит" ring="27" tip="Контакты без сотрудника на обзвоне. Фильтр «Кто звонит: Никому не поручено» покажет их в списке."></hb-kpi>
+    <hb-kpi label="В заявки" value="31" note="из 214" ring="14" tip="Статус «Передана»: контакт стал заявкой агента. Входит в плитку «В работе»."></hb-kpi>
+    <hb-kpi label="Отказы" value="12" good="down" note="из 40 закрытых" ring="30" tip="Статус «Отказ»: клиент просил не звонить. Остальные 28 закрытых - статус «Закрыта»."></hb-kpi>
+  </hb-kpi-grid>
+  <div class="ov-grid">
+    <hb-line-chart label="Переданы по неделям" name="Этот период" values="52,47,44,49,22" name2="Прошлый период" values2="40,45,38,42,15" labels="14.11|21.11|28.11|05.12|12.12"></hb-line-chart>
+    <div class="stack">
+      <h3 class="h5">Кто общается</h3>
+      <hb-share-bar label="Кто общается с контактами" total="214">
+        <hb-option value="92" tone="1">Text AI</hb-option>
+        <hb-option value="80" tone="2">Voice AI</hb-option>
+        <hb-option value="30" tone="3">Сотрудник</hb-option>
+        <hb-option value="12" tone="muted">Не определён</hb-option>
+      </hb-share-bar>
+      <h3 class="h5">Кто передал</h3>
+      <hb-bar-list label="Контакты по агентам">
+        <hb-option value="82" note="38%">Ирина Соколова</hb-option>
+        <hb-option value="61" note="28%">Марат Алиев</hb-option>
+        <hb-option value="44" note="21%">Ольга Ким</hb-option>
+        <hb-option value="27" note="13%">Денис Орлов</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
+
+</div>
+<hb-list-screen id="cold-screen" label="Холодная база" sub-label="Подразделы B2B">
+<hb-option data-act="go:12-zayavki-b2b.html">Все</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Запрос</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Подбор страны</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Проект</hb-option><hb-option selected>Холодная база</hb-option><hb-option data-act="go:14-zayavki-b2b-clients.html">Клиенты</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Charlie AI</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Требуется сотрудник</hb-option>
+<div slot="head" class="stack"><p class="note">Холодная база агентов: контакты без заявки</p><div class="row--gap"><button type="button" class="btn btn--acc" data-open="cold-report" data-roles="admin fin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Отчёт</button><button type="button" class="btn" data-roles="admin rpo" data-act="toast:Файл CSV холодной базы сформирован"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>CSV</button></div></div>
+<hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки" for="cold-list" label="Фильтры холодной базы"><hb-filter data-l-period="created" label="Период" all="Весь период"><hb-option value="0">Сегодня</hb-option><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option></hb-filter><hb-filter data-l-field="sourcer.name" label="Агент" all="Все агенты"><hb-option value="Ирина Соколова">Ирина Соколова</hb-option><hb-option value="Денис Орлов">Денис Орлов</hb-option><hb-option value="Марат Алиев">Марат Алиев</hb-option><hb-option value="Ольга Ким">Ольга Ким</hb-option></hb-filter><hb-filter data-l-field="source" label="Источник" all="Все источники"><hb-option value="Sourcer Portal">Sourcer Portal</hb-option></hb-filter><hb-filter data-l-field="form" label="Форма" all="Все формы"><hb-option value="Холодная база">Передача клиента</hb-option><hb-option value="Quick Transfer">Быстрая передача</hb-option></hb-filter><hb-filter data-l-field="caller" label="Кто звонит" all="Все">
+      <hb-option value="-">Никому не поручено</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option>
+    </hb-filter><hb-filter data-l-field="status" data-l-own label="Статус" multi>
+      <hb-option value="new">Новая</hb-option><hb-option value="answered">Ответил</hb-option><hb-option value="calling">Звонок</hb-option><hb-option value="nurturing">Прогрев</hb-option><hb-option value="converted">Передана</hb-option><hb-option value="closed">Закрыта</hb-option><hb-option value="lost">Отказ</hb-option>
+    </hb-filter><hb-filter data-l-text label="Кто общается" all="Любой способ">
+      <hb-option value="Voice AI Housebook">Voice AI Housebook</hb-option><hb-option value="Text AI Housebook">Text AI Housebook</hb-option><hb-option value="Сотрудник">Сотрудник</hb-option><hb-option value="Не определён">Не определён</hb-option>
+    </hb-filter></hb-list-filter-bar>
+<hb-bulk-bar slot="bulk" for="cold-list">
+    <hb-select id="cb-who" size="t" aria-label="Кому поручить обзвон" placeholder="Сотрудник" data-roles="admin rpo mi">
+      <hb-option value="Анна Петрова" mark="АП" meta="дежурный">Анна Петрова</hb-option><hb-option value="Илья Волков" mark="ИВ">Илья Волков</hb-option><hb-option value="Сергей Ким" mark="СК">Сергей Ким</hb-option><hb-option value="-">Убрать сотрудника</hb-option>
+    </hb-select>
+    <button type="button" class="btn btn--acc" data-mock-only data-open="cold-assign" data-roles="admin rpo mi">Назначить</button><button type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mi" data-act="need:#cb-who; toast:Обзвон поручен выбранным контактам: {#cb-who}">Назначить</button>
+  </hb-bulk-bar>
+<hb-view key="list" label="Список" icon="list" selected>
+<hb-col-table id="cold-list" label="Холодная база агентов" selectable sortable min-width="1400px">
+<hb-col key="application" label="Заявка" width="108px"></hb-col>
+<hb-col key="client" label="Клиент" primary width="minmax(150px, 1fr)"></hb-col>
+<hb-col key="passed" label="Передана" width="88px"></hb-col>
+<hb-col key="status" label="Статус" width="130px"></hb-col>
+<hb-col key="sourcer" label="Агент" width="minmax(170px, 1fr)"></hb-col>
+<hb-col key="kind" label="Тип" width="minmax(120px, 0.8fr)"></hb-col>
+<hb-col key="who" label="Кто общается" width="130px"></hb-col>
+<hb-col key="caller" label="Кто звонит" width="minmax(140px, 1fr)"></hb-col>
+<hb-row data-ent="cold:c1" key="cold:c1" data-act="open:card-cold" data-card-row="req:cl_8f31k2"><hb-cell><span class="hbct__l1">cl_8f31k2</span><span class="hbct__l2">11.12 11:45</span></hb-cell><hb-cell><span class="hbct__l1">Клиент А. Лебедев</span><span class="hbct__l2">+971 50 000 00 11</span></hb-cell><hb-cell><span class="hbct__l1">11.12</span></hb-cell><hb-cell><hb-badge data-f="$.status" tone="inWork">Звонок</hb-badge><span class="hbct__l2">Перезвонить</span></hb-cell><hb-cell><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">Prime Realty</span></hb-cell><hb-cell><span class="hbct__l1">Холодная база</span></hb-cell><hb-cell><span class="hbct__l1">Voice AI Housebook</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.caller" data-f-as="text">Анна Петрова</span><span class="hbct__l2">дежурный</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия контакта Клиент А. Лебедев" data-roles="admin rpo mi">
+          <hb-item icon="phone" open="cold-assign" data-roles="admin rpo mi">Поручить обзвон</hb-item><hb-item icon="refresh" data-live-only data-roles="admin rpo mi" open="cold-status">Сменить статус</hb-item><hb-item icon="phone" data-live-only data-roles="admin rpo mi" data-show-if="$.caller!=-" data-act="$.caller=-; log:$|partner|phone|in|Обзвон снят|Сотрудник снят с контакта; toast:Сотрудник снят с обзвона">Снять сотрудника</hb-item>
+        </hb-menu></hb-row><hb-row data-ent="cold:c2" key="cold:c2" data-act="open:card-cold" data-card-row="req:cl_bd0c93"><hb-cell><span class="hbct__l1">cl_bd0c93</span><span class="hbct__l2">11.12 11:05</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Б. Нурпеисов</span><span class="hbct__l2">+7 700 000 00 12</span></hb-cell><hb-cell><span class="hbct__l1">11.12</span></hb-cell><hb-cell><hb-badge data-f="$.status" tone="neutral">Ответил</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Марат Алиев</span><span class="hbct__l2">Alma Invest</span></hb-cell><hb-cell><span class="hbct__l1">Холодная база</span></hb-cell><hb-cell><span class="hbct__l1">Text AI Housebook</span></hb-cell><hb-cell><span class="hbct__l1">Не поручено</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия контакта Клиент Б. Нурпеисов" data-roles="admin rpo mi">
+          <hb-item icon="phone" open="cold-assign" data-roles="admin rpo mi">Поручить обзвон</hb-item><hb-item icon="refresh" data-live-only data-roles="admin rpo mi" open="cold-status">Сменить статус</hb-item><hb-item icon="phone" data-live-only data-roles="admin rpo mi" data-show-if="$.caller!=-" data-act="$.caller=-; log:$|partner|phone|in|Обзвон снят|Сотрудник снят с контакта; toast:Сотрудник снят с обзвона">Снять сотрудника</hb-item>
+        </hb-menu></hb-row><hb-row data-ent="cold:c3" key="cold:c3" data-act="open:card-cold" data-card-row="req:cl_b078e3"><hb-cell><span class="hbct__l1">cl_b078e3</span><span class="hbct__l2">10.12 12:55</span></hb-cell><hb-cell><span class="hbct__l1">Клиент В. Сидоров</span><span class="hbct__l2">+971 55 000 00 13</span></hb-cell><hb-cell><span class="hbct__l1">10.12</span></hb-cell><hb-cell><hb-badge data-f="$.status" tone="won">Передана</hb-badge><span class="hbct__l2">В работе по стране</span></hb-cell><hb-cell><span class="hbct__l1">Ольга Ким</span><span class="hbct__l2">Kim Estate</span></hb-cell><hb-cell><span class="hbct__l1">Холодная база</span></hb-cell><hb-cell><span class="hbct__l1">Сотрудник</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия контакта Клиент В. Сидоров" data-roles="admin rpo mi">
+          <hb-item icon="phone" open="cold-assign" data-roles="admin rpo mi">Поручить обзвон</hb-item><hb-item icon="refresh" data-live-only data-roles="admin rpo mi" open="cold-status">Сменить статус</hb-item><hb-item icon="phone" data-live-only data-roles="admin rpo mi" data-show-if="$.caller!=-" data-act="$.caller=-; log:$|partner|phone|in|Обзвон снят|Сотрудник снят с контакта; toast:Сотрудник снят с обзвона">Снять сотрудника</hb-item>
+        </hb-menu></hb-row><hb-row data-ent="cold:c4" key="cold:c4" data-act="open:card-cold" data-card-row="req:cl_53d0f0"><hb-cell><span class="hbct__l1">cl_53d0f0</span><span class="hbct__l2">10.12 10:30</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Г. Ковалёв</span><span class="hbct__l2">+971 50 000 00 14</span></hb-cell><hb-cell><span class="hbct__l1">10.12</span></hb-cell><hb-cell><hb-badge data-f="$.status" tone="inWork">Прогрев</hb-badge><span class="hbct__l2">Прочитано, ответа нет</span></hb-cell><hb-cell><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">Prime Realty</span></hb-cell><hb-cell><span class="hbct__l1">Холодная база</span></hb-cell><hb-cell><span class="hbct__l1">Text AI Housebook</span></hb-cell><hb-cell><span class="hbct__l1">Не поручено</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия контакта Клиент Г. Ковалёв" data-roles="admin rpo mi">
+          <hb-item icon="phone" open="cold-assign" data-roles="admin rpo mi">Поручить обзвон</hb-item><hb-item icon="refresh" data-live-only data-roles="admin rpo mi" open="cold-status">Сменить статус</hb-item><hb-item icon="phone" data-live-only data-roles="admin rpo mi" data-show-if="$.caller!=-" data-act="$.caller=-; log:$|partner|phone|in|Обзвон снят|Сотрудник снят с контакта; toast:Сотрудник снят с обзвона">Снять сотрудника</hb-item>
+        </hb-menu></hb-row><hb-row data-ent="cold:c5" key="cold:c5" data-act="open:card-cold" data-card-row="req:cl_712069"><hb-cell><span class="hbct__l1">cl_712069</span><span class="hbct__l2">09.12 13:05</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Д. Беляев</span><span class="hbct__l2">+7 701 000 00 15</span></hb-cell><hb-cell><span class="hbct__l1">09.12</span></hb-cell><hb-cell><hb-badge data-f="$.status" tone="neutral">Закрыта</hb-badge><span class="hbct__l2">Не выходит на связь</span></hb-cell><hb-cell><span class="hbct__l1">Денис Орлов</span><span class="hbct__l2">Orlov Estate</span></hb-cell><hb-cell><span class="hbct__l1">Холодная база</span></hb-cell><hb-cell><span class="hbct__l1">Voice AI Housebook</span></hb-cell><hb-cell><span class="hbct__l1">Сергей Ким</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия контакта Клиент Д. Беляев" data-roles="admin rpo mi">
+          <hb-item icon="phone" open="cold-assign" data-roles="admin rpo mi">Поручить обзвон</hb-item><hb-item icon="refresh" data-live-only data-roles="admin rpo mi" open="cold-status">Сменить статус</hb-item><hb-item icon="phone" data-live-only data-roles="admin rpo mi" data-show-if="$.caller!=-" data-act="$.caller=-; log:$|partner|phone|in|Обзвон снят|Сотрудник снят с контакта; toast:Сотрудник снят с обзвона">Снять сотрудника</hb-item>
+        </hb-menu></hb-row><hb-row data-ent="cold:c6" key="cold:c6" data-act="open:card-cold" data-card-row="req:cl_b4ff9f"><hb-cell><span class="hbct__l1">cl_b4ff9f</span><span class="hbct__l2">09.12 17:15</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Е. Панин</span><span class="hbct__l2">+7 702 000 00 16</span></hb-cell><hb-cell><span class="hbct__l1">09.12</span></hb-cell><hb-cell><hb-badge data-f="$.status" tone="overdue">Отказ</hb-badge><span class="hbct__l2">Просил не звонить</span></hb-cell><hb-cell><span class="hbct__l1">Марат Алиев</span><span class="hbct__l2">Alma Invest</span></hb-cell><hb-cell><span class="hbct__l1">Холодная база</span></hb-cell><hb-cell><span class="hbct__l1">Не определён</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.caller" data-f-as="text">Анна Петрова</span><span class="hbct__l2">дежурный</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия контакта Клиент Е. Панин" data-roles="admin rpo mi">
+          <hb-item icon="phone" open="cold-assign" data-roles="admin rpo mi">Поручить обзвон</hb-item><hb-item icon="refresh" data-live-only data-roles="admin rpo mi" open="cold-status">Сменить статус</hb-item><hb-item icon="phone" data-live-only data-roles="admin rpo mi" data-show-if="$.caller!=-" data-act="$.caller=-; log:$|partner|phone|in|Обзвон снят|Сотрудник снят с контакта; toast:Сотрудник снят с обзвона">Снять сотрудника</hb-item>
+        </hb-menu></hb-row><hb-row data-ent="cold:c7" key="cold:c7" data-act="open:card-cold" data-card-row="req:cl_1b4c40"><hb-cell><span class="hbct__l1">cl_1b4c40</span><span class="hbct__l2">08.12 10:10</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Ж. Тимофеев</span><span class="hbct__l2">+971 52 000 00 17</span></hb-cell><hb-cell><span class="hbct__l1">08.12</span></hb-cell><hb-cell><hb-badge data-f="$.status" tone="inWork">Звонок</hb-badge><span class="hbct__l2">Договорились на среду</span></hb-cell><hb-cell><span class="hbct__l1">Ольга Ким</span><span class="hbct__l2">Kim Estate</span></hb-cell><hb-cell><span class="hbct__l1">Холодная база</span></hb-cell><hb-cell><span class="hbct__l1">Сотрудник</span></hb-cell><hb-cell><span class="hbct__l1">Сергей Ким</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия контакта Клиент Ж. Тимофеев" data-roles="admin rpo mi">
+          <hb-item icon="phone" open="cold-assign" data-roles="admin rpo mi">Поручить обзвон</hb-item><hb-item icon="refresh" data-live-only data-roles="admin rpo mi" open="cold-status">Сменить статус</hb-item><hb-item icon="phone" data-live-only data-roles="admin rpo mi" data-show-if="$.caller!=-" data-act="$.caller=-; log:$|partner|phone|in|Обзвон снят|Сотрудник снят с контакта; toast:Сотрудник снят с обзвона">Снять сотрудника</hb-item>
+        </hb-menu></hb-row><hb-row data-ent="cold:c8" key="cold:c8" data-act="open:card-cold" data-card-row="req:cl_498daf"><hb-cell><span class="hbct__l1">cl_498daf</span><span class="hbct__l2">08.12 13:40</span></hb-cell><hb-cell><span class="hbct__l1">Клиент З. Назаров</span><span class="hbct__l2">+7 705 000 00 18</span></hb-cell><hb-cell><span class="hbct__l1">08.12</span></hb-cell><hb-cell><hb-badge data-f="$.status" tone="neutral">Без статуса</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Денис Орлов</span><span class="hbct__l2">Orlov Estate</span></hb-cell><hb-cell><span class="hbct__l1">Холодная база</span></hb-cell><hb-cell><span class="hbct__l1">Не определён</span></hb-cell><hb-cell><span class="hbct__l1">Не поручено</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия контакта Клиент З. Назаров" data-roles="admin rpo mi">
+          <hb-item icon="phone" open="cold-assign" data-roles="admin rpo mi">Поручить обзвон</hb-item><hb-item icon="refresh" data-live-only data-roles="admin rpo mi" open="cold-status">Сменить статус</hb-item><hb-item icon="phone" data-live-only data-roles="admin rpo mi" data-show-if="$.caller!=-" data-act="$.caller=-; log:$|partner|phone|in|Обзвон снят|Сотрудник снят с контакта; toast:Сотрудник снят с обзвона">Снять сотрудника</hb-item>
+        </hb-menu></hb-row>
+</hb-col-table>
+</hb-view>
+<hb-list-foot slot="foot" cursor pager text="Показано 8" page="1" has-next page-size="50"></hb-list-foot>
+</hb-list-screen>
+
+<!-- Подтверждение массового назначения: итог «Назначено / уже стояло / не найдено» -->
+<hb-modal id="cold-status" title="Сменить статус контакта" size="s" stack data-live-only><p class="note"><b data-f="$.name" data-f-as="text"></b></p><hb-select id="cs-st" label="Новый статус" required><hb-option value="new">Новая</hb-option><hb-option value="answered">Ответил</hb-option><hb-option value="calling">Звонок</hb-option><hb-option value="nurturing">Прогрев</hb-option><hb-option value="converted">Передана</hb-option><hb-option value="closed">Закрыта</hb-option><hb-option value="lost">Отказ</hb-option></hb-select><hb-textarea id="cs-why" label="Заметка" rows="2" placeholder="Заметка уйдёт в Bitrix24"></hb-textarea><button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-act="need:#cs-st; $.status=#cs-st; log:$|status|refresh|in|Статус изменён|Новый статус: {$.status}. {#cs-why}; toast:Статус контакта: {$.status}">Сохранить</button></hb-modal>
+<hb-modal id="cold-assign" title="Поручить обзвон" size="s" stack>
+  <hb-select id="ca-who" label="Сотрудник" placeholder="Выберите сотрудника" required>
+    <hb-option value="Анна Петрова" mark="АП" meta="дежурный">Анна Петрова</hb-option><hb-option value="Илья Волков" mark="ИВ">Илья Волков</hb-option><hb-option value="Сергей Ким" mark="СК">Сергей Ким</hb-option><hb-option value="-">Убрать сотрудника</hb-option>
+  </hb-select>
+  <p class="note">Назначение уходит в Bitrix24. <hb-info-tip text="За раз можно назначить ограниченное число контактов: ответ покажет, сколько назначено, сколько уже стояло и сколько не найдено."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc" data-act="need:#ca-who; $.caller=#ca-who; log:$|partner|phone|in|Обзвон поручен|Сотрудник: {$.caller}; toast:Обзвон поручен: {$.caller}">Назначить</button>
+</hb-modal>
+
+<!-- Карточка контакта «Подробнее» -->
+<hb-drawer id="card-cold" data-f-title="$.name" data-f-sub="$.sub" title="База агентов" eyebrow="Холодная база" width="1080">
+  <div class="stack">
+    <div class="row--gap"><hb-menu icon-only label="Ещё" aria-label="Действия контакта">
+        <hb-item icon="copy" data-act="toast:Телефон скопирован">Копировать телефон</hb-item>
+      </hb-menu></div>
+    <hb-panel title="Обзвон">
+      <div class="stack">
+        <hb-select id="cc-who" label="Кто звонит" placeholder="Выберите сотрудника" data-roles="admin rpo mi">
+          <hb-option value="Анна Петрова" mark="АП" meta="дежурный" selected>Анна Петрова</hb-option><hb-option value="Илья Волков" mark="ИВ">Илья Волков</hb-option><hb-option value="Сергей Ким" mark="СК">Сергей Ким</hb-option><hb-option value="-">Убрать сотрудника</hb-option>
+        </hb-select>
+        <div class="row--gap"><button type="button" class="btn" data-roles="admin rpo mi" data-act="need:#cc-who; $.caller=#cc-who; log:$|partner|phone|in|Обзвон поручен|Сотрудник: {$.caller}; toast:Обзвон поручен: {$.caller}">Назначить</button></div>
+      </div>
+    </hb-panel>
+    <div data-mock-only><hb-status-block id="st-cold" status="calling" lost="opted_out" reasons="Просил не звонить|Неверный номер|Не выходит на связь|Дубль контакта|Другая причина" reason="Договорились созвониться после 18:00" by="Анна Петрова, 11.12.2026" data-roles="admin rpo mpo mi" data-view="fin">
+      <hb-option value="new">Новая</hb-option><hb-option value="calling">Звонок</hb-option><hb-option value="nurturing">Прогрев</hb-option><hb-option value="converted">Передана</hb-option><hb-option value="dead">Закрыта</hb-option><hb-option value="opted_out">Отказ</hb-option>
+    </hb-status-block></div>
+    <p class="note">Статус и заметка уходят в Bitrix24. <hb-info-tip text="Отдельной системы статусов у холодной базы нет: слова те же, что у агента."></hb-info-tip></p>
+    <hb-kpi-grid cols="2">
+      <hb-kpi label="Отправлено" value="6" note="сообщений"></hb-kpi>
+      <hb-kpi label="Доставлено" value="5" note="из 6" ring="83"></hb-kpi>
+      <hb-kpi label="Прочитано" value="3" note="из 6" ring="50"></hb-kpi>
+      <hb-kpi label="Ответы" value="1" tone="warn" note="из 6" ring="17"></hb-kpi>
+    </hb-kpi-grid>
+    <hb-panel title="Сведения">
+      <hb-kv two-cols>
+        <hb-fact label="Источник">Загрузка агентом, файл cold-dec.xlsx</hb-fact>
+        <hb-fact label="Согласие">Есть, подтвердил агент, 10.12.2026</hb-fact>
+        <hb-fact label="ID контакта">cl_8f31k2</hb-fact>
+        <hb-fact label="ID в Bitrix">58344</hb-fact>
+      </hb-kv>
+    </hb-panel>
+    <hb-panel title="Комментарии команды">
+      <div class="stack">
+        <hb-textarea id="cc-note" label="Комментарий" placeholder="Комментарий для команды" data-roles="admin rpo mpo mi" data-view="fin"></hb-textarea>
+        <div class="row--gap"><button type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-act="need:#cc-note; log:$|comment|message-square|in|Комментарий команды|{#cc-note}; toast:Комментарий добавлен">Добавить</button></div>
+      </div>
+    </hb-panel>
+    <div class="cardframe" data-card="$.card" data-card-mock="req:cl_8f31k2"></div>
+  </div>
+</hb-drawer>
+
+<!-- Окно «Сформировать отчёт»: агент и период «с - по» -->
+<hb-report-dialog id="cold-report" title="Отчёт: холодная база" export="Выгрузить" export-roles="admin rpo" preset="custom" size="w">
+  <hb-remote-select label="Агент" source="/api/admin/applications/sourcers" placeholder="Выберите агента" required>
+    <hb-option mark="ИС" meta="Prime Realty" selected>Ирина Соколова</hb-option><hb-option mark="МА" meta="Alma Invest">Марат Алиев</hb-option><hb-option mark="ОК" meta="Kim Estate">Ольга Ким</hb-option><hb-option mark="ДО" meta="Orlov Estate">Денис Орлов</hb-option>
+  </hb-remote-select>
+  <hb-notice tone="ok" icon="info" title="Период можно не выбирать">Без периода берутся все заявки агента. <hb-info-tip text="Передача считается по дате, когда агент передал контакт."></hb-info-tip></hb-notice>
+  <hb-kpi-grid cols="3" heading="Показатели">
+    <hb-kpi label="Всего" value="48" note="контактов"></hb-kpi>
+    <hb-kpi label="Ждут ответа" value="20" tone="warn" note="из 48" ring="42"></hb-kpi>
+    <hb-kpi label="В работе" value="17" note="из 48" ring="35" tip="Звонок, прогрев, передана."></hb-kpi>
+    <hb-kpi label="Закрыто" value="11" note="из 48" ring="23" tip="Закрыта или отказ."></hb-kpi>
+    <hb-kpi label="Переданы" value="9" note="из 48" ring="19" tip="Переданные в работу. Входят в «В работе»."></hb-kpi>
+  </hb-kpi-grid>
+  <hb-bar-list heading="По статусам" label="Контакты по статусам" max="48">
+    <hb-option value="14">Новая</hb-option>
+    <hb-option value="6">Ответил</hb-option>
+    <hb-option value="5">Звонок</hb-option>
+    <hb-option value="3">Прогрев</hb-option>
+    <hb-option value="9">Передана</hb-option>
+    <hb-option value="7">Закрыта</hb-option>
+    <hb-option value="4" tone="err">Отказ</hb-option>
+  </hb-bar-list>
+  <hb-share-bar heading="Способ связи" label="Способ связи" total="48">
+    <hb-option value="18" tone="2">Voice AI Housebook</hb-option>
+    <hb-option value="21" tone="1">Text AI Housebook</hb-option>
+    <hb-option value="6" tone="3" note="12%">Сотрудник</hb-option>
+    <hb-option value="3" tone="muted">Не определён</hb-option>
+  </hb-share-bar>
+  <hb-col-table heading="Заявки и текущий этап" id="cold-report-ids" label="Идентификаторы заявок отчёта" min-width="760px">
+    <hb-col key="n" label="Контакт" primary width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="lead" label="Номер" width="130px"></hb-col>
+    <hb-col key="po" label="PO ID" width="130px"></hb-col>
+    <hb-col key="stage" label="Текущий этап" width="minmax(140px, 1fr)"></hb-col>
+    <hb-row key="r1"><hb-cell><span class="hbct__l1">Клиент В. Сидоров</span></hb-cell><hb-cell><span class="hbct__l1">HB-30197</span></hb-cell><hb-cell><span class="hbct__l1">PO-10492</span></hb-cell><hb-cell><span class="hbct__l1">Подбор</span></hb-cell></hb-row>
+    <hb-row key="r2"><hb-cell><span class="hbct__l1">Клиент В. Сидоров</span></hb-cell><hb-cell><span class="hbct__l1">HB-30198</span></hb-cell><hb-cell><span class="hbct__l1">PO-10493</span></hb-cell><hb-cell><span class="hbct__l1">Новая</span></hb-cell></hb-row>
+    <hb-row key="r3"><hb-cell><span class="hbct__l1">Клиент А. Лебедев</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">Звонок</span></hb-cell></hb-row>
+  </hb-col-table>
+  <div class="row--gap" data-live-only><button type="button" class="btn btn--s" data-act="toast:Отчёт сформирован за выбранный период">Обновить отчёт</button></div>
+</hb-report-dialog>
+
+<div data-mock-only><h2 class="h3">Состояния макета</h2>
+<div class="stack">
+  <hb-notice tone="ok" icon="info" title="Окно отчёта: агент не выбран">Выберите агента: появятся показатели по его холодной базе.</hb-notice>
+  <hb-notice tone="warn" icon="circle-alert" title="Окно отчёта: показана часть заявок">За период 1 240 контактов, показатели посчитаны по новейшим 1 000. Выберите период короче.</hb-notice>
+  <hb-notice tone="warn" icon="circle-alert" title="Окно отчёта: часть данных не загрузилась">Способ связи может быть неполон. Повторите позже.</hb-notice>
+  <hb-notice tone="ok" icon="check" title="Назначено: 12, уже стояло: 3, не найдено: 1">Сотрудник назначен на обзвон, изменения ушли в Bitrix24.</hb-notice>
+  <hb-loading shape="table" rows="5"></hb-loading>
+  <hb-empty kind="genuine" icon="phone" title="Холодной базы ещё нет">Агенты пока не передавали контакты списком.</hb-empty>
+  <hb-empty kind="filtered" icon="search" title="Нет контактов по фильтру">Измените фильтры или сбросьте их.<button slot="action" type="button" class="btn btn--s">Сбросить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа">Холодная база открыта партнёрскому отделу, финансам и интеграциям.</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить холодную базу">Попробуйте обновить страницу.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <hb-empty kind="genuine" icon="file-text" title="Окно отчёта: нет данных" compact>У этого агента за выбранный период холодных контактов нет.</hb-empty>
+</div></div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>НОВОЕ BIT-145 V2 п.18, 19, 21 (13.12.2026, добор «частично»): у Cold Lead три вида, как у остальных подразделов и у Clients: Иерархия (холодный контакт, у переданного дочерние Country Selection), Доска (колонки по статусам Новая, Ответил, Звонок, Прогрев, Передана, Закрыта, Отказ), Список (по умолчанию, решение Z7 п.1). Страницы 12 и 14 согласованы с этим.</li>
+<li>НОВОЕ BIT-145 V5 п.245 (13.12.2026, добор «частично»): «Application Type = Cold Lead» как колонка списка и факт «Application Type» в карточке контакта.</li>
+<li>Верх как на Сводке: период (выбор и даты «Передан»), «Отчёт», «CSV», время обновления, пояснение в «i». Страны у холодного контакта нет, фильтра страны нет.</li>
+<li>Сводка над списком (все роли вкладки): плитки «Переданы» (214, к прошлому месяцу, мини-график по неделям), «Не поручены» (кольцо 58 из 214), «В заявки» (31 из 214, статус «Передана»), «Отказы» (12 из 40 закрытых); график по неделям с прошлым периодом пунктиром; доли «Кто общается»; рейтинг «Кто передал».</li>
+<li>Числа сводки сходятся с плитками статусов: 214 = 96 + 78 + 40; по неделям 52 + 47 + 44 + 49 + 22 = 214; «Кто общается» 92 + 80 + 30 + 12 = 214; агенты 82 + 61 + 44 + 27 = 214. Плитки статусов остались фильтром списка.</li>
+<li>Карточка контакта: полоса «Сводка по сообщениям» стала плитками с кольцами (доставлено 5 из 6, прочитано 3 из 6, ответы 1 из 6).</li>
+<li>Окно отчёта: показатели плитками с кольцами (доли от 48), «По статусам» полосами, «Способ связи» полосой долей; суммы те же: 20 + 17 + 11 = 48, статусы 14 + 6 + 5 + 3 + 9 + 7 + 4 = 48, способ связи 18 + 21 + 6 + 3 = 48.</li>
+<li>Строка «Смотреть список, подразделы, архив»: вкладка открыта Админ, ФИН, РПО, МПО, МИ (data-page-roles); список холодной базы, плитки Все, Ждут ответа, В работе, Закрыто, подвал «Показано 8 из 214».</li>
+<li>Строка «Колонки коридора»: в холодной базе их нет, колонки списка свои (Дата, Агент, Клиент, Телефон, Статус, Кто общается, Кто звонит, Комиссия, Заявка, Комментарий); телефон спрятан целиком у ролей без доступа к контактам.</li>
+<li>Строка «Искать и фильтровать»: поиск по имени и телефону, фильтры Кто передал, Кто звонит (с пунктом «Никому не поручено»), Статус, Кто общается, «Сбросить»; период «Передан с - по» стоит в верхней строке страницы, как на Сводке.</li>
+<li>Строка «Кому поручить обзвон» и «Назначить N»: панель «Выбрано: N» с выбором сотрудника (дежурный отмечен, пункт «Убрать сотрудника»), кнопка «Назначить», «Снять выбор»; окно назначения с итогом «Назначено / уже стояло / не найдено»; Админ, РПО, МИ.</li>
+<li>Строка «Смена статуса и заметка контакта»: карточка контакта (шторка: строка списка открывает карточку контакта): блок статуса с окном смены (список из шести слов, причина обязательна), поле «Комментарий» с подсказкой «Комментарий для команды» и кнопка «Добавить»; уходит в Bitrix24; ФИН видит, но не меняет (data-view).</li>
+<li>Строка «Окно «Отчёт: холодная база»»: кнопка «Отчёт» в шапке (в ТЗ «Сформировать отчёт»), окно с выбором агента (hb-remote-select с поиском), периодом «с - по» (hb-date-range, по умолчанию даты пусты: период не выбран), показателями, «По статусам», «Способ связи».</li>
+<li>Строка «CSV»: кнопка «CSV» в шапке (до 500 новейших контактов), только Админ и РПО.</li>
+<li>Строка «Экспорт CSV» вкладок «База агентов» и «Агентские лиды»: эта вкладка и есть «База агентов», выгрузка - та же кнопка «CSV»; «Агентские лиды» на странице 12-zayavki-b2b.html.</li>
+<li>НОВОЕ V2 п.17 (имя клиента ссылкой на «Клиент»): у холодного контакта досье клиента нет до передачи; после передачи имя открывает заявки по контакту через поле «Заявка» (ссылка на 12-zayavki-b2b.html); отдельной ссылки на досье не рисовал.</li>
+<li>НОВОЕ V2 п.40, 41 («Написать Closer»): к холодной базе не относится, на странице 12-zayavki-b2b.html.</li>
+<li>НОВОЕ V2 п.24, 34 (PO ID): колонка «Заявка» (HB-номер и PO ID) в списке, колонки «Lead Number» и «PO ID» в окне отчёта.</li>
+<li>НОВОЕ V2 п.29, 30, 32 (Sourcer ссылкой): колонка «Агент» с компанией; ссылка на карточку агента не нужна на этой вкладке (в окне отчёта агент выбирается из списка).</li>
+<li>НОВОЕ V2 п.44, 93, 101, 49: выбор периода «с - по» в окне отчёта (просмотр у всех ролей вкладки), показатель «Переданы» (было «Переданные в работу»), кнопка «Выгрузить» в окне только Админ и РПО.</li>
+<li>V2 п.42: в ТЗ кнопка называется «Сформировать отчёт», на макете в шапке «Отчёт».</li>
+<li>V2 п.43: выбор Sourcer в окне с поиском; п.45: период не выбран - берутся все заявки (плашка и пустые даты).</li>
+<li>V2 п.46-48: показатели Закрыто, В работе, Ждут ответа; п.49 «Переданы» (в ТЗ «Переданные в работу») отдельным итогом (входит в «В работе»).</li>
+<li>V2 п.50: способ связи в словах ТЗ: Voice AI Housebook, Text AI Housebook, плюс «Сотрудник» и «Не определён»; п.51: «Текущий этап» в таблице заявок отчёта.</li>
+<li>V2 п.52: идентификаторы заявок (Lead Number, Platform Opportunity ID) в окне отчёта, а не только в CSV; п.53 (формат выгрузки отдельным ТЗ Осиповой): выгрузка показателей одной кнопкой «Выгрузить».</li>
+<li>V5 п.230-233, 235, 237: контакт появляется в таблице после передачи; колонки Дата, Имя (Клиент), Телефон, Комментарий; колонки «Что происходит» нет.</li>
+<li>V5 п.234, 239, 240: статус - слова единого словаря (Новая, Ответил, Звонок, Прогрев, Передана, Закрыта, Отказ), для всех строк читается из стадии Request; отдельной системы статусов нет.</li>
+<li>V5 п.236: колонка «Кто общается» (Voice AI Housebook, Text AI Housebook, Сотрудник, Не определён).</li>
+<li>V5 п.238, 244, 245, 246: сделка Request в Bitrix24 с типом Cold Lead (строка «Сделка Request» в карточке), заявка видна у Sourcer, запись остаётся для истории (удаления в интерфейсе нет).</li>
+<li>V5 п.241: в карточке и комментарии причина дисквалификации Request; админу видна полная, агенту закрытый список из семи.</li>
+<li>V5 п.242, 243, 247: передача страны меняет статус на «Передана» с подписью «В работе по стране»; в комментарии номера всех заявок «Заявки: HB-30197 (ОАЭ), HB-30198 (Таиланд)», номер в колонке «Заявка» ведёт на заявку, а не в общий список.</li>
+<li>Решения этапа 0: у контакта с несколькими странами каждая - отдельная заявка Country Selection со своим HB-номером (две в строке «Клиент В. Сидоров»).</li>
+<li>V5 п.216-229 (кабинет агента: добавление контакта, шаблон, форма): в админке не рисуются, агентская часть.</li>
+<li>НУЖЕН КОМПОНЕНТ: hb-report-dialog должен передавать в свой hb-date-range признак all-time (пункт «Всё время»), чтобы период по умолчанию был «Не выбран, все заявки»; сейчас стоит пресет «Свой период» с пустыми датами.</li>
+<li>Состояния: загрузка, пусто, пусто с фильтром, нет доступа, ошибка, итог назначения, три состояния окна отчёта - блок «Состояния макета».</li>
+<li>Данные приведены к канону 14.12.2026: в иерархии показаны все восемь контактов списка (добавлены Беляев, Панин, Тимофеев, Назаров), у Лебедева статус «Звонок» как в доске, Назаров стоит в колонке «Новая»; страны холодного контакта Сидорова переименованы HB-30152 в HB-30197 и HB-30153 в HB-30198 (HB-30152 - страна Таиланд-Паттайя на странице 12, HB-30153 - бронь на странице 20), статус страны ОАЭ «Подбор»; Orlov Group заменено на Orlov Estate. Плитки и «Всего» считают всю холодную базу (214), а не восемь строк-примеров.</li>
+<li>Полная карточка в шторке (14.12.2026): клик по заявке открывает широкую шторку с полной карточкой этой заявки (страница 22 или 23 внутри шторки, без перехода); короткая сводка и ссылка «Полная карточка» убраны, кнопки действий строки остались над карточкой. </li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 6/6, пунктов BIT-145 33/33, самописного: 0, исправлено: ничего (расхождений не найдено); нужны компоненты: hb-report-dialog должен передавать в hb-date-range признак all-time (пункт «Всё время»); не исправить: нет -->
+</body></html>

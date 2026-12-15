@@ -1,0 +1,143 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сайт · SEO · Search Console - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="sayt" data-tab="seo-gsc" data-page-roles="admin rk mk rm mar smm mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Ежедневная проверка адресов в Search Console.<hb-info-tip text="Что проиндексировано, где ошибки и спорный канонический адрес. Экран только для просмотра, ничего не пишется."></hb-info-tip></p>
+
+<hb-notice tone="warn" icon="lock" data-hb-except="admin rk mk rm mar smm mi">Страница открыта только ролям с доступом к SEO.</hb-notice>
+
+<div class="row--gap" data-roles="admin rk mk rm mar smm mi">
+  <hb-seg label="Сайт" data-roles="admin rk mk rm mar smm mi"><hb-option selected>housebook.global</hb-option></hb-seg>
+  <hb-seg label="Период" data-roles="admin rk mk rm mar smm mi" data-act-change="toast:Данные заданы только за 14 дней, другие периоды появятся после подключения Search Console"><hb-option>7 дн.</hb-option><hb-option selected>14 дн.</hb-option><hb-option>30 дн.</hb-option><hb-option>60 дн.</hb-option></hb-seg>
+  <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Обновить" data-tip="Обновить" data-roles="admin rk mk rm mar smm mi" data-act="toast:Данные Search Console обновлены"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+</div>
+
+<hb-kpi-grid cols="5" data-roles="admin rk mk rm mar smm mi">
+  <hb-kpi label="Проверено" value="1 084" note="адресов за 14 дней"></hb-kpi>
+  <hb-kpi label="Успешно" value="980" note="из 1 084" ring="90" tip="Успешные проверки из 1 084 адресов за 14 дней."></hb-kpi>
+  <hb-kpi label="Нейтрально" value="70" tone="warn" note="за 14 дней"></hb-kpi>
+  <hb-kpi label="Ошибки" value="22" tone="warn" note="за 14 дней" spark="2,1,1,2,1,1,2,2,1,2,1,2,2,2"></hb-kpi>
+  <hb-kpi label="Канонический" value="8" note="другой, за 14 дней"></hb-kpi>
+</hb-kpi-grid>
+
+<div class="ov-grid">
+<hb-panel title="Проверки по дням" tip="Успешно, нейтрально и ошибки по дням периода." data-roles="admin rk mk rm mar smm mi">
+  <div class="stack">
+    <hb-line-chart label="Успешно по дням" name="Успешно" values="70,70,70,70,70,70,70,70,70,70,70,70,70,70" labels="29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
+    <hb-line-chart label="Нейтрально по дням" name="Нейтрально" values="5,5,5,5,5,5,5,5,5,5,5,5,5,5" labels="29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
+    <hb-line-chart label="Ошибки по дням" name="Ошибки" values="2,1,1,2,1,1,2,2,1,2,1,2,2,2" labels="29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
+  </div>
+</hb-panel>
+<hb-panel title="Вердикты адресов" tip="Разбивка проблемных адресов последней проверки из таблицы ниже: 3 ошибки, 1 частично, 4 нейтрально." data-roles="admin rk mk rm mar smm mi">
+  <hb-share-bar label="Вердикты проблемных адресов" total="8">
+    <hb-option value="3" tone="err">Ошибка</hb-option>
+    <hb-option value="1" tone="warn">Частично</hb-option>
+    <hb-option value="4" tone="muted">Нейтрально</hb-option>
+  </hb-share-bar>
+</hb-panel>
+</div>
+
+<hb-panel title="Проблемные адреса" tip="Адреса последней проверки. Показано до 100 адресов, сначала ошибки." data-roles="admin rk mk rm mar smm mi">
+  <hb-fresh label="Прогон от" time="2026-12-12T03:00" age="12.12.2026, 03:00" data-roles="admin rk mk rm mar smm mi"></hb-fresh>
+<hb-chips label="Фильтр" data-roles="admin rk mk rm mar smm mi"><hb-option selected count="8" data-l-filter="gsc-problems|">Все</hb-option><hb-option count="3" data-l-filter="gsc-problems|gsc.verdict=err">Ошибки</hb-option><hb-option count="4" data-l-filter="gsc-problems|gsc.verdict=neutral">Нейтральные</hb-option><hb-option count="1" data-l-filter="gsc-problems|gsc.verdict=partial">Частичные</hb-option><hb-option count="2" data-l-filter="gsc-problems|gsc.canon=1">Другой канонический</hb-option></hb-chips>
+
+<hb-col-table id="gsc-problems" label="Проблемные адреса" sortable search="Адрес или вердикт" min-width="980px" data-roles="admin rk mk rm mar smm mi">
+  <hb-col key="verdict" label="Вердикт" width="130px"></hb-col>
+  <hb-col key="cov" label="Индексация" width="minmax(260px, 1.4fr)"></hb-col>
+  <hb-col key="url" label="Адрес" primary width="minmax(340px, 1.6fr)"></hb-col>
+  <hb-col key="mark" label="Отметки" width="140px"></hb-col>
+  <hb-col key="crawl" label="Обход" width="130px"></hb-col>
+  <hb-row key="g1" data-ent="gsc:g1">
+    <hb-cell sort="FAIL"><hb-badge tone="err">Ошибка</hb-badge></hb-cell>
+    <hb-cell sort="Ошибка сервера (5xx)"><span class="hbct__l1">Ошибка сервера (5xx)</span></hb-cell>
+    <hb-cell sort="/ru/blog/phuket-condo-market-2027"><span class="hbct__l1"><a class="btn btn--link btn--t" href="https://housebook.global/ru/blog/phuket-condo-market-2027" target="_blank" rel="noopener noreferrer">/ru/blog/phuket-condo-market-2027 <svg class="ic ic--16" aria-hidden="true"><use href="#i-external-link"/></svg></a></span></hb-cell>
+    <hb-cell sort=""><span class="note">нет</span></hb-cell>
+    <hb-cell sort="12.12, 03:14"><span class="hbct__l1">12.12, 03:14</span></hb-cell>
+  </hb-row>
+  <hb-row key="g2" data-ent="gsc:g2">
+    <hb-cell sort="FAIL"><hb-badge tone="err">Ошибка</hb-badge></hb-cell>
+    <hb-cell sort="Не найдено (404)"><span class="hbct__l1">Не найдено (404)</span></hb-cell>
+    <hb-cell sort="/ru/projects/old-tower-phuket"><span class="hbct__l1"><a class="btn btn--link btn--t" href="https://housebook.global/ru/projects/old-tower-phuket" target="_blank" rel="noopener noreferrer">/ru/projects/old-tower-phuket <svg class="ic ic--16" aria-hidden="true"><use href="#i-external-link"/></svg></a></span></hb-cell>
+    <hb-cell sort=""><span class="note">нет</span></hb-cell>
+    <hb-cell sort="12.12, 03:12"><span class="hbct__l1">12.12, 03:12</span></hb-cell>
+  </hb-row>
+  <hb-row key="g3" data-ent="gsc:g3">
+    <hb-cell sort="FAIL"><hb-badge tone="err">Ошибка</hb-badge></hb-cell>
+    <hb-cell sort="Заблокировано в robots.txt"><span class="hbct__l1">Заблокировано в robots.txt</span></hb-cell>
+    <hb-cell sort="/en/search?page=48"><span class="hbct__l1"><a class="btn btn--link btn--t" href="https://housebook.global/en/search?page=48" target="_blank" rel="noopener noreferrer">/en/search?page=48 <svg class="ic ic--16" aria-hidden="true"><use href="#i-external-link"/></svg></a></span></hb-cell>
+    <hb-cell sort=""><span class="note">нет</span></hb-cell>
+    <hb-cell sort="12.12, 03:10"><span class="hbct__l1">12.12, 03:10</span></hb-cell>
+  </hb-row>
+  <hb-row key="g4" data-ent="gsc:g4">
+    <hb-cell sort="PARTIAL"><hb-badge tone="warn">Частично</hb-badge></hb-cell>
+    <hb-cell sort="В индексе, не в поиске"><span class="hbct__l1">В индексе, не в поиске</span></hb-cell>
+    <hb-cell sort="/ru/blog/dubai-marina-itogi"><span class="hbct__l1"><a class="btn btn--link btn--t" href="https://housebook.global/ru/blog/dubai-marina-itogi" target="_blank" rel="noopener noreferrer">/ru/blog/dubai-marina-itogi <svg class="ic ic--16" aria-hidden="true"><use href="#i-external-link"/></svg></a></span></hb-cell>
+    <hb-cell sort=""><span class="note">нет</span></hb-cell>
+    <hb-cell sort="11.12, 22:40"><span class="hbct__l1">11.12, 22:40</span></hb-cell>
+  </hb-row>
+  <hb-row key="g5" data-ent="gsc:g5">
+    <hb-cell sort="NEUTRAL"><hb-badge tone="muted">Нейтрально</hb-badge></hb-cell>
+    <hb-cell sort="Просканировано, не в индексе"><span class="hbct__l1">Просканировано, не в индексе</span></hb-cell>
+    <hb-cell sort="/ru/projects/rawai-residence"><span class="hbct__l1"><a class="btn btn--link btn--t" href="https://housebook.global/ru/projects/rawai-residence" target="_blank" rel="noopener noreferrer">/ru/projects/rawai-residence <svg class="ic ic--16" aria-hidden="true"><use href="#i-external-link"/></svg></a></span></hb-cell>
+    <hb-cell sort=""><span class="note">нет</span></hb-cell>
+    <hb-cell sort="11.12, 22:31"><span class="hbct__l1">11.12, 22:31</span></hb-cell>
+  </hb-row>
+  <hb-row key="g6" data-ent="gsc:g6">
+    <hb-cell sort="NEUTRAL"><hb-badge tone="muted">Нейтрально</hb-badge></hb-cell>
+    <hb-cell sort="Обнаружено, не просканировано"><span class="hbct__l1">Обнаружено, не просканировано</span></hb-cell>
+    <hb-cell sort="/en/blog/rawai-vs-kata"><span class="hbct__l1"><a class="btn btn--link btn--t" href="https://housebook.global/en/blog/rawai-vs-kata" target="_blank" rel="noopener noreferrer">/en/blog/rawai-vs-kata <svg class="ic ic--16" aria-hidden="true"><use href="#i-external-link"/></svg></a></span></hb-cell>
+    <hb-cell sort="канонический"><hb-badge tone="warn">канонический</hb-badge></hb-cell>
+    <hb-cell sort="11.12, 21:02"><span class="hbct__l1">11.12, 21:02</span></hb-cell>
+  </hb-row>
+  <hb-row key="g7" data-ent="gsc:g7">
+    <hb-cell sort="NEUTRAL"><hb-badge tone="muted">Нейтрально</hb-badge></hb-cell>
+    <hb-cell sort="Страница с редиректом"><span class="hbct__l1">Страница с редиректом</span></hb-cell>
+    <hb-cell sort="/th/projects/kata-hills"><span class="hbct__l1"><a class="btn btn--link btn--t" href="https://housebook.global/th/projects/kata-hills" target="_blank" rel="noopener noreferrer">/th/projects/kata-hills <svg class="ic ic--16" aria-hidden="true"><use href="#i-external-link"/></svg></a></span></hb-cell>
+    <hb-cell sort="канонический"><hb-badge tone="warn">канонический</hb-badge></hb-cell>
+    <hb-cell sort="11.12, 20:55"><span class="hbct__l1">11.12, 20:55</span></hb-cell>
+  </hb-row>
+  <hb-row key="g8" data-ent="gsc:g8">
+    <hb-cell sort="NEUTRAL"><hb-badge tone="muted">Нейтрально</hb-badge></hb-cell>
+    <hb-cell sort="Дубль, выбрана другая"><span class="hbct__l1">Дубль, выбрана другая</span></hb-cell>
+    <hb-cell sort="/ru/blog/ipoteka-i-nalogi-tailand"><span class="hbct__l1"><a class="btn btn--link btn--t" href="https://housebook.global/ru/blog/ipoteka-i-nalogi-tailand" target="_blank" rel="noopener noreferrer">/ru/blog/ipoteka-i-nalogi-tailand <svg class="ic ic--16" aria-hidden="true"><use href="#i-external-link"/></svg></a></span></hb-cell>
+    <hb-cell sort=""><span class="note">нет</span></hb-cell>
+    <hb-cell sort="11.12, 20:10"><span class="hbct__l1">11.12, 20:10</span></hb-cell>
+  </hb-row>
+</hb-col-table>
+
+<hb-list-foot text="Читается до 100 адресов, показано 8"></hb-list-foot>
+</hb-panel>
+
+<div data-mock-only>
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-empty kind="genuine" icon="check" title="В последней проверке проблем нет">Все проверенные адреса приняты поисковиком.</hb-empty>
+  <hb-empty kind="genuine" icon="search" title="Данных пока нет">Ждём первый автоматический прогон.</hb-empty>
+  <hb-loading shape="table" rows="5" label="Загрузка"></hb-loading>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось получить данные Search Console">Попробуйте обновить.<button slot="action" type="button" class="btn btn--s">Обновить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа к SEO">Раздел открыт контенту, маркетингу и интеграциям.</hb-empty>
+</div>
+
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка прав «Смотреть плитки, график, проблемные адреса; менять период и фильтры» (Админ, РК, МК, РМ, МАР, SMM, МИ; ФИН, РПО, МПО и служебные не видят): плитки «Проверено», «Успешно», «Нейтрально», «Ошибки», «Другой канонический»; график «Проверки по дням»; таблица «Проблемные адреса» с фильтром-чипами; выбор периода и кнопка «Обновить». Все элементы с data-roles.</li>
+<li>Вид (проход 13.12.2026): пять плиток вместо hb-stats («Успешно» с кольцом 980 из 1 084, у «Ошибок» мини-график из уже имеющегося ряда по дням, сумма 22); три графика по дням остались, рядом новая панель «Вердикты адресов» (полоса долей из тех же 8 строк таблицы: 3, 1, 4); сайт, период и обновление остались строкой над плитками; «Проблемные адреса» собраны в одну панель (заголовок, пометка «Прогон от» через hb-fresh, фильтр, таблица с поиском, подвал).</li>
+<li>Ничего не пишется: кнопок записи нет, только просмотр, смена периода, фильтры, обновление.</li>
+<li>Было в текущем экране и сохранено: сайт (один, housebook.global), период 7/14/30/60 дн., плитки, график, фильтры «Все / Ошибки / Нейтральные / Частичные / Другой канонический», колонки Вердикт, Индексация, Адрес (внешняя ссылка), Отметки, Обход; до 100 адресов, сначала ошибки.</li>
+<li>Расхождение из плана: экран ограничен одним сайтом и 60 днями, сервер принимает любой сайт и до 90 дней (ограничение экрана, не права); на макете оставлено как в текущем экране.</li>
+<li>Состояния: пусто (проблем нет), пусто (данных нет вовсе), загрузка, ошибка получения, нет доступа.</li>
+<li>Пунктов BIT-145 нет.</li>
+<li>НУЖЕН КОМПОНЕНТ: график с несколькими линиями (успешно, нейтрально, ошибки на одной оси); на макете три отдельных hb-line-chart.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 1/1, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось ; нужны компоненты: график с несколькими линиями на одной оси ; не исправить: нет -->
+</body></html>

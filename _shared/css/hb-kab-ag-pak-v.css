@@ -1,0 +1,86 @@
+/* Этап 2, пакет В (Сеть и общение): вид статичных блоков по макету maket-2. Только под корнем кабинета агента; переключаемые элементы
+   (кнопки, вкладки, поля, фильтры, пилюли выбора) не затрагиваются. Карта сети не трогается. Цвета и шрифты - токены --hb-*. */
+
+/* ---- Моя сеть (/partner/referral): блоки через 12, панели 14/20, плитки чисел 28/32, «Приглашены Вами» одной панелью с таблицей без подложки.
+   Карта сети (вкладка «Карта сети», .mx, .v4c, .vc) не затрагивается. ---- */
+:where(.hb) .kab--agent :is(.stack--l:has(> .netlink), .netov) { gap: 12px; }
+:where(.hb) .kab--agent .netlink { padding: 12px 20px; gap: 4px; }
+:where(.hb) .kab--agent .netlink__ttl { font: 600 18px/24px var(--font-display); }
+:where(.hb) .kab--agent .netlink > p.note + div { margin-top: 8px; }
+:where(.hb) .kab--agent .netov .sstrip--lg { border-radius: var(--hb-r-xl); }
+:where(.hb) .kab--agent .netov .sstrip--lg > div { padding: 8px 16px; }
+:where(.hb) .kab--agent .netov .sstrip--lg b { font: 600 28px/32px var(--font-ui); letter-spacing: -.02em; }
+:where(.hb) .kab--agent .netov .sstrip--lg > div > span { margin-top: 4px; font-size: var(--hb-fs-small); line-height: 20px; font-weight: 400; color: var(--hb-ink-2); }
+:where(.hb) .kab--agent .netov > .panel { padding: 12px 20px 8px; gap: 4px; border-radius: var(--hb-r-xl); }
+:where(.hb) .kab--agent .netov > .panel > p.h4 { font: 600 18px/24px var(--font-display); }
+:where(.hb) .kab--agent .netov > section[aria-labelledby="net-first-h"] { padding: 16px 20px; gap: 8px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-xl); background: var(--hb-paper); }
+:where(.hb) .kab--agent .netov > section[aria-labelledby="net-first-h"] > h2 { font: 600 18px/24px var(--font-display); }
+@media (min-width: 640px) {
+  :where(.hb) .kab--agent .netov .tj > .tbl.tbl--open:is(:first-child, :last-child, :not(:first-child)) { border-radius: 0; background: none; box-shadow: none; }
+  :where(.hb) .kab--agent .netov .tj .tbl--head th { padding: 8px 16px 8px 0; background: none; border-bottom: 1px solid var(--hb-line); font: 600 var(--hb-fs-min)/16px var(--font-ui); letter-spacing: .04em; text-transform: uppercase; color: var(--hb-ink-2); }
+  :where(.hb) .kab--agent .netov .tj .tbl--row td { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--hb-sunken); }
+}
+
+/* ---- Сообщения (/partner/support): значения сняты getComputedStyle с k-soobshcheniya (фон 9, светлая тема) ---- */
+/* Волосяные линии макета (--stroke-2 = #EDF2F5) - токен --hb-sunken; внешняя рамка и разделитель колонок остаются --hb-line */
+:where(.hb) .kab--agent .agm { border-radius: var(--hb-r-xl); }
+:where(.hb) .kab--agent .agm :is(.pt-ds, .dh) { border-bottom-color: var(--hb-sunken); }
+:where(.hb) .kab--agent .agm .dlgs > li + li, :where(.hb) .kab--agent .agm .dlgs + .dlgs > li:first-child { border-top-color: var(--hb-sunken); }
+:where(.hb) .kab--agent .agm .mcomp { border-top-color: var(--hb-sunken); }
+/* Диалог в списке: 68 px, поля 10/16, активный - мягкий акцент 10% и полоса 3 px слева (в макете accent-soft и inset 3px) */
+:where(.hb) .kab--agent .agm .dlg { min-height: 68px; padding: 8px 16px; row-gap: 4px; }
+@media (hover: hover) { :where(.hb) .kab--agent .agm .dlg:hover { background: color-mix(in oklab, var(--hb-sunken) 70%, var(--hb-paper)); } }
+:where(.hb) .kab--agent .agm .dlg[aria-current="true"] { background: color-mix(in oklab, var(--hb-accent) 10%, transparent); box-shadow: inset 3px 0 0 var(--hb-accent); }
+:where(.hb) .kab--agent .agm .dlg__n { line-height: 22px; font-family: var(--font-display); }
+:where(.hb) .kab--agent .agm .dlg__t { font-size: var(--hb-fs-min); line-height: 16px; }
+:where(.hb) .kab--agent .agm .dlg__p { font-size: var(--hb-fs-cap); line-height: 18px; }
+/* Тег чата: плашка радиуса 6 с рамкой 1px, как .km-tag */
+:where(.hb) .kab--agent .agm .dlg__p > .dlg__tag { padding: 1px 8px; border: 0; border-radius: var(--hb-r-xs); background: var(--hb-paper); box-shadow: inset 0 0 0 1px var(--hb-sunken); color: var(--hb-accent-text); font: 600 var(--hb-fs-min)/16px var(--font-display); }
+/* Низ колонки: линия над вкладками одна, WhatsApp без второй линии */
+:where(.hb) .kab--agent .agm .agm__tabs { border-top-color: var(--hb-sunken); }
+:where(.hb) .kab--agent .agm .agm__f { padding: 12px 16px 16px; border-top: 0; }
+/* Шапка диалога: 68 px, поля 10/20, название 16/22, подпись 13/18 */
+:where(.hb) .kab--agent .agm .dh { min-height: 68px; padding: 8px 20px; box-sizing: border-box; }
+:where(.hb) .kab--agent .agm .dh b { line-height: 22px; font-family: var(--font-display); }
+:where(.hb) .kab--agent .agm .dh span:not(.avatar) { font-size: var(--hb-fs-cap); line-height: 18px; }
+/* Лента: подложка страницы кабинета (#F6F8FA), поля 12/20/16 */
+:where(.hb) .kab--agent .agm .thread { gap: 8px; padding: 12px 20px 16px; background: var(--hb-page-cab); }
+:where(.hb) .kab--agent .agm .thread__d { margin: 12px 0 8px; padding: 4px 8px; border: 0; box-shadow: inset 0 0 0 1px var(--hb-sunken); font-size: var(--hb-fs-min); line-height: 16px; }
+:where(.hb) .kab--agent .agm .thread > :first-child { margin-top: auto; }
+/* Пузыри: белый с рамкой 1px, свой - мягкий акцент 10% без рамки, ассистент - зелёная рамка, сотрудник без зелёной полосы */
+:where(.hb) .kab--agent .agm .bub { gap: 4px; padding: 8px 12px 8px; border-color: var(--hb-sunken); border-radius: var(--hb-r-xl) var(--hb-r-xl) var(--hb-r-xl) var(--hb-r-xs); }
+:where(.hb) .kab--agent .agm .bub--c { margin-top: -8px; }
+:where(.hb) .kab--agent .agm .bub--last { border-end-start-radius: var(--hb-r-xs); }
+:where(.hb) .kab--agent .agm .bub--me { border-color: transparent; background: color-mix(in oklab, var(--hb-accent) 10%, transparent); border-radius: var(--hb-r-xl) var(--hb-r-xl) var(--hb-r-xs) var(--hb-r-xl); }
+:where(.hb) .kab--agent .agm .bub--me.bub--last { border-end-start-radius: var(--hb-r-xl); border-end-end-radius: var(--hb-r-xs); }
+:where(.hb) .kab--agent .agm .bub--bot { border-color: var(--hb-accent); }
+:where(.hb) .kab--agent .agm .bub--staff { border-inline-start-width: 1px; border-inline-start-color: var(--hb-sunken); }
+:where(.hb) .kab--agent .agm .bub__who { gap: 8px; font: 600 var(--hb-fs-min)/16px var(--font-display); }
+:where(.hb) .kab--agent .agm .bub time { font-size: var(--hb-fs-min); line-height: 16px; }
+:where(.hb) .kab--agent .agm .md { font-size: 15px; line-height: 22px; }
+
+/* ---- Обратная связь (/partner/feedback): блок «С чем помочь» в две колонки (сами пилюли выбора не меняются) ---- */
+@media (min-width: 900px) {
+  :where(.hb) .kab--agent [data-guide="sourcer.feedback.form.new"] .quiz__opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+}
+
+/* ---- Профиль (/partner/profile): аватар 56, имя 16/22 ---- */
+:where(.hb) .kab--agent .agp-row > .avatar { --hb-av: 56px; font-size: 20px; }
+:where(.hb) .kab--agent .agp-row > b { font: 600 var(--hb-fs-text)/22px var(--font-display); color: var(--hb-ink); }
+
+/* ---- Документы (/partner/consents): оба списка карточек в две колонки, карточка радиуса 16, поля 14/20 ---- */
+:where(.hb) .kab--agent [data-guide="sourcer.consents.cards.list"] > .xrow, :where(.hb) .kab--agent [data-guide="sourcer.consents.panel.pd"] .xlist > .xrow { padding: 12px 20px; border-radius: var(--hb-r-xl); }
+:where(.hb) .kab--agent :is([data-guide="sourcer.consents.cards.list"], [data-guide="sourcer.consents.panel.pd"] .xlist) { gap: 8px; }
+@media (min-width: 900px) {
+  :where(.hb) .kab--agent :is([data-guide="sourcer.consents.cards.list"], [data-guide="sourcer.consents.panel.pd"] .xlist) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  :where(.hb) .kab--agent :is([data-guide="sourcer.consents.cards.list"], [data-guide="sourcer.consents.panel.pd"] .xlist) > .xrow { align-content: start; }
+}
+
+/* ---- Обновления (/partner/whats-new): лента карточек как .ks-upd вместо линии времени; данных нет - остаётся пустое состояние ---- */
+:where(.hb) .kab--agent .wnl { gap: 8px; }
+:where(.hb) .kab--agent .wnl .step { gap: 4px; padding: 12px 16px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-paper); }
+:where(.hb) .kab--agent .wnl .step::before, :where(.hb) .kab--agent .wnl .step::after { content: none; }
+:where(.hb) .kab--agent .wnl .step__d { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 8px; font: 400 var(--hb-fs-cap)/18px var(--font-ui); color: var(--hb-ink-2); }
+:where(.hb) .kab--agent .wnl .step__d .ic { color: var(--hb-accent-text); }
+:where(.hb) .kab--agent .wnl .step h2 { font: 600 var(--hb-fs-text)/22px var(--font-display); }
+:where(.hb) .kab--agent .wnl .step p { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }

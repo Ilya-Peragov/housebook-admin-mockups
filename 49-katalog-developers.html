@@ -1,0 +1,497 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог · Застройщики - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="katalog" data-tab="developers" data-page-roles="admin rpo mpo rk mk mi compl">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <button type="button" class="btn btn--acc" data-open="dev-add" data-roles="admin rk mk mi compl" data-ctx="dev:new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить застройщика</button>
+  <button type="button" class="btn" data-roles="admin rpo mpo rk mk mi compl" data-act="toast:Справочник застройщиков обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+</div>
+<p class="note">Справочник застройщиков и заявки на кабинет. <hb-info-tip text="Организации-застройщики: допуск, проверка документов, дома и ставки вознаграждения, доступы кабинета и заявки застройщиков на кабинет."></hb-info-tip></p>
+
+<hb-tabs label="Застройщики">
+  <hb-tab panel="dev-orgs" selected>Организации</hb-tab>
+  <hb-tab panel="dev-apps" count="3" data-cnt="devapp.status=wait" data-roles="admin rpo mpo mi compl">Заявки</hb-tab>
+</hb-tabs>
+
+<div id="dev-orgs" class="stack">
+<hb-list-screen label="Организации застройщиков">
+  <hb-option count="8" selected data-cnt="dev.exists=1">Все организации</hb-option>
+
+  <hb-kpi-grid slot="stats" cols="4">
+    <hb-kpi label="Организаций" value="8" data-cnt="dev.exists=1" note="в справочнике застройщиков"></hb-kpi>
+    <hb-kpi label="С допуском" value="5" data-cnt="dev.adm=yes & dev.exists=1" note="из 8 принимают прайс" ring="63"></hb-kpi>
+    <hb-kpi label="Без допуска" value="3" data-cnt="dev.adm=no,wait & dev.exists=1" note="проекты вне каталога" tone="warn"></hb-kpi>
+    <hb-kpi label="Кабинет активен" value="3" data-cnt="dev.tok=active" note="из 8 вошли в кабинет" ring="38"></hb-kpi>
+  </hb-kpi-grid>
+
+  <hb-list-filter-bar slot="filters" search="Название организации" for="dev-list" label="Фильтры организаций">
+    <hb-filter label="Допуск" all="Все организации">
+      <hb-option>Без допуска (3)</hb-option>
+    </hb-filter>
+  </hb-list-filter-bar>
+
+  <hb-view key="list" label="Список" icon="list" selected>
+    <hb-col-table id="dev-list" label="Организации застройщиков" sortable min-width="1000px" data-cnt-foot="dev.exists=1">
+      <hb-col key="name" label="Организация" primary width="minmax(220px, 1.4fr)"></hb-col>
+      <hb-col key="cards" label="Карточек" numeric width="110px"></hb-col>
+      <hb-col key="adm" label="Допуск" width="190px"></hb-col>
+      <hb-col key="rate" label="Ставки" width="minmax(160px, 1fr)"></hb-col>
+      <hb-col key="acc" label="Учётная запись" width="150px"></hb-col>
+      <hb-col key="tok" label="Токен" width="120px"></hb-col>
+      <hb-row key="d1" open="dev-card" data-ent="dev:d1">
+        <hb-cell sort="Sunrise Development LLC"><span class="hbct__l1">Sunrise Development LLC</span><span class="hbct__l2">ОАЭ · dv_4a91c2</span></hb-cell>
+        <hb-cell sort="12"><span class="hbct__l1">12</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.admRow" tone="ok">Да</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">10 из 12</span><span class="hbct__l2">не заполнено: 2</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.acc" tone="ok">Связана</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.tok" tone="ok">Активен</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="d2" tone="warn" open="dev-card" data-ent="dev:d2">
+        <hb-cell sort="Marina Heights Group"><span class="hbct__l1">Marina Heights Group</span><span class="hbct__l2">ОАЭ · dv_7be310</span></hb-cell>
+        <hb-cell sort="7"><span class="hbct__l1">7</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.admRow" tone="warn">Нет - 3 вне каталога</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">4 из 7</span><span class="hbct__l2">не заполнено: 3</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.acc" tone="muted">Не связана</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.tok" tone="muted">Нет</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="d3" open="dev-card" data-ent="dev:d3">
+        <hb-cell sort="Andaman Builders Co."><span class="hbct__l1">Andaman Builders Co.</span><span class="hbct__l2">Таиланд · dv_2c08fa</span></hb-cell>
+        <hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.admRow" tone="ok">Да</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">5 из 5</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.acc" tone="ok">Связана</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.tok" tone="muted">Нет</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="d4" tone="warn" open="dev-card" data-ent="dev:d4">
+        <hb-cell sort="Costa Verde Promociones"><span class="hbct__l1">Costa Verde Promociones</span><span class="hbct__l2">Испания · dv_91d5e7</span></hb-cell>
+        <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.admRow" tone="warn">Нет</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">проектов нет</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.acc" tone="muted">Не связана</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.tok" tone="muted">Нет</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="d5" open="dev-card" data-ent="dev:d5">
+        <hb-cell sort="Bosphorus Estates"><span class="hbct__l1">Bosphorus Estates</span><span class="hbct__l2">Турция · dv_6f3a19</span></hb-cell>
+        <hb-cell sort="9"><span class="hbct__l1">9</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.admRow" tone="ok">Да</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">9 из 9</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.acc" tone="ok">Связана</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.tok" tone="ok">Активен</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="d6" tone="warn" open="dev-card" data-ent="dev:d6">
+        <hb-cell sort="Alma Group Development"><span class="hbct__l1">Alma Group Development</span><span class="hbct__l2">Казахстан · dv_d20b64</span></hb-cell>
+        <hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.admRow" tone="warn">Нет - 3 вне каталога</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">0 из 3</span><span class="hbct__l2">не заполнено: 3</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.acc" tone="muted">Не связана</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.tok" tone="muted">Нет</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="d7" open="dev-card" data-ent="dev:d7">
+        <hb-cell sort="Phuket Coast Homes"><span class="hbct__l1">Phuket Coast Homes</span><span class="hbct__l2">Таиланд · dv_58e1a0</span></hb-cell>
+        <hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.admRow" tone="ok">Да</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">6 из 6</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.acc" tone="ok">Связана</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.tok" tone="muted">Нет</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="d8" open="dev-card" data-ent="dev:d8">
+        <hb-cell sort="Palm Crest Properties"><span class="hbct__l1">Palm Crest Properties</span><span class="hbct__l2">ОАЭ · dv_c7742d</span></hb-cell>
+        <hb-cell sort="14"><span class="hbct__l1">14</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.admRow" tone="ok">Да</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">11 из 14</span><span class="hbct__l2">не заполнено: 3</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.acc" tone="ok">Связана</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.tok" tone="ok">Активен</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="dnew" open="dev-card" data-live-only data-ent="dev:new" data-show-if="dev:new.exists=1">
+        <hb-cell sort="new"><span class="hbct__l1" data-f="$.name" data-f-as="text">-</span><span class="hbct__l2">добавлен вручную</span></hb-cell>
+        <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-f="$.admRow">Нет</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">не заполнено</span></hb-cell>
+        <hb-cell><hb-badge tone="muted" data-f="$.acc">Не связана</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="muted" data-f="$.tok">Нет</hb-badge></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-view>
+
+  <hb-list-foot slot="foot" from="1" to="8" total="8" page="1" pages="1" page-size="50"></hb-list-foot>
+</hb-list-screen>
+</div>
+
+<div id="dev-apps" class="stack" data-roles="admin rpo mpo mi compl">
+  <p class="note">Застройщики, зарегистрировавшиеся сами. <hb-info-tip text="Допуск создаёт учётную запись кабинета и связь с организацией, автор и основание пишутся в аудит. Очередь содержит имя, телефон и почту человека, поэтому открыта только кругу верификации."></hb-info-tip></p>
+  <hb-kpi-grid cols="3">
+    <hb-kpi label="Ждут решения" value="3" data-cnt="devapp.status=wait" note="заявки на кабинет" tone="warn"></hb-kpi>
+    <hb-kpi label="Допущены" value="2" data-cnt="devapp.status=admitted" note="из 3 рассмотренных" ring="67"></hb-kpi>
+    <hb-kpi label="Отклонены" value="1" data-cnt="devapp.status=rejected" note="из 3 рассмотренных"></hb-kpi>
+  </hb-kpi-grid>
+  <hb-panel title="Ждут решения (3)">
+    <hb-col-table id="dev-queue" label="Заявки на кабинет, не рассмотренные" min-width="1080px">
+      <hb-col key="co" label="Компания" primary width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-col key="num" label="Заявка" width="130px"></hb-col>
+      <hb-col key="due" label="Решить до" width="150px"></hb-col>
+      <hb-col key="cnt" label="Подач" numeric width="80px"></hb-col>
+      <hb-col key="who" label="Кто подал" width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-col key="sig" label="Сигналы" nosort width="minmax(180px, 1fr)"></hb-col>
+      <hb-col key="act" label="Решение" nosort width="150px"></hb-col>
+      <hb-row key="a1" data-ent="devapp:a1" data-show-if="devapp:a1.status=wait">
+        <hb-cell><span class="hbct__l1">Horizon Gate Development</span><span class="hbct__l2">ОАЭ, Оман</span></hb-cell>
+        <hb-cell><span class="hbct__l1">DA-1042</span><span class="hbct__l2">10.12.2026</span></hb-cell>
+        <hb-cell><span class="hbct__l1">14.12.2026 18:00</span><span class="hbct__l2">по Бангкоку</span></hb-cell>
+        <hb-cell><span class="hbct__l1">1</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Рашид Х.</span><a class="hbct__l2" href="mailto:rashid@horizongate.example">rashid@horizongate.example</a><a class="hbct__l2" href="tel:+971 50 000 00 21">+971 50 000 00 21</a></hb-cell>
+        <hb-cell><hb-badge tone="ok">Домен совпадает</hb-badge> <hb-info-tip text="Домен почты совпадает с сайтом компании."></hb-info-tip></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-open="dev-app-1" data-roles="admin rpo mpo mi compl">Рассмотреть</button></hb-cell>
+      </hb-row>
+      <hb-row key="a2" tone="warn" data-ent="devapp:a2" data-show-if="devapp:a2.status=wait">
+        <hb-cell><span class="hbct__l1">Blue Lagoon Estates</span><span class="hbct__l2">Таиланд</span></hb-cell>
+        <hb-cell><span class="hbct__l1">DA-1041</span><span class="hbct__l2">09.12.2026</span></hb-cell>
+        <hb-cell><span class="hbct__l1">13.12.2026 18:00</span><span class="hbct__l2">по Бангкоку</span></hb-cell>
+        <hb-cell><span class="hbct__l1">2</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Сомсак Р.</span><a class="hbct__l2" href="mailto:somsak.r@freemail.example">somsak.r@freemail.example</a><a class="hbct__l2" href="tel:+66 80 000 0031">+66 80 000 0031</a></hb-cell>
+        <hb-cell><hb-badge tone="warn">Бесплатная почта</hb-badge> <hb-info-tip text="Бесплатный почтовый домен: допуск только после письма от компании."></hb-info-tip></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-open="dev-app-2" data-roles="admin rpo mpo mi compl">Рассмотреть</button></hb-cell>
+      </hb-row>
+      <hb-row key="a3" tone="warn" data-ent="devapp:a3" data-show-if="devapp:a3.status=wait">
+        <hb-cell><span class="hbct__l1">Iberia Coast Residences</span><span class="hbct__l2">Испания</span></hb-cell>
+        <hb-cell><span class="hbct__l1">DA-1039</span><span class="hbct__l2">07.12.2026</span></hb-cell>
+        <hb-cell><span class="hbct__l1">11.12.2026 18:00</span><span class="hbct__l2">по Бангкоку</span></hb-cell>
+        <hb-cell><span class="hbct__l1">1</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Карлос М.</span><a class="hbct__l2" href="mailto:carlos@iberiacoast.example">carlos@iberiacoast.example</a><a class="hbct__l2" href="tel:+34 600 000 041">+34 600 000 041</a></hb-cell>
+        <hb-cell><hb-badge tone="err">Другая роль</hb-badge> <hb-info-tip text="У человека уже есть учётная запись с другой ролью."></hb-info-tip></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-open="dev-app-3" data-roles="admin rpo mpo mi compl">Рассмотреть</button></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-panel>
+
+  <hb-panel title="Рассмотренные">
+    <hb-col-table id="dev-done" label="Рассмотренные заявки на кабинет" min-width="1100px">
+      <hb-col key="co" label="Компания" primary width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-col key="num" label="Номер" width="120px"></hb-col>
+      <hb-col key="res" label="Решение" width="140px"></hb-col>
+      <hb-col key="at" label="Когда" width="150px"></hb-col>
+      <hb-col key="org" label="Организация" width="minmax(180px, 1fr)"></hb-col>
+      <hb-col key="why" label="Основание" nosort width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-col key="act" label="" nosort width="200px"></hb-col>
+      <hb-row key="r1" data-ent="devapp:r1">
+        <hb-cell><span class="hbct__l1">Sunrise Development LLC</span></hb-cell>
+        <hb-cell><span class="hbct__l1">DA-1030</span></hb-cell>
+        <hb-cell><hb-badge tone="ok">Допущен</hb-badge></hb-cell>
+        <hb-cell sort="2026-12-03"><span class="hbct__l1">03.12.2026 11:40</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s btn--link" data-open="dev-card">Sunrise Development LLC</button></hb-cell>
+        <hb-cell><span class="hbct__l1">Звонок с сайта</span><span class="hbct__l2">компания подтверждена</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-open="dev-resend" data-roles="admin rpo mpo mi compl">Повторить письмо</button><span class="hbct__l2" data-live-only data-show-if="$.resent=1">письмо отправлено сегодня</span></hb-cell>
+      </hb-row>
+      <hb-row key="r2" data-ent="devapp:r2">
+        <hb-cell><span class="hbct__l1">Palm Crest Properties</span></hb-cell>
+        <hb-cell><span class="hbct__l1">DA-1027</span></hb-cell>
+        <hb-cell><hb-badge tone="ok">Допущен</hb-badge></hb-cell>
+        <hb-cell sort="2026-11-28"><span class="hbct__l1">28.11.2026 15:05</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s btn--link" data-open="dev-card">Palm Crest Properties</button></hb-cell>
+        <hb-cell><span class="hbct__l1">Письмо компании</span><span class="hbct__l2">получено</span></hb-cell>
+        <hb-cell><span class="hbct__l2">Письмо уже запрошено</span></hb-cell>
+      </hb-row>
+      <hb-row key="r3" data-ent="devapp:r3">
+        <hb-cell><span class="hbct__l1">QuickBuild Group</span></hb-cell>
+        <hb-cell><span class="hbct__l1">DA-1024</span></hb-cell>
+        <hb-cell><hb-badge tone="err">Отклонена</hb-badge></hb-cell>
+        <hb-cell sort="2026-11-25"><span class="hbct__l1">25.11.2026 10:12</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Нет в реестре</span><span class="hbct__l2">сайт недоступен</span></hb-cell>
+        <hb-cell></hb-cell>
+      </hb-row>
+      <hb-row key="xa1" data-live-only data-ent="devapp:a1" data-show-if="devapp:a1.status=admitted,rejected">
+        <hb-cell><span class="hbct__l1" data-f="$.company" data-f-as="text">Horizon Gate Development</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.num" data-f-as="text">DA-1042</span></hb-cell>
+        <hb-cell><hb-badge tone="ok" data-f="$.status">Допущен</hb-badge></hb-cell>
+        <hb-cell sort="2026-12-14"><span class="hbct__l1">Сегодня</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.company" data-f-as="text">-</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.basis" data-f-as="text">-</span><span class="hbct__l2" data-f="$.reason" data-f-as="text">-</span></hb-cell>
+        <hb-cell></hb-cell>
+      </hb-row>
+      <hb-row key="xa2" data-live-only data-ent="devapp:a2" data-show-if="devapp:a2.status=admitted,rejected">
+        <hb-cell><span class="hbct__l1" data-f="$.company" data-f-as="text">Blue Lagoon Estates</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.num" data-f-as="text">DA-1041</span></hb-cell>
+        <hb-cell><hb-badge tone="ok" data-f="$.status">Допущен</hb-badge></hb-cell>
+        <hb-cell sort="2026-12-14"><span class="hbct__l1">Сегодня</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.company" data-f-as="text">-</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.basis" data-f-as="text">-</span><span class="hbct__l2" data-f="$.reason" data-f-as="text">-</span></hb-cell>
+        <hb-cell></hb-cell>
+      </hb-row>
+      <hb-row key="xa3" data-live-only data-ent="devapp:a3" data-show-if="devapp:a3.status=admitted,rejected">
+        <hb-cell><span class="hbct__l1" data-f="$.company" data-f-as="text">Iberia Coast Residences</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.num" data-f-as="text">DA-1039</span></hb-cell>
+        <hb-cell><hb-badge tone="ok" data-f="$.status">Допущен</hb-badge></hb-cell>
+        <hb-cell sort="2026-12-14"><span class="hbct__l1">Сегодня</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.company" data-f-as="text">-</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.basis" data-f-as="text">-</span><span class="hbct__l2" data-f="$.reason" data-f-as="text">-</span></hb-cell>
+        <hb-cell></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-panel>
+</div>
+
+<!-- Окна заявок на кабинет -->
+<hb-modal id="dev-app-1" title="Заявка DA-1042 · Horizon Gate Development" size="w" stack>
+  <hb-notice tone="ok" icon="check" title="Сигналы">Домен почты совпадает с сайтом.</hb-notice>
+  <hb-select label="Организация" required>
+    <hb-option value="d1" meta="12 проектов, учётная запись связана">Sunrise Development LLC</hb-option>
+    <hb-option value="d9" meta="4 проекта, демо-аккаунтов нет" selected>Horizon Gate Development</hb-option>
+    <hb-option value="d2" meta="7 проектов, демо-аккаунтов нет">Marina Heights Group</hb-option>
+    <hb-option value="new">Завести новую организацию</hb-option>
+  </hb-select>
+  <button type="button" class="btn btn--s btn--link" data-open="dev-card">Карточка организации</button>
+  <hb-text-field label="Новая организация" hint="Если выбрано «Завести новую»"></hb-text-field>
+  <hb-select label="Страна регистрации"><hb-option value="ae" selected>ОАЭ</hb-option><hb-option value="th">Таиланд</hb-option><hb-option value="es">Испания</hb-option><hb-option value="tr">Турция</hb-option><hb-option value="kz">Казахстан</hb-option></hb-select>
+  <hb-link-field label="Официальный сайт" value="https://horizongate.example" required></hb-link-field>
+  <hb-radio-group label="Подтверждение">
+    <hb-option note="Почта на домене сайта, звонок по номеру с сайта" selected>Почта и звонок</hb-option>
+    <hb-option note="Подходит всегда">Письмо компании</hb-option>
+  </hb-radio-group>
+  <hb-textarea id="da1-why" label="Основание" hint="Не короче 10 знаков" required></hb-textarea>
+  <button slot="foot" type="button" class="btn btn--danger" data-open="dev-reject" data-roles="admin rpo mpo mi compl">Отклонить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="dev-admit" data-roles="admin rpo mpo mi compl" data-act="need:#da1-why; $.basis=#da1-why">Допустить</button>
+</hb-modal>
+
+<hb-modal id="dev-app-2" title="Заявка DA-1041 · Blue Lagoon Estates" size="w" stack>
+  <hb-notice tone="warn" icon="triangle-alert" title="Бесплатная почта">Допуск только после письма от компании.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Домен не совпадает">Сайт и почта на разных доменах.<hb-info-tip text="Сайт компании: bluelagoon-estates.example, почта: freemail.example."></hb-info-tip></hb-notice>
+  <hb-notice tone="warn" icon="lock" title="Допуск заблокирован">Сначала администратор убирает демо-аккаунты.<hb-info-tip text="У выбранной организации есть демо-аккаунты (решение 640)."></hb-info-tip></hb-notice>
+  <hb-select label="Организация" required>
+    <hb-option value="d3" meta="5 проектов, 1 демо-аккаунт" selected>Andaman Builders Co.</hb-option>
+    <hb-option value="d7" meta="6 проектов, демо-аккаунтов нет">Phuket Coast Homes</hb-option>
+    <hb-option value="new">Завести новую организацию</hb-option>
+  </hb-select>
+  <hb-link-field label="Официальный сайт" value="https://bluelagoon-estates.example" required></hb-link-field>
+  <hb-radio-group label="Подтверждение">
+    <hb-option disabled note="Недоступно: бесплатная почта">Почта и звонок</hb-option>
+    <hb-option selected>Письмо компании</hb-option>
+  </hb-radio-group>
+  <hb-textarea id="da2-why" label="Основание" hint="Не короче 10 знаков" required></hb-textarea>
+  <hb-notice tone="err" icon="circle-alert" title="Найден дубль">Уже есть «Blue Lagoon Estates Co.». <button slot="action" type="button" class="btn btn--s" data-act="toast:Выбрана существующая организация Blue Lagoon Estates Co.">Выбрать её</button></hb-notice>
+  <button slot="foot" type="button" class="btn btn--danger" data-open="dev-reject" data-roles="admin rpo mpo mi compl" data-act="need:#da2-why">Отклонить</button>
+  <button slot="foot" type="button" class="btn btn--acc" disabled data-roles="admin rpo mpo mi compl">Допустить</button>
+</hb-modal>
+
+<hb-modal id="dev-app-3" title="Заявка DA-1039 · Iberia Coast Residences" size="w" stack>
+  <hb-notice tone="err" icon="circle-alert" title="Допуск невозможен">Допускает администратор вручную.<hb-info-tip text="У человека уже есть учётная запись с другой ролью, поэтому кнопки допуска здесь нет."></hb-info-tip></hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="Кто подал">Карлос М.</hb-fact>
+    <hb-fact label="Почта">carlos@iberiacoast.example</hb-fact>
+    <hb-fact label="Телефон">+34 600 000 041</hb-fact>
+    <hb-fact label="Сайт">iberiacoast.example</hb-fact>
+    <hb-fact label="Страны проектов">Испания</hb-fact>
+    <hb-fact label="Подач">1</hb-fact>
+  </hb-kv>
+  <hb-textarea id="da3-why" label="Причина отказа" hint="Не короче 5 знаков"></hb-textarea>
+  <button slot="foot" type="button" class="btn btn--danger" data-open="dev-reject" data-roles="admin rpo mpo mi compl" data-act="need:#da3-why">Отклонить</button>
+</hb-modal>
+
+<hb-confirm id="dev-admit" title="Допустить в кабинет?" confirm="Допустить" data-act="$.status=admitted; log:$|devapp|check|in|Заявка допущена|Основание: {$.basis}. Создана учётная запись кабинета; toast:Допущен в кабинет: учётная запись и связь с организацией созданы">Создастся учётная запись и связь с организацией, запись в аудите.</hb-confirm>
+
+<hb-modal id="dev-reject" title="Отклонить заявку" size="xs" stack data-act="need:#dr-why; $.status=rejected; $.reason=#dr-why; log:$|devapp|x|bad|Заявка отклонена|{#dr-why}; toast:Заявка отклонена, причина видна в рассмотренных">
+  <hb-textarea id="dr-why" label="Причина" hint="Не короче 5 знаков, видна в рассмотренных" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Отклонить</button>
+</hb-modal>
+
+<hb-confirm id="dev-resend" title="Запросить письмо ещё раз?" confirm="Запросить" data-act="$.resent=1; log:$|devapp|send|in|Письмо со ссылкой на пароль отправлено|Повторный запрос; toast:Письмо со ссылкой на пароль отправлено застройщику">Застройщику уйдёт ссылка на пароль. Запросить можно один раз.</hb-confirm>
+
+<!-- Добавить застройщика -->
+<hb-modal id="dev-add" title="Добавить застройщика" size="m" stack>
+  <hb-text-field id="da-name" label="Название" placeholder="Не меньше 2 знаков" required></hb-text-field>
+  <hb-select id="da-country" label="Страна регистрации" required><hb-option value="ae">ОАЭ</hb-option><hb-option value="th">Таиланд</hb-option><hb-option value="es">Испания</hb-option><hb-option value="tr">Турция</hb-option><hb-option value="kz">Казахстан</hb-option></hb-select>
+  <hb-link-field id="da-site" label="Сайт" placeholder="https://"></hb-link-field>
+  <hb-text-field label="Контакт" hint="Внутренний, не публикуется"></hb-text-field>
+  <hb-textarea label="Комментарий" hint="Внутренняя заметка"></hb-textarea>
+  <p class="note">Дубли проверятся по названию. <hb-info-tip text="Перед созданием проверяются дубли по названию. После создания откроется карточка организации."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#da-name; dev:new.exists=1; dev:new.name=#da-name; dev:new.title=#da-name; log:dev:new|dev|plus|in|Организация добавлена|{#da-name}, страна {#da-country}; toast:Организация добавлена: она в списке без допуска">Добавить</button>
+</hb-modal>
+
+<!-- Карточка организации -->
+<hb-drawer id="dev-card" title="Sunrise Development LLC" eyebrow="Застройщик dv_4a91c2" width="980" data-f-title="$.title" data-f-sub="Застройщик {$.dvId}">
+  <div class="stack">
+    <hb-notice tone="neutral" title="Открыта организация" data-live-only><span data-f="$.title" data-f-as="text">-</span>, <span data-f="$.cardNo" data-f-as="text">-</span></hb-notice>
+    <hb-card-head data-mock-only eyebrow="Организация" title="Sunrise Development LLC">
+      <hb-badge slot="badges" tone="ok" data-f="$.adm">Проекты публикуем</hb-badge>
+      <hb-fact label="Идентификатор">dv_4a91c2</hb-fact>
+    </hb-card-head>
+    <hb-card-head data-live-only eyebrow="Организация" title="Организация">
+      <hb-badge slot="badges" tone="ok" data-f="$.adm">Проекты публикуем</hb-badge>
+      <hb-fact label="Идентификатор" data-f="$.dvId">dv_4a91c2</hb-fact>
+    </hb-card-head>
+
+    <hb-panel title="Паспорт">
+      <hb-kv two-cols>
+        <hb-fact label="Страна" data-f="$.country">ОАЭ</hb-fact>
+        <hb-fact label="Сайт" data-f="$.site"><a href="https://sunrise-dev.example">https://sunrise-dev.example</a></hb-fact>
+        <hb-fact label="Контакт" data-f="$.contact">Отдел партнёров, partners@sunrise-dev.example</hb-fact>
+        <hb-fact label="Комментарий" data-f="$.comment" data-roles="admin rk mk mi compl">Работаем напрямую, отдельный договор на кабинет</hb-fact>
+      </hb-kv>
+    </hb-panel>
+
+    <hb-panel title="Допуск и проверки" tip="Допуск подтверждают двое разных сотрудников: первая подпись пишет «ждём вторую», повтор той же подписью отклоняется. Отказ действует с одной подписи. У уже допущенной организации пересмотра нет.">
+      <hb-notice tone="ok" icon="check" title="Проекты публикуем" data-show-if="$.adm=yes">Две подписи, документы в сроке.</hb-notice>
+      <hb-notice tone="warn" icon="triangle-alert" title="Проекты вне каталога" data-live-only data-show-if="$.adm=no">Допуск не выдан или снят: проекты организации на сайте не публикуются.</hb-notice>
+      <hb-notice tone="neutral" icon="clock" title="Ждём вторую подпись" data-live-only data-show-if="$.adm=wait">Первая подпись записана, допуск вступит после второй.</hb-notice>
+      <h3 class="h4">Документы</h3>
+      <hb-col-table id="dev-docs" label="Документы организации" min-width="760px">
+        <hb-col key="d" label="Документ" primary width="minmax(160px, 1fr)"></hb-col>
+        <hb-col key="n" label="Номер" width="150px"></hb-col>
+        <hb-col key="u" label="Действует до" width="140px"></hb-col>
+        <hb-col key="r" label="Перепроверить" width="140px"></hb-col>
+        <hb-col key="s" label="Состояние" width="150px"></hb-col>
+        <hb-row key="k1"><hb-cell><span class="hbct__l1">Торговая лицензия</span></hb-cell><hb-cell><span class="hbct__l1">DED-884201</span></hb-cell><hb-cell><span class="hbct__l1">31.12.2027</span></hb-cell><hb-cell><span class="hbct__l1">01.12.2027</span></hb-cell><hb-cell><hb-badge tone="ok">В сроке</hb-badge></hb-cell></hb-row>
+        <hb-row key="k2" tone="warn"><hb-cell><span class="hbct__l1">Регистрация RERA</span></hb-cell><hb-cell><span class="hbct__l1">RERA-20931</span></hb-cell><hb-cell><span class="hbct__l1">20.01.2027</span></hb-cell><hb-cell><span class="hbct__l1">20.12.2026</span></hb-cell><hb-cell><hb-badge tone="warn">Скоро истекает</hb-badge></hb-cell></hb-row>
+      </hb-col-table>
+      <h3 class="h4">Решения проверки</h3>
+      <hb-col-table id="dev-kyb" label="Решения проверки" min-width="760px">
+        <hb-col key="d" label="Решение" primary width="minmax(140px, 1fr)"></hb-col>
+        <hb-col key="w" label="Когда" width="150px"></hb-col>
+        <hb-col key="b" label="Подпись" width="minmax(150px, 1fr)"></hb-col>
+        <hb-col key="n" label="Заметка" nosort width="minmax(220px, 1.4fr)"></hb-col>
+        <hb-row key="s1"><hb-cell><hb-badge tone="ok">Проверку прошла</hb-badge></hb-cell><hb-cell><span class="hbct__l1">02.12.2026 12:10</span></hb-cell><hb-cell><span class="hbct__l1">Сотрудник Б.</span><span class="hbct__l2">вторая подпись</span></hb-cell><hb-cell><span class="hbct__l1">Сверено с реестром</span><a class="hbct__l2" href="https://registry.example/dev/884201">registry.example/dev/884201</a></hb-cell></hb-row>
+        <hb-row key="s2"><hb-cell><hb-badge tone="muted">Ждём вторую подпись</hb-badge></hb-cell><hb-cell><span class="hbct__l1">01.12.2026 17:45</span></hb-cell><hb-cell><span class="hbct__l1">Сотрудник А.</span><span class="hbct__l2">первая подпись</span></hb-cell><hb-cell><span class="hbct__l1">Реестр проверен</span></hb-cell></hb-row>
+      </hb-col-table>
+      <div class="stack" data-roles="admin rk mk mi compl">
+        <hb-textarea id="dk-why" label="Основание" required></hb-textarea>
+        <hb-textarea label="Доказательства" hint="Ссылки по одной в строке, только http и https"></hb-textarea>
+        <div class="row--gap">
+          <button type="button" class="btn btn--acc" data-open="dev-kyb-ok" data-roles="admin rk mk mi compl" data-act="need:#dk-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Проверка пройдена</button>
+          <button type="button" class="btn btn--danger" data-open="dev-kyb-no" data-roles="admin rk mk mi compl" data-act="need:#dk-why">Отказать</button>
+        </div>
+      </div>
+    </hb-panel>
+
+    <hb-panel title="Проекты и ставки" tip="Карандаш правит только ставку вознаграждения. Без изменений ничего не пишется.">
+      <hb-col-table id="dev-rates" label="Дома организации" min-width="640px">
+        <hb-col key="p" label="Проект" primary width="minmax(200px, 1.4fr)"></hb-col>
+        <hb-col key="r" label="Ставка, %" numeric width="130px"></hb-col>
+        <hb-col key="m" label="Модель" width="170px"></hb-col>
+        <hb-col key="e" label="Правка" nosort width="90px"></hb-col>
+        <hb-row key="p1"><hb-cell><span class="hbct__l1">Sunrise Bay Residences</span></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell><hb-cell><span class="hbct__l1">Бронирование</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Bay Residences" data-roles="admin rpo mpo rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
+        <hb-row key="p2"><hb-cell><span class="hbct__l1">Sunrise Creek Towers</span></hb-cell><hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell><hb-cell><span class="hbct__l1">Подбор</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Creek Towers" data-roles="admin rpo mpo rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
+        <hb-row key="p3" tone="warn"><hb-cell><span class="hbct__l1">Sunrise Hills Villas</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">не заполнено</span></hb-cell><hb-cell><span class="hbct__l1">Бронирование</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Hills Villas" data-roles="admin rpo mpo rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
+      </hb-col-table>
+
+    </hb-panel>
+
+    <hb-panel title="Учётная запись" tip="Аккаунт должен уже существовать: новый здесь не заводится. Аккаунт другой организации переносится сюда, в ответе указано откуда." data-roles="admin">
+      <hb-kv two-cols>
+        <hb-fact label="Связаны" data-f="$.mail">sunrise.cabinet@example.com</hb-fact>
+      </hb-kv>
+      <hb-email-field id="dk-mail" label="Почта" placeholder="name@example.com"></hb-email-field>
+      <div class="row--gap"><button type="button" class="btn btn--s" data-roles="admin" data-act="need:#dk-mail; $.acc=linked; log:$|dev|users|in|Учётная запись связана|{#dk-mail}; toast:Учётная запись связана с организацией"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Связать</button></div>
+    </hb-panel>
+
+    <hb-panel title="Токен наблюдений" tip="Сырой токен показывается один раз, в базе хранится только хеш." data-roles="admin">
+      <hb-kv two-cols><hb-fact label="Состояние"><span data-f="$.tok" data-f-as="label">Активен</span>, <span data-f="$.tokenAt" data-f-as="text">выпущен 18.11.2026</span></hb-fact></hb-kv>
+      <div class="row--gap"><button type="button" class="btn btn--s" data-open="dev-token-rot" data-roles="admin">Перевыпустить</button></div>
+    </hb-panel>
+
+    <hb-panel title="Telegram" tip="Ссылка подключения живёт 10 минут и показывается один раз." data-roles="admin">
+      <hb-kv two-cols>
+        <hb-fact label="Привязка"><span data-f="$.tg" data-f-as="text">Бот Housebook Developers, @sunrise_dev_desk</span></hb-fact>
+      </hb-kv>
+      <hb-select label="Язык переписки"><hb-option value="en" selected>Английский</hb-option><hb-option value="ru">Русский</hb-option><hb-option value="ar">Арабский</hb-option></hb-select>
+      <div class="row--gap">
+        <button type="button" class="btn btn--s" data-open="dev-tg-link" data-roles="admin">Выдать ссылку</button>
+        <button type="button" class="btn btn--s btn--danger" data-open="dev-tg-off" data-roles="admin">Отвязать чат</button>
+      </div>
+
+    </hb-panel>
+
+    <hb-panel title="Сверка" tip="Ничего не правится автоматически: показано только расхождение между нашими данными и зеркалом застройщика.">
+      <div class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rpo mpo rk mk mi compl" data-act="toast:Сверка выполнена: расхождения по валютам показаны в таблице"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button></div>
+      <hb-col-table id="dev-recon" label="Сверка по валютам" min-width="760px">
+        <hb-col key="c" label="Валюта" primary width="120px"></hb-col>
+        <hb-col key="e" label="Ожидаем" numeric width="160px"></hb-col>
+        <hb-col key="g" label="Поступило" numeric width="160px"></hb-col>
+        <hb-col key="m" label="Зеркало" numeric width="160px"></hb-col>
+        <hb-col key="d" label="Расхождение" numeric width="150px"></hb-col>
+        <hb-row key="c1"><hb-cell><span class="hbct__l1">AED</span></hb-cell><hb-cell><span class="hbct__l1">1 240 000</span></hb-cell><hb-cell><span class="hbct__l1">1 180 000</span></hb-cell><hb-cell><span class="hbct__l1">1 180 000</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell></hb-row>
+        <hb-row key="c2" tone="warn"><hb-cell><span class="hbct__l1">USD</span></hb-cell><hb-cell><span class="hbct__l1">85 000</span></hb-cell><hb-cell><span class="hbct__l1">62 500</span></hb-cell><hb-cell><span class="hbct__l1">60 000</span></hb-cell><hb-cell><span class="hbct__l1">2 500</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-panel>
+
+    <hb-panel title="Регистрации" tip="Номера покупателей, поданные застройщику. Имён клоузеров и клиентов в списке нет.">
+      <hb-col-table id="dev-regs" label="Регистрации покупателей" min-width="860px">
+        <hb-col key="n" label="Номер" primary width="130px"></hb-col>
+        <hb-col key="p" label="Проект" width="minmax(180px, 1fr)"></hb-col>
+        <hb-col key="s" label="Состояние" width="180px"></hb-col>
+        <hb-col key="g" label="Защита до" width="160px"></hb-col>
+        <hb-col key="r" label="Решение" nosort width="240px"></hb-col>
+        <hb-row key="g1" data-ent="devreg:g1"><hb-cell><span class="hbct__l1">REG-3301</span></hb-cell><hb-cell><span class="hbct__l1">Sunrise Bay Residences</span></hb-cell><hb-cell><hb-badge tone="warn" data-f="$.status">Ждёт решения</hb-badge></hb-cell><hb-cell><span class="hbct__l1">09.03.2027</span><span class="hbct__l2">подана 09.12.2026</span></hb-cell><hb-cell><div class="row--gap" data-show-if="$.status=wait"><button type="button" class="btn btn--s" data-open="dev-reg-ok" data-roles="admin rk mk mi">Подтвердить</button><button type="button" class="btn btn--s" data-open="dev-reg-no" data-roles="admin rk mk mi">Отклонить</button></div><span class="hbct__l1" data-live-only data-show-if="$.status=ok,no">решение принято сегодня</span></hb-cell></hb-row>
+        <hb-row key="g2" tone="warn" data-ent="devreg:g2"><hb-cell><span class="hbct__l1">REG-3294</span></hb-cell><hb-cell><span class="hbct__l1">Sunrise Creek Towers</span><span class="hbct__l2">конкурирует с REG-3297</span></hb-cell><hb-cell><hb-badge tone="warn" data-f="$.status">Срок не подтверждён</hb-badge></hb-cell><hb-cell><span class="hbct__l1">-</span><span class="hbct__l2">подана 06.12.2026</span></hb-cell><hb-cell><div class="row--gap" data-show-if="$.status=wait"><button type="button" class="btn btn--s" data-open="dev-reg-ok" data-roles="admin rk mk mi">Подтвердить</button><button type="button" class="btn btn--s" data-open="dev-reg-no" data-roles="admin rk mk mi">Отклонить</button></div><span class="hbct__l1" data-live-only data-show-if="$.status=ok,no">решение принято сегодня</span></hb-cell></hb-row>
+        <hb-row key="g3" data-ent="devreg:g3"><hb-cell><span class="hbct__l1">REG-3280</span></hb-cell><hb-cell><span class="hbct__l1">Sunrise Bay Residences</span></hb-cell><hb-cell><hb-badge tone="ok" data-f="$.status">Подтверждена</hb-badge></hb-cell><hb-cell><span class="hbct__l1">20.02.2027</span><span class="hbct__l2">подана 20.11.2026</span></hb-cell><hb-cell><span class="hbct__l1">решение 21.11.2026</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-panel>
+  </div>
+</hb-drawer>
+
+<hb-confirm id="dev-kyb-ok" title="Организация проверку прошла?" confirm="Подписать" data-act="$.adm=yes; $.admRow=yes; log:$|dev|shield|in|Проверка пройдена, допуск подтверждён|{#dk-why}; toast:Подпись записана: организация допущена, проекты публикуются">Ваша подпись первая, допуск подтвердит второй сотрудник.</hb-confirm>
+<hb-confirm id="dev-kyb-no" title="Отказать организации?" tone="danger" confirm="Отказать" data-act="$.adm=no; $.admRow=no; log:$|dev|shield|bad|Допуск отказан|{#dk-why}; toast:Отказ записан: проекты организации перестанут публиковаться">Отказ действует с одной подписи. Проекты организации перестанут публиковаться.</hb-confirm>
+
+<hb-modal id="dev-rate" title="Ставка вознаграждения" size="xs" stack>
+  <hb-number-field id="dr-rate" label="Ставка" value="6" unit="%" hint="Только этого дома"></hb-number-field>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="dev-rate-high" data-act="need:#dr-rate">Сохранить</button>
+</hb-modal>
+<hb-confirm id="dev-rate-high" title="Высокая ставка вознаграждения" confirm="Ставка верная" data-act="log:$|dev|percent|in|Ставка вознаграждения изменена|Новая ставка сохранена; toast:Ставка вознаграждения сохранена">Ставка выше обычной для этого рынка.</hb-confirm>
+
+<hb-confirm id="dev-token-rot" title="Перевыпустить токен наблюдений?" tone="danger" confirm="Перевыпустить" data-act="$.tok=active; $.tokenAt=выпущен сегодня; log:$|dev|key|in|Токен наблюдений перевыпущен|Прежний токен отозван; open:dev-token-new">Прежний токен будет отозван сразу. Новый показывается один раз.</hb-confirm>
+<hb-modal id="dev-token-new" title="Новый токен наблюдений" size="s" stack>
+  <hb-notice tone="warn" icon="triangle-alert">Скопируйте сейчас: токен показан один раз.</hb-notice>
+  <hb-text-field copy label="Токен" value="obs_live_0000000000000000"></hb-text-field>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="toast:Токен скопирован: он показан один раз">Скопировать токен</button>
+</hb-modal>
+
+<hb-confirm id="dev-tg-link" title="Выдать ссылку подключения?" confirm="Выдать" data-act="log:$|dev|send|in|Ссылка Telegram выдана|Живёт 10 минут; toast:Ссылка подключения выдана, она живёт 10 минут">Новая ссылка заменит привязку после перехода. Живёт 10 минут.</hb-confirm>
+<hb-confirm id="dev-tg-off" title="Отвязать чат Telegram?" tone="danger" confirm="Отвязать" data-act="$.tg=не привязан; log:$|dev|send|bad|Чат Telegram отвязан|Уведомления прекращены; toast:Чат отвязан, уведомления прекращены">Уведомления в Telegram прекратятся до нового подключения.</hb-confirm>
+
+<hb-confirm id="dev-reg-ok" title="Подтвердить регистрацию покупателя?" confirm="Подтвердить" data-act="$.status=ok; log:$|devreg|check|in|Регистрация подтверждена|Решение записано в аудит; toast:Регистрация покупателя подтверждена, решение записано в аудит">Решение запишется с основанием «developer_desk:dv_4a91c2».</hb-confirm>
+<hb-confirm id="dev-reg-no" title="Отклонить регистрацию покупателя?" tone="danger" confirm="Отклонить" data-act="$.status=no; log:$|devreg|x|bad|Регистрация отклонена|Решение записано в аудит; toast:Регистрация покупателя отклонена, решение записано в аудит">Решение запишется с основанием «developer_desk:dv_4a91c2».</hb-confirm>
+
+<h2 data-mock-only class="h4">Состояния макета</h2>
+<div data-mock-only class="stack">
+  <hb-loading shape="table" rows="4" label="Загружаем организации"></hb-loading>
+  <hb-loading shape="detail" label="Загружаем карточку организации"></hb-loading>
+  <hb-empty kind="genuine" icon="building-2" title="Справочник застройщиков пуст"></hb-empty>
+  <hb-empty kind="filtered" title="По запросу ничего не нашлось"></hb-empty>
+  <hb-empty kind="filtered" icon="circle-check" title="Организаций без допуска нет"></hb-empty>
+  <hb-empty kind="genuine" icon="inbox" title="Заявок на кабинет нет"></hb-empty>
+  <hb-empty kind="error" title="Справочник не загрузился"><button slot="action" type="button" class="btn btn--s" data-act="toast:Справочник перечитан">Повторить</button></hb-empty>
+  <hb-notice tone="err" icon="circle-alert" title="Дубль организации">Такое название уже есть. <button slot="action" type="button" class="btn btn--s" data-act="toast:Открыта карточка существующей организации">Открыть её</button></hb-notice>
+  <hb-notice tone="warn" icon="lock" title="Ставки скрыты">Вашей роли видны дома без ставок.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Организация не найдена">Организации с таким номером нет.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Повторная подпись">Допуск подтверждает другой сотрудник.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Пересмотра нет">Организация уже допущена.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Telegram не настроен">Имя бота не задано, ссылку не выдать.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Новый токен">Токен показан один раз. <button slot="action" type="button" class="btn btn--s" data-open="dev-token-new" data-roles="admin">Показать окно</button></hb-notice>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть организации и карточку (список, поиск, фильтр «Без допуска (3)», паспорт, документы, ставки, «Сверка») - админ, РПО, МПО, РК, МК, МИ, Компл.: страница открыта этим ролям (data-page-roles); таблица с поиском и фильтром, карточка в шторке по строке, блоки «Паспорт», «Допуск и проверки», «Проекты и ставки», «Сверка», «Регистрации». Комментарий в паспорте скрыт у РПО и МПО (нет права правки).</li>
+<li>«Добавить застройщика» - админ, РК, МК, МИ, Компл.; у РПО и МПО кнопка скрыта (было: видна, сервер отвечал 403): кнопка в шапке, окно с названием, страной, сайтом, контактом, комментарием; ответ о дубле - в «Состояниях макета» и в окне заявки.</li>
+<li>«Допуск и проверки», «Проверка пройдена» (две подписи) и «Отказать» - админ, РК, МК, МИ, Компл.; РПО и МПО форму и кнопки не видят: блок «Допуск и проверки» в карточке, подтверждения с текстом про две подписи и отказ с одной.</li>
+<li>Правка ставки вознаграждения (карандаш) - админ, РПО, МПО, РК, МК, МИ; Компл. карандаша не видит: таблица домов в блоке «Проекты и ставки», окно со ставкой и второе подтверждение высокой ставки; плашка «Ставки скрыты» - в состояниях.</li>
+<li>«Подтвердить» и «Отклонить» регистрацию покупателя - админ, РК, МК, МИ; РПО, МПО и Компл. кнопок не видят (у Компл. было: отказ по границе области): блок «Регистрации» в карточке, подтверждения с основанием.</li>
+<li>«Учётная запись» (связать), «Токен наблюдений», «Telegram» - только админ: блоки скрыты у остальных ролей (было: видны, сервер отвечал 403); связывание, перевыпуск токена, выдача ссылки и «Отвязать чат» с подтверждениями; окно «Новый токен» открывается из последней плашки состояний.</li>
+<li>Заявки на кабинет, смотреть очередь и рассмотренные - админ, РПО, МПО, МИ, Компл.: вкладка «Заявки» скрыта у РК и МК, очередь с сигналами (почта и сайт, бесплатный домен, учётная запись с другой ролью), срок «Решить до» по Бангкоку и таблица «Рассмотренные».</li>
+<li>«Допустить», «Отклонить», «Повторить письмо» - те же роли: окна рассмотрения (выбор организации, «Завести новую», сайт, доказательство, основание), допуск заблокирован при демо-аккаунтах, кнопки допуска нет при чужой роли у человека, выбор при дубле, отказ с причиной, повторное письмо у допущенных.</li>
+<li>Состояния: загрузка списка и карточки, пустые (справочник, поиск, «Без допуска», очередь заявок), ошибка загрузки, ошибки карточки и подписей.</li>
+<li>Пунктов BIT-145 в задании нет: страница держится таблицы прав и справочника текущей админки. Заявки со странами (этап 0) вкладку не затрагивают.</li>
+<li>Новый токен наблюдений - hb-text-field copy (HbCopyField): значение только для чтения и «Скопировать». Ссылка подключения Telegram после «Выдать ссылку» показывается тем же полем; на макете окно с ней не нарисовано.</li>
+<li>Вид (проход 13.12.2026): над списком организаций четыре плитки (организаций, с допуском, без допуска, кабинет активен), над заявками три (ждут решения, допущены, отклонены); числа посчитаны по строкам таблиц на этой странице. Таблицы, окна и кнопки без изменений.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 8/8, пунктов BIT-145 0/0, самописного: 0, исправлено: роли на панели вкладки «Заявки на кабинет» (data-roles); нужны компоненты: поле копируемого значения (HbCopyField) для токена наблюдений и ссылки подключения Telegram ; не исправить: нет -->
+</body></html>

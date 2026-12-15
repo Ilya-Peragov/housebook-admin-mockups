@@ -1,0 +1,307 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обзор · Сводка - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="obzor" data-tab="svodka" data-page-roles="admin fin rpo mpo rk mk rm mar mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <hb-select aria-label="Период" placeholder="Неделя" data-act-change="ovp:svodka.period=@value; log:page:obzor-svodka|filter|filter|sys|Период сводки|{@value}; toast:Период: {@value}. Данные отчёта в демо не меняются">
+    <hb-option selected>Неделя</hb-option><hb-option>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option>Свои даты</hb-option>
+  </hb-select>
+  <hb-date-range label="Период" preset="last7" compact data-act-change="log:page:obzor-svodka|filter|filter|sys|Даты сводки изменены|Свои даты периода; toast:Даты периода изменены. Данные отчёта в демо не меняются"></hb-date-range>
+  <hb-select aria-label="Страна" placeholder="Все страны" data-act-change="ovp:svodka.country=@value; log:page:obzor-svodka|filter|filter|sys|Страна сводки|{@value}; toast:Страна: {@value}. Данные отчёта в демо не меняются">
+    <hb-option selected>Все страны</hb-option><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option><hb-option>Кипр</hb-option>
+  </hb-select>
+  <button type="button" class="btn" data-act="log:page:obzor-svodka|refresh|refresh|sys|Сводка обновлена|Период {ovp:svodka.period}, страна {ovp:svodka.country}; toast:Сводка обновлена: {ovp:svodka.period}, {ovp:svodka.country}"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+  <hb-info-tip text="Период и страна попадают в адрес страницы, ссылку можно переслать. От них зависят заявки, пользователи и здоровье платформы. Сайты агентов страну не учитывают; очередь и каталог показывают состояние на сегодня. Ничего не записывается."></hb-info-tip>
+</div>
+
+<hb-notice icon="info" title="Telegram не подключён" data-roles="admin" data-show-if="obtg:main.on=0">Уведомления об очереди будут приходить в Telegram.<button slot="action" type="button" class="btn btn--s" data-open="tg-connect" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-telegram"/></svg>Подключить</button></hb-notice>
+
+<hb-notice tone="ok" title="Telegram подключён" data-roles="admin" data-live-only data-show-if="obtg:main.on=1">Уведомления приходят в Telegram. <hb-info-tip text="Отключить можно здесь или в «Моём аккаунте». Карточка подключения с Обзора уходит."></hb-info-tip><button slot="action" type="button" class="btn btn--s" data-open="tg-off" data-roles="admin">Отключить</button></hb-notice>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Заявки клиентов" value="214" delta="+11%" note="к прошлой неделе" spark="26,31,28,35,30,33,31" data-roles="admin rpo mpo rk mk rm mar mi" meaning="Заявки клиентов с сайта за период" formula="Country Selection, Project и Request без страны" source="Заявки в Firestore" data-cnt="app.counted=1"></hb-kpi>
+  <hb-kpi label="Новые пользователи" value="44" delta="+6%" note="агенты, партнёры, застройщики" spark="5,7,6,8,4,7,7" data-roles="admin rpo mpo rm mar mi"></hb-kpi>
+  <hb-kpi label="Посещения сайта" value="9 480" delta="-2%" note="к прошлой неделе" spark="1320,1410,1290,1380,1350,1400,1330" data-roles="admin rk mk rm mar"></hb-kpi>
+  <hb-kpi label="Живые клиенты" value="2 904" delta="+3%" note="без тестовых записей" spark="2802,2820,2841,2856,2870,2889,2904" meaning="Клиенты платформы без тестовых записей" formula="Тот же счётчик, что в разделе «Заявки»" source="Клиенты в Firestore"></hb-kpi>
+</hb-kpi-grid>
+
+<div class="ov-grid">
+  <hb-panel>
+    <hb-sec-head title="Требует меня сейчас" tip="Нулевые строки не прячутся. Кнопка «Открыть» видна, если вкладка назначения открыта вашей роли."></hb-sec-head>
+    <hb-col-table id="queue-tbl" label="Очередь" min-width="520px">
+      <hb-col key="what" label="Что" primary width="minmax(200px, 1.4fr)"></hb-col>
+      <hb-col key="n" label="Сколько" width="minmax(120px, 1fr)"></hb-col>
+      <hb-col key="go" label="" width="112px"></hb-col>
+      <hb-row key="bitrix" tone="err" data-ent="ovr:bitrix">
+        <hb-cell><span class="hbct__l1">Связь с Bitrix24</span><span class="hbct__l2">сбои вебхука за 30 суток</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="err" data-cnt="bxq.state=error">7 сбоев</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="85-sistema-integrations.html" data-roles="admin mi">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Связь с Bitrix24" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="notpub" data-ent="ovr:notpub" data-roles="admin rk mk">
+        <hb-cell><span class="hbct__l1">Не попали на сайт</span><span class="hbct__l2">вне гейта импорта или под замком</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="cat.pub=0 & cat.exists=1">213 проектов</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="47-katalog-projects.html" data-roles="admin rk mk rpo mpo mi">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Не попали на сайт" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="apps" data-ent="ovr:apps">
+        <hb-cell><span class="hbct__l1">Заявки на подключение</span><span class="hbct__l2">2 тестовые не в счёт</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="appl.state=new,review">5 живых</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="32-partnery-applications.html" data-roles="admin rpo mpo mi">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Заявки на подключение" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="wait" data-ent="ovr:wait">
+        <hb-cell><span class="hbct__l1">Лист ожидания</span><span class="hbct__l2">кандидаты не в работе</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="muted" data-cnt="wait.state=pending">0</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="31-partnery-waitlist.html" data-roles="admin rpo mpo">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Лист ожидания" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="newapps" data-ent="ovr:newapps" data-roles="admin rpo mpo mi" data-live-only>
+        <hb-cell><span class="hbct__l1">Новые заявки</span><span class="hbct__l2">ещё не взяты в работу</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="app.status=new">заявок: 13</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="07-zayavki-sorting.html" data-roles="admin rpo mpo mi">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Новые заявки" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="accept" data-ent="ovr:accept" data-roles="admin rpo mpo mi" data-live-only>
+        <hb-cell><span class="hbct__l1">Ждут принятия партнёром</span><span class="hbct__l2">таймер принятия идёт</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="app.accept=waiting">заявок: 2</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="17-zayavki-routing.html" data-roles="admin rpo mpo mi">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Ждут принятия партнёром" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="unc" data-ent="ovr:unc" data-roles="admin rpo mpo mi" data-live-only>
+        <hb-cell><span class="hbct__l1">Неразобранные обращения</span><span class="hbct__l2">новые и в работе</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="unc.status=new,in-work">обращений: 4</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="08-zayavki-unclassified.html" data-roles="admin rpo mpo mi">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Неразобранные обращения" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="alerts" tone="err" data-ent="ovr:alerts" data-roles="admin" data-live-only>
+        <hb-cell><span class="hbct__l1">Тревоги</span><span class="hbct__l2">открытые, никто не взял</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="err" data-cnt="alert.st=open">тревог: 2</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="87-sistema-alerts.html" data-roles="admin">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Тревоги" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="payouts" data-ent="ovr:payouts" data-roles="admin fin" data-live-only>
+        <hb-cell><span class="hbct__l1">Выплаты на одобрение</span><span class="hbct__l2">заявки на выплату на проверке</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="preq.status=work">заявок: 2</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="57-dengi-payouts-approval.html" data-roles="admin fin">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Выплаты на одобрение" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="mats" data-ent="ovr:mats" data-roles="admin rm mar" data-live-only>
+        <hb-cell><span class="hbct__l1">Материалы на согласовании</span><span class="hbct__l2">ждут решения маркетинга</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="mat.stage=approval & mat.archived=0">материалов: 3</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="61-marketing-content.html" data-roles="admin rm mar">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Материалы на согласовании" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="fbk" data-ent="ovr:fbk" data-roles="admin rpo mi" data-live-only>
+        <hb-cell><span class="hbct__l1">Обращения сотрудников</span><span class="hbct__l2">новые в обратной связи</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="fbk.st=new">обращений: 3</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="88-sistema-feedback.html" data-roles="admin rpo mi">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Обращения сотрудников" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="pq" data-ent="ovr:pq" data-roles="admin rpo mpo rk rm mar mi" data-live-only>
+        <hb-cell><span class="hbct__l1">Обращения партнёров</span><span class="hbct__l2">ждут ответа</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="pq.state=wait">обращений: 2</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="30-partnery-list.html" data-roles="admin rpo mpo rk rm mar mi">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Обращения партнёров" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+      </hb-row>
+    </hb-col-table>
+    <div class="row--gap" data-live-only><button type="button" class="btn btn--s" data-live-only data-act="ovr:bitrix.read=1; ovr:notpub.read=1; ovr:apps.read=1; ovr:wait.read=1; ovr:newapps.read=1; ovr:accept.read=1; ovr:unc.read=1; ovr:alerts.read=1; ovr:payouts.read=1; ovr:mats.read=1; ovr:fbk.read=1; ovr:pq.read=1; log:page:obzor-svodka|attn|check-check|sys|Всё отмечено прочитанным|Все пункты «Требует меня сейчас»; toast:Все пункты отмечены прочитанными">Всё прочитано</button><button type="button" class="btn btn--s" data-live-only data-act="ovr:bitrix.exists=1; ovr:notpub.exists=1; ovr:apps.exists=1; ovr:wait.exists=1; ovr:newapps.exists=1; ovr:accept.exists=1; ovr:unc.exists=1; ovr:alerts.exists=1; ovr:payouts.exists=1; ovr:mats.exists=1; ovr:fbk.exists=1; ovr:pq.exists=1; log:page:obzor-svodka|attn|eye|sys|Скрытые пункты возвращены|Все пункты «Требует меня сейчас» снова на месте; toast:Скрытые пункты возвращены">Вернуть скрытые</button></div>
+  </hb-panel>
+  <hb-panel>
+    <hb-sec-head title="Пульс Bitrix" tip="Связь платформы с Bitrix24 сейчас: последнее событие, обновление сделок, очередь исходящих и сбои вебхука."></hb-sec-head>
+    <hb-kpi-grid cols="2">
+      <hb-kpi label="Событие" value="3 мин" note="последнее, назад"></hb-kpi>
+      <hb-kpi label="Сделки" value="12 мин" note="обновлены, назад"></hb-kpi>
+      <hb-kpi label="Исходящие" value="2" note="в очереди" data-cnt="bxq.state=wait"></hb-kpi>
+      <hb-kpi label="Сбои вебхука" value="0" note="за сутки"></hb-kpi>
+    </hb-kpi-grid>
+  </hb-panel>
+</div>
+
+<hb-panel data-roles="admin rpo mpo rm mar mi">
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Country Selection, Project и Request без страны. Только числа, без контактов. Строка страны открывает список заявок."></hb-sec-head>
+  <div class="ov-grid">
+    <hb-line-chart label="Заявки по дням" name="Эта неделя" values="26,31,28,35,30,33,31" name2="Прошлая неделя" values2="24,27,25,30,28,31,28" labels="06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
+    <div class="stack">
+      <h3 class="h5">Откуда заявки</h3>
+      <hb-share-bar label="Откуда заявки" total="214">
+        <hb-option value="97" tone="1">От агентов</hb-option>
+        <hb-option value="76" tone="2">Из рекламы</hb-option>
+        <hb-option value="41" tone="4">Из органики</hb-option>
+      </hb-share-bar>
+      <h3 class="h5">Страны интереса</h3>
+      <hb-bar-list label="Заявки по странам интереса">
+      <hb-option value="102" note="48%" open="who-req">ОАЭ</hb-option>
+      <hb-option value="54" note="25%" open="who-req">Таиланд</hb-option>
+      <hb-option value="38" note="18%" open="who-req">Испания</hb-option>
+      <hb-option value="20" note="9%">Другие</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
+
+<hb-panel data-roles="admin rk mk rm mar">
+  <hb-sec-head title="Здоровье платформы" tip="Поиск, сайт и качество заявок. Сравнение с прошлой неделей такой же длины."><a class="btn btn--s" href="78-sayt-web.html" data-roles="admin rk mk rm mar">Веб-аналитика</a></hb-sec-head>
+  <div class="ov-grid">
+    <hb-line-chart label="Посещения по дням" name="Эта неделя" values="1320,1410,1290,1380,1350,1400,1330" name2="Прошлая неделя" values2="1370,1420,1350,1400,1380,1410,1343" labels="06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
+    <hb-kpi-grid cols="2">
+      <hb-kpi label="Клики из поиска" value="1 842" delta="+8%" spark="240,262,251,270,268,281,270"></hb-kpi>
+      <hb-kpi label="Показы в поиске" value="61 300" delta="+3%" spark="8600,8800,8700,8750,8900,8850,8700"></hb-kpi>
+      <hb-kpi label="Средняя позиция" value="14,2" delta="-0,6" good="down" spark="14.9,14.8,14.6,14.5,14.4,14.3,14.2" tip="Чем меньше, тем выше сайт в поиске."></hb-kpi>
+      <hb-kpi label="Сессии" value="12 760" delta="+1%" spark="1790,1830,1800,1850,1820,1860,1810"></hb-kpi>
+    </hb-kpi-grid>
+  </div>
+  <hb-kpi-grid cols="3">
+    <hb-kpi label="Средний балл заявок" value="61" delta="-1" note="из 100" ring="61"></hb-kpi>
+    <hb-kpi label="Доля спама" value="6%" delta="+1 п. п." good="down" tone="warn" note="заявок за период" ring="6"></hb-kpi>
+    <hb-kpi label="Возвращаемость" value="23%" delta="+2 п. п." note="вернулись за неделю" ring="23"></hb-kpi>
+  </hb-kpi-grid>
+</hb-panel>
+
+<hb-panel data-roles="admin rpo mpo rm mar mi">
+  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="Агенты" value="38" delta="+9%" note="возвратов 12" spark="4,6,5,7,4,6,6"></hb-kpi>
+    <hb-kpi label="Локальные партнёры" value="4" delta="+1" note="возвратов 1" spark="0,1,0,1,0,1,1"></hb-kpi>
+    <hb-kpi label="Застройщики" value="2" delta="0" trend="flat" note="возвратов 0" spark="0,0,1,0,0,1,0"></hb-kpi>
+    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
+  </hb-kpi-grid>
+  <div class="ov-grid ov-grid--even">
+    <div class="stack">
+      <h3 class="h5">Страны агентов и партнёров</h3>
+      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
+        <hb-option value="21" value2="3" open="who-country">ОАЭ</hb-option>
+        <hb-option value="9" value2="1" open="who-country">Таиланд</hb-option>
+        <hb-option value="6" value2="0" open="who-country">Испания</hb-option>
+        <hb-option value="2" value2="0">Другие</hb-option>
+      </hb-bar-list>
+    </div>
+    <div class="stack">
+      <h3 class="h5">Инструменты за период</h3>
+      <hb-bar-list label="Инструменты за период" name="Пользователей">
+        <hb-option value="29" open="who-tool">Передача клиента</hb-option>
+        <hb-option value="17" open="who-tool">Подборки</hb-option>
+        <hb-option value="11" open="who-tool">Сайт агента</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
+
+<hb-panel data-roles="admin rpo mpo">
+  <hb-sec-head title="Сайты агентов" tip="Обращения клиентов с личных сайтов агентов. Страна на этот блок не действует."><a class="btn btn--s" href="42-agenty-sites.html" data-roles="admin rpo mpo">Все сайты</a></hb-sec-head>
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="Обращения" value="63" delta="+14%" spark="7,9,8,11,8,10,10"></hb-kpi>
+    <hb-kpi label="Уникальные клиенты" value="41" delta="+8%" spark="5,6,5,7,6,6,6"></hb-kpi>
+    <hb-kpi label="Нажатия мессенджеров" value="118" delta="+21%" note="WhatsApp, Telegram, Viber" spark="12,15,16,18,17,20,20"></hb-kpi>
+    <hb-kpi label="Активные сайты" value="27" note="из 52 всех" ring="52"></hb-kpi>
+  </hb-kpi-grid>
+</hb-panel>
+
+<hb-panel>
+  <hb-sec-head title="Каталог и готовность стран" tip="Состояние на сегодня, от периода не зависит."></hb-sec-head>
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="Проекты на сайте" value="1 071" note="из 1 284 в каталоге" ring="83" data-cnt="cat.pub=1 & cat.exists=1" data-cnt-note="cat.exists=1"></hb-kpi>
+    <hb-kpi label="Свежие юниты" tip="Доля юнитов, обновлённых в срок." value="87%" tone="warn" note="доля свежих" ring="87"></hb-kpi>
+    <hb-kpi label="Страны" value="9" note="с кодом ISO"></hb-kpi>
+    <hb-kpi label="Города" value="46" note="в каталоге"></hb-kpi>
+  </hb-kpi-grid>
+  <div class="ov-grid">
+    <div class="stack">
+      <h3 class="h5">Проекты по странам</h3>
+      <hb-bar-list label="Каталог: проекты по странам" name="В каталоге" name2="На сайте">
+        <hb-option value="370" value2="310">ОАЭ</hb-option>
+        <hb-option value="271" value2="228">Турция</hb-option>
+        <hb-option value="214" value2="180">Таиланд</hb-option>
+        <hb-option value="147" value2="120">Испания</hb-option>
+        <hb-option value="78" value2="60">Кипр</hb-option>
+        <hb-option value="204" value2="173">Ещё 6 стран</hb-option>
+      </hb-bar-list>
+    </div>
+    <div class="stack">
+      <h3 class="h5">Готовность стран <hb-info-tip text="Денежный контур считается по готовым коридорам, поэтому в деньгах может быть пусто. Нет поступлений за период."></hb-info-tip></h3>
+      <hb-share-bar label="Готовность стран">
+        <hb-option value="4" tone="ok" note="к деньгам">Готовые коридоры</hb-option>
+        <hb-option value="3" tone="warn" note="нет комиссии">Не готовы</hb-option>
+        <hb-option value="2" tone="muted" note="нет данных">Без данных</hb-option>
+      </hb-share-bar>
+    </div>
+  </div>
+</hb-panel>
+
+<div data-live-only>
+<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
+  <hb-day-timeline label="Журнал действий" data-events="page:obzor-svodka"></hb-day-timeline>
+</hb-panel>
+</div>
+
+<h2 class="h4" data-mock-only>Состояния макета</h2>
+<div class="stack" data-mock-only>
+  <hb-notice tone="warn" title="Bitrix молчит сутки">Событий от Bitrix24 не было больше 24 часов.<a slot="action" class="btn btn--s" href="85-sistema-integrations.html" data-roles="admin mi">Открыть</a></hb-notice>
+  <hb-notice tone="warn" title="Очередь исходящих застряла">Исходящих в очереди 40, самое старое ждёт больше часа.</hb-notice>
+  <hb-notice tone="err" title="Блок здоровья не загрузился" data-roles="admin rk mk rm mar">Остальная сводка на него не опирается.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-notice>
+  <hb-loading shape="tiles"></hb-loading>
+  <hb-empty icon="inbox" title="За период ничего нет">Плитки и графики показывают нули, строки очереди на месте.</hb-empty>
+  <hb-empty kind="error" title="Не удалось загрузить сводку" compact>Сервер не ответил.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <hb-notice tone="ok" title="Telegram подключён" data-roles="admin">Уведомления приходят в Telegram. <hb-info-tip text="Отключить можно здесь или в «Моём аккаунте». Карточка подключения с Обзора уходит."></hb-info-tip><button slot="action" type="button" class="btn btn--s" data-open="tg-off" data-roles="admin">Отключить</button></hb-notice>
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="Живые клиенты" value="нет данных" note="в базе одни тестовые записи"></hb-kpi>
+  </hb-kpi-grid>
+</div>
+
+<hb-modal id="tg-connect" title="Подключить Telegram-бота" size="s" stack>
+  <p>Отправьте код боту в Telegram. <hb-info-tip text="Код действует 10 минут."></hb-info-tip></p>
+  <hb-text-field id="tg-code" label="Код привязки" value="HB-4821-7730"></hb-text-field>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-roles="admin" data-act="need:#tg-code; obtg:main.on=1; log:page:obzor-svodka|tg|send|ai|Telegram подключён|Бот привязан по коду {#tg-code}; toast:Бот открыт, привязка по коду {#tg-code} выполнена: Telegram подключён">Открыть бота</button>
+</hb-modal>
+<hb-confirm id="tg-off" title="Отключить Telegram-бота?" tone="danger" confirm="Отключить" data-act="obtg:main.on=0; log:page:obzor-svodka|tg|bell-off|sys|Telegram отключён|Уведомления в Telegram больше не приходят; toast:Telegram отключён, уведомления в Telegram не приходят">Бот перестанет писать вам уведомления. Подключить его можно снова.</hb-confirm>
+
+<hb-drawer id="who-country" title="Кто за строкой: ОАЭ" eyebrow="Агенты и локальные партнёры" width="480">
+  <hb-col-table id="who-country-tbl" label="Люди" min-width="420px">
+    <hb-col key="n" label="Имя" primary width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="r" label="Роль" width="150px"></hb-col>
+    <hb-row key="1" data-ent="agent:usr_a1c9f2" data-act="go:37-agenty-list.html#a-card-1"><hb-cell><a class="hbct__l1" href="37-agenty-list.html" data-roles="admin rpo mpo rm mar mi">Ирина Соколова</a></hb-cell><hb-cell><span class="hbct__l1">Агент</span></hb-cell></hb-row>
+    <hb-row key="2" data-ent="puser:usr_8f21c4" data-act="go:30-partnery-list.html#p-card-1"><hb-cell><a class="hbct__l1" href="30-partnery-list.html" data-roles="admin rpo mpo rk rm mar mi">Emirates Homes LLC</a></hb-cell><hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-drawer>
+<hb-drawer id="who-tool" title="Кто за строкой: Подборки" eyebrow="Инструменты за период" width="480">
+  <hb-col-table id="who-tool-tbl" label="Люди" min-width="420px">
+    <hb-col key="n" label="Имя" primary width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="r" label="Использований" width="160px" numeric></hb-col>
+    <hb-row key="1" data-ent="agent:usr_b7e310" data-act="go:37-agenty-list.html#a-card-2"><hb-cell><a class="hbct__l1" href="37-agenty-list.html" data-roles="admin rpo mpo rm mar mi">Марат Алиев</a></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell></hb-row>
+    <hb-row key="2" data-ent="agent:usr_c04d77" data-act="go:37-agenty-list.html#a-card-3"><hb-cell><a class="hbct__l1" href="37-agenty-list.html" data-roles="admin rpo mpo rm mar mi">Ольга Ким</a></hb-cell><hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-drawer>
+<hb-drawer id="who-req" title="Кто за строкой: ОАЭ" eyebrow="Заявки по стране интереса" width="480">
+  <hb-col-table id="who-req-tbl" label="Заявки" min-width="420px">
+    <hb-col key="n" label="Заявка" primary width="minmax(140px, 1fr)"></hb-col>
+    <hb-col key="t" label="Тип" width="150px"></hb-col>
+    <hb-row key="1" data-ent="app:HB-30141" data-act="go:23-zayavki-card-cs.html#card-cs-uae"><hb-cell><span class="hbct__l1">HB-30141</span></hb-cell><hb-cell><span class="hbct__l1">Country Selection</span></hb-cell></hb-row>
+    <hb-row key="2" data-ent="prj:58301" data-act="go:23-zayavki-card-cs.html#card-prj"><hb-cell><span class="hbct__l1">Сделка 58301</span></hb-cell><hb-cell><span class="hbct__l1">Project</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-drawer>
+
+<section class="mock-notes">
+  <h2>Что на макете</h2>
+  <ul>
+    <li>Сверху период, страна, «Обновить» и время обновления; пояснение про адрес страницы и какие блоки зависят от периода и страны в «i».</li>
+    <li>Плитки-показатели с изменением к прошлой неделе и мини-графиком: «Заявки клиентов» (admin rpo mpo rk mk rm mar mi), «Новые пользователи» (admin rpo mpo rm mar mi), «Посещения сайта» (admin rk mk rm mar), «Живые клиенты» (все роли страницы). Плитка с «i» показывает, откуда число.</li>
+    <li>«Требует меня сейчас» и «Пульс Bitrix» рядом: видны всем ролям страницы (Фин. = ФИН). Строка «Не попали на сайт» только admin rk mk; кнопка «Открыть» видна, только если вкладка назначения открыта роли.</li>
+    <li>«Заявки клиентов» (admin rpo mpo rm mar mi): график по дням с прошлой неделей пунктиром, доли источников, рейтинг стран интереса; строка страны открывает шторку «Кто за строкой».</li>
+    <li>«Здоровье платформы» (admin rk mk rm mar): график посещений, клики, показы, позиция, сессии, кольца балла, спама и возвращаемости, ссылка «Веб-аналитика».</li>
+    <li>«Пользователи» (admin rpo mpo rm mar mi): плитки по типам, рейтинги стран и инструментов, строки открывают шторки «Кто за строкой».</li>
+    <li>«Сайты агентов» (admin rpo mpo): обращения, клиенты, мессенджеры, кольцо активных сайтов, ссылка «Все сайты».</li>
+    <li>«Каталог и готовность стран» (все роли): кольца «на сайте» и актуальности, проекты по странам (в каталоге и на сайте), доли готовности коридоров.</li>
+    <li>Карточка личного Telegram-бота: подключить (окно) и отключить (подтверждение, состояние «Telegram подключён»), только admin.</li>
+    <li>Состояния: предупреждения Bitrix, ошибка блока здоровья, загрузка, пусто, ошибка, «нет данных» у живых клиентов.</li>
+    <li>Счётчики заявок считают Country Selection, Project и Request без страны.</li>
+    <li>НОВЫЕ КОМПОНЕНТЫ: hb-kpi и hb-kpi-grid (плитка с изменением, мини-графиком или кольцом), hb-bar-list (рейтинг полосами), hb-share-bar (полоса долей); график по дням - hb-line-chart кита.</li>
+  </ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+</body></html>

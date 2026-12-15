@@ -1,0 +1,290 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Деньги · Выплаты · Партии - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="dengi" data-tab="payouts-batches" data-page-roles="admin fin compl">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<hb-notice data-roles="admin" icon="info" title="Партия не отправляет деньги">Утверждение на вкладке «Одобрение», администратору оно закрыто. <hb-info-tip text="Списка партий нет: откройте партию по её значениям или соберите новую."></hb-info-tip></hb-notice>
+<hb-notice data-roles="fin compl" icon="info" title="Партия не отправляет деньги">Утверждает финансовый директор или финансист на вкладке «Одобрение». <hb-info-tip text="Списка партий нет: откройте партию по её значениям или соберите новую."></hb-info-tip></hb-notice>
+
+<div class="hb-grid hb-grid--2">
+  <hb-panel title="Собрать партию" tip="Сначала созревают ожидающие начисления коридора, затем собирается партия, по одной на каждую валюту. Деньги не отправляются.">
+    <div class="stack">
+      <hb-remote-select id="bb-cor" label="Коридор" source="Коридоры выплат" placeholder="Выберите коридор" required data-roles="admin fin compl"></hb-remote-select>
+      <hb-text-field id="bb-key" label="Ключ сборки" placeholder="2026-12-A" hint="Пусто: по правилам периода." data-roles="admin fin compl"></hb-text-field>
+      <div class="row--gap">
+        <button type="button" class="btn btn--acc" data-open="batch-build-confirm" data-roles="admin fin compl" data-act="toast:Состав партии собирается по выбранному коридору"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Собрать</button>
+      </div>
+    </div>
+  </hb-panel>
+
+  <hb-panel title="Открыть партию" tip="Партию определяют четыре значения: коридор, валюта, юридический плательщик и ключ сборки.">
+    <div class="stack">
+      <hb-remote-select label="Коридор" source="Коридоры выплат" placeholder="Выберите коридор" required data-roles="admin fin compl"></hb-remote-select>
+      <hb-select label="Валюта" placeholder="Выберите валюту" data-roles="admin fin compl">
+        <hb-option value="USD" selected>USD</hb-option><hb-option value="AED">AED</hb-option><hb-option value="EUR">EUR</hb-option><hb-option value="THB">THB</hb-option>
+      </hb-select>
+      <hb-remote-select label="Плательщик" source="Юридические лица Housebook" placeholder="Выберите плательщика" data-roles="admin fin compl"></hb-remote-select>
+      <hb-text-field label="Ключ сборки" value="2026-12-A" data-roles="admin fin compl"></hb-text-field>
+      <div class="row--gap">
+        <button type="button" class="btn" data-roles="admin fin compl" data-act="toast:Партия USD · ОАЭ-коридор · 2026-12-A открыта: карточка и состав ниже"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Открыть</button>
+      </div>
+    </div>
+  </hb-panel>
+</div>
+
+<hb-panel title="Без валюты" tip="Валюта начисления не распознана: строки вынесены отдельно и в партии по валютам не участвуют." data-roles="admin fin compl">
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: 2 строки без читаемой валюты"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать CSV</span></button>
+  <hb-notice tone="warn" title="2 строки вне партий" data-roles="admin fin compl">У строк нет читаемого кода валюты.</hb-notice>
+  <hb-col-table id="batch-nocur" label="Строки без читаемой валюты" min-width="640px" data-roles="admin fin compl">
+  <hb-col key="purchase" label="Покупка" width="120px"></hb-col>
+  <hb-col key="partner" label="Участник" primary width="minmax(160px, 1.2fr)"></hb-col>
+  <hb-col key="what" label="За что" width="minmax(140px, 1fr)"></hb-col>
+  <hb-col key="sum" label="Сумма" numeric width="120px"></hb-col>
+  <hb-col key="cur" label="Валюта" width="120px"></hb-col>
+  <hb-row key="nc1" tone="warn">
+    <hb-cell><span class="hbct__l1">ПК-20418</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Ирина С.</span><span class="hbct__l2">Prime Realty</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Комиссия</span></hb-cell>
+    <hb-cell sort="1800"><span class="hbct__l1">1 800</span></hb-cell>
+    <hb-cell><hb-badge tone="warning">нет кода</hb-badge></hb-cell>
+  </hb-row>
+  <hb-row key="nc2" tone="warn">
+    <hb-cell><span class="hbct__l1">ПК-20431</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Марат А.</span><span class="hbct__l2">Alma Invest</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Бонус</span></hb-cell>
+    <hb-cell sort="450"><span class="hbct__l1">450</span></hb-cell>
+    <hb-cell><hb-badge tone="warning">нет кода</hb-badge></hb-cell>
+  </hb-row>
+</hb-col-table>
+</hb-panel>
+
+<hb-sec-head title="Партия USD · ОАЭ-коридор · 2026-12-A" data-roles="admin fin compl"></hb-sec-head>
+<hb-panel title="Карточка партии" data-roles="admin fin compl">
+  <hb-badge slot="actions" status="in-work" data-f="batch:usd-2026-12-A.status">Собрана</hb-badge>
+  <button slot="actions" type="button" class="btn btn--s btn--acc" data-live-only data-roles="admin fin compl" data-show-if="batch:usd-2026-12-A.status=approved" data-act="batch:usd-2026-12-A.status=sent; binstr:i1.status=done; binstr:i2.status=done; binstr:i1.doneAt=Сегодня; binstr:i2.doneAt=Сегодня; log:batch:usd-2026-12-A|batch|send|in|Партия отправлена|Провайдер исполнил инструкции; toast:Партия отмечена отправленной, инструкции исполнены">Отметить отправленной</button>
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="К выплате, USD" value="48 250" note="по замороженному составу" data-cnt-sum="preq.usd & preq.status=inbatch,paid"></hb-kpi>
+    <hb-kpi label="Получателей" value="14" note="из 17, вошли в партию" ring="82" data-cnt="preq.status=inbatch,paid"></hb-kpi>
+    <hb-kpi label="Отсеяно" value="3" tone="warn" note="сумма 2 900 USD"></hb-kpi>
+    <hb-kpi label="Строк реестра" value="39" note="в составе" data-cnt="preq.status=inbatch,paid"></hb-kpi>
+  </hb-kpi-grid>
+  <hb-kv two-cols>
+    <hb-fact label="Состояние"><span data-f="batch:usd-2026-12-A.status" data-f-as="label">Собрана</span></hb-fact>
+    <hb-fact label="Коридор">ОАЭ-коридор</hb-fact>
+    <hb-fact label="Валюта">USD</hb-fact>
+    <hb-fact label="Плательщик">Housebook Global FZ-LLC</hb-fact>
+    <hb-fact label="Канал выплаты">Банковский перевод Swift</hb-fact>
+    <hb-fact label="Провайдер">Платёжный провайдер А</hb-fact>
+    <hb-fact label="Собрана">11.12.2026, 10:20</hb-fact>
+    <hb-fact label="Утверждена"><span data-f="batch:usd-2026-12-A.approvedAt" data-f-as="text">ещё нет</span></hb-fact>
+    <hb-fact label="Назначение платежа" full>Комиссионное вознаграждение по договору, декабрь 2026</hb-fact>
+    <hb-fact label="Отпечаток состава" full>a91f 3c7d 0be2 58aa 77d1</hb-fact>
+  </hb-kv>
+</hb-panel>
+
+<hb-panel title="Заявки партнёров в партии" data-live-only data-roles="admin fin compl" tip="Одобренные заявки на выплату (вкладка «Одобрение») попадают в партию кнопкой «В партию». Суммы в USD по курсу снимка.">
+  <hb-col-table id="batch-requests" label="Заявки партнёров на выплату в партии" min-width="860px">
+    <hb-col key="p" label="Партнёр" primary width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="a" label="Сумма заявки" numeric width="150px"></hb-col>
+    <hb-col key="u" label="В USD" numeric width="110px"></hb-col>
+    <hb-col key="s" label="Состояние" width="140px"></hb-col>
+    <hb-col key="g" label="Действия" width="minmax(260px, 1.6fr)"></hb-col>
+    <hb-row key="r1" data-ent="preq:r1" data-show-if="preq:r1.status=approved,inbatch,paid">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Ирина С.</span><span class="hbct__l2">код 4F7A-0201</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">7 400,00 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.usd" data-f-as="text">7 400</span></hb-cell>
+      <hb-cell><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=approved" data-act="$.status=inbatch; log:$|preq|layers|in|Заявка включена в партию|Партия USD · 2026-12-A; log:batch:usd-2026-12-A|batch|layers|in|В партию добавлена заявка|{$.partner}, {$.amount}; toast:Заявка включена в партию USD: сумма партии пересчитана">В партию</button>
+        <button type="button" class="btn btn--s" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=built" data-act="$.status=approved; log:$|preq|undo|wa|Заявка убрана из партии|Вернулась к одобренным; log:batch:usd-2026-12-A|batch|undo|wa|Из партии убрана заявка|{$.partner}, {$.amount}; toast:Заявка убрана из партии">Убрать из партии</button>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=approved,sent" data-act="$.status=paid; $.payout=Сегодня; log:$|preq|check|in|Выплачена|Провайдер исполнил инструкцию; toast:Выплата проведена: заявка закрыта как «Выплачена»">Выплачена</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r2" data-ent="preq:r2" data-show-if="preq:r2.status=approved,inbatch,paid">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Марат А.</span><span class="hbct__l2">код 4F7A-0188</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">5 200,00 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.usd" data-f-as="text">5 200</span></hb-cell>
+      <hb-cell><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=approved" data-act="$.status=inbatch; log:$|preq|layers|in|Заявка включена в партию|Партия USD · 2026-12-A; log:batch:usd-2026-12-A|batch|layers|in|В партию добавлена заявка|{$.partner}, {$.amount}; toast:Заявка включена в партию USD: сумма партии пересчитана">В партию</button>
+        <button type="button" class="btn btn--s" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=built" data-act="$.status=approved; log:$|preq|undo|wa|Заявка убрана из партии|Вернулась к одобренным; log:batch:usd-2026-12-A|batch|undo|wa|Из партии убрана заявка|{$.partner}, {$.amount}; toast:Заявка убрана из партии">Убрать из партии</button>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=approved,sent" data-act="$.status=paid; $.payout=Сегодня; log:$|preq|check|in|Выплачена|Провайдер исполнил инструкцию; toast:Выплата проведена: заявка закрыта как «Выплачена»">Выплачена</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r3" data-ent="preq:r3" data-show-if="preq:r3.status=approved,inbatch,paid">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Ольга К.</span><span class="hbct__l2">код 4F7A-0175</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">148 000,00 THB</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.usd" data-f-as="text">4 100</span></hb-cell>
+      <hb-cell><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=approved" data-act="$.status=inbatch; log:$|preq|layers|in|Заявка включена в партию|Партия USD · 2026-12-A; log:batch:usd-2026-12-A|batch|layers|in|В партию добавлена заявка|{$.partner}, {$.amount}; toast:Заявка включена в партию USD: сумма партии пересчитана">В партию</button>
+        <button type="button" class="btn btn--s" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=built" data-act="$.status=approved; log:$|preq|undo|wa|Заявка убрана из партии|Вернулась к одобренным; log:batch:usd-2026-12-A|batch|undo|wa|Из партии убрана заявка|{$.partner}, {$.amount}; toast:Заявка убрана из партии">Убрать из партии</button>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=approved,sent" data-act="$.status=paid; $.payout=Сегодня; log:$|preq|check|in|Выплачена|Провайдер исполнил инструкцию; toast:Выплата проведена: заявка закрыта как «Выплачена»">Выплачена</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r4" data-ent="preq:r4" data-show-if="preq:r4.status=approved,inbatch,paid">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Денис О.</span><span class="hbct__l2">код 4F7A-0162</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">3 850,00 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.usd" data-f-as="text">3 850</span></hb-cell>
+      <hb-cell><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=approved" data-act="$.status=inbatch; log:$|preq|layers|in|Заявка включена в партию|Партия USD · 2026-12-A; log:batch:usd-2026-12-A|batch|layers|in|В партию добавлена заявка|{$.partner}, {$.amount}; toast:Заявка включена в партию USD: сумма партии пересчитана">В партию</button>
+        <button type="button" class="btn btn--s" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=built" data-act="$.status=approved; log:$|preq|undo|wa|Заявка убрана из партии|Вернулась к одобренным; log:batch:usd-2026-12-A|batch|undo|wa|Из партии убрана заявка|{$.partner}, {$.amount}; toast:Заявка убрана из партии">Убрать из партии</button>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=approved,sent" data-act="$.status=paid; $.payout=Сегодня; log:$|preq|check|in|Выплачена|Провайдер исполнил инструкцию; toast:Выплата проведена: заявка закрыта как «Выплачена»">Выплачена</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r5" data-ent="preq:r5" data-show-if="preq:r5.status=approved,inbatch,paid">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Сергей К.</span><span class="hbct__l2">код 4F7A-0149</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">1 500,00 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.usd" data-f-as="text">1 500</span></hb-cell>
+      <hb-cell><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=approved" data-act="$.status=inbatch; log:$|preq|layers|in|Заявка включена в партию|Партия USD · 2026-12-A; log:batch:usd-2026-12-A|batch|layers|in|В партию добавлена заявка|{$.partner}, {$.amount}; toast:Заявка включена в партию USD: сумма партии пересчитана">В партию</button>
+        <button type="button" class="btn btn--s" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=built" data-act="$.status=approved; log:$|preq|undo|wa|Заявка убрана из партии|Вернулась к одобренным; log:batch:usd-2026-12-A|batch|undo|wa|Из партии убрана заявка|{$.partner}, {$.amount}; toast:Заявка убрана из партии">Убрать из партии</button>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=approved,sent" data-act="$.status=paid; $.payout=Сегодня; log:$|preq|check|in|Выплачена|Провайдер исполнил инструкцию; toast:Выплата проведена: заявка закрыта как «Выплачена»">Выплачена</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r6" data-ent="preq:r6" data-show-if="preq:r6.status=approved,inbatch,paid">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Анна П.</span><span class="hbct__l2">код 4F7A-0131</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">2 100,00 EUR</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.usd" data-f-as="text">2 300</span></hb-cell>
+      <hb-cell><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=approved" data-act="$.status=inbatch; log:$|preq|layers|in|Заявка включена в партию|Партия USD · 2026-12-A; log:batch:usd-2026-12-A|batch|layers|in|В партию добавлена заявка|{$.partner}, {$.amount}; toast:Заявка включена в партию USD: сумма партии пересчитана">В партию</button>
+        <button type="button" class="btn btn--s" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=built" data-act="$.status=approved; log:$|preq|undo|wa|Заявка убрана из партии|Вернулась к одобренным; log:batch:usd-2026-12-A|batch|undo|wa|Из партии убрана заявка|{$.partner}, {$.amount}; toast:Заявка убрана из партии">Убрать из партии</button>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=approved,sent" data-act="$.status=paid; $.payout=Сегодня; log:$|preq|check|in|Выплачена|Провайдер исполнил инструкцию; toast:Выплата проведена: заявка закрыта как «Выплачена»">Выплачена</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r7" data-ent="preq:r7" data-show-if="preq:r7.status=approved,inbatch,paid">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Илья В.</span><span class="hbct__l2">код 4F7A-0117</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">900,00 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.usd" data-f-as="text">900</span></hb-cell>
+      <hb-cell><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=approved" data-act="$.status=inbatch; log:$|preq|layers|in|Заявка включена в партию|Партия USD · 2026-12-A; log:batch:usd-2026-12-A|batch|layers|in|В партию добавлена заявка|{$.partner}, {$.amount}; toast:Заявка включена в партию USD: сумма партии пересчитана">В партию</button>
+        <button type="button" class="btn btn--s" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=built" data-act="$.status=approved; log:$|preq|undo|wa|Заявка убрана из партии|Вернулась к одобренным; log:batch:usd-2026-12-A|batch|undo|wa|Из партии убрана заявка|{$.partner}, {$.amount}; toast:Заявка убрана из партии">Убрать из партии</button>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=approved,sent" data-act="$.status=paid; $.payout=Сегодня; log:$|preq|check|in|Выплачена|Провайдер исполнил инструкцию; toast:Выплата проведена: заявка закрыта как «Выплачена»">Выплачена</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r8" data-ent="preq:r8" data-show-if="preq:r8.status=approved,inbatch,paid">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Партнёр без имени</span><span class="hbct__l2">код 4F7A-0098</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">600,00 AED</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.usd" data-f-as="text">163</span></hb-cell>
+      <hb-cell><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=approved" data-act="$.status=inbatch; log:$|preq|layers|in|Заявка включена в партию|Партия USD · 2026-12-A; log:batch:usd-2026-12-A|batch|layers|in|В партию добавлена заявка|{$.partner}, {$.amount}; toast:Заявка включена в партию USD: сумма партии пересчитана">В партию</button>
+        <button type="button" class="btn btn--s" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=built" data-act="$.status=approved; log:$|preq|undo|wa|Заявка убрана из партии|Вернулась к одобренным; log:batch:usd-2026-12-A|batch|undo|wa|Из партии убрана заявка|{$.partner}, {$.amount}; toast:Заявка убрана из партии">Убрать из партии</button>
+        <button type="button" class="btn btn--s btn--acc" data-roles="admin fin compl" data-show-if="$.status=inbatch; batch:usd-2026-12-A.status=approved,sent" data-act="$.status=paid; $.payout=Сегодня; log:$|preq|check|in|Выплачена|Провайдер исполнил инструкцию; toast:Выплата проведена: заявка закрыта как «Выплачена»">Выплачена</button>
+      </hb-cell>
+    </hb-row>
+  </hb-col-table>
+  <hb-notice tone="neutral" icon="info" title="Здесь пока пусто" data-show-if="preq:r1.status!=approved,inbatch,paid; preq:r2.status!=approved,inbatch,paid; preq:r3.status!=approved,inbatch,paid; preq:r4.status!=approved,inbatch,paid; preq:r5.status!=approved,inbatch,paid; preq:r6.status!=approved,inbatch,paid; preq:r7.status!=approved,inbatch,paid; preq:r8.status!=approved,inbatch,paid">Заявок, одобренных к выплате, нет. Одобрите заявку на вкладке «Одобрение».</hb-notice>
+</hb-panel>
+
+<div data-live-only data-ent="batch:aed-2026-12-A" data-roles="admin fin compl">
+<hb-panel title="Партия AED · ОАЭ-коридор · 2026-12-A">
+  <hb-badge slot="actions" status="in-work" data-f="$.status">Собрана</hb-badge>
+  <hb-kv two-cols>
+    <hb-fact label="Состояние"><span data-f="$.status" data-f-as="label">Собрана</span></hb-fact>
+    <hb-fact label="Валюта">AED</hb-fact>
+    <hb-fact label="Получателей">5</hb-fact>
+    <hb-fact label="К выплате">31 000 AED</hb-fact>
+  </hb-kv>
+  <p class="note">Утверждение на вкладке «Одобрение»: там же эта партия.</p>
+</hb-panel>
+</div>
+
+<hb-panel title="Состав партии" data-roles="admin fin compl">
+  <hb-col-table id="batch-members" label="Состав партии" sortable min-width="760px" data-cnt-foot="preq.status=inbatch,paid">
+    <hb-col key="partner" label="Участник" primary width="minmax(180px, 1.4fr)"></hb-col>
+    <hb-col key="sum" label="Сумма, USD" numeric width="140px"></hb-col>
+    <hb-col key="rows" label="Строк реестра" numeric width="140px"></hb-col>
+    <hb-col key="ver" label="Версия реквизитов" width="150px"></hb-col>
+    <hb-row key="m1"><hb-cell><span class="hbct__l1">Ирина С.</span><span class="hbct__l2">Prime Realty</span></hb-cell><hb-cell sort="7400"><span class="hbct__l1">7 400</span></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell><hb-cell><span class="hbct__l1">v3</span></hb-cell></hb-row>
+    <hb-row key="m2"><hb-cell><span class="hbct__l1">Марат А.</span><span class="hbct__l2">Alma Invest</span></hb-cell><hb-cell sort="5200"><span class="hbct__l1">5 200</span></hb-cell><hb-cell sort="4"><span class="hbct__l1">4</span></hb-cell><hb-cell><span class="hbct__l1">v1</span></hb-cell></hb-row>
+    <hb-row key="m3"><hb-cell><span class="hbct__l1">Ольга К.</span><span class="hbct__l2">Sun Estate</span></hb-cell><hb-cell sort="3850"><span class="hbct__l1">3 850</span></hb-cell><hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell><hb-cell><span class="hbct__l1">v2</span></hb-cell></hb-row>
+    <hb-row key="m4"><hb-cell><span class="hbct__l1">Денис О.</span><span class="hbct__l2">Orlov Group</span></hb-cell><hb-cell sort="2600"><span class="hbct__l1">2 600</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell><span class="hbct__l1">v1</span></hb-cell></hb-row>
+  </hb-col-table>
+  <hb-list-foot cursor text="Показано 4 из 14" page="1" has-next page-size="50"></hb-list-foot>
+</hb-panel>
+
+<hb-panel title="Отсев" tip="Кто не получит выплату: участники, чьи начисления не вошли в партию, и причина." data-roles="admin fin compl">
+  <hb-col-table id="batch-dropped" label="Отсев" min-width="900px">
+    <hb-col key="partner" label="Участник" primary width="minmax(160px, 1.2fr)"></hb-col>
+    <hb-col key="sum" label="Сумма" numeric width="140px"></hb-col>
+    <hb-col key="why" label="Почему" width="minmax(220px, 1.6fr)"></hb-col>
+    <hb-col key="until" label="Ждём до" width="150px"></hb-col>
+    <hb-row key="d1" tone="warn"><hb-cell><span class="hbct__l1">Сергей К.</span><span class="hbct__l2">Kim Realty</span></hb-cell><hb-cell sort="1500"><span class="hbct__l1">1 500</span></hb-cell><hb-cell><span class="hbct__l1">Личность не подтверждена</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+    <hb-row key="d2" tone="warn"><hb-cell><span class="hbct__l1">Анна П.</span><span class="hbct__l2">Petrova Estate</span></hb-cell><hb-cell sort="900"><span class="hbct__l1">900</span></hb-cell><hb-cell><span class="hbct__l1">Нет реквизитов получателя</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+    <hb-row key="d3"><hb-cell><span class="hbct__l1">Илья В.</span><span class="hbct__l2">Volkov Group</span></hb-cell><hb-cell sort="500"><span class="hbct__l1">500</span></hb-cell><hb-cell><span class="hbct__l1">Окно ожидания не истекло</span></hb-cell><hb-cell sort="2026-12-20"><span class="hbct__l1">20.12.2026</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<hb-panel title="Инструкции провайдеру" tip="Только чтение. Инструкции уходят платёжному провайдеру после утверждения партии." data-roles="admin fin compl">
+  <hb-col-table id="batch-instr" label="Инструкции провайдеру" min-width="860px">
+    <hb-col key="partner" label="Участник" primary width="minmax(160px, 1.2fr)"></hb-col>
+    <hb-col key="sum" label="Сумма, USD" numeric width="130px"></hb-col>
+    <hb-col key="state" label="Состояние" width="150px"></hb-col>
+    <hb-col key="tries" label="Попыток" numeric width="150px"></hb-col>
+    <hb-col key="done" label="Исполнено" width="150px"></hb-col>
+    <hb-row key="i1" data-ent="binstr:i1"><hb-cell><span class="hbct__l1">Ирина С.</span></hb-cell><hb-cell sort="7400"><span class="hbct__l1">7 400</span></hb-cell><hb-cell><hb-badge tone="neutral" data-f="$.status">Ждёт утверждения</hb-badge></hb-cell><hb-cell sort="0"><span class="hbct__l1" data-f="$.tries" data-f-as="text">0</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.doneAt" data-f-as="text">-</span></hb-cell></hb-row>
+    <hb-row key="i2" data-ent="binstr:i2"><hb-cell><span class="hbct__l1">Марат А.</span></hb-cell><hb-cell sort="5200"><span class="hbct__l1">5 200</span></hb-cell><hb-cell><hb-badge tone="neutral" data-f="$.status">Ждёт утверждения</hb-badge></hb-cell><hb-cell sort="0"><span class="hbct__l1" data-f="$.tries" data-f-as="text">0</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.doneAt" data-f-as="text">-</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<hb-panel title="Не вошли" tip="Строки, не вошедшие в партию, и дата пересмотра." data-roles="admin fin compl">
+  <hb-col-table id="batch-excluded" label="Строки, не вошедшие в партию" min-width="1040px">
+    <hb-col key="purchase" label="Покупка" width="110px"></hb-col>
+    <hb-col key="partner" label="Участник" primary width="minmax(150px, 1fr)"></hb-col>
+    <hb-col key="what" label="За что" width="minmax(150px, 1fr)"></hb-col>
+    <hb-col key="sum" label="Сумма" numeric width="110px"></hb-col>
+    <hb-col key="cur" label="Валюта" width="90px"></hb-col>
+    <hb-col key="why" label="Причина" width="minmax(200px, 1.4fr)"></hb-col>
+    <hb-col key="review" label="Пересмотр" width="140px"></hb-col>
+    <hb-row key="e1"><hb-cell><span class="hbct__l1">ПК-20377</span></hb-cell><hb-cell><span class="hbct__l1">Сергей К.</span></hb-cell><hb-cell><span class="hbct__l1">Комиссия</span></hb-cell><hb-cell sort="1500"><span class="hbct__l1">1 500</span></hb-cell><hb-cell><span class="hbct__l1">USD</span></hb-cell><hb-cell><span class="hbct__l1">Личность не подтверждена</span></hb-cell><hb-cell sort="2026-12-18"><span class="hbct__l1">18.12.2026</span></hb-cell></hb-row>
+    <hb-row key="e2"><hb-cell><span class="hbct__l1">ПК-20390</span></hb-cell><hb-cell><span class="hbct__l1">Илья В.</span></hb-cell><hb-cell><span class="hbct__l1">Комиссия</span></hb-cell><hb-cell sort="500"><span class="hbct__l1">500</span></hb-cell><hb-cell><span class="hbct__l1">USD</span></hb-cell><hb-cell><span class="hbct__l1">Окно ожидания не истекло</span></hb-cell><hb-cell sort="2026-12-20"><span class="hbct__l1">20.12.2026</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<hb-modal id="batch-built" title="Партии собраны" size="m">
+  <hb-notice tone="ok" title="Собрано 2 партии">Деньги не отправлены, утверждение на вкладке «Одобрение».</hb-notice>
+  <hb-col-table id="batch-built-tbl" label="Собранные партии" min-width="520px">
+    <hb-col key="cur" label="Валюта" width="100px"></hb-col>
+    <hb-col key="n" label="Получателей" numeric width="130px"></hb-col>
+    <hb-col key="sum" label="Сумма к выплате" numeric width="160px"></hb-col>
+    <hb-row key="b1"><hb-cell><span class="hbct__l1">USD</span></hb-cell><hb-cell sort="14"><span class="hbct__l1">14</span></hb-cell><hb-cell sort="48250"><span class="hbct__l1">48 250</span></hb-cell></hb-row>
+    <hb-row key="b2"><hb-cell><span class="hbct__l1">AED</span></hb-cell><hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell><hb-cell sort="31000"><span class="hbct__l1">31 000</span></hb-cell></hb-row>
+  </hb-col-table>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close>Открыть USD</button>
+</hb-modal>
+<hb-confirm id="batch-build-confirm" title="Собрать партию?" tone="neutral" confirm="Собрать" data-act="batch:aed-2026-12-A.exists=1; batch:aed-2026-12-A.status=built; log:batch:aed-2026-12-A|batch|layers|in|Партия AED собрана|5 получателей, 31 000 AED. Утверждение на вкладке «Одобрение»; log:batch:usd-2026-12-A|batch|layers|in|Собраны партии по валютам|USD 14 получателей на 48 250 и AED 5 получателей на 31 000; open:batch-built">Соберётся по партии на каждую валюту, деньги не отправляются. <hb-info-tip text="Сначала созреют ожидающие начисления коридора, затем соберутся партии."></hb-info-tip></hb-confirm>
+
+<hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
+<div data-mock-only class="hb-grid hb-grid--2">
+  <hb-empty icon="layers" title="Партия не открыта">Соберите партию или откройте существующую.</hb-empty>
+  <hb-empty kind="filtered" icon="search-x" title="Партия не найдена">По этим значениям партии нет. Проверьте ключ сборки.</hb-empty>
+  <hb-empty kind="error" title="Не удалось собрать партию" compact>Сервер отказал. Данные не изменены.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа">Партии видят администратор, финансист и комплаенс.</hb-empty>
+</div>
+<hb-loading data-mock-only shape="detail"></hb-loading>
+<button data-mock-only type="button" class="btn" data-open="batch-built" data-roles="admin fin compl" data-mock-only>Окно результата</button>
+
+<section class="mock-notes">
+  <h2>Что на макете</h2>
+  <ul>
+    <li>Вид (проход 13.12.2026): сводка карточки партии стала плитками (у «Получателей» кольцо 14 из 17); «Собрать» и «Открыть» партию рядом (класс grid заменён на hb-grid, раньше панели стояли в одну колонку); «Без валюты» собрано в панель, «Скачать CSV» в её шапке; плашка «Списка партий нет» ушла в «i» верхней плашки.</li>
+  <li>Права «Открыть партию», смотреть состав, отсев, инструкции провайдеру: панель «Открыть партию», карточка партии, таблицы состава, отсева, инструкций (admin, fin, compl; утверждающему и остальным страница закрыта).</li>
+    <li>Права «Собрать» партию: панель «Собрать партию» с коридором, ключом сборки и кнопкой «Собрать» с подтверждением и окном результата (деньги не отправляет, сказано в плашке и подтверждении).</li>
+    <li>Справочник: списка партий нет, сказано плашкой; карточка партии с 12 полями (состояние, коридор, валюта, плательщик, канал, провайдер, сумма, получателей, собрана, утверждена «ещё нет», назначение, отпечаток); таблицы состава, отсева, инструкций (только чтение), строк не вошедших в партию.</li>
+    <li>Строки без читаемой валюты вынесены отдельным блоком первым, с кнопкой «Скачать CSV».</li>
+    <li>Плашки про утверждение: для администратора «утверждение закрыто», для fin и compl «утверждает на вкладке Одобрение»; Утв. страницу не видит.</li>
+    <li>Состояния: пусто, не найдена, ошибка, нет доступа, загрузка. Пунктов BIT-145 нет.</li>
+    <li>НУЖЕН КОМПОНЕНТ: нет, всё из библиотеки (удобно было бы поле «Валюта» с поиском, но hb-select хватает).</li>
+  </ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 2/2, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего; нужны компоненты: нет; не исправить: нет -->
+</body></html>

@@ -1,0 +1,148 @@
+/* Экран агента: «Библиотека» (/partner/academy, AgentLibrary) по доске obuchenie.json (состояния obuchenie-poisk,
+   obuchenie-urok). Правила блоков .ob-* перенесены из kit-novoe.css макета (ob-chips, ob-chip, ob-start, ob-grid,
+   ob-card, ob-st, ob-ring, ob-prog, ob-files, ob-body, ob-tools, ob-info, ob-meta, ob-player, ob-foot, их
+   адаптив и «Поправки проверки вёрстки» / «Сетки карточек»), размеры и брейкпоинты как в макете, цвета на токенах
+   кита. Высоты строк макета (--hb-lh-row 24, --hb-lh-small 20, --hb-lh-cap 18) в ките токенами не заведены - стоят
+   числом. Не перенесены: ob-bar и ob-track (полоса «просмотрено N%» и дорожка выдуманного плеера: частичного
+   прогресса нет, у ролика плеер браузера), ob-strip, ob-hint, ob-steps, ob-news, ob-help (в разметке доски их нет).
+   Общие для многих экранов окна - в ките. */
+
+/* Чипы вида: ряд с переносом, без отрицательных полей (итог «Поправок» макета поверх адаптива с прокруткой). */
+:where(.hb) .ob-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+:where(.hb) .ob-chips .pill { flex: none; }
+:where(.hb) .ob-chips .pill b { font-weight: 600; }
+
+/* Метки на превью плитки: «Урок N» слева сверху, длительность справа снизу. */
+:where(.hb) .ob-chip { position: absolute; padding: 4px 8px; border-radius: var(--hb-r-s); background: var(--hb-paper); font-size: var(--hb-fs-cap); line-height: 18px; font-weight: 600; color: var(--hb-ink); }
+:where(.hb) .ob-chip--l { left: 12px; top: 12px; }
+:where(.hb) .ob-chip--r { right: 12px; bottom: 12px; }
+@media (max-width: 599px) { :where(.hb) .ob-chip--l { display: none; } }
+
+/* Курс «Начните с этого» и сетка «Все материалы». */
+:where(.hb) .ob-start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 1099px) { :where(.hb) .ob-start { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { :where(.hb) .ob-start { grid-template-columns: minmax(0, 1fr); } }
+:where(.hb) .ob-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 1099px) { :where(.hb) .ob-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { :where(.hb) .ob-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+:where(.hb) :is(.ob-start, .ob-grid) > li { display: flex; }
+:where(.hb) :is(.ob-start, .ob-grid) > li > :is(.ob-st, .ob-card) { flex: 1 1 auto; align-content: start; }
+
+/* Плитка материала: превью 16:9 с кругом, тело с названием, темой и отметкой. На телефоне превью слева 128. */
+:where(.hb) .ob-card { display: grid; align-content: start; width: 100%; box-sizing: border-box; padding: 0; overflow: hidden; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); color: var(--hb-ink); font: inherit; text-align: left; cursor: pointer; }
+@media (hover: hover) { :where(.hb) .ob-card:hover { border-color: var(--hb-control); } }
+:where(.hb) .ob-card__p { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--hb-sunken); }
+:where(.hb) .ob-card__p--doc { background: var(--hb-tint); }
+/* Постер с подписью в кадре: круг play уходит в левый нижний угол, центр и верх кадра свободны. */
+:where(.hb) .ob-card__p--poster .ob-ring { place-self: end start; margin: 12px; }
+:where(.hb) .ob-card__b { display: grid; gap: 8px; justify-items: start; padding: 16px; }
+:where(.hb) .ob-card__b b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: var(--hb-fs-text); line-height: 24px; font-weight: 600; }
+:where(.hb) .ob-card__b > span { display: block; white-space: normal; }
+:where(.hb) .ob-card__b > span:not(.badge) { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+@media (max-width: 599px) {
+  :where(.hb) .ob-card { grid-template-columns: 128px minmax(0, 1fr); }
+  :where(.hb) .ob-card__p { aspect-ratio: auto; min-height: 112px; height: 100%; }
+  :where(.hb) .ob-card__b { padding: 12px 16px; align-content: center; }
+}
+
+/* Урок курса: номер в круге, следующий урок выделен рамкой акцента и подложкой. */
+:where(.hb) .ob-st { display: grid; align-content: start; gap: 8px; width: 100%; box-sizing: border-box; padding: 16px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); color: var(--hb-ink); font: inherit; text-align: left; cursor: pointer; }
+@media (hover: hover) { :where(.hb) .ob-st:hover { border-color: var(--hb-control); } }
+:where(.hb) .ob-st.is-next { border: 2px solid var(--hb-accent); padding: 16px; background: var(--hb-tint); }
+:where(.hb) .ob-st__n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--hb-sunken); font-family: var(--font-display); font-size: var(--hb-fs-small); font-weight: 600; color: var(--hb-ink); }
+:where(.hb) .ob-st.is-next .ob-st__n { background: var(--hb-accent); color: var(--hb-on-accent); }
+:where(.hb) .ob-st b { font-size: var(--hb-fs-text); line-height: 24px; font-weight: 600; }
+:where(.hb) .ob-st > span:not(.badge) { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .ob-st .badge { justify-self: start; }
+:where(.hb) :is(.ob-st, .ob-card__b) .badge { display: inline-flex; align-items: center; gap: 8px; line-height: 1; }
+:where(.hb) :is(.ob-st, .ob-card__b) .badge .ic { width: 16px; height: 16px; flex: none; }
+:where(.hb) :is(.ob-st, .ob-card__b) .badge--w { padding: 4px 12px 4px 8px; border-radius: var(--hb-r-pill); font-size: var(--hb-fs-cap); }
+:where(.hb) :is(.ob-st, .ob-card__b) .badge--w.badge--muted { color: var(--hb-ink-2); }
+
+/* Круг со значком на превью и в окне. */
+:where(.hb) .ob-ring { display: grid; place-items: center; width: 48px; height: 48px; box-sizing: border-box; border: 2px solid var(--hb-accent); border-radius: 50%; background: var(--hb-paper); color: var(--hb-accent-text); }
+:where(.hb) .ob-ring .ic { width: 20px; height: 20px; }
+@media (max-width: 599px) { :where(.hb) .ob-ring { width: 40px; height: 40px; } }
+
+/* «Пройдено N из M уроков курса» и тонкая полоса. */
+:where(.hb) .ob-prog { display: grid; gap: 8px; }
+:where(.hb) .ob-prog__t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; }
+:where(.hb) .ob-prog__t b { font-size: var(--hb-fs-text); font-weight: 600; }
+:where(.hb) .ob-prog__t span { font-size: var(--hb-fs-small); color: var(--hb-ink-2); }
+:where(.hb) .ob-prog .progress { height: 4px; }
+
+/* Список в окне: разделы стандартов со ссылкой «Читать». */
+:where(.hb) .ob-files { display: grid; margin: 0; padding: 0; list-style: none; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); overflow: hidden; }
+:where(.hb) .ob-files > li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 16px; }
+:where(.hb) .ob-files > li + li { border-top: 1px solid var(--hb-line); }
+:where(.hb) .ob-files .ic { width: 20px; height: 20px; color: var(--hb-accent-text); }
+:where(.hb) .ob-files b { display: block; font-size: var(--hb-fs-text); line-height: 24px; font-weight: 600; }
+
+/* Строка поиска и темы, «Найдено: N». */
+:where(.hb) .ob-body { position: relative; }
+:where(.hb) .ob-tools { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; align-items: start; }
+/* Библиотека: поиск, тема и порядок. */
+:where(.hb) .ob-tools--3 { grid-template-columns: minmax(0, 1fr) 240px 240px; }
+@media (max-width: 899px) { :where(.hb) .ob-tools, :where(.hb) .ob-tools--3 { grid-template-columns: minmax(0, 1fr); } }
+:where(.hb) .ob-info { margin: 0; font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+
+/* Окно материала: мета, плеер нашего ролика или обложка гида, подвал с отметкой и главным действием. */
+:where(.hb) .ob-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; }
+:where(.hb) .ob-meta span { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .ob-player { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: var(--hb-r-m); background: var(--hb-sunken); overflow: hidden; }
+:where(.hb) .ob-player--doc { background: var(--hb-tint); }
+:where(.hb) .ob-player .ob-ring { width: 64px; height: 64px; }
+:where(.hb) .ob-player .ob-ring .ic { width: 28px; height: 28px; }
+:where(.hb) .ob-player__v { display: block; width: 100%; height: 100%; object-fit: contain; }
+:where(.hb) .ob-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+:where(.hb) .modal .ob-foot { position: sticky; bottom: 0; z-index: 2; background: var(--hb-paper); padding-block: 12px; }
+/* Текст урока: обычные маркеры списка вместо фирменной «крыши» кита (на длинных пунктах она читалась странными глифами, итоговый проход 16.11). */
+:where(.hb) .ob-meta ~ .hb-prose ul:where(:not(.list)) { display: block; padding-left: 20px; list-style: disc; }
+:where(.hb) .ob-meta ~ .hb-prose ol:where(:not(.list)) { display: block; padding-left: 20px; list-style: decimal; }
+:where(.hb) .ob-meta ~ .hb-prose ul:where(:not(.list)) li { padding-left: 0; text-indent: 0; }
+:where(.hb) .ob-meta ~ .hb-prose ul:where(:not(.list)) li::before { content: none; }
+:where(.hb) .ob-meta ~ .hb-prose :is(ul, ol) li + li { margin-top: 8px; }
+:where(.hb) .ob-foot__main { display: grid; gap: 4px; justify-items: end; }
+:where(.hb) .ob-foot__main p { margin: 0; font-size: var(--hb-fs-cap); line-height: 18px; color: var(--hb-ink-2); }
+@media (max-width: 599px) {
+  :where(.hb) .ob-foot { flex-direction: column-reverse; align-items: stretch; }
+  :where(.hb) .ob-foot .btn { width: 100%; justify-content: center; }
+  :where(.hb) .ob-foot__main { justify-items: stretch; }
+}
+
+
+/* Окно-ролик на весь экран «Как работать в кабинете» (макет а) от 19.11.2026, `CabinetIntroDialog`): тёмная рамка, кадр 16:9, одна кнопка «Смотреть», крестик в углу. Собрано из `ob-ring` и кнопок кита; новых цветов нет (зелёно-серая рамка макета - тот же тон, что у плеера «Контента»). */
+:where(.hb) dialog.introfull { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0b1512; color: #fff; }
+:where(.hb) dialog.introfull[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+:where(.hb) dialog.introfull::backdrop { background: rgba(18, 21, 23, .72); }
+:where(.hb) .introfull__top { display: flex; align-items: center; gap: 12px; padding: 16px 24px; }
+:where(.hb) .introfull__top b { font: 600 16px/24px var(--font-display); color: #fff; }
+:where(.hb) .introfull__top span { color: #cfe3d6; font-size: var(--hb-fs-small); }
+:where(.hb) .introfull__top .x { margin-inline-start: auto; background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .28); }
+@media (hover: hover) { :where(.hb) .introfull__top .x:hover { background: rgba(255, 255, 255, .2); } }
+:where(.hb) .introfull__stage { position: relative; display: grid; place-items: center; min-height: 0; padding: 0 24px; }
+:where(.hb) .introfull__frame { position: relative; width: min(100%, calc((100vh - 168px) * 16 / 9)); max-height: 100%; } /* рамка кадра: на компьютере кнопка лежит поверх постера, на телефоне идёт под кадром */
+:where(.hb) .introfull__v { aspect-ratio: 16 / 9; width: 100%; border-radius: var(--hb-r-l); overflow: hidden; background: #000; }
+:where(.hb) .introfull__video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+:where(.hb) .btn.introfull__play { position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); font-size: 20px; line-height: 28px; box-shadow: var(--hb-e3); } /* кнопка кита .btn--acc.btn--l.btn--pill; активное нажатие не сдвигает центр */
+:where(.hb) .btn.introfull__play:active { transform: translateX(-50%); }
+:where(.hb) .introfull__foot { margin: 0; padding: 16px 24px calc(16px + var(--hb-safe-bottom, env(safe-area-inset-bottom))); color: #cfe3d6; font-size: var(--hb-fs-small); }
+@media (max-width: 767px) {
+  :where(.hb) .introfull__top { padding: 12px 16px; }
+  :where(.hb) dialog.introfull[open] { grid-template-rows: auto auto auto; align-content: start; } /* кадр у верха, кнопка и пояснение сразу под ним, без пустоты */
+  :where(.hb) .introfull__stage { display: block; padding: 0; }
+  :where(.hb) .introfull__frame { display: flex; flex-direction: column; align-items: center; width: 100%; max-height: none; }
+  :where(.hb) .introfull__v { border-radius: 0; } /* кадр во всю ширину экрана, постер не обрезается (object-fit: contain) */
+  :where(.hb) .btn.introfull__play { position: static; transform: none; margin-top: 20px; min-height: 44px; padding: 0 16px; font-size: 16px; line-height: 24px; box-shadow: none; } /* под кадром, не поверх постера; touch-цель 44 */
+  :where(.hb) .btn.introfull__play:active { transform: translateY(1px); } /* в потоке: нажатие как у кнопок кита, без сдвига центра с компьютера */
+  :where(.hb) .btn.introfull__play .ic { width: 18px; height: 18px; }
+  :where(.hb) .introfull__foot { padding: 16px 16px 20px; text-align: center; }
+}
+
+/* Приложение агента (аудит 29.11.2026): «Прочитано» и «Следующий урок» одной строкой, а не столбиком (подписи «Дальше: ...» под кнопкой больше нет). */
+:where(.hb) .kab--app .ob-foot { flex-direction: row; flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
+:where(.hb) .kab--app .ob-foot > .btn { flex: none; width: auto; }
+:where(.hb) .kab--app .ob-foot__main { flex: 1 1 0; min-width: 0; width: auto; grid-template-columns: minmax(0, 1fr); }
+:where(.hb) .kab--app .ob-foot__main > .btn { width: 100%; min-width: 0; padding-inline: 12px; white-space: normal; }
+:where(.hb) .kab--app .ob-foot__main:empty { display: none; } /* без адреса «Дальше» блок пуст: «Прочитано» не делит строку с пустотой */
+:where(.hb) .kab--app .ob-foot:not(:has(> .ob-foot__main:not(:empty))) > .btn { flex: 1 1 auto; width: 100%; justify-content: center; } /* без «Дальше» одинокая «Прочитано» во всю ширину ряда, по центру */

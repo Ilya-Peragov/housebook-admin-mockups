@@ -1,0 +1,42 @@
+/* Профиль и документы кабинета агента (пакет P9). Только токены --hb-*, всё под корнем .hb.
+   Макет: design-canvas profil.dc.html, dokumenty.dc.html. Файл принадлежит одному пакету. */
+
+/* Ряд «аватар, имя, кнопка загрузки». Аватар - HbAvatar кита (size l, 64). */
+:where(.hb) .agp-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+:where(.hb) .agp-row > b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+:where(.hb) .agp-row .btn { white-space: nowrap; }
+
+/* Подпись «Новое» рядом с названием поля или входа. */
+:where(.hb) .agp-new { display: inline-block; margin-inline-start: 8px; padding: 1px 8px; border-radius: var(--hb-r-pill); background: var(--hb-tint); color: var(--hb-accent-text); font: 500 12px/18px var(--font-ui, inherit); vertical-align: middle; }
+
+/* Ряды «Почта и входы»: тело строки с раскрытой формой смены почты не прилипает к краям. */
+:where(.hb) .agp-erow { display: grid; gap: 8px; }
+:where(.hb) .agp-erow .lrow__m { align-content: center; } /* Д18: кнопка действия строки не растягивается по высоте строки (на 1024 была 42 вместо 32/40) */
+:where(.hb) .agp-erow > :not(.lrow) { margin-inline: 16px; }
+:where(.hb) .agp-erow > :last-child:not(.lrow) { margin-bottom: 12px; }
+:where(.hb) .agp-rows .lrow__b > span, :where(.hb) .agp-rows .lrow__b > p { color: var(--hb-ink-2); }
+:where(.hb) .agp-rows .lrow__b, :where(.hb) .agp-rows .lrow__b > * { overflow-wrap: anywhere; }
+/* «На этом телефоне»: переключатель строки 40x24, область касания 44x44 (свод правил ТА-03 и РМ-05, запрос М18; прежде 40x40,
+   I4 приёмки 02.12.2026). Касание расширяют поля самой кнопки: 44 на 44 с полем 2 по бокам, дорожка (::before) по центру,
+   ползунок (::after) сдвинут на то же поле. Поле -2 со всех сторон возвращает строке прежнее место: вид и раскладка не меняются. */
+:where(.hb) .agp-rows button.switch { min-width: 44px; min-height: 44px; padding-inline: 4px; margin: -4px; }
+:where(.hb) .agp-rows button.switch::after { left: 5px; }
+
+/* Оглавление регламента: плашки переносятся, не прокручиваются. */
+:where(.hb) .agp-standards .chips { display: flex; flex-wrap: wrap; gap: 8px; overflow: visible; }
+:where(.hb) .agp-standards .chips .pill { white-space: normal; text-align: start; }
+
+/* Вкладки профиля переносятся на узких экранах. */
+:where(.hb) .agp-tabs .tabs__list { flex-wrap: wrap; overflow: visible; }
+:where(.hb) .agp-tabs .tabs__list button { white-space: nowrap; }
+
+/* Аватар профиля - метка файла целиком; значок камеры бейджем на краю круга. */
+:where(.hb) .agp-photo { position: relative; display: inline-flex; flex: none; cursor: pointer; border-radius: var(--hb-r-pill); }
+:where(.hb) .agp-photo__badge { position: absolute; inset-inline-end: 0; inset-block-end: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--hb-r-pill); background: var(--hb-accent); color: var(--hb-on-accent); border: 2px solid var(--hb-paper); transition: background var(--hb-dur-1); }
+:where(.hb) .agp-photo__badge .ico, :where(.hb) .agp-photo__badge svg { width: 14px; height: 14px; }
+:where(.hb) .agp-photo:hover .agp-photo__badge { background: var(--hb-accent-hover); }
+:where(.hb) .agp-photo:focus-within { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
+
+/* Кнопка-метка файла: фокус клавиатуры виден. */
+:where(.hb) .agp-row label.btn:focus-within { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
+

@@ -1,0 +1,36 @@
+/* Публичная подборка клиента (/collection/[token]) и страница объекта внутри неё: правки вида (18.11.2026).
+   Только токены --hb-*; корня .kab--agent здесь нет, правила действуют на клиентских страницах и не трогают кабинет агента. */
+
+/* Подсказка предпросмотра и «вопрос отправлен»: отступ от поля как у подсказок кита (форма в сетку, зазор 8). */
+:where(.hb) .pt-cl__f { display: grid; gap: 8px; }
+:where(.hb) .pt-cl__hint, :where(.hb) .pt-cl__ok { margin: 0; }
+
+/* Галерея: миниатюры в ряд. Тонкая полоса вместо системной толстой, прокрутка без смены режима и без передачи жеста странице. */
+:where(.hb) .gallery__thumbs { scrollbar-width: thin; scrollbar-color: var(--hb-control) transparent; overscroll-behavior-x: contain; scroll-behavior: auto; padding-bottom: 8px; }
+:where(.hb) .gallery__thumbs::-webkit-scrollbar { height: 6px; }
+:where(.hb) .gallery__thumbs::-webkit-scrollbar-track { background: transparent; }
+:where(.hb) .gallery__thumbs::-webkit-scrollbar-thumb { border-radius: var(--hb-r-pill); background: var(--hb-control); }
+
+/* Строка меты: значок и текст по центру одной строки. */
+:where(.hb) .pp-meta { line-height: 20px; }
+:where(.hb) .pp-meta > span { display: inline-flex; align-items: center; gap: 8px; }
+:where(.hb) .pp-meta .ic { flex: none; }
+
+/* Факты (тип, завершение, статус): ячейки растянуты по ширине колонки, пустых нет; подпись мелкая серая, значение крупнее и жирное. */
+:where(.hb) .facts.pp-facts { display: flex; flex-wrap: wrap; gap: 0; }
+:where(.hb) .facts.pp-facts > div { flex: 1 1 140px; min-width: 0; }
+/* Телефон: плитки одна под другой во всю ширину колонки, как строки списка. Ряд из двух и одинокая растянутая плитка третьей строкой (2+1) убраны: flex переопределял колонку кита .facts--3 (hb.css, до 639). */
+@media (max-width: 639px) { :where(.hb) .facts.pp-facts { flex-direction: column; flex-wrap: nowrap; } :where(.hb) .facts.pp-facts > div { flex: 0 0 auto; } }
+:where(.hb) .facts.pp-facts dt { font-size: var(--hb-fs-cap); line-height: 18px; font-weight: 400; color: var(--hb-ink-3); }
+:where(.hb) .facts.pp-facts dd.facts__txt { font: 600 var(--hb-fs-card)/24px var(--font-display); letter-spacing: 0; }
+
+/* Итог плана оплаты: сумма крупная, «(без сборов)» мелко рядом, курс отдельной мелкой строкой справа под итогом. */
+:where(.hb) .kv--total dd small { margin-inline-start: 4px; font: 400 var(--hb-fs-cap)/16px var(--font-ui); color: var(--hb-ink-3); white-space: nowrap; }
+:where(.hb) .pp-fx { margin: 0; text-align: end; font-size: var(--hb-fs-cap); line-height: 18px; }
+
+/* Обслуживание: строки в общей сетке блока на всю ширину, как таблица плана выше; одна строка не висит половиной ряда. */
+:where(.hb) .kv--cols.pp-maint { border-block: 1px solid var(--hb-line); }
+:where(.hb) .kv--cols.pp-maint > div:only-child { grid-column: 1 / -1; }
+:where(.hb) .kv--cols.pp-maint > div + div { border-top: 0; }
+:where(.hb) .kv--cols.pp-maint > div:nth-child(n+3) { border-top: 1px solid var(--hb-line); }
+@media (max-width: 639px) { :where(.hb) .kv--cols.pp-maint > div:nth-child(n+2) { border-top: 1px solid var(--hb-line); } }

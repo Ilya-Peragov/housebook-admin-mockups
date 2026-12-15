@@ -1,0 +1,354 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Деньги · Выплаты · Одобрение - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="dengi" data-tab="payouts-approval" data-page-roles="admin fin utv">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<hb-notice data-roles="admin" tone="warn" icon="lock" title="Утверждение вам закрыто">Утверждают финансист и роль «Утверждение выплат». <hb-info-tip text="Утверждение идёт с повторным вводом пароля. Администратору вкладка открыта для просмотра: формы утверждения и подтверждения личности не показываются."></hb-info-tip></hb-notice>
+
+<hb-notice data-roles="admin fin utv" icon="info" title="Медиапартнёры: 2 выплаты на 6 400 USD" tone="warn">Одобряют в карточке партнёра, не в партии.
+  <a slot="action" class="btn btn--s" href="#" data-roles="admin fin utv" data-act="go:68-marketing-media.html">К одобрению</a></hb-notice>
+
+<p class="note" data-roles="fin utv">Состав партии вам не открыт, сверьте идентификатор с реестром финансовой роли. <hb-info-tip text="Чтение состава до утверждения закреплено за ролью, которая партию собирает. Идентификатор партии и её состав приходят из реестра финансовой роли, и сверить их обязан человек."></hb-info-tip></p>
+
+<div class="ov-grid">
+<hb-panel title="Утвердить партию" data-roles="fin utv" tip="Утверждение относится к замороженному составу: если состав изменился после сборки, сервер отклонит утверждение. Утвердить партию, по которой платят вам самому, нельзя: это проверяет сервер.">
+  <button slot="actions" type="button" class="btn btn--acc" data-open="po-approve-confirm" data-roles="fin utv" data-show-if="sess:stepup.ok=1; batch:usd-2026-12-A.status=built" data-act="need:#po-batch,#po-basis">Утвердить выплату</button>
+  <button slot="actions" type="button" class="btn btn--acc" data-roles="fin utv" data-live-only data-show-if="sess:stepup.ok=0; batch:usd-2026-12-A.status=built" data-act="toast:Нужен повторный вход: введите пароль в панели «Повторный вход» и нажмите «Войти»">Утвердить выплату</button>
+  <hb-badge slot="actions" tone="ok" data-live-only data-show-if="batch:usd-2026-12-A.status=approved,sent">Партия утверждена</hb-badge>
+  <div class="stack">
+    <div class="hb-grid hb-grid--2">
+      <hb-text-field id="po-batch" label="Идентификатор партии" value="pb_2026-12-A_usd_01" required data-roles="fin utv"></hb-text-field>
+      <hb-text-field id="po-basis" label="Основание" placeholder="Сверка с реестром от 11.12" hint="Без него журнал нечитаем." required data-roles="fin utv"></hb-text-field>
+    </div>
+  </div>
+</hb-panel>
+
+<hb-panel title="Повторный вход" tip="Вход в раздел действует пятнадцать минут и записывается в журнал. Это замена второму утверждающему: без свежего входа сервер утверждение не примет.">
+  <button slot="actions" type="button" class="btn" data-open="po-step-ok" data-roles="fin utv" data-act="need:#po-pass; sess:stepup.ok=1; log:sess:stepup|auth|lock|in|Повторный вход выполнен|Вход в раздел действует 15 минут"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>Войти</span></button>
+  <div class="stack">
+    <hb-text-field id="po-pass" type="password" label="Пароль аккаунта" data-roles="fin utv" hint="Причина отказа не раскрывается."></hb-text-field>
+    <hb-notice tone="ok" icon="circle-check" title="Вход выполнен" data-live-only data-show-if="sess:stepup.ok=1">Действует 15 минут, записан в журнал.</hb-notice>
+  </div>
+</hb-panel>
+</div>
+
+<hb-notice tone="warn" icon="triangle-alert" title="Сервер не пропустил получателей" data-roles="fin utv" data-show-if="ptrej:all.hidden!=1">
+  <ul>
+    <li data-show-if="ptid:pt_30418.status=not-confirmed">pt_30418 - личность не подтверждена</li>
+    <li>pt_30522 - карточки партнёра нет</li>
+    <li>pt_30607 - проверка личности не пройдена</li>
+    <li>pt_30711 - реквизиты сменились</li>
+    <li>pt_30804 - договор не подписан</li>
+  </ul>
+  <button slot="action" type="button" class="btn btn--s" data-roles="fin utv" data-act="ptrej:all.hidden=1; toast:Плашка отказов скрыта до перезагрузки страницы">Скрыть</button></hb-notice>
+
+<hb-panel title="Личность партнёра" data-roles="fin utv" tip="Без отметки о проверке личности сервер выплату партнёру не пропустит.">
+  <button slot="actions" type="button" class="btn" data-open="po-id-confirm" data-roles="fin utv" data-show-if="ptid:pt_30418.status=not-confirmed" data-act="need:#po-what">Подтвердить личность</button>
+  <div class="stack">
+    <p class="note">Перед первой выплатой проверьте, что это тот человек. <hb-info-tip text="Посмотрите документ, созвонитесь по видео либо встретьтесь."></hb-info-tip></p>
+    <div class="hb-grid hb-grid--2">
+      <hb-text-field label="Карточка партнёра" value="pt_30418" hint="Её называет отказ сервера." data-roles="fin utv"></hb-text-field>
+      <div class="row--gap">
+        <button type="button" class="btn" data-roles="fin utv" data-act="toast:Карточка партнёра pt_30418 найдена"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Найти</button>
+      </div>
+    </div>
+
+    <hb-notice tone="warn" icon="triangle-alert" data-show-if="ptid:pt_30418.status=not-confirmed">Личность не подтверждена.</hb-notice>
+    <div class="hb-grid hb-grid--2" data-show-if="ptid:pt_30418.status=not-confirmed">
+      <hb-select id="po-how" label="Как проверяли" data-roles="fin utv">
+        <hb-option value="document" selected>Документ</hb-option><hb-option value="video_call">Видеозвонок</hb-option><hb-option value="meeting">Встреча</hb-option>
+      </hb-select>
+      <hb-text-field id="po-what" label="Что проверили" placeholder="Одной строкой, своими словами" required data-roles="fin utv"></hb-text-field>
+    </div>
+    <div class="stack" data-live-only data-show-if="ptid:pt_30418.status=confirmed">
+      <hb-notice tone="ok" icon="circle-check" title="Личность подтверждена">Способ: <span data-f="ptid:pt_30418.method" data-f-as="text">-</span>. Сегодня.</hb-notice>
+      <hb-text-field id="po-why" label="Причина снятия" placeholder="Одной строкой, своими словами" required data-roles="fin utv"></hb-text-field>
+      <div class="row--gap">
+        <button type="button" class="btn btn--s" data-open="po-id-withdraw" data-roles="fin utv" data-act="need:#po-why">Снять подтверждение</button>
+      </div>
+    </div>
+  </div>
+</hb-panel>
+
+<div data-live-only data-ent="batch:aed-2026-12-A" data-roles="admin fin utv">
+<hb-notice icon="layers" tone="warn" title="Партия AED · 2026-12-A ждёт утверждения" data-show-if="$.status=built">
+  5 получателей, 31 000 AED. Партия собрана на вкладке «Партии».
+  <button slot="action" type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-show-if="sess:stepup.ok=1; $.status=built" data-act="$.status=approved; log:$|batch|check|in|Партия AED утверждена|Инструкции выданы провайдеру; toast:Партия AED утверждена">Утвердить</button>
+  <button slot="action" type="button" class="btn btn--s" data-roles="fin utv" data-show-if="sess:stepup.ok=0; $.status=built" data-act="toast:Нужен повторный вход: введите пароль в панели «Повторный вход»">Утвердить</button>
+</hb-notice>
+<hb-notice icon="check" tone="ok" title="Партия AED · 2026-12-A утверждена" data-show-if="$.status=approved,sent">Инструкции выданы провайдеру: 5 получателей, 31 000 AED.</hb-notice>
+</div>
+
+<div data-live-only data-roles="admin fin utv">
+<hb-kpi-grid cols="3">
+  <hb-kpi label="На проверке" value="2" note="заявки на выплату" tone="warn" data-cnt="preq.status=work"></hb-kpi>
+  <hb-kpi label="Одобрено" value="0" note="ждут включения в партию" data-cnt="preq.status=approved"></hb-kpi>
+  <hb-kpi label="В партии USD" value="0" note="уйдут провайдеру" data-cnt="preq.status=inbatch,paid"></hb-kpi>
+</hb-kpi-grid>
+<hb-panel title="Заявки на выплату: одобрение" tip="Заявка проходит путь: новая, на проверке (вкладка «Заявки»), одобрена здесь, в партии (вкладка «Партии»), выплачена. Одобряют финансист и роль «Утверждение выплат», администратор только смотрит.">
+  <hb-col-table id="po-requests" label="Заявки на выплату на проверке" min-width="760px">
+    <hb-col key="p" label="Партнёр" primary width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="a" label="Сумма" numeric width="150px"></hb-col>
+    <hb-col key="d" label="Подана" width="170px"></hb-col>
+    <hb-col key="g" label="Решение" width="minmax(220px, 1.2fr)"></hb-col>
+    <hb-row key="r1" data-ent="preq:r1" data-show-if="preq:r1.status=work">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Ирина С.</span><span class="hbct__l2">код 4F7A-0201</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">7 400,00 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">12.12.2026, 09:42</span></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
+        <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r2" data-ent="preq:r2" data-show-if="preq:r2.status=work">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Марат А.</span><span class="hbct__l2">код 4F7A-0188</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">5 200,00 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">11.12.2026, 17:05</span></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
+        <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r3" data-ent="preq:r3" data-show-if="preq:r3.status=work">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Ольга К.</span><span class="hbct__l2">код 4F7A-0175</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">148 000,00 THB</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">10.12.2026, 11:20</span></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
+        <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r4" data-ent="preq:r4" data-show-if="preq:r4.status=work">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Денис О.</span><span class="hbct__l2">код 4F7A-0162</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">3 850,00 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">09.12.2026, 14:12</span></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
+        <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r5" data-ent="preq:r5" data-show-if="preq:r5.status=work">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Сергей К.</span><span class="hbct__l2">код 4F7A-0149</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">1 500,00 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">08.12.2026, 10:31</span></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
+        <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r6" data-ent="preq:r6" data-show-if="preq:r6.status=work">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Анна П.</span><span class="hbct__l2">код 4F7A-0131</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">2 100,00 EUR</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">05.12.2026, 12:00</span></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
+        <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r7" data-ent="preq:r7" data-show-if="preq:r7.status=work">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Илья В.</span><span class="hbct__l2">код 4F7A-0117</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">900,00 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">03.12.2026, 16:48</span></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
+        <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
+      </hb-cell>
+    </hb-row>
+    <hb-row key="r8" data-ent="preq:r8" data-show-if="preq:r8.status=work">
+      <hb-cell><span class="hbct__l1" data-f="$.partner" data-f-as="text">Партнёр без имени</span><span class="hbct__l2">код 4F7A-0098</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.amount" data-f-as="text">600,00 AED</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.filed" data-f-as="text">28.11.2026, 09:15</span></hb-cell>
+      <hb-cell>
+        <button type="button" class="btn btn--s btn--acc" data-roles="fin utv" data-act="$.status=approved; $.decided=Сегодня; log:$|preq|check|in|Заявка одобрена|Одобрена на вкладке «Одобрение», дальше: партия USD; toast:Заявка одобрена: её можно включить в партию на вкладке «Партии»">Одобрить</button>
+        <button type="button" class="btn btn--s btn--danger" data-roles="fin utv" data-open="po-req-reject">Отклонить</button>
+      </hb-cell>
+    </hb-row>
+  </hb-col-table>
+  <hb-notice tone="neutral" icon="info" title="Заявок на проверке нет" data-show-if="preq:r1.status!=work; preq:r2.status!=work; preq:r3.status!=work; preq:r4.status!=work; preq:r5.status!=work; preq:r6.status!=work; preq:r7.status!=work; preq:r8.status!=work">Возьмите заявку в работу на вкладке «Заявки».</hb-notice>
+</hb-panel>
+</div>
+
+<hb-modal id="po-req-reject" title="Отклонить заявку на выплату" size="m" stack data-live-only data-f-title="Отклонить заявку на выплату {$.code}" data-act="need:#po-req-reason; $.status=rejected; $.reason=#po-req-reason; $.decided=Сегодня; log:$|preq|x|bad|Заявка отклонена на одобрении|Причина: {#po-req-reason}; toast:Заявка отклонена, партнёр увидит причину">
+  <p class="note">Партнёр увидит причину и сможет подать заявку заново.</p>
+  <hb-textarea id="po-req-reason" label="Причина отказа" rows="3" hint="До 500 знаков." required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Отклонить</button>
+</hb-modal>
+
+<div class="stack" data-roles="admin fin utv">
+<hb-sec-head title="Смена типа заявки"></hb-sec-head>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Ждут одобрения" value="3" data-cnt="rcl.status=wait" tone="warn" note="пересчёт комиссии" tip="Смена Application Type меняет долю Sourcer и комиссию. Пока администратор не одобрил пересчёт, сумма к выплате по заявке остаётся прежней."></hb-kpi>
+  <hb-kpi label="Одобрено" value="2" data-cnt="rcl.status=approved" note="за 7 дней"></hb-kpi>
+  <hb-kpi label="Отклонено" value="1" data-cnt="rcl.status=rejected" note="за 7 дней"></hb-kpi>
+  <hb-kpi data-mock-only label="Разница" value="+1 925" data-cnt-sum="rcl.delta & rcl.status=wait" note="USD по ждущим" tip="Разница в комиссии: сумма по трём ждущим строкам журнала, 900 + 350 + 675 = 1 925 USD."></hb-kpi>
+  <hb-kpi data-live-only label="Разница" value="1 925" data-cnt-sum="rcl.delta & rcl.status=wait" note="USD по ждущим" tip="Разница в комиссии: сумма по трём ждущим строкам журнала, 900 + 350 + 675 = 1 925 USD."></hb-kpi>
+</hb-kpi-grid>
+
+<hb-panel title="Журнал смен типа" tip="Журнал смен Application Type и пересчёта комиссии для апрува (ТЗ кабинета Sourcer, раздел «Изменение уровня заявки»). Суммы и доли приходят из расчёта системы: интерфейс комиссию не считает, а только показывает до и после. Видит и одобряет администратор.">
+  <hb-switch slot="actions" label="Только ждущие" data-roles="admin fin utv" data-l-filter="rc-log|rcl.status=wait"></hb-switch>
+  <hb-col-table id="rc-log" label="Журнал смен типа заявки" min-width="1100px">
+  <hb-col key="when" label="Когда" sortable width="170px"></hb-col>
+  <hb-col key="app" label="Заявка" primary width="120px"></hb-col>
+  <hb-col key="type" label="Тип" width="minmax(200px, 1.2fr)"></hb-col>
+  <hb-col key="who" label="Кто сменил" width="minmax(180px, 1fr)"></hb-col>
+  <hb-col key="share" label="Доля Sourcer" width="130px"></hb-col>
+  <hb-col key="sum" label="Комиссия" width="minmax(160px, 1fr)"></hb-col>
+  <hb-col key="st" label="Состояние" width="minmax(200px, 1.2fr)"></hb-col>
+  <hb-row key="r6" data-ent="rcl:r6">
+    <hb-cell sort="r6"><span class="hbct__l1">13.12.2026, 10:24</span></hb-cell>
+    <hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30141" data-card="app:HB-30141">HB-30141</a></hb-cell>
+    <hb-cell><span class="hbct__l1">Country Selection → Project</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Closer Ахмед Рашид</span><span class="hbct__l2">вручную, карточка</span></hb-cell>
+    <hb-cell><span class="hbct__l1">40% → 55%</span></hb-cell>
+    <hb-cell><span class="hbct__l1">2 400 USD → 3 300 USD</span></hb-cell>
+    <hb-cell><hb-badge tone="warning" icon="clock" data-f="$.status">Ждёт</hb-badge><span class="hbct__l2" data-f="$.note" data-f-as="text"></span></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: пересчёт HB-30141" data-roles="fin utv" data-show-if="rcl:r6.status=wait"><hb-item icon="circle-check" open="rc-approve" data-mock-only>Одобрить</hb-item><hb-item icon="circle-check" data-live-only data-roles="fin" data-act="$.status=approved; $.note=Сегодня, одобрил финансист; log:$|rcl|check|in|Пересчёт комиссии одобрен|Комиссия по заявке HB-30141 обновлена до нового значения; log:app:HB-30141|commission|percent|in|Пересчёт комиссии одобрен|Новая комиссия и доля Sourcer применены (вкладка «Одобрение»); toast:Пересчёт по заявке HB-30141 одобрен: комиссия обновлена">Одобрить</hb-item><hb-item icon="circle-check" data-live-only data-roles="utv" data-act="$.status=approved; $.note=Сегодня, одобрил утверждающий; log:$|rcl|check|in|Пересчёт комиссии одобрен|Комиссия по заявке HB-30141 обновлена до нового значения; log:app:HB-30141|commission|percent|in|Пересчёт комиссии одобрен|Новая комиссия и доля Sourcer применены (вкладка «Одобрение»); toast:Пересчёт по заявке HB-30141 одобрен: комиссия обновлена">Одобрить</hb-item><hb-item icon="ban" open="rc-reject">Отклонить</hb-item></hb-menu>
+  </hb-row>
+  <hb-row key="r5" data-ent="rcl:r5">
+    <hb-cell sort="r5"><span class="hbct__l1">13.12.2026, 09:02</span></hb-cell>
+    <hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30142" data-card="app:HB-30142">HB-30142</a></hb-cell>
+    <hb-cell><span class="hbct__l1">Request → Country Selection</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Система</span><span class="hbct__l2">автоповышение по правилу ТЗ</span></hb-cell>
+    <hb-cell><span class="hbct__l1">30% → 40%</span></hb-cell>
+    <hb-cell><span class="hbct__l1">1 100 USD → 1 450 USD</span></hb-cell>
+    <hb-cell><hb-badge tone="warning" icon="clock" data-f="$.status">Ждёт</hb-badge><span class="hbct__l2" data-f="$.note" data-f-as="text"></span></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: пересчёт HB-30142" data-roles="fin utv" data-show-if="rcl:r5.status=wait"><hb-item icon="circle-check" open="rc-approve" data-mock-only>Одобрить</hb-item><hb-item icon="circle-check" data-live-only data-roles="fin" data-act="$.status=approved; $.note=Сегодня, одобрил финансист; log:$|rcl|check|in|Пересчёт комиссии одобрен|Комиссия по заявке HB-30142 обновлена до нового значения; log:app:HB-30142|commission|percent|in|Пересчёт комиссии одобрен|Новая комиссия и доля Sourcer применены (вкладка «Одобрение»); toast:Пересчёт по заявке HB-30142 одобрен: комиссия обновлена">Одобрить</hb-item><hb-item icon="circle-check" data-live-only data-roles="utv" data-act="$.status=approved; $.note=Сегодня, одобрил утверждающий; log:$|rcl|check|in|Пересчёт комиссии одобрен|Комиссия по заявке HB-30142 обновлена до нового значения; log:app:HB-30142|commission|percent|in|Пересчёт комиссии одобрен|Новая комиссия и доля Sourcer применены (вкладка «Одобрение»); toast:Пересчёт по заявке HB-30142 одобрен: комиссия обновлена">Одобрить</hb-item><hb-item icon="ban" open="rc-reject">Отклонить</hb-item></hb-menu>
+  </hb-row>
+  <hb-row key="r4" data-ent="rcl:r4">
+    <hb-cell sort="r4"><span class="hbct__l1">12.12.2026, 17:40</span></hb-cell>
+    <hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30143" data-card="app:HB-30143">HB-30143</a></hb-cell>
+    <hb-cell><span class="hbct__l1">Country Selection → Project</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Админ Анна Петрова</span><span class="hbct__l2">вручную, карточка</span></hb-cell>
+    <hb-cell><span class="hbct__l1">40% → 55%</span></hb-cell>
+    <hb-cell><span class="hbct__l1">1 800 USD → 2 475 USD</span></hb-cell>
+    <hb-cell><hb-badge tone="warning" icon="clock" data-f="$.status">Ждёт</hb-badge><span class="hbct__l2" data-f="$.note" data-f-as="text"></span></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: пересчёт HB-30143" data-roles="fin utv" data-show-if="rcl:r4.status=wait"><hb-item icon="circle-check" open="rc-approve" data-mock-only>Одобрить</hb-item><hb-item icon="circle-check" data-live-only data-roles="fin" data-act="$.status=approved; $.note=Сегодня, одобрил финансист; log:$|rcl|check|in|Пересчёт комиссии одобрен|Комиссия по заявке HB-30143 обновлена до нового значения; log:app:HB-30143|commission|percent|in|Пересчёт комиссии одобрен|Новая комиссия и доля Sourcer применены (вкладка «Одобрение»); toast:Пересчёт по заявке HB-30143 одобрен: комиссия обновлена">Одобрить</hb-item><hb-item icon="circle-check" data-live-only data-roles="utv" data-act="$.status=approved; $.note=Сегодня, одобрил утверждающий; log:$|rcl|check|in|Пересчёт комиссии одобрен|Комиссия по заявке HB-30143 обновлена до нового значения; log:app:HB-30143|commission|percent|in|Пересчёт комиссии одобрен|Новая комиссия и доля Sourcer применены (вкладка «Одобрение»); toast:Пересчёт по заявке HB-30143 одобрен: комиссия обновлена">Одобрить</hb-item><hb-item icon="ban" open="rc-reject">Отклонить</hb-item></hb-menu>
+  </hb-row>
+  <hb-row key="r3" data-ent="rcl:r3">
+    <hb-cell sort="r3"><span class="hbct__l1">11.12.2026, 12:15</span></hb-cell>
+    <hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30150" data-card="app:HB-30150">HB-30150</a></hb-cell>
+    <hb-cell><span class="hbct__l1">Request → Country Selection</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Система</span><span class="hbct__l2">автоповышение по правилу ТЗ</span></hb-cell>
+    <hb-cell><span class="hbct__l1">30% → 40%</span></hb-cell>
+    <hb-cell><span class="hbct__l1">900 USD → 1 200 USD</span></hb-cell>
+    <hb-cell><hb-badge tone="won" icon="circle-check" data-f="$.status">Одобрено</hb-badge><span class="hbct__l2" data-f="$.note" data-f-as="text">Админ Анна Петрова, 11.12.2026, 15:30</span></hb-cell>
+  </hb-row>
+  <hb-row key="r2" data-ent="rcl:r2">
+    <hb-cell sort="r2"><span class="hbct__l1">10.12.2026, 16:05</span></hb-cell>
+    <hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30160" data-card="app:HB-30160">HB-30160</a></hb-cell>
+    <hb-cell><span class="hbct__l1">Country Selection → Request</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Админ Денис Орлов</span><span class="hbct__l2">вручную, понижение</span></hb-cell>
+    <hb-cell><span class="hbct__l1">40% → 30%</span></hb-cell>
+    <hb-cell><span class="hbct__l1">2 000 USD → 1 500 USD</span></hb-cell>
+    <hb-cell><hb-badge tone="refused" icon="ban" data-f="$.status">Отклонено</hb-badge><span class="hbct__l2" data-f="$.note" data-f-as="text">Причина: тип сменили по ошибке</span></hb-cell>
+  </hb-row>
+  <hb-row key="r1" data-ent="rcl:r1">
+    <hb-cell sort="r1"><span class="hbct__l1">09.12.2026, 11:48</span></hb-cell>
+    <hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30152" data-card="app:HB-30152">HB-30152</a></hb-cell>
+    <hb-cell><span class="hbct__l1">Country Selection → Project</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Closer Сомчай Вонг</span><span class="hbct__l2">вручную, карточка</span></hb-cell>
+    <hb-cell><span class="hbct__l1">40% → 55%</span></hb-cell>
+    <hb-cell><span class="hbct__l1">1 600 USD → 2 200 USD</span></hb-cell>
+    <hb-cell><hb-badge tone="won" icon="circle-check" data-f="$.status">Одобрено</hb-badge><span class="hbct__l2" data-f="$.note" data-f-as="text">Админ Анна Петрова, 10.12.2026, 09:10</span></hb-cell>
+  </hb-row>
+  </hb-col-table>
+</hb-panel>
+</div>
+
+<div data-mock-only>
+<hb-panel title="Смены типа: состояния" data-roles="admin fin utv">
+  <div class="stack">
+    <hb-empty kind="genuine" icon="history" title="Смен типа пока нет" compact>Журнал пуст: ни одна заявка не меняла тип.</hb-empty>
+    <hb-empty kind="filtered" icon="eye-off" title="Ждущих нет" compact><button slot="action" type="button" class="btn btn--s">Показать все</button></hb-empty>
+    <hb-notice tone="ok" icon="circle-check" title="Пересчёт одобрен">Комиссия по заявке HB-30141 обновлена в расчёте.</hb-notice>
+    <hb-notice tone="err" icon="circle-alert" title="Пересчёт уже решён">Другой администратор одобрил или отклонил его, журнал обновлён.</hb-notice>
+    <hb-empty kind="error" title="Журнал не загрузился" compact>Данные не изменены.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+    <hb-loading shape="list" rows="3"></hb-loading>
+  </div>
+</hb-panel>
+</div>
+
+<hb-confirm id="po-approve-confirm" title="Утвердить выплату?" tone="danger" confirm="Утвердить" data-act="batch:usd-2026-12-A.status=approved; batch:usd-2026-12-A.approvedAt=Сегодня; batch:usd-2026-12-A.approvedBy=Сегодня, после повторного входа; binstr:i1.status=issued; binstr:i2.status=issued; binstr:i1.tries=1; binstr:i2.tries=1; log:batch:usd-2026-12-A|batch|check|in|Партия утверждена|Основание: {#po-basis}. Инструкции выданы провайдеру; open:po-approved">Партия pb_2026-12-A_usd_01 уйдёт провайдеру на выплату, отменить нельзя.</hb-confirm>
+<hb-confirm id="po-id-confirm" title="Подтвердить личность партнёра?" tone="neutral" confirm="Подтвердить" data-act="ptid:pt_30418.status=confirmed; ptid:pt_30418.method=#po-how; log:ptid:pt_30418|ptid|shield|in|Личность подтверждена|Способ: {#po-how}. {#po-what}; toast:Личность партнёра подтверждена: из отказов сервера строка pt_30418 ушла">Партнёру станут доступны выплаты. <hb-info-tip text="Способ и ваша строка проверки запишутся в журнал."></hb-info-tip></hb-confirm>
+<hb-confirm id="po-id-withdraw" title="Снять подтверждение личности?" tone="danger" confirm="Снять" data-act="ptid:pt_30418.status=not-confirmed; ptid:pt_30418.method=-; log:ptid:pt_30418|ptid|shield|bad|Подтверждение личности снято|Причина: {#po-why}; toast:Подтверждение снято: выплаты партнёру будут отсеиваться">Выплаты партнёру будут отсеиваться.</hb-confirm>
+<hb-confirm id="rc-approve" title="Одобрить пересчёт комиссии?" data-f-title="Одобрить пересчёт комиссии по {$.app}?" tone="neutral" confirm="Одобрить" data-act="$.status=approved; $.note=Сегодня, пересчёт принят; log:$|rcl|check|in|Пересчёт комиссии одобрен|Комиссия по заявке обновлена; toast:Пересчёт одобрен">Комиссия по заявке станет такой, как в расчёте системы. <hb-info-tip text="Суммы считает система, интерфейс их не пересчитывает. Решение и ваше имя запишутся в журнал."></hb-info-tip></hb-confirm>
+<hb-modal id="po-step-ok" title="Вход в раздел выполнен" size="xs">
+  <hb-notice tone="ok" icon="circle-check">Вход действует 15 минут и записан в журнал.</hb-notice>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close>Понятно</button>
+</hb-modal>
+<hb-modal id="po-approved" title="Партия утверждена" size="m">
+  <hb-notice tone="ok" icon="circle-check" title="Ушло провайдеру">Состав и реестр в отправленном виде.</hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="Партия">pb_2026-12-A_usd_01</hb-fact>
+    <hb-fact label="Состояние"><span data-f="batch:usd-2026-12-A.status" data-f-as="label">Утверждена</span></hb-fact>
+    <hb-fact label="Сумма к выплате"><span data-cnt-sum="preq.usd & preq.status=inbatch,paid">48 250</span> USD</hb-fact>
+    <hb-fact label="Получателей"><span data-cnt="preq.status=inbatch,paid">14</span></hb-fact>
+    <hb-fact label="Утвердил"><span data-f="batch:usd-2026-12-A.approvedBy" data-f-as="text">Ирина Ф., 12.12.2026, 11:05</span></hb-fact>
+    <hb-fact label="Основание">Сверка с реестром от 11.12</hb-fact>
+  </hb-kv>
+  <hb-col-table id="po-approved-tbl" label="Реестр инструкций провайдеру" min-width="520px">
+    <hb-col key="p" label="Получатель" primary width="minmax(160px, 1.2fr)"></hb-col>
+    <hb-col key="s" label="Сумма, USD" numeric width="130px"></hb-col>
+    <hb-col key="st" label="Состояние" width="160px"></hb-col>
+    <hb-row key="a1" data-ent="binstr:i1"><hb-cell><span class="hbct__l1">Ирина С.</span></hb-cell><hb-cell sort="7400"><span class="hbct__l1">7 400</span></hb-cell><hb-cell><hb-badge status="in-work" data-f="$.status">Выдана провайдеру</hb-badge></hb-cell></hb-row>
+    <hb-row key="a2" data-ent="binstr:i2"><hb-cell><span class="hbct__l1">Марат А.</span></hb-cell><hb-cell sort="5200"><span class="hbct__l1">5 200</span></hb-cell><hb-cell><hb-badge status="in-work" data-f="$.status">Выдана провайдеру</hb-badge></hb-cell></hb-row>
+  </hb-col-table>
+</hb-modal>
+<hb-modal id="rc-reject" title="Отклонить пересчёт" size="m" stack data-f-title="Отклонить пересчёт по {$.app}" data-act="need:#rc-reason; $.status=rejected; $.reason=#rc-reason; $.note=Причина: {#rc-reason}; log:$|rcl|x|bad|Пересчёт комиссии отклонён|{#rc-reason}; toast:Пересчёт отклонён: комиссия осталась прежней">
+  <p class="note">Комиссия по заявке останется прежней. <hb-info-tip text="Тип заявки это не откатывает: отклоняется только пересчёт комиссии. Причина попадёт в журнал."></hb-info-tip></p>
+  <hb-textarea id="rc-reason" label="Причина отказа" rows="3" hint="До 500 знаков." required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Отклонить</button>
+</hb-modal>
+<hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
+<hb-panel data-mock-only title="Личность партнёра: подтверждена" data-roles="fin utv">
+  <div class="stack">
+    <hb-notice tone="ok" icon="circle-check" title="Личность подтверждена">Видеозвонок, Ирина Ф., 09.12.2026.</hb-notice>
+    <p>Что было проверено: паспорт сверен по видеосвязи, совпадает с анкетой и реквизитами.</p>
+    <hb-text-field label="Причина снятия" placeholder="Одной строкой, своими словами" required data-roles="fin utv"></hb-text-field>
+    <div class="row--gap">
+      <button type="button" class="btn btn--s" data-open="po-id-withdraw" data-roles="fin utv">Снять подтверждение</button>
+    </div>
+  </div>
+</hb-panel>
+<div data-mock-only class="hb-grid hb-grid--2">
+  <hb-notice tone="warn" icon="triangle-alert" title="Партнёр не найден" data-roles="fin utv">Проверьте номер в отказе сервера.</hb-notice>
+  <hb-notice icon="info" title="Только просмотр" data-roles="fin utv">Подтверждает личность финансист.</hb-notice>
+  <hb-notice tone="ok" icon="circle-check" title="Вход выполнен" data-roles="fin utv">Действует 15 минут.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Пароль не принят" data-roles="fin utv">Повторите ввод.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Журнал недоступен (503)" data-roles="fin utv">Утверждение не выполнено, повторите позже.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Нужен повторный вход" data-roles="fin utv">Пароль введён более 15 минут назад.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Раздел закрыт" data-roles="fin utv">Открыт финансисту и роли «Утверждение выплат».</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Утверждено с предупреждением" data-roles="fin utv">Инструкции выданы, проверьте журнал аудита.</hb-notice>
+  <hb-empty kind="error" title="Сводка не загрузилась" compact data-roles="admin fin utv">Данные не изменены.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа">Вкладку видят администратор, финансист и роль «Утверждение выплат».</hb-empty>
+</div>
+<hb-loading data-mock-only shape="form" rows="3"></hb-loading>
+<button data-mock-only type="button" class="btn" data-open="po-approved" data-roles="fin utv" data-mock-only>Окно утверждения</button>
+
+<section class="mock-notes">
+  <h2>Что на макете</h2>
+  <ul>
+    <li>Открыть страницу (admin смотр., fin да, utv да; compl закрыто): data-page-roles "admin fin utv"; заметка о выплатах медиапартнёров с кнопкой «К одобрению» видна admin, fin, utv; плашка «Состав партии вам не открыт» у fin и utv.</li>
+    <li>«Войти в раздел» (повторный ввод пароля): панель «Повторный вход» с полем пароля и кнопкой «Войти»; fin и utv могут, admin видит выключенной (только просмотр); окно «Вход в раздел выполнен», ошибки «Пароль не принят», «Нужен повторный вход», «Журнал недоступен (503)».</li>
+    <li>«Утвердить выплату» (партия, основание; пароль не старше 15 минут): панель «Утвердить партию» с двумя обязательными полями, подтверждением и окном «Партия утверждена» с реестром; у админа панели нет, вместо неё плашка «Утверждение вам закрыто» (по П11 и П9).</li>
+    <li>Отказы сервера по получателям: плашка со списком из пяти причин (личность, карточки нет, проверка личности, реквизиты сменились, договор не подписан); предупреждение журнала после утверждения.</li>
+    <li>«Личность партнёра», подтвердить или отозвать: панель с поиском по номеру карточки, способом (Документ, Видеозвонок, Встреча), строкой проверки; состояния «не подтверждена», «подтверждена» со снятием, «Партнёр не найден», «Только просмотр»; подтверждения обоих действий; только fin и utv.</li>
+    <li>Справочник: четыре панели и заметки сохранены; админ не может подтвердить личность (вкладка «Одобрение» - место подтверждения для fin и utv).</li>
+    <li>Состояния: ошибка загрузки заметки, нет доступа, загрузка формы. Пунктов BIT-145 нет.</li>
+    <li>Вид (проход 13.12.2026): справочная плашка «Состав партии вам не открыт» стала строкой с «i»; «Утвердить партию» и «Повторный вход» стоят рядом (ov-grid), кнопки «Утвердить выплату», «Войти» и «Подтвердить личность» переехали в кнопки своих панелей с теми же ролями; предупреждения и плашки состояний остались как были.</li>
+    <li>НОВОЕ BIT-145 V5 п.195 (13.12.2026): блок «Смена типа заявки» ниже панели «Личность партнёра»: плитки «Ждут одобрения», «Одобрено», «Отклонено», «Разница» (в «i»: сумма разницы комиссии по ждущим строкам, +1 925 USD); панель «Журнал смен типа» (когда, заявка HB-... со ссылкой на карточку 22 или 23, тип было → стало, кто сменил, доля Sourcer до и после, комиссия до и после, состояния «Ждёт», «Одобрено», «Отклонено»); у строки в ожидании меню «Одобрить» (подтверждение «Одобрить пересчёт комиссии?») и «Отклонить» (окно с обязательной причиной). Только admin (так в ТЗ), остальные роли блок не видят. Панель «Смены типа: состояния»: пусто, фильтр, ошибки, загрузка. В «i» сказано, что суммы приходят из расчёта системы, интерфейс их не считает.</li>
+    <li>Решение владельца 14.12.2026 (п.195): журнал смен типа видят admin, fin и utv; одобряют и отклоняют пересчёт fin и utv (меню строки), admin только смотрит, как и остальное утверждение на этой вкладке.</li>
+    <li>«Пароль аккаунта» - hb-text-field type="password" (HbPasswordInput): скрытый ввод и кнопка «Показать пароль».</li>
+  <li>Полная карточка в шторке (14.12.2026): клик по заявке открывает широкую шторку с полной карточкой этой заявки (страница 22 или 23 внутри шторки, без перехода); короткая сводка и ссылка «Полная карточка» убраны, кнопки действий строки остались над карточкой. </li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: полю «Пароль аккаунта» добавлен data-view=admin (у админа видно, но выключено, как у кнопки «Войти в раздел») ; нужны компоненты: поле пароля (скрытый ввод) ; не исправить: нет -->
+</body></html>

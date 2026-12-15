@@ -1,0 +1,325 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обзор · Отчёты · Отложенный спрос - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="obzor" data-tab="otchety-defer" data-page-roles="admin fin rpo mpo mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <hb-select aria-label="Период" placeholder="Месяц" data-act-change="ovp:defer.period=@value; log:page:obzor-defer|filter|filter|sys|Период отчёта|{@value}; toast:Период: {@value}. Динамика и плитка «Ушло в работу» в демо не пересчитываются">
+    <hb-option>Неделя</hb-option><hb-option selected>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option>Свои даты</hb-option>
+  </hb-select>
+  <hb-date-range label="Период" from="2026-11-12" to="2026-12-12" compact data-act-change="log:page:obzor-defer|filter|filter|sys|Даты отчёта изменены|Свои даты периода; toast:Даты периода изменены. Данные отчёта в демо не меняются"></hb-date-range>
+  <button type="button" class="btn" data-roles="admin fin rpo mpo mi" data-act="log:page:obzor-defer|refresh|refresh|sys|Данные обновлены|Снимок прогрева перечитан; toast:Данные прогрева обновлены"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <hb-fresh label="Данные на" time="2026-12-12T14:32:07" age="14:32:07"></hb-fresh>
+  <hb-info-tip text="Период меняет динамику и плитку «Ушло в работу», остальное - снимок на сейчас. Дни считаются по поясу Бангкока. Последнее сообщение клиенту 12.12 в 14:05, последняя подтверждённая доставка 12.12 в 14:06."></hb-info-tip>
+</div>
+
+<hb-panel>
+  <hb-sec-head id="h-health" title="Жива ли система прогрева" tip="Клиенты, которым рано звонить партнёру, получают подборки в WhatsApp автоматически. Здесь видно, идёт ли отправка."></hb-sec-head>
+  <hb-notice tone="warn" title="Недоставка выше нормы">За 7 дней не дошло 18% при пороге 15%. <hb-info-tip text="Проверьте номера отправки в отчёте «Номера»."></hb-info-tip></hb-notice>
+  <hb-kpi-grid cols="3">
+    <hb-kpi label="За сутки" value="214" delta="+6%" note="сообщений, к вчера" spark="186,201,193,198,192,202,214"></hb-kpi>
+    <hb-kpi label="За 7 дней" value="1 386" delta="+6%" note="сообщений, к прошлой неделе" spark="186,201,193,198,192,202,214"></hb-kpi>
+    <hb-kpi label="Доля недоставки" value="18%" tone="warn" note="порог 15%" ring="18"></hb-kpi>
+  </hb-kpi-grid>
+  <div class="ov-grid">
+    <hb-line-chart label="Сообщения клиентам по дням" name="Эта неделя" values="186,201,193,198,192,202,214" name2="Прошлая неделя" values2="180,188,179,190,185,187,193" labels="06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
+    <div class="stack">
+      <h3 class="h5">Доставка за 7 дней</h3>
+      <hb-share-bar label="Доставка за 7 дней" total="1386">
+        <hb-option value="1137" tone="ok">Доставлено</hb-option>
+        <hb-option value="249" tone="err">Не дошло</hb-option>
+      </hb-share-bar>
+      <h3 class="h5">Пропуски планировщика <hb-info-tip text="Служебные пропуски; планы на нереализованный сценарий; отправка не разрешена правилами. Всего 23."></hb-info-tip></h3>
+      <hb-bar-list label="Пропуски планировщика" name="Пропусков">
+        <hb-option value="12">Служебные</hb-option>
+        <hb-option value="8">Запрет правил</hb-option>
+        <hb-option value="3">Нет сценария</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+  <hb-kpi-grid cols="3">
+    <hb-kpi label="Ждут касания" value="352" note="по сроку уже 41"></hb-kpi>
+    <hb-kpi label="Без согласия" value="67" note="автокасания запрещены"></hb-kpi>
+    <hb-kpi label="Отписались" value="29" note="касания остановлены навсегда"></hb-kpi>
+  </hb-kpi-grid>
+</hb-panel>
+
+<hb-panel>
+  <hb-sec-head id="h-sum" title="Сводка прямо сейчас" tip="Снимок на сейчас; период его не меняет, кроме плитки «Ушло в работу»."></hb-sec-head>
+  <hb-kpi-grid cols="3">
+    <hb-kpi label="В прогреве" value="918" note="холодные, тёплые, почти готовы" data-cnt="wcl.act=active,paused,noconsent"></hb-kpi>
+    <hb-kpi label="Ушло в работу" value="64" note="переданы партнёру за период" spark="2,2,1,3,2,2,1,1,2,2,2,2,3,4,2,1,2,3,2,1,1,3,2,2,2,3,2,1,2,3,3"></hb-kpi>
+    <hb-kpi label="Застряло 30+ дней" value="137" tone="warn" note="15% клиентов в прогреве" ring="15"></hb-kpi>
+  </hb-kpi-grid>
+  <div class="ov-grid ov-grid--even">
+    <div class="stack">
+      <h3 class="h5">Стадии прогрева <hb-info-tip text="Холодные, тёплые и почти готовые - сейчас, всего 918. Ушло в работу - переданы партнёру за период."></hb-info-tip></h3>
+      <hb-share-bar label="Стадии прогрева">
+        <hb-option value="544" tone="4">Холодные</hb-option>
+        <hb-option value="283" tone="3">Тёплые</hb-option>
+        <hb-option value="91" tone="2">Почти готовы</hb-option>
+        <hb-option value="64" tone="ok">Ушло в работу</hb-option>
+      </hb-share-bar>
+    </div>
+    <div class="stack">
+      <h3 class="h5">Застряло по сроку <hb-info-tip text="Активные клиенты без касания и ответа 30, 60 или 90 дней и больше. Всего 137."></hb-info-tip></h3>
+      <hb-bar-list label="Застряло по сроку" name="Клиентов">
+        <hb-option value="71">30 дней</hb-option>
+        <hb-option value="40">60 дней</hb-option>
+        <hb-option value="26">90+ дней</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
+
+<hb-panel>
+  <hb-sec-head id="h-dyn" title="Динамика прогрева" tip="Поток по дням за выбранный период. Дни считаются по поясу Бангкока."></hb-sec-head>
+  <div class="ov-grid">
+    <hb-line-chart label="Вошло в прогрев по дням" name="Этот период" values="5,4,6,5,8,7,3,2,9,6,7,5,8,9,6,4,5,7,6,3,2,7,6,5,5,8,4,3,5,6,7" name2="Прошлый период" values2="4,5,5,6,7,6,3,2,6,5,6,5,7,8,5,4,5,6,5,3,2,7,6,5,4,8,5,3,5,5,5" labels="12.11|13.11|14.11|15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
+    <div class="stack">
+      <h3 class="h5">Итог периода <hb-info-tip text="Вошло, ушло в работу и потеряно - за период. Ещё греется - сейчас. За прошлый период вошло 158, рост 9%."></hb-info-tip></h3>
+      <hb-bar-list label="Итог периода" name="Клиентов">
+        <hb-option value="173">Вошло</hb-option>
+        <hb-option value="64">Ушло в работу</hb-option>
+        <hb-option value="48">Потеряно</hb-option>
+        <hb-option value="918">Ещё греется</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
+
+<section class="stack" aria-labelledby="h-list">
+  <hb-sec-head id="h-list" title="Клиенты в прогреве"></hb-sec-head>
+  <hb-disclose summary="Состояния прогрева">
+    <hb-kv>
+      <hb-fact label="Холодные">Клиент не готов покупать, получает редкие подборки. Вернувшиеся после паузы считаются здесь же.</hb-fact>
+      <hb-fact label="Реактивированные">Были потеряны, затем сами ответили или открыли подборку.</hb-fact>
+      <hb-fact label="Тёплые">Открывают подборки и отвечают.</hb-fact>
+      <hb-fact label="Почти готовы">Несколько сильных сигналов: клиент скоро будет передан партнёру.</hb-fact>
+      <hb-fact label="Переданные">Автокасания остановлены, клиентом занят партнёр.</hb-fact>
+      <hb-fact label="Потерянные">Три сообщения подряд без ответа дважды; дальше редкий импульс раз в квартал.</hb-fact>
+      <hb-fact label="Без согласия">Нет входящего диалога в WhatsApp, автокасания запрещены.</hb-fact>
+      <hb-fact label="Застряло">Активный клиент без касания и ответа 30, 60 или 90 дней и больше.</hb-fact>
+    </hb-kv>
+  </hb-disclose>
+  <hb-chips label="Состояние прогрева">
+    <hb-option selected count="918" data-cnt="wcl.act=active,paused,noconsent" data-l-filter="cl-grid|">Все</hb-option>
+    <hb-option count="544" data-cnt="wcl.phase=cold & wcl.act=active,paused,noconsent" data-l-filter="cl-grid|wcl.phase=cold & wcl.act=active,paused,noconsent">Холодные</hb-option>
+    <hb-option count="38" data-cnt="wcl.phase=react & wcl.act=active,paused" data-l-filter="cl-grid|wcl.phase=react & wcl.act=active,paused">Реактивированные</hb-option>
+    <hb-option count="283" data-cnt="wcl.phase=warm & wcl.act=active,paused" data-l-filter="cl-grid|wcl.phase=warm & wcl.act=active,paused">Тёплые</hb-option>
+    <hb-option count="91" data-cnt="wcl.phase=hot & wcl.act=active,paused" data-l-filter="cl-grid|wcl.phase=hot & wcl.act=active,paused">Почти готовы</hb-option>
+    <hb-option count="64" data-cnt="wcl.act=manager,escalated" data-l-filter="cl-grid|wcl.act=manager,escalated">Переданные</hb-option>
+    <hb-option count="212" data-cnt="wcl.act=optout" data-l-filter="cl-grid|wcl.act=optout">Потерянные</hb-option>
+    <hb-option count="67" data-cnt="wcl.act=noconsent" data-l-filter="cl-grid|wcl.act=noconsent">Без согласия</hb-option>
+  </hb-chips>
+  <hb-switch label="Только застрявшие" hint="Активные клиенты без касания и ответа 30 дней и больше" data-act-change="ovp:defer.stuck=@value; toast:Фильтр «Только застрявшие» переключён"></hb-switch>
+
+  <div class="hb-grid hb-grid--3" id="cl-grid">
+    <hb-client-card dense data-ent="wcl:ivanov" name="Клиент А. Иванов" lead="Сделка 58485" phone="+971 50 000 00 31" heat="cold" state="Холодный · застряло 42 д" tone="warn" deadline="Касание 14.12" open="client-card" data-roles="admin fin rpo mpo mi">
+      <hb-fact label="В прогреве">57 дн. · русский</hb-fact>
+      <hb-fact label="Ушло клиенту">11, не дошло 2</hb-fact>
+      <hb-fact label="Последнее">30.10, подборка ОАЭ, доставлено</hb-fact>
+      <hb-fact label="Bitrix сейчас">Квалификация</hb-fact>
+          <hb-fact label="Режим прогрева" data-live-only><hb-badge tone="ok" data-f="$.act">Прогрев идёт</hb-badge></hb-fact>
+    </hb-client-card>
+    <hb-client-card dense data-ent="wcl:ahmetova" data-hide-if="ovp:defer.stuck=1" name="Клиент Б. Ахметова" lead="Сделка 58177" phone="+7 700 000 00 02" heat="warm" state="Тёплый" tone="ok" deadline="Касание 13.12" open="client-card" data-roles="admin fin rpo mpo mi">
+      <hb-fact label="В прогреве">21 дн. · English</hb-fact>
+      <hb-fact label="Ушло клиенту">4, не дошло 0</hb-fact>
+      <hb-fact label="Последнее">09.12, отчёт по рынку, прочитано</hb-fact>
+      <hb-fact label="Bitrix сейчас">Подбор</hb-fact>
+          <hb-fact label="Режим прогрева" data-live-only><hb-badge tone="ok" data-f="$.act">Прогрев идёт</hb-badge></hb-fact>
+    </hb-client-card>
+    <hb-client-card dense data-ent="wcl:lim" data-hide-if="ovp:defer.stuck=1" name="Клиент В. Лим" lead="Сделка 58102" phone="+66 80 000 00 03" heat="hot" state="Почти готов" tone="ok" deadline="Касание 12.12" open="client-card" data-roles="admin fin rpo mpo mi">
+      <hb-fact label="В прогреве">14 дн. · русский</hb-fact>
+      <hb-fact label="Ушло клиенту">6, не дошло 1</hb-fact>
+      <hb-fact label="Последнее">11.12, подборка Пхукет, открыта 3 раза</hb-fact>
+      <hb-fact label="Bitrix сейчас">Check call</hb-fact>
+          <hb-fact label="Режим прогрева" data-live-only><hb-badge tone="ok" data-f="$.act">Прогрев идёт</hb-badge></hb-fact>
+    </hb-client-card>
+    <hb-client-card dense data-ent="wcl:orlova" name="Клиент Г. Орлова" lead="Сделка 57990" phone="+34 600 00 00 04" heat="cold" state="Холодный · без согласия" tone="err" deadline="Заблокировано: нет согласия" open="client-card" data-roles="admin fin rpo mpo mi">
+      <hb-fact label="В прогреве">96 дн. · español</hb-fact>
+      <hb-fact label="Ушло клиенту">0</hb-fact>
+      <hb-fact label="Последнее">нет</hb-fact>
+      <hb-fact label="Bitrix сейчас">Новая</hb-fact>
+          <hb-fact label="Режим прогрева" data-live-only><hb-badge tone="err" data-f="$.act">Заблокировано: нет согласия</hb-badge></hb-fact>
+    </hb-client-card>
+    <hb-client-card dense data-ent="wcl:han" data-hide-if="ovp:defer.stuck=1" name="Клиент Д. Хан" lead="Сделка 57884" phone="+971 50 000 00 05" heat="warm" state="Реактивирован" tone="ok" deadline="Касание 15.12" open="client-card" data-roles="admin fin rpo mpo mi">
+      <hb-fact label="В прогреве">33 дн. · English</hb-fact>
+      <hb-fact label="Ушло клиенту">7, не дошло 1</hb-fact>
+      <hb-fact label="Последнее">08.12, симулятор доходности, доставлено</hb-fact>
+      <hb-fact label="Bitrix сейчас">Не определено</hb-fact>
+          <hb-fact label="Режим прогрева" data-live-only><hb-badge tone="ok" data-f="$.act">Прогрев идёт</hb-badge></hb-fact>
+    </hb-client-card>
+    <hb-client-card dense data-ent="wcl:novak" data-hide-if="ovp:defer.stuck=1" name="Клиент Е. Новак" lead="Сделка 57712" phone="+971 50 000 00 06" heat="cold" state="Холодный · на паузе" tone="warn" deadline="Пауза до 05.03" open="client-card" data-roles="admin fin rpo mpo mi">
+      <hb-fact label="В прогреве">120 дн. · русский</hb-fact>
+      <hb-fact label="Ушло клиенту">9, не дошло 3</hb-fact>
+      <hb-fact label="Последнее">05.12, подборка Дубай, доставлено</hb-fact>
+      <hb-fact label="Bitrix сейчас">Квалификация</hb-fact>
+          <hb-fact label="Режим прогрева" data-live-only><hb-badge tone="warn" data-f="$.act">Пауза 90 дней</hb-badge></hb-fact>
+    </hb-client-card>
+  </div>
+
+  <div class="row--gap">
+    <hb-list-foot cursor text="Показано 30 из 918"></hb-list-foot>
+    <button type="button" class="btn btn--s" data-roles="admin fin rpo mpo mi" data-act="toast:Показаны все клиенты, которых загрузила демо-версия: 6 из 918">Показать ещё</button>
+  </div>
+  <p class="note">Скрыто тестовых: 4</p>
+</section>
+
+<hb-drawer id="client-card" title="Клиент прогрева" eyebrow="Отложенный спрос" width="760" data-f-title="Клиент {$.name}" data-f-sub="$.deal">
+  <div class="stack">
+    <div class="row--gap">
+      <button type="button" class="btn btn--s" data-roles="admin fin rpo mpo mi" data-act="toast:Данные клиента обновлены">Обновить</button>
+      <span class="note">данные на 14:32:07</span>
+    </div>
+    <hb-card-head eyebrow="Прогрев" title="Клиент А. Иванов">
+      <hb-badge slot="badges" tone="paused">Холодный · застряло 42 д</hb-badge>
+      <hb-badge slot="badges" tone="ok" data-live-only data-f="$.act">Прогрев идёт</hb-badge>
+      <hb-fact label="Сделка"><a href="#" data-f="$.deal" data-f-as="text" data-act="toast:Сделка открыта в Bitrix24 (в демо внешняя ссылка не открывается)">Сделка 58485 в Bitrix</a></hb-fact>
+      <hb-fact label="Бренд">Housebook</hb-fact>
+      <hb-fact label="Язык">Русский</hb-fact>
+      <hb-fact label="Источник">Instagram, реклама подборок</hb-fact>
+      <hb-fact label="Телефон"><a href="tel:+971500000031" data-f="$.phone" data-f-as="text">+971 50 000 00 31</a></hb-fact>
+      <hb-fact label="Bitrix сейчас">Квалификация</hb-fact>
+    </hb-card-head>
+    <hb-notice tone="warn" title="Планировщик отметил блокировку">Касание отложено: клиент написал «позже», пауза до 20.12.</hb-notice>
+
+    <hb-panel title="Что просил">
+      <hb-kv>
+        <hb-fact label="Первое сообщение" full>«Здравствуйте, ищу виллу в Дубае до 1,2 млн, сдача не раньше 2027».</hb-fact>
+        <hb-fact label="Реклама обещала">Листинги, отчёт по рынку</hb-fact>
+        <hb-fact label="Критерии">Вилла, 3 спальни, Дубай</hb-fact>
+        <hb-fact label="Цель покупки">Инвестиция</hb-fact>
+        <hb-fact label="Частота писем">Раз в неделю</hb-fact>
+      </hb-kv>
+    </hb-panel>
+
+    <hb-panel title="Реакции на подборки">
+      <hb-col-table id="react-table" label="Реакции на подборки" min-width="560px">
+        <hb-col key="obj" label="Объект" primary width="minmax(180px, 1.6fr)"></hb-col>
+        <hb-col key="open" label="Открытий" numeric width="100px"></hb-col>
+        <hb-col key="int" label="Интерес" width="130px"></hb-col>
+        <hb-col key="date" label="Дата" width="110px"></hb-col>
+        <hb-row key="r1"><hb-cell sort="Dubai Hills Estate"><span class="hbct__l1">Dubai Hills Estate</span></hb-cell><hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell><hb-cell sort="Интерес"><hb-badge tone="won">Интерес</hb-badge></hb-cell><hb-cell sort="30.10"><span class="hbct__l1">30.10.2026</span></hb-cell></hb-row>
+        <hb-row key="r2"><hb-cell sort="Palm Jumeirah Villas"><span class="hbct__l1">Palm Jumeirah Villas</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell sort="Отказ"><hb-badge tone="refused">Отказ</hb-badge></hb-cell><hb-cell sort="18.10"><span class="hbct__l1">18.10.2026</span></hb-cell></hb-row>
+      </hb-col-table>
+      <hb-kv>
+        <hb-fact label="Витрина">Виллы</hb-fact>
+        <hb-fact label="Профиль">Подтверждён двумя сигналами</hb-fact>
+        <hb-fact label="Тип">Вилла</hb-fact>
+        <hb-fact label="Медиана цены">1,1 млн USD</hb-fact>
+      </hb-kv>
+    </hb-panel>
+
+    <hb-stat-strip cols="4" label="Показатели клиента">
+      <hb-option value="37" note="сырой 41">Счёт</hb-option>
+      <hb-option value="Холодная">Фаза</hb-option>
+      <hb-option value="57 дн.">В прогреве</hb-option>
+      <hb-option value="42">Без активности, дн.</hb-option>
+      <hb-option value="11" note="не дошло 2">Ушло клиенту</hb-option>
+      <hb-option value="3">Служебных пропусков</hb-option>
+      <hb-option value="2">Сигналов клиента</hb-option>
+      <hb-option value="4" note="касаний">Без ответа</hb-option>
+      <hb-option value="1,2 млн USD">Бюджет</hb-option>
+      <hb-option value="14.12">Следующее касание</hb-option>
+    </hb-stat-strip>
+
+    <hb-panel title="Способ взаимодействия">
+      <hb-kv>
+        <hb-fact label="Ведёт клиента">Текстовый Charlie</hb-fact>
+        <hb-fact label="Установлено">10.11.2026 в 09:40, система</hb-fact>
+        <hb-fact label="Следующее касание">14.12, сценарий «Подборка по ОАЭ»</hb-fact>
+      </hb-kv>
+    </hb-panel>
+
+    <hb-panel title="Действия">
+      <p class="note">Меняется только журнал прогрева. <hb-info-tip text="В Bitrix и клиенту ничего не уходит. Каждое действие просит подтверждение."></hb-info-tip></p>
+      <div class="row--gap">
+        <button type="button" class="btn btn--s" data-open="cf-pause" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.act=active">Пауза 90 дн.</button>
+        <button type="button" class="btn btn--s" data-open="cf-escalate" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.act=active,paused,noconsent">Эскалировать</button>
+        <button type="button" class="btn btn--s btn--danger" data-open="cf-optout" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.act!=optout">Отписать</button>
+        <button type="button" class="btn btn--s" data-open="cf-mode" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.act=active,paused,noconsent">Передать менеджеру</button>
+        <button type="button" class="btn btn--s" data-open="cf-mode-back" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.act=manager">Вернуть Charlie</button>
+      </div>
+      <hb-notice tone="ok" title="Готово" data-show-if="$.changed=1">Журнал обновлён.</hb-notice>
+    </hb-panel>
+
+    <hb-panel title="Путь клиента">
+      <hb-day-timeline label="Путь клиента" data-events="$">
+        <hb-option value="all" selected>Всё</hb-option><hb-option value="bot">Сообщения бота</hb-option><hb-option value="client">Клиент</hb-option><hb-option value="call">Звонки</hb-option>
+        <hb-day label="30 октября">
+          <hb-event type="bot" tone="wa" icon="send" title="Подборка «Виллы Дубая»" meta="WhatsApp · доставлено" time="11:05"></hb-event>
+          <hb-event type="client" tone="in" icon="eye" title="Открыл Dubai Hills Estate" meta="3 открытия" time="12:20"></hb-event>
+        </hb-day>
+        <hb-day label="10 ноября">
+          <hb-event type="call" icon="phone" title="Звонок обзвона" meta="не дозвонились" time="09:40"></hb-event>
+          <hb-event type="bot" tone="wa" icon="send" title="Напоминание" meta="WhatsApp · не дошло" time="10:15"></hb-event>
+        </hb-day>
+      </hb-day-timeline>
+      <button type="button" class="btn btn--s btn--quiet" data-act="toast:Служебные записи клиента: 3 (пропуски планировщика)">Служебные записи (3)</button>
+    </hb-panel>
+
+    <hb-panel>
+  <hb-sec-head title="Переписка в WhatsApp" tip="Последние 8 сообщений одним блоком, без отметок времени"></hb-sec-head>
+      <hb-thread>
+        <hb-tab label="WhatsApp" title="Клиент А. Иванов" subtitle="последние 8 сообщений" readonly>
+          <hb-msg from="in" who="Клиент А.">Здравствуйте, пришлите, пожалуйста, подборку вилл.</hb-msg>
+          <hb-msg from="bot" who="Charlie">Добрый день! Отправляю три варианта в Дубае до 1,2 млн USD.</hb-msg>
+          <hb-msg from="in" who="Клиент А.">Спасибо, посмотрю позже.</hb-msg>
+        </hb-tab>
+      </hb-thread>
+    </hb-panel>
+  </div>
+</hb-drawer>
+
+<hb-confirm id="cf-pause" title="Поставить прогрев на паузу?" confirm="На паузу" data-act="$.act=paused; $.changed=1; log:$|warm|pause|sys|Пауза 90 дней|Автокасания остановлены, снять паузу кнопкой нельзя; log:page:obzor-defer|warm|pause|sys|Пауза 90 дней|{$.name}, {$.deal}; toast:Прогрев клиента {$.name} на паузе 90 дней">Автокасания не пойдут 90 дней, снять паузу кнопкой нельзя.</hb-confirm>
+<hb-confirm id="cf-escalate" title="Эскалировать локальному партнёру?" confirm="Эскалировать" data-act="$.act=escalated; $.changed=1; log:$|warm|arrow-up-right|sys|Эскалировано партнёру|Автокасания остановлены, сделка и партнёр не назначаются; log:page:obzor-defer|warm|arrow-up-right|sys|Эскалация партнёру|{$.name}, {$.deal}; toast:Клиент {$.name} эскалирован локальному партнёру">Автокасания остановятся сразу, сделка и партнёр не назначаются.</hb-confirm>
+<hb-confirm id="cf-optout" title="Отписать клиента от рассылки?" tone="danger" confirm="Отписать" data-act="$.act=optout; $.changed=1; log:$|warm|user-x|bad|Отписан от рассылки|Касания остановлены навсегда; log:page:obzor-defer|warm|user-x|sys|Клиент отписан|{$.name}, {$.deal}; toast:Клиент {$.name} отписан от рассылки навсегда">Касания остановятся навсегда, вернуть клиента нельзя.</hb-confirm>
+<hb-confirm id="cf-mode" title="Передать диалог живому менеджеру?" confirm="Передать" data-act="$.act=manager; $.changed=1; log:$|warm|user|sys|Диалог у менеджера|Charlie перестал писать, режим ушёл в поле Bitrix; log:page:obzor-defer|warm|user|sys|Диалог передан менеджеру|{$.name}, {$.deal}; toast:Диалог клиента {$.name} передан живому менеджеру">Charlie перестанет писать, режим уйдёт в поле Bitrix.</hb-confirm>
+<hb-confirm id="cf-mode-back" title="Вернуть диалог Charlie?" confirm="Вернуть" data-act="$.act=active; $.changed=1; log:$|warm|bot|ai|Диалог вернулся Charlie|Автокасания возобновлены; log:page:obzor-defer|warm|bot|sys|Диалог возвращён Charlie|{$.name}, {$.deal}; toast:Диалог клиента {$.name} возвращён Charlie">Автокасания возобновятся, автовозврата нет.</hb-confirm>
+
+<div data-live-only>
+<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
+  <hb-day-timeline label="Журнал действий" data-events="page:obzor-defer"></hb-day-timeline>
+</hb-panel>
+</div>
+
+<h2 data-mock-only>Состояния макета</h2>
+<div class="stack" data-mock-only>
+  <hb-notice tone="err" title="Прогрев стоит">За сутки клиентам не ушло ни одного сообщения при непустой очереди касаний.</hb-notice>
+  <hb-notice tone="err" title="Ошибка">Ваша роль читает отложенный спрос, но не меняет его журнал.</hb-notice>
+  <hb-loading shape="cards" rows="3"></hb-loading>
+  <hb-empty kind="filtered" icon="search" title="Нет клиентов по этому фильтру">Выберите другое состояние или снимите «Только застрявшие».</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить прогрев">Попробуйте обновить страницу.</hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Раздел вам не открыт">Доступ как к заявкам: здесь контакты и переписка клиентов.</hb-empty>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка прав «Смотреть список прогрева, плитки, динамику, фильтры состояний»: сверху одной строкой период (неделя, месяц, квартал, год, свои даты), «Обновить» и время данных, пояснение в «i»; блоки «Жива ли система прогрева», «Сводка прямо сейчас», «Динамика прогрева», фильтры-чипы состояний и переключатель «Только застрявшие». Все блоки видят admin, fin, rpo, mpo, mi (data-page-roles), РК, МК, РМ, МАР, SMM вкладка не показывается.</li>
+<li>«Жива ли система прогрева»: плитки «За сутки» и «За 7 дней» с изменением и мини-графиком, кольцо «Доля недоставки» (порог 15%); график сообщений по дням (прошлая неделя пунктиром, сумма по дням 1 386 = плитка «За 7 дней»); полоса долей «Доставка за 7 дней» (1 137 + 249); рейтинг «Пропуски планировщика» (12 + 8 + 3 = 23); плитки «Ждут касания», «Без согласия», «Отписались».</li>
+<li>«Сводка прямо сейчас»: плитки «В прогреве» 918, «Ушло в работу» 64 с мини-графиком по дням периода (сумма 64), кольцо «Застряло 30+ дней» (137 из 918); полоса долей «Стадии прогрева» (холодные 544, тёплые 283, почти готовы 91, ушло в работу 64, доли от 982 = 100%); рейтинг «Застряло по сроку» (71 + 40 + 26 = 137).</li>
+<li>«Динамика прогрева»: график «Вошло в прогрев» по дням периода (сумма 173, прошлый период 158 пунктиром) и рейтинг «Итог периода»: вошло 173, ушло в работу 64, потеряно 48 - потоки за период, «Ещё греется» 918 - снимок на сейчас (не когорта: ушедшие и потерянные не обязательно вошли в этом периоде).</li>
+<li>Строка прав «Открыть карточку клиента прогрева (путь, реакции, переписка, телефон)»: карточки клиентов сеткой по 3 открывают шторку «Клиент прогрева» с шапкой, «Что просил», реакциями, показателями, способом взаимодействия, «Путь клиента», перепиской и телефоном.</li>
+<li>Строка прав «Поставить на паузу (90 дн.)»: кнопка с подтверждением cf-pause; у ФИН выключена с подсказкой «Только просмотр» (data-view fin).</li>
+<li>Строка прав «Эскалировать локальному партнёру сейчас»: кнопка с подтверждением cf-escalate; у ФИН выключена.</li>
+<li>Строка прав «Отписать от рассылки» (необратимо): кнопка с подтверждением в тоне danger cf-optout, текст про необратимость; у ФИН выключена.</li>
+<li>Строка прав «Вернуть диалог Charlie» / «Передать живому менеджеру»: две кнопки с подтверждениями cf-mode и cf-mode-back (на живой странице показывается одна по текущему режиму); у ФИН выключены.</li>
+<li>Из текущей админки сохранены: время снимка и «Обновить», тревоги «Прогрев стоит» и недоставки выше 15%, шесть показателей здоровья, пропуски и запреты правил (теперь рейтингом), шесть показателей сводки с «Застряло 30+» (стадии полосой долей, сроки рейтингом), динамика с графиком и четырьмя итогами, легенда состояний (раскрывашка «Состояния прогрева»), «Показать ещё» под счётчиком «Показано 30 из 918», «Скрыто тестовых: N», «Нет клиентов по этому фильтру», результат действия «Готово» с текстом «Журнал обновлён.», «Служебные записи (3)».</li>
+<li>Расхождения закрыты в сторону сервера: вкладка не видна МК, РМ, МАР и РК; кнопки действий у ФИН не нажимаются.</li>
+<li>Контакты клиента видят только роли с доступом к заявкам; у маркетинга страницы нет, скрывать нечего.</li>
+<li>Состояния: тревога «Прогрев стоит», ошибка действия, загрузка, пустой фильтр, ошибка загрузки, закрытый раздел - блок «Состояния макета».</li>
+<li>Пунктов BIT-145 для этой вкладки нет.</li>
+<li>Рабочий список клиентов оставлен карточками: по ним открывается шторка с действиями, графиком его не заменить.</li>
+<li>Легенда состояний - hb-disclose под заголовком «Клиенты в прогреве», свёрнута.</li>
+<li>НУЖЕН КОМПОНЕНТ: карточка клиента прогрева (hb-client-card вариант с числом касаний, согласием и причиной блокировки); на макете то же передано фактами карточки.</li>
+<li>Данные приведены к канону 14.12.2026: клиент А. Морозов со Сделкой 58210 заменён на А. Иванова со Сделкой 58485 (как на странице 19: Сделка 58210 в каноне Request А. Морозова в работе на карточках 22 и 23, а здесь клиент холодный), телефон А. Иванова +971 50 000 00 31; у Б. Ахметовой телефон +7 700 000 00 02 как в таблице канона. Сделки 58177, 58102, 57990, 57884, 57712 в каноне не заняты.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 6/6, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (проверены data-roles/data-view по всем ролям в браузере: ФИН видит пять кнопок действий выключенными, РК/МК/РМ/МАР/SMM страница закрыта; консоль чистая) ; нужны компоненты: раскрывашка для легенды состояний, карточка клиента прогрева с числом касаний, согласием и причиной блокировки ; не исправить: нет -->
+</body></html>

@@ -1,0 +1,320 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Агенты · Рассылка и дайджест - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="agenty" data-tab="mail" data-page-roles="admin rpo mpo rm mar mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Дайджест и разовые письма агентам. <hb-info-tip text="Разовое письмо уходит всем агентам с переводом на язык каждого получателя. Дайджест-напоминание: расписание, содержание, очередь, ошибки и статистика. Отправленное письмо вернуть нельзя."></hb-info-tip></p>
+
+<hb-tabs label="Рассылка и дайджест">
+  <hb-tab panel="mail-digest" selected>Дайджест</hb-tab>
+  <hb-tab panel="mail-manual" data-roles="admin rpo rm mi">Рассылка</hb-tab>
+</hb-tabs>
+
+<div id="mail-digest" class="stack">
+  <hb-tabs label="Разделы дайджеста">
+    <hb-tab panel="dg-settings" selected>Настройки</hb-tab>
+    <hb-tab panel="dg-queue" count="14">Очередь</hb-tab>
+    <hb-tab panel="dg-sends" count="50">Отправки</hb-tab>
+    <hb-tab panel="dg-events" count="212">Клики</hb-tab>
+    <hb-tab panel="dg-metrics">Метрики</hb-tab>
+  </hb-tabs>
+
+  <div id="dg-settings" class="stack">
+    <div class="ov-grid">
+      <div class="stack">
+        <hb-panel title="Отправка" tip="Ежедневный запуск отправки: кому и как часто уходит письмо.">
+          <button slot="actions" type="button" class="btn btn--acc" data-open="dg-save-ok" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button>
+          <button slot="actions" type="button" class="btn" data-open="dg-sync" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-users-round"/></svg>Синхронизировать</button>
+          <button slot="actions" type="button" class="btn" data-act="toast:Настройки дайджеста обновлены"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+          <div class="stack">
+            <div class="stack stack--s">
+              <hb-switch data-ent="cfg:digest" data-act-change="$.auto=@value; log:$|cfg|settings|in|Автоотправка: {@value}|Применится после сохранения" label="Автоотправка" hint="Автоматическая отправка дайджеста" checked data-roles="admin rpo rm mi"></hb-switch>
+              <hb-switch data-ent="cfg:digest" data-act-change="$.weekend=@value; log:$|cfg|settings|in|Отправка в выходные: {@value}|Применится после сохранения" label="В выходные" hint="Отправлять в субботу и воскресенье" data-roles="admin rpo rm mi"></hb-switch>
+              <hb-switch data-ent="cfg:digest" data-act-change="$.ai=@value; log:$|cfg|settings|in|AI-текст: {@value}|Применится после сохранения" label="AI-текст" hint="Сценарий и тема письма через Anthropic" checked data-roles="admin rpo rm mi"></hb-switch>
+            </div>
+            <div class="hb-grid hb-grid--2">
+              <hb-number-field label="Интервал от" value="5" unit="дн." hint="Между отправками"></hb-number-field>
+              <hb-number-field label="Интервал до" value="14" unit="дн." hint="Между отправками"></hb-number-field>
+              <hb-number-field label="Первое от" value="2" unit="дн." hint="После регистрации"></hb-number-field>
+              <hb-number-field label="Первое до" value="7" unit="дн." hint="После регистрации"></hb-number-field>
+              <hb-number-field label="Начало дня" value="9" unit="ч" hint="Местное время"></hb-number-field>
+              <hb-number-field label="Конец дня" value="19" unit="ч" hint="Местное время"></hb-number-field>
+              <hb-number-field label="Писем за запуск" value="40" unit="писем"></hb-number-field>
+              <hb-number-field label="Пауза повтора" value="12" unit="ч"></hb-number-field>
+            </div>
+          </div>
+        </hb-panel>
+
+        <hb-panel title="Содержание письма">
+          <div class="hb-grid hb-grid--2">
+            <hb-number-field label="Период статистики" value="30" unit="дн."></hb-number-field>
+            <hb-number-field label="Новые проекты" value="14" unit="дн." hint="За сколько дней"></hb-number-field>
+            <hb-number-field label="Проектов, макс." value="5" unit="шт."></hb-number-field>
+            <hb-number-field label="Статей блога, макс." value="2" unit="шт."></hb-number-field>
+          </div>
+        </hb-panel>
+
+        <hb-panel title="WhatsApp и исключения">
+          <div class="stack">
+            <div class="hb-grid hb-grid--2">
+              <hb-text-field label="WhatsApp менеджера" value="+971500000000" hint="Формат E.164"></hb-text-field>
+              <hb-text-field label="Исключённые агенты" placeholder="ID через запятую" hint="Им дайджест не уходит"></hb-text-field>
+              <hb-textarea label="Шаблон EN" hint="Сообщение клиенту в WhatsApp" rows="3" value="Hello! I would like to discuss your property search in the UAE."></hb-textarea>
+              <hb-textarea label="Шаблон RU" hint="Сообщение клиенту в WhatsApp" rows="3" value="Здравствуйте! Хочу обсудить подбор недвижимости в ОАЭ."></hb-textarea>
+            </div>
+          </div>
+        </hb-panel>
+
+        <hb-panel title="Инструкции для AI">
+          <div class="hb-grid hb-grid--2">
+            <hb-textarea label="Системные" rows="4" value="Пиши коротко, деловым тоном, без обещаний доходности."></hb-textarea>
+            <hb-textarea label="Дополнительные" rows="4" placeholder="Что ещё учесть при составлении письма"></hb-textarea>
+          </div>
+        </hb-panel>
+      </div>
+
+      <div class="stack">
+        <hb-panel title="Состояние" tip="Очередь и ошибки за 7 дней берутся с вкладки «Очередь». Письма уходят ежедневным запуском.">
+          <div class="stack">
+            <hb-notice tone="warn" title="Только просмотр" data-hb-except="admin rpo rm mi">Менять и отправлять письма ваша роль не может.</hb-notice>
+            <hb-kpi-grid cols="2">
+              <hb-kpi label="Очередь" value="14" note="агентов готовы" tip="Готовы к отправке около 14 агентов."></hb-kpi>
+              <hb-kpi label="Ошибки" value="2" tone="warn" note="за 7 дней"></hb-kpi>
+            </hb-kpi-grid>
+            <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+          </div>
+        </hb-panel>
+
+        <hb-panel title="Предпросмотр" tip="Пробный показ письма в безопасной рамке. ID агента необязателен: без него берётся случайный активный агент.">
+          <button slot="actions" type="button" class="btn" data-open="dg-preview"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Показать</button>
+          <hb-text-field label="ID агента" placeholder="Необязательно"></hb-text-field>
+        </hb-panel>
+
+        <hb-panel title="Тестовое письмо" tip="Письмо уходит живой почтой платформы на введённый адрес." data-roles="admin rpo rm mi">
+          <button slot="actions" type="button" class="btn" data-open="dg-test-ok" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Отправить тест</button>
+          <div class="stack">
+            <hb-email-field label="Куда отправить" placeholder="name@example.com" required></hb-email-field>
+            <hb-text-field label="ID агента" placeholder="Необязательно"></hb-text-field>
+          </div>
+        </hb-panel>
+      </div>
+    </div>
+  </div>
+
+  <div id="dg-queue" class="stack" hidden>
+    <hb-kpi-grid cols="3">
+      <hb-kpi label="Система" value="Включена" note="запуск раз в день" tip="Письма уходят ежедневным запуском."></hb-kpi>
+      <hb-kpi label="В очереди" value="4" note="показано, всего 14" tip="Готовы к отправке около 14 агентов; в таблице показаны четверо."></hb-kpi>
+      <hb-kpi label="Ошибки" value="2" tone="warn" note="за 7 дней" tip="Воркер сдвигает каждого агента с ошибкой вперёд на 12 часов."></hb-kpi>
+    </hb-kpi-grid>
+    <div class="ov-grid">
+    <hb-panel title="Очередь отправки">
+      <hb-col-table id="dg-queue-list" label="Очередь отправки" sortable min-width="560px">
+        <hb-col key="agent" label="Агент" primary width="minmax(200px, 1.2fr)"></hb-col>
+        <hb-col key="ready" label="Готов с" width="170px"></hb-col>
+        <hb-col key="err" label="Ошибка" width="minmax(180px, 1fr)"></hb-col>
+        <hb-row key="q1"><hb-cell><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">Prime Realty</span></hb-cell><hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 09:00</span><span class="hbct__l2">прошлое: 01.12.2026</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+        <hb-row key="q2"><hb-cell><span class="hbct__l1">Марат Алиев</span><span class="hbct__l2">Alma Invest</span></hb-cell><hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 10:30</span><span class="hbct__l2">прошлое: 28.11.2026</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+        <hb-row key="q3" tone="warn"><hb-cell><span class="hbct__l1">Ольга Ким</span><span class="hbct__l2">Silk Way Estate</span></hb-cell><hb-cell sort="2026-12-13"><span class="hbct__l1">13.12.2026 09:00</span><span class="hbct__l2">прошлое: 11.12.2026</span></hb-cell><hb-cell><span class="hbct__l1">Почтовый ящик не принял письмо</span></hb-cell></hb-row>
+        <hb-row key="q4"><hb-cell><span class="hbct__l1">Денис Орлов</span><span class="hbct__l2">Orlov Property</span></hb-cell><hb-cell sort="2026-12-13"><span class="hbct__l1">13.12.2026 11:00</span><span class="hbct__l2">прошлое: 30.11.2026</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-panel>
+    <hb-panel title="Ошибки за 7 дней" tip="Воркер сдвигает каждого агента с ошибкой вперёд на 12 часов.">
+      <hb-col-table id="dg-errors-list" label="Ошибки за 7 дней" sortable min-width="360px">
+        <hb-col key="agent" label="Агент" primary width="minmax(160px, 1fr)"></hb-col>
+        <hb-col key="err" label="Ошибка" width="minmax(180px, 1.2fr)"></hb-col>
+        <hb-row key="e1" tone="warn"><hb-cell sort="Ольга Ким"><span class="hbct__l1">Ольга Ким</span><span class="hbct__l2">11.12.2026 09:04</span></hb-cell><hb-cell><span class="hbct__l1">Почтовый ящик не принял письмо</span></hb-cell></hb-row>
+        <hb-row key="e2" tone="warn"><hb-cell sort="Тимур Бек"><span class="hbct__l1">Тимур Бек</span><span class="hbct__l2">09.12.2026 15:22</span></hb-cell><hb-cell><span class="hbct__l1">Превышено время ответа почтового сервиса</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-panel>
+  </div>
+  </div>
+
+  <div id="dg-sends" class="stack" hidden>
+    <hb-panel title="Последние отправки" tip="Показаны последние 50 отправок.">
+      <hb-list-filter-bar search="Агент или тема" for="dg-sends-list" label="Поиск по отправкам"></hb-list-filter-bar>
+      <hb-col-table id="dg-sends-list" label="Лог отправок" sortable min-width="900px">
+        <hb-col key="when" label="Когда" width="170px"></hb-col>
+        <hb-col key="agent" label="Агент" primary width="minmax(180px, 1fr)"></hb-col>
+        <hb-col key="status" label="Статус" width="130px"></hb-col>
+        <hb-col key="seg" label="Сегмент" width="170px"></hb-col>
+        <hb-col key="subj" label="Тема" width="minmax(240px, 1.4fr)"></hb-col>
+        <hb-row key="s1"><hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 09:01</span></hb-cell><hb-cell><span class="hbct__l1">Ирина Соколова</span></hb-cell><hb-cell><hb-badge tone="ok">Отправлено</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Без заявок 30 дней</span></hb-cell><hb-cell><span class="hbct__l1">Новые проекты в Дубае для ваших клиентов</span></hb-cell></hb-row>
+        <hb-row key="s2"><hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 09:03</span></hb-cell><hb-cell><span class="hbct__l1">Марат Алиев</span></hb-cell><hb-cell><hb-badge tone="ok">Отправлено</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Новый агент</span></hb-cell><hb-cell><span class="hbct__l1">С чего начать работу на Housebook</span></hb-cell></hb-row>
+        <hb-row key="s3" tone="warn"><hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026 09:04</span></hb-cell><hb-cell><span class="hbct__l1">Ольга Ким</span></hb-cell><hb-cell><hb-badge tone="err">Ошибка</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Активный агент</span></hb-cell><hb-cell><span class="hbct__l1">Что нового за две недели</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-panel>
+  </div>
+
+  <div id="dg-events" class="stack" hidden>
+    <hb-chips label="События по типам">
+      <hb-option selected count="212">Все</hb-option><hb-option count="148">Открытие письма</hb-option><hb-option count="52">Переход по ссылке</hb-option><hb-option count="12">Кнопка WhatsApp</hb-option>
+    </hb-chips>
+    <div class="ov-grid">
+    <hb-panel title="Последние события" tip="Показаны последние 200 событий.">
+      <hb-list-filter-bar search="Агент или ссылка" for="dg-events-list" label="Поиск по событиям"></hb-list-filter-bar>
+      <hb-col-table id="dg-events-list" label="События дайджеста" sortable min-width="640px">
+        <hb-col key="when" label="Когда" width="170px"></hb-col>
+        <hb-col key="ev" label="Событие" width="190px"></hb-col>
+        <hb-col key="agent" label="Агент" primary width="minmax(180px, 1fr)"></hb-col>
+        <hb-col key="to" label="Куда ссылка" width="minmax(240px, 1.4fr)"></hb-col>
+        <hb-row key="v1"><hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 10:12</span></hb-cell><hb-cell><span class="hbct__l1">Переход по ссылке</span></hb-cell><hb-cell><span class="hbct__l1">Ирина Соколова</span></hb-cell><hb-cell><span class="hbct__l1">Каталог проектов, Дубай</span></hb-cell></hb-row>
+        <hb-row key="v2"><hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 10:05</span></hb-cell><hb-cell><span class="hbct__l1">Кнопка WhatsApp</span></hb-cell><hb-cell><span class="hbct__l1">Марат Алиев</span></hb-cell><hb-cell><span class="hbct__l1">Чат менеджера</span></hb-cell></hb-row>
+        <hb-row key="v3"><hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026 18:40</span></hb-cell><hb-cell><span class="hbct__l1">Открытие письма</span></hb-cell><hb-cell><span class="hbct__l1">Денис Орлов</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-panel>
+      <hb-panel title="Типы событий" tip="Доли по типам, всего 212 событий. Совпадают с числами на чипах.">
+        <hb-share-bar label="События по типам" total="212">
+          <hb-option value="148" tone="1">Открытие письма</hb-option>
+          <hb-option value="52" tone="2">Переход по ссылке</hb-option>
+          <hb-option value="12" tone="ok">Кнопка WhatsApp</hb-option>
+        </hb-share-bar>
+      </hb-panel>
+    </div>
+  </div>
+
+  <div id="dg-metrics" class="stack" hidden>
+    <p class="note">Открытия приблизительны. <hb-info-tip text="Apple Mail и часть почтовиков сами скачивают картинки, такие обращения показаны отдельно как «Только автозагрузка». Показываются последние 5000 писем периода."></hb-info-tip></p>
+    <hb-list-filter-bar search="Имя или почта получателя" for="dg-mail-list" label="Фильтры метрик писем">
+      <hb-select label="Период" size="t"><hb-option>7 дней</hb-option><hb-option selected>30 дней</hb-option><hb-option>90 дней</hb-option></hb-select>
+      <hb-filter label="Вид письма" all="Все виды"><hb-option>Дайджест</hb-option><hb-option>Ручная рассылка</hb-option><hb-option>Тестовая отправка</hb-option></hb-filter>
+      <hb-filter label="Статус" all="Любой статус"><hb-option>Открыли</hb-option><hb-option>Только автозагрузка</hb-option><hb-option>Не открыли</hb-option></hb-filter>
+      <button slot="trail" type="button" class="btn" data-open="dg-csv" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button>
+    </hb-list-filter-bar>
+    <hb-kpi-grid cols="4">
+      <hb-kpi label="Отправлено" value="412" note="за 30 дней" data-cnt-sum="mail.sentN"></hb-kpi>
+      <hb-kpi label="Открыто" value="186" note="45 % уникальных" ring="45"></hb-kpi>
+      <hb-kpi label="Автозагрузка" value="64" note="16 % писем" ring="16"></hb-kpi>
+      <hb-kpi label="Переходы" value="52" note="13 % уникальных" ring="13"></hb-kpi>
+    </hb-kpi-grid>
+    <hb-panel title="По видам писем">
+      <hb-col-table id="dg-kinds-list" label="Метрики по видам писем" sortable min-width="760px">
+        <hb-col key="kind" label="Вид письма" primary width="minmax(200px, 1.2fr)"></hb-col>
+        <hb-col key="sent" label="Отправлено" numeric width="130px"></hb-col>
+        <hb-col key="open" label="Открыто уник." numeric width="150px"></hb-col>
+        <hb-col key="auto" label="Автозагрузка" numeric width="170px"></hb-col>
+        <hb-col key="click" label="Переходы уник." numeric width="150px"></hb-col>
+        <hb-row key="k1"><hb-cell><span class="hbct__l1">Дайджест</span></hb-cell><hb-cell sort="380"><span class="hbct__l1">380</span></hb-cell><hb-cell sort="170"><span class="hbct__l1">170</span><span class="hbct__l2">45 %</span></hb-cell><hb-cell sort="60"><span class="hbct__l1">60</span><span class="hbct__l2">16 %</span></hb-cell><hb-cell sort="48"><span class="hbct__l1">48</span><span class="hbct__l2">13 %</span></hb-cell></hb-row>
+        <hb-row key="k2"><hb-cell><span class="hbct__l1">Ручная рассылка</span></hb-cell><hb-cell sort="32"><span class="hbct__l1">32</span></hb-cell><hb-cell sort="16"><span class="hbct__l1">16</span><span class="hbct__l2">50 %</span></hb-cell><hb-cell sort="4"><span class="hbct__l1">4</span><span class="hbct__l2">13 %</span></hb-cell><hb-cell sort="4"><span class="hbct__l1">4</span><span class="hbct__l2">13 %</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-panel>
+    <hb-panel title="Получатели">
+      <hb-col-table id="dg-mail-list" label="Отправки с получателями" sortable min-width="960px">
+        <hb-col key="when" label="Когда, МСК" width="170px"></hb-col>
+        <hb-col key="to" label="Получатель" primary width="minmax(220px, 1.2fr)"></hb-col>
+        <hb-col key="kind" label="Вид письма" width="150px"></hb-col>
+        <hb-col key="status" label="Статус" width="170px"></hb-col>
+        <hb-col key="click" label="Переходы" numeric width="110px"></hb-col>
+        <hb-row key="m1"><hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 12:01</span></hb-cell><hb-cell><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">irina@example.com</span></hb-cell><hb-cell><span class="hbct__l1">Дайджест</span></hb-cell><hb-cell><hb-badge tone="ok">Открыто</hb-badge></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell></hb-row>
+        <hb-row key="m2"><hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 12:03</span></hb-cell><hb-cell><span class="hbct__l1">Марат Алиев</span><span class="hbct__l2">marat@example.com</span></hb-cell><hb-cell><span class="hbct__l1">Дайджест</span></hb-cell><hb-cell><hb-badge tone="neutral">Только автозагрузка</hb-badge></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+        <hb-row key="m3"><hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026 12:00</span></hb-cell><hb-cell><span class="hbct__l1">Денис Орлов</span><span class="hbct__l2">denis@example.com</span></hb-cell><hb-cell><span class="hbct__l1">Ручная рассылка</span></hb-cell><hb-cell><hb-badge tone="neutral">Не открыто</hb-badge></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-panel>
+  </div>
+</div>
+
+<div id="mail-manual" class="stack" hidden data-roles="admin rpo rm mi">
+  <hb-panel title="Журнал рассылки" data-live-only><hb-day-timeline label="Журнал рассылки" data-events="mail:manual,cfg:digest"></hb-day-timeline></hb-panel>
+  <hb-notice tone="warn" title="Отправку нельзя отменить">Сначала проверьте предпросмотр.<hb-info-tip text="Письмо уходит по email всем активным агентам выбранного бренда, кроме отписавшихся."></hb-info-tip></hb-notice>
+  <div class="ov-grid ov-grid--even">
+  <hb-panel title="Новое письмо">
+    <button slot="actions" type="button" class="btn" data-open="mail-ai-ok" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Составить с AI</button>
+    <div class="stack">
+      <hb-radio-group label="Кому">
+        <hb-option value="all" selected note="Кроме отписавшихся">Всем агентам</hb-option>
+        <hb-option value="brand" note="Выбранного бренда">Агентам бренда</hb-option>
+      </hb-radio-group>
+      <div class="hb-grid hb-grid--2">
+        <hb-select label="Бренд">
+          <hb-option selected>Housebook</hb-option><hb-option>Housebook Thailand</hb-option><hb-option>Housebook Spain</hb-option>
+        </hb-select>
+        <hb-select label="Язык текста">
+          <hb-option>English</hb-option><hb-option selected>Русский</hb-option><hb-option>Deutsch</hb-option><hb-option>Italiano</hb-option><hb-option>Français</hb-option>
+        </hb-select>
+      </div>
+      <hb-textarea label="О чём письмо" rows="5" required hint="Ссылку на кабинет, кнопки и контакты добавит генератор" placeholder="Опишите, о чём письмо" value="Сообщаем, что с 20 декабря меняется порядок выплаты комиссии: выплаты проходят по понедельникам."></hb-textarea>
+    </div>
+  </hb-panel>
+
+  <hb-panel title="Готовое письмо" tip="Результат только предпросмотр: письмо ещё не отправлено.">
+    <button slot="actions" type="button" class="btn" data-open="mail-preview"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Показать</button>
+    <button slot="actions" type="button" class="btn btn--acc" data-open="mail-send-confirm" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Отправить всем</button>
+    <hb-col-table id="mail-subjects" label="Темы писем по брендам" min-width="400px">
+      <hb-col key="brand" label="Бренд" primary width="minmax(140px, 1fr)"></hb-col>
+      <hb-col key="subj" label="Тема" width="minmax(200px, 1.4fr)"></hb-col>
+      <hb-row key="b1"><hb-cell><span class="hbct__l1">Housebook</span></hb-cell><hb-cell><span class="hbct__l1">Новый порядок выплаты комиссии с 20 декабря</span></hb-cell></hb-row>
+      <hb-row key="b2"><hb-cell><span class="hbct__l1">Housebook Thailand</span></hb-cell><hb-cell><span class="hbct__l1">Новый порядок выплаты комиссии с 20 декабря</span></hb-cell></hb-row>
+    </hb-col-table>
+    <hb-seg label="Бренд"><hb-option selected>Housebook</hb-option><hb-option>Housebook Thailand</hb-option></hb-seg>
+  </hb-panel>
+  </div>
+
+  <hb-panel title="Итог отправки" tip="Показывается после отправки." data-ent="mail:manual" data-show-if="$.status=sent">
+    <hb-kpi-grid cols="4">
+      <hb-kpi label="Получателей" value="486" note="в рассылке"></hb-kpi>
+      <hb-kpi label="Отписались" value="23" note="не получат письмо"></hb-kpi>
+      <hb-kpi label="Отправлено" value="458" note="из 486 получателей" ring="94" tip="Ушло в почту."></hb-kpi>
+      <hb-kpi label="Не доставлено" value="5" tone="warn" note="адреса не приняли"></hb-kpi>
+    </hb-kpi-grid>
+    <hb-notice tone="warn" title="Первые ошибки">2 адреса не приняли письмо.<hb-info-tip text="Тимур Бек: почтовый ящик не принял письмо. Ольга Ким: превышено время ответа."></hb-info-tip></hb-notice>
+  </hb-panel>
+</div>
+
+<hb-modal id="dg-preview" title="Письмо дайджеста" size="w">
+  <hb-notice>Так письмо увидит агент.</hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="Бренд">Housebook</hb-fact><hb-fact label="Язык">Русский</hb-fact>
+    <hb-fact label="Проектов">5</hb-fact><hb-fact label="Страна агента">ОАЭ, по заявкам</hb-fact>
+    <hb-fact label="Отбор" full>Бренд Housebook, затем страна ОАЭ, новые за 14 дней</hb-fact>
+  </hb-kv>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo rm mi" data-act="log:cfg:digest|send|send|in|Тестовое письмо отправлено|Ушло на почту текущего пользователя; toast:Тестовое письмо отправлено; close"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Отправить тест себе</button>
+</hb-modal>
+
+<hb-modal id="mail-preview" title="Предпросмотр письма" size="w">
+  <hb-notice>Письмо ещё не отправлено.<hb-info-tip text="Ссылку на кабинет, кнопки и блок контактов добавил генератор."></hb-info-tip></hb-notice>
+  <p>Новый порядок выплаты комиссии с 20 декабря: выплаты проходят по понедельникам.</p>
+</hb-modal>
+
+<hb-confirm id="mail-send-confirm" title="Отправить письмо всем агентам?" tone="danger" confirm="Отправить" data-act="mail:manual.status=sent; mail:manual.sentN=458; log:mail:manual|send|send|in|Рассылка отправлена агентам: 486|Отписались 23, не доставлено 5; toast:Рассылка отправлена, итог показан ниже">Письмо получат 486 активных агентов, кроме 23 отписавшихся. Отправку отменить нельзя.</hb-confirm>
+<hb-confirm id="dg-sync" title="Синхронизировать статусы агентов?" tone="neutral" confirm="Синхронизировать" data-act="log:cfg:digest|sync|users-round|sys|Статусы агентов синхронизированы|Все активные агенты в очереди; toast:Все активные агенты в очереди">Все активные агенты встанут в очередь писем.</hb-confirm>
+<hb-confirm id="dg-save-ok" title="Сохранить настройки дайджеста?" tone="neutral" confirm="Сохранить" data-act="log:cfg:digest|cfg|save|in|Настройки дайджеста сохранены|Новые значения действуют с ближайшего запуска; toast:Настройки дайджеста сохранены">Новые значения повлияют на ближайший ежедневный запуск отправки.</hb-confirm>
+<hb-confirm id="dg-test-ok" title="Отправить тестовое письмо?" tone="neutral" confirm="Отправить" data-act="log:cfg:digest|send|send|in|Тестовое письмо отправлено|Ушло на почту текущего пользователя; toast:Тестовое письмо отправлено">Письмо уйдёт живой почтой платформы на введённый адрес.</hb-confirm>
+<hb-confirm id="mail-ai-ok" title="Составить письмо с AI?" tone="neutral" confirm="Составить" data-act="log:mail:manual|ai|sparkles|ai|Письмо составлено ИИ|Темы по брендам заполнены в блоке Готовое письмо; toast:ИИ составил письмо, проверьте предпросмотр">Внешний ИИ-сервис составит письмо, без отправки.</hb-confirm>
+<hb-confirm id="dg-csv" title="Скачать CSV получателей?" tone="neutral" confirm="Скачать" data-act="log:cfg:digest|csv|download|sys|CSV получателей выгружен|Файл по выбранному периоду; toast:CSV скачан">Файл содержит всех получателей писем за выбранный период.</hb-confirm>
+
+<div data-mock-only>
+<h2>Состояния макета</h2>
+<div class="stack">
+  <hb-empty kind="genuine" icon="mail" title="Очередь пуста" compact></hb-empty>
+  <hb-empty kind="genuine" icon="circle-check" title="Ошибок за последнее время нет" compact></hb-empty>
+  <hb-empty kind="genuine" icon="send" title="Отправок пока не было" compact></hb-empty>
+  <hb-empty kind="genuine" icon="activity" title="Событий пока не было" compact></hb-empty>
+  <hb-empty kind="filtered" icon="search-x" title="По фильтрам писем нет" compact></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Рассылка недоступна вашей роли" compact></hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить данные дайджеста" compact></hb-empty>
+  <hb-loading shape="table" rows="4"></hb-loading>
+</div>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть дайджест, все 5 вкладок: вложенные вкладки «Настройки», «Очередь», «Отправки», «Клики», «Метрики»; страница открыта admin, rpo, mpo, rm, mar, mi.</li>
+<li>Предпросмотр письма дайджеста: блок «Предпросмотр» на «Настройках» и окно «Письмо дайджеста» - видят все роли страницы.</li>
+<li>Ручная рассылка, форма и «Составить с AI»: вкладка «Рассылка» (admin, rpo, rm, mi); у МПО и МАР вкладка не показывается.</li>
+<li>«Отправить всем» (необратимо): главная кнопка в шапке панели «Готовое письмо» с подтверждением опасного тона, блок «Итог отправки» ниже.</li>
+<li>«Сохранить» и «Синхронизировать»: кнопки в шапке панели «Отправка» на «Настройках», с подтверждением, только admin, rpo, rm, mi; остальным показана плашка «Только просмотр».</li>
+<li>«Отправить тест» на любой адрес: блок «Тестовое письмо» на «Настройках», только admin, rpo, rm, mi.</li>
+<li>«Скачать CSV» получателей в «Метриках»: кнопка только admin, rpo, rm, mi (у МПО и МАР скрыта, расхождение с сервером убрано по плану).</li>
+<li>Сохранено из текущей админки: все поля настроек, очередь и ошибки за 7 дней, лог 50 отправок, чипы событий по типам, таблица по видам писем, пояснение про приблизительные открытия, пустые состояния.</li>
+<li>Пунктов BIT-145 для этой вкладки нет.</li>
+<li>Главных кнопок две, по одной на вкладку: «Сохранить» на «Настройках» дайджеста и «Отправить всем» на «Рассылке»; вкладки не видны одновременно.</li>
+  <li>Вид (проход 13.12.2026): метрики за 30 дней и итог отправки плитками (проценты кольцами, «Не доставлено» с предупреждением). «Настройки»: поля слева в панелях, пары полей по две колонки, справа «Состояние» (плитки очереди и ошибок, метка свежести), «Предпросмотр» и «Тестовое письмо»; кнопки панелей в их шапках с прежними ролями. «Очередь»: три плитки вместо плашки «Система включена» (текст в «i»), очередь и ошибки рядом; колонка «Прошлое письмо» слита в «Готов с» (вторая строка «прошлое: ...»), колонка «Когда» ошибок слита в «Агент» (вторая строка). «Отправки» и «Клики»: на вкладках счётчики 50 и 212, поиск над таблицей, у кликов рядом доли по типам. «Рассылка»: форма и «Готовое письмо» рядом, бренд и язык парой, «Составить с AI», «Показать» и «Отправить всем» в шапках панелей.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 6/6, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не требовалось ; нужны компоненты: нет ; не исправить: нет -->
+</body></html>

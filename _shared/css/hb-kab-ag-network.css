@@ -1,0 +1,138 @@
+/* Экран агента: network. Файл создан заранее волной 0 (подключён в HbKabRoot): пакет экрана пишет сюда только свои стили, на токенах --hb-*. */
+
+/* «Моя сеть» агента (/partner/referral): панель ссылки, доли уровней, карточка агента. На токенах --hb-*. */
+
+/* Панель ссылки приглашения: заголовок, пояснение, поле, ряд кнопок. */
+:where(.hb) .netlink > :is(h2, p) { margin: 0; }
+:where(.hb) .netlink__ttl { display: flex; align-items: center; gap: 8px; }
+:where(.hb) .netlink__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:where(.hb) .netlink__row > .btn { white-space: nowrap; }
+:where(.hb) .netlink > .netlink__code { overflow-wrap: anywhere; }
+
+/* Доли уровней: строки одинаковой высоты, процент справа не переносится. */
+:where(.hb) .netshares > p { margin: 0; }
+
+/* Карточка агента: почта обрезается многоточием, кнопки связи переносятся целиком. */
+:where(.hb) .netcard__mail { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .netcard__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:where(.hb) .netcard__acts > .btn { flex: none; white-space: nowrap; }
+:where(.hb) .drawer__top.netcard > .lmeta > span { display: inline-block; margin-inline-end: 12px; white-space: nowrap; }
+
+/* Дерево сети (вкладка «Карта сети», решение владельца 28.11.2026): на компьютере таблица-дерево, на телефоне фокус на
+   человеке. Только токены --hb-*; кнопки, поля, бейджи, сегменты, аватары и сводка - кит, здесь отступы дерева и мелкие части. */
+:where(.hb) .ntr { display: grid; gap: var(--hb-sp-4); min-width: 0; }
+:where(.hb) .ntr > * { min-width: 0; }
+:where(.hb) .ntr .dt { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: var(--hb-r-pill); background: var(--hb-control); }
+:where(.hb) .ntr .dt--ok { background: var(--hb-ok); }
+:where(.hb) .ntr .dt--warn { background: var(--hb-warn); }
+:where(.hb) .ntr .dt--none { background: transparent; box-shadow: inset 0 0 0 2px var(--hb-ink-3); }
+:where(.hb) .ntr .badge--txt { white-space: nowrap; }
+
+/* Карточки уровней: до трёх в ряд, на узком экране в столбик. */
+:where(.hb) .ntr__lv { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--hb-sp-3); }
+:where(.hb) .ntr__lvc { display: grid; gap: var(--hb-sp-1); padding: var(--hb-sp-3) var(--hb-sp-4); border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+:where(.hb) .ntr__lvh { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hb-sp-2); }
+:where(.hb) .ntr__lvh > b { font: 600 var(--hb-fs-lead)/var(--hb-lh-row) var(--font-display); }
+:where(.hb) .ntr__lvc p { margin: 0; font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+
+/* Панель: поиск, глубина, «Свернуть всё». */
+:where(.hb) .ntr__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--hb-sp-3); }
+:where(.hb) .ntr__bar .search { flex: 1 1 240px; max-width: 360px; }
+:where(.hb) .ntr__bar-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hb-sp-2); }
+:where(.hb) .ntr__lg { display: flex; flex-wrap: wrap; gap: var(--hb-sp-1) var(--hb-sp-4); margin: 0; padding: 0; list-style: none; font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .ntr__lg > li { display: inline-flex; align-items: center; gap: var(--hb-sp-2); }
+
+/* Таблица-дерево: отступ человека растёт с уровнем (--d), шеврон слева, «N ниже» таблеткой. */
+:where(.hb) .ntr__tbl table { width: 100%; table-layout: fixed; }
+:where(.hb) .ntr__tbl :is(th, td) { vertical-align: middle; }
+:where(.hb) .ntr__tbl :is(.ntr__num, .ntr__act) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(.hb) .ntr__p { display: flex; align-items: center; gap: var(--hb-sp-2); min-width: 0; padding-inline-start: calc(var(--d, 0) * 28px); }
+:where(.hb) .ntr__chev { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--hb-r-s); background: transparent; color: var(--hb-ink-2); cursor: pointer; }
+@media (hover: hover) { :where(.hb) .ntr__chev:hover { background: var(--hb-sunken); } }
+:where(.hb) .ntr__chev[aria-expanded="true"] .ic { transform: rotate(90deg); }
+:where(.hb) .ntr__chev--none { visibility: hidden; }
+:where(.hb) .ntr__who { display: grid; min-width: 0; }
+:where(.hb) .ntr__who > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+:where(.hb) .ntr__who > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-3); }
+:where(.hb) .ntr__below { flex: none; padding: 4px var(--hb-sp-2); border-radius: var(--hb-r-xs); background: var(--hb-sunken); font-size: var(--hb-fs-cap); line-height: 16px; color: var(--hb-ink-2); white-space: nowrap; }
+:where(.hb) .ntr__more { padding-inline-start: calc(var(--d, 0) * 28px + 36px); }
+:where(.hb) .ntr__more .btn { min-height: var(--hb-h-s); }
+@media (max-width: 1023px) { :where(.hb) .ntr__tbl .ntr__opt { display: none; } }
+
+/* Телефон: «Вы», люди карточками, крошки пути. */
+:where(.hb) .ntr__me { display: grid; gap: var(--hb-sp-3); padding: var(--hb-sp-4); border: 1px solid var(--hb-accent); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+:where(.hb) .ntr__me-h { display: flex; align-items: center; gap: var(--hb-sp-3); }
+:where(.hb) .ntr__me-h p { margin: 0; font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .ntr__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hb-sp-1); margin: 0; padding: 0; list-style: none; font-size: var(--hb-fs-small); }
+:where(.hb) .ntr__crumbs .btn { min-height: var(--hb-h-s); }
+:where(.hb) .ntr__cards { display: grid; gap: var(--hb-sp-2); margin: 0; padding: 0; list-style: none; }
+:where(.hb) .ntr__card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--hb-sp-2) var(--hb-sp-3); padding: var(--hb-sp-3); border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+:where(.hb) .ntr__card-b { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: var(--hb-sp-1) var(--hb-sp-3); font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .ntr__card-b b { color: var(--hb-ink); }
+:where(.hb) .ntr__rows { display: grid; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .ntr__rows > li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hb-sp-3); padding: var(--hb-sp-2) 0; border-top: 1px solid var(--hb-line); }
+:where(.hb) .ntr__rows > li:first-child { border-top: 0; }
+:where(.hb) .ntr__bar-st { display: flex; height: 8px; overflow: hidden; border-radius: var(--hb-r-pill); background: var(--hb-sunken); }
+:where(.hb) .ntr__bar-st > i { display: block; min-width: 2px; height: 100%; }
+
+/* Полоса чисел «Обзора» как на доске moya-set: число 24/28 с отрицательным трекингом, подпись 600 (кит агента даёт 34/40 главной и деньгам). */
+:where(.hb) .netov .sstrip--lg b { font: 600 var(--hb-fs-h2)/28px var(--font-ui); letter-spacing: -.01em; }
+:where(.hb) .netov .sstrip--lg > div > span { font-weight: 600; margin-top: 4px; }
+/* До 640 px полоса из трёх чисел в две колонки, как на доске (общий кит агента даёт одну колонку): третье число под первым. */
+@media (max-width: 640px) {
+  :where(.hb) .netov .sstrip--lg.sstrip--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where(.hb) .netov .sstrip--lg.sstrip--3 > div + div { border-top: 0; }
+  :where(.hb) .netov .sstrip--lg.sstrip--3 > div:nth-child(n+3) { border-top: 1px solid var(--hb-line); }
+  :where(.hb) .netov .sstrip--lg.sstrip--3 > div:nth-child(3) { grid-column: 1 / -1; } /* Д5 (робот 8): третья плитка во всю ширину, без пустоты рядом (правило B5) */
+}
+
+/* Панель ссылки как `.inv-link` доски moya-set: поле и справа в ряд «Копировать», «Поделиться», «QR-код» одной высоты 48 (кит размеров: 48 главное;
+   56 и 60 макета в ките нет), поле остаётся настоящим input. На телефоне поле над тремя кнопками одной строки, значков в кнопках нет. */
+:where(.hb) .inv-link { padding: 16px 20px; }
+:where(.hb) .netlink { container-type: inline-size; }
+:where(.hb) .netlink .copy { flex-wrap: nowrap; align-items: stretch; gap: 12px; }
+:where(.hb) .netlink .copy > .btn { min-height: var(--hb-h-l); white-space: nowrap; }
+:where(.hb) .netlink .copy--code .input { height: var(--hb-h-l); padding: 0 16px; border-radius: var(--hb-r-m); background: var(--hb-sunken); font: 600 var(--hb-fs-card)/24px var(--font-ui); letter-spacing: -.01em; color: var(--hb-ink-2); font-variant-numeric: tabular-nums; }
+:where(.hb) .netlink .field { gap: 0; }
+:where(.hb) .netlink .field__err[hidden] { display: none; }
+/* Ссылка длиннее, чем на доске (https://housebook.global/partner/register?ref=КОД): число 16/24 вместо 22/26 держит её с тремя кнопками в одну строку
+   от 760 px панели (1280 px экрана и шире); уже этого кнопки уходят под поле (поле на всю ширину, кнопки слева). */
+@container (max-width: 759px) {
+  :where(.hb) .netlink .copy { flex-wrap: wrap; }
+  :where(.hb) .netlink .copy > .input { flex: 1 1 100%; }
+  :where(.hb) .netlink .copy > .btn { min-height: var(--hb-h-l); }
+}
+@media (max-width: 899px) {
+  :where(.hb) .inv-link { padding: 16px; }
+  :where(.hb) .netlink .copy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+  :where(.hb) .netlink .copy > .input { grid-column: 1 / -1; }
+  :where(.hb) .netlink .copy > .btn { width: 100%; min-width: 0; justify-content: center; min-height: var(--hb-h-m); padding-inline: 8px; }
+  :where(.hb) .netlink .copy > .btn .ic { display: none; }
+  :where(.hb) .netlink .copy--code .input { height: auto; padding: 12px 16px; font-size: var(--hb-fs-card); line-height: var(--hb-lh-card); }
+}
+
+/* Список «Приглашены Вами» как `.tj` доски (kit-novoe макета, в ките кабинета нет): шапка и строки-таблицы с общими колонками в одной
+   рамке; до 639 px шапка скрыта, строки карточками (`.tbl--stack` кита). Перенесено внутри `.netov`; ячейки по середине строки, как в ките
+   макета (в нашем ките `th, td` выровнены по верху, общий кит не меняем). */
+:where(.hb) .netov .tfix { table-layout: fixed; width: 100%; }
+:where(.hb) .netov .tj > .tbl { border-radius: 0; }
+:where(.hb) .netov .tj > .tbl + .tbl { margin-top: -1px; }
+:where(.hb) .netov .tj > .tbl:first-child { border-radius: var(--hb-r-l) var(--hb-r-l) 0 0; }
+:where(.hb) .netov .tj > .tbl:last-child { border-radius: 0 0 var(--hb-r-l) var(--hb-r-l); }
+@media (hover: hover) { :where(.hb) .netov .tj > .tbl--row:hover { position: relative; z-index: 0; } }
+:where(.hb) .netov .tj :is(th, td) { word-break: normal; overflow-wrap: normal; hyphens: manual; }
+:where(.hb) .netov .tj thead th { white-space: nowrap; }
+:where(.hb) .netov .tj :is(th, td) { vertical-align: middle; }
+@media (max-width: 639px) {
+  :where(.hb) .netov .tj--stack { display: grid; gap: 12px; }
+  :where(.hb) .netov .tj--stack > .tbl, :where(.hb) .netov .tj--stack > .tbl:first-child, :where(.hb) .netov .tj--stack > .tbl:last-child { border-radius: 0; }
+  :where(.hb) .netov .tj--stack > .tbl + .tbl { margin-top: 0; }
+  :where(.hb) .netov .tj--stack > .tbl--head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :where(.hb) .netov .tbl--stack td.tcell--long { text-align: left; }
+  :where(.hb) .netov .tbl--stack td.tcell--long::before { display: block; float: none; max-width: none; margin: 0 0 4px; font-size: var(--hb-fs-cap); line-height: var(--hb-lh-cap); }
+  :where(.hb) .netov .tbl--stack td[data-label] > .note { display: block; text-align: right; }
+  :where(.hb) .netov .tbl--stack td.tcell--long > .note { text-align: left; }
+}
+
+/* Правая колонка карточки человека на телефоне: метка состояния и кнопка «глубже». */
+:where(.hb) .ntr__card-r { display: flex; align-items: center; gap: var(--hb-sp-2); }

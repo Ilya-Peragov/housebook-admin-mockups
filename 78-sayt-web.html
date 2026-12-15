@@ -1,0 +1,216 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сайт · Веб-аналитика - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="sayt" data-tab="web" data-page-roles="admin rk mk rm mar smm">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Поиск, поведение на сайте и заявки.<hb-info-tip text="Как нас находят в поиске (Search Console) и что делают на сайте (GA4); плитки здоровья платформы с заявками и долей спама. Только просмотр: записей и выгрузок нет."></hb-info-tip></p>
+
+<div class="row--gap">
+  <hb-seg label="Период" data-roles="admin rk mk rm mar smm" data-act-change="toast:Данные заданы только за 28 дней (15.11 - 12.12.2026), другие периоды появятся после подключения источников"><hb-option>7 дней</hb-option><hb-option selected>28 дней</hb-option><hb-option>90 дней</hb-option></hb-seg>
+  <button type="button" class="btn" data-roles="admin rk mk rm mar smm" data-act="toast:Веб-аналитика обновлена"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <span class="note">15.11 - 12.12.2026<hb-info-tip text="Сравнение с прошлым окном 18.10.2026 - 14.11.2026."></hb-info-tip></span>
+</div>
+
+<hb-kpi-grid cols="4" data-roles="admin rk mk rm mar smm">
+  <hb-kpi label="Переходы из поиска" value="1 284" delta="+16,5 %" note="было 1 102" spark="42,46,51,54,57,51,52,52,51,49,40,39,38,38,39,33,36,40,44,48,45,49,53,55,57,50,50,49" meaning="Сколько раз человек нажал на нашу ссылку в выдаче Google." formula="Сумма кликов по всем доменам платформы за период." source="Google Search Console"></hb-kpi>
+  <hb-kpi label="Показы" value="48 920" delta="+10,4 %" note="было 44 300" spark="1700,1858,2005,2129,2224,2019,2044,2038,2006,1958,1639,1593,1564,1563,1594,1393,1493,1622,1771,1929,1820,1964,2084,2174,2230,1984,1973,1939" meaning="Сколько раз наши страницы показали в выдаче. Доля переходов 2,6 %." formula="Сумма показов по всем доменам платформы." source="Google Search Console"></hb-kpi>
+  <hb-kpi label="Средняя позиция" value="14,3" delta="-0,8" good="down" note="было 15" meaning="Средняя позиция наших страниц в выдаче." formula="Среднее по показам; меньше значит выше." source="Google Search Console"></hb-kpi>
+  <hb-kpi label="Посетители" value="6 412" delta="+11,9 %" note="было 5 730" spark="210,227,243,257,267,245,248,247,244,238,203,198,195,195,198,176,187,201,218,235,223,239,252,262,268,241,240,236" meaning="Сколько разных людей заходило на сайт. Разные устройства склеиваются по cookie GA4." formula="Уникальные пользователи GA4." source="Google Analytics 4"></hb-kpi>
+  <hb-kpi label="Визиты" value="8 975" delta="+10,5 %" note="было 8 120" spark="300,325,348,367,382,350,354,353,348,340,290,283,279,279,283,252,268,288,311,336,319,341,360,374,383,344,343,337" meaning="Сколько раз начиналась сессия на сайте. Просмотров страниц 23 140." formula="Сессии GA4." source="Google Analytics 4"></hb-kpi>
+  <hb-kpi label="Заявки" value="214" delta="+13,8 %" note="было 188" meaning="Заявки клиентов и маркетинговые заявки лендингов за период, без спама и тестовых." formula="Заявки по шести дверям приёма, по дате поступления." source="Firestore: leads, агентские лиды, маркетинговые заявки"></hb-kpi>
+  <hb-kpi label="Балл готовности" value="58" delta="+4" note="было 54" meaning="Средняя готовность клиента к сделке по скорингу. Балл есть у 37 из 214 заявок." formula="Среднее по заявкам с посчитанным баллом. Если балл не посчитан ни у одной заявки, плитка пишет «данных нет», а не ноль." source="Firestore: заявки"></hb-kpi>
+  <hb-kpi label="Доля спама" value="7 %" delta="-2 п.п." good="down" note="было 9 %" meaning="Какая часть проверенных заявок оказалась спамом: 12 из 171." formula="Спамные делить на проверенные спам-проверкой; импорт из Bitrix24 проверку не проходит." source="Firestore: заявки"></hb-kpi>
+</hb-kpi-grid>
+
+<div class="stack stack--s" data-roles="admin rk mk rm mar smm">
+  <hb-fresh label="Поиск: снято" time="2026-12-12T10:42" age="12.12.2026 10:42, из часового кеша отчётов"></hb-fresh>
+  <hb-fresh label="Посещения: снято" time="2026-12-12T10:42" age="12.12.2026 10:42, свежим запросом к источнику"></hb-fresh>
+</div>
+
+<hb-tabs label="Разделы веб-аналитики" data-roles="admin rk mk rm mar smm">
+  <hb-tab key="search" label="Поиск" panel="wa-p-search" selected></hb-tab>
+  <hb-tab key="behaviour" label="Поведение" panel="wa-p-behaviour"></hb-tab>
+</hb-tabs>
+
+<div id="wa-p-search" class="stack" data-roles="admin rk mk rm mar smm">
+  <div class="hb-grid hb-grid--2">
+    <hb-panel title="Переходы из поиска по дням"><p class="note">Пунктир: прошлое окно</p>
+      <hb-line-chart label="Переходы из поиска по дням" name="Переходы" values="42,46,51,54,57,51,52,52,51,49,40,39,38,38,39,33,36,40,44,48,45,49,53,55,57,50,50,49" name2="Прошлое окно" values2="44,43,41,34,33,32,32,33,28,30,34,37,40,38,41,45,46,48,42,42,41,35,39,43,45,48,43,45" labels="15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart></hb-panel>
+    <hb-panel title="Показы в поиске по дням"><p class="note">Пунктир: прошлое окно</p>
+      <hb-line-chart label="Показы в поиске по дням" name="Показы" values="1700,1858,2005,2129,2224,2019,2044,2038,2006,1958,1639,1593,1564,1563,1594,1393,1493,1622,1771,1929,1820,1964,2084,2174,2230,1984,1973,1939" name2="Прошлое окно" values2="1726,1699,1658,1388,1349,1325,1324,1350,1180,1264,1374,1500,1634,1541,1663,1765,1841,1889,1680,1671,1642,1440,1573,1698,1803,1883,1710,1730" labels="15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart></hb-panel>
+  </div>
+  <hb-panel title="Запросы, по которым нас находят"><p class="note">Search Console</p>
+    <hb-col-table id="wa-q" label="Запросы, по которым нас находят" min-width="900px">
+      <hb-col key="k" label="Запрос" width="minmax(220px, 2fr)" primary></hb-col>
+      <hb-col key="s" label="Доля" width="80px" numeric></hb-col>
+      <hb-col key="c" label="Переходы" width="96px" numeric></hb-col>
+      <hb-col key="p" label="Было" width="120px" numeric></hb-col>
+      <hb-col key="i" label="Показы" width="96px" numeric></hb-col>
+      <hb-col key="r" label="Доля переходов" width="120px" numeric></hb-col>
+      <hb-col key="pos" label="Позиция" width="90px" numeric></hb-col>
+      <hb-row key="Дубай купить квартиру"><hb-cell><span class="hbct__l1">Дубай купить квартиру</span></hb-cell><hb-cell><span class="hbct__l1">34,8 %</span><hb-progress value="34.8" label="Доля 34,8 %"></hb-progress></hb-cell><hb-cell><span class="hbct__l1">212</span></hb-cell><hb-cell><span class="hbct__l1">176 (+20%)</span></hb-cell><hb-cell><span class="hbct__l1">6 840</span></hb-cell><hb-cell><span class="hbct__l1">3,1 %</span></hb-cell><hb-cell><span class="hbct__l1">4,2</span></hb-cell></hb-row>
+      <hb-row key="недвижимость в оаэ для россиян"><hb-cell><span class="hbct__l1">недвижимость в оаэ для россиян</span></hb-cell><hb-cell><span class="hbct__l1">24,3 %</span><hb-progress value="24.3" label="Доля 24,3 %"></hb-progress></hb-cell><hb-cell><span class="hbct__l1">148</span></hb-cell><hb-cell><span class="hbct__l1">131 (+13%)</span></hb-cell><hb-cell><span class="hbct__l1">5 120</span></hb-cell><hb-cell><span class="hbct__l1">2,9 %</span></hb-cell><hb-cell><span class="hbct__l1">5,8</span></hb-cell></hb-row>
+      <hb-row key="housebook недвижимость"><hb-cell><span class="hbct__l1">housebook недвижимость</span></hb-cell><hb-cell><span class="hbct__l1">15,7 %</span><hb-progress value="15.7" label="Доля 15,7 %"></hb-progress></hb-cell><hb-cell><span class="hbct__l1">96</span></hb-cell><hb-cell><span class="hbct__l1">88 (+9%)</span></hb-cell><hb-cell><span class="hbct__l1">410</span></hb-cell><hb-cell><span class="hbct__l1">23,4 %</span></hb-cell><hb-cell><span class="hbct__l1">1,2</span></hb-cell></hb-row>
+      <hb-row key="апартаменты пхукет цены"><hb-cell><span class="hbct__l1">апартаменты пхукет цены</span></hb-cell><hb-cell><span class="hbct__l1">11,6 %</span><hb-progress value="11.6" label="Доля 11,6 %"></hb-progress></hb-cell><hb-cell><span class="hbct__l1">71</span></hb-cell><hb-cell><span class="hbct__l1">54 (+31%)</span></hb-cell><hb-cell><span class="hbct__l1">3 260</span></hb-cell><hb-cell><span class="hbct__l1">2,2 %</span></hb-cell><hb-cell><span class="hbct__l1">9,6</span></hb-cell></hb-row>
+      <hb-row key="ипотека для нерезидентов испания"><hb-cell><span class="hbct__l1">ипотека для нерезидентов испания</span></hb-cell><hb-cell><span class="hbct__l1">7,2 %</span><hb-progress value="7.2" label="Доля 7,2 %"></hb-progress></hb-cell><hb-cell><span class="hbct__l1">44</span></hb-cell><hb-cell><span class="hbct__l1">49 (-10%)</span></hb-cell><hb-cell><span class="hbct__l1">2 980</span></hb-cell><hb-cell><span class="hbct__l1">1,5 %</span></hb-cell><hb-cell><span class="hbct__l1">12,4</span></hb-cell></hb-row>
+      <hb-row key="налог на недвижимость в дубае"><hb-cell><span class="hbct__l1">налог на недвижимость в дубае</span></hb-cell><hb-cell><span class="hbct__l1">6,4 %</span><hb-progress value="6.4" label="Доля 6,4 %"></hb-progress></hb-cell><hb-cell><span class="hbct__l1">39</span></hb-cell><hb-cell><span class="hbct__l1">22 (+77%)</span></hb-cell><hb-cell><span class="hbct__l1">2 140</span></hb-cell><hb-cell><span class="hbct__l1">1,8 %</span></hb-cell><hb-cell><span class="hbct__l1">11,1</span></hb-cell></hb-row>
+    </hb-col-table>
+  </hb-panel>
+  <hb-panel title="Страницы, которые находят в поиске"><p class="note">Search Console</p>
+    <hb-col-table id="wa-p" label="Страницы, которые находят в поиске" min-width="800px">
+      <hb-col key="k" label="Страница" width="minmax(220px, 2fr)" primary></hb-col>
+      <hb-col key="s" label="Доля" width="80px" numeric></hb-col>
+      <hb-col key="c" label="Переходы" width="96px" numeric></hb-col>
+      <hb-col key="p" label="Было" width="120px" numeric></hb-col>
+      <hb-col key="i" label="Показы" width="96px" numeric></hb-col>
+      <hb-col key="pos" label="Позиция" width="90px" numeric></hb-col>
+      <hb-row key="/ru/uae/dubai"><hb-cell><span class="hbct__l1">/ru/uae/dubai</span></hb-cell><hb-cell><span class="hbct__l1">37,5 %</span><hb-progress value="37.5" label="Доля 37,5 %"></hb-progress></hb-cell><hb-cell><span class="hbct__l1">301</span></hb-cell><hb-cell><span class="hbct__l1">258 (+17%)</span></hb-cell><hb-cell><span class="hbct__l1">9 400</span></hb-cell><hb-cell><span class="hbct__l1">6,2</span></hb-cell></hb-row>
+      <hb-row key="/ru/blog/pokupka-v-dubae-2026"><hb-cell><span class="hbct__l1">/ru/blog/pokupka-v-dubae-2026</span></hb-cell><hb-cell><span class="hbct__l1">23,4 %</span><hb-progress value="23.4" label="Доля 23,4 %"></hb-progress></hb-cell><hb-cell><span class="hbct__l1">188</span></hb-cell><hb-cell><span class="hbct__l1">140 (+34%)</span></hb-cell><hb-cell><span class="hbct__l1">7 150</span></hb-cell><hb-cell><span class="hbct__l1">4,8</span></hb-cell></hb-row>
+      <hb-row key="/ru/thailand/phuket"><hb-cell><span class="hbct__l1">/ru/thailand/phuket</span></hb-cell><hb-cell><span class="hbct__l1">16,5 %</span><hb-progress value="16.5" label="Доля 16,5 %"></hb-progress></hb-cell><hb-cell><span class="hbct__l1">132</span></hb-cell><hb-cell><span class="hbct__l1">121 (+9%)</span></hb-cell><hb-cell><span class="hbct__l1">5 210</span></hb-cell><hb-cell><span class="hbct__l1">8,7</span></hb-cell></hb-row>
+      <hb-row key="/ru/"><hb-cell><span class="hbct__l1">/ru/</span></hb-cell><hb-cell><span class="hbct__l1">14,6 %</span><hb-progress value="14.6" label="Доля 14,6 %"></hb-progress></hb-cell><hb-cell><span class="hbct__l1">117</span></hb-cell><hb-cell><span class="hbct__l1">109 (+7%)</span></hb-cell><hb-cell><span class="hbct__l1">3 980</span></hb-cell><hb-cell><span class="hbct__l1">7,3</span></hb-cell></hb-row>
+      <hb-row key="/ru/spain/marbella"><hb-cell><span class="hbct__l1">/ru/spain/marbella</span></hb-cell><hb-cell><span class="hbct__l1">8,0 %</span><hb-progress value="8.0" label="Доля 8,0 %"></hb-progress></hb-cell><hb-cell><span class="hbct__l1">64</span></hb-cell><hb-cell><span class="hbct__l1">70 (-9%)</span></hb-cell><hb-cell><span class="hbct__l1">2 430</span></hb-cell><hb-cell><span class="hbct__l1">13,5</span></hb-cell></hb-row>
+    </hb-col-table>
+  </hb-panel>
+  <hb-panel title="Домены платформы" tip="Числа выше - сумма по доменам платформы. Здесь видно, сколько дал каждый.">
+    <hb-bar-list label="Домены платформы" name="Переходов" name2="Показов">
+      <hb-option value="1180" value2="44 600" note="91,9 %">housebook.global</hb-option>
+      <hb-option value="74" value2="3 410" note="5,8 %">housebook.ae</hb-option>
+      <hb-option value="30" value2="910" note="2,3 %">housebook.th</hb-option>
+    </hb-bar-list>
+  </hb-panel>
+</div>
+
+<div id="wa-p-behaviour" class="stack" data-roles="admin rk mk rm mar smm" hidden>
+  <div class="hb-grid hb-grid--2">
+    <hb-panel title="Посетители по дням"><p class="note">Пунктир: прошлое окно</p>
+      <hb-line-chart label="Посетители по дням" name="Посетители" values="210,227,243,257,267,245,248,247,244,238,203,198,195,195,198,176,187,201,218,235,223,239,252,262,268,241,240,236" name2="Прошлое окно" values2="221,219,213,182,177,175,175,177,158,168,180,195,211,200,214,226,235,240,216,215,212,188,203,218,230,239,220,223" labels="15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart></hb-panel>
+    <hb-panel title="Визиты по дням"><p class="note">Пунктир: прошлое окно</p>
+      <hb-line-chart label="Визиты по дням" name="Визиты" values="300,325,348,367,382,350,354,353,348,340,290,283,279,279,283,252,268,288,311,336,319,341,360,374,383,344,343,337" name2="Прошлое окно" values2="314,309,302,258,252,248,248,252,224,238,256,276,299,283,303,320,332,340,306,305,299,267,289,309,326,339,311,315" labels="15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart></hb-panel>
+  </div>
+<div class="ov-grid">
+  <hb-panel title="Откуда приходят"><p class="note">Каналы привлечения</p>
+    <hb-bar-list label="Откуда приходят" name="Визитов" name2="Посетителей">
+      <hb-option value="4 310" value2="3 280" note="48,0 %">Органический поиск</hb-option>
+      <hb-option value="2 120" value2="1 760" note="23,6 %">Прямые заходы</hb-option>
+      <hb-option value="1 540" value2="1 205" note="17,2 %">Соцсети и мессенджеры</hb-option>
+      <hb-option value="520" value2="410" note="5,8 %">ИИ-чаты</hb-option>
+      <hb-option value="310" value2="240" note="3,5 %">Почта и рассылки</hb-option>
+      <hb-option value="175" value2="150" note="1,9 %">Прочее</hb-option>
+    </hb-bar-list>
+  </hb-panel>
+  <hb-panel title="Из каких стран"><p class="note">Страны посетителей</p>
+    <hb-bar-list label="Из каких стран" name="Визитов" name2="Посетителей">
+      <hb-option value="2 840" value2="2 010" note="39,1 %">ОАЭ</hb-option>
+      <hb-option value="2 210" value2="1 760" note="30,4 %">Россия</hb-option>
+      <hb-option value="1 150" value2="890" note="15,8 %">Казахстан</hb-option>
+      <hb-option value="640" value2="510" note="8,8 %">Таиланд</hb-option>
+      <hb-option value="420" value2="330" note="5,8 %">Турция</hb-option>
+    </hb-bar-list>
+  </hb-panel>
+</div>
+  <div class="hb-grid hb-grid--2">
+    <hb-panel title="Соцсети и мессенджеры"><p class="note">Источник визита, GA4</p>
+    <hb-bar-list label="Соцсети и мессенджеры" name="Визитов" name2="Посетителей">
+      <hb-option value="680" value2="540" note="44,2 %">Telegram</hb-option>
+      <hb-option value="410" value2="330" note="26,6 %">WhatsApp</hb-option>
+      <hb-option value="290" value2="240" note="18,8 %">Instagram</hb-option>
+      <hb-option value="160" value2="130" note="10,4 %">YouTube</hb-option>
+    </hb-bar-list>
+    </hb-panel>
+    <hb-panel title="Органика: поисковики и ИИ-чаты"><p class="note">Источник визита, GA4</p>
+    <hb-bar-list label="Органика: поисковики и ИИ-чаты" name="Визитов" name2="Посетителей">
+      <hb-option value="3 620" value2="2 790" note="74,9 %">Google (поисковик)</hb-option>
+      <hb-option value="560" value2="470" note="11,6 %">Yandex (поисковик)</hb-option>
+      <hb-option value="130" value2="110" note="2,7 %">Bing (поисковик)</hb-option>
+      <hb-option value="340" value2="280" note="7,0 %">ChatGPT (ИИ-чат)</hb-option>
+      <hb-option value="180" value2="150" note="3,7 %">Perplexity (ИИ-чат)</hb-option>
+    </hb-bar-list>
+    </hb-panel>
+  </div>
+  <p class="note">Визитов всего 8 975.<hb-info-tip text="Визиты по группам: соцсети 1 540, поиск 4 310, ИИ 520, прямые 2 120, почта 310, прочее 175. Группы и источники читаются отдельными запросами к GA4, поэтому могут расходиться на единицы визитов."></hb-info-tip></p>
+<div class="ov-grid ov-grid--even">
+  <hb-panel title="Открытые экраны кабинетов" tip="Какими разделами кабинетов пользуются: просмотры страниц кабинетов агентов, локальных партнёров и застройщиков по GA4. Это открытые экраны, а не нажатые кнопки; кабинеты считаются после согласия на cookie."><p class="note">Экраны, а не клики</p>
+    <hb-bar-list label="Открытые экраны кабинетов" name="Просмотров" name2="Посетителей">
+      <hb-option value="3 210" value2="240" note="50,3 %">Кабинет агента: Заявки</hb-option>
+      <hb-option value="1 870" value2="212" note="29,3 %">Кабинет агента: Клиенты</hb-option>
+      <hb-option value="960" value2="58" note="15,0 %">Кабинет партнёра: Заявки</hb-option>
+      <hb-option value="340" value2="21" note="5,3 %">Кабинет застройщика: Проекты</hb-option>
+    </hb-bar-list>
+  </hb-panel>
+  <hb-panel title="Какие страницы смотрят">
+    <hb-bar-list label="Какие страницы смотрят" name="Просмотров" name2="Посетителей">
+      <hb-option value="4 120" value2="2 960" note="31,4 %">/ru/uae/dubai</hb-option>
+      <hb-option value="3 840" value2="3 010" note="29,3 %">/ru/</hb-option>
+      <hb-option value="2 260" value2="1 850" note="17,2 %">/ru/blog/pokupka-v-dubae-2026</hb-option>
+      <hb-option value="1 905" value2="1 440" note="14,5 %">/ru/thailand/phuket</hb-option>
+      <hb-option value="980" value2="760" note="7,5 %">/ru/spain/marbella</hb-option>
+    </hb-bar-list>
+  </hb-panel>
+</div>
+</div>
+
+<div class="ov-grid" data-roles="admin rk mk rm mar smm">
+  <hb-panel title="Заявки по источникам" tip="Сравнение с 18.10.2026 - 14.11.2026, по дате поступления. Изменение к прошлому окну: форма «Подобрать» +16 %, лендинги +30 %, WhatsApp +10 %, Telegram-бот -16 %, агентские лиды +25 %, маркетинговые лендинги +50 %."><p class="note">Без спама и тестовых</p>
+    <hb-bar-list label="Заявки по источникам" name="Заявок" name2="Прошлое окно">
+      <hb-option value="86" value2="74" note="40,2 %">Сайт: форма «Подобрать»</hb-option>
+      <hb-option value="52" value2="40" note="24,3 %">Реклама: лендинги</hb-option>
+      <hb-option value="34" value2="31" note="15,9 %">WhatsApp</hb-option>
+      <hb-option value="21" value2="25" note="9,8 %">Telegram-бот</hb-option>
+      <hb-option value="15" value2="12" note="7,0 %">Агентские лиды</hb-option>
+      <hb-option value="6" value2="4" note="2,8 %">Маркетинговые лендинги</hb-option>
+    </hb-bar-list>
+  </hb-panel>
+  <hb-panel title="Баллы готовности" tip="Границы корзин - категории скоринга платформы: горячие от 81 балла, квалифицированные от 61, тёплые от 41."><p class="note">Балл есть у 37 из 214</p>
+    <hb-share-bar label="Баллы готовности" total="37">
+      <hb-option value="6" tone="err" note="16,2 %">Горячие (от 81)</hb-option>
+      <hb-option value="14" tone="warn" note="37,8 %">Квалифицированные (61-80)</hb-option>
+      <hb-option value="11" tone="1" note="29,7 %">Тёплые (41-60)</hb-option>
+      <hb-option value="6" tone="muted" note="16,2 %">Холодные (до 40)</hb-option>
+    </hb-share-bar>
+  </hb-panel>
+</div>
+
+<hb-disclose summary="Источники данных (2) · обновлено 12.12.2026" data-roles="admin rk mk rm mar smm">
+  <ul class="stack stack--s">
+    <li><a class="btn btn--link btn--t" href="#" data-act="toast:Открыт отчёт Google Search Console (внешняя ссылка в демо)">Google Search Console: отчёт по эффективности</a></li>
+    <li><a class="btn btn--link btn--t" href="#" data-act="toast:Открыт ресурс Google Analytics 4 (внешняя ссылка в демо)">Google Analytics 4: ресурс платформы</a></li>
+  </ul>
+</hb-disclose>
+
+<div data-mock-only>
+<h2 class="h4">Состояния макета</h2>
+<div class="stack">
+  <hb-loading shape="tiles" label="Загрузка веб-аналитики"></hb-loading>
+  <hb-notice tone="err" icon="circle-alert">Поиск не прочитан: Google отказал в доступе.<hb-info-tip text="Нужно выдать сервисному аккаунту право на чтение в Search Console. Остальные карточки раздела показывают свои данные и на этот отказ не опираются."></hb-info-tip></hb-notice>
+  <hb-notice tone="err" icon="circle-alert">Сводка заявок не прочитана.<hb-info-tip text="Коллекция заявок не отвечает; остальные карточки раздела показывают свои данные."></hb-info-tip></hb-notice>
+  <hb-empty kind="genuine" icon="search" title="Запросов за период нет">Для молодого домена это норма.<hb-info-tip text="Запросы появляются после первых показов."></hb-info-tip></hb-empty>
+  <hb-empty kind="genuine" icon="layout-dashboard" title="Открытых экранов кабинетов нет">Без согласия на cookie просмотр не считается.</hb-empty>
+  <hb-empty kind="genuine" icon="file-text" title="Заявок за период нет">Коллекции прочитаны, записей нет.</hb-empty>
+  <hb-stat label="Балл готовности" value="данных нет" note="балл не посчитан, это не ноль" plain></hb-stat>
+  <hb-empty kind="restricted" icon="lock" title="Раздел закрыт для вашей роли">Раздел открыт контенту и маркетингу.</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось получить веб-аналитику"><button slot="action" type="button" class="btn btn--s">Обновить</button></hb-empty>
+</div>
+
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка прав «Смотреть плитки и обе вкладки, менять период, Обновить»: восемь плиток здоровья платформы (каждая с шторкой «откуда число» и сравнением с прошлым окном), две строки свежести («из часового кеша» / «свежим запросом»), вкладки «Поиск» и «Поведение» (hb-tabs, панели на странице), переключатель периода 7 / 28 / 90 дней (по умолчанию 28) и кнопка «Обновить»; страница открыта admin, rk, mk, rm, mar, smm (data-page-roles и data-roles), у остальных ролей вкладки нет (состояние «Раздел закрыт» ниже).</li>
+<li>Расхождений в таблице прав нет: выгрузок, записей и отправок на странице нет, отчёты кешируются на час.</li>
+<li>Вид (проход 13.12.2026): восемь плиток hb-kpi с изменением к прошлому окну (delta из строк «было»; мини-графики у переходов, показов, посетителей и визитов из уже имеющихся рядов по дням); распределения без рабочих действий переведены из таблиц с полосами hb-progress в hb-bar-list (домены, каналы, соцсети, органика, страны, экраны кабинетов, страницы просмотров, заявки по источникам; колонка «Доля» стала подписью справа, «Посетители» второй полосой) и hb-share-bar (баллы готовности, 37 заявок); таблицы запросов и страниц поиска остались таблицами (шесть чисел в строке); «Откуда приходят» и «Из каких стран», «Экраны кабинетов» и «Какие страницы смотрят», «Заявки по источникам» и «Баллы готовности» поставлены в пары.</li>
+<li>Вкладка «Поиск»: два графика по дням, таблицы «Запросы, по которым нас находят», «Страницы, которые находят в поиске», «Домены платформы» (с колонками «Было» и изменением, «Доля переходов», «Позиция»).</li>
+<li>Вкладка «Поведение»: графики «Посетители по дням» и «Визиты по дням», «Откуда приходят», «Соцсети и мессенджеры», «Органика: поисковики и ИИ-чаты» со строкой сверки визитов по группам, «Из каких стран», «Открытые экраны кабинетов», «Какие страницы смотрят».</li>
+<li>Под вкладками: «Заявки по источникам» и «Баллы готовности» (с числом заявок, у которых балл посчитан), панель «Источники данных» со ссылками на Search Console и GA4 и датой обновления.</li>
+<li>Состояния: загрузка, отказ источника с причиной словами (поиск и заявки), пустые таблицы (молодой домен, нет экранов кабинетов, нет заявок), «данных нет» вместо нуля у среднего балла, раздел закрыт, ошибка загрузки.</li>
+<li>Пунктов BIT-145 для этой страницы нет; держится таблица прав и справочник текущей админки (всё, что есть сейчас, сохранено).</li>
+<li>Список с долями (SharesList): теперь hb-bar-list с подписью доли справа; в таблицах запросов и страниц поиска доля осталась колонкой с hb-progress.</li>
+<li>«Источники данных» - hb-disclose, свёрнут, как в текущей админке. Строки «снято ...» - hb-fresh. Графики по дням - hb-line-chart со второй серией «Прошлое окно» пунктиром, период сравнения в подписи над графиком.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 1/1, пунктов BIT-145 0/0 (нет отдельных), самописного: 0, исправлено: ничего не потребовалось ; нужны компоненты: SharesList (полоса доли), HbDisclose (Источники данных), hb-fresh, вторая линия сравнения и подпись периода у hb-line-chart ; не исправить: нет -->
+</body></html>

@@ -1,0 +1,143 @@
+/* hb-kab-ag-media.css - экран «Медиапартнёр» кабинета агента (/partner/media). Перенос из макета mediapartner*.dc.html (P12).
+   Всё внутри корня .mp-ag: админка и кабинет партнёра эти правила не видят, общий hb-kab-mp.css не тронут.
+   Селекторы в духе кита: :where(.hb) .mp-ag ..., тоны только из --hb-*, своих hex нет.
+   Чего нет в ките и почему:
+   - .w2t: ряд плиток «Реклама / клиенты / начисления / следующий месяц» (в ките нет сетки плиток с большим числом);
+   - переоформление .now / .phase / .lane / .q под карточки макета (.mtask, .mphase, .mlane): разметка и якоря Спутника остались
+     прежними, поэтому вид меняется здесь, а не новыми классами;
+   - .mtbl: таблица с подписью ячеек в карточке на телефоне, шапкой без капса и числовой колонкой справа. */
+
+/* ---------- .w2t: ряд итоговых плиток ---------- */
+:where(.hb) .mp-ag .w2t { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--hb-sp-4); margin: 0; padding: 0; list-style: none; }
+:where(.hb) .mp-ag .w2t__c { display: grid; align-content: start; gap: var(--hb-sp-3); padding: 16px 20px; box-sizing: border-box; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); color: var(--hb-ink); min-width: 0; }
+:where(.hb) .mp-ag .w2t__c.is-hl { padding: 16px 20px; border: 2px solid var(--hb-accent); background: var(--hb-tint); }
+:where(.hb) .mp-ag .w2t__f { display: grid; gap: var(--hb-sp-1); justify-items: start; }
+:where(.hb) .mp-ag .w2t__l { font-size: var(--hb-fs-min); line-height: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--hb-ink-2); }
+:where(.hb) .mp-ag .w2t__v { font-size: var(--hb-fs-num-m); line-height: 34px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--hb-ink); white-space: nowrap; }
+:where(.hb) .mp-ag .w2t__c.is-zero .w2t__v { color: var(--hb-ink-2); }
+:where(.hb) .mp-ag .w2t__n { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+
+/* ---------- заголовок блока: название слева, пояснение или кнопка справа ---------- */
+:where(.hb) .mp-ag .mhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--hb-sp-4); }
+:where(.hb) .mp-ag .mhead h2, :where(.hb) .mp-ag .mhead .note { margin: 0; }
+
+/* ---------- «Что сделать сейчас»: карточка с акцентной рамкой (.mtask) ---------- */
+:where(.hb) .mp-ag .panel.now { gap: 12px; padding: 20px 24px; border: 2px solid var(--hb-accent); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+:where(.hb) .mp-ag .panel.now--theirs, :where(.hb) .mp-ag .panel.now--done { border: 1px solid var(--hb-line); background: var(--hb-sunken); }
+:where(.hb) .mp-ag .now > * { margin: 0; min-width: 0; }
+:where(.hb) .mp-ag .now__eye { gap: 8px 12px; }
+:where(.hb) .mp-ag .now__eye h2 { margin: 0; }
+:where(.hb) .mp-ag .now .btn { max-width: 100%; white-space: normal; text-align: center; } /* длинная подпись («Скопировать назначение платежа») переносится, а не выступает за рамку панели на 390 */
+:where(.hb) .mp-ag .q { border-radius: var(--hb-r-m); }
+:where(.hb) .mp-ag .q > summary b { font-size: var(--hb-fs-text); line-height: 24px; font-weight: 600; color: var(--hb-ink); }
+
+/* ---------- «Ваш путь»: три карточки-фазы вместо одной большой плашки (.mphase) ---------- */
+:where(.hb) .mp-ag .panel[data-guide="sourcer.media.path"] { padding: 0; border: 0; background: none; box-shadow: none; }
+:where(.hb) .mp-ag .phase { gap: 8px; padding: 16px 16px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+:where(.hb) .mp-ag .phase__t { font-size: var(--hb-fs-text); line-height: 24px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--hb-ink); }
+:where(.hb) .mp-ag .phase > p:not(.phase__t) { margin: 0; color: var(--hb-ink-2); }
+:where(.hb) .mp-ag .phase .disclose { margin-top: 4px; }
+:where(.hb) .mp-ag .phase .steps--path { margin-top: 12px; }
+
+/* ---------- дорожки «Работа» (.mlane): рамка, у дорожки с делом акцентная ---------- */
+:where(.hb) .mp-ag .lanes { gap: 8px; }
+:where(.hb) .mp-ag .lane--d { border-radius: var(--hb-r-l); }
+:where(.hb) .mp-ag .lane--need { border: 2px solid var(--hb-accent); box-shadow: none; }
+:where(.hb) .mp-ag .lane__sum { padding: 12px 16px; gap: 8px 12px; }
+:where(.hb) .mp-ag .lane__id { flex: 1 1 220px; min-width: 0; }
+:where(.hb) .mp-ag .lane__sum .lane__id { min-width: 0; }
+:where(.hb) .mp-ag .lane__id b { font-size: var(--hb-fs-text); line-height: 24px; font-weight: 600; color: var(--hb-ink); }
+:where(.hb) .mp-ag .lane__id small { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .mp-ag .lane__st { flex: 0 1 auto; }
+:where(.hb) .mp-ag .lane__body { gap: 12px; padding: 0 16px 16px; }
+:where(.hb) .mp-ag .lane__body > * { margin: 0; min-width: 0; }
+:where(.hb) .mp-ag .lane__body .btn { max-width: 100%; white-space: normal; text-align: center; }
+:where(.hb) .mp-ag .lane__body .facts, :where(.hb) .mp-ag .mfacts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+:where(.hb) .mp-ag .lane__body .facts > div, :where(.hb) .mp-ag .mfacts > div { display: grid; gap: 4px; }
+:where(.hb) .mp-ag .lane__body .facts dt, :where(.hb) .mp-ag .mfacts dt { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .mp-ag .lane__body .facts dd, :where(.hb) .mp-ag .mfacts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--hb-ink); overflow-wrap: anywhere; }
+
+/* ---------- .mtbl: таблица платежей и бюджета ---------- */
+:where(.hb) .mp-ag .tbl.mtbl { width: 100%; box-sizing: border-box; }
+:where(.hb) .mp-ag .mtbl > table { width: 100%; }
+:where(.hb) .mp-ag .mtbl thead th { font-size: var(--hb-fs-small); line-height: 20px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--hb-ink-2); }
+:where(.hb) .mp-ag .mtbl td, :where(.hb) .mp-ag .mtbl tbody th[scope="row"] { font-size: var(--hb-fs-text); line-height: 24px; }
+:where(.hb) .mp-ag .mtbl .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(.hb) .mp-ag .mtbl__mute { color: var(--hb-ink-3); }
+:where(.hb) .mp-ag .mtbl__how { flex: 0 0 auto; }
+
+@media (min-width: 640px) {
+  :where(.hb) .mp-ag .mtbl :is(th, td) { padding: 12px 16px; vertical-align: middle; }
+  :where(.hb) .mp-ag .mtbl--pay > table, :where(.hb) .mp-ag .mtbl--bud > table { table-layout: fixed; }
+  :where(.hb) .mp-ag .mtbl--pay thead th:nth-child(1) { width: 20%; }
+  :where(.hb) .mp-ag .mtbl--pay thead th:nth-child(2) { width: 18%; }
+  :where(.hb) .mp-ag .mtbl--pay thead th:nth-child(3) { width: 16%; }
+  :where(.hb) .mp-ag .mtbl--pay thead th:nth-child(4) { width: 22%; }
+  :where(.hb) .mp-ag .mtbl--pay thead th:nth-child(5) { width: 24%; }
+  :where(.hb) .mp-ag .mtbl--bud thead th:nth-child(1) { width: 24%; }
+  :where(.hb) .mp-ag .mtbl--bud thead th:nth-child(n+2) { width: 19%; }
+}
+
+/* ---------- телефон ---------- */
+@media (max-width: 1099px) {
+  :where(.hb) .mp-ag .w2t { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  :where(.hb) .mp-ag .w2t { gap: var(--hb-sp-3); }
+  :where(.hb) .mp-ag .w2t__c { padding: 12px 16px; }
+  :where(.hb) .mp-ag .w2t__c.is-hl { padding: 12px 16px; grid-column: 1 / -1; }
+  :where(.hb) .mp-ag .w2t__c:last-child { grid-column: 1 / -1; }
+  :where(.hb) .mp-ag .panel.now { padding: 16px 16px; }
+  :where(.hb) .mp-ag .now .mform, :where(.hb) .mp-ag .now .hb-grid { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb) .mp-ag .phase { padding: 12px 12px; }
+}
+
+/* ---------- пакет 10: «Реклама по вашему заказу» (.mst) и «Отчёты за месяц» (.mst__rep, .mst__rp) ----------
+   Перенос правил макета как есть: kit-novoe.css, блок «mst (K13)» и его адаптив «mst: адаптив», поправка 07.11 про цвет
+   подсказки, `.tbl--stack td.tcell--long` (телефон). Префикс `:where(.hb .mp-ag)` держит вес правил равным
+   макету (там они без корня): кит `.chart__*` перебивается, а тёмная тема кита (`html.dusk ... .chart__c i`) - нет, как в макете.
+   Чего нет в ките и почему: строка свежести с меткой, плитки в шесть и три колонки, столбики по дням с подсказкой и
+   неполным днём, полосы статусов, ряд остановки, список отчётов и окно отчёта - экранный блок медиапартнёра. */
+:where(.hb .mp-ag) .mst__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+:where(.hb .mp-ag) .mst__bar .fresh { margin: 0; }
+:where(.hb .mp-ag) .facts.mst__f6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+:where(.hb .mp-ag) .facts.mst__f3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:where(.hb .mp-ag) .mst__ch .chart__cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; align-items: end; height: 240px; background: linear-gradient(var(--hb-line), var(--hb-line)) 0 calc(100% - 42px) / 100% 1px no-repeat; }
+:where(.hb .mp-ag) .mst__ch .chart__c { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; height: 100%; min-width: 0; margin: 0; padding: 0; border: 0; background: none; font: inherit; text-align: center; border-radius: 8px; cursor: pointer; }
+:where(.hb .mp-ag) .mst__ch .chart__c:focus-visible { outline: var(--hb-ring); outline-offset: 2px; }
+:where(.hb .mp-ag) .mst__ch .chart__c > b { font-size: 13px; line-height: 16px; font-weight: 600; color: var(--hb-ink); white-space: nowrap; }
+:where(.hb .mp-ag) .mst__ch .chart__c i { display: block; width: min(100%, 40px); height: max(4px, calc((100% - 72px) * var(--hb-h) / 100)); border-radius: 8px 8px 0 0; background: var(--hb-tint); box-shadow: inset 0 3px 0 var(--hb-accent); transition: background .15s; }
+:where(.hb .mp-ag) .mst__ch .chart__c.is-max i { background: var(--hb-jade); box-shadow: none; }
+:where(.hb .mp-ag) .mst__ch .chart__c.is-tip i { background: var(--hb-jade); box-shadow: none; }
+:where(.hb .mp-ag) .mst__ch .chart__c.is-part i { background: repeating-linear-gradient(135deg, var(--hb-accent) 0 2px, transparent 2px 8px); box-shadow: inset 0 2px 0 var(--hb-accent); }
+:where(.hb .mp-ag) .mst__ch .chart__cols:has(.is-tip) .chart__c:not(.is-tip) i { opacity: .45; }
+:where(.hb .mp-ag) .mst__ch .chart__c span.mst__lb { min-height: 36px; font-size: 13px; line-height: 16px; color: var(--hb-ink-2); white-space: normal; overflow-wrap: normal; }
+:where(.hb .mp-ag) .mst__ch .chart__c span.mst__lb.is-wide { white-space: nowrap; margin: 0 -12px; }
+:where(.hb .mp-ag) .mst__ch .chart__c.is-tip span.mst__lb { color: var(--hb-ink); }
+:where(.hb .mp-ag) .mst__tip { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); z-index: 5; padding: 8px 12px; border-radius: var(--hb-r-s); background: var(--hb-ink); color: var(--hb-paper); font-size: 13px; line-height: 20px; font-weight: 400; white-space: nowrap; text-align: left; box-shadow: var(--hb-e3); pointer-events: none; }
+:where(.hb .mp-ag) .mst__tip.is-l { left: 0; transform: none; }
+:where(.hb .mp-ag) .mst__tip.is-r { left: auto; right: 0; transform: none; }
+:where(.hb .mp-ag) .mst__tip strong { font-weight: 600; }
+:where(.hb .mp-ag) .mst__ch .chart__c .mst__tip, :where(.hb .mp-ag) .mst__ch .chart__c .mst__tip strong { color: var(--hb-paper); }
+:where(.hb .mp-ag) .mst__stop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+:where(.hb .mp-ag) .mst__rep { list-style: none; margin: 0; padding: 0; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-paper); }
+:where(.hb .mp-ag) .mst__rep li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; }
+:where(.hb .mp-ag) .mst__rep li + li { border-top: 1px solid var(--hb-line); }
+:where(.hb .mp-ag) .mst__rep li > span:first-child { flex: 1 1 220px; min-width: 0; display: grid; }
+:where(.hb .mp-ag) .mst__rep small { font-size: 13px; line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb .mp-ag) .mst__rp { display: grid; gap: 16px; }
+:where(.hb .mp-ag) .mst__rp h3 { margin: 0 0 4px; font: 600 16px/24px var(--font-ui); color: var(--hb-ink); }
+:where(.hb .mp-ag) .mst__rp .kv { margin: 0; }
+@media (max-width: 1099px) {
+  :where(.hb .mp-ag) .facts.mst__f6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  :where(.hb .mp-ag) .facts.mst__f6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where(.hb .mp-ag) .facts.mst__f3 { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb .mp-ag) .mst__ch .chart__cols { height: 220px; gap: 4px; }
+  :where(.hb .mp-ag) .mst__ch .chart__c > b { font-size: 10px; line-height: 16px; }
+  :where(.hb .mp-ag) .mst__ch .chart__c span.mst__lb { font-size: 10px; line-height: 12px; }
+  :where(.hb .mp-ag) .mst__ch .chart__c span.mst__lb.is-wide { white-space: normal; margin: 0 -4px; font-size: 9px; line-height: 12px; }
+  :where(.hb .mp-ag) .tbl--stack td.tcell--long { text-align: left; }
+  :where(.hb .mp-ag) .tbl--stack td.tcell--long::before { display: block; float: none; max-width: none; margin: 0 0 4px; font-size: var(--hb-fs-cap); line-height: 18px; }
+}

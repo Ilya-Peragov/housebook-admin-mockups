@@ -1,0 +1,496 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Система · Интеграции - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="sistema" data-tab="integrations" data-page-roles="admin mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note" data-roles="admin mi">Связь заявок с CRM Bitrix24.<hb-info-tip text="Что куда отправлять, как сопоставлять поля, статусы и сотрудников, и где сломалось. Все восемь вкладок открыты администратору и менеджеру интеграций."></hb-info-tip></p>
+
+<hb-notice tone="ok" title="Bitrix24 подключён" icon="circle-check" data-roles="admin mi" data-show-if="bx:main.on=1">Обмен идёт.<hb-info-tip text="Портал housebook.bitrix24.ru, режим вебхука. Последняя проверка 12.12.2026 09:14."></hb-info-tip></hb-notice>
+<hb-notice tone="warn" title="Bitrix24 отключён" icon="triangle-alert" data-roles="admin mi" data-live-only data-show-if="bx:main.on=0">Обмен стоит, токены удалены.<hb-info-tip text="Подключите интеграцию на вкладке «Подключение»: данные в Bitrix24 не менялись."></hb-info-tip></hb-notice>
+
+<hb-tabs label="Интеграция с Bitrix24" data-roles="admin mi">
+  <hb-tab panel="bx-p-conn" icon="plug" selected>Подключение</hb-tab>
+  <hb-tab panel="bx-p-fields" icon="arrow-left-right">Поля</hb-tab>
+  <hb-tab panel="bx-p-sync" icon="git-compare-arrows">Синхронизация</hb-tab>
+  <hb-tab panel="bx-p-events" icon="webhook">События</hb-tab>
+  <hb-tab panel="bx-p-log" icon="scroll-text">Журнал</hb-tab>
+  <hb-tab panel="bx-p-diag" icon="activity">Диагностика</hb-tab>
+  <hb-tab panel="bx-p-queue" icon="database" count="3">Импорт и очередь</hb-tab>
+  <hb-tab panel="bx-p-staff" icon="users">Сотрудники</hb-tab>
+</hb-tabs>
+
+<!-- ============ ПОДКЛЮЧЕНИЕ ============ -->
+<div id="bx-p-conn" class="stack">
+  <hb-kpi-grid cols="3">
+    <hb-kpi label="Статус" value="Подключено" note="обмен включён" data-show-if="bx:main.on=1"></hb-kpi>
+    <hb-kpi label="Статус" value="Отключено" note="обмен стоит" tone="warn" data-live-only data-show-if="bx:main.on=0"></hb-kpi>
+    <hb-kpi label="Проверка" value="09:14" note="12.12.2026"></hb-kpi>
+    <hb-kpi label="Ошибки" value="0" note="за 7 дней"></hb-kpi>
+  </hb-kpi-grid>
+
+  <div class="ov-grid">
+  <div class="stack">
+  <hb-panel title="Подключение">
+    <div class="stack">
+      <hb-switch label="Интеграция" hint="Выключена: обмен стоит" checked data-act-change="bx:main.on=@value; log:page:sistema-bx|bx|plug|sys|Переключатель интеграции|Bitrix24: {bx:main.on}; toast:Интеграция Bitrix24: {bx:main.on}" data-roles="admin mi"></hb-switch>
+      <hb-seg label="Режим" data-roles="admin mi">
+        <hb-option selected>Вебхук</hb-option><hb-option>OAuth-приложение</hb-option>
+      </hb-seg>
+      <hb-text-field label="Домен" value="housebook.bitrix24.ru" hint="Без https://" required data-roles="admin mi"></hb-text-field>
+    </div>
+  </hb-panel>
+
+  <hb-panel title="Режим вебхука">
+    <div class="stack">
+      <hb-link-field label="URL вебхука" value="https://housebook.bitrix24.ru/rest/" data-roles="admin mi"></hb-link-field>
+      <hb-text-field label="ID пользователя" value="1" data-roles="admin mi"></hb-text-field>
+      <hb-text-field type="password" label="Секрет вебхука" value="••••••••a91f" hint="Хранится зашифрованным" data-roles="admin mi"></hb-text-field>
+    </div>
+  </hb-panel>
+
+  <hb-panel title="Режим OAuth-приложения">
+    <div class="stack">
+      <hb-text-field label="Client ID" value="local.64f1a2b3c4d5e6.00000000" data-roles="admin mi"></hb-text-field>
+      <hb-text-field type="password" label="Client Secret" value="••••••••3c7d" hint="Хранится зашифрованным" data-roles="admin mi"></hb-text-field>
+      <hb-text-field copy label="Redirect URI" value="https://housebook.global/api/bitrix24/oauth" data-roles="admin mi"></hb-text-field>
+    </div>
+  </hb-panel>
+
+  <div class="row--gap">
+    <button type="button" class="btn btn--acc" data-roles="admin mi" data-act="log:page:sistema-bx|bx|save|sys|Настройки подключения сохранены|Режим, домен и вебхук записаны; toast:Настройки подключения сохранены"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button>
+    <button type="button" class="btn" data-open="bx-test-ok" data-act="bx:main.checked=Сегодня; log:page:sistema-bx|bx|plug|ai|Проверка соединения|Подключение успешно, права на CRM есть; toast:Соединение с Bitrix проверено: ответ получен, права на CRM есть" data-show-if="bx:main.on=1" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg>Проверить</button>
+    <button type="button" class="btn" data-live-only data-show-if="bx:main.on=0" data-act="toast:Проверка не пройдена: интеграция отключена, сначала подключите её" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg>Проверить</button>
+    <button type="button" class="btn" data-open="bx-disconnect" data-show-if="bx:main.on=1" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-unplug"/></svg>Отключить</button>
+    <button type="button" class="btn btn--acc" data-live-only data-show-if="bx:main.on=0" data-act="bx:main.on=1; bx:main.checked=Сегодня; log:page:sistema-bx|bx|plug|ai|Интеграция подключена|Bitrix24 подключён заново, проверка пройдена; toast:Bitrix24 подключён заново" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg>Подключить</button>
+  </div>
+
+  </div>
+  <div class="stack">
+  <hb-panel title="Как подключить">
+    <div class="stack">
+      <p>1. Создайте входящий вебхук в Bitrix24.<hb-info-tip text="«Разработчикам - Другое - Входящий вебхук», права на CRM, пользователей и дела."></hb-info-tip></p>
+      <p>2. Скопируйте сюда URL, секрет и домен.</p>
+      <p>3. Нажмите «Сохранить», затем «Проверить».<hb-info-tip text="Для OAuth-приложения укажите Client ID, Client Secret и Redirect URI, затем авторизуйте приложение."></hb-info-tip></p>
+      <p>4. События настройте на вкладке «События».</p>
+    </div>
+  </hb-panel>
+  </div>
+  </div>
+</div>
+
+<div data-live-only>
+<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
+  <hb-day-timeline label="Журнал действий" data-events="page:sistema-bx"></hb-day-timeline>
+</hb-panel>
+</div>
+<!-- ============ ПОЛЯ ============ -->
+<div id="bx-p-fields" class="stack">
+  <div class="row--gap">
+    <hb-seg label="Сущность" data-roles="admin mi">
+      <hb-option selected>Лид · 9</hb-option><hb-option>Сделка · 7</hb-option><hb-option>Контакт · 4</hb-option><hb-option>Компания · 2</hb-option>
+    </hb-seg>
+    <button type="button" class="btn" data-roles="admin mi" data-act="toast:Поля Bitrix24 загружены: найдено 38, новых нет"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Загрузить поля</button>
+  </div>
+  <hb-col-table id="bx-fields" label="Соответствие полей: Лид" min-width="1100px">
+    <hb-col key="our" label="Наше поле" primary width="minmax(200px, 1.2fr)"></hb-col>
+    <hb-col key="dir" label="Направление" width="190px"></hb-col>
+    <hb-col key="bx" label="Поле Bitrix24" width="minmax(200px, 1.2fr)"></hb-col>
+    <hb-col key="tr" label="Преобразование" width="minmax(200px, 1fr)"></hb-col>
+    <hb-col key="on" label="Вкл." width="90px"></hb-col>
+
+    <hb-row key="f1" data-ent="bxmap:f1" data-show-if="$.exists=1">
+      <hb-cell sort="Имя клиента"><span class="hbct__l1">Имя клиента</span></hb-cell>
+      <hb-cell><hb-select small label="Направление: Имя клиента" data-roles="admin mi"><hb-option selected>Наши → Bitrix24</hb-option><hb-option>Bitrix24 → Наши</hb-option><hb-option>В обе стороны</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Поле Bitrix24: Имя клиента" data-roles="admin mi"><hb-option selected>NAME (Имя)</hb-option><hb-option>LAST_NAME (Фамилия)</hb-option><hb-option>TITLE (Название)</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Преобразование: Имя клиента" data-roles="admin mi"><hb-option>Без преобразования</hb-option><hb-option selected>Разделить на имя и фамилию</hb-option><hb-option>Телефон или email в массив</hb-option><hb-option>Заголовок лида</hb-option><hb-option>Объединить комментарии</hb-option><hb-option>Верхний регистр</hb-option><hb-option>Нижний регистр</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-switch data-act-change="$.on=@value; log:page:sistema-bx|bx|settings|sys|Соответствие поля|{$.name}: {$.on}; toast:Соответствие: {$.name}, {$.on}" aria-label="Включить соответствие: Имя клиента" checked data-roles="admin mi"></hb-switch></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия строки Имя клиента"><hb-item icon="trash-2" tone="danger" data-roles="admin mi" data-act="$.exists=0; log:page:sistema-bx|bx|trash-2|bad|Соответствие удалено|{$.name}; toast:Строка удалена: {$.name}">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="f2" data-ent="bxmap:f2" data-show-if="$.exists=1">
+      <hb-cell sort="Телефон"><span class="hbct__l1">Телефон</span></hb-cell>
+      <hb-cell><hb-select small label="Направление: Телефон" data-roles="admin mi"><hb-option selected>Наши → Bitrix24</hb-option><hb-option>Bitrix24 → Наши</hb-option><hb-option>В обе стороны</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Поле Bitrix24: Телефон" data-roles="admin mi"><hb-option selected>PHONE (Телефон)</hb-option><hb-option>EMAIL (Email)</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Преобразование: Телефон" data-roles="admin mi"><hb-option>Без преобразования</hb-option><hb-option selected>Телефон или email в массив</hb-option><hb-option>Верхний регистр</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-switch data-act-change="$.on=@value; log:page:sistema-bx|bx|settings|sys|Соответствие поля|{$.name}: {$.on}; toast:Соответствие: {$.name}, {$.on}" aria-label="Включить соответствие: Телефон" checked data-roles="admin mi"></hb-switch></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия строки Телефон"><hb-item icon="trash-2" tone="danger" data-roles="admin mi" data-act="$.exists=0; log:page:sistema-bx|bx|trash-2|bad|Соответствие удалено|{$.name}; toast:Строка удалена: {$.name}">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="f3" data-ent="bxmap:f3" data-show-if="$.exists=1">
+      <hb-cell sort="Email"><span class="hbct__l1">Email</span></hb-cell>
+      <hb-cell><hb-select small label="Направление: Email" data-roles="admin mi"><hb-option selected>Наши → Bitrix24</hb-option><hb-option>Bitrix24 → Наши</hb-option><hb-option>В обе стороны</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Поле Bitrix24: Email" data-roles="admin mi"><hb-option>PHONE (Телефон)</hb-option><hb-option selected>EMAIL (Email)</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Преобразование: Email" data-roles="admin mi"><hb-option>Без преобразования</hb-option><hb-option selected>Телефон или email в массив</hb-option><hb-option>Нижний регистр</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-switch data-act-change="$.on=@value; log:page:sistema-bx|bx|settings|sys|Соответствие поля|{$.name}: {$.on}; toast:Соответствие: {$.name}, {$.on}" aria-label="Включить соответствие: Email" checked data-roles="admin mi"></hb-switch></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия строки Email"><hb-item icon="trash-2" tone="danger" data-roles="admin mi" data-act="$.exists=0; log:page:sistema-bx|bx|trash-2|bad|Соответствие удалено|{$.name}; toast:Строка удалена: {$.name}">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="f4" data-ent="bxmap:f4" data-show-if="$.exists=1">
+      <hb-cell sort="Источник лида (авто)"><span class="hbct__l1">Источник лида (авто)</span><span class="hbct__l2">считается платформой</span></hb-cell>
+      <hb-cell><hb-select small label="Направление: Источник лида" data-roles="admin mi"><hb-option selected>Наши → Bitrix24</hb-option><hb-option>Bitrix24 → Наши</hb-option><hb-option>В обе стороны</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Поле Bitrix24: Источник лида" data-roles="admin mi"><hb-option selected>SOURCE_ID (Источник)</hb-option><hb-option>UF_CRM_SOURCE_DETAIL (Детали источника)</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Преобразование: Источник лида" data-roles="admin mi"><hb-option selected>Без преобразования</hb-option><hb-option>Верхний регистр</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-switch data-act-change="$.on=@value; log:page:sistema-bx|bx|settings|sys|Соответствие поля|{$.name}: {$.on}; toast:Соответствие: {$.name}, {$.on}" aria-label="Включить соответствие: Источник лида" checked data-roles="admin mi"></hb-switch></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия строки Источник лида"><hb-item icon="trash-2" tone="danger" data-roles="admin mi" data-act="$.exists=0; log:page:sistema-bx|bx|trash-2|bad|Соответствие удалено|{$.name}; toast:Строка удалена: {$.name}">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="f5" data-ent="bxmap:f5" data-show-if="$.exists=1">
+      <hb-cell sort="Бюджет"><span class="hbct__l1">Бюджет</span></hb-cell>
+      <hb-cell><hb-select small label="Направление: Бюджет" data-roles="admin mi"><hb-option>Наши → Bitrix24</hb-option><hb-option>Bitrix24 → Наши</hb-option><hb-option selected>В обе стороны</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Поле Bitrix24: Бюджет" data-roles="admin mi"><hb-option selected>OPPORTUNITY (Сумма)</hb-option><hb-option>UF_CRM_BUDGET (Бюджет клиента)</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Преобразование: Бюджет" data-roles="admin mi"><hb-option selected>Без преобразования</hb-option><hb-option>Верхний регистр</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-switch data-act-change="$.on=@value; log:page:sistema-bx|bx|settings|sys|Соответствие поля|{$.name}: {$.on}; toast:Соответствие: {$.name}, {$.on}" aria-label="Включить соответствие: Бюджет" data-roles="admin mi"></hb-switch></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия строки Бюджет"><hb-item icon="trash-2" tone="danger" data-roles="admin mi" data-act="$.exists=0; log:page:sistema-bx|bx|trash-2|bad|Соответствие удалено|{$.name}; toast:Строка удалена: {$.name}">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="f6" data-ent="bxmap:f6" data-show-if="$.exists=1">
+      <hb-cell sort="Комментарии (авто)"><span class="hbct__l1">Комментарии (авто)</span><span class="hbct__l2">собираются платформой</span></hb-cell>
+      <hb-cell><hb-select small label="Направление: Комментарии" data-roles="admin mi"><hb-option selected>Наши → Bitrix24</hb-option><hb-option>Bitrix24 → Наши</hb-option><hb-option>В обе стороны</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Поле Bitrix24: Комментарии" data-roles="admin mi"><hb-option selected>COMMENTS (Комментарий)</hb-option><hb-option>UF_CRM_NOTES (Заметки)</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-select small label="Преобразование: Комментарии" data-roles="admin mi"><hb-option>Без преобразования</hb-option><hb-option selected>Объединить комментарии</hb-option></hb-select></hb-cell>
+      <hb-cell><hb-switch data-act-change="$.on=@value; log:page:sistema-bx|bx|settings|sys|Соответствие поля|{$.name}: {$.on}; toast:Соответствие: {$.name}, {$.on}" aria-label="Включить соответствие: Комментарии" checked data-roles="admin mi"></hb-switch></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия строки Комментарии"><hb-item icon="trash-2" tone="danger" data-roles="admin mi" data-act="$.exists=0; log:page:sistema-bx|bx|trash-2|bad|Соответствие удалено|{$.name}; toast:Строка удалена: {$.name}">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="new" data-ent="bxmap:new" data-live-only data-show-if="$.exists=1">
+      <hb-cell sort="Новое"><span class="hbct__l1" data-f="$.name" data-f-as="text">Название проекта</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Наши → Bitrix24</span></hb-cell>
+      <hb-cell><span class="hbct__l1">UF_CRM_PROJECT (Проект)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Без преобразования</span></hb-cell>
+      <hb-cell><hb-switch aria-label="Включить соответствие: новое" checked data-act-change="$.on=@value; log:page:sistema-bx|bx|settings|sys|Соответствие поля|{$.name}: {$.on}; toast:Соответствие: {$.name}, {$.on}" data-roles="admin mi"></hb-switch></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия новой строки"><hb-item icon="trash-2" tone="danger" data-roles="admin mi" data-act="$.exists=0; log:page:sistema-bx|bx|trash-2|bad|Соответствие удалено|{$.name}; toast:Строка удалена: {$.name}">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+  </hb-col-table>
+  <div class="row--gap">
+    <button type="button" class="btn" data-open="bx-map-add" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить маппинг</button>
+    <button type="button" class="btn" data-open="bx-fields-reset" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Сбросить</button>
+    <button type="button" class="btn btn--acc" data-roles="admin mi" data-act="log:page:sistema-bx|bx|save|sys|Настройки сохранены|Изменения на вкладке записаны; toast:Настройки сохранены"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button>
+  </div>
+</div>
+
+<!-- ============ СИНХРОНИЗАЦИЯ ============ -->
+<div id="bx-p-sync" class="stack">
+  <hb-panel title="Маппинг статусов">
+    <div class="stack">
+      <div class="row--gap">
+        <hb-seg label="Объект" data-roles="admin mi"><hb-option selected>Статусы лида</hb-option><hb-option>Стадии сделки</hb-option></hb-seg>
+        <hb-select label="Воронка" small data-roles="admin mi"><hb-option selected>Все воронки</hb-option><hb-option>Продажи недвижимости</hb-option><hb-option>Партнёрские сделки</hb-option></hb-select>
+        <button type="button" class="btn" data-roles="admin mi" data-act="toast:Статусы Bitrix24 обновлены: изменений нет"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить статусы</button>
+      </div>
+      <hb-col-table id="bx-status-map" label="Соответствие статусов лида" min-width="900px">
+        <hb-col key="our" label="Наш статус" primary width="minmax(180px, 1fr)"></hb-col>
+        <hb-col key="dir" label="Направление" width="200px"></hb-col>
+        <hb-col key="bx" label="Статус Bitrix24" width="minmax(200px, 1fr)"></hb-col>
+        <hb-row key="s1">
+          <hb-cell><hb-badge status="new"></hb-badge></hb-cell>
+          <hb-cell><hb-select small label="Направление: Новая" data-roles="admin mi"><hb-option>Наши → Bitrix24</hb-option><hb-option>Bitrix24 → Наши</hb-option><hb-option selected>В обе стороны</hb-option></hb-select></hb-cell>
+          <hb-cell><hb-select small label="Статус Bitrix24: Новая" data-roles="admin mi"><hb-option selected>NEW (Новый)</hb-option><hb-option>IN_PROCESS (В работе)</hb-option><hb-option>CONVERTED (Качественный)</hb-option><hb-option>JUNK (Некачественный)</hb-option></hb-select></hb-cell>
+        </hb-row>
+        <hb-row key="s2">
+          <hb-cell><hb-badge status="in-work"></hb-badge></hb-cell>
+          <hb-cell><hb-select small label="Направление: В работе" data-roles="admin mi"><hb-option>Наши → Bitrix24</hb-option><hb-option>Bitrix24 → Наши</hb-option><hb-option selected>В обе стороны</hb-option></hb-select></hb-cell>
+          <hb-cell><hb-select small label="Статус Bitrix24: В работе" data-roles="admin mi"><hb-option>NEW (Новый)</hb-option><hb-option selected>IN_PROCESS (В работе)</hb-option><hb-option>CONVERTED (Качественный)</hb-option><hb-option>JUNK (Некачественный)</hb-option></hb-select></hb-cell>
+        </hb-row>
+        <hb-row key="s3">
+          <hb-cell><hb-badge status="lost"></hb-badge></hb-cell>
+          <hb-cell><hb-select small label="Направление: Потеряна" data-roles="admin mi"><hb-option selected>Наши → Bitrix24</hb-option><hb-option>Bitrix24 → Наши</hb-option><hb-option>В обе стороны</hb-option></hb-select></hb-cell>
+          <hb-cell><hb-select small label="Статус Bitrix24: Потеряна" data-roles="admin mi"><hb-option>NEW (Новый)</hb-option><hb-option>IN_PROCESS (В работе)</hb-option><hb-option>CONVERTED (Качественный)</hb-option><hb-option selected>JUNK (Некачественный)</hb-option></hb-select></hb-cell>
+        </hb-row>
+      </hb-col-table>
+      <div class="row--gap">
+        <hb-select label="Статус лида" small data-roles="admin mi"><hb-option selected>Новая</hb-option><hb-option>В работе</hb-option><hb-option>Потеряна</hb-option></hb-select>
+        <hb-select label="Стадия сделки" small data-roles="admin mi"><hb-option selected>Квалификация</hb-option><hb-option>Показ</hb-option><hb-option>Бронь</hb-option></hb-select>
+      </div>
+      <p class="note">По умолчанию, если статус не сопоставлен.<hb-info-tip text="Применяются, когда пришедший из Bitrix24 статус не совпал ни с одним соответствием."></hb-info-tip></p>
+      <div class="row--gap">
+        <button type="button" class="btn" data-open="bx-status-reset" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Сбросить</button>
+        <button type="button" class="btn btn--acc" data-roles="admin mi" data-act="log:page:sistema-bx|bx|save|sys|Настройки сохранены|Изменения на вкладке записаны; toast:Настройки сохранены"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button>
+      </div>
+    </div>
+  </hb-panel>
+
+  <hb-panel title="Правила синхронизации">
+    <div class="stack">
+      <hb-radio-group label="Направление" data-roles="admin mi">
+        <hb-option>В Bitrix24</hb-option><hb-option>Из Bitrix24</hb-option><hb-option selected>Двусторонняя</hb-option>
+      </hb-radio-group>
+      <hb-select label="Конфликты" hint="При двусторонней" data-roles="admin mi"><hb-option selected>Побеждает последнее изменение</hb-option><hb-option>Приоритет Bitrix24</hb-option><hb-option>Приоритет приложения</hb-option><hb-option>Вручную</hb-option></hb-select>
+      <hb-chips label="Объекты" multiple data-roles="admin mi">
+        <hb-option selected>Лиды</hb-option><hb-option selected>Сделки</hb-option><hb-option selected>Контакты</hb-option><hb-option selected>Статус или стадия</hb-option><hb-option selected>Источник</hb-option><hb-option>Кастомные поля UF_*</hb-option><hb-option selected>Комментарии таймлайна</hb-option><hb-option>Дела</hb-option><hb-option selected>Ответственный</hb-option>
+      </hb-chips>
+      <div class="stack stack--s">
+        <hb-switch label="Создавать контакты" checked data-roles="admin mi"></hb-switch>
+        <hb-switch label="Создавать компании" data-roles="admin mi"></hb-switch>
+        <hb-switch label="Пропускать пустые" checked data-roles="admin mi"></hb-switch>
+        <hb-switch label="Перезаписывать значения" data-roles="admin mi"></hb-switch>
+        <hb-switch label="Удалённые записи" data-roles="admin mi"></hb-switch>
+      </div>
+      <hb-multi-select label="Игнорировать источники" placeholder="Добавьте источник" data-roles="admin mi">
+        <hb-option selected>Холодный звонок</hb-option><hb-option selected>Рекомендация сотрудника</hb-option><hb-option>Выставка</hb-option><hb-option>Партнёр</hb-option>
+      </hb-multi-select>
+      <div class="row--gap"><button type="button" class="btn btn--acc" data-roles="admin mi" data-act="log:page:sistema-bx|bx|save|sys|Настройки сохранены|Изменения на вкладке записаны; toast:Настройки сохранены"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button></div>
+    </div>
+  </hb-panel>
+</div>
+
+<!-- ============ СОБЫТИЯ ============ -->
+<div id="bx-p-events" class="stack">
+  <hb-notice tone="warn" title="Вебхук: события вручную" icon="triangle-alert">Добавьте исходящий вебхук в Bitrix24.<hb-info-tip text="Вебхук ставится на адрес обратного вызова ниже. Адрес должен быть доступен снаружи."></hb-info-tip></hb-notice>
+  <hb-panel title="Адрес и события">
+    <div class="stack">
+      <hb-text-field copy label="Обратный вызов" value="https://housebook.global/api/bitrix24/webhook"></hb-text-field>
+      <hb-kv two-cols>
+        <hb-fact label="Режим">Вебхук</hb-fact>
+      </hb-kv>
+      <hb-kv two-cols>
+        <hb-fact label="Обязательные">лид и сделка: создание, обновление</hb-fact>
+        <hb-fact label="Дополнительные">комментарий, дела, контакт</hb-fact>
+      </hb-kv>
+      <p class="note">Где в Bitrix24<hb-info-tip text="«Разработчикам - Другое - Исходящий вебхук», вставьте адрес, отметьте события, сохраните."></hb-info-tip></p>
+    </div>
+  </hb-panel>
+
+  <hb-panel title="Подписки OAuth (3)">
+    <div class="stack">
+      <div class="row--gap">
+        <button type="button" class="btn btn--acc" data-roles="admin mi" data-act="bxsub:e1.exists=1; bxsub:e2.exists=1; bxsub:e3.exists=1; log:page:sistema-bx|bx|webhook|ai|Подписаны основные события|ONCRMLEADADD, ONCRMLEADUPDATE, ONCRMDEALADD; toast:Основные события подписаны"><svg class="ic" aria-hidden="true"><use href="#i-webhook"/></svg>Подписать основные</button>
+        <button type="button" class="btn" data-roles="admin mi" data-act="toast:Обновлено"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+      </div>
+      <hb-col-table id="bx-subs" label="Активные подписки" min-width="800px">
+        <hb-col key="ev" label="Событие" primary width="minmax(220px, 1fr)"></hb-col>
+        <hb-col key="url" label="Обработчик" width="minmax(260px, 1.4fr)"></hb-col>
+        <hb-row key="e1" data-ent="bxsub:e1" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1">ONCRMLEADADD</span><span class="hbct__l2">Создан лид</span></hb-cell><hb-cell><span class="hbct__l1">/api/bitrix24/webhook</span></hb-cell>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия подписки ONCRMLEADADD"><hb-item icon="trash-2" tone="danger" open="bx-sub-del" data-roles="admin mi">Удалить подписку</hb-item></hb-menu></hb-row>
+        <hb-row key="e2" data-ent="bxsub:e2" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1">ONCRMLEADUPDATE</span><span class="hbct__l2">Обновлён лид</span></hb-cell><hb-cell><span class="hbct__l1">/api/bitrix24/webhook</span></hb-cell>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия подписки ONCRMLEADUPDATE"><hb-item icon="trash-2" tone="danger" open="bx-sub-del" data-roles="admin mi">Удалить подписку</hb-item></hb-menu></hb-row>
+        <hb-row key="e3" data-ent="bxsub:e3" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1">ONCRMDEALADD</span><span class="hbct__l2">Создана сделка</span></hb-cell><hb-cell><span class="hbct__l1">/api/bitrix24/webhook</span></hb-cell>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия подписки ONCRMDEALADD"><hb-item icon="trash-2" tone="danger" open="bx-sub-del" data-roles="admin mi">Удалить подписку</hb-item></hb-menu></hb-row>
+      </hb-col-table>
+    </div>
+  </hb-panel>
+
+  <hb-panel title="События OAuth">
+    <hb-col-table id="bx-avail" label="Доступные события" min-width="800px">
+      <hb-col key="ev" label="Событие" primary width="minmax(220px, 1fr)"></hb-col>
+      <hb-col key="kind" label="Тип" width="160px"></hb-col>
+      <hb-col key="act" label="Подписка" width="170px"></hb-col>
+      <hb-row key="a1" data-ent="bxavail:a1"><hb-cell><span class="hbct__l1">ONCRMDEALUPDATE</span><span class="hbct__l2">Обновлена сделка</span></hb-cell><hb-cell><hb-badge tone="neutral">Обязательное</hb-badge></hb-cell><hb-cell><button type="button" class="btn btn--s" data-roles="admin mi" data-show-if="$.sub=0" data-act="$.sub=1; log:page:sistema-bx|bx|webhook|ai|Подписка оформлена|ONCRMDEALUPDATE; toast:Подписка на ONCRMDEALUPDATE оформлена">Подписаться</button><hb-badge tone="ok" data-live-only data-show-if="$.sub=1">Подписан</hb-badge></hb-cell></hb-row>
+      <hb-row key="a2" data-ent="bxavail:a2"><hb-cell><span class="hbct__l1">ONCRMTIMELINECOMMENTADD</span><span class="hbct__l2">Комментарий таймлайна</span></hb-cell><hb-cell><hb-badge tone="neutral">Дополнительное</hb-badge></hb-cell><hb-cell><button type="button" class="btn btn--s" data-roles="admin mi" data-show-if="$.sub=0" data-act="$.sub=1; log:page:sistema-bx|bx|webhook|ai|Подписка оформлена|ONCRMTIMELINECOMMENTADD; toast:Подписка на ONCRMTIMELINECOMMENTADD оформлена">Подписаться</button><hb-badge tone="ok" data-live-only data-show-if="$.sub=1">Подписан</hb-badge></hb-cell></hb-row>
+      <hb-row key="a3" data-ent="bxavail:a3"><hb-cell><span class="hbct__l1">ONCRMACTIVITYADD</span><span class="hbct__l2">Создано дело</span></hb-cell><hb-cell><hb-badge tone="neutral">Дополнительное</hb-badge></hb-cell><hb-cell><button type="button" class="btn btn--s" data-roles="admin mi" data-show-if="$.sub=0" data-act="$.sub=1; log:page:sistema-bx|bx|webhook|ai|Подписка оформлена|ONCRMACTIVITYADD; toast:Подписка на ONCRMACTIVITYADD оформлена">Подписаться</button><hb-badge tone="ok" data-live-only data-show-if="$.sub=1">Подписан</hb-badge></hb-cell></hb-row>
+    </hb-col-table>
+  </hb-panel>
+</div>
+
+<!-- ============ ЖУРНАЛ ============ -->
+<div id="bx-p-log" class="stack">
+  <hb-list-screen label="Журнал обменов с Bitrix24">
+    <hb-option count="6" selected>Все записи</hb-option>
+    <hb-list-filter-bar slot="filters" search="Объект или документ" for="bx-log" label="Фильтры журнала">
+      <hb-filter label="Тип" all="Все типы">
+        <hb-option>Создание лида</hb-option><hb-option>Статус, вход</hb-option><hb-option>Статус, исход</hb-option><hb-option>Комментарий, вход</hb-option><hb-option>Комментарий, исход</hb-option><hb-option>Дело, вход</hb-option><hb-option>Дело, исход</hb-option>
+      </hb-filter>
+      <hb-filter label="Статус" all="Все статусы">
+        <hb-option>Создан</hb-option><hb-option>Синхронизирован</hb-option><hb-option>Ошибка</hb-option><hb-option>Пропущен</hb-option><hb-option>Синхронизация пропущена</hb-option>
+      </hb-filter>
+    </hb-list-filter-bar>
+    <hb-view key="list" label="Список" icon="list" selected>
+      <hb-col-table id="bx-log" label="Журнал обменов" sortable min-width="960px">
+        <hb-col key="time" label="Время" width="150px"></hb-col>
+        <hb-col key="type" label="Тип" primary width="minmax(180px, 1fr)"></hb-col>
+        <hb-col key="status" label="Статус" width="200px"></hb-col>
+        <hb-col key="obj" label="Объект" width="minmax(160px, 1fr)"></hb-col>
+        <hb-row key="l1" open="bx-log-card"><hb-cell sort="2026-12-12 09:12"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">09:12:41</span></hb-cell><hb-cell><span class="hbct__l1">Создание лида</span></hb-cell><hb-cell><hb-badge tone="won">Создан</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Лид 41872</span></hb-cell></hb-row>
+        <hb-row key="l2" open="bx-log-card"><hb-cell sort="2026-12-12 09:10"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">09:10:03</span></hb-cell><hb-cell><span class="hbct__l1">Статус, исход</span></hb-cell><hb-cell><hb-badge tone="won">Синхронизирован</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Сделка 58210</span></hb-cell></hb-row>
+        <hb-row key="l3" tone="warn" open="bx-log-card"><hb-cell sort="2026-12-12 08:55"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">08:55:27</span></hb-cell><hb-cell><span class="hbct__l1">Статус, вход</span></hb-cell><hb-cell><hb-badge tone="lost">Ошибка</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Сделка 58196</span></hb-cell></hb-row>
+        <hb-row key="l4" open="bx-log-card"><hb-cell sort="2026-12-12 08:40"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">08:40:19</span></hb-cell><hb-cell><span class="hbct__l1">Комментарий, исход</span></hb-cell><hb-cell><hb-badge tone="neutral">Пропущен</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Сделка 58210</span></hb-cell></hb-row>
+        <hb-row key="l5" open="bx-log-card"><hb-cell sort="2026-12-12 08:31"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">08:31:50</span></hb-cell><hb-cell><span class="hbct__l1">Дело, вход</span></hb-cell><hb-cell><hb-badge tone="neutral">Синхронизация пропущена</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Лид 41860</span></hb-cell></hb-row>
+        <hb-row key="l6" open="bx-log-card"><hb-cell sort="2026-12-12 08:20"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">08:20:08</span></hb-cell><hb-cell><span class="hbct__l1">Комментарий, вход</span></hb-cell><hb-cell><hb-badge tone="won">Синхронизирован</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Лид 41855</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-view>
+    <hb-list-foot slot="foot" cursor shown="6" page="1" has-next></hb-list-foot>
+  </hb-list-screen>
+</div>
+
+<!-- ============ ДИАГНОСТИКА ============ -->
+<div id="bx-p-diag" class="stack">
+  <p class="note">Только читает, ничего не меняет.</p>
+  <div class="row--gap">
+    <button type="button" class="btn btn--acc" data-roles="admin mi" data-act="bx:main.diag=Сегодня; log:page:sistema-bx|bx|activity|ai|Диагностика запущена|Все проверки пройдены, ничего не изменено; toast:Диагностика выполнена: все проверки пройдены"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg>Запустить</button>
+  </div>
+  <hb-notice tone="ok" title="Все проверки пройдены" icon="circle-check">Запуск 12.12.2026 09:20.</hb-notice>
+  <div class="ov-grid ov-grid--even">
+  <hb-panel title="Подключение">
+    <hb-kv two-cols><hb-fact label="Статус">Подключено</hb-fact><hb-fact label="Последняя ошибка">нет</hb-fact></hb-kv>
+  </hb-panel>
+  <hb-panel title="Вебхук">
+    <hb-kv two-cols><hb-fact label="URL">https://housebook.bitrix24.ru/rest/…</hb-fact><hb-fact label="Секрет">задан</hb-fact><hb-fact label="Режим">Вебхук</hb-fact></hb-kv>
+  </hb-panel>
+  </div>
+  <hb-panel title="Синхронизация">
+    <hb-kpi-grid cols="5">
+      <hb-kpi label="События" value="318" note="сегодня"></hb-kpi>
+      <hb-kpi label="Ошибки" value="2" tone="warn" note="сегодня"></hb-kpi>
+      <hb-kpi label="Отклонено" value="0" note="стадий сегодня"></hb-kpi>
+      <hb-kpi label="Успех" value="09:12" note="последний, 12.12.2026"></hb-kpi>
+      <hb-kpi label="Повторы" value="3" tone="warn" note="ждут в очереди"></hb-kpi>
+    </hb-kpi-grid>
+  </hb-panel>
+  <hb-panel title="Конфигурация">
+    <hb-kv two-cols><hb-fact label="Подписки">не нужны для вебхука</hb-fact><hb-fact label="Маппинг полей">9 из 13</hb-fact><hb-fact label="Маппинг статусов">настроен</hb-fact></hb-kv>
+  </hb-panel>
+</div>
+
+<!-- ============ ИМПОРТ И ОЧЕРЕДЬ ============ -->
+<div id="bx-p-queue" class="stack">
+  <hb-panel title="Очередь повторов" tip="Неудачные операции ставятся в очередь автоматически, задержка между попытками растёт.">
+    <div class="stack">
+      <hb-kpi-grid cols="4">
+        <hb-kpi label="Ожидание" value="3" tone="warn" note="ждут повтора" data-cnt="bxq.state=wait"></hb-kpi>
+        <hb-kpi label="В обработке" value="0" note="сейчас"></hb-kpi>
+        <hb-kpi label="Завершено" value="128" note="из 132 операций" ring="97" data-cnt="bxq.state=done"></hb-kpi>
+        <hb-kpi label="Ошибки" value="1" tone="err" note="исчерпаны попытки" data-cnt="bxq.state=error"></hb-kpi>
+      </hb-kpi-grid>
+      <div class="row--gap">
+        <button type="button" class="btn btn--acc" data-roles="admin mi" data-act="bxq:q1.state=done; bxq:q2.state=done; log:page:sistema-bx|bx|play|ai|Очередь обработана|Ждущие операции выполнены, ошибка остаётся; toast:Очередь обработана: ждущие операции выполнены"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Обработать</button>
+        <button type="button" class="btn" data-roles="admin mi" data-act="toast:Обновлено"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+        <button type="button" class="btn" data-open="bx-clear-done" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg>Очистить завершённые</button>
+      </div>
+      <hb-col-table id="bx-queue" label="Очередь повторов" min-width="900px">
+        <hb-col key="op" label="Операция" primary width="minmax(220px, 1.4fr)"></hb-col>
+        <hb-col key="st" label="Статус" width="150px"></hb-col>
+        <hb-col key="try" label="Попытки" width="110px" numeric></hb-col>
+        <hb-col key="next" label="Следующая" width="170px"></hb-col>
+        <hb-row key="q1" data-ent="bxq:q1" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1">Статус сделки 58196 в Bitrix24</span></hb-cell><hb-cell><hb-badge tone="inWork" data-f="$.state">Ожидание</hb-badge></hb-cell><hb-cell><span class="hbct__l1">2 из 5</span></hb-cell><hb-cell><span class="hbct__l1">12.12.2026 09:30</span></hb-cell>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия операции очереди"><hb-item icon="refresh" data-roles="admin mi" data-show-if="$.state!=done" data-act="$.state=done; log:page:sistema-bx|bx|refresh|ai|Повтор операции|{$.op}: выполнена; toast:Операция выполнена: {$.op}">Повторить сейчас</hb-item><hb-item icon="trash-2" tone="danger" open="bx-queue-del" data-roles="admin mi">Удалить строку</hb-item></hb-menu></hb-row>
+        <hb-row key="q2" data-ent="bxq:q2" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1">Комментарий к лиду 41872</span></hb-cell><hb-cell><hb-badge tone="inWork" data-f="$.state">Ожидание</hb-badge></hb-cell><hb-cell><span class="hbct__l1">1 из 5</span></hb-cell><hb-cell><span class="hbct__l1">12.12.2026 09:25</span></hb-cell>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия операции очереди"><hb-item icon="refresh" data-roles="admin mi" data-show-if="$.state!=done" data-act="$.state=done; log:page:sistema-bx|bx|refresh|ai|Повтор операции|{$.op}: выполнена; toast:Операция выполнена: {$.op}">Повторить сейчас</hb-item><hb-item icon="trash-2" tone="danger" open="bx-queue-del" data-roles="admin mi">Удалить строку</hb-item></hb-menu></hb-row>
+        <hb-row key="q3" data-ent="bxq:q3" data-show-if="$.exists=1" tone="warn"><hb-cell><span class="hbct__l1">Контакт клиента для сделки 58180</span></hb-cell><hb-cell><hb-badge tone="lost" data-f="$.state">Ошибка</hb-badge></hb-cell><hb-cell><span class="hbct__l1">5 из 5</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия операции очереди"><hb-item icon="refresh" data-roles="admin mi" data-show-if="$.state!=done" data-act="$.state=done; log:page:sistema-bx|bx|refresh|ai|Повтор операции|{$.op}: выполнена; toast:Операция выполнена: {$.op}">Повторить сейчас</hb-item><hb-item icon="trash-2" tone="danger" open="bx-queue-del" data-roles="admin mi">Удалить строку</hb-item></hb-menu></hb-row>
+      </hb-col-table>
+    </div>
+  </hb-panel>
+
+  <hb-panel title="Импорт">
+    <div class="stack">
+      <hb-radio-group label="Режим импорта" data-roles="admin mi">
+        <hb-option selected note="Существующие пропускаются">Только создавать</hb-option>
+        <hb-option note="Существующие обновляются">Объединить</hb-option>
+      </hb-radio-group>
+      <hb-switch label="Тест" hint="Считает без записи в базу" checked data-roles="admin mi"></hb-switch>
+      <hb-notice tone="warn" title="Боевой импорт не отменить" icon="triangle-alert">Без «Теста» записи в базе изменятся.<hb-info-tip text="Перед запуском приложение спросит подтверждение."></hb-info-tip></hb-notice>
+      <div class="row--gap">
+        <button type="button" class="btn btn--acc" data-open="bx-import-live" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Импортировать</button>
+      </div>
+      <hb-col-table id="bx-runs" label="Запуски импорта" min-width="900px">
+        <hb-col key="when" label="Запуск" primary width="minmax(180px, 1fr)"></hb-col>
+        <hb-col key="got" label="Получено" width="100px" numeric></hb-col>
+        <hb-col key="cr" label="Создано" width="100px" numeric></hb-col>
+        <hb-col key="up" label="Обновлено" width="110px" numeric></hb-col>
+        <hb-col key="sk" label="Пропущено" width="110px" numeric></hb-col>
+        <hb-col key="er" label="Ошибки" width="90px" numeric></hb-col>
+        <hb-col key="rj" label="Отклонено" width="120px" numeric></hb-col>
+        <hb-row key="r1"><hb-cell><span class="hbct__l1">11.12.2026 18:02</span><span class="hbct__l2">Тест</span></hb-cell><hb-cell><span class="hbct__l1">412</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell></hb-row>
+        <hb-row key="r2"><hb-cell><span class="hbct__l1">02.12.2026 12:40</span><span class="hbct__l2">Боевой, создание</span></hb-cell><hb-cell><span class="hbct__l1">388</span></hb-cell><hb-cell><span class="hbct__l1">121</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell><hb-cell><span class="hbct__l1">265</span></hb-cell><hb-cell><span class="hbct__l1">2</span></hb-cell><hb-cell><span class="hbct__l1">4</span></hb-cell></hb-row>
+<hb-row key="r3" data-ent="bxrun:r3" data-live-only data-show-if="$.exists=1"><hb-cell><span class="hbct__l1">Сегодня</span><span class="hbct__l2">Боевой, создание</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell><hb-cell><span class="hbct__l1">0</span></hb-cell></hb-row>
+      </hb-col-table>
+    </div>
+  </hb-panel>
+</div>
+
+<!-- ============ СОТРУДНИКИ ============ -->
+<div id="bx-p-staff" class="stack">
+  <p class="note">Пользователи Bitrix24 и локальные партнёры.<hb-info-tip text="По этому соответствию ответственный из Bitrix24 попадает в заявку."></hb-info-tip></p>
+  <div class="row--gap">
+    <button type="button" class="btn" data-roles="admin mi" data-act="toast:Обновлено"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+    <button type="button" class="btn btn--acc" data-roles="admin mi" data-act="log:page:sistema-bx|bx|save|sys|Настройки сохранены|Изменения на вкладке записаны; toast:Настройки сохранены"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button>
+  </div>
+  <hb-col-table id="bx-users" label="Маппинг пользователей" min-width="900px">
+    <hb-col key="user" label="Пользователь" primary width="minmax(240px, 1.2fr)"></hb-col>
+    <hb-col key="id" label="ID" width="90px"></hb-col>
+    <hb-col key="lp" label="Локальный партнёр" width="minmax(260px, 1.2fr)"></hb-col>
+    <hb-row key="u1"><hb-cell><span class="hbct__l1">Анна Петрова</span><span class="hbct__l2">anna.petrova@example.com</span></hb-cell><hb-cell><span class="hbct__l1">14</span></hb-cell>
+      <hb-cell><hb-select small label="Локальный партнёр для Анна Петрова" data-roles="admin mi"><hb-option>Не сопоставлен</hb-option><hb-option selected>Emirates Homes LLC</hb-option><hb-option>Siam Estate Co.</hb-option><hb-option>Costa Sol Partners</hb-option></hb-select></hb-cell></hb-row>
+    <hb-row key="u2"><hb-cell><span class="hbct__l1">Илья Волков</span><span class="hbct__l2">ilya.volkov@example.com</span></hb-cell><hb-cell><span class="hbct__l1">22</span></hb-cell>
+      <hb-cell><hb-select small label="Локальный партнёр для Илья Волков" data-roles="admin mi"><hb-option>Не сопоставлен</hb-option><hb-option>Emirates Homes LLC</hb-option><hb-option selected>Siam Estate Co.</hb-option><hb-option>Costa Sol Partners</hb-option></hb-select></hb-cell></hb-row>
+    <hb-row key="u3" tone="warn"><hb-cell><span class="hbct__l1">Сергей Ким</span><span class="hbct__l2">sergey.kim@example.com</span></hb-cell><hb-cell><span class="hbct__l1">31</span></hb-cell>
+      <hb-cell><hb-select small label="Локальный партнёр для Сергей Ким" data-roles="admin mi"><hb-option selected>Не сопоставлен</hb-option><hb-option>Emirates Homes LLC</hb-option><hb-option>Siam Estate Co.</hb-option><hb-option>Costa Sol Partners</hb-option></hb-select></hb-cell></hb-row>
+  </hb-col-table>
+</div>
+
+<!-- ============ ОКНА ============ -->
+<hb-modal id="bx-test-ok" title="Проверка подключения" size="s" data-roles="admin mi">
+  <hb-notice tone="ok" title="Подключение успешно" icon="circle-check">Права на CRM есть.<hb-info-tip text="Портал housebook.bitrix24.ru, пользователь вебхука ID 1."></hb-info-tip></hb-notice>
+</hb-modal>
+<hb-confirm id="bx-disconnect" title="Отключить Bitrix24?" tone="danger" confirm="Отключить" data-roles="admin mi" data-act="bx:main.on=0; log:page:sistema-bx|bx|unplug|bad|Интеграция отключена|Токены удалены, обмен остановлен; toast:Bitrix24 отключён, обмен остановлен">Токены удалятся, обмен остановится.<hb-info-tip text="Данные между платформой и Bitrix24 перестанут ходить, пока подключение не настроено заново."></hb-info-tip></hb-confirm>
+<hb-confirm id="bx-fields-reset" title="Сбросить поля к умолчаниям?" tone="danger" confirm="Сбросить" data-roles="admin mi" data-act="bxmap:f1.exists=1; bxmap:f2.exists=1; bxmap:f3.exists=1; bxmap:f4.exists=1; bxmap:f5.exists=1; bxmap:f6.exists=1; bxmap:f5.on=0; bxmap:new.exists=0; log:page:sistema-bx|bx|refresh|sys|Поля сброшены|Соответствия сущности «Лид» вернулись к умолчаниям; toast:Поля сброшены к умолчаниям">Ваши изменения в сущности «Лид» будут потеряны.</hb-confirm>
+<hb-confirm id="bx-status-reset" title="Сбросить маппинги статусов?" tone="danger" confirm="Сбросить" data-roles="admin mi" data-act="log:page:sistema-bx|bx|refresh|sys|Маппинги статусов сброшены|Соответствия вернулись к умолчаниям; toast:Маппинги статусов сброшены">Соответствия вернутся к умолчаниям.</hb-confirm>
+<hb-confirm id="bx-sub-del" title="Удалить подписку на событие?" tone="danger" confirm="Удалить" data-roles="admin mi" data-act="$.exists=0; log:page:sistema-bx|bx|trash-2|bad|Подписка удалена|Bitrix24 перестанет присылать событие; toast:Подписка удалена">Bitrix24 перестанет присылать это событие.</hb-confirm>
+<hb-confirm id="bx-queue-del" title="Удалить операцию из очереди?" tone="danger" confirm="Удалить" data-roles="admin mi" data-act="$.exists=0; log:page:sistema-bx|bx|trash-2|bad|Операция удалена|{$.op}; toast:Операция удалена из очереди">Операция не будет повторена, данные в Bitrix24 не обновятся.</hb-confirm>
+<hb-confirm id="bx-clear-done" title="Очистить завершённые?" tone="neutral" confirm="Очистить" data-roles="admin mi" data-act="log:page:sistema-bx|bx|trash-2|sys|Очищены завершённые|Удалены завершённые операции очереди; toast:Завершённые операции очищены">Уйдут 128 операций, остальные останутся.</hb-confirm>
+<hb-confirm id="bx-import-live" title="Запустить боевой импорт?" tone="danger" confirm="Запустить" data-roles="admin mi" data-act="bxrun:r3.exists=1; log:page:sistema-bx|bx|download|bad|Боевой импорт запущен|Режим «Только создавать», записи в базе изменены; toast:Боевой импорт запущен: создано 0, обновлено 0">Записи в базе изменятся, отменить нельзя.</hb-confirm>
+
+<hb-modal id="bx-map-add" title="Новый маппинг" size="s" data-roles="admin mi" data-act="need:#bm-our; bxmap:new.name={#bm-our}; bxmap:new.on=1; bxmap:new.exists=1; log:page:sistema-bx|bx|plus|ai|Маппинг добавлен|{#bm-our}; toast:Маппинг добавлен: {#bm-our}">
+  <div class="stack">
+    <hb-select id="bm-our" label="Наше поле" required><hb-option>Название проекта</hb-option><hb-option>Комментарий</hb-option><hb-option>ID агента</hb-option><hb-option>Страница источника</hb-option><hb-option>Мессенджер</hb-option><hb-option>Диапазон бюджета</hb-option><hb-option>Сообщение</hb-option></hb-select>
+    <hb-select label="Направление" required><hb-option selected>Наши → Bitrix24</hb-option><hb-option>Bitrix24 → Наши</hb-option><hb-option>В обе стороны</hb-option></hb-select>
+    <hb-select label="Поле Bitrix24" required><hb-option>UF_CRM_PROJECT (Проект)</hb-option><hb-option>COMMENTS (Комментарий)</hb-option></hb-select>
+  </div>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Добавить</button>
+</hb-modal>
+
+<hb-drawer id="bx-log-card" title="Запись журнала" eyebrow="Сделка 58196" data-roles="admin mi" data-act="toast:Запись журнала просмотрена">
+  <hb-kv two-cols>
+    <hb-fact label="Время">12.12.2026 08:55:27</hb-fact>
+    <hb-fact label="Тип">Статус, вход</hb-fact>
+    <hb-fact label="Статус">Ошибка</hb-fact>
+    <hb-fact label="Документ" full>requests/58196</hb-fact>
+    <hb-fact label="ID агента">agent_0412</hb-fact>
+    <hb-fact label="Детали" full>Стадия C4:WON не сопоставлена</hb-fact>
+    <hb-fact label="Ошибка" full>Unmapped stage: C4:WON</hb-fact>
+  </hb-kv>
+  <button slot="foot" type="submit" class="btn" data-live-only>Отметить просмотренной</button>
+</hb-drawer>
+
+<div data-mock-only>
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-notice tone="err" title="Ошибка подключения" icon="circle-alert">Вебхук недействителен (401).<hb-info-tip text="Проверьте URL и секрет."></hb-info-tip></hb-notice>
+  <hb-notice tone="warn" title="Токен истёк" icon="triangle-alert">Авторизуйте приложение заново.</hb-notice>
+  <hb-notice tone="neutral" title="Не подключено" icon="info">Заполните вкладку «Подключение».</hb-notice>
+  <hb-notice tone="err" title="Диагностика нашла проблемы" icon="circle-alert">Найдено 2 проблемы.<hb-info-tip text="Нет маппинга статусов лида, очередь повторных попыток не обрабатывается 3 часа."></hb-info-tip></hb-notice>
+  <hb-notice tone="ok" title="Тестовый импорт завершён" icon="circle-check">Получено 412 лидов, в базу ничего не записано.</hb-notice>
+  <hb-notice tone="err" title="Bitrix24 недоступен" icon="circle-alert">Портал не ответил за 10 секунд.<button slot="action" type="button" class="btn btn--s">Обновить</button></hb-notice>
+  <hb-notice tone="err" title="Сопоставление не сохранено" icon="circle-alert">Нет права, изменения в форме.<hb-info-tip text="Нет права на правку локальных партнёров. Изменения остались в форме."></hb-info-tip></hb-notice>
+  <hb-empty kind="genuine" icon="scroll-text" title="Журнал пуст" compact>Записи появятся с первыми обменами.</hb-empty>
+  <hb-empty kind="filtered" icon="search-x" title="Ничего не найдено" compact><button slot="action" type="button" class="btn">Сбросить фильтры</button></hb-empty>
+  <hb-empty kind="genuine" icon="database" title="Очередь пуста" compact>Неудачных операций нет.</hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа к интеграциям" compact>Раздел открыт администратору и менеджеру интеграций.</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить настройки" compact><button slot="action" type="button" class="btn">Обновить</button></hb-empty>
+  <hb-loading shape="form" rows="5" label="Загружаем настройки подключения."></hb-loading>
+  <hb-loading shape="table" rows="5" label="Загружаем журнал."></hb-loading>
+</div>
+
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+  <li>Вид (проход 13.12.2026): сводки «Подключение», «Синхронизация» (Диагностика) и «Очередь повторов» стали плитками (у «Завершено» кольцо 128 из 132); на вкладке «Подключение» поля слева, «Как подключить» справа; в «Диагностике» панели «Подключение» и «Вебхук» рядом.</li>
+  <li>Смотреть все 8 вкладок (admin mi): полоса вкладок под плашкой статуса, панели «Подключение», «Поля», «Синхронизация», «События», «Журнал», «Диагностика», «Импорт и очередь», «Сотрудники»; data-page-roles = admin mi, остальным страницы нет.</li>
+  <li>«Подключение»: «Сохранить», «Проверить» (окно bx-test-ok), «Отключить» (подтверждение bx-disconnect, токены удаляются) (admin mi): кнопки под формой, переключатель «Интеграция», режим вебхук или OAuth, домен, поля вебхука и OAuth, секреты обрезаны с кнопкой «Показать», блок «Как подключить», плитки статуса, последней проверки и ошибки.</li>
+  <li>«Поля»: «Загрузить поля», «Добавить маппинг» (окно bx-map-add), «Сбросить» (подтверждение), «Сохранить» (admin mi): выбор сущности Лид, Сделка, Контакт, Компания со счётчиками, таблица с направлением, полем Bitrix24, преобразованием, переключателем «Вкл.» и удалением строки.</li>
+  <li>«Синхронизация»: «Сохранить» в панели «Маппинг статусов», «Сбросить» (подтверждение), «Сохранить» в панели «Правила синхронизации» (admin mi): статусы лида и стадии сделки с воронкой, «Обновить статусы», статусы по умолчанию; правила: направление, конфликты, объекты, параметры, игнорируемые источники.</li>
+  <li>«События»: подписаться на события, удалить подписку (admin mi): плашка «Вебхук: события вручную» и панель «Адрес и события» с полем «Обратный вызов» и перечнем событий; для OAuth панель «Подписки OAuth» с активными подписками (удаление с подтверждением), «Подписать основные», «Обновить», доступные события с кнопкой «Подписаться».</li>
+  <li>«Журнал» (смотреть, admin mi): таблица Время, Тип, Статус, Объект, фильтры «Все типы» и «Все статусы», строка журнала открывает шторку bx-log-card («Запись журнала»), подвал списка с курсором (кнопка «Вперёд»), пустое состояние среди состояний макета.</li>
+  <li>«Диагностика»: «Запустить», ничего не меняет (admin mi): блоки подключения, вебхука, синхронизации (плитки событий, ошибок, отклонённых команд, последней успешной, очереди), конфигурации; итог «Все проверки пройдены», вариант с проблемами в состояниях.</li>
+  <li>«Импорт и очередь»: «Обработать», повтор и удаление строки очереди, тестовый импорт, «Очистить завершённые» (admin mi): счётчики очереди, таблица, меню строки, режим импорта, переключатель «Тест» (по умолчанию включён), список запусков.</li>
+  <li>«Импорт и очередь»: боевой импорт, необратим (admin mi): кнопка «Импортировать» ведёт в подтверждение bx-import-live («Запустить боевой импорт?», «Записи в базе изменятся, отменить нельзя»), предупреждение над кнопкой; при включённом «Тест» подтверждение не нужно (поведение как сейчас, макет показывает путь боевого запуска).</li>
+  <li>«Сотрудники»: маппинг пользователей Bitrix24 на локальных партнёров, «Сохранить» (admin mi): таблица с выбором партнёра, «Обновить», «Сохранить»; ошибка «Сопоставление не сохранено» (причина в подсказке: нет права на правку локальных партнёров) и недоступность Bitrix24 в состояниях (было: экран показывал кнопку всем, сервер проверял право «правка» у локальных партнёров, у МИ оно полное).</li>
+  <li>Пунктов BIT-145 нет: сохранено всё, что есть в текущей админке (8 вкладок, их поля и кнопки); перенаправление /admin/settings/integrations снято, вкладки стали страницей раздела «Система».</li>
+  <li>Состояния: ошибка подключения, токен истёк, не подключено, диагностика с проблемами, тестовый импорт, Bitrix24 недоступен, отказ записи, пустой журнал, ничего не найдено, пустая очередь, нет доступа, ошибка загрузки, загрузка формы и таблицы.</li>
+  <li>«Секрет вебхука» и «Client Secret» - hb-text-field type="password": скрытый ввод с кнопкой «Показать пароль» / «Скрыть пароль»; сохранённое значение обрезано до последних знаков.</li>
+  <li>«Обратный вызов» и «Redirect URI» - hb-text-field copy (HbCopyField): значение только для чтения и «Скопировать».</li>
+  <li>Главных кнопок по две на вкладках «Синхронизация» (статусы и правила) и «Импорт и очередь» (очередь и импорт): блоки независимы, у каждого своё сохранение или запуск.</li>
+</ul>
+</section>
+
+</div></main></div>
+<!-- CHECK: строк прав 9/9, пунктов BIT-145 0/0, самописного: 0, исправлено: в таблицу «Поля» добавлена строка «Комментарии (авто)» из справочника текущей админки ; нужны компоненты: поле секрета с «Показать/скрыть» и обрезанным значением (Секрет вебхука, Client Secret); поле только для чтения с кнопкой «Скопировать» (адрес обратного вызова, Redirect URI) ; не исправить: нет -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script></body></html>

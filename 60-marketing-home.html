@@ -1,0 +1,228 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маркетинг · Главная - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="marketing" data-tab="home" data-page-roles="admin rm mar smm">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <button type="button" class="btn btn--acc" data-open="new-material" data-roles="admin rm mar smm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Создать материал</button>
+  <a class="btn" href="62-marketing-plan.html" data-roles="admin rm mar smm"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>План</a>
+</div>
+
+<hb-notice tone="err" icon="alert-triangle" title="Подключение Instagram не отвечает с 09:12" data-roles="admin rm mar" data-show-if="mkconn:publora.status=down">Задачи ждут его восстановления.<a slot="action" class="btn btn--s" href="71-marketing-ops.html" data-roles="admin rm mar">Подключения</a></hb-notice>
+<hb-notice tone="warn" icon="alert-triangle" title="Израсходовано больше 80% потолка" data-roles="admin rm mar" data-show-if="mkcfg:spend.over=1">Сборки идут до потолка месяца.<a slot="action" class="btn btn--s" href="71-marketing-ops.html" data-roles="admin rm mar">Расходы</a></hb-notice>
+
+<hb-kpi-grid cols="4" data-roles="admin rm mar smm">
+  <hb-kpi label="В сборке" value="3" tone="warn" note="1 стоит дольше 60 секунд" data-cnt="mat.build=building,stuck" data-show-if="mat:phuket-investor-stories.build=stuck"></hb-kpi>
+  <hb-kpi label="В сборке" value="3" tone="warn" note="все идут" data-cnt="mat.build=building,stuck" data-live-only data-show-if="mat:phuket-investor-stories.build!=stuck"></hb-kpi>
+  <hb-kpi label="Нужна правка" value="2" tone="err" note="остановился и упал" data-cnt="mat.build=stopped,failed"></hb-kpi>
+  <hb-kpi label="Согласование" value="4" note="ждут решения" href="61-marketing-content.html" data-mock-only></hb-kpi>
+  <hb-kpi label="Согласование" value="3" note="ждут решения" href="61-marketing-content.html" data-live-only data-cnt="mat.stage=approval & mat.archived=0"></hb-kpi>
+  <hb-kpi label="Ждут выхода" value="3" note="стадия «Публикация»" href="63-marketing-publish.html" data-mock-only></hb-kpi>
+  <hb-kpi label="Ждут выхода" value="2" note="стадия «Публикация»" href="63-marketing-publish.html" data-live-only data-cnt="mat.stage=publication & mat.archived=0 & mat.pub=-"></hb-kpi>
+</hb-kpi-grid>
+
+<div class="ov-grid">
+<div class="stack">
+<hb-panel title="Сейчас собирается" tip="До пяти материалов. Экран сам обновляется раз в 5 секунд, пока сборка идёт. Ход строки не уменьшается." data-roles="admin rm mar smm">
+  <hb-col-table id="building" label="Материалы в сборке" min-width="680px">
+    <hb-col key="title" label="Материал" primary width="minmax(240px, 1.6fr)"></hb-col>
+    <hb-col key="kind" label="Вид" width="120px"></hb-col>
+    <hb-col key="step" label="Шаг" width="minmax(236px, 1.2fr)"></hb-col>
+    <hb-col key="go" label="" width="190px"></hb-col>
+    <hb-row key="b1" data-ent="mat:dubai-hills-launch-post" data-show-if="$.build=building,stuck">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Dubai Hills Estate: пост о запуске</a><span class="hbct__l2">Проект, русский</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" icon="file-text">Пост</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">Пишем текст</span><hb-progress value="25" label="Ход сборки: 1 из 4"></hb-progress></hb-cell>
+      <hb-cell></hb-cell>
+    </hb-row>
+    <hb-row key="b2" data-ent="mat:installment-uae-carousel" data-show-if="$.build=building,stuck">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Рассрочка в ОАЭ: карусель</a><span class="hbct__l2">Тема, русский и английский</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" icon="layout-grid">Карусель</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">Рисуем слайды: 4 из 7</span><hb-progress value="75" label="Ход сборки: 3 из 4"></hb-progress></hb-cell>
+      <hb-cell></hb-cell>
+    </hb-row>
+    <hb-row key="b3" tone="warn" data-ent="mat:phuket-investor-stories" data-show-if="$.build=building,stuck">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Пхукет для инвестора: сторис</a><span class="hbct__l2">Проект, русский</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" icon="smartphone">Сторис</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">Идёт сборка</span><span class="hbct__l2">стоит дольше 60 секунд без хода</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-roles="admin rm mar smm" data-act="$.build=building; log:$|stage|refresh|sys|Сборка проверена|Сборка снова пошла, зависание снято; toast:Сборка проверена, она снова идёт"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button></hb-cell>
+    </hb-row>
+    <hb-row key="b4" data-live-only data-ent="mat:plan-p1" data-show-if="$.exists=1; $.build=building,stuck">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">-</a><span class="hbct__l2">Из плана недели, русский</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" icon="file-text">Пост</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">Пишем текст</span><hb-progress value="25" label="Ход сборки: 1 из 4"></hb-progress></hb-cell>
+      <hb-cell></hb-cell>
+    </hb-row>
+    <hb-row key="b5" data-live-only data-ent="mat:plan-p2" data-show-if="$.exists=1; $.build=building,stuck">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">-</a><span class="hbct__l2">Из плана недели, русский</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" icon="file-text">Статья</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">Пишем текст</span><hb-progress value="25" label="Ход сборки: 1 из 4"></hb-progress></hb-cell>
+      <hb-cell></hb-cell>
+    </hb-row>
+    <hb-row key="b7" data-live-only data-ent="mat:new60" data-show-if="$.exists=1; $.build=building,stuck">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">-</a><span class="hbct__l2">Из окна «Создать материал»</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" icon="file-text">Пост</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">Пишем текст</span><hb-progress value="25" label="Ход сборки: 1 из 4"></hb-progress></hb-cell>
+      <hb-cell></hb-cell>
+    </hb-row>
+    <hb-row key="b6" data-live-only data-ent="mat:plan-p3" data-show-if="$.exists=1; $.build=building,stuck">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html" data-f="$.title" data-f-as="text">-</a><span class="hbct__l2">Из плана недели, русский</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" icon="smartphone">Сторис</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">Пишем текст</span><hb-progress value="25" label="Ход сборки: 1 из 4"></hb-progress></hb-cell>
+      <hb-cell></hb-cell>
+    </hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<hb-panel title="Нужна правка" tip="До пяти материалов на шагах автора, где автомат остановился на проверке или сборка не удалась. Сборка, отменённая человеком, сюда не попадает." data-roles="admin rm mar smm">
+  <hb-col-table id="fix" label="Материалы, которым нужна правка" min-width="600px">
+    <hb-col key="title" label="Материал" primary width="minmax(190px, 1.4fr)"></hb-col>
+    <hb-col key="state" label="Состояние" width="130px"></hb-col>
+    <hb-col key="why" label="Причина" width="minmax(210px, 2fr)"></hb-col>
+    <hb-row key="f1" tone="warn" data-ent="mat:costa-del-sol-article" data-show-if="$.build=stopped,failed">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Коста-дель-Соль: статья</a><span class="hbct__l2">Статья, английский</span></hb-cell>
+      <hb-cell><hb-badge tone="warn">Остановился</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">Запретные слова</span><span class="hbct__l2">нашла проверка памяти бренда</span></hb-cell>
+    </hb-row>
+    <hb-row key="f2" tone="err" data-ent="mat:antalya-video" data-show-if="$.build=stopped,failed">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Анталья: видео по проекту</a><span class="hbct__l2">Видео, русский</span></hb-cell>
+      <hb-cell><hb-badge tone="err">Упал</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1" data-mock-only>Потолок расходов не задан.</span><span class="hbct__l1" data-live-only>До потолка месяца осталось меньше 20%, платное видео остановилось.</span></hb-cell>
+    </hb-row>
+  </hb-col-table>
+</hb-panel>
+</div>
+<div class="stack">
+<hb-panel title="Что ждёт меня" tip="Строка с нулём не рисуется. 200 и больше показывается как «200+»." data-roles="admin rm mar smm">
+  <hb-col-table id="waiting" label="Что ждёт решения" min-width="320px">
+    <hb-col key="what" label="Что" primary width="minmax(196px, 1.4fr)"></hb-col>
+    <hb-col key="n" label="Сколько" width="100px"></hb-col>
+    <hb-row key="review">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">На согласовании</a><span class="hbct__l2">стадия «Согласование»</span></hb-cell>
+      <hb-cell><hb-badge tone="warn" data-mock-only>4</hb-badge><hb-badge tone="warn" data-live-only data-cnt="mat.stage=approval & mat.archived=0">3</hb-badge></hb-cell>
+    </hb-row>
+    <hb-row key="approved">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Ждёт выхода</a><span class="hbct__l2">стадия «Публикация»</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" data-mock-only>3</hb-badge><hb-badge tone="muted" data-live-only data-cnt="mat.stage=publication & mat.archived=0 & mat.pub=-">2</hb-badge></hb-cell>
+    </hb-row>
+    <hb-row key="errors" tone="err">
+      <hb-cell><a class="hbct__l1" href="71-marketing-ops.html" data-roles="admin rm mar">Задачи с ошибкой</a><span class="hbct__l1" data-hb-except="admin rm mar">Задачи с ошибкой</span><span class="hbct__l2">ссылка у ролей с расходами</span></hb-cell>
+      <hb-cell><hb-badge tone="err">200+</hb-badge></hb-cell>
+    </hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<hb-panel title="Последние материалы" tip="До шести материалов, не архивных и не собирающихся сейчас." data-roles="admin rm mar smm">
+  <hb-col-table id="recent" label="Последние материалы" min-width="360px">
+    <hb-col key="title" label="Материал" primary width="minmax(176px, 1.6fr)"></hb-col>
+    <hb-col key="stage" label="Стадия" width="118px"></hb-col>
+    <hb-row key="r1" data-ent="mat:dubai-buy-before-year-end"><hb-cell><a class="hbct__l1" href="61-marketing-content.html">Дубай: что купить</a><span class="hbct__l2">Пост</span></hb-cell><hb-cell><hb-badge data-f="$.stage" tone="warn">Согласование</hb-badge></hb-cell></hb-row>
+    <hb-row key="r2" data-ent="mat:thailand-nonresident-tax"><hb-cell><a class="hbct__l1" href="61-marketing-content.html">Таиланд: налоги</a><span class="hbct__l2">Статья</span></hb-cell><hb-cell><hb-badge data-f="$.stage" tone="muted">Идея</hb-badge></hb-cell></hb-row>
+    <hb-row key="r3" data-ent="mat:marbella-three-villas"><hb-cell><a class="hbct__l1" href="61-marketing-content.html">Марбелья: три виллы</a><span class="hbct__l2">Карусель</span></hb-cell><hb-cell><hb-badge data-f="$.stage" tone="ok">Результат</hb-badge></hb-cell></hb-row>
+    <hb-row key="r4" data-ent="mat:cyprus-residency"><hb-cell><a class="hbct__l1" href="61-marketing-content.html">Кипр: ВНЖ через покупку</a><span class="hbct__l2">Сторис</span></hb-cell><hb-cell><hb-badge data-f="$.stage" tone="muted">Публикация</hb-badge></hb-cell></hb-row>
+    <hb-row key="r5" data-ent="mat:phuket-kata-video"><hb-cell><a class="hbct__l1" href="61-marketing-content.html">Пхукет: район Ката</a><span class="hbct__l2">Видео</span></hb-cell><hb-cell><hb-badge data-f="$.stage" tone="muted">Сценарий</hb-badge></hb-cell></hb-row>
+    <hb-row key="r6" data-ent="mat:antalya-market-numbers"><hb-cell><a class="hbct__l1" href="61-marketing-content.html">Анталья: рынок в цифрах</a><span class="hbct__l2">Пост</span></hb-cell><hb-cell><hb-badge data-f="$.stage" tone="ok">Результат</hb-badge></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
+</div>
+</div>
+
+<hb-panel title="Разделы" tip="Плитка рисуется только если пункт меню открыт роли. Контур без плиток не рисуется." data-roles="admin rm mar smm">
+  <div class="ov-grid ov-grid--even">
+  <div class="stack">
+  <hb-sec-head title="Производство контента"></hb-sec-head>
+  <hb-col-table id="tiles-prod" label="Производство контента" min-width="560px">
+    <hb-col key="t" label="Раздел" primary width="minmax(260px, 1.6fr)"></hb-col>
+    <hb-row key="content" data-roles="admin rm mar smm">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Контент</a><span class="hbct__l2">материалы: от идеи до результата</span></hb-cell>
+    </hb-row>
+    <hb-row key="plan" data-roles="admin rm mar smm">
+      <hb-cell><a class="hbct__l1" href="62-marketing-plan.html">План</a><span class="hbct__l2">план недели: что, о чём и в какой день</span></hb-cell>
+    </hb-row>
+    <hb-row key="publish" data-roles="admin rm mar smm">
+      <hb-cell><a class="hbct__l1" href="63-marketing-publish.html">Публикации</a><span class="hbct__l2">что ждёт выхода, что отправляется и что вышло</span></hb-cell>
+    </hb-row>
+    <hb-row key="brand" data-roles="admin rm mar smm">
+      <hb-cell><a class="hbct__l1" href="64-marketing-brand.html">Память бренда</a><span class="hbct__l2">факты, слог и слова, по которым проверяется каждый материал</span></hb-cell>
+    </hb-row>
+    <hb-row key="promo" data-roles="admin rm mar smm">
+      <hb-cell><a class="hbct__l1" href="66-marketing-promo.html">Промо-наборы</a><span class="hbct__l2">лендинг, PDF и PPTX по одной теме; набор заполняется сам</span></hb-cell>
+    </hb-row>
+    <hb-row key="site" data-roles="admin rm mar smm">
+      <hb-cell><a class="hbct__l1" href="77-sayt-blog.html">Сайт и статьи</a><span class="hbct__l2">что публикуется на сайте и что ждёт проверки</span></hb-cell>
+    </hb-row>
+  </hb-col-table>
+  </div>
+  <div class="stack" data-roles="admin rm mar">
+  <hb-sec-head title="Привлечение" data-roles="admin rm mar"></hb-sec-head>
+  <hb-col-table id="tiles-attr" label="Привлечение" min-width="560px" data-roles="admin rm mar">
+    <hb-col key="t" label="Раздел" primary width="minmax(260px, 1.6fr)"></hb-col>
+    <hb-row key="broadcasts" data-roles="admin rm">
+      <hb-cell><a class="hbct__l1" href="69-marketing-broadcasts.html">Рассылки</a><span class="hbct__l2">что дала каждая кампания по метке в ссылке</span></hb-cell>
+    </hb-row>
+    <hb-row key="ads" data-roles="admin rm mar">
+      <hb-cell><a class="hbct__l1" href="67-marketing-ads.html">Реклама медиапартнёров</a><span class="hbct__l2">рекламные провайдеры и площадки</span></hb-cell>
+    </hb-row>
+    <hb-row key="reports" data-roles="admin rm mar">
+      <hb-cell><a class="hbct__l1" href="02-obzor-otchety-ist.html">Отчёты</a><span class="hbct__l2">откуда приходят клиенты и как быстро мы отвечаем</span></hb-cell>
+    </hb-row>
+    <hb-row key="web" data-roles="admin rm mar">
+      <hb-cell><a class="hbct__l1" href="78-sayt-web.html">Веб-аналитика</a><span class="hbct__l2">как нас находят в поиске и что делают на сайте</span></hb-cell>
+    </hb-row>
+  </hb-col-table>
+  </div>
+  </div>
+</hb-panel>
+
+<hb-modal id="new-material" title="Создать материал" size="m" stack data-roles="admin rm mar smm" data-act="need:#nm-what; mat:new60.exists=1; mat:new60.stage=idea; mat:new60.build=building; mat:new60.changed=Сегодня; log:mat:new60|create|plus|sys|Материал создан и поставлен на сборку|Из окна «Создать материал» на главной маркетинга; toast:Сборка запущена, расход до 3,40 $">
+  <hb-seg label="Из чего"><hb-option selected>Проект</hb-option><hb-option>Тема</hb-option><hb-option>Ссылка</hb-option></hb-seg>
+  <hb-remote-select label="Проект" source="/api/admin/marketing/projects" placeholder="Найдите проект" required>
+    <hb-option meta="от 420 000 $">Dubai Hills Estate, Дубай, ОАЭ</hb-option>
+    <hb-option meta="от 180 000 $">Laguna Residence, Пхукет, Таиланд</hb-option>
+    <hb-option meta="от 310 000 $">Costa Verde, Марбелья, Испания</hb-option>
+  </hb-remote-select>
+  <hb-text-field id="nm-topic" label="Тема" placeholder="От 5 до 280 знаков" hint="Поле для источника «Тема»"></hb-text-field>
+  <hb-link-field label="Ссылка" placeholder="https://" hint="Поле для источника «Ссылка», до 1000 знаков"></hb-link-field>
+  <hb-chips id="nm-what" label="Что сделать" multiple max="5"><hb-option selected>Пост</hb-option><hb-option disabled>Статья</hb-option><hb-option>Карусель</hb-option><hb-option>Сторис</hb-option><hb-option disabled>Видео</hb-option></hb-chips>
+  <p class="note">Погашенный вид недоступен для источника <hb-info-tip text="Статья недоступна при источнике «Проект». Видео только по проекту и только когда ролики включены; иначе вид погашен с подсказкой «Ролик делается только по проекту.» или «Ролик по проекту пока выключен.»"></hb-info-tip></p>
+  <hb-chips label="Язык" multiple><hb-option selected>Русский</hb-option><hb-option>Английский</hb-option></hb-chips>
+  <hb-disclose summary="Куда и когда">
+    <hb-multi-select label="Каналы" placeholder="По умолчанию"><hb-option selected>Telegram</hb-option><hb-option>Блог на сайте</hb-option><hb-option>Instagram</hb-option></hb-multi-select>
+    <hb-date-pick label="Плановая дата выхода"></hb-date-pick>
+  </hb-disclose>
+  <p class="note" data-roles="admin rm mar">Расход: до 3,40 $</p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Собрать</button>
+</hb-modal>
+
+<h2 data-mock-only>Состояния макета</h2>
+<hb-notice tone="warn" icon="alert-triangle" title="Потолок не задан" data-roles="admin rm mar" data-mock-only>Платные задачи закрыты, материал не собирается.</hb-notice>
+<hb-notice tone="err" icon="alert-triangle" title="Потолок месяца исчерпан" data-roles="admin rm mar" data-mock-only>Платные сборки остановлены до следующего месяца.</hb-notice>
+<hb-notice tone="warn" icon="alert-triangle" title="Материал не собран: нет потолка расходов" data-roles="admin rm mar smm" data-mock-only><a slot="action" class="btn btn--s" href="61-marketing-content.html">К материалу</a></hb-notice>
+<hb-empty icon="inbox" title="Пока ничего нет" compact data-mock-only>Материалы появятся здесь. <hb-info-tip text="Блоки без содержимого не рисуются. Создайте первый материал кнопкой в шапке: сборки, правки и последние материалы появятся здесь."></hb-info-tip></hb-empty>
+<hb-loading shape="panel" data-mock-only></hb-loading>
+<hb-empty kind="error" title="Не удалось загрузить" compact data-mock-only>Сервер не ответил.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть блоки: «Сейчас собирается», «Нужна правка», «Что ждёт меня», «Последние материалы», «Разделы» - панели с таблицами; страница открыта admin, rm, mar, smm (data-page-roles).</li>
+<li>Плашки расходов и подключений: две плашки сверху (подключение не отвечает, больше 80% потолка), ещё две и плашка «Материал не собран: нет потолка расходов» - в состояниях; всё с data-roles admin rm mar, у SMM скрыто.</li>
+<li>Вид (проход 13.12.2026): наверху четыре плитки (в сборке, нужна правка, согласование и ждут выхода по ссылкам на «Контент» и «Публикации»; числа сходятся с таблицами); «Сейчас собирается» и «Нужна правка» слева, «Что ждёт меня» и «Последние материалы» справа (колонка «Вид» слита в подпись под названием); «Производство контента» и «Привлечение» рядом. Полосы хода hb-progress не менялись.</li>
+<li>Ссылка «Задачи с ошибкой»: ссылка в строке блока «Что ждёт меня», data-roles admin rm mar; у SMM число без ссылки.</li>
+<li>«Создать материал»: акцентная кнопка в шапке и окно с полями из справочника (Из чего, Проект, Тема, Ссылка, Что сделать, Язык, Куда и когда, Оценка расхода только admin rm mar), кнопки «Отмена» и «Собрать».</li>
+<li>Кнопка «План»: ссылка в шапке на 62-marketing-plan.html.</li>
+<li>«Проверить»: кнопка в строке зависшей сборки блока «Сейчас собирается».</li>
+<li>Состояния: пустая страница, загрузка, ошибка, отказ потолка расходов.</li>
+<li>Расхождений по правам нет; пунктов BIT-145 нет.</li>
+<li>Ход сборки в строках «Сейчас собирается» - hb-progress (у зависшей строки полосы нет, только пометка).</li>
+<li>НУЖЕН КОМПОНЕНТ: плитка (HbTile) с обложкой для «Последних материалов» и плиток «Разделов»; сейчас таблицы со ссылками.</li>
+<li>Блок «Куда и когда» в окне - hb-disclose, свёрнут, как в текущей админке.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (расхождений не найдено) ; нужны компоненты: HbProgress (ход сборки), HbTile (плитки материалов и разделов), HbDisclose («Куда и когда») ; не исправить: нет -->
+</body></html>

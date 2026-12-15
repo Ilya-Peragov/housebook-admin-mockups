@@ -1,0 +1,188 @@
+/*
+ * Отклик интерфейса кита (28.11.2026, разбор рилсов, CHTO-PRIMENIT раздел 1). Вид не меняется: размеры, цвета, отступы прежние,
+ * меняется только отклик. Подключается ПОСЛЕ всех файлов кита (HbKabRoot, layout витрины): правила стоят на том же весе
+ * `:where(.hb)`, и порядок решает. Уже сделано в других файлах: нажатие кнопки и зона касания 44 (hb.css, .btn), наведение
+ * только мышью (`@media (hover: hover)` вокруг hover-правил hb.css и файлов кабинетов, кроме генерируемого hb-kab.css).
+ */
+
+/* 1. Табличные цифры: суммы, ячейки, плитки, счётчики, отсчёт. Правило `font:` в компоненте сбрасывает font-variant-numeric, поэтому
+   цифровые элементы названы явно, а не одним наследованием от .hb. Новое число кита: класс .tnum. */
+:where(.hb) :is(table, th, td, .tnum, .num, .price, time, .stat, .stat b, .stat span, .stat small, .stat__d, .sstrip b, .dl-timer, .pill small, .badge) { font-variant-numeric: tabular-nums; }
+/* Суммы и числа, где `font:` шорткат компонента с большим весом сбрасывал tabular-nums (проверено на деве 29.11.2026: .sstrip b на /broker/commissions). Вес (0,2,x) выше любого `:where(.hb) ...`; для контейнеров сумм цифры берут и потомки. */
+.hb :is(.sstrip b, .wallet__sum, .wallet__sum *, .asst-sum, .asst-sum *, .asst-money__n, .asst-money__rows *, .lane__sum, .lane__sum *, .hmoney, .hmoney *, .ch-big, .ch-rows dd, .hbw__sum, .kc__n, .clb__sum, .sy-pk__sum, .pp-total, .aprice, .otrack__n, .ostage__n, .hs__n, .hp-main__n, .ntr__num, .pill__n, .fbtn__n) { font-variant-numeric: tabular-nums; }
+
+/* 3. Появление и уход поповеров, выпадающих списков, меню и окон: от .96 и прозрачности, из точки появления. Вход ease-out ~160 мс (окно 200), выход короче
+   и ease-in (120 / 150 мс). --hb-pop-origin по умолчанию левый верх, у .pop--end и HbMenu правый верх; от кнопки его считает HbPopOrigin (середина кнопки,
+   верх или низ поповера по стороне кнопки).
+   Выход без JS: переходы `display` и `overlay` с allow-discrete держат нативный поповер и `<dialog>` в верхнем слое, пока идёт переход, а @starting-style
+   задаёт начало входа. Браузер без них (Safari до 17.4, Firefox до 129) закрывает мгновенно, как раньше. Esc, возврат фокуса и `close()` не затронуты: закрытие
+   по-прежнему мгновенное в смысле состояния (open снят), уходит только картинка; закрывающееся окно не принимает нажатий (pointer-events).
+   Ящики и окна: исходное состояние закрытого задаёт --hb-out (ящик справа - сдвиг по X, нижняя шторка и окно-шторка телефона - по Y, окно - масштаб).
+   Поповеры React без нативного слоя (список HbSelect, дата, окошко календаря) размонтируются сразу: уход у них не рисуется. 9а: will-change не ставим. */
+@keyframes hb-pop-in { from { opacity: 0; transform: scale(.96); } }
+:where(.hb) :is(.cs__pop, .hbmenu__l[data-open], .kc__ppop) { transform-origin: var(--hb-pop-origin, top left); animation: hb-pop-in 160ms ease-out; will-change: transform, opacity; }
+:where(.hb) :is(.pop--end[popover], .hbmenu__l) { --hb-pop-origin: top right; }
+@media (min-width: 900px) {
+  :where(.hb) .dpick:not([data-inline]) > .dpick__pop:not([hidden]) { transform-origin: var(--hb-pop-origin, top left); animation: hb-pop-in 160ms ease-out; } /* без will-change: transform: он делает панель содержащим блоком для position: fixed, и списки месяца и года (HbSelect, координаты от окна) уезжали на её смещение за экран (П91) */
+}
+
+/* 3а. Нативные поповеры: .pop, попап фильтра .fdd__pop, меню HbMenu. Только где есть :popover-open (без него атрибут popover ничего не открывает, меню HbMenu идёт запасным путём [data-open]). */
+@supports selector(:popover-open) {
+  :where(.hb) :is(.pop, .fdd__pop, .hbmenu__l)[popover] { --hb-out: scale(.96); opacity: 0; transform: var(--hb-out); transform-origin: var(--hb-pop-origin, top left); transition: opacity 120ms ease-in, transform 120ms ease-in, overlay 120ms allow-discrete, display 120ms allow-discrete; pointer-events: none; }
+  :where(.hb) :is(.pop, .fdd__pop, .hbmenu__l)[popover]:is(:popover-open, [data-open]) { opacity: 1; transform: none; pointer-events: auto; transition: opacity 160ms ease-out, transform 160ms ease-out, overlay 160ms allow-discrete, display 160ms allow-discrete; }
+  @starting-style { :where(.hb) :is(.pop, .fdd__pop, .hbmenu__l)[popover]:popover-open { opacity: 0; transform: var(--hb-out); } }
+  @media (max-width: 899px) { :where(.hb) .fdd__pop[popover] { --hb-out: translateY(24px); } :where(.hb) .fdd__pop[popover]::backdrop { opacity: 0; transition: opacity 120ms ease-in, overlay 120ms allow-discrete, display 120ms allow-discrete; } :where(.hb) .fdd__pop[popover]:popover-open::backdrop { opacity: 1; transition-duration: 160ms; transition-timing-function: ease-out; } @starting-style { :where(.hb) .fdd__pop[popover]:popover-open::backdrop { opacity: 0; } } } /* телефон: попап фильтра - шторка снизу (hb.css), уходит вниз */
+}
+
+/* 3б. Окна `dialog.modal` и ящики `dialog.drawer`: вход 200 мс ease-out, выход 150 мс ease-in; подложка гаснет тем же ходом. Прежние animation на [open] гасим. */
+:where(.hb) .modal { --hb-out: scale(.96); }
+:where(.hb) .drawer { --hb-out: translateX(24px); }
+:where(.hb) .drawer--bottom { --hb-out: translateY(24px); }
+@media (max-width: 540px) { :where(.hb) .modal:where(:not(.modal--full, .sy-wiz, .sy-cat, .sy-note)) { --hb-out: translateY(24px); } } /* окно телефона - шторка снизу (hb.css) */
+@media (min-width: 540px) { :where(.hb) .drawer--bottom.drawer--center { --hb-out: scale(.96); } } /* от 540 «Поделиться» - окно по центру */
+:where(.hb) dialog:is(.modal, .drawer) { opacity: 0; transform: var(--hb-out); transform-origin: center; transition: opacity 150ms ease-in, transform 150ms ease-in, overlay 150ms allow-discrete, display 150ms allow-discrete; pointer-events: none; }
+:where(.hb) dialog:is(.modal, .drawer)[open] { opacity: 1; transform: none; animation: none; pointer-events: auto; transition: opacity 200ms ease-out, transform 200ms ease-out, overlay 200ms allow-discrete, display 200ms allow-discrete; }
+@starting-style { :where(.hb) dialog:is(.modal, .drawer)[open] { opacity: 0; transform: var(--hb-out); } }
+:where(.hb) dialog:is(.modal, .drawer)::backdrop { opacity: 0; transition: opacity 150ms ease-in, overlay 150ms allow-discrete, display 150ms allow-discrete; }
+:where(.hb) dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; transition-duration: 200ms; transition-timing-function: ease-out; }
+@starting-style { :where(.hb) dialog:is(.modal, .drawer)[open]::backdrop { opacity: 0; } }
+
+/* 7. Дрожание поля при ошибке: плавает, когда поле переходит в состояние ошибки (селектор начинает совпадать), 300 мс, 4 колебания по 4-3 px. */
+@keyframes hb-shake { 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } 0%, 100% { transform: none; } }
+:where(.hb) :is(.input, .select, .textarea)[aria-invalid="true"], :where(.hb) .field.is-err :is(.input, .select, .textarea) { animation: hb-shake 300ms ease-in-out; }
+
+/* 8. Маска краёв горизонтальной прокрутки: край затухает с той стороны, куда ещё можно прокрутить. Без JS: положение прокрутки ведёт
+   --hb-fade-l и --hb-fade-r (scroll-driven animation). Где браузер не умеет, маски нет совсем. Класс .hscroll - для новых рядов. */
+@property --hb-fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --hb-fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes hb-fade-l { to { --hb-fade-l: 24px; } }
+@keyframes hb-fade-r { from { --hb-fade-r: 24px; } to { --hb-fade-r: 0px; } }
+@supports (animation-timeline: scroll()) {
+  :where(.hb) :is(.hscroll, .fbar__row, .tabs__list, .chips--scroll, .qchips, .slides, .tiles, .chat__hints, .pbar--kab > .chips, .cc-toc, .hbct, .clb, .gallery__thumbs, .anchors, .toc--side ol, .steps--path) {
+    animation: hb-fade-l linear both, hb-fade-r linear both;
+    animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range: 0 24px, calc(100% - 24px) 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--hb-fade-l), #000 calc(100% - var(--hb-fade-r)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--hb-fade-l), #000 calc(100% - var(--hb-fade-r)), transparent);
+  }
+}
+
+/* 9. Плавная высота свёртки: .fold > .fold__in, открытость - класс .is-open на .fold; .fold--anim включают после первого щелчка, чтобы
+   свёрнутый на телефоне блок не схлопывался на глазах при загрузке. Закрытое содержимое скрыто visibility (не в фокусе и не в дереве
+   доступности). .fold--stack-s: свёртка лежит в .stack--s; зазор стека снят у родителя и стоит отступом только у открытой (закрытый блок ровно как прежний hidden;
+   отрицательный margin закрытой не годится: дорожка сетки не сжимается ниже 0 и оставляет зазор). */
+:where(.hb) .fold { display: grid; grid-template-rows: 0fr; }
+:where(.hb) .fold.is-open { grid-template-rows: 1fr; }
+:where(.hb) .fold > .fold__in { min-height: 0; overflow: hidden; visibility: hidden; }
+:where(.hb) .fold.is-open > .fold__in { visibility: visible; }
+:where(.hb) :is(.stack, .panel):has(> .fold--stack-s) { row-gap: 0; }
+:where(.hb) .fold--stack-s.is-open { margin-top: var(--hb-sp-2); }
+:where(.hb) .fold--anim { transition: grid-template-rows 200ms ease-out, margin-top 200ms ease-out; }
+:where(.hb) .fold--anim > .fold__in { transition: visibility 0s linear 200ms; }
+:where(.hb) .fold--anim.is-open > .fold__in { transition-delay: 0s; }
+
+/* 9б. Плавное раскрытие нативных <details> в кабинетах (interpolate-size + ::details-content): высота и прозрачность за 200 мс. В браузере без
+   поддержки @supports не срабатывает (условие без selector(::details-content): autoprefixer на нём падает; неизвестный псевдоэлемент браузер просто игнорирует), details открывается мгновенно как раньше; при prefers-reduced-motion переход гасит отдельное правило для ::details-content и ::backdrop в блоке 4 (общее `*` их не охватывает). */
+@supports (interpolate-size: allow-keywords) {
+  :where(.hb) .kab details { interpolate-size: allow-keywords; }
+  :where(.hb) .kab details > * { interpolate-size: numeric-only; } /* не наследуется потомками: у их transition height/all авто-размеры не анимируются */
+  :where(.hb) .kab details::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size 200ms ease-out, opacity 200ms ease-out, overflow 200ms allow-discrete, content-visibility 200ms allow-discrete; }
+  :where(.hb) .kab details[open]::details-content { block-size: auto; opacity: 1; overflow: visible; } /* обрезка только на время хода: у раскрытого не режет кольцо фокуса и выпадающие списки */
+}
+
+/* 10. Типографика (9б, 28.11.2026). Вдовы: абзацы, пункты, подписи переносятся так, чтобы последняя строка не была одним словом (`pretty`; у заголовков
+   уже `balance`). Кернинг включён явно, не «по усмотрению браузера» (правило `html .hb *`, веса (0,1,1) хватает против шорткатов `font:` с одним классом). Межбуквенный интервал заголовков h2-h4 -.01em как у h1 (брендбук 4.1: h1-h4).
+   Длина строки 45-75 знаков: длинный текст (.hb-prose, .doc, .article) ограничен в `ch` в hb.css, здесь короткие тексты состояний и подсказок. */
+html .hb, html .hb * { font-kerning: normal; } /* `font:` шорткат компонентов сбрасывает кернинг в auto, поэтому на всех потомках, а не наследованием */
+:where(.hb) :is(p, li, dd, blockquote, figcaption, .support, .note, .lead) { text-wrap: pretty; }
+:where(.hb) :is(h2, h3, h4) { letter-spacing: -.01em; }
+:where(.hb) :is(.empty, .notice, .takeaway) p, :where(.hb) .support { max-width: 75ch; }
+
+/* 11. Правила вёрстки (9г). Жирный только 600 (700 в брендбуке не используется); заголовок внутри прозы: места над ним больше, чем под ним
+   (у h2 40/16 и у h3 28/16 уже, у h4 было 16/16); боковые отступы кнопок больше верхних (у .btn 22 и 24 при нулевых верхних, не менять);
+   длинный текст по левому краю (выключки по ширине в ките нет, не вводить); числа в таблицах по правому краю: `td.num` и `.hbct__c--num`. */
+:where(.hb) :is(b, strong) { font-weight: 600; }
+:where(.hb) .hb-prose h4 { margin-top: 24px; }
+
+/* 12. Прерываемые переключатели (15а): «Список / Доска», «День / Неделя / Месяц», вкладки. Состояние переключается сразу, а цвет и фон идут
+   переходом (transition, а не keyframes): нажатие посреди перехода разворачивает его из текущего значения, ждать конца не нужно. */
+:where(.hb) :is(.seg > button, .seg span, .seg > a, .kc__seg button, .tabs__list [role="tab"], .tabs__list > a, button.pill, a.pill, label.pill, .kab__bar > :is(a, button)) { transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, transform 120ms ease-out; }
+
+/* 12а. Отклик нажатия .97 как у .btn (hb.css): пилюли-кнопки, сегменты, вкладки, пункты нижней панели кабинета. Недоступное не жмётся. Меньше движения: без сжатия (блок 4). */
+:where(.hb) :is(button.pill, a.pill, label.pill, .seg > button, .seg > a, .seg label > span, .kc__seg button, .tabs__list [role="tab"], .tabs__list > a, .kab__bar > :is(a, button)):not(:disabled, [aria-disabled="true"]):active { transform: scale(.97); }
+/* 12б. Зона касания 44 на сенсоре (и на ширине до 480: так же мерит тестер и так же работает окно телефона без сенсора), как у .btn: невидимый ::before расширяет мелкую цель (меньше 44 по оси) без смены вида; у больших min даёт 0. Флажок без подписи (.check только с input) в календаре и подборках; ссылка в заголовке плитки Home closer; заголовок месяца календаря; «Убрать» в /partner; строка воронки; HBR-471 Н28: номер с копированием `.pcopy`, ссылка-имя клиента в карточке дня `.dl-card__who a`, в названии строки `.drow__t a` и в карточке подборки `.pcard__who a` (у этих строк высота 18-20). Зоны стоящих друг под другом ссылок (имя и номер под ним) частично перекрываются: нажатие в общей полосе берёт нижняя, по порядку в разметке. */
+@media (pointer: coarse), (max-width: 480px) {
+  :where(.hb) :is(.kc__tt, .x-lnk, .ch-head h2 a, .fnr, .check:has(> input:only-child), .dl-card__who a, .drow__t a, .pcard__who a) { position: relative; }
+  :where(.hb) :is(.kc__tt, .x-lnk, .ch-head h2 a, .fnr, .sdc__flag, .check:has(> input:only-child), .dl-card__who a, .drow__t a, .pcard__who a)::before { content: ""; position: absolute; inset: min(0px, calc(50% - 22px)); }
+  /* Номер с копированием вынесен из общего списка: в `:is()` специфичность берётся по самому тяжёлому аргументу, и общий `inset` перебивал бы частные правила. Номер, у которого есть соседний элемент сверху (ссылка-имя `.hbct__lnk` впритык над ним) или снизу, растёт только в свободную сторону: иначе его зона закрывала бы часть ссылки и касание по имени копировало бы номер (сверка !2565). */
+  :where(.hb) .pcopy { position: relative; }
+  .hb .pcopy::before { content: ""; position: absolute; inset: min(0px, calc(50% - 22px)); }
+  .hb .pcopy:not(:first-child)::before { inset-block-start: 0; }
+  .hb .pcopy:not(:last-child)::before { inset-block-end: 0; }
+  /* HBR-471 B6: номер в конце блока (под ним нет ссылки) добирает зону вниз до 40: 20 + 20; вверх не растёт, ссылка-имя над ним не перекрыта (Н28). */
+  .hb .pcopy:last-child::before { inset-block-end: -20px; }
+  /* HBR-471 B6: номер, первый элемент своей строки под ссылкой-именем в другом блоке (карточка заявки партнёра `.cl__ln`, таблица `.hbct__l2`): `:not(:first-child)` его не видит, вверх зона не растёт (Н28). */
+  .hb :is(.cl__ln, .hbct__l2) > .pcopy::before { inset-block-start: 0; }
+  /* HBR-471 Н50: сегменты-переключатели на label (кнопки `.seg > button` уже получают зону 44 в hb-kab.css на ширине до 899): зона 44 только по высоте, по ширине соседи стоят встык. Номер заявки и имя клиента `.zk-lnk` в «Заявках» (20): зона до 40 растёт вверх, вниз под ним стоит номер телефона `.pcopy`. Мелкие кнопки `.btn` (24 и 32 у мыши) на ширине до 480 берут зону 44 так же, как у касания (hb.css). */
+  :where(.hb) :is(.seg label, .zk-lnk) { position: relative; }
+  .hb .seg label::before { content: ""; position: absolute; inset: min(0px, calc(50% - 22px)) 0; }
+  .hb .zk-lnk::before { content: ""; position: absolute; inset: -20px 0 0; }
+  /* HBR-471 Н28 (390, остаток без недели календаря): (1) узкая пилюля «$», «€» в Деньгах (38 px): зона в hb-kab-p235.css (там уже стоит зона чипов `.mlens`). (2) Название подборки `.pcard__who > h3 > a` (20) растёт только вверх до 40 (над ним поле карточки), ссылка клиента под ним `p b a` только вниз до 40 (под ней строка бейджей без ссылок): зоны не перекрываются. (3) Ссылка внутри строки `.note` кабинета (`.kab`, кнопки `.btn` исключены, публичный сайт без `.kab` не затронут) (17, «Подробнее в разделе Деньги»): зона по высоте 12 + 12, в тексте над и под ней ссылок нет. */
+  .hb .pcard__who > h3 > a::before { inset-block: -20px -2px; }
+  /* Первая карточка списка: ul.plist режет детей по overflow: hidden, и верх зоны (20 px вверх) обрезался до 34. Зона растёт только вниз: 20 (ссылка) + 22 = 42, как у остальных; нижняя ссылка клиента `p b a` с z-index: 1 остаётся над ней. */
+  .hb .plist > .pcard:first-child .pcard__who > h3 > a::before { inset-block: 0 -22px; }
+  .hb .pcard__who p b a::before { inset-block: 0 -20px; z-index: 1; }
+  :where(.hb) .kab .note a:not(.btn) { position: relative; }
+  .hb .kab .note a:not(.btn)::before { content: ""; position: absolute; inset: -12px -2px; }
+}
+
+/* 13. Безопасные зоны телефона (15б). Нижняя панель и шапка кабинета уже держат нижний и верхний вырез (hb-kab.css); боковой (альбомная
+   ориентация) добавлен здесь. Плавающие кнопки (Спутник, ИИ-помощник) сдвигаются полем, а не меняют right/bottom: правило не спорит
+   со значениями из media-запросов. Без выреза env() равен 0. viewport-fit=cover включён в layout кабинетов (broker, partner, developer). */
+:where(.hb) .kab__bar { padding-left: max(4px, var(--hb-safe-left, env(safe-area-inset-left, 0px))); padding-right: max(4px, var(--hb-safe-right, env(safe-area-inset-right, 0px))); }
+:where(.hb) .kab__top { padding-left: max(4px, var(--hb-safe-left, env(safe-area-inset-left, 0px))); padding-right: max(8px, var(--hb-safe-right, env(safe-area-inset-right, 0px))); }
+:where(.hb) :is(.kab--agent .sputnik, .aid-fab) { margin-right: var(--hb-safe-right, env(safe-area-inset-right, 0px)); }
+:where(.hb) .aid-fab { margin-bottom: var(--hb-safe-bottom, env(safe-area-inset-bottom, 0px)); }
+html.has-consent :where(.hb) .aid-fab { margin-bottom: 0; }
+
+/* 14. Формы и действия (15г). «Удалить» в подвале окна или шторки с главной кнопкой уходит к левому краю, главная остаётся справа: далеко
+   друг от друга, не промахнуться. Подтверждение удаления (.modal__foot--confirm: отмена и красная кнопка) не затронуто, главной там нет. */
+:where(.hb) :is(.modal__foot, .drawer__foot, .form__foot):has(> .btn--acc) > .btn--danger:not(.btn--acc) { order: -1; margin-inline-end: auto; }
+
+/* 16. Направленные слайды шагов (п.13). Тело шага мастера: `<div className="wz-in" data-dir={useStepDir(step)} key={step}>`. Шаг вперёд въезжает справа, назад слева,
+   200 мс ease-out с проявлением; до первой смены шага data-dir нет и окно при открытии не двигается. Обёртка повторяет сетку родителя (gap: inherit), поэтому вид шага прежний.
+   Сдвиг 16 px не даёт горизонтальной прокрутки: у родителя с обёрткой боковой выход обрезан (clip). Где применено: HbSplitStepModal (мастер подборки, мастер сайта), HbWizard («О себе», описание компании),
+   онбординг партнёра и брокера, мастер договора. Меньше движения гасит длительность в блоке 4: шаг меняется сразу. */
+@keyframes hb-step-fwd { from { opacity: 0; transform: translateX(16px); } }
+@keyframes hb-step-back { from { opacity: 0; transform: translateX(-16px); } }
+:where(.hb) .wz-in { display: grid; gap: inherit; align-content: start; min-width: 0; }
+:where(.hb) .wz-in[data-dir="fwd"] { animation: hb-step-fwd 200ms ease-out; }
+:where(.hb) .wz-in[data-dir="back"] { animation: hb-step-back 200ms ease-out; }
+:where(.hb) :is(.sy-wiz__scroll, .form, .modal__body, .stack):has(> .wz-in) { overflow-x: clip; }
+
+/* 17. Смена числа плитки (п.14). HbStatStrip: когда текст значения на показанной плитке сменился (обновление денег), `<b>` пересоздаётся с .tnum-chg и новое значение
+   проявляется со сдвигом снизу, 240 мс. Цифры табличные (блок 1: `.sstrip b`), ширина не прыгает. Первое появление, замена скелета и то же значение после перечитывания не двигаются. */
+@keyframes hb-num-in { from { opacity: 0; transform: translateY(6px); } }
+:where(.hb) .sstrip b.tnum-chg { animation: hb-num-in 240ms ease-out; }
+
+/* 18. Поверхность (p16c, 29.11.2026). Якорь и scrollIntoView в кабинете не прячутся под липкую шапку телефона .kab__top (56 + вырез + 16 воздуха;
+   на широком экране шапки нет, отступа нет). Блик нажатия iOS и Android снят с кликабельного: отклик даёт :active (блок 12а), серый прямоугольник поверх него лишний.
+   Оптический центр play: треугольник визуально тянет влево, поэтому в круглой кнопке карточки видео значок сдвинут на 1 px вправо (общая ширина 32 та же). */
+@container kab (max-width: 899px) {
+  :where(.hb) .kab__main [id] { scroll-margin-top: calc(72px + var(--hb-safe-top, env(safe-area-inset-top, 0px))); }
+}
+:where(.hb) :is(a, button, summary, [role="button"], [role="tab"], label.pill, label.check) { -webkit-tap-highlight-color: transparent; }
+.hb .vcard__p .ic { padding-left: 8px; padding-right: 8px; }
+
+/* 4. Меньше движения: одним правилом гасим переходы и анимации кита, изменения остаются, но мгновенные. Стоит последним. Маска краёв
+   (8) движением не считается: её анимация ведётся прокруткой, ей длительность не задаём. */
+@media (prefers-reduced-motion: reduce) {
+  :where(.hb) :is(button.pill, a.pill, label.pill, .seg > button, .seg > a, .seg label > span, .kc__seg button, .tabs__list [role="tab"], .tabs__list > a, .kab__bar > :is(a, button)):active { transform: none; }
+  :where(.hb) *, :where(.hb) *::before, :where(.hb) *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  /* псевдоэлементы отдельными правилами: браузер без одного из них не выбросит весь список */
+  :where(.hb) *::details-content { transition-duration: .01ms !important; transition-delay: 0s !important; }
+  :where(.hb) *::backdrop { transition-duration: .01ms !important; transition-delay: 0s !important; }
+  @supports (animation-timeline: scroll()) {
+    :where(.hb) :is(.hscroll, .fbar__row, .tabs__list, .chips--scroll, .qchips, .slides, .tiles, .chat__hints, .pbar--kab > .chips, .cc-toc, .hbct, .clb, .gallery__thumbs, .anchors, .toc--side ol, .steps--path) { animation-duration: auto !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  }
+}

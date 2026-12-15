@@ -1,0 +1,255 @@
+/* Добавки в кит для макетов новой админки. Только то, чего нет в src/styles/hb, и только на токенах кита (var(--hb-*)).
+   Каждый блок - кандидат «доделать в ките»: при переносе в код он уходит в файл кита рядом с компонентом.
+   Подключается из _shared/kit.css последним. */
+
+/* ДОБАВКА В КИТ: HbColTable (сортировка), чего нет в src/styles/hb: кнопка .sort оформлена только внутри th (`th .sort`, hb.css),
+   а шапка HbColTable - div[role=columnheader]. Те же правила для шапки .hbct__head. */
+:where(.hb) .hbct__head .sort { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: inherit; }
+@media (hover: hover) { :where(.hb) .hbct__head .sort:hover { color: var(--hb-ink); } }
+:where(.hb) .hbct__head .sort .ic { width: 14px; height: 14px; opacity: .6; }
+:where(.hb) .hbct__head [aria-sort] .sort { color: var(--hb-ink); }
+:where(.hb) .hbct__head [aria-sort] .sort .ic { opacity: 1; color: var(--hb-accent-text); }
+:where(.hb) .hbct__head [aria-sort="descending"] .sort .ic { transform: scaleY(-1); }
+:where(.hb) .hbct__head .hbct__h--num .sort { flex-direction: row-reverse; }
+
+/* ДОБАВКА В КИТ: HbColTable (выбор строк), чего нет в src/styles/hb: флажок «выбрать все» в шапке таблицы
+   (в кабинете он стоит над таблицей подписью «Выбрать все»; в шапке - кегль шапки не должен уменьшать сам флажок). */
+:where(.hb) .hbct__head .check { font-size: var(--hb-fs-ui); }
+
+/* ДОБАВКА В КИТ: HbTabs (группы второй строкой), чего нет в src/styles/hb: вторая строка вкладок группы под первой,
+   плотнее и мельче первой; у .tabs зазор 18px рассчитан на «вкладки + панель». */
+:where(.hb) .tabs:has(> .tabs__list + .tabs__list) { gap: 0; }
+:where(.hb) .tabs > .tabs__list + .tabs__list { box-shadow: none; padding-top: var(--hb-sp-1); }
+:where(.hb) .tabs > .tabs__list + .tabs__list :is([role="tab"], a) { min-height: var(--hb-h-s); padding: 0 12px; font-size: var(--hb-fs-small); border-radius: var(--hb-r-pill); border-bottom: 0; }
+:where(.hb) .tabs > .tabs__list + .tabs__list :is([role="tab"][aria-selected="true"], a[aria-current="page"]) { background: var(--hb-sel-bg); color: var(--hb-ink); }
+
+/* ДОБАВКА В КИТ: HbAppTree (вынос из кабинета агента), чего нет в src/styles/hb: Platform Opportunity ID в строке дерева
+   (.admapp__po рассчитан на ячейку таблицы и блочный; в строке метаданных .zk-hm он должен идти в строку). */
+:where(.hb) .zk-hm .admapp__po { display: inline; }
+
+/* ДОБАВКА В КИТ: HbBulkBar, чего нет в src/styles/hb: панель прячется атрибутом hidden (React её не рисует при 0, макет прячет). */
+:where(.hb) .hbbulk[hidden] { display: none; }
+
+/* ДОБАВКА В КИТ: HbAppTree, строка «Уже в работе по Request N» (hb-node foreign), чего нет в src/styles/hb:
+   в .zk-* нет приглушённой строки узла, который ведёт другой Request и в счёт не входит. Ниже, без бейджа и партнёра, серым. */
+.hb .zk-page .zk-hr--foreign { min-height: 0; color: var(--hb-ink-3); }
+.hb .zk-page .zk-hr--foreign .zk-hh { color: var(--hb-ink-3); font-weight: 500; }
+.hb .zk-page .zk-hr--foreign .zk-tile { background: var(--hb-sunken); color: var(--hb-ink-3); }
+.hb .zk-page .zk-hr--foreign .zk-lnk { color: var(--hb-ink); }
+
+/* ДОБАВКА В КИТ: HbColTable, строка «Уже в работе по Request N» (hb-row foreign), чего нет в src/styles/hb:
+   строку не открывают и не выбирают; серым, без наведения, ссылка на Request под первой ячейкой. */
+.hb .hbct__row--foreign { cursor: default; color: var(--hb-ink-3); }
+.hb .hbct__row--foreign .hbct__l1 { color: var(--hb-ink-3); }
+@media (hover: hover) { .hb .hbct__row--foreign:hover { background: none; } }
+.hb .hbct__fgn { gap: 4px; margin-top: 4px; padding: 0; min-height: 0; }
+
+/* ТОЛЬКО МАКЕТ: блок заметок для проверяющего, в кит не переносится */
+:where(.hb) .mock-notes { margin-top: var(--hb-sp-6); padding: var(--hb-sp-4) var(--hb-sp-5); border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-sunken); color: var(--hb-ink-3); font-size: var(--hb-fs-small); }
+:where(.hb) .mock-notes > h2 { margin: 0 0 var(--hb-sp-2); color: var(--hb-ink); font-size: var(--hb-fs-small); font-weight: 600; }
+:where(.hb) .mock-notes > ul { margin: 0; padding-left: var(--hb-sp-5); display: grid; gap: var(--hb-sp-1); }
+
+/* ДОБАВКА В КИТ (решение владельца 12.12.2026, «всё по 40, шаг 4, без переносов»):
+   - подписи кнопок, вкладок, бейджей, чипов, сегментов и шапок колонок в одну строку, слово не рвётся;
+   - нигде не переносить слово посередине (раньше .facts dd переносила по слогам: «584-12»);
+   - длинный текст ячейки обрезается многоточием, полный текст при наведении (hb.js, fullTextTips). */
+:where(.hb) :is(.btn:not(.btn--link), .badge, .pill, .chip span, .seg > button, .seg label > span, [role="tab"], .tabs__list a, .knav a, th, .hbct__head [role="columnheader"], .sort) { white-space: nowrap; }
+/* ссылка-кнопка (.btn--link) бывает длинным заголовком строки: переносится по словам, не вылезает в соседнюю колонку */
+:where(.hb) :is(.btn--link, .kab--agent .btn--link) { white-space: normal; text-align: start; }
+:where(.hb) :is(.btn:not(.btn--link), .badge, .pill, [role="tab"]) > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+:where(.hb) .facts dd, :where(.hb) .panel--s h3, :where(.hb) .land__name { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; }
+:where(.hb) :is(.admapp__po, .zk-nw, .badge, .hbct__c--num, time) { white-space: nowrap; }
+
+/* ДОБАВКА В КИТ (12.12.2026): дерево заявки (.zk-tree) перестраивается по своей ширине, а не по ширине окна.
+   Колонки строки 240 + 188 + 150 px рассчитаны на страницу; в шторке 840 на основную колонку оставалось 36-64 px,
+   номер и статус наезжали на PO и дату. Уже 960 px: основная ячейка во всю строку, под ней статус, партнёр и кнопки. */
+.hb .zk-page .zk-tree { container-type: inline-size; }
+@container (max-width: 959px) {
+  .hb .zk-page .zk-hr { grid-template-columns: minmax(120px, max-content) minmax(0, 1fr) max-content; gap: 8px 16px; min-height: 0; align-items: center; }
+  .hb .zk-page .zk-hr > .zk-hcell { grid-column: 1 / -1; }
+  .hb .zk-page .zk-hr .zk-hh, .hb .zk-page .zk-hr .zk-hn, .hb .zk-page .zk-hr .zk-hm { white-space: normal; }
+  .hb .zk-page .zk-hr > .zk-hs { margin-left: 56px; padding-left: 0; border-left: 0; align-self: center; }
+  .hb .zk-page .zk-hr > .zk-hs:empty + .zk-hg, .hb .zk-page .zk-hr > .zk-hg:first-child { margin-left: 56px; }
+  .hb .zk-page .zk-hr > .zk-hg { align-self: center; gap: 4px; }
+  .hb .zk-page .zk-hr > .zk-hb { flex-direction: row; align-items: center; justify-content: flex-end; }
+}
+
+/* НОВЫЕ КОМПОНЕНТЫ: графики Обзора (12.12.2026; в ките их нет, разметку строит hb.js).
+   Цвета рядов графиков: --hb-chart-1..4 (зелёный кита, светлый зелёный, оранжевый, серый), в тёмной теме свои. */
+:where(.hb) { --hb-chart-1: var(--hb-accent); --hb-chart-2: #7FBF96; --hb-chart-3: var(--hb-orange); --hb-chart-4: var(--hb-control); }
+html.dusk :where(.hb), :root[data-theme="dark"] :where(.hb) { --hb-chart-2: #3F7D58; }
+
+/* HbKpi: плитка показателя. Подпись, крупное число, изменение со стрелкой, мини-график или кольцо. */
+:where(.hb) .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+:where(.hb) .kpis--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:where(.hb) .kpis--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:where(.hb) .kpis--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1099px) { :where(.hb) :is(.kpis, .kpis--5) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { :where(.hb) :is(.kpis, .kpis--2, .kpis--3, .kpis--5) { grid-template-columns: minmax(0, 1fr); } }
+:where(.hb) .kpi { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; min-width: 0; padding: 16px 16px 0; background: var(--hb-paper); border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); overflow: hidden; }
+:where(.hb) .kpi--bare, :where(.hb) .kpi--ring { padding-bottom: 16px; }
+:where(.hb) .kpi--ring { grid-template-columns: minmax(0, 1fr) 56px; column-gap: 12px; }
+:where(.hb) .kpi--ring > :not(.kpi__ring, .infotip) { grid-column: 1; }
+:where(.hb) .kpi__ring { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 56px; height: 56px; transform: rotate(-90deg); }
+:where(.hb) .kpi__rt { fill: none; stroke: var(--hb-sunken); stroke-width: 8; }
+:where(.hb) .kpi__rv { fill: none; stroke: var(--hb-chart-1); stroke-width: 8; stroke-linecap: round; }
+:where(.hb) .kpi--warn .kpi__rv { stroke: var(--hb-warn); }
+:where(.hb) .kpi--err .kpi__rv { stroke: var(--hb-err); }
+:where(.hb) .kpi__l { padding-right: 28px; color: var(--hb-ink-2); font-size: var(--hb-fs-cap); line-height: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.hb) .kpi__m { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+:where(.hb) .kpi__v { font: 600 var(--hb-fs-num-m)/40px var(--font-ui); letter-spacing: -.02em; color: var(--hb-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(.hb) .kpi--warn .kpi__v { color: var(--hb-warn); }
+:where(.hb) .kpi--err .kpi__v { color: var(--hb-err); }
+:where(.hb) .kpi__d { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px 0 4px; border-radius: var(--hb-r-pill); font: 600 var(--hb-fs-cap)/16px var(--font-ui); white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(.hb) .kpi__d--good { background: var(--hb-tint); color: var(--hb-accent-text); }
+:where(.hb) .kpi__d--bad { background: color-mix(in srgb, var(--hb-err) 12%, transparent); color: var(--hb-err); }
+:where(.hb) .kpi__d--flat { background: var(--hb-sunken); color: var(--hb-ink-3); }
+:where(.hb) .kpi__n { color: var(--hb-ink-3); font-size: var(--hb-fs-cap); line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.hb) .kpi__spark { display: block; width: calc(100% + 32px); height: 40px; margin: 4px -16px 0; }
+:where(.hb) .kpi__line { fill: none; stroke: var(--hb-chart-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+:where(.hb) .kpi__area { fill: var(--hb-chart-1); opacity: .1; }
+:where(.hb) .kpi--warn .kpi__line { stroke: var(--hb-warn); } :where(.hb) .kpi--warn .kpi__area { fill: var(--hb-warn); }
+:where(.hb) .kpi > .infotip { position: absolute; top: 12px; right: 12px; }
+:where(.hb) .kpi--go { cursor: pointer; }
+:where(.hb) .kpi__a { display: contents; color: inherit; text-decoration: none; }
+@media (hover: hover) { :where(.hb) .kpi--go:hover, :where(.hb) .kpi:has(.kpi__a):hover { border-color: var(--hb-control); } }
+:where(.hb) .kpi--go:focus-visible { outline: var(--hb-ring); outline-offset: 2px; }
+
+/* HbBarList: рейтинг полосами. Подпись, полоса, число, доля; строка 40, строка с шторкой нажимается. */
+:where(.hb) .barl { display: grid; gap: 8px; min-width: 0; }
+:where(.hb) .barl ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .barl__r { display: grid; grid-template-columns: minmax(96px, 140px) minmax(0, 1fr) minmax(48px, max-content); align-items: center; gap: 12px; min-height: 40px; padding: 0 8px; border-radius: var(--hb-r-m, 8px); }
+:where(.hb) .barl--share .barl__r { grid-template-columns: minmax(96px, 140px) minmax(0, 1fr) minmax(48px, max-content) 40px; }
+:where(.hb) .barl__r--go { cursor: pointer; }
+@media (hover: hover) { :where(.hb) .barl__r--go:hover { background: var(--hb-sunken); } }
+:where(.hb) .barl__r--go:focus-visible { outline: var(--hb-ring); outline-offset: -2px; }
+:where(.hb) .barl__l { color: var(--hb-ink); font-size: var(--hb-fs-small, 14px); line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.hb) .barl__t { position: relative; display: block; height: 12px; border-radius: var(--hb-r-pill); background: var(--hb-sunken); overflow: hidden; }
+:where(.hb) .barl__t > i { position: absolute; inset: 0 auto 0 0; width: var(--hb-v, 0%); border-radius: inherit; background: var(--hb-chart-1); }
+:where(.hb) .barl__t > i.is-2 { background: var(--hb-chart-2); }
+:where(.hb) .barl--two .barl__t > i:not(.is-2) { background: var(--hb-chart-2); }
+:where(.hb) .barl--two .barl__t > i.is-2 { background: var(--hb-chart-1); }
+:where(.hb) .barl__v { justify-self: end; color: var(--hb-ink); font: 600 var(--hb-fs-small, 14px)/20px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(.hb) .barl__v2 { color: var(--hb-ink-3); font-weight: 500; }
+:where(.hb) .barl__s { justify-self: end; color: var(--hb-ink-3); font-size: var(--hb-fs-cap); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(.hb) .barl__leg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0 8px; color: var(--hb-ink-2); font-size: var(--hb-fs-cap); line-height: 16px; }
+:where(.hb) .barl__leg span { display: inline-flex; align-items: center; gap: 8px; }
+:where(.hb) .barl__leg i { width: 12px; height: 12px; border-radius: 4px; background: var(--hb-chart-2); }
+:where(.hb) .barl__leg i.is-2 { background: var(--hb-chart-1); }
+:where(.hb) .barl:not(.barl--two) .barl__leg i { background: var(--hb-chart-1); }
+
+/* HbShareBar: полоса долей и легенда под ней. */
+:where(.hb) .shbar { display: grid; gap: 12px; min-width: 0; }
+:where(.hb) .shbar__bar { display: flex; gap: 4px; height: 16px; }
+:where(.hb) .shbar__s { flex: var(--hb-g, 1) 1 0; min-width: 4px; border-radius: 4px; background: var(--hb-chart-1); }
+:where(.hb) .shbar__leg { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .shbar__leg li { display: grid; grid-template-columns: 12px minmax(0, 1fr) max-content minmax(40px, max-content); align-items: center; gap: 12px; min-height: 32px; }
+:where(.hb) .shbar__k { width: 12px; height: 12px; border-radius: 4px; background: var(--hb-chart-1); }
+:where(.hb) .shbar__l { color: var(--hb-ink-2); font-size: var(--hb-fs-small, 14px); line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.hb) .shbar__leg b { justify-self: end; color: var(--hb-ink); font: 600 var(--hb-fs-small, 14px)/20px var(--font-ui); font-variant-numeric: tabular-nums; }
+:where(.hb) .shbar__leg small { justify-self: end; color: var(--hb-ink-3); font-size: var(--hb-fs-cap); font-variant-numeric: tabular-nums; }
+:where(.hb) :is(.shbar__s--1, .shbar__k--1, .shbar__s--ok, .shbar__k--ok) { background: var(--hb-chart-1); }
+:where(.hb) :is(.shbar__s--2, .shbar__k--2) { background: var(--hb-chart-2); }
+:where(.hb) :is(.shbar__s--3, .shbar__k--3, .shbar__s--warn, .shbar__k--warn) { background: var(--hb-chart-3); }
+:where(.hb) :is(.shbar__s--4, .shbar__k--4, .shbar__s--muted, .shbar__k--muted) { background: var(--hb-chart-4); }
+:where(.hb) :is(.shbar__s--err, .shbar__k--err) { background: var(--hb-err); }
+
+/* Обзор: панель-график. Заголовок, главная цифра периода и линия по дням в одной карточке. */
+:where(.hb) .ov-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+:where(.hb) .ov-grid--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1099px) { :where(.hb) :is(.ov-grid, .ov-grid--even) { grid-template-columns: minmax(0, 1fr); } }
+:where(.hb) .ov-grid > .panel { margin: 0; }
+
+/* ДОБАВКА В КИТ (12.12.2026): выпадающий список без подписи в строке фильтров (.row--gap) не растягивается на всю строку. */
+:where(.hb) .row--gap > .cs { flex: 0 0 auto; width: 200px; }
+:where(.hb) .barl__r--warn .barl__t > i { background: var(--hb-warn); }
+:where(.hb) .barl__r--err .barl__t > i { background: var(--hb-err); }
+:where(.hb) .barl__r--warn .barl__v { color: var(--hb-warn); }
+:where(.hb) .barl__r--err .barl__v { color: var(--hb-err); }
+
+/* ДОБАВКА В КИТ: живой режим макета (_shared/LIVE.md). Только для макетов: движок live.js включается в режиме «Обычная админка»,
+   в коде продукта этих правил нет. Скрытие правилами с !important, а не атрибутом hidden, чтобы не спорить с правами mock.js. */
+/* условные элементы (data-show-if, data-hide-if), удалённые сущности и строки вне фильтра data-l-filter */
+html[data-mock-mode="live"] .is-live-off,
+html[data-mock-mode="live"] .is-live-flt { display: none !important; }
+/* то, что нужно только макету: заметки проверяющему, [data-mock-only], «Состояния макета» и их соседи (их помечает live.js) */
+html[data-mock-mode="live"] .mock-notes,
+html[data-mock-mode="live"] [data-mock-only],
+html[data-mock-mode="live"] [data-live-hide] { display: none !important; }
+/* то, что нужно только живой админке: в режиме «Макет» скрыто */
+html:not([data-mock-mode="live"]) [data-live-only] { display: none !important; }
+/* ошибка поля для need: (поле .field.is-err и подпись .field__err кита; подпись для поля без своей ошибки создаёт движок) */
+:where(.hb) .field[data-live-need] .field__err { display: flex; }
+:where(.hb) .check[data-live-need], :where(.hb) .radio[data-live-need], :where(.hb) .switch[data-live-need] { color: var(--hb-err); }
+:where(.hb) .field[data-live-need] .cs__btn[aria-invalid="true"] { border-color: var(--hb-err); }
+/* toast: тот же .toast кита, но не по центру, а внизу справа, и поверх окон (контейнер popover=manual встаёт в верхний слой) */
+.hb .toasts.hbl-toasts { position: fixed; inset: auto 16px 20px auto; left: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; transform: none; width: min(380px, calc(100vw - 32px)); max-width: none; color: inherit; justify-items: stretch; }
+.hb .toasts.hbl-toasts:not(:popover-open):empty { display: none; }
+@media (max-width: 899px) { .hb .toasts.hbl-toasts { inset: auto 16px calc(84px + env(safe-area-inset-bottom)) auto; } }
+
+/* живой режим: выбранная строка списка, чей контекст показывает панель справа (data-ctx-panel) */
+.hb [data-ctx-panel] [data-ent].is-selected { background: var(--hb-sunken); box-shadow: inset 3px 0 0 var(--hb-accent-text); }
+
+/* живой режим: неподходящий под фильтр узел дерева, показанный ради подходящих потомков, приглушён */
+.hb .zk-hi.is-live-dim > .zk-hr, .hb .zk-tree.is-live-dim > .zk-h > .zk-hp { opacity: .55; }
+
+/* ДОБАВКА В КИТ: живой режим макета, повтор по данным (<template data-repeat>): обёртки копий и компонента-хозяина не имеют своего бокса,
+   дети встают в раскладку родителя как будто обёртки нет. */
+[data-live-rep], [data-live-host] { display: contents; }
+
+/* ДОБАВКА В КИТ: живой режим макета, полная карточка заявки в шторке. .cardframe лежит в теле шторки и держит iframe страницы-карточки
+   (?card=ID&embed=1) на всю ширину; высоту iframe задаёт сама карточка (переменная --cf-h на iframe), второй полосы прокрутки нет. */
+.hb .cardframe { display: block; width: 100%; }
+.hb .cardframe__f { display: block; width: 100%; height: var(--cf-h, 520px); border: 0; background: transparent; }
+/* карточка не показывается, пока движок не выбрал шаблон (иначе на миг мелькнёт вся страница) */
+html[data-card-pending] body { visibility: hidden; }
+/* embed: страница-карточка во фрейме шторки без оболочки: ни меню, ни шапки, ни полосы макета; фон как у тела шторки, внешних отступов нет */
+html[data-card-embed] .kab__side, html[data-card-embed] .kab__top, html[data-card-embed] .kab__bar, html[data-card-embed] [data-shell-head],
+html[data-card-embed] .mockbar { display: none !important; }
+html[data-card-embed], html[data-card-embed] body.hb { background: var(--hb-paper); margin: 0; }
+html[data-card-embed] .kab { display: block; min-height: 0; background: var(--hb-paper); }
+html[data-card-embed] .kab__main { max-width: none; padding: 0; }
+/* окна и toast внутри фрейма встают в видимую часть шторки родителя (границы считает mock.js: --cf-top, --cf-bot, --cf-vh) */
+html[data-card-embed] dialog.drawer[data-card-slice] { top: var(--cf-top); bottom: auto; height: var(--cf-vh); max-height: var(--cf-vh); }
+html[data-card-embed] dialog:not(.drawer)[data-card-slice] { top: var(--cf-top); bottom: var(--cf-bot); max-height: var(--cf-vh); }
+html[data-card-embed] .toasts.hbl-toasts { inset: auto 16px calc(var(--cf-bot, 0px) + 20px) auto; }
+
+/* ДОБАВКА В КИТ: живой режим макета, узел дерева самой карточки (live.js ставит data-live-self на узел с data-ent = id открытой карточки):
+   кнопка «Подробнее» на нём не показывается (она вела бы на ту же карточку). Остальные кнопки узла остаются. */
+[data-live-self] > .zk-hr > .zk-hb > .btn:first-child, [data-live-self] > .zk-h .zk-hb > .btn:first-child { display: none; }
+
+/* фильтры и поиск списка (live.js, applyForm): строка, не прошедшая выпадающие фильтры или поиск */
+html[data-mock-mode="live"] .is-live-qf { display: none !important; }
+[data-live-empty][hidden] { display: none; }
+
+/* ДОБАВКА В КИТ: живой режим макета, шапка карточки во фрейме шторки (embed). Надзаголовок, имя и плашка этапа показаны в шапке самой шторки
+   (mock.js, syncHead), поэтому здесь они скрыты; в строке остаётся меню действий. */
+html[data-card-embed] [data-card-head] > .zk-row { justify-content: flex-end; }
+html[data-card-embed] [data-card-head] > .zk-row > div:first-child, html[data-card-embed] [data-card-head] .tbar__end > .badge { display: none; }
+html[data-card-embed] [data-card-head] { padding: 0; border: 0; background: none; box-shadow: none; }
+
+/* ДОБАВКА В КИТ: вкладки «Общения» карточки: пять вкладок помещаются в колонку без прокрутки (зазор 0, поля 8px вместо 4 и 12) */
+.admapp__card .tabs__list { gap: 0; }
+.admapp__card .tabs__list [role="tab"] { padding-inline: 8px; }
+
+/* ДОБАВКА В КИТ: шапка шторки с карточкой (mock.js, syncHead и foldActs). Меню «...» карточки и собственные кнопки шторки списка переехали в меню шапки шторки:
+   строка с меню во фрейме и строка кнопок над карточкой не рисуются, лишнего отступа сверху нет. */
+html[data-head-moved] [data-card-head] > .zk-row { display: none; }
+html[data-head-moved][data-card-embed] [data-card-head]:not(:has(.kv, hb-kv)) { display: none; }
+dialog.drawer [data-card-act], dialog.drawer [data-card-act-box] { display: none !important; }
+dialog.drawer .row--gap:has([data-card-act], [data-card-act-box]):not(:has(> :not([data-card-act], [data-card-act-box]))) { display: none; }
+.drawer__head .hbmenu[data-head-menu] { flex: none; order: 2; }
+.drawer__head .hbmenu[data-head-menu][hidden] { display: none; }
+
+/* живой режим: список фактов, где все факты скрыты условиями, не остаётся пустым блоком */
+.kv:not(:has(> :not(.is-live-off, [hidden]))):not(:empty)::after { content: "Данных пока нет"; color: var(--muted, #6b7280); font-size: 14px; }
+
+/* ДОБАВКА В КИТ: страховка ширины шторки и окна (HBR-461, 15.12.2026). Содержимое (подвал с кнопками, длинная строка) не раздвигает шторку и окно шире их ширины: колонка сетки шторки не больше окна, подвалы переносят кнопки на следующую строку, тело и подвал сжимаются. Шторки и окна, которые и так помещаются, не меняются. */
+:where(.hb) .drawer[open] { grid-template-columns: minmax(0, 1fr); }
+:where(.hb) .drawer__head, :where(.hb) .drawer__body, :where(.hb) .drawer__foot, :where(.hb) .modal__head, :where(.hb) .modal__body, :where(.hb) .modal__foot { min-width: 0; max-width: 100%; }
+:where(.hb) .drawer__foot, :where(.hb) .modal__foot { flex-wrap: wrap; }
+:where(.hb) .modal__in { grid-template-columns: minmax(0, 1fr); }
+
+/* ДОБАВКА В КИТ: кнопки блока (hb-panel, slot="actions") одна группа справа от заголовка (HBR-461, 15.12.2026). Раньше кнопки были отдельными элементами строки заголовка и разъезжались: одна посередине, одна справа, одна под заголовком. Группа с промежутком 8 переносится под заголовок целиком, кнопки не растягиваются. */
+:where(.hb) .sec__head--row > .sec__acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-inline-start: auto; min-width: 0; }
+:where(.hb) .sec__head--row > .sec__acts > .btn, :where(.hb) .sec__head--row > .sec__acts > .hbmenu { flex: none; width: auto; }

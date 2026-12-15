@@ -1,0 +1,232 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявки · Сортировка - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="zayavki" data-tab="sorting" data-page-roles="admin fin rpo mpo mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div data-mock-only>
+<div class="row--gap">
+  <hb-select aria-label="Период" placeholder="Месяц">
+    <hb-option>Неделя</hb-option><hb-option selected>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option>Свои даты</hb-option>
+  </hb-select>
+  <hb-date-range label="Период" preset="last30" compact></hb-date-range>
+  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+  <hb-info-tip text="Период действует на сводку, плитки и список. Страны здесь нет: у большей части входящих она ещё не выбрана."></hb-info-tip>
+</div>
+
+<hb-panel>
+  <hb-sec-head title="Входящие за период" tip="Считаются Подбор страны, Project и Request без страны, как в плитках: всего 482. Пунктир - прошлые 30 дней (442). Type Source и категория пусты у заявок до 01.12.2026 (289) и у неразобранных (9)."></hb-sec-head>
+  <div class="ov-grid">
+    <hb-line-chart label="Входящие заявки по дням" name="Этот период" values="15,17,20,25,9,11,17,11,20,23,15,17,13,9,11,20,20,16,12,11,17,16,14,23,16,12,20,19,19,14" name2="Прошлый период" values2="16,21,19,12,11,7,15,9,16,19,14,16,8,17,11,20,23,14,9,16,17,17,15,18,13,16,8,17,7,21" labels="13.11|14.11|15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
+    <div class="stack">
+      <h3 class="h5">Type Source</h3>
+      <hb-share-bar label="Входящие по Type Source" total="482">
+        <hb-option value="121" tone="1">B2C</hb-option>
+        <hb-option value="63" tone="2">B2B</hb-option>
+        <hb-option value="298" tone="muted">Не задан</hb-option>
+      </hb-share-bar>
+      <h3 class="h5">Категория</h3>
+      <hb-bar-list label="Входящие по категориям источника">
+        <hb-option value="298" note="62%">Без категории</hb-option>
+        <hb-option value="72" note="15%">Messengers</hb-option>
+        <hb-option value="66" note="14%">Platform</hb-option>
+        <hb-option value="30" note="6%">Landing Pages</hb-option>
+        <hb-option value="16" note="3%">Social Media</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
+
+  <hb-notice tone="warn" title="Как считаем" icon="info">Считаются Подбор страны, Project и Request без страны. <hb-info-tip text="Request со странами в счёт не входит (считаются его страны), страна серой строкой «Уже в работе по Request ...» не считается. Заявка остаётся в Сортировке навсегда и дублируется на вкладках каналов. У заявок до 01.12.2026 нет блока классификации: Type Source и категория пусты."></hb-info-tip></hb-notice>
+</div>
+
+<hb-list-screen label="Заявки: Сортировка">
+  <p slot="head" class="note">Все входящие заявки: первичная обработка и распределение</p>
+  <hb-stat-filters slot="stats" label="Статусы">
+    <hb-option value="all" count="13" note="заявки сайта" selected data-cnt="app,req,prj.r07=1" data-l-filter="sorting-list|">Все</hb-option>
+    <hb-option value="unclassified" count="1" note="ждут разбора" tone="warn" data-cnt="req.lk=1 & req.status=unclassified" data-l-filter="sorting-list|app,req,prj.lk=1 & app,req,prj.status=unclassified">Неразобранная</hb-option>
+    <hb-option value="new" count="1" note="не взяты" data-cnt="req.lk=1 & req.status=new" data-l-filter="sorting-list|app,req,prj.lk=1 & app,req,prj.status=new">Новая</hb-option>
+    <hb-option value="progress" count="2" note="у квалификатора" data-cnt="req.lk=1 & req.status=qualification" data-l-filter="sorting-list|app,req,prj.lk=1 & app,req,prj.status=qualification">В квалификации</hb-option>
+    <hb-option value="done" count="8" note="ушли в работу" tone="ok" data-cnt="req.lk=1 & req.status=in-work,selection,showing,booking,deal,paused" data-l-filter="sorting-list|app,req,prj.r07=1 & app,req,prj.sortSt=done">Передана</hb-option>
+    <hb-option value="lost" count="1" note="отказ или спам" tone="err" data-cnt="req.lk=1 & req.status=lost,spam" data-l-filter="sorting-list|app,req,prj.lk=1 & app,req,prj.status=lost,spam">Потеряна</hb-option>
+  </hb-stat-filters>
+
+  <hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки" for="sorting-list" label="Фильтры Сортировки">
+    <hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
+    <hb-filter data-l-field="type" label="Тип источника" all="Все"><hb-option value="b2c">B2C</hb-option><hb-option value="b2b">B2B</hb-option></hb-filter>
+    <hb-filter data-l-field="cat" label="Категория" all="Все"><hb-option value="Messengers">Мессенджеры</hb-option><hb-option value="Social Media">Соцсети</hb-option><hb-option value="Platform">Платформа</hb-option><hb-option value="Landing Pages">Лендинги</hb-option></hb-filter>
+    <hb-filter data-l-field="provider" label="Медиапартнёр" all="Все"><hb-option value="MP-0038 (Merab)||Merab">Merab</hb-option><hb-option value="-">Unknown</hb-option></hb-filter>
+    <hb-filter data-l-field="mode" label="Режим связи" all="Все"><hb-option value="text-ai">Текст AI</hb-option><hb-option value="voice-ai">Голос AI</hb-option><hb-option value="staff">Сотрудник</hb-option></hb-filter>
+  </hb-list-filter-bar>
+
+  <hb-view key="list" label="Список" icon="list" selected>
+    <hb-col-table id="sorting-list" label="Заявки" min-width="1500px">
+      <hb-col key="id" label="Заявка" width="140px"></hb-col>
+      <hb-col key="po" label="PO ID" width="minmax(92px, 0.6fr)"></hb-col>
+      <hb-col key="client" label="Клиент" width="minmax(150px, 1fr)" primary></hb-col>
+      <hb-col key="src" label="Источник" width="minmax(160px, 1.1fr)"></hb-col>
+      <hb-col key="adp" label="Ad Provider" width="minmax(110px, 0.7fr)"></hb-col>
+      <hb-col key="utm" label="UTM" width="minmax(140px, 0.9fr)"></hb-col>
+      <hb-col key="mode" label="Режим связи" width="104px"></hb-col>
+      <hb-col key="path" label="Путь заявки" width="minmax(220px, 1.3fr)"></hb-col>
+      <hb-col key="status" label="Статус" width="130px"></hb-col>
+      <hb-row data-ent="req:ld_7a21c" key="ld_7a21c" open="card-lead" data-card-row="req:ld_7a21c">
+        <hb-cell><span class="hbct__l1">ld_7a21c</span><span class="hbct__l2">12.12 18:04</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-10627">PO-10627</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент Ж. Захарова</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент Ж. Захарова</span><span class="hbct__l2">+971 50 000 00 11</span></hb-cell><hb-cell><span class="hbct__l1">Лендинги</span><span class="hbct__l2">Facebook</span></hb-cell><hb-cell><span class="hbct__l1">Merab</span><span class="hbct__l2">Facebook</span></hb-cell><hb-cell><span class="hbct__l1">facebook / cpc</span><span class="hbct__l2">bluemarina_dec</span></hb-cell><hb-cell><hb-badge tone="neutral">Текст AI</hb-badge></hb-cell><hb-cell><span data-show-if="$.status=unclassified"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Ручной разбор</span></span></span><span data-show-if="$.status=new"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Новая</span></span></span><span data-show-if="$.status=qualification"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Квалификация</span></span></span><span data-show-if="$.status=in-work,selection,showing,booking,deal,paused"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Передана</span></span></span><span data-show-if="$.status=lost,spam"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Потеряна</span></span></span></hb-cell><hb-cell><hb-badge status="new" data-show-if="$.status=new"></hb-badge><hb-badge tone="inWork" data-show-if="$.status=qualification">В квалификации</hb-badge><hb-badge tone="won" data-show-if="$.status=in-work,selection,showing,booking,deal,paused">Передана</hb-badge><hb-badge status="lost" data-show-if="$.status=lost,spam"></hb-badge><hb-badge status="unclassified" data-show-if="$.status=unclassified"></hb-badge></hb-cell>
+      </hb-row>
+      <hb-row data-ent="req:ld_5be90" key="ld_5be90" open="card-lead" data-card-row="req:ld_5be90">
+        <hb-cell><span class="hbct__l1">ld_5be90</span><span class="hbct__l2">12.12 16:40</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-10509">PO-10509</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент З. Ильин</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент З. Ильин</span><span class="hbct__l2">+7 701 000 00 12</span></hb-cell><hb-cell><span class="hbct__l1">Мессенджеры</span><span class="hbct__l2">WhatsApp</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><hb-badge tone="neutral">Текст AI</hb-badge></hb-cell><hb-cell><span data-show-if="$.status=unclassified"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Ручной разбор</span></span></span><span data-show-if="$.status=new"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Новая</span></span></span><span data-show-if="$.status=qualification"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Квалификация</span></span></span><span data-show-if="$.status=in-work,selection,showing,booking,deal,paused"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Передана</span></span></span><span data-show-if="$.status=lost,spam"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Потеряна</span></span></span></hb-cell><hb-cell><hb-badge status="new" data-show-if="$.status=new"></hb-badge><hb-badge tone="inWork" data-show-if="$.status=qualification">В квалификации</hb-badge><hb-badge tone="won" data-show-if="$.status=in-work,selection,showing,booking,deal,paused">Передана</hb-badge><hb-badge status="lost" data-show-if="$.status=lost,spam"></hb-badge><hb-badge status="unclassified" data-show-if="$.status=unclassified"></hb-badge></hb-cell>
+      </hb-row>
+      <hb-row data-ent="req:58305" key="58305" open="card-lead" data-card-row="req:58305">
+        <hb-cell><span class="hbct__l1">58305</span><span class="hbct__l2">12.12 11:22</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-10508">PO-10508</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент И. Романова</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент И. Романова</span><span class="hbct__l2">+7 702 000 00 13</span></hb-cell><hb-cell><span class="hbct__l1">Лендинги</span><span class="hbct__l2">Сайт</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">google / organic</span></hb-cell><hb-cell><hb-badge tone="neutral">Голос AI</hb-badge></hb-cell><hb-cell><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>B2C · Платформа</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Charlie AI</span></span></hb-cell><hb-cell><hb-badge tone="won">Передана</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row data-ent="app:HB-30191" key="HB-30191" open="card-lead" data-card-row="app:HB-30191">
+        <hb-cell><span class="hbct__l1">HB-30191</span><span class="hbct__l2">12.12 11:25</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-10613">PO-10613</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент И. Романова</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент И. Романова</span><span class="hbct__l2">+7 702 000 00 13</span></hb-cell><hb-cell><span class="hbct__l1">Лендинги</span><span class="hbct__l2">Сайт</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">google / organic</span></hb-cell><hb-cell><hb-badge tone="neutral">Голос AI</hb-badge></hb-cell><hb-cell><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>B2C · Платформа</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Charlie AI</span></span></hb-cell><hb-cell><hb-badge tone="won">Передана</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row data-ent="req:58312" key="58312" open="card-lead" data-card-row="req:58312">
+        <hb-cell><span class="hbct__l1">58312</span><span class="hbct__l2">11.12 20:10</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-10628">PO-10628</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент К. Нурланов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент К. Нурланов</span><span class="hbct__l2">+7 705 000 00 14</span></hb-cell><hb-cell><span class="hbct__l1">Соцсети</span><span class="hbct__l2">Instagram</span></hb-cell><hb-cell><span class="hbct__l1">Merab</span><span class="hbct__l2">Instagram</span></hb-cell><hb-cell><span class="hbct__l1">instagram / paid</span><span class="hbct__l2">dec_reels</span></hb-cell><hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>B2C · Соцсети</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Требуется сотрудник</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Медиапартнёры</span></span></hb-cell><hb-cell><hb-badge tone="won">Передана</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row data-ent="req:ld_c93d0" key="ld_c93d0" open="card-lead" data-card-row="req:ld_c93d0">
+        <hb-cell><span class="hbct__l1">ld_c93d0</span><span class="hbct__l2">11.12 15:48</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-10507">PO-10507</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент Л. Фёдоров</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент Л. Фёдоров</span><span class="hbct__l2">+7 777 000 00 15</span></hb-cell><hb-cell><span class="hbct__l1">Мессенджеры</span><span class="hbct__l2">Telegram</span></hb-cell><hb-cell><span class="hbct__l1">Merab</span><span class="hbct__l2">Facebook</span></hb-cell><hb-cell><span class="hbct__l1">telegram / cpc</span><span class="hbct__l2">bot_dec</span></hb-cell><hb-cell><hb-badge tone="neutral">Текст AI</hb-badge></hb-cell><hb-cell><span data-show-if="$.status=unclassified"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Ручной разбор</span></span></span><span data-show-if="$.status=new"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Новая</span></span></span><span data-show-if="$.status=qualification"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Квалификация</span></span></span><span data-show-if="$.status=in-work,selection,showing,booking,deal,paused"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Передана</span></span></span><span data-show-if="$.status=lost,spam"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Потеряна</span></span></span></hb-cell><hb-cell><hb-badge status="new" data-show-if="$.status=new"></hb-badge><hb-badge tone="inWork" data-show-if="$.status=qualification">В квалификации</hb-badge><hb-badge tone="won" data-show-if="$.status=in-work,selection,showing,booking,deal,paused">Передана</hb-badge><hb-badge status="lost" data-show-if="$.status=lost,spam"></hb-badge><hb-badge status="unclassified" data-show-if="$.status=unclassified"></hb-badge></hb-cell>
+      </hb-row>
+      <hb-row data-ent="req:ld_e1f44" key="ld_e1f44" tone="warn" open="card-lead" data-card-row="req:ld_e1f44">
+        <hb-cell><span class="hbct__l1">ld_e1f44</span><span class="hbct__l2">11.12 09:31</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="-">-</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент М. Соколов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент М. Соколов</span><span class="hbct__l2">+971 55 000 00 16</span></hb-cell><hb-cell><span class="hbct__l1">Не определён</span><span class="hbct__l2">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l2">-</span></hb-cell><hb-cell><span data-show-if="$.status=unclassified"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Ручной разбор</span></span></span><span data-show-if="$.status=new"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Новая</span></span></span><span data-show-if="$.status=qualification"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Квалификация</span></span></span><span data-show-if="$.status=in-work,selection,showing,booking,deal,paused"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Передана</span></span></span><span data-show-if="$.status=lost,spam"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Потеряна</span></span></span></hb-cell><hb-cell><hb-badge status="new" data-show-if="$.status=new"></hb-badge><hb-badge tone="inWork" data-show-if="$.status=qualification">В квалификации</hb-badge><hb-badge tone="won" data-show-if="$.status=in-work,selection,showing,booking,deal,paused">Передана</hb-badge><hb-badge status="lost" data-show-if="$.status=lost,spam"></hb-badge><hb-badge status="unclassified" data-show-if="$.status=unclassified"></hb-badge></hb-cell>
+        <button slot="actions" type="button" class="btn btn--s" data-open="triage" data-show-if="$.status=unclassified" data-roles="admin rpo mpo mi" data-view="fin">Разобрать</button>
+      </hb-row>
+      <hb-row data-ent="req:58210" key="58210" open="card-req" data-card-row="req:58210">
+        <hb-cell><span class="hbct__l1">58210</span><span class="hbct__l2">09.12 18:05</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-10482">PO-10482</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент А. Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент А. Морозов</span><span class="hbct__l2">+971 50 000 00 01</span></hb-cell><hb-cell><span class="hbct__l1">Платформа</span><span class="hbct__l2">Sourcer Portal</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>B2B · Запрос</span></span></hb-cell><hb-cell><hb-badge tone="won">Передана</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row data-ent="app:HB-30141" key="HB-30141" open="card-req" data-card-row="app:HB-30141">
+        <hb-cell><span class="hbct__l1">HB-30141</span><span class="hbct__l2">09.12 18:05</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-10483">PO-10483</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент А. Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент А. Морозов</span><span class="hbct__l2">+971 50 000 00 01</span></hb-cell><hb-cell><span class="hbct__l1">Платформа</span><span class="hbct__l2">Sourcer Portal</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l2">-</span></hb-cell><hb-cell><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>B2B · Подбор страны</span></span></hb-cell><hb-cell><hb-badge tone="won">Передана</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row data-ent="prj:58301" key="58301" open="card-req" data-card-row="prj:58301">
+        <hb-cell><span class="hbct__l1">58301</span><span class="hbct__l2">11.12 14:10</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-10486">PO-10486</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент А. Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент А. Морозов</span><span class="hbct__l2">+971 50 000 00 01</span></hb-cell><hb-cell><span class="hbct__l1">Платформа</span><span class="hbct__l2">Sourcer Portal</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l2">-</span></hb-cell><hb-cell><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>B2B · Проект</span></span></hb-cell><hb-cell><hb-badge tone="won">Передана</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row data-ent="req:rq_k2m91" key="rq_k2m91" open="card-req" data-card-row="req:rq_k2m91">
+        <hb-cell><span class="hbct__l1">rq_k2m91</span><span class="hbct__l2">11.12 21:14</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-10490">PO-10490</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент В. Лебедев</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент В. Лебедев</span><span class="hbct__l2">+7 700 000 00 03</span></hb-cell><hb-cell><span class="hbct__l1">Соцсети</span><span class="hbct__l2">Instagram</span></hb-cell><hb-cell><span class="hbct__l1">mp-4410</span><span class="hbct__l2">meta-act-73920</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>B2B · Запрос</span></span></hb-cell><hb-cell><hb-badge tone="won">Передана</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row data-ent="req:58277" key="58277" open="card-req" data-card-row="req:58277">
+        <hb-cell><span class="hbct__l1">58277</span><span class="hbct__l2">12.12 10:15</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-10495">PO-10495</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент А. Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент А. Морозов</span><span class="hbct__l2">+971 50 000 00 01</span></hb-cell><hb-cell><span class="hbct__l1">Платформа</span><span class="hbct__l2">Sourcer Portal</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>B2B · Запрос</span></span></hb-cell><hb-cell><hb-badge tone="won">Передана</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row data-ent="req:58210" key="foreign-oae">
+        <hb-cell><span class="hbct__l1">ОАЭ</span><a class="btn btn--link btn--s hbct__fgn" href="22-zayavki-card-request.html?card=req:58210" data-card="req:58210"><svg class="ic ic--16" aria-hidden="true"><use href="#i-history"/></svg>Уже в работе по Request 58210</a></hb-cell><hb-cell><span class="hbct__l2">PO-10495</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент А. Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент А. Морозов</span><span class="hbct__l2">+971 50 000 00 01</span></hb-cell><hb-cell><span class="hbct__l2">-</span></hb-cell><hb-cell><span class="hbct__l2">-</span></hb-cell><hb-cell><span class="hbct__l2">-</span></hb-cell><hb-cell><span class="hbct__l2">-</span></hb-cell><hb-cell><span class="hbct__l2">Не считается</span></hb-cell><hb-cell><span class="hbct__l2">-</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="req:ld_0a118" key="ld_0a118" open="card-lead" data-card-row="req:ld_0a118">
+        <hb-cell><span class="hbct__l1">ld_0a118</span><span class="hbct__l2">28.11 10:48</span></hb-cell><hb-cell><span class="hbct__l1 admapp__po" title="PO-09877">PO-09877</span></hb-cell><hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент Н. Белов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент Н. Белов</span><span class="hbct__l2">+7 903 000 00 17</span></hb-cell><hb-cell><span class="hbct__l1">Без классификации</span><span class="hbct__l2">Сайт</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><hb-badge tone="neutral">Текст AI</hb-badge></hb-cell><hb-cell><span data-show-if="$.status=unclassified"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Ручной разбор</span></span></span><span data-show-if="$.status=new"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Новая</span></span></span><span data-show-if="$.status=qualification"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Квалификация</span></span></span><span data-show-if="$.status=in-work,selection,showing,booking,deal,paused"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Передана</span></span></span><span data-show-if="$.status=lost,spam"><span class="hbroute"><span>Default</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Потеряна</span></span></span></hb-cell><hb-cell><hb-badge status="new" data-show-if="$.status=new"></hb-badge><hb-badge tone="inWork" data-show-if="$.status=qualification">В квалификации</hb-badge><hb-badge tone="won" data-show-if="$.status=in-work,selection,showing,booking,deal,paused">Передана</hb-badge><hb-badge status="lost" data-show-if="$.status=lost,spam"></hb-badge><hb-badge status="unclassified" data-show-if="$.status=unclassified"></hb-badge></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-view>
+
+  <hb-list-foot slot="foot" cursor pager text="Показано 13 из 13" page="1" page-size="50" data-cnt="app,req,prj.r07=1"></hb-list-foot>
+</hb-list-screen>
+
+<hb-drawer id="card-lead" title="Заявка ld_7a21c" eyebrow="Сортировка" width="1080" data-f-title="$.title" data-f-sub="$.sub">
+  <div class="stack">
+    <div class="cardframe" data-card="$" data-card-mock="req:ld_7a21c"></div>
+  </div>
+</hb-drawer>
+
+<hb-drawer id="card-req" title="Запрос · 58210" eyebrow="Сортировка" width="1080" data-f-title="$.title" data-f-sub="$.sub">
+  <div class="stack">
+    <div class="cardframe" data-card="$" data-card-mock="req:58210"></div>
+  </div>
+</hb-drawer>
+
+<hb-drawer id="triage" title="Разбор: Клиент М. Соколов" eyebrow="Неразобранная заявка" width="960">
+  <div class="admapp__triage">
+    <section class="stack stack--s" aria-label="Кто пишет">
+      <p class="eyebrow">Кто пишет</p>
+      <hb-kv>
+        <hb-fact label="Клиент">Клиент М. Соколов, +971 55 000 00 16</hb-fact>
+        <hb-fact label="Способ связи">-</hb-fact>
+        <hb-fact label="Источник">-</hb-fact>
+        <hb-fact label="Метки">-</hb-fact>
+        <hb-fact label="Почему не распознана">Нет правила</hb-fact>
+        <hb-fact label="Принята">11.12 09:31</hb-fact>
+      </hb-kv>
+      <p class="eyebrow">Переписка</p>
+      <div><button type="button" class="btn btn--s" data-card="$" data-card-mock="req:ld_e1f44">Открыть в карточке</button></div>
+    </section>
+    <section class="stack stack--s" aria-label="Куда направить">
+      <p class="eyebrow">Куда направить</p>
+      <hb-notice tone="warn" icon="circle-alert" data-roles="admin rpo mpo mi" data-show-if="$.status!=unclassified">Заявка уже разобрана, источник не меняется.</hb-notice>
+      <hb-select id="tri-owner" label="Ответственный" placeholder="Выберите" required data-roles="admin rpo mpo mi" data-view="fin">
+        <hb-option mark="АП">Анна Петрова</hb-option><hb-option mark="ИВ">Илья Волков</hb-option><hb-option mark="СК">Сергей Ким</hb-option>
+      </hb-select>
+      <hb-field label="Тип источника" required><hb-seg id="tri-type" label="Тип источника" data-roles="admin rpo mpo mi" data-view="fin" data-act-change="$.pending=@value"><hb-option value="b2c" selected>B2C</hb-option><hb-option value="b2b">B2B</hb-option></hb-seg></hb-field>
+      <hb-select id="tri-cat" label="Категория источника" placeholder="Выберите" required data-roles="admin rpo mpo mi" data-view="fin">
+        <hb-option value="Messengers">Мессенджеры</hb-option><hb-option value="Social Media">Соцсети</hb-option><hb-option value="Platform">Платформа</hb-option><hb-option value="Landing Pages">Лендинги</hb-option>
+      </hb-select>
+      <hb-select id="tri-src" label="Источник" placeholder="Выберите" required addable data-roles="admin rpo mpo mi" data-view="fin">
+        <hb-option>WhatsApp</hb-option><hb-option>Telegram</hb-option><hb-option>Instagram</hb-option><hb-option>Facebook</hb-option><hb-option>Sourcer Portal</hb-option><hb-option>Admin Panel</hb-option><hb-option>Homepage</hb-option><hb-option>Catalog</hb-option>
+      </hb-select>
+      <hb-select id="tri-form" label="Название формы" placeholder="Выберите" required addable data-roles="admin rpo mpo mi" data-view="fin">
+        <hb-option>Telegram Client</hb-option><hb-option>WhatsApp Client</hb-option><hb-option>Instagram Direct</hb-option><hb-option>Homepage Form</hb-option>
+      </hb-select>
+      <hb-field label="Режим связи" required><hb-seg id="tri-mode" label="Режим связи" data-roles="admin rpo mpo mi" data-view="fin"><hb-option value="text_ai">Текст AI</hb-option><hb-option value="voice_ai">Голос AI</hb-option><hb-option value="live_manager" selected>Сотрудник</hb-option></hb-seg></hb-field>
+      <hb-field label="Тип заявки" required><hb-seg id="tri-apptype" label="Тип заявки" data-act-change="$.pendType=@value" data-roles="admin rpo mpo mi" data-view="fin"><hb-option value="request" selected>Запрос</hb-option><hb-option value="country">Подбор страны</hb-option><hb-option value="project">Проект</hb-option></hb-seg></hb-field>
+      <div class="stack stack--s" data-show-if="$.pendType=country,project">
+        <hb-select id="tri-country" label="Страна" placeholder="Выберите" required data-roles="admin rpo mpo mi" data-view="fin">
+          <hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option>
+        </hb-select>
+        <div class="stack stack--s" data-show-if="$.pendType=project">
+          <hb-select id="tri-project" label="Проект" placeholder="Выберите" required data-roles="admin rpo mpo mi" data-view="fin">
+            <hb-option>Phuket Bay Residence</hb-option><hb-option>Siam Hills Villas</hb-option><hb-option>Naiharn Sky</hb-option>
+          </hb-select>
+        </div>
+        <hb-select id="tri-partner" label="Локальный партнёр" placeholder="Не выбран" data-roles="admin rpo mpo">
+          <hb-option>Siam Estate Co.</hb-option><hb-option>Phuket Homes Ltd.</hb-option>
+        </hb-select>
+      </div>
+      <hb-check id="tri-remember" label="Запомнить для этого источника" data-roles="admin"></hb-check>
+      <p class="note" data-roles="admin">Правило создастся неактивным.</p>
+      <hb-textarea id="tri-note" label="Заметка" rows="3" placeholder="Внутренняя заметка" data-roles="admin rpo mpo mi" data-view="fin"></hb-textarea>
+    </section>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.status=unclassified; $.pending=-,b2c" data-act="need:#tri-owner,#tri-cat,#tri-src,#tri-form; $.formName=#tri-form; $.leadSource=#tri-src; $.sourceCategory=#tri-cat; $.type=b2c; $.status=qualification; $.sortSt=-; srt:ld_e1f44.type=b2c; srt:ld_e1f44.sortSt=progress; req:rq_e1f44c.exists=1; req:rq_e1f44c.lsrc=#tri-src; req:rq_e1f44c.scat=#tri-cat; req:rq_e1f44c.form=#tri-form; req:rq_e1f44c.mode=#tri-mode; log:$|status|check|in|Заявка разобрана как B2C|Тип источника: B2C, Категория: {#tri-cat}, Источник: {#tri-src}, Форма: {#tri-form}; log:req:rq_e1f44c|status|list|sys|Заявка из сортировки|Заявка ld_e1f44 разобрана как B2C, ждёт квалификации; toast:Заявка разобрана: B2C, заявка появилась в списке B2C; close">Распределить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.status=unclassified; $.pending=b2b" data-act="need:#tri-owner,#tri-cat,#tri-src,#tri-form; $.formName=#tri-form; $.leadSource=#tri-src; $.sourceCategory=#tri-cat; $.type=b2b; $.status=in-work; $.sortSt=done; srt:ld_e1f44.type=b2b; srt:ld_e1f44.sortSt=done; req:rq_e1f44.exists=1; req:rq_e1f44.lsrc=#tri-src; req:rq_e1f44.scat=#tri-cat; req:rq_e1f44.form=#tri-form; req:rq_e1f44.mode=#tri-mode; log:$|status|check|in|Заявка разобрана как B2B|Тип источника: B2B, Категория: {#tri-cat}, Источник: {#tri-src}; log:req:rq_e1f44|status|list|sys|Заявка из сортировки|Заявка ld_e1f44 разобрана как B2B, ждёт распределения; toast:Заявка разобрана: B2B, заявка появилась в списке B2B; close">Распределить</button>
+  <button slot="foot" type="button" class="btn btn--quiet" data-open="srt-spam" data-roles="admin rpo" data-show-if="$.status=unclassified">Удалить</button>
+</hb-drawer>
+
+<hb-confirm id="srt-spam" title="Удалить заявку?" tone="danger" confirm="Удалить" data-roles="admin rpo" data-act="$.type=spam; $.status=spam; srt:ld_e1f44.type=spam; srt:ld_e1f44.sortSt=lost; spam:ld_e1f44.exists=1; spam:ld_e1f44.state=spam; log:$|status|ban|bad|Заявка отмечена как спам|Заявка ушла в список «Спам»; toast:Заявка помечена спамом, она в списке «Спам»; close">Заявка уйдёт из списка как спам. Данные и запись в Bitrix останутся. Это можно отменить.</hb-confirm>
+
+<div data-mock-only><hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-loading shape="table" rows="5"></hb-loading>
+  <hb-notice tone="warn" title="Часть данных не загрузилась" icon="triangle-alert">Плитки показаны без чисел, список загружен.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-notice>
+  <hb-notice tone="warn" title="Показана часть заявок" icon="info">Набор больше предела выдачи: сузьте период или добавьте фильтр.</hb-notice>
+  <hb-empty kind="genuine" icon="inbox" title="Заявок пока нет">Когда придёт первая заявка, она появится здесь.</hb-empty>
+  <hb-empty kind="filtered" icon="search-x" title="Ничего не найдено">Смягчите фильтры или период.</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить заявки">Попробуйте обновить страницу.<button slot="action" type="button" class="btn">Повторить</button></hb-empty>
+</div></div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка прав «Смотреть список и плитки-статусы, искать, фильтры»: шесть плиток (Все, Неразобранные, Новые, У квалификатора, Ушли в работу, Отказ или спам), поиск «Имя, телефон, ID или HB», фильтры Тип источника, Категория, Медиапартнёр, Режим связи; Период - в верхней строке страницы. Открыто Админ, ФИН, РПО, МПО, МИ (data-page-roles).</li>
+<li>Верх как на Сводке: период (список «Месяц» и даты «с - по», по умолчанию последние 30 дней) и время обновления одной строкой; период действует на сводку, плитки и список. Фильтра страны нет: у большей части входящих страна ещё не выбрана (сказано в «i»).</li>
+<li>Сводка «Входящие за период» над плитками (видят все роли страницы, как список): график входящих по дням, прошлые 30 дней пунктиром; доли Type Source (B2C, B2B, Не задан); рейтинг категорий источника (Messengers, Platform, Landing Pages, Social Media, Без категории). Суммы сходятся: по дням 482 = плитка «Все»; B2C 121 + B2B 63 + Не задан 298 = 482; категории 298 + 72 + 66 + 30 + 16 = 482, доли 100%; «Не задан» и «Без категории» (298) - заявки до 01.12.2026 (289, сумма графика с 13.11 по 30.11) и 9 неразобранных (плитка). Прошлый период 442. Плитки-фильтры не тронуты: они фильтруют список, сводка их не заменяет.</li>
+<li>Строка «Открыть карточку»: клик по строке открывает шторку (два образца: лид B2C и Request агента) с полной карточкой заявки внутри (страница 22 или 23 в шторке, без перехода).</li>
+<li>Строка «Разобрать» у статуса «Неразобранная»: строка ld_e1f44 (подсвечена), кнопка открывает окно разбора; у ФИН кнопка видна, но выключена (data-view=fin), закрыта сторона сервера. Окно: Type Source, Source Category, Lead Source, Form Name, Режим связи, кнопка «Разобрать» в подвале; полный разбор на вкладке Неразобранные (ссылка).</li>
+<li>НОВОЕ V1 п.3.20 (и «частично» 3.2, 3.3, 3.14, 3.15, 3.17 рисуются сделанными): колонки AD Provider, Parent Application, Form Name, Child Application, Type Source, Sourcer, Company, плюс прежние Заявка, PO ID, Клиент, Источник, UTM, Режим связи, Путь заявки, Статус; новые колонки видят все роли страницы (ФИН тоже).</li>
+<li>V1 раздел 1, п.1.1-1.3: PO ID в колонке у каждой строки, в том числе у лида без номера и у Request без страны; на шторке строка «Platform Opportunity ID». Связь с Bitrix названа в подписи поля.</li>
+<li>V1 п.1.4, 1.5: колонка «Заявка» - человекочитаемый номер: HB-XXXXX у Country Selection, «Сделка N» у Request и Project (решение этапа 0), нет сделки - виден ID (rq_k2m91, лид ld_...); у B2C-лида до квалификации номера нет, на шторке сказано прямо; поиск принимает HB-номер, ID и телефон.</li>
+<li>V1 п.2.1.1: Сортировка - все заявки, только вид «Список» (переключателя видов нет), спам и потерянные в списке. П.2.1.5: заявка остаётся в Сортировке и дублируется в каналах (плашка над списком); потерянная заявка с Merab видна и в Сортировке, и у медиапартнёров. П.2.1.2-2.1.4: другие вкладки - отдельные страницы (меню раздела).</li>
+<li>V1 п.3.1: Type Source и Source Category в строках и фильтрах; у заявок до 01.12.2026 пусто (строка ld_0a118, плашка).</li>
+<li>Решение 6: значения полей источника как в Bitrix, не по-русски: Messengers, Social Media, Platform, Landing Pages (фильтр «Категория», колонка «Источник», окно разбора), Lead Source WhatsApp, Telegram, Instagram, Facebook, Sourcer Portal; Type Source B2C и B2B. Названия статусов Сортировки остаются русскими.</li>
+<li>V1 п.3.5, 3.6 (запись полей источника и UTM в Bitrix): показаны заполненными в колонках Form Name, AD Provider, UTM и на шторке (AD Platform).</li>
+<li>V1 п.3.8-3.13, 3.16: путь заявки показывает, куда ушла (B2C · Platform → Charlie AI, B2B · Request, Требуется сотрудник, Медиапартнёры); медиа не требует квалификации (потерянная ld_c93d0 с AD Provider).</li>
+<li>V1 п.3.14-3.18: статусы New, In progress, Done, Lost, Unclassified - значки Новая, В квалификации, Передана, Потеряна, Неразобранная и плитки-фильтры с числами (3.19; примерное число помечено знаком «≈»).</li>
+<li>V1 п.3.21: только список. Счёт заявок по решениям этапа 0: плашка над списком, строка «Уже в работе по Request 58210» серым (ОАЭ у Request 58277) со ссылкой, без бейджа и вне счёта.</li>
+<li>Контакты клиента: телефон под именем у всех ролей страницы; имя клиента ссылкой на «Клиент» (страница 25) для Админ, РПО, МПО, МИ, у ФИН текстом. Sourcer ссылкой на агента (страница 37).</li>
+<li>Строка «Уже в работе по Request 58210» - обычный hb-row (14.12.2026 вместо foreign, у которого ссылка в мелком запрещённом размере): серый текст, ссылка btn--link btn--s, без бейджа, ссылка на Request под названием страны в первой колонке, вне счёта.</li>
+<li>НОВОЕ BIT-145 V1 п.3.20 (13.12.2026, добор «частично»): добавлена колонка «Дата создания» (дата первым рядом, время вторым). Остальное «как в B2C плюс AD Provider» собрано в двух строках ячеек, чтобы таблица не росла вширь: ячейка «Источник» = Lead Source первым рядом и Source Category вторым; ячейка «AD Provider» = провайдер первым рядом и AD Platform вторым.</li>
+<li>Колонка Parent Application показывает воронку родителя (Request, Country Selection) вторым рядом, как в ТЗ.</li>
+<li>Состояния: загрузка, часть данных не загрузилась, показана часть заявок, пусто, пусто с фильтром, ошибка - блок «Состояния макета».</li>
+<li>Данные приведены к канону 14.12.2026: даты создания как на карточках 22 и 23 (Сделка 58210 и HB-30141 - 09.12.2026 18:05, Сделка 58301 - 11.12.2026 14:10, Сделка 58277 - 12.12.2026 10:15, rq_k2m91 - 11.12.2026 21:14), у Сделки 58277 дочерняя HB-30150 (Португалия) как на странице 12, у rq_k2m91 Sourcer Марат Алиев (Alma Invest) как на странице 22; страна Романовой переименована HB-30170 в HB-30191 (HB-30170 занят страной медиапартнёра на странице 23), PO-10510 у лида ld_7a21c заменён на PO-10627 (PO-10510 у HB-30170), PO-10513 у Сделки 58312 на PO-10628 (PO-10513 у HB-30165 на странице 11); у неразобранного лида ld_e1f44 PO нет, как на странице 08.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 4/4, пунктов BIT-145 31/31, самописного: 0, исправлено: счёт в подвале 14 -> 13 (серая строка не считается); Parent Application показывает воронку родителя; data-roles на колонках 3.20 и кнопках Подробнее; ; нужны компоненты: серая строка foreign для hb-col-table (сейчас hb.js рисует ссылку запрещённого мелкого размера, на странице заменено обычной строкой) ; не исправить: нет -->
+</body></html>

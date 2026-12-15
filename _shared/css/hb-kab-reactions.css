@@ -1,0 +1,41 @@
+/* ---------- Выбор эмодзи и реакции на сообщения (HbEmojiPicker, HbReactions; 11.12.2026): отдельный файл кита, `hb-kab.css` уже у предела 800 строк; грузит его `HbKabRoot` ---------- */
+/* Панель-сетка `HbMenu` с `grid`: плитки вместо столбца строк. Столбцов восемь, меню реакций задаёт своё число классом `hbmenu__l--c6` или `--c7` (inline-стилей нет); на 360 влезают восемь.
+   Под `:popover-open` и `[data-open]` стоит только `display: grid`: при закрытии меню уходит с выходным переходом (120 мс, `display` с `allow-discrete`, hb-otklik.css) и ещё показано, а столбцы и ширина дискретные и без перехода сбросились бы сразу, и эмодзи на время затухания встали бы столбцом. `display: grid` без условия нельзя: он перебил бы скрытие закрытого меню (UA `[popover]:not(:popover-open)` и `[data-fallback]:not([data-open])`). Два класса в селекторе, чтобы правило не зависело от порядка загрузки перед `:where(.hb) .hbmenu__l` (width: max-content; min-width: 220px). */
+:where(.hb) .hbmenu__l.hbmenu__l--grid { grid-template-columns: repeat(var(--hbmenu-cols, 8), minmax(0, 1fr)); gap: 4px; width: min(calc(var(--hbmenu-cols, 8) * 42px + 12px), calc(100vw - 16px)); min-width: 0; }
+:where(.hb) .hbmenu__l--grid:is(:popover-open, [data-open]) { display: grid; }
+:where(.hb) .hbmenu__l--c6 { --hbmenu-cols: 6; }
+:where(.hb) .hbmenu__l--c7 { --hbmenu-cols: 7; }
+:where(.hb) .hbmenu__l--grid > li { display: contents; }
+:where(.hb) .hbmenu__l--grid .hbmenu__i { justify-content: center; gap: 0; min-width: 0; padding: 0; font-size: 20px; line-height: 1; }
+:where(.hb) .hbmenu__l--grid .hbmenu__i .ic { display: none; }
+:where(.hb) .hbmenu__l--grid .hbmenu__i[aria-checked="true"] { background: color-mix(in oklab, var(--hb-accent) 14%, transparent); box-shadow: inset 0 0 0 1px var(--hb-accent); }
+:where(.hb) .hbmenu__g { font-size: 18px; line-height: 1; }
+/* Эмодзи в строке ввода: кнопка-значок внутри поля у правого нижнего угла, поле уступает ей место справа. */
+:where(.hb) .mcomp__f:has(> .mcomp__emo) { position: relative; } /* хозяин только у поля, где стоит кнопка эмодзи, а не у каждого `.mcomp__f` */
+:where(.hb) .mcomp__emo { position: absolute; inset-inline-end: 4px; bottom: 4px; z-index: 1; }
+.hb .mcomp__emo .hbmenu > .btn { width: calc(var(--hb-h-m) - 8px); min-width: 0; height: calc(var(--hb-h-m) - 8px); min-height: 0; padding: 0; border-radius: 50%; }
+:where(.hb) .mcomp__f:has(.mcomp__emo) .textarea { padding-inline-end: var(--hb-h-m); }
+/* Кольцо фокуса кнопки эмодзи внутри круга: общее кольцо кита (2 px, отступ 3 px наружу) вышло бы на 5 px за 32-пиксельный круг и пересекло рамку поля (круг в 4 px от края). Фон открытого меню остаётся в круге: тени с разлётом нет. */
+.hb .mcomp__emo .hbmenu > .btn:focus-visible { outline: 2px solid var(--hb-accent-hover); outline-offset: -2px; }
+/* Телефон: видимый круг тот же (32 px, отступ 4 px от края поля, не задевает рамку, в том числе рамку поля в фокусе), а зона нажатия не меньше `--hb-h-touch` за счёт невидимого ::before, который не выходит за поле и не доходит до текста (справа в поле оставлено `--hb-h-m`). */
+@media (max-width: 767px) { .hb .mcomp__emo .hbmenu > .btn { position: relative; } .hb .mcomp__emo .hbmenu > .btn::before { content: ""; position: absolute; inset: calc((var(--hb-h-m) - 8px - var(--hb-h-touch)) / 2); border-radius: 50%; } }
+/* Реакции: пузырь-хозяин (`.rxh`; пузырь чата кабинета `.bub` - тоже хозяин, класс ему не нужен) с position: relative, в нём таблетки `.rx__pills` наезжают на нижний край, кнопка `.rx__add` стоит на правом нижнем углу. */
+:where(.hb) :is(.rxh, .bub) { position: relative; }
+:where(.hb) :is(.rxh, .bub):has(> .rx__pills) { margin-bottom: 12px; }
+:where(.hb) .rx__pills { position: absolute; inset-inline-start: 8px; bottom: -13px; z-index: 1; display: flex; gap: 4px; }
+:where(.hb) .rx__pill { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border: 1px solid var(--hb-line); border-radius: 12px; background: var(--hb-paper); color: var(--hb-ink); font: inherit; font-size: 13px; line-height: 1; cursor: pointer; }
+:where(.hb) span.rx__pill { cursor: default; }
+:where(.hb) .rx__pill.is-mine { border-color: var(--hb-accent); background: color-mix(in oklab, var(--hb-accent) 12%, var(--hb-paper)); }
+:where(.hb) .rx__pill:disabled { opacity: 0.6; cursor: default; }
+:where(.hb) .rx__pill:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 1px; }
+:where(.hb) .rx__n { font-size: var(--hb-fs-min); color: var(--hb-ink-2); }
+/* Кнопка «Поставить реакцию» видна при наведении на сообщение, при фокусе внутри и пока открыто меню; на касательных экранах её нет (долгое нажатие), но в разметке она стоит: меню встаёт у неё. */
+:where(.hb) .rx__add { position: absolute; inset-inline-end: -10px; bottom: -10px; z-index: 2; opacity: 0; pointer-events: none; }
+:where(.hb) .rx__add .hbmenu > .btn { width: 22px; min-width: 0; height: 22px; min-height: 0; padding: 0; border: 1px solid var(--hb-line); border-radius: 50%; background: var(--hb-paper); color: var(--hb-ink-2); }
+/* Кнопка реакции на углу пузыря: кольцо наружу допустимо, но короче общего (1 px вместо 3), чтобы не обрезаться краем ленты (поле ленты 16 px, кнопка выступает на 10 px). */
+.hb .rx__add .hbmenu > .btn:focus-visible { outline-offset: 1px; }
+:where(.hb) .rx__add .ic { width: 14px; height: 14px; }
+@media (hover: hover) {
+  :where(.hb) :is(.rxh, .bub):hover > .rx__add, :where(.hb) :is(.rxh, .bub):focus-within > .rx__add, :where(.hb) .rx__add:has(.hbmenu__l:popover-open), :where(.hb) .rx__add:has(.hbmenu__l[data-open]) { opacity: 1; pointer-events: auto; }
+}
+@media (hover: none) { :where(.hb) :is(.rxh, .bub) { -webkit-touch-callout: none; } }

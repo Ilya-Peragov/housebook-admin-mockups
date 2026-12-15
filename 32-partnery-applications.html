@@ -1,0 +1,461 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Локальные партнёры · Набор · Заявки на подключение - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="partnery" data-tab="applications" data-page-roles="admin rpo mpo mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-act="toast:Очередь обновлена: новых заявок нет"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <button type="button" class="btn" data-roles="admin rpo mi" data-act="log:page:partnery-applications|export|download|sys|Выгрузка очереди|CSV с 12 колонками; toast:Файл CSV сформирован: заявки кандидатов"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Экспорт CSV</button>
+</div>
+<p class="note">Решение по заявке принимают двое. <hb-info-tip text="Заявки подали сами или взяты из листа ожидания. Первый администратор предлагает решение, подтверждает другой сотрудник: одним человеком одобрить или отклонить нельзя. Очередь обновляется сама раз в 30 секунд."></hb-info-tip></p>
+
+<hb-kpi-grid cols="5">
+  <hb-kpi label="В очереди" value="4" note="заявок ждут решения" data-cnt="appl.state=new,review"></hb-kpi>
+  <hb-kpi label="Новые" value="2" note="ещё не в разборе" ring="50" data-cnt="appl.state=new"></hb-kpi>
+  <hb-kpi label="Ждут второго" value="2" tone="warn" note="второй администратор" tip="Первый администратор предлагает решение, подтверждает другой сотрудник: одним человеком одобрить или отклонить нельзя." data-cnt="appl.proposal=approve,reject & appl.state=review"></hb-kpi>
+  <hb-kpi label="Ждут активации" value="6" note="одобрены, не подключены" href="33-partnery-admission.html" data-roles="admin rpo mpo mi" data-cnt="appl.state=awaitAct"></hb-kpi>
+  <hb-kpi label="Отказы" value="2" note="за 30 дней" data-roles="admin rpo mpo mi" data-cnt="appl.state=rejected"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-list-screen label="Заявки на подключение">
+  <hb-option count="4" selected data-cnt="appl.state=new,review">В очереди</hb-option>
+
+  <hb-list-filter-bar slot="filters" data-roles="admin rpo mpo mi" search="Имя, почта, телефон, компания" for="ra-list" label="Фильтры очереди">
+    <hb-filter label="Трек" all="Все треки"><hb-option>Обычная</hb-option><hb-option>Соброкеридж</hb-option></hb-filter>
+    <hb-filter label="Статус" all="Все статусы"><hb-option>Новая</hb-option><hb-option>В разборе</hb-option></hb-filter>
+    <hb-filter label="Страна" all="Все страны"><hb-option>ОАЭ</hb-option><hb-option>Испания</hb-option><hb-option>Таиланд</hb-option><hb-option>Турция</hb-option><hb-option>Казахстан</hb-option></hb-filter>
+    <p slot="trail" class="note">Всего: <span data-cnt="appl.state=new,review">4</span> · скрыто тестовых: 2</p>
+  </hb-list-filter-bar>
+
+  <hb-view key="list" label="Список" icon="list" selected>
+    <hb-col-table id="ra-list" label="Заявки кандидатов" sortable min-width="1700px">
+      <hb-col key="created" label="Подана" width="130px"></hb-col>
+      <hb-col key="name" label="Кандидат" primary width="minmax(180px, 1.2fr)"></hb-col>
+      <hb-col key="contacts" label="Контакты" nosort width="minmax(210px, 1.2fr)" data-roles="admin rpo mpo mi"></hb-col>
+      <hb-col key="track" label="Трек" width="150px"></hb-col>
+      <hb-col key="country" label="Страна" width="110px"></hb-col>
+      <hb-col key="qual" label="Квалификация" width="190px"></hb-col>
+      <hb-col key="status" label="Статус" width="220px"></hb-col>
+      <hb-col key="path" label="Путь" width="200px"></hb-col>
+      <hb-col key="decide" label="Решение" nosort width="230px"></hb-col>
+      <hb-row key="r1" data-live-only open="ra-d1" data-ent="appl:ra_8f3k21" data-show-if="$.state=new,review">
+        <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12 14:05</span><span class="hbct__l2">/pro/closer</span></hb-cell>
+        <hb-cell sort="Тимур Р."><span class="hbct__l1">Тимур Р.</span><span class="hbct__l2">Skyline Realty FZ-LLC</span><span class="hbct__l2">ID ra_8f3k21</span><hb-badge tone="info" data-live-only data-show-if="$.source=wait">Из листа ожидания</hb-badge></hb-cell>
+        <hb-cell data-roles="admin rpo mpo mi"><a class="hbct__l1" href="tel:+971 50 000 00 11" data-f="$.phone" data-f-as="text">+971 50 000 00 11</a><a class="hbct__l2" href="mailto:timur.r@example.com" data-f="$.email" data-f-as="text">timur.r@example.com</a></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Обычная</span></hb-cell>
+        <hb-cell sort="ОАЭ"><span class="hbct__l1">ОАЭ</span></hb-cell>
+        <hb-cell sort="candidate"><hb-badge tone="ok">подходит</hb-badge><span class="hbct__l2">спам: 6 из 100</span></hb-cell>
+        <hb-cell sort="new"><hb-badge tone="muted" data-f="$.state">Новая</hb-badge></hb-cell>
+        <hb-cell sort="я"><span class="hbct__l1" data-f="$.step" data-f-as="label"><hb-badge tone="warn">не взята</hb-badge></span></hb-cell>
+        <hb-cell><span class="row--gap"><div class="stack stack--s" data-show-if="$.state=new"><button type="button" class="btn btn--s" data-open="ra-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=approve"><button type="button" class="btn btn--s" data-open="ra-confirm-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить одобрение</button><button type="button" class="btn btn--s btn--danger" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложено одобрение" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=reject"><button type="button" class="btn btn--s" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложен отказ" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Подтвердить отказ</button></div></span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия"><hb-item icon="pencil" open="ra-contacts" data-roles="admin rpo mpo mi">Править контакты</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="r2" data-live-only open="ra-d2" data-ent="appl:ra_2m9d77" data-show-if="$.state=new,review" tone="warn">
+        <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12 09:40</span><span class="hbct__l2">/pro/network</span></hb-cell>
+        <hb-cell sort="Ана М."><span class="hbct__l1">Ана М.</span><span class="hbct__l2">Costa Homes S.L.</span><span class="hbct__l2">ID ra_2m9d77</span></hb-cell>
+        <hb-cell data-roles="admin rpo mpo mi"><a class="hbct__l1" href="tel:+34 600 000 012" data-f="$.phone" data-f-as="text">+34 600 000 012</a><a class="hbct__l2" href="mailto:ana.m@example.com" data-f="$.email" data-f-as="text">ana.m@example.com</a></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Обычная</span></hb-cell>
+        <hb-cell sort="Испания"><span class="hbct__l1">Испания</span></hb-cell>
+        <hb-cell sort="candidate"><hb-badge tone="ok">подходит</hb-badge><span class="hbct__l2">спам: 3 из 100</span></hb-cell>
+        <hb-cell sort="under_review"><hb-badge tone="muted" data-f="$.state">В разборе</hb-badge><span class="hbct__l2">за одобрение</span><span class="hbct__l2">Илья Волков</span></hb-cell>
+        <hb-cell sort="Документы получены"><span class="hbct__l1" data-f="$.step" data-f-as="label">Документы получены</span><span class="hbct__l2">срок 14.12 18:00</span><span class="hbct__l2">Анна Петрова</span></hb-cell>
+        <hb-cell><span class="row--gap"><div class="stack stack--s" data-show-if="$.state=review; $.proposal=approve"><button type="button" class="btn btn--s" data-open="ra-confirm-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить одобрение</button><button type="button" class="btn btn--s btn--danger" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложено одобрение" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=new"><button type="button" class="btn btn--s" data-open="ra-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=reject"><button type="button" class="btn btn--s" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложен отказ" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Подтвердить отказ</button></div></span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия"><hb-item icon="pencil" open="ra-contacts" data-roles="admin rpo mpo mi" disabled>Править контакты</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="r3" data-live-only open="ra-d3" data-ent="appl:ra_5t1c90" data-show-if="$.state=new,review">
+        <hb-cell sort="2026-12-08"><span class="hbct__l1">08.12 20:47</span><span class="hbct__l2">/pro/closer</span></hb-cell>
+        <hb-cell sort="Сомчай П."><span class="hbct__l1">Сомчай П.</span><span class="hbct__l2">Andaman Property Co.</span><span class="hbct__l2">ID ra_5t1c90</span><hb-badge tone="info" data-live-only data-show-if="$.source=wait">Из листа ожидания</hb-badge></hb-cell>
+        <hb-cell data-roles="admin rpo mpo mi"><a class="hbct__l1" href="tel:+66 80 000 0015" data-f="$.phone" data-f-as="text">+66 80 000 0015</a><a class="hbct__l2" href="mailto:somchai.p@example.com" data-f="$.email" data-f-as="text">somchai.p@example.com</a></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Обычная</span></hb-cell>
+        <hb-cell sort="Таиланд"><span class="hbct__l1">Таиланд</span></hb-cell>
+        <hb-cell sort="review_needed"><hb-badge tone="warn">нужен разбор</hb-badge><span class="hbct__l2">спам: 22 из 100</span></hb-cell>
+        <hb-cell sort="under_review"><hb-badge tone="muted" data-f="$.state">В разборе</hb-badge><span class="hbct__l2">за отказ: Вы</span></hb-cell>
+        <hb-cell sort="Связаться"><span class="hbct__l1" data-f="$.step" data-f-as="label">Связаться</span><span class="hbct__l2">срок 11.12 12:00</span><hb-badge tone="overdue">просрочен</hb-badge><span class="hbct__l2">Илья Волков</span></hb-cell>
+        <hb-cell><span class="row--gap"><div class="stack stack--s" data-mock-only><button type="button" class="btn btn--s" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложен отказ" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Подтверждает другой сотрудник" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Подтвердить отказ</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=new"><button type="button" class="btn btn--s" data-open="ra-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=approve"><button type="button" class="btn btn--s" data-open="ra-confirm-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить одобрение</button><button type="button" class="btn btn--s btn--danger" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложено одобрение" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=reject"><button type="button" class="btn btn--s" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложен отказ" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Подтвердить отказ</button></div></span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия"><hb-item icon="pencil" open="ra-contacts" data-roles="admin rpo mpo mi" disabled>Править контакты</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="r4" data-live-only open="ra-d4" data-ent="appl:ra_7q4b18" data-show-if="$.state=new,review">
+        <hb-cell sort="2026-12-07"><span class="hbct__l1">07.12 13:31</span><span class="hbct__l2">/pro/closer</span></hb-cell>
+        <hb-cell sort="Ёлдаш А."><span class="hbct__l1">Ёлдаш А.</span><span class="hbct__l2">Bosphorus Invest</span><span class="hbct__l2">ID ra_7q4b18</span><hb-badge tone="info" data-live-only data-show-if="$.source=wait">Из листа ожидания</hb-badge></hb-cell>
+        <hb-cell data-roles="admin rpo mpo mi"><a class="hbct__l1" href="tel:+90 500 000 00 16" data-f="$.phone" data-f-as="text">+90 500 000 00 16</a><a class="hbct__l2" href="mailto:yoldash.a@example.com" data-f="$.email" data-f-as="text">yoldash.a@example.com</a></hb-cell>
+        <hb-cell sort="Соброкеридж"><span class="hbct__l1">Соброкеридж</span></hb-cell>
+        <hb-cell sort="Турция"><span class="hbct__l1">Турция</span></hb-cell>
+        <hb-cell sort="candidate"><hb-badge tone="ok">подходит</hb-badge><span class="hbct__l2">спам: 9 из 100</span></hb-cell>
+        <hb-cell sort="new"><hb-badge tone="muted" data-f="$.state">Новая</hb-badge></hb-cell>
+        <hb-cell sort="Собеседование"><span class="hbct__l1" data-f="$.step" data-f-as="label">Собеседование</span><span class="hbct__l2">срок 15.12 11:00</span><span class="hbct__l2">Анна Петрова</span></hb-cell>
+        <hb-cell><span class="row--gap"><div class="stack stack--s" data-show-if="$.state=new"><button type="button" class="btn btn--s" data-open="ra-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=approve"><button type="button" class="btn btn--s" data-open="ra-confirm-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить одобрение</button><button type="button" class="btn btn--s btn--danger" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложено одобрение" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=reject"><button type="button" class="btn btn--s" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложен отказ" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Подтвердить отказ</button></div></span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия"><hb-item icon="pencil" open="ra-contacts" data-roles="admin rpo mpo mi">Править контакты</hb-item></hb-menu>
+      </hb-row>
+      <hb-row key="r5" open="ra-d5" data-ent="appl:ra_9w6e04" data-show-if="$.state=new,review">
+        <hb-cell sort="2026-12-06"><span class="hbct__l1">06.12 18:22</span><span class="hbct__l2">/become-a-closer</span></hb-cell>
+        <hb-cell sort="Клиент-партнёр Д."><span class="hbct__l1">Клиент-партнёр Д.</span><span class="hbct__l2">компания не указана</span><span class="hbct__l2">ID ra_9w6e04</span></hb-cell>
+        <hb-cell data-roles="admin rpo mpo mi"><span class="hbct__l2" data-mock-only>телефона нет</span><a class="hbct__l1" data-live-only href="tel:+7 701 000 00 19" data-f="$.phone" data-f-as="text">+7 701 000 00 19</a><a class="hbct__l2" href="mailto:d.partner@example.com" data-f="$.email" data-f-as="text">d.partner@example.com</a></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Обычная</span></hb-cell>
+        <hb-cell sort="Казахстан"><span class="hbct__l1">Казахстан</span></hb-cell>
+        <hb-cell sort="z"><span class="hbct__l2">анкеты нет</span><span class="hbct__l2">спам: 78 из 100</span></hb-cell>
+        <hb-cell sort="new"><hb-badge tone="muted" data-f="$.state">Новая</hb-badge></hb-cell>
+        <hb-cell sort="я"><span class="hbct__l1" data-f="$.step" data-f-as="label"><hb-badge tone="warn">не взята</hb-badge></span></hb-cell>
+        <hb-cell><span class="row--gap"><div class="stack stack--s" data-show-if="$.state=new"><button type="button" class="btn btn--s" data-open="ra-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=approve"><button type="button" class="btn btn--s" data-open="ra-confirm-approve-d" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить одобрение</button><button type="button" class="btn btn--s btn--danger" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложено одобрение" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=reject"><button type="button" class="btn btn--s" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложен отказ" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Подтвердить отказ</button></div></span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия"><hb-item icon="pencil" open="ra-contacts" data-roles="admin rpo mpo mi">Править контакты</hb-item></hb-menu>
+      </hb-row>
+<hb-row key="r6" open="ra-d6" data-ent="appl:ra_4k7m12" data-show-if="$.state=new,review">
+        <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12 09:20</span><span class="hbct__l2">/pro/closer</span></hb-cell>
+        <hb-cell sort="Карим Л."><span class="hbct__l1">Карим Л.</span><span class="hbct__l2">Marina Bay Realty</span><span class="hbct__l2">ID ra_4k7m12</span><hb-badge tone="info" data-live-only data-show-if="$.source=wait">Из листа ожидания</hb-badge></hb-cell>
+        <hb-cell data-roles="admin rpo mpo mi"><a class="hbct__l1" href="tel:+971 50 000 00 21" data-f="$.phone" data-f-as="text">+971 50 000 00 21</a><a class="hbct__l2" href="mailto:karim.l@example.com" data-f="$.email" data-f-as="text">karim.l@example.com</a></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Обычная</span></hb-cell>
+        <hb-cell sort="ОАЭ"><span class="hbct__l1">ОАЭ</span></hb-cell>
+        <hb-cell sort="candidate"><hb-badge tone="ok">подходит</hb-badge><span class="hbct__l2">спам: 8 из 100</span></hb-cell>
+        <hb-cell sort="new"><hb-badge tone="muted" data-f="$.state">Новая</hb-badge></hb-cell>
+        <hb-cell sort="я"><span class="hbct__l1" data-f="$.step" data-f-as="label"><hb-badge tone="warn">не взята</hb-badge></span></hb-cell>
+        <hb-cell><span class="row--gap"><div class="stack stack--s" data-show-if="$.state=new"><button type="button" class="btn btn--s" data-open="ra-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=approve"><button type="button" class="btn btn--s" data-open="ra-confirm-approve-a" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить одобрение</button><button type="button" class="btn btn--s btn--danger" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложено одобрение" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=reject"><button type="button" class="btn btn--s" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложен отказ" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Подтвердить отказ</button></div></span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия"><hb-item icon="pencil" open="ra-contacts" data-roles="admin rpo mpo mi">Править контакты</hb-item></hb-menu>
+      </hb-row>
+<hb-row key="r7" open="ra-d7" data-ent="appl:ra_6b2p48" data-show-if="$.state=new,review" tone="warn">
+        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12 10:15</span><span class="hbct__l2">/pro/network</span></hb-cell>
+        <hb-cell sort="Лукас Д."><span class="hbct__l1">Лукас Д.</span><span class="hbct__l2">Sunline Estate S.L.</span><span class="hbct__l2">ID ra_6b2p48</span></hb-cell>
+        <hb-cell data-roles="admin rpo mpo mi"><a class="hbct__l1" href="tel:+34 600 000 021" data-f="$.phone" data-f-as="text">+34 600 000 021</a><a class="hbct__l2" href="mailto:lukas.d@example.com" data-f="$.email" data-f-as="text">lukas.d@example.com</a></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Обычная</span></hb-cell>
+        <hb-cell sort="Испания"><span class="hbct__l1">Испания</span></hb-cell>
+        <hb-cell sort="candidate"><hb-badge tone="ok">подходит</hb-badge><span class="hbct__l2">спам: 4 из 100</span></hb-cell>
+        <hb-cell sort="under_review"><hb-badge tone="muted" data-f="$.state">В разборе</hb-badge><span class="hbct__l2">за одобрение</span><span class="hbct__l2">Илья Волков</span></hb-cell>
+        <hb-cell sort="Документы получены"><span class="hbct__l1" data-f="$.step" data-f-as="label">Документы получены</span><span class="hbct__l2">срок 16.12 18:00</span><span class="hbct__l2">Анна Петрова</span></hb-cell>
+        <hb-cell><span class="row--gap"><div class="stack stack--s" data-show-if="$.state=review; $.proposal=approve"><button type="button" class="btn btn--s" data-open="ra-confirm-approve-b" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить одобрение</button><button type="button" class="btn btn--s btn--danger" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложено одобрение" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=new"><button type="button" class="btn btn--s" data-open="ra-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=reject"><button type="button" class="btn btn--s" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложен отказ" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Подтвердить отказ</button></div></span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия"><hb-item icon="pencil" open="ra-contacts" data-roles="admin rpo mpo mi" disabled>Править контакты</hb-item></hb-menu>
+      </hb-row>
+<hb-row key="r8" open="ra-d8" data-ent="appl:ra_8c5t63" data-show-if="$.state=new,review">
+        <hb-cell sort="2026-12-13"><span class="hbct__l1">13.12 17:40</span><span class="hbct__l2">/pro/closer</span></hb-cell>
+        <hb-cell sort="Зарина К."><span class="hbct__l1">Зарина К.</span><span class="hbct__l2">Almaty Home Group</span><span class="hbct__l2">ID ra_8c5t63</span><hb-badge tone="info" data-live-only data-show-if="$.source=wait">Из листа ожидания</hb-badge></hb-cell>
+        <hb-cell data-roles="admin rpo mpo mi"><a class="hbct__l1" href="tel:+7 700 000 00 23" data-f="$.phone" data-f-as="text">+7 700 000 00 23</a><a class="hbct__l2" href="mailto:zarina.k@example.com" data-f="$.email" data-f-as="text">zarina.k@example.com</a></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Обычная</span></hb-cell>
+        <hb-cell sort="Казахстан"><span class="hbct__l1">Казахстан</span></hb-cell>
+        <hb-cell sort="review_needed"><hb-badge tone="warn">нужен разбор</hb-badge><span class="hbct__l2">спам: 31 из 100</span></hb-cell>
+        <hb-cell sort="under_review"><hb-badge tone="muted" data-f="$.state">В разборе</hb-badge><span class="hbct__l2">за отказ: Вы</span></hb-cell>
+        <hb-cell sort="Связаться"><span class="hbct__l1" data-f="$.step" data-f-as="label">Связаться</span><span class="hbct__l2">срок 15.12 12:00</span><span class="hbct__l2">Илья Волков</span></hb-cell>
+        <hb-cell><span class="row--gap"><div class="stack stack--s" data-mock-only><button type="button" class="btn btn--s" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложен отказ" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Подтверждает другой сотрудник" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Подтвердить отказ</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=new"><button type="button" class="btn btn--s" data-open="ra-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=approve"><button type="button" class="btn btn--s" data-open="ra-confirm-approve" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить одобрение</button><button type="button" class="btn btn--s btn--danger" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложено одобрение" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Отклонить</button></div><div class="stack stack--s" data-live-only data-show-if="$.state=review; $.proposal=reject"><button type="button" class="btn btn--s" disabled data-act="toast:Недоступно: действие уже предложено" data-tip="Уже предложен отказ" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одобрить</button><button type="button" class="btn btn--s btn--danger" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-circle-x"/></svg>Подтвердить отказ</button></div></span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия"><hb-item icon="pencil" open="ra-contacts" data-roles="admin rpo mpo mi" disabled>Править контакты</hb-item></hb-menu>
+      </hb-row>
+    </hb-col-table>
+  </hb-view>
+
+  <hb-list-foot slot="foot" from="1" to="4" total="4" page="1" pages="1" data-cnt="appl.state=new,review"></hb-list-foot>
+</hb-list-screen>
+
+<hb-panel title="Ждут активации: 6" data-cnt="appl.state=awaitAct" data-cnt-target="h2" tip="Одобрение решает только, берём ли мы человека. Дальше нужны проверенная личность, документы, обучение и запись в списке локальных партнёров страны. Клиентов человек получит после допуска." data-roles="admin rpo mpo mi">
+  <hb-col-table id="ra-await" label="Ждут активации" min-width="760px">
+    <hb-col key="name" label="Кандидат" primary width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="track" label="Трек" width="190px"></hb-col>
+    <hb-col key="who" label="Ответственный" width="170px"></hb-col>
+    <hb-col key="act" label="Действия" nosort width="330px"></hb-col>
+    <hb-row key="a1" data-ent="appl:ra_3n8x55" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Лейла Х.</span><span class="hbct__l2">ID ra_3n8x55</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена 09.12 17:10</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
+    <hb-row key="a2" data-ent="appl:ra_6p2y19" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Марко Д.</span><span class="hbct__l2">ID ra_6p2y19</span></hb-cell><hb-cell><span class="hbct__l1">Соброкеридж</span><span class="hbct__l2">одобрена 05.12 12:30</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
+    <hb-row key="x-r1" data-ent="appl:ra_8f3k21" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Тимур Р.</span><span class="hbct__l2">ID ra_8f3k21</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена 11.12 16:20</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
+    <hb-row key="x-r2" data-ent="appl:ra_2m9d77" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Ана М.</span><span class="hbct__l2">ID ra_2m9d77</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена 11.12 10:42</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
+    <hb-row key="x-r3" data-ent="appl:ra_5t1c90" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Сомчай П.</span><span class="hbct__l2">ID ra_5t1c90</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена 10.12 12:10</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
+    <hb-row key="x-r4" data-ent="appl:ra_7q4b18" data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Ёлдаш А.</span><span class="hbct__l2">ID ra_7q4b18</span></hb-cell><hb-cell><span class="hbct__l1">Соброкеридж</span><span class="hbct__l2">одобрена 09.12 10:45</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
+    <hb-row key="x-r5" data-ent="appl:ra_9w6e04" data-live-only data-show-if="$.state=awaitAct"><hb-cell><span class="hbct__l1">Клиент-партнёр Д.</span><span class="hbct__l2">ID ra_9w6e04</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">одобрена сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Вы</span></hb-cell><hb-cell><div class="row--gap"><a class="btn btn--s btn--link" href="33-partnery-admission.html"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Подключить</a><button type="button" class="btn btn--s" data-open="ra-close-act" data-roles="admin rpo mpo mi">Закрыть активацию</button></div></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<hb-panel title="Отказы за 30 дней: 2" data-cnt="appl.state=rejected" data-cnt-target="h2" tip="Только чтение: след письма об отказе." data-roles="admin rpo mpo mi">
+  <hb-col-table id="ra-rej" label="Отказы за 30 дней" min-width="600px">
+    <hb-col key="name" label="Кандидат" primary width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="track" label="Трек" width="190px"></hb-col>
+    <hb-col key="mail" label="Письмо" width="220px"></hb-col>
+    <hb-row key="j1" data-ent="appl:ra_1a4z62" data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Рустам Б.</span><span class="hbct__l2">ID ra_1a4z62</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ 02.12 15:42</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: 02.12 15:50</span></hb-cell></hb-row>
+    <hb-row key="j2" data-ent="appl:ra_4d7h30" data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Нино К.</span><span class="hbct__l2">ID ra_4d7h30</span></hb-cell><hb-cell><span class="hbct__l1">Соброкеридж</span><span class="hbct__l2">отказ 25.11 10:05</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+    <hb-row key="y-r1" data-ent="appl:ra_8f3k21" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Тимур Р.</span><span class="hbct__l2">ID ra_8f3k21</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
+    <hb-row key="y-r2" data-ent="appl:ra_2m9d77" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Ана М.</span><span class="hbct__l2">ID ra_2m9d77</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
+    <hb-row key="y-r3" data-ent="appl:ra_5t1c90" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Сомчай П.</span><span class="hbct__l2">ID ra_5t1c90</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
+    <hb-row key="y-r4" data-ent="appl:ra_7q4b18" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Ёлдаш А.</span><span class="hbct__l2">ID ra_7q4b18</span></hb-cell><hb-cell><span class="hbct__l1">Соброкеридж</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
+    <hb-row key="y-r5" data-ent="appl:ra_9w6e04" data-live-only data-show-if="$.state=rejected"><hb-cell><span class="hbct__l1">Клиент-партнёр Д.</span><span class="hbct__l2">ID ra_9w6e04</span></hb-cell><hb-cell><span class="hbct__l1">Обычная</span><span class="hbct__l2">отказ сегодня</span></hb-cell><hb-cell><span class="hbct__l1">Отказ: письмо уйдёт сегодня</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<hb-drawer id="ra-d1" data-ent="appl:ra_8f3k21" data-f-title="$.name" title="Тимур Р." eyebrow="Заявка кандидата" width="560">
+  <div class="row--gap"><hb-badge tone="ok">подходит</hb-badge><hb-badge tone="muted" data-f="$.state">Новая</hb-badge><hb-badge tone="neutral">Обычная</hb-badge></div>
+  <hb-notice tone="warn" icon="shield-alert" title="Ждёт второго администратора" data-live-only data-show-if="$.state=review">Решение предложено. Подтвердите его, как второй администратор.</hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="ID заявки">ra_8f3k21</hb-fact><hb-fact label="Подана">10.12.2026 14:05</hb-fact>
+    <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">+971 50 000 00 11</span></hb-fact><hb-fact label="Почта"><span data-f="$.email" data-f-as="text">timur.r@example.com</span></hb-fact>
+    <hb-fact label="Компания">Skyline Realty FZ-LLC</hb-fact><hb-fact label="Страна">ОАЭ</hb-fact>
+    <hb-fact label="Страница входа" full>/pro/closer</hb-fact><hb-fact label="Спам">6 из 100</hb-fact>
+    <hb-fact label="Письмо">-</hb-fact>
+  </hb-kv>
+  <hb-panel title="Сообщение кандидата"><p>Работаем с русскоязычными покупателями 6 лет, хотим получать входящие заявки по Дубаю.</p></hb-panel>
+  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">ОАЭ</hb-fact><hb-fact label="Должность">Директор по продажам</hb-fact><hb-fact label="Город и регионы">Дубай, Абу-Даби</hb-fact><hb-fact label="Сайт">skyline-realty.example</hb-fact><hb-fact label="Основана">2017</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Номер лицензии">RERA-000000</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 50</hb-fact><hb-fact label="Сегменты">новостройки, инвестиционная</hb-fact><hb-fact label="Иностранные покупатели">значительная часть бизнеса</hb-fact><hb-fact label="Языки">русский, английский, арабский</hb-fact><hb-fact label="Какая CRM">Bitrix24</hb-fact><hb-fact label="Интерес">получать клиентов</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Путь кандидата">
+    <div class="stack">
+      <p><hb-badge tone="warn">не взята</hb-badge></p>
+      <p class="note">Сроки пойдут, когда заявку возьмут.</p>
+      <div class="row--gap">
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=untaken" data-act="$.step=contact; $.taken=1; log:$|step|user-check|in|Заявка взята|Сроки пошли; toast:Заявка взята в разбор">Взять</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=contact" data-act="$.step=interview; log:$|step|phone|in|Связались с кандидатом|Отметка поставлена; toast:Отметка «связался» поставлена">Связался</button>
+        <button type="button" class="btn btn--s" data-open="ra-interview" data-roles="admin rpo mpo mi" data-show-if="$.step=interview,docs">Назначить собеседование</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=interview" data-act="$.step=docs; log:$|step|check|in|Собеседование проведено|Отметка поставлена; toast:Собеседование проведено">Собеседование проведено</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=docs" data-act="$.step=decide; $.docs=1; log:$|step|file-check|in|Документы получены|Можно предлагать решение; toast:Документы получены, можно предлагать решение">Документы получены</button>
+      </div>
+    </div>
+  </hb-panel>
+  <hb-panel title="Контакты"><p class="note">Только у новой заявки.</p><button type="button" class="btn btn--s" data-open="ra-contacts" data-roles="admin rpo mpo mi" data-show-if="$.state=new"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Править контакты</button></hb-panel>
+  <button slot="foot" type="button" class="btn btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi" data-show-if="$.state=new">Отклонить</button><button slot="foot" type="button" class="btn btn--acc" data-open="ra-approve" data-roles="admin rpo mpo mi" data-show-if="$.state=new">Одобрить</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=approve" type="button" class="btn btn--acc" data-open="ra-confirm-approve" data-roles="admin rpo mpo mi">Подтвердить одобрение</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=reject" type="button" class="btn btn--danger" data-roles="admin rpo mpo mi" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»">Подтвердить отказ</button>
+</hb-drawer>
+<hb-drawer id="ra-d2" data-ent="appl:ra_2m9d77" data-f-title="$.name" title="Ана М." eyebrow="Заявка кандидата" width="560">
+  <div class="row--gap"><hb-badge tone="ok">подходит</hb-badge><hb-badge tone="muted" data-f="$.state">В разборе</hb-badge><hb-badge tone="neutral">Обычная</hb-badge></div>
+  <hb-notice tone="warn" icon="shield-alert" title="Ждёт второго администратора" data-show-if="$.state=review">Предложено одобрить (Илья Волков). Подтвердите, и решение вступит в силу.</hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="ID заявки">ra_2m9d77</hb-fact><hb-fact label="Подана">09.12.2026 09:40</hb-fact>
+    <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">+34 600 000 012</span></hb-fact><hb-fact label="Почта"><span data-f="$.email" data-f-as="text">ana.m@example.com</span></hb-fact>
+    <hb-fact label="Компания">Costa Homes S.L.</hb-fact><hb-fact label="Страна">Испания</hb-fact>
+    <hb-fact label="Страница входа" full>/pro/network</hb-fact><hb-fact label="Спам">3 из 100</hb-fact>
+    <hb-fact label="Письмо">-</hb-fact>
+  </hb-kv>
+  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">Испания</hb-fact><hb-fact label="Должность">Владелица</hb-fact><hb-fact label="Город и регионы">Марбелья, Малага</hb-fact><hb-fact label="Команда">меньше 3</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 10</hb-fact><hb-fact label="Сегменты">вторичная, премиум</hb-fact><hb-fact label="Языки">русский, испанский</hb-fact><hb-fact label="Интерес">развивать сеть</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Путь кандидата">
+    <div class="stack">
+      <hb-kv><hb-fact label="Ответственный">Анна Петрова</hb-fact><hb-fact label="Шаг и срок">Документы получены, срок 14.12 18:00</hb-fact></hb-kv>
+      <p class="note">связались 09.12 16:20 · собеседование проведено 10.12 12:00</p>
+      <div class="row--gap">
+        <button type="button" class="btn btn--s" data-open="ra-interview" data-roles="admin rpo mpo mi" data-show-if="$.step=interview,docs">Назначить собеседование</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=docs" data-act="$.step=decide; $.docs=1; log:$|step|file-check|in|Документы получены|Можно предлагать решение; toast:Документы получены, можно предлагать решение">Документы получены</button>
+      </div>
+    </div>
+  </hb-panel>
+  <p class="note">Контакты не правятся: решение уже предложено.</p>
+  <button slot="foot" data-show-if="$.state=review; $.proposal=approve" type="button" class="btn btn--acc" data-open="ra-confirm-approve" data-roles="admin rpo mpo mi">Подтвердить одобрение</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=reject" type="button" class="btn btn--danger" data-roles="admin rpo mpo mi" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»">Подтвердить отказ</button>
+</hb-drawer>
+<hb-drawer id="ra-d3" data-ent="appl:ra_5t1c90" data-f-title="$.name" title="Сомчай П." eyebrow="Заявка кандидата" width="560">
+  <div class="row--gap"><hb-badge tone="warn">нужен разбор</hb-badge><hb-badge tone="muted" data-f="$.state">В разборе</hb-badge><hb-badge tone="neutral">Обычная</hb-badge></div>
+  <hb-notice tone="warn" icon="shield-alert" title="Ждёт второго администратора" data-show-if="$.state=review">Предложено отклонить: нет лицензии и опыта с иностранцами. <hb-info-tip text="Подтвердить должен кто-то другой: первое решение здесь Ваше."></hb-info-tip></hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="ID заявки">ra_5t1c90</hb-fact><hb-fact label="Подана">08.12.2026 20:47</hb-fact>
+    <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">+66 80 000 0015</span></hb-fact><hb-fact label="Почта"><span data-f="$.email" data-f-as="text">somchai.p@example.com</span></hb-fact>
+    <hb-fact label="Компания">Andaman Property Co.</hb-fact><hb-fact label="Страна">Таиланд</hb-fact>
+    <hb-fact label="Страница входа" full>/pro/closer</hb-fact><hb-fact label="Спам">22 из 100</hb-fact>
+    <hb-fact label="Письмо">Отказ: не отправлено</hb-fact>
+  </hb-kv>
+  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">Таиланд</hb-fact><hb-fact label="Должность">Менеджер</hb-fact><hb-fact label="Город и регионы">Пхукет</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">нет</hb-fact><hb-fact label="Лет на рынке">1-3 года</hb-fact><hb-fact label="Сегменты">вторичная</hb-fact><hb-fact label="Интерес">передавать своих</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Путь кандидата">
+    <div class="stack">
+      <hb-kv><hb-fact label="Ответственный">Илья Волков</hb-fact><hb-fact label="Шаг и срок">Связаться, срок 11.12 12:00 (просрочен)</hb-fact></hb-kv>
+      <div class="row--gap">
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=contact" data-act="$.step=interview; log:$|step|phone|in|Связались с кандидатом|Отметка поставлена; toast:Отметка «связался» поставлена">Связался</button>
+        <button type="button" class="btn btn--s" data-open="ra-interview" data-roles="admin rpo mpo mi" data-show-if="$.step=interview,docs">Назначить собеседование</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=interview" data-act="$.step=docs; log:$|step|check|in|Собеседование проведено|Отметка поставлена; toast:Собеседование проведено">Собеседование проведено</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=docs" data-act="$.step=decide; $.docs=1; log:$|step|file-check|in|Документы получены|Можно предлагать решение; toast:Документы получены, можно предлагать решение">Документы получены</button>
+      </div>
+    </div>
+  </hb-panel>
+  <p class="note">Контакты не правятся: решение уже предложено.</p>
+  <button slot="foot" data-mock-only type="button" class="btn btn--danger" disabled data-tip="Подтвердить должен другой сотрудник" data-roles="admin rpo mpo mi">Подтвердить отказ</button>
+<button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=reject" type="button" class="btn btn--danger" data-roles="admin rpo mpo mi" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»">Подтвердить отказ</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=approve" type="button" class="btn btn--acc" data-open="ra-confirm-approve" data-roles="admin rpo mpo mi">Подтвердить одобрение</button>
+</hb-drawer>
+<hb-drawer id="ra-d4" data-ent="appl:ra_7q4b18" data-f-title="$.name" title="Ёлдаш А." eyebrow="Заявка кандидата" width="560">
+  <div class="row--gap"><hb-badge tone="ok">подходит</hb-badge><hb-badge tone="muted" data-f="$.state">Новая</hb-badge><hb-badge tone="neutral">Соброкеридж</hb-badge></div>
+  <hb-notice tone="warn" icon="shield-alert" title="Ждёт второго администратора" data-live-only data-show-if="$.state=review">Решение предложено. Подтвердите его, как второй администратор.</hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="ID заявки">ra_7q4b18</hb-fact><hb-fact label="Подана">07.12.2026 13:31</hb-fact>
+    <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">+90 500 000 00 16</span></hb-fact><hb-fact label="Почта"><span data-f="$.email" data-f-as="text">yoldash.a@example.com</span></hb-fact>
+    <hb-fact label="Компания">Bosphorus Invest</hb-fact><hb-fact label="Страна">Турция</hb-fact>
+    <hb-fact label="Страница входа" full>/pro/closer</hb-fact><hb-fact label="Спам">9 из 100</hb-fact>
+    <hb-fact label="Письмо">Напоминание: 09.12 10:00</hb-fact>
+  </hb-kv>
+  <hb-panel title="Сообщение кандидата"><p>Есть договоры с застройщиками, готовы подписать соброкериджный договор.</p></hb-panel>
+  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">Турция</hb-fact><hb-fact label="Должность">Коммерческий директор</hb-fact><hb-fact label="Город и регионы">Анталья, Стамбул</hb-fact><hb-fact label="Сайт">bosphorus-invest.example</hb-fact><hb-fact label="Основана">2012</hb-fact><hb-fact label="Команда">больше 10</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Прямые договоры">да</hb-fact><hb-fact label="Заявок в месяц">больше 50</hb-fact><hb-fact label="Какая CRM">другая система</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Путь кандидата">
+    <div class="stack">
+      <hb-kv><hb-fact label="Ответственный">Анна Петрова</hb-fact><hb-fact label="Шаг и срок">Собеседование, срок 15.12 11:00</hb-fact></hb-kv>
+      <p class="note">связались 08.12 11:15 · собеседование назначено на 15.12 11:00</p>
+      <div class="row--gap">
+        <button type="button" class="btn btn--s" data-open="ra-interview" data-roles="admin rpo mpo mi" data-show-if="$.step=interview,docs">Перенести собеседование</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=interview" data-act="$.step=docs; log:$|step|check|in|Собеседование проведено|Отметка поставлена; toast:Собеседование проведено">Собеседование проведено</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=docs" data-act="$.step=decide; $.docs=1; log:$|step|file-check|in|Документы получены|Можно предлагать решение; toast:Документы получены, можно предлагать решение">Документы получены</button>
+      </div>
+    </div>
+  </hb-panel>
+  <hb-panel title="Контакты"><p class="note">Только у новой заявки.</p><button type="button" class="btn btn--s" data-open="ra-contacts" data-roles="admin rpo mpo mi" data-show-if="$.state=new"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Править контакты</button></hb-panel>
+  <button slot="foot" type="button" class="btn btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi" data-show-if="$.state=new">Отклонить</button><button slot="foot" type="button" class="btn btn--acc" data-open="ra-approve" data-roles="admin rpo mpo mi" data-show-if="$.state=new">Одобрить</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=approve" type="button" class="btn btn--acc" data-open="ra-confirm-approve" data-roles="admin rpo mpo mi">Подтвердить одобрение</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=reject" type="button" class="btn btn--danger" data-roles="admin rpo mpo mi" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»">Подтвердить отказ</button>
+</hb-drawer>
+<hb-drawer id="ra-d5" data-ent="appl:ra_9w6e04" data-f-title="$.name" title="Клиент-партнёр Д." eyebrow="Заявка кандидата" width="560">
+  <div class="row--gap"><hb-badge tone="muted" data-f="$.state">Новая</hb-badge><hb-badge tone="neutral">Обычная</hb-badge></div>
+  <hb-notice tone="warn" icon="shield-alert" title="Ждёт второго администратора" data-live-only data-show-if="$.state=review">Решение предложено. Подтвердите его, как второй администратор.</hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="ID заявки">ra_9w6e04</hb-fact><hb-fact label="Подана">06.12.2026 18:22</hb-fact>
+    <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">не указан</span></hb-fact><hb-fact label="Почта"><span data-f="$.email" data-f-as="text">d.partner@example.com</span></hb-fact>
+    <hb-fact label="Компания">не указана</hb-fact><hb-fact label="Страна">Казахстан</hb-fact>
+    <hb-fact label="Страница входа" full>/become-a-closer</hb-fact><hb-fact label="Спам">78 из 100</hb-fact>
+    <hb-fact label="Письмо">-</hb-fact>
+  </hb-kv>
+  <hb-panel title="Сообщение кандидата"><p>Хочу работать с вами по Казахстану.</p></hb-panel>
+  <hb-notice icon="info" title="Анкеты нет">Подана через короткую форму, без бейджа квалификации.</hb-notice>
+  <hb-panel title="Путь кандидата">
+    <div class="stack">
+      <p><hb-badge tone="warn">не взята</hb-badge></p>
+      <p class="note">Сроки пойдут, когда заявку возьмут.</p>
+      <div class="row--gap">
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=untaken" data-act="$.step=contact; $.taken=1; log:$|step|user-check|in|Заявка взята|Сроки пошли; toast:Заявка взята в разбор">Взять</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=contact" data-act="$.step=interview; log:$|step|phone|in|Связались с кандидатом|Отметка поставлена; toast:Отметка «связался» поставлена">Связался</button>
+        <button type="button" class="btn btn--s" data-open="ra-interview" data-roles="admin rpo mpo mi" data-show-if="$.step=interview,docs">Назначить собеседование</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=interview" data-act="$.step=docs; log:$|step|check|in|Собеседование проведено|Отметка поставлена; toast:Собеседование проведено">Собеседование проведено</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=docs" data-act="$.step=decide; $.docs=1; log:$|step|file-check|in|Документы получены|Можно предлагать решение; toast:Документы получены, можно предлагать решение">Документы получены</button>
+      </div>
+    </div>
+  </hb-panel>
+  <hb-panel title="Контакты"><p class="note">Только у новой заявки.</p><button type="button" class="btn btn--s" data-open="ra-contacts" data-roles="admin rpo mpo mi" data-show-if="$.state=new"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Править контакты</button></hb-panel>
+  <button slot="foot" type="button" class="btn btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi" data-show-if="$.state=new">Отклонить</button><button slot="foot" type="button" class="btn btn--acc" data-open="ra-approve" data-roles="admin rpo mpo mi" data-show-if="$.state=new">Одобрить</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=approve" type="button" class="btn btn--acc" data-open="ra-confirm-approve-d" data-roles="admin rpo mpo mi">Подтвердить одобрение</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=reject" type="button" class="btn btn--danger" data-roles="admin rpo mpo mi" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»">Подтвердить отказ</button>
+</hb-drawer>
+<hb-drawer id="ra-d6" data-ent="appl:ra_4k7m12" data-f-title="$.name" title="Карим Л." eyebrow="Заявка кандидата" width="560">
+  <div class="row--gap"><hb-badge tone="ok">подходит</hb-badge><hb-badge tone="muted" data-f="$.state">Новая</hb-badge><hb-badge tone="neutral">Обычная</hb-badge></div>
+  <hb-notice tone="warn" icon="shield-alert" title="Ждёт второго администратора" data-live-only data-show-if="$.state=review">Решение предложено. Подтвердите его, как второй администратор.</hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="ID заявки">ra_4k7m12</hb-fact><hb-fact label="Подана">14.12.2026 09:20</hb-fact>
+    <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">+971 50 000 00 21</span></hb-fact><hb-fact label="Почта"><span data-f="$.email" data-f-as="text">karim.l@example.com</span></hb-fact>
+    <hb-fact label="Компания">Marina Bay Realty</hb-fact><hb-fact label="Страна">ОАЭ</hb-fact>
+    <hb-fact label="Страница входа" full>/pro/closer</hb-fact><hb-fact label="Спам">8 из 100</hb-fact>
+    <hb-fact label="Письмо">-</hb-fact>
+  </hb-kv>
+  <hb-panel title="Сообщение кандидата"><p>Продаём в Дубай Марине семь лет, хотим получать входящие заявки по району.</p></hb-panel>
+  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">ОАЭ</hb-fact><hb-fact label="Должность">Директор по продажам</hb-fact><hb-fact label="Город и регионы">Дубай, Абу-Даби</hb-fact><hb-fact label="Сайт">marinabay-realty.example</hb-fact><hb-fact label="Основана">2017</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Номер лицензии">RERA-000000</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 50</hb-fact><hb-fact label="Сегменты">новостройки, инвестиционная</hb-fact><hb-fact label="Иностранные покупатели">значительная часть бизнеса</hb-fact><hb-fact label="Языки">русский, английский, арабский</hb-fact><hb-fact label="Какая CRM">Bitrix24</hb-fact><hb-fact label="Интерес">получать клиентов</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Путь кандидата">
+    <div class="stack">
+      <p><hb-badge tone="warn">не взята</hb-badge></p>
+      <p class="note">Сроки пойдут, когда заявку возьмут.</p>
+      <div class="row--gap">
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=untaken" data-act="$.step=contact; $.taken=1; log:$|step|user-check|in|Заявка взята|Сроки пошли; toast:Заявка взята в разбор">Взять</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=contact" data-act="$.step=interview; log:$|step|phone|in|Связались с кандидатом|Отметка поставлена; toast:Отметка «связался» поставлена">Связался</button>
+        <button type="button" class="btn btn--s" data-open="ra-interview" data-roles="admin rpo mpo mi" data-show-if="$.step=interview,docs">Назначить собеседование</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=interview" data-act="$.step=docs; log:$|step|check|in|Собеседование проведено|Отметка поставлена; toast:Собеседование проведено">Собеседование проведено</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=docs" data-act="$.step=decide; $.docs=1; log:$|step|file-check|in|Документы получены|Можно предлагать решение; toast:Документы получены, можно предлагать решение">Документы получены</button>
+      </div>
+    </div>
+  </hb-panel>
+  <hb-panel title="Контакты"><p class="note">Только у новой заявки.</p><button type="button" class="btn btn--s" data-open="ra-contacts" data-roles="admin rpo mpo mi" data-show-if="$.state=new"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Править контакты</button></hb-panel>
+  <button slot="foot" type="button" class="btn btn--danger" data-open="ra-reject" data-roles="admin rpo mpo mi" data-show-if="$.state=new">Отклонить</button><button slot="foot" type="button" class="btn btn--acc" data-open="ra-approve" data-roles="admin rpo mpo mi" data-show-if="$.state=new">Одобрить</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=approve" type="button" class="btn btn--acc" data-open="ra-confirm-approve-a" data-roles="admin rpo mpo mi">Подтвердить одобрение</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=reject" type="button" class="btn btn--danger" data-roles="admin rpo mpo mi" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»">Подтвердить отказ</button>
+</hb-drawer>
+<hb-drawer id="ra-d7" data-ent="appl:ra_6b2p48" data-f-title="$.name" title="Лукас Д." eyebrow="Заявка кандидата" width="560">
+  <div class="row--gap"><hb-badge tone="ok">подходит</hb-badge><hb-badge tone="muted" data-f="$.state">В разборе</hb-badge><hb-badge tone="neutral">Обычная</hb-badge></div>
+  <hb-notice tone="warn" icon="shield-alert" title="Ждёт второго администратора" data-show-if="$.state=review">Предложено одобрить (Илья Волков). Подтвердите, и решение вступит в силу.</hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="ID заявки">ra_6b2p48</hb-fact><hb-fact label="Подана">12.12.2026 10:15</hb-fact>
+    <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">+34 600 000 021</span></hb-fact><hb-fact label="Почта"><span data-f="$.email" data-f-as="text">lukas.d@example.com</span></hb-fact>
+    <hb-fact label="Компания">Sunline Estate S.L.</hb-fact><hb-fact label="Страна">Испания</hb-fact>
+    <hb-fact label="Страница входа" full>/pro/network</hb-fact><hb-fact label="Спам">4 из 100</hb-fact>
+    <hb-fact label="Письмо">-</hb-fact>
+  </hb-kv>
+  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">Испания</hb-fact><hb-fact label="Должность">Директор</hb-fact><hb-fact label="Город и регионы">Севилья, Малага</hb-fact><hb-fact label="Команда">меньше 3</hb-fact><hb-fact label="Лицензия">да</hb-fact><hb-fact label="Лет на рынке">больше 5</hb-fact><hb-fact label="Покупок за год">больше 10</hb-fact><hb-fact label="Сегменты">вторичная, премиум</hb-fact><hb-fact label="Языки">русский, испанский</hb-fact><hb-fact label="Интерес">развивать сеть</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Путь кандидата">
+    <div class="stack">
+      <hb-kv><hb-fact label="Ответственный">Анна Петрова</hb-fact><hb-fact label="Шаг и срок">Документы получены, срок 16.12 18:00</hb-fact></hb-kv>
+      <p class="note">связались 12.12 15:30 · собеседование проведено 13.12 12:00</p>
+      <div class="row--gap">
+        <button type="button" class="btn btn--s" data-open="ra-interview" data-roles="admin rpo mpo mi" data-show-if="$.step=interview,docs">Назначить собеседование</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=docs" data-act="$.step=decide; $.docs=1; log:$|step|file-check|in|Документы получены|Можно предлагать решение; toast:Документы получены, можно предлагать решение">Документы получены</button>
+      </div>
+    </div>
+  </hb-panel>
+  <p class="note">Контакты не правятся: решение уже предложено.</p>
+  <button slot="foot" data-show-if="$.state=review; $.proposal=approve" type="button" class="btn btn--acc" data-open="ra-confirm-approve-b" data-roles="admin rpo mpo mi">Подтвердить одобрение</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=reject" type="button" class="btn btn--danger" data-roles="admin rpo mpo mi" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»">Подтвердить отказ</button>
+</hb-drawer>
+<hb-drawer id="ra-d8" data-ent="appl:ra_8c5t63" data-f-title="$.name" title="Зарина К." eyebrow="Заявка кандидата" width="560">
+  <div class="row--gap"><hb-badge tone="warn">нужен разбор</hb-badge><hb-badge tone="muted" data-f="$.state">В разборе</hb-badge><hb-badge tone="neutral">Обычная</hb-badge></div>
+  <hb-notice tone="warn" icon="shield-alert" title="Ждёт второго администратора" data-show-if="$.state=review">Предложено отклонить: нет лицензии и опыта с иностранцами. <hb-info-tip text="Подтвердить должен кто-то другой: первое решение здесь Ваше."></hb-info-tip></hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="ID заявки">ra_8c5t63</hb-fact><hb-fact label="Подана">13.12.2026 17:40</hb-fact>
+    <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">+7 700 000 00 23</span></hb-fact><hb-fact label="Почта"><span data-f="$.email" data-f-as="text">zarina.k@example.com</span></hb-fact>
+    <hb-fact label="Компания">Almaty Home Group</hb-fact><hb-fact label="Страна">Казахстан</hb-fact>
+    <hb-fact label="Страница входа" full>/pro/closer</hb-fact><hb-fact label="Спам">31 из 100</hb-fact>
+    <hb-fact label="Письмо">Отказ: не отправлено</hb-fact>
+  </hb-kv>
+  <hb-panel title="Анкета кандидата"><hb-kv two-cols><hb-fact label="Страна">Казахстан</hb-fact><hb-fact label="Должность">Менеджер</hb-fact><hb-fact label="Город и регионы">Алматы</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">нет</hb-fact><hb-fact label="Лет на рынке">1-3 года</hb-fact><hb-fact label="Сегменты">вторичная</hb-fact><hb-fact label="Интерес">передавать своих</hb-fact></hb-kv></hb-panel>
+  <hb-panel title="Путь кандидата">
+    <div class="stack">
+      <hb-kv><hb-fact label="Ответственный">Илья Волков</hb-fact><hb-fact label="Шаг и срок">Связаться, срок 15.12 12:00 (просрочен)</hb-fact></hb-kv>
+      <div class="row--gap">
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=contact" data-act="$.step=interview; log:$|step|phone|in|Связались с кандидатом|Отметка поставлена; toast:Отметка «связался» поставлена">Связался</button>
+        <button type="button" class="btn btn--s" data-open="ra-interview" data-roles="admin rpo mpo mi" data-show-if="$.step=interview,docs">Назначить собеседование</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=interview" data-act="$.step=docs; log:$|step|check|in|Собеседование проведено|Отметка поставлена; toast:Собеседование проведено">Собеседование проведено</button>
+        <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=docs" data-act="$.step=decide; $.docs=1; log:$|step|file-check|in|Документы получены|Можно предлагать решение; toast:Документы получены, можно предлагать решение">Документы получены</button>
+      </div>
+    </div>
+  </hb-panel>
+  <p class="note">Контакты не правятся: решение уже предложено.</p>
+  <button slot="foot" data-mock-only type="button" class="btn btn--danger" disabled data-tip="Подтвердить должен другой сотрудник" data-roles="admin rpo mpo mi">Подтвердить отказ</button>
+<button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=reject" type="button" class="btn btn--danger" data-roles="admin rpo mpo mi" data-act="$.state=rejected; log:$|decision|circle-x|bad|Отказ подтверждён|Решение вступило в силу, кандидату уйдёт письмо об отказе; toast:Отказ подтверждён, заявка ушла в «Отказы»">Подтвердить отказ</button><button slot="foot" data-live-only data-show-if="$.state=review; $.proposal=approve" type="button" class="btn btn--acc" data-open="ra-confirm-approve" data-roles="admin rpo mpo mi">Подтвердить одобрение</button>
+</hb-drawer>
+
+<hb-modal id="ra-reject" title="Отклонить заявку" size="xs" stack>
+  <hb-textarea id="ra-why" label="Причина отказа" rows="3" required hint="Уйдёт кандидату в деловом тоне, смысл тот же"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--danger" data-act="need:#ra-why; $.state=review; $.proposal=reject; $.reason=#ra-why; log:$|decision|circle-x|bad|Предложен отказ|{#ra-why}; toast:Отказ предложен, ждёт второго администратора">Предложить отказ</button>
+</hb-modal>
+
+<hb-confirm id="ra-approve" title="Предложить одобрение?" confirm="Предложить" data-act="$.state=review; $.proposal=approve; log:$|decision|check|in|Предложено одобрение|Заявка в статусе «В разборе», ждёт второго администратора; toast:Одобрение предложено, ждёт второго администратора"><p>Решение вступит в силу после второго сотрудника. <hb-info-tip text="Заявка перейдёт в статус «В разборе». Одобрение не даёт клиентов: дальше нужен допуск в разделе «Подключение»."></hb-info-tip></p></hb-confirm>
+<hb-confirm id="ra-confirm-approve" title="Подтвердить одобрение?" confirm="Подтвердить" data-act="$.state=awaitAct; log:$|decision|check|in|Одобрение подтверждено|Решение вступило в силу, кандидат ждёт активации; toast:Одобрено: кандидат в блоке «Ждут активации»">Решение вступит в силу, кнопкой его не откатить.</hb-confirm>
+
+<hb-confirm id="ra-confirm-approve-d" title="Подтвердить одобрение?" confirm="Подтвердить" data-live-only data-act="$.state=awaitAct; puser:adm-n1.exists=1; log:$|decision|check|in|Одобрение подтверждено|Решение вступило в силу, кандидат ждёт активации; log:puser:adm-n1|create|user-plus|in|Досье допуска открыто|Из заявки ra_9w6e04, одобрение подтверждено; toast:Одобрено: кандидат в блоке «Ждут активации», досье допуска открыто на странице «Подключение»">Решение вступит в силу, кнопкой его не откатить. Досье допуска откроется на странице «Подключение».</hb-confirm>
+<hb-confirm id="ra-confirm-approve-b" title="Подтвердить одобрение?" confirm="Подтвердить" data-live-only data-act="$.state=awaitAct; puser:adm-n3.exists=1; log:$|decision|check|in|Одобрение подтверждено|Решение вступило в силу, кандидат ждёт активации; log:puser:adm-n3|create|user-plus|in|Досье допуска открыто|Из заявки ra_6b2p48, одобрение подтверждено; toast:Одобрено: кандидат в блоке «Ждут активации», досье допуска открыто на странице «Подключение»">Решение вступит в силу, кнопкой его не откатить. Досье допуска откроется на странице «Подключение».</hb-confirm>
+<hb-confirm id="ra-confirm-approve-a" title="Подтвердить одобрение?" confirm="Подтвердить" data-live-only data-act="$.state=awaitAct; puser:adm-n2.exists=1; log:$|decision|check|in|Одобрение подтверждено|Решение вступило в силу, кандидат ждёт активации; log:puser:adm-n2|create|user-plus|in|Досье допуска открыто|Из заявки ra_4k7m12, одобрение подтверждено; toast:Одобрено: кандидат в блоке «Ждут активации», досье допуска открыто на странице «Подключение»">Решение вступит в силу, кнопкой его не откатить. Досье допуска откроется на странице «Подключение».</hb-confirm>
+
+<hb-modal id="ra-contacts" title="Править контакты" size="xs" stack>
+  <hb-phone-field id="ra-phone" data-f="$.phone" label="Телефон" country="AE"></hb-phone-field>
+  <hb-email-field id="ra-email" label="Почта" value="timur.r@example.com" data-f="$.email"></hb-email-field>
+  <p class="note">Пусто, если телефона нет. <hb-info-tip text="Контакты правятся только у новой заявки. Смена телефона проверяется так же, как на сервере."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-act="need:#ra-email; $.phone=#ra-phone; $.email=#ra-email; log:$|contacts|pencil|in|Контакты изменены|{#ra-phone}, {#ra-email}; toast:Контакты кандидата изменены">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="ra-interview" title="Назначить собеседование" size="xs" stack>
+  <hb-when id="ra-when" label="Дата и время" value="2026-12-16" time="11:00" min="2026-12-12" max="2027-03-12" hint="Не в прошлом и не дальше трёх месяцев" required></hb-when>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-act="need:#ra-when; $.step=interview; $.interview=#ra-when; log:$|step|calendar|in|Собеседование назначено|{#ra-when}; toast:Собеседование назначено: {#ra-when}">Назначить</button>
+</hb-modal>
+
+<hb-modal id="ra-close-act" title="Закрыть активацию" size="xs" stack>
+  <hb-select id="ra-cr" label="Причина" placeholder="Причина" required><hb-option>Кандидат отказался</hb-option><hb-option>Не выходит на связь</hb-option><hb-option>Другое</hb-option></hb-select>
+  <hb-textarea label="Пояснение" rows="2" hint="Для «Другое» обязательно, до 200 знаков"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--danger" data-act="need:#ra-cr; $.state=rejected; $.reason=#ra-cr; log:$|decision|circle-x|bad|Активация закрыта|{#ra-cr}; toast:Активация закрыта, кандидат ушёл в «Отказы»">Закрыть активацию</button>
+</hb-modal>
+
+<div data-mock-only>
+<h2>Состояния макета</h2>
+<div class="stack">
+  <hb-loading shape="table" rows="4" label="Загрузка"></hb-loading>
+  <hb-empty kind="genuine" icon="inbox" title="Заявок нет"><span>Новые приходят с сайта и из листа ожидания.</span></hb-empty>
+  <hb-empty kind="filtered" title="Ничего не найдено"></hb-empty>
+  <hb-empty kind="genuine" icon="inbox" compact title="Отказов нет"></hb-empty>
+  <hb-notice tone="err" icon="circle-alert" title="Заявки не загрузились">Не удалось загрузить заявки. Нажмите «Обновить».</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Решение не применено">Отказ требует причины.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Решение не применено">Нужен другой администратор: в одиночку одобрить нельзя.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Решение не применено">Второй администратор предложил другое. Договоритесь и подтвердите одно решение.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Решение не применено">Заявка уже решена. Обновите список.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Решение не применено">Тестовая учётная запись не решает по живому кандидату.</hb-notice>
+  <hb-notice tone="ok" icon="circle-check" title="Контакты изменены"></hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Контакты изменены">Телефон есть у другой заявки: проверьте дубль.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Контакты не изменены">Эта заявка уже в разборе.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Отметка не поставлена">Отмечает ответственный (Илья Волков) или руководитель отдела.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Время не принято">Дата не в прошлом и не дальше трёх месяцев.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Активация не закрыта">Её уже закрыли или кандидат активирован.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Выгрузка не собрана">Сервер не ответил. Повторите выгрузку.</hb-notice>
+</div>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть очередь, фильтры, поиск, сортировку, анкету, «Обновить» (админ, РПО, МПО, МИ): страница открыта только им (data-page-roles); фильтры «Трек», «Статус», «Страна» и поиск по имени, почте, телефону, компании; сортировка по заголовкам колонок (подана, кандидат, трек, страна, квалификация, статус, путь); счётчик «Всего: 5 · скрыто тестовых: 2»; анкета и все данные заявки в шторке, которую открывает строка; кнопка «Обновить» вверху, очередь обновляется сама раз в 30 секунд.</li>
+<li>«Одобрить» и «Отклонить» (админ, РПО, МПО, МИ): кнопки в строке и в подвале шторки; «Одобрить» открывает подтверждение первого предложения, «Отклонить» окно с обязательной причиной и пояснением про переписанное письмо.</li>
+<li>«Подтвердить одобрение» / «Подтвердить отказ»: строка 2 (предложил другой администратор, кнопка подтверждения доступна, «Отклонить» погашена); строка 3 (первое решение своё: обе кнопки погашены с подсказкой, плашка «Ждёт второго администратора» в шторке).</li>
+<li>«Править контакты» (админ, РПО, МПО, МИ): в меню строки и в шторке, окно с телефоном и почтой; у заявок в разборе пункт погашен, в шторке пояснение «правятся только у новой заявки»; исходы правки (готово, с оговоркой, отказ) в состояниях.</li>
+<li>Панель пути кандидата: в шторке, ответственный, шаг со сроком и «просрочен» (строка 3), отметки, кнопки «Взять», «Связался», «Назначить собеседование» / «Перенести собеседование» (окно с датой не в прошлом и временем), «Собеседование проведено», «Документы получены»; в таблице колонка «Путь»; «Закрыть активацию» с причиной - в блоке «Ждут активации: 2».</li>
+<li>«Экспорт CSV» (админ, РПО, МИ; у МПО скрыта, как сейчас): кнопка в шапке; 12 колонок выгрузки (подана, статус, трек, имя, почта, телефон, компания, страна, страница входа, «Похоже на спам, из 100», сообщение, «Ждёт второго администратора»); колонки «Контакты» и выгрузка закрыты ролям без доступа.</li>
+<li>Блоки «Ждут активации: 2» и «Отказы за 30 дней: 2» (след письма об отказе): только чтение, ссылка «Подключить» на вкладку «Подключение»; вместо плашки «Одобрена, ещё не подключена» плитка «Ждут активации» со ссылкой на «Подключение».</li>
+<li>Бейджи автоквалификации («подходит» / «нужен разбор», метка приоритета, не решение), статуса, страница входа, «спам: N из 100»; строка 5 без анкеты и без бейджа квалификации.</li>
+<li>Состояния: загрузка, пусто, «Ничего не найдено», ошибки загрузки, решения (названные отказы), правки контактов, отметок пути, выгрузки.</li>
+<li>Вид (проход 13.12.2026): сверху пять плиток (в очереди, новые, ждут второго, ждут активации со ссылкой на «Подключение», отказы); плашка «Одобрена, ещё не подключена» слита с плиткой «Ждут активации» и справкой панели (ссылка «Подключить» осталась в строках панели); в блоках «Ждут активации» и «Отказы» дата ушла под трек.</li>
+<li>Пунктов BIT-145 для вкладки нет; держимся таблицы прав и справочника текущей админки. Решения владельца по странам к этой очереди не относятся: это заявки кандидатов в партнёры, а не заявки клиентов.</li>
+<li>Дата и время собеседования - hb-when (HbWhenPicker, как AdminKitWhen): поля «Дата» и «Время» в одном ряду и строка итога.</li>
+<li>Ссылка-действие в плашке - слот action у hb-notice (уже есть в библиотеке).</li>
+</ul>
+</section>
+
+</div></main></div>
+<!-- CHECK: строк прав 6/6, пунктов BIT-145 0/0, самописного: 0, исправлено: формат даты подачи в шторках (было 10.12 14:05.2026, стало 10.12.2026 14:05) в 5 местах; нужны компоненты: дата и время вместе (AdminKitWhen) для окна собеседования, плашка hb-notice со ссылкой-действием; не исправить: нет -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script></body></html>

@@ -1,0 +1,182 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сайт · Что ищут на сайте - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="sayt" data-tab="search" data-page-roles="admin rpo mpo rk mk rm mar">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note" data-roles="admin rpo mpo rk mk rm mar">Что ищут на сайте и не находят.<hb-info-tip text="Журнал запросов посетителей к AI-поиску: каких проектов и стран не хватает в каталоге. Контакты в тексте запроса маскируются при записи. Экран только для просмотра, ничего не пишется и никому не отправляется."></hb-info-tip></p>
+
+<hb-list-screen label="Что ищут на сайте">
+  <hb-option count="1286" selected>Все запросы</hb-option>
+<hb-list-filter-bar slot="filters" search="Текст запроса" for="ai-queries" label="Фильтры запросов" data-roles="admin rpo mpo rk mk rm mar">
+  <hb-select slot="trail" label="Период" small data-roles="admin rpo mpo rk mk rm mar" data-act-change="toast:Период: данные заданы только за 30 дней"><hb-option value="7">7 дней</hb-option><hb-option value="30" selected>30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-select>
+  <hb-select slot="trail" label="Источник" small data-roles="admin rpo mpo rk mk rm mar" data-act-change="scfg:seo-flt.src=@value; toast:Источник запросов выбран"><hb-option value="any" selected>Любой</hb-option><hb-option value="home">Главная</hb-option><hb-option value="catalog">Каталог</hb-option><hb-option value="other">Прочие страницы</hb-option></hb-select>
+  <hb-check slot="trail" label="Только пустые" data-roles="admin rpo mpo rk mk rm mar" data-act-change="scfg:seo-flt.onlyEmpty=@value; toast:Фильтр «Только пустые»: @value"></hb-check>
+  <button slot="trail" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Обновить" data-tip="Обновить" data-roles="admin rpo mpo rk mk rm mar" data-act="toast:Поисковые запросы обновлены"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+  <button slot="trail" type="button" class="btn" data-roles="admin rpo rk rm" data-act="toast:Файл CSV сформирован: 1 286 запросов за 30 дней"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить CSV</button>
+</hb-list-filter-bar>
+
+<hb-kpi-grid slot="stats" cols="3" data-roles="admin rpo mpo rk mk rm mar">
+  <hb-kpi label="Запросов" value="1 286" note="за 30 дней"></hb-kpi>
+  <hb-kpi label="Доля пустых" value="27%" tone="warn" ring="27" note="мера дыр в каталоге" meaning="Доля запросов, на которые поиск ничего не нашёл. От 20% плитка жёлтая, от 40% красная." formula="запросы без результата / все запросы за период" source="журнал AI-поиска"></hb-kpi>
+  <hb-kpi label="Без результата" value="347" tone="warn" note="запросов за 30 дней"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-panel title="Искали и не нашли" tip="Топ-5 запросов без результата. Читаются до 500 пустых запросов; при превышении подпись «оценочно». Фильтр «Только пустые» на плитки выше не влияет (иначе доля всегда 100%), фильтр источника влияет." data-roles="admin rpo mpo rk mk rm mar">
+  <hb-bar-list label="Топ запросов без результата" name="Раз">
+    <hb-option value="18">вилла на Бали с бассейном</hb-option>
+    <hb-option value="11">квартира в Дубае до 500 тысяч долларов</hb-option>
+    <hb-option value="9">недвижимость на Кипре</hb-option>
+    <hb-option value="7">дом в Черногории</hb-option>
+    <hb-option value="6">новостройки Греции золотая виза</hb-option>
+  </hb-bar-list>
+</hb-panel>
+
+<hb-panel title="Запросы посетителей" tip="Все запросы к AI-поиску за выбранный период, новые сверху." data-roles="admin rpo mpo rk mk rm mar">
+<hb-col-table id="ai-queries" label="Запросы к AI-поиску" sortable min-width="1100px" data-roles="admin rpo mpo rk mk rm mar">
+  <hb-col key="q" label="Запрос" primary width="minmax(240px, 2fr)"></hb-col>
+  <hb-col key="o" label="Итог" width="170px"></hb-col>
+  <hb-col key="n" label="Найдено" numeric width="100px"></hb-col>
+  <hb-col key="s" label="Источник" width="130px"></hb-col>
+  <hb-col key="p" label="Разобрано" width="minmax(200px, 1.4fr)"></hb-col>
+  <hb-col key="l" label="Язык" width="70px"></hb-col>
+  <hb-col key="a" label="Ответ" numeric width="90px"></hb-col>
+  <hb-col key="w" label="Когда" width="120px"></hb-col>
+  <hb-row key="q0" data-ent="ssq:q0" data-hide-if="scfg:seo-flt.onlyEmpty=1; $.res=found">
+    <hb-cell sort="квартира в Дубае до 500 тысяч долларов"><span class="hbct__l1">квартира в Дубае до 500 тысяч долларов</span></hb-cell>
+    <hb-cell sort="miss"><hb-badge tone="err">ничего не найдено</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="Главная"><span class="hbct__l1" title="https://housebook.global/ru">Главная</span></hb-cell>
+    <hb-cell sort="ОАЭ, квартира, до 500 000 USD"><span class="hbct__l1">ОАЭ, квартира, до 500 000 USD</span></hb-cell>
+    <hb-cell sort="ru"><span class="hbct__l1">ru</span></hb-cell>
+    <hb-cell sort="3,2"><span class="hbct__l1">3,2 с</span></hb-cell>
+    <hb-cell sort="12.12, 14:05"><span class="hbct__l1">12.12, 14:05</span></hb-cell>
+  </hb-row>
+  <hb-row key="q1" data-ent="ssq:q1" data-hide-if="scfg:seo-flt.onlyEmpty=1; $.res=found">
+    <hb-cell sort="вилла на Бали с бассейном"><span class="hbct__l1">вилла на Бали с бассейном</span></hb-cell>
+    <hb-cell sort="miss"><hb-badge tone="err">ничего не найдено</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="Каталог"><span class="hbct__l1" title="https://housebook.global/ru/catalog">Каталог</span></hb-cell>
+    <hb-cell sort="Индонезия, вилла"><span class="hbct__l1">Индонезия, вилла</span></hb-cell>
+    <hb-cell sort="ru"><span class="hbct__l1">ru</span></hb-cell>
+    <hb-cell sort="2,8"><span class="hbct__l1">2,8 с</span></hb-cell>
+    <hb-cell sort="12.12, 13:41"><span class="hbct__l1">12.12, 13:41</span></hb-cell>
+  </hb-row>
+  <hb-row key="q2" data-ent="ssq:q2" data-hide-if="scfg:seo-flt.onlyEmpty=1; $.res=found">
+    <hb-cell sort="апартаменты Пхукет у моря"><span class="hbct__l1">апартаменты Пхукет у моря</span></hb-cell>
+    <hb-cell sort="ok"><hb-badge tone="ok">найдено</hb-badge></hb-cell>
+    <hb-cell sort="14"><span class="hbct__l1">14</span></hb-cell>
+    <hb-cell sort="Главная"><span class="hbct__l1" title="https://housebook.global/ru">Главная</span></hb-cell>
+    <hb-cell sort="Таиланд, апартаменты"><span class="hbct__l1">Таиланд, апартаменты</span></hb-cell>
+    <hb-cell sort="ru"><span class="hbct__l1">ru</span></hb-cell>
+    <hb-cell sort="2,4"><span class="hbct__l1">2,4 с</span></hb-cell>
+    <hb-cell sort="12.12, 13:12"><span class="hbct__l1">12.12, 13:12</span></hb-cell>
+  </hb-row>
+  <hb-row key="q3" data-ent="ssq:q3" data-hide-if="scfg:seo-flt.onlyEmpty=1; $.res=found">
+    <hb-cell sort="buy flat in Antalya"><span class="hbct__l1">buy flat in Antalya</span></hb-cell>
+    <hb-cell sort="miss"><hb-badge tone="err">ничего не найдено</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="Прочие страницы"><span class="hbct__l1" title="https://housebook.global/en/blog/turkey">Прочие страницы</span></hb-cell>
+    <hb-cell sort="Турция, квартира"><span class="hbct__l1">Турция, квартира</span></hb-cell>
+    <hb-cell sort="en"><span class="hbct__l1">en</span></hb-cell>
+    <hb-cell sort="3,0"><span class="hbct__l1">3,0 с</span></hb-cell>
+    <hb-cell sort="12.12, 12:58"><span class="hbct__l1">12.12, 12:58</span></hb-cell>
+  </hb-row>
+  <hb-row key="q4" data-ent="ssq:q4" data-hide-if="scfg:seo-flt.onlyEmpty=1; $.res=found">
+    <hb-cell sort="новостройки Греции золотая виза"><span class="hbct__l1">новостройки Греции золотая виза</span></hb-cell>
+    <hb-cell sort="miss"><hb-badge tone="err">ничего не найдено</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="Каталог"><span class="hbct__l1" title="https://housebook.global/ru/catalog">Каталог</span></hb-cell>
+    <hb-cell sort="Греция, новостройка"><span class="hbct__l1">Греция, новостройка</span></hb-cell>
+    <hb-cell sort="ru"><span class="hbct__l1">ru</span></hb-cell>
+    <hb-cell sort="3,4"><span class="hbct__l1">3,4 с</span></hb-cell>
+    <hb-cell sort="12.12, 12:20"><span class="hbct__l1">12.12, 12:20</span></hb-cell>
+  </hb-row>
+  <hb-row key="q5" data-ent="ssq:q5" data-hide-if="scfg:seo-flt.onlyEmpty=1; $.res=found">
+    <hb-cell sort="дом в Черногории"><span class="hbct__l1">дом в Черногории</span></hb-cell>
+    <hb-cell sort="miss"><hb-badge tone="err">ничего не найдено</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="Главная"><span class="hbct__l1" title="https://housebook.global/ru">Главная</span></hb-cell>
+    <hb-cell sort="Черногория, дом"><span class="hbct__l1">Черногория, дом</span></hb-cell>
+    <hb-cell sort="ru"><span class="hbct__l1">ru</span></hb-cell>
+    <hb-cell sort="2,6"><span class="hbct__l1">2,6 с</span></hb-cell>
+    <hb-cell sort="12.12, 11:47"><span class="hbct__l1">12.12, 11:47</span></hb-cell>
+  </hb-row>
+  <hb-row key="q6" data-ent="ssq:q6" data-hide-if="scfg:seo-flt.onlyEmpty=1; $.res=found">
+    <hb-cell sort="студия Дубай Марина"><span class="hbct__l1">студия Дубай Марина</span></hb-cell>
+    <hb-cell sort="ok"><hb-badge tone="ok">найдено</hb-badge></hb-cell>
+    <hb-cell sort="9"><span class="hbct__l1">9</span></hb-cell>
+    <hb-cell sort="Главная"><span class="hbct__l1" title="https://housebook.global/ru">Главная</span></hb-cell>
+    <hb-cell sort="ОАЭ, студия"><span class="hbct__l1">ОАЭ, студия</span></hb-cell>
+    <hb-cell sort="ru"><span class="hbct__l1">ru</span></hb-cell>
+    <hb-cell sort="2,1"><span class="hbct__l1">2,1 с</span></hb-cell>
+    <hb-cell sort="12.12, 11:30"><span class="hbct__l1">12.12, 11:30</span></hb-cell>
+  </hb-row>
+  <hb-row key="q7" data-ent="ssq:q7" data-hide-if="scfg:seo-flt.onlyEmpty=1; $.res=found">
+    <hb-cell sort="таунхаус Испания Малага до 400 тысяч евро"><span class="hbct__l1">таунхаус Испания Малага до 400 тысяч евро</span></hb-cell>
+    <hb-cell sort="ok"><hb-badge tone="ok">найдено</hb-badge></hb-cell>
+    <hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell>
+    <hb-cell sort="Каталог"><span class="hbct__l1" title="https://housebook.global/ru/catalog">Каталог</span></hb-cell>
+    <hb-cell sort="Испания, таунхаус, до 400 000 EUR"><span class="hbct__l1">Испания, таунхаус, до 400 000 EUR</span></hb-cell>
+    <hb-cell sort="ru"><span class="hbct__l1">ru</span></hb-cell>
+    <hb-cell sort="2,9"><span class="hbct__l1">2,9 с</span></hb-cell>
+    <hb-cell sort="12.12, 10:52"><span class="hbct__l1">12.12, 10:52</span></hb-cell>
+  </hb-row>
+  <hb-row key="q8" data-ent="ssq:q8" data-hide-if="scfg:seo-flt.onlyEmpty=1; $.res=found">
+    <hb-cell sort="вилла на Бали с бассейном"><span class="hbct__l1">вилла на Бали с бассейном</span></hb-cell>
+    <hb-cell sort="miss"><hb-badge tone="err">ничего не найдено</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="Главная"><span class="hbct__l1" title="https://housebook.global/ru">Главная</span></hb-cell>
+    <hb-cell sort="Индонезия, вилла"><span class="hbct__l1">Индонезия, вилла</span></hb-cell>
+    <hb-cell sort="ru"><span class="hbct__l1">ru</span></hb-cell>
+    <hb-cell sort="2,7"><span class="hbct__l1">2,7 с</span></hb-cell>
+    <hb-cell sort="12.12, 10:15"><span class="hbct__l1">12.12, 10:15</span></hb-cell>
+  </hb-row>
+  <hb-row key="q9" data-ent="ssq:q9" data-hide-if="scfg:seo-flt.onlyEmpty=1; $.res=found">
+    <hb-cell sort="недвижимость на Кипре"><span class="hbct__l1">недвижимость на Кипре</span></hb-cell>
+    <hb-cell sort="miss"><hb-badge tone="err">ничего не найдено</hb-badge></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="Каталог"><span class="hbct__l1" title="https://housebook.global/ru/catalog">Каталог</span></hb-cell>
+    <hb-cell sort="Кипр"><span class="hbct__l1">Кипр</span></hb-cell>
+    <hb-cell sort="ru"><span class="hbct__l1">ru</span></hb-cell>
+    <hb-cell sort="2,5"><span class="hbct__l1">2,5 с</span></hb-cell>
+    <hb-cell sort="12.12, 09:40"><span class="hbct__l1">12.12, 09:40</span></hb-cell>
+  </hb-row>
+</hb-col-table>
+<p class="note" data-roles="admin rpo mpo rk mk rm mar">Поиск и выгрузка по загруженным строкам.<hb-info-tip text="Поиск по тексту и сортировка работают только по загруженным строкам. Выгрузка CSV (zaprosy-ai-poiska) тоже собирается в браузере по загруженным строкам. Источник: по наведению виден точный адрес страницы."></hb-info-tip></p>
+</hb-panel>
+<hb-list-foot slot="foot" cursor text="Показано 10 из 1 286" page="1" has-next page-size="50" data-roles="admin rpo mpo rk mk rm mar"></hb-list-foot>
+<div class="row--gap" data-roles="admin rpo mpo rk mk rm mar"><button type="button" class="btn" data-act="toast:Загружены ещё запросы: показаны все 10 из демо-набора">Загрузить ещё</button></div>
+
+</hb-list-screen>
+
+<div data-mock-only>
+<h2 class="h4">Состояния макета</h2>
+<hb-empty kind="genuine" icon="search" title="За период запросов нет" compact data-roles="admin rpo mpo rk mk rm mar">Поиском за период не пользовались.</hb-empty>
+<hb-empty kind="filtered" icon="search" title="Ничего не найдено по фильтрам" compact data-roles="admin rpo mpo rk mk rm mar">Смените период, источник или текст поиска.</hb-empty>
+<hb-empty kind="error" icon="alert-triangle" title="Не удалось загрузить журнал запросов" compact data-roles="admin rpo mpo rk mk rm mar"><button slot="action" type="button" class="btn">Повторить</button></hb-empty>
+<hb-loading shape="table" rows="5" data-roles="admin rpo mpo rk mk rm mar"></hb-loading>
+
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть плитки: три плитки «Запросов», «Доля пустых» (с порогами цвета), «Без результата».</li>
+<li>Смотреть «Искали и не нашли»: панель с топ-5 и подписью «оценочно», рейтинг полосами (число «Раз» справа).</li>
+<li>Вид (проход 13.12.2026): три плитки hb-kpi (у «Доли пустых» кольцо 27%, пороги цвета в подсказке); «Искали и не нашли» стала рейтингом hb-bar-list, колонки «Запрос» и «Раз» слиты в подпись и число; заголовок «Запросы посетителей», таблица и пояснение собраны в панель, подвал списка и «Загрузить ещё» остались под ней.</li>
+<li>Смотреть таблицу запросов: Запрос, Итог, Найдено, Источник (адрес по наведению), Разобрано, Язык, Ответ, Когда; все колонки сортируются, как в текущем экране (в том числе по языку и времени ответа).</li>
+<li>Фильтры: период, источник, флажок «Только пустые», кнопка «Обновить».</li>
+<li>Поиск по тексту запроса и сортировка колонок: над таблицей и в заголовках, с подписью про загруженные строки.</li>
+<li>«Загрузить ещё»: кнопка и подвал списка с курсором под таблицей.</li>
+<li>«Выгрузить CSV»: кнопка в строке фильтров, роли admin rpo rk rm (МПО, МК, МАР выгрузку потеряли по П2).</li>
+<li>Страница открыта ролям admin rpo mpo rk mk rm mar; ФИН, SMM, МИ и служебным закрыта.</li>
+<li>Состояния: пусто, пусто по фильтрам, ошибка, загрузка.</li>
+<li>Пунктов BIT-145 нет.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 2/2, пунктов BIT-145 0/0, самописного: 0, исправлено: страница переведена на hb-list-screen (плитки в slot stats, фильтры в hb-list-filter-bar с поиском, подвал в slot foot), убран отдельный hb-search-field ; нужны компоненты: нет ; не исправить: нет -->
+</body></html>

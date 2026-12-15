@@ -1,0 +1,31 @@
+/*
+ * «Документы» в телефонном каркасе приложения агента: AppDocs (src/components/partner/app/AppDocs.tsx), замысел приложения
+ * агента, запрос 25; вид по принятому макету (maket/js/screens/docs.js). Экран собран из ряда вкладок раздела (DocumentsTabs),
+ * строк кита (.drows .app-rows, HbDataRow, HbAvatar), шторки кита (HbDrawer снизу), прежних карточек своих согласий
+ * (PdConsentCard), прежней читалки регламента и прежнего экрана правил: здесь только то, чем телефонная подача отличается от
+ * узкого экрана сайта. Все правила под .kab--app: прежние страницы «Документов» на компьютере и на телефоне вне каркаса не
+ * меняются. Цвета токенами кита; высоту окна браузера здесь не брать.
+ */
+
+/* строка согласия клиента: заявка и дата, кто отозвал, битая ссылка на текст - каждая своей строкой под именем */
+:where(.hb) .kab--app .app-docs__list .drow__s { display: grid; gap: 4px; }
+:where(.hb) .kab--app .app-docs__line { display: block; min-width: 0; }
+:where(.hb) .kab--app .app-docs__line.ictxt { display: flex; align-items: center; gap: var(--hb-sp-1); color: var(--hb-ink-2); }
+
+/* длинные имена, номера заявок и записанный адрес текста переносятся, а не растягивают строку и шторку на 360 и 390 */
+:where(.hb) .kab--app :is(.app-docs__list, .app-docs__sheet) :is(.drow__t, .drow__s, dd) { overflow-wrap: anywhere; }
+:where(.hb) .kab--app .app-docs__ref { overflow-wrap: anywhere; }
+
+/* шторка согласия: метка состояния строкой, строки с датами сразу под ней */
+:where(.hb) .kab--app .app-docs__tags { display: flex; flex-wrap: wrap; gap: var(--hb-sp-2); margin: 0; }
+:where(.hb) .kab--app .app-docs__sheet > .note { margin: 0; }
+
+/* свои согласия: карточки сайта одна под другой с зазором кита, без двух колонок сайта */
+:where(.hb) .kab--app .app-docs__pd { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--hb-sp-2); }
+
+/* ряд вкладок «Согласия / Регламент / Правила программы» целиком на 390 и на 360 (запрос П13, дефект Н21 приёмки 12). Подписи
+   при кегле вкладки кита (15, IBM Plex Sans 500) занимают 291 px (66,5 + 76,5 + 148); с отступами вкладок кита 14 и зазором 4
+   ряд шёл 383 px при доступных 358 (390) и 328 (360), прокручивался вбок и срезал первую вкладку. Отступ вкладки 5 и зазор 0:
+   291 + 6 x 5 = 321, запас 7 px на 360 и 37 на 390; кегль, подписи и высота вкладки (44, кит) прежние */
+:where(.hb) .kab--app .tabs__list[data-section="documents"] { gap: 0; }
+:where(.hb) .kab--app .tabs__list[data-section="documents"] > a { padding: 0 4px; }

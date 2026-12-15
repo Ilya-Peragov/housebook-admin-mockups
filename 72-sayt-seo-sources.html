@@ -1,0 +1,336 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сайт · SEO · Источники - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="sayt" data-tab="seo-sources" data-page-roles="admin rk mk rm mar smm mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Конвейер сам пишет статьи для блога.<hb-info-tip text="Здесь: откуда брать материал, как часто, кого остановить. Статьи конвейера попадают в блог со статусом «На одобрении»."></hb-info-tip></p>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Источников" value="7" note="без архивных" data-cnt="ssrc.status=active,paused"></hb-kpi>
+  <hb-kpi label="Активных" value="6" note="из 7, один на паузе" ring="86" data-cnt="ssrc.status=active"></hb-kpi>
+  <hb-kpi label="Опубликовано" value="1 618" note="всего по всем источникам" data-cnt-sum="ssrc.pub"></hb-kpi>
+  <hb-kpi label="Диспетчер" value="15 мин" note="интервал запуска"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-notice tone="warn" icon="clock">Phuket Property Show: выполняется, 45 с.<hb-info-tip text="Запущенную работу отменить нельзя, она дойдёт до конца; экран опрашивает состояние раз в 5 секунд до 10 минут."></hb-info-tip></hb-notice>
+<hb-notice tone="ok" icon="circle-check">Новости Пхукета: опубликовано 3 статьи.</hb-notice>
+<hb-notice tone="err" icon="circle-alert">Dubai Market Talks: не хватило суточной доли.<hb-info-tip text="Ошибка запуска: не хватило суточной доли направления. Источник дождётся следующих суток UTC."></hb-info-tip></hb-notice>
+
+<hb-notice tone="ok" icon="circle-check" data-live-only data-show-if="ssrc:yt1.ran=1">Phuket Property Show: запуск выполнен, опубликована 1 статья.</hb-notice>
+<hb-notice tone="ok" icon="circle-check" data-live-only data-show-if="ssrc:yt2.ran=1">Dubai Market Talks: запуск выполнен, опубликована 1 статья.</hb-notice>
+<hb-notice tone="ok" icon="circle-check" data-live-only data-show-if="ssrc:tg1.ran=1">Новости рынка Пхукета: запуск выполнен, опубликована 1 статья.</hb-notice>
+<hb-notice tone="ok" icon="circle-check" data-live-only data-show-if="ssrc:kw1.ran=1">Пхукет: ипотека и налоги: запуск выполнен, опубликована 1 статья.</hb-notice>
+<hb-notice tone="ok" icon="circle-check" data-live-only data-show-if="ssrc:nw1.ran=1">Новости Пхукета: запуск выполнен, опубликована 1 статья.</hb-notice>
+<hb-notice tone="ok" icon="circle-check" data-live-only data-show-if="ssrc:ex1.ran=1">Exa A: новости Пхукета: запуск выполнен, опубликована 1 статья.</hb-notice>
+<hb-notice tone="ok" icon="circle-check" data-live-only data-show-if="ssrc:tb1.ran=1">Банк тем контент-стратегии: запуск выполнен, опубликована 1 статья.</hb-notice>
+<hb-notice tone="warn" icon="lock" data-live-only data-show-if="scfg:seo-auto.on=0">Автопубликация выключена: запуск источников заблокирован, пока выключатель не включён.</hb-notice>
+
+<div class="ov-grid">
+<hb-panel title="Автопубликация SEO" tip="Главный выключатель действует сразу на все источники, включая «Запустить сейчас». Пока он выключен, не публикуется ничего; источники включаются и ставятся на паузу по отдельности в таблице ниже.">
+  <div class="row--gap">
+    <hb-switch label="Автопубликация SEO" checked data-roles="admin rk rm mi" data-open="cf-master" data-show-if="scfg:seo-auto.on=1"></hb-switch>
+    <hb-switch label="Автопубликация SEO" data-live-only data-roles="admin rk rm mi" data-show-if="scfg:seo-auto.on=0" data-act-change="scfg:seo-auto.on=@value; log:page:sayt-seo-sources|config|settings|in|Автопубликация SEO включена|Источники снова публикуют; toast:Автопубликация SEO включена"></hb-switch>
+    <span data-hb-except="admin rk rm mi"><hb-badge tone="won" data-f="scfg:seo-auto.on">Включена</hb-badge></span>
+  </div>
+  <p class="note" data-hb-except="admin rk rm mi">Выключатель меняют руководители.</p>
+</hb-panel>
+<hb-panel title="Публикации" tip="Сколько материалов опубликовал каждый источник за всё время. Сумма 1 618 сходится с плиткой «Опубликовано».">
+  <hb-bar-list label="Опубликовано по источникам">
+    <hb-option value="540">Новости Пхукета</hb-option>
+    <hb-option value="412">Phuket Property Show</hb-option>
+    <hb-option value="236">Новости рынка Пхукета</hb-option>
+    <hb-option value="151">Банк тем</hb-option>
+    <hb-option value="128">Dubai Market Talks</hb-option>
+    <hb-option value="87">Пхукет: ипотека и налоги</hb-option>
+    <hb-option value="64">Exa A: новости Пхукета</hb-option>
+  </hb-bar-list>
+</hb-panel>
+</div>
+
+<hb-panel title="Источники материалов" tip="Сортировка по дате создания, старые сверху. Режим: «Сразу», «Каждые N ч» или cron-строка в UTC. Источник на паузе диспетчер не запускает.">
+  <button slot="actions" type="button" class="btn" data-roles="admin rk mk rm mar smm mi" data-act="toast:Список источников обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <button slot="actions" type="button" class="btn btn--acc" data-open="m-new" data-roles="admin rk mk rm mar mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить источник</button>
+<hb-col-table id="seo-sources-list" label="Источники материалов" sortable min-width="1120px">
+  <hb-col key="name" label="Название" primary width="minmax(200px, 1.4fr)"></hb-col>
+  <hb-col key="type" label="Тип" width="minmax(150px, 1fr)"></hb-col>
+  <hb-col key="ref" label="Реф." width="minmax(160px, 1fr)"></hb-col>
+  <hb-col key="mode" label="Режим" width="150px"></hb-col>
+  <hb-col key="status" label="Статус" width="110px"></hb-col>
+  <hb-col key="pub" label="Опубликовано" numeric width="130px"></hb-col>
+  <hb-col key="last" label="Последний запуск" width="150px"></hb-col>
+    <hb-row key="yt1" data-ent="ssrc:yt1">
+      <hb-cell sort="Phuket Property Show"><span class="hbct__l1" data-f="$.name" data-f-as="text">Phuket Property Show</span></hb-cell>
+      <hb-cell sort="YouTube"><span class="hbct__l1" data-f="$.type" data-f-as="text">YouTube</span></hb-cell>
+      <hb-cell sort="@phuketpropertyshow"><span class="hbct__l1" data-f="$.ref" data-f-as="text">@phuketpropertyshow</span></hb-cell>
+      <hb-cell sort="Каждые 24 ч"><span class="hbct__l1" data-f="$.mode" data-f-as="text">Каждые 24 ч</span></hb-cell>
+      <hb-cell sort="активен"><hb-badge data-f="$.status" tone="won">Активен</hb-badge></hb-cell>
+      <hb-cell sort="412"><span class="hbct__l1" data-f="$.pub" data-f-as="text">412</span></hb-cell>
+      <hb-cell sort="2026-12-12T07:40"><span class="hbct__l1" data-f="$.last" data-f-as="text">12.12, 07:40</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия источника Phuket Property Show" data-roles="admin rk mk rm mar mi">
+        <hb-item icon="pause" data-roles="admin rk mk rm mar mi" data-show-if="$.status=active" open="cf-pause">Пауза</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="$.status=paused" data-act="$.status=active; log:page:sayt-seo-sources|status|play|in|Источник включён|{$.name}; toast:Источник включён: {$.name}">Активировать</hb-item>
+        <hb-item icon="play" data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=1" open="cf-run">Запустить сейчас</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=0" data-act="toast:Автопубликация выключена: сначала включите её выключателем выше">Запустить сейчас</hb-item>
+        <hb-item icon="refresh" data-roles="admin rk rm mi" open="m-cursor">Сбросить курсор</hb-item>
+        <hb-item icon="clock" data-roles="admin rk mk rm mar mi" open="m-freq">Изменить частоту</hb-item>
+        <hb-item icon="pencil" data-roles="admin rk mk rm mar mi" open="m-instr">Изменить инструкции</hb-item>
+        <hb-item icon="trash-2" tone="danger" data-roles="admin rk rm mi" open="cf-archive">В архив</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="yt2" data-ent="ssrc:yt2">
+      <hb-cell sort="Dubai Market Talks"><span class="hbct__l1" data-f="$.name" data-f-as="text">Dubai Market Talks</span></hb-cell>
+      <hb-cell sort="YouTube"><span class="hbct__l1" data-f="$.type" data-f-as="text">YouTube</span></hb-cell>
+      <hb-cell sort="@dubaimarkettalks"><span class="hbct__l1" data-f="$.ref" data-f-as="text">@dubaimarkettalks</span></hb-cell>
+      <hb-cell sort="Каждые 48 ч"><span class="hbct__l1" data-f="$.mode" data-f-as="text">Каждые 48 ч</span></hb-cell>
+      <hb-cell sort="пауза"><hb-badge data-f="$.status" tone="warning">На паузе</hb-badge></hb-cell>
+      <hb-cell sort="128"><span class="hbct__l1" data-f="$.pub" data-f-as="text">128</span></hb-cell>
+      <hb-cell sort="2026-12-03T09:10"><span class="hbct__l1" data-f="$.last" data-f-as="text">03.12, 09:10</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия источника Dubai Market Talks" data-roles="admin rk mk rm mar mi">
+        <hb-item icon="play" data-roles="admin rk mk rm mar mi" data-show-if="$.status=paused" data-act="$.status=active; log:page:sayt-seo-sources|status|play|in|Источник включён|{$.name}; toast:Источник включён: {$.name}">Активировать</hb-item>
+        <hb-item icon="pause" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="$.status=active" open="cf-pause">Пауза</hb-item>
+        <hb-item icon="play" data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=1" open="cf-run">Запустить сейчас</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=0" data-act="toast:Автопубликация выключена: сначала включите её выключателем выше">Запустить сейчас</hb-item>
+        <hb-item icon="refresh" data-roles="admin rk rm mi" open="m-cursor">Сбросить курсор</hb-item>
+        <hb-item icon="clock" data-roles="admin rk mk rm mar mi" open="m-freq">Изменить частоту</hb-item>
+        <hb-item icon="pencil" data-roles="admin rk mk rm mar mi" open="m-instr">Изменить инструкции</hb-item>
+        <hb-item icon="trash-2" tone="danger" data-roles="admin rk rm mi" open="cf-archive">В архив</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="tg1" data-ent="ssrc:tg1">
+      <hb-cell sort="Новости рынка Пхукета"><span class="hbct__l1" data-f="$.name" data-f-as="text">Новости рынка Пхукета</span></hb-cell>
+      <hb-cell sort="Telegram-канал"><span class="hbct__l1" data-f="$.type" data-f-as="text">Telegram-канал</span></hb-cell>
+      <hb-cell sort="phuket_market_news"><span class="hbct__l1" data-f="$.ref" data-f-as="text">phuket_market_news</span></hb-cell>
+      <hb-cell sort="Сразу"><span class="hbct__l1" data-f="$.mode" data-f-as="text">Сразу</span></hb-cell>
+      <hb-cell sort="активен"><hb-badge data-f="$.status" tone="won">Активен</hb-badge></hb-cell>
+      <hb-cell sort="236"><span class="hbct__l1" data-f="$.pub" data-f-as="text">236</span></hb-cell>
+      <hb-cell sort="2026-12-12T06:15"><span class="hbct__l1" data-f="$.last" data-f-as="text">12.12, 06:15</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия источника Новости рынка Пхукета" data-roles="admin rk mk rm mar mi">
+        <hb-item icon="pause" data-roles="admin rk mk rm mar mi" data-show-if="$.status=active" open="cf-pause">Пауза</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="$.status=paused" data-act="$.status=active; log:page:sayt-seo-sources|status|play|in|Источник включён|{$.name}; toast:Источник включён: {$.name}">Активировать</hb-item>
+        <hb-item icon="play" data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=1" open="cf-run">Запустить сейчас</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=0" data-act="toast:Автопубликация выключена: сначала включите её выключателем выше">Запустить сейчас</hb-item>
+        <hb-item icon="clock" data-roles="admin rk mk rm mar mi" open="m-freq">Изменить частоту</hb-item>
+        <hb-item icon="pencil" data-roles="admin rk mk rm mar mi" open="m-instr">Изменить инструкции</hb-item>
+        <hb-item icon="trash-2" tone="danger" data-roles="admin rk rm mi" open="cf-archive">В архив</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="kw1" data-ent="ssrc:kw1">
+      <hb-cell sort="Пхукет: ипотека и налоги"><span class="hbct__l1" data-f="$.name" data-f-as="text">Пхукет: ипотека и налоги</span></hb-cell>
+      <hb-cell sort="Кластер ключей"><span class="hbct__l1" data-f="$.type" data-f-as="text">Кластер ключей</span></hb-cell>
+      <hb-cell sort="phuket-taxes"><span class="hbct__l1" data-f="$.ref" data-f-as="text">phuket-taxes</span></hb-cell>
+      <hb-cell sort="0 7 * * *"><span class="hbct__l1" data-f="$.mode" data-f-as="text">0 7 * * *</span></hb-cell>
+      <hb-cell sort="активен"><hb-badge data-f="$.status" tone="won">Активен</hb-badge></hb-cell>
+      <hb-cell sort="87"><span class="hbct__l1" data-f="$.pub" data-f-as="text">87</span></hb-cell>
+      <hb-cell sort="2026-12-12T07:00"><span class="hbct__l1" data-f="$.last" data-f-as="text">12.12, 07:00</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия источника Пхукет: ипотека и налоги" data-roles="admin rk mk rm mar mi">
+        <hb-item icon="pause" data-roles="admin rk mk rm mar mi" data-show-if="$.status=active" open="cf-pause">Пауза</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="$.status=paused" data-act="$.status=active; log:page:sayt-seo-sources|status|play|in|Источник включён|{$.name}; toast:Источник включён: {$.name}">Активировать</hb-item>
+        <hb-item icon="play" data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=1" open="cf-run">Запустить сейчас</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=0" data-act="toast:Автопубликация выключена: сначала включите её выключателем выше">Запустить сейчас</hb-item>
+        <hb-item icon="pencil" data-roles="admin rk mk rm mar mi" open="m-seeds">Изменить ключи</hb-item>
+        <hb-item icon="clock" data-roles="admin rk mk rm mar mi" open="m-freq">Изменить частоту</hb-item>
+        <hb-item icon="pencil" data-roles="admin rk mk rm mar mi" open="m-instr">Изменить инструкции</hb-item>
+        <hb-item icon="trash-2" tone="danger" data-roles="admin rk rm mi" open="cf-archive">В архив</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="nw1" data-ent="ssrc:nw1">
+      <hb-cell sort="Новости Пхукета"><span class="hbct__l1" data-f="$.name" data-f-as="text">Новости Пхукета</span></hb-cell>
+      <hb-cell sort="Новости"><span class="hbct__l1" data-f="$.type" data-f-as="text">Новости</span></hb-cell>
+      <hb-cell sort="phuket-news"><span class="hbct__l1" data-f="$.ref" data-f-as="text">phuket-news</span></hb-cell>
+      <hb-cell sort="0 5,9,13,17 * * *"><span class="hbct__l1" data-f="$.mode" data-f-as="text">0 5,9,13,17 * * *</span></hb-cell>
+      <hb-cell sort="активен"><hb-badge data-f="$.status" tone="won">Активен</hb-badge></hb-cell>
+      <hb-cell sort="540"><span class="hbct__l1" data-f="$.pub" data-f-as="text">540</span></hb-cell>
+      <hb-cell sort="2026-12-12T05:00"><span class="hbct__l1" data-f="$.last" data-f-as="text">12.12, 05:00</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия источника Новости Пхукета" data-roles="admin rk mk rm mar mi">
+        <hb-item icon="pause" data-roles="admin rk mk rm mar mi" data-show-if="$.status=active" open="cf-pause">Пауза</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="$.status=paused" data-act="$.status=active; log:page:sayt-seo-sources|status|play|in|Источник включён|{$.name}; toast:Источник включён: {$.name}">Активировать</hb-item>
+        <hb-item icon="play" data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=1" open="cf-run">Запустить сейчас</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=0" data-act="toast:Автопубликация выключена: сначала включите её выключателем выше">Запустить сейчас</hb-item>
+        <hb-item icon="clock" data-roles="admin rk mk rm mar mi" open="m-freq">Изменить частоту</hb-item>
+        <hb-item icon="pencil" data-roles="admin rk mk rm mar mi" open="m-instr">Изменить инструкции</hb-item>
+        <hb-item icon="trash-2" tone="danger" data-roles="admin rk rm mi" open="cf-archive">В архив</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="ex1" data-ent="ssrc:ex1">
+      <hb-cell sort="Exa A: новости Пхукета"><span class="hbct__l1" data-f="$.name" data-f-as="text">Exa A: новости Пхукета</span></hb-cell>
+      <hb-cell sort="Exa-кластер"><span class="hbct__l1" data-f="$.type" data-f-as="text">Exa-кластер</span></hb-cell>
+      <hb-cell sort="exa-a"><span class="hbct__l1" data-f="$.ref" data-f-as="text">exa-a</span></hb-cell>
+      <hb-cell sort="0 7 * * *"><span class="hbct__l1" data-f="$.mode" data-f-as="text">0 7 * * *</span></hb-cell>
+      <hb-cell sort="активен"><hb-badge data-f="$.status" tone="won">Активен</hb-badge></hb-cell>
+      <hb-cell sort="64"><span class="hbct__l1" data-f="$.pub" data-f-as="text">64</span></hb-cell>
+      <hb-cell sort="2026-12-12T07:00"><span class="hbct__l1" data-f="$.last" data-f-as="text">12.12, 07:00</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия источника Exa A: новости Пхукета" data-roles="admin rk mk rm mar mi">
+        <hb-item icon="pause" data-roles="admin rk mk rm mar mi" data-show-if="$.status=active" open="cf-pause">Пауза</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="$.status=paused" data-act="$.status=active; log:page:sayt-seo-sources|status|play|in|Источник включён|{$.name}; toast:Источник включён: {$.name}">Активировать</hb-item>
+        <hb-item icon="play" data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=1" open="cf-run">Запустить сейчас</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=0" data-act="toast:Автопубликация выключена: сначала включите её выключателем выше">Запустить сейчас</hb-item>
+        <hb-item icon="pencil" data-roles="admin rk mk rm mar mi" open="m-seeds">Изменить ключи</hb-item>
+        <hb-item icon="clock" data-roles="admin rk mk rm mar mi" open="m-freq">Изменить частоту</hb-item>
+        <hb-item icon="pencil" data-roles="admin rk mk rm mar mi" open="m-instr">Изменить инструкции</hb-item>
+        <hb-item icon="trash-2" tone="danger" data-roles="admin rk rm mi" open="cf-archive">В архив</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="tb1" data-ent="ssrc:tb1">
+      <hb-cell sort="Банк тем контент-стратегии"><span class="hbct__l1" data-f="$.name" data-f-as="text">Банк тем контент-стратегии</span></hb-cell>
+      <hb-cell sort="Банк тем"><span class="hbct__l1" data-f="$.type" data-f-as="text">Банк тем</span></hb-cell>
+      <hb-cell sort="topic-bank"><span class="hbct__l1" data-f="$.ref" data-f-as="text">topic-bank</span></hb-cell>
+      <hb-cell sort="0 20 * * *"><span class="hbct__l1" data-f="$.mode" data-f-as="text">0 20 * * *</span></hb-cell>
+      <hb-cell sort="активен"><hb-badge data-f="$.status" tone="won">Активен</hb-badge></hb-cell>
+      <hb-cell sort="151"><span class="hbct__l1" data-f="$.pub" data-f-as="text">151</span></hb-cell>
+      <hb-cell sort="2026-12-11T20:00"><span class="hbct__l1" data-f="$.last" data-f-as="text">11.12, 20:00</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия источника Банк тем контент-стратегии" data-roles="admin rk mk rm mar mi">
+        <hb-item icon="pause" data-roles="admin rk mk rm mar mi" data-show-if="$.status=active" open="cf-pause">Пауза</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="$.status=paused" data-act="$.status=active; log:page:sayt-seo-sources|status|play|in|Источник включён|{$.name}; toast:Источник включён: {$.name}">Активировать</hb-item>
+        <hb-item icon="play" data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=1" open="cf-run">Запустить сейчас</hb-item>
+        <hb-item icon="play" data-live-only data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=0" data-act="toast:Автопубликация выключена: сначала включите её выключателем выше">Запустить сейчас</hb-item>
+        <hb-item icon="clock" data-roles="admin rk mk rm mar mi" open="m-freq">Изменить частоту</hb-item>
+        <hb-item icon="pencil" data-roles="admin rk mk rm mar mi" open="m-instr">Изменить инструкции</hb-item>
+        <hb-item icon="trash-2" tone="danger" data-roles="admin rk rm mi" open="cf-archive">В архив</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="new" data-ent="ssrc:new" data-live-only>
+      <hb-cell sort="Новый источник"><span class="hbct__l1" data-f="$.name" data-f-as="text">Новый источник</span></hb-cell>
+      <hb-cell sort="YouTube"><span class="hbct__l1" data-f="$.type" data-f-as="text">YouTube</span></hb-cell>
+      <hb-cell sort="-"><span class="hbct__l1" data-f="$.ref" data-f-as="text">-</span></hb-cell>
+      <hb-cell sort="Каждые 24 ч"><span class="hbct__l1" data-f="$.mode" data-f-as="text">Каждые 24 ч</span></hb-cell>
+      <hb-cell sort="активен"><hb-badge tone="won" data-f="$.status">Активен</hb-badge></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1" data-f="$.pub" data-f-as="text">0</span></hb-cell>
+      <hb-cell sort="2026-12-14T00:00"><span class="hbct__l1" data-f="$.last" data-f-as="text">-</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия нового источника" data-roles="admin rk mk rm mar mi">
+        <hb-item icon="pause" data-roles="admin rk mk rm mar mi" data-show-if="$.status=active" open="cf-pause">Пауза</hb-item>
+        <hb-item icon="play" data-roles="admin rk mk rm mar mi" data-show-if="$.status=paused" data-act="$.status=active; log:page:sayt-seo-sources|status|play|in|Источник включён|{$.name}; toast:Источник включён: {$.name}">Активировать</hb-item>
+        <hb-item icon="play" data-roles="admin rk mk rm mar mi" data-show-if="scfg:seo-auto.on=1" open="cf-run">Запустить сейчас</hb-item>
+        <hb-item icon="clock" data-roles="admin rk mk rm mar mi" open="m-freq">Изменить частоту</hb-item>
+        <hb-item icon="pencil" data-roles="admin rk mk rm mar mi" open="m-instr">Изменить инструкции</hb-item>
+        <hb-item icon="trash-2" tone="danger" data-roles="admin rk rm mi" open="cf-archive">В архив</hb-item>
+      </hb-menu>
+    </hb-row>
+</hb-col-table>
+</hb-panel>
+
+<div data-live-only>
+<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
+  <hb-day-timeline label="Журнал действий" data-events="page:sayt-seo-sources">
+    <hb-day label="Вчера">
+      <hb-event type="status" tone="sys" icon="check" title="Источник добавлен" meta="Анна Петрова" time="10:12">Банк тем контент-стратегии.</hb-event>
+    </hb-day>
+  </hb-day-timeline>
+</hb-panel>
+</div>
+
+<hb-modal id="m-new" title="Новый источник" size="xl" stack data-roles="admin rk mk rm mar mi" data-act="need:#n-name; ssrc:new.name=#n-name; ssrc:new.type=#n-type; ssrc:new.ref=#n-ref; ssrc:new.mode=Каждые {#n-int} ч; ssrc:new.status=active; ssrc:new.pub=0; ssrc:new.last=-; ssrc:new.exists=1; log:page:sayt-seo-sources|status|plus|in|Источник добавлен|{#n-name}; toast:Источник добавлен: {#n-name}">
+  <hb-chips id="n-type" label="Тип источника"><hb-option selected>YouTube</hb-option><hb-option>Telegram-канал</hb-option><hb-option>Кластер ключей</hb-option><hb-option>Новости</hb-option><hb-option>Exa-кластер</hb-option><hb-option>Банк тем</hb-option></hb-chips>
+  <hb-text-field id="n-name" label="Название" required></hb-text-field>
+  <hb-sec-head title="YouTube" tip="Поля меняются по выбранному типу источника. Показан набор для типа YouTube."></hb-sec-head>
+  <div class="hb-grid hb-grid--2">
+    <hb-text-field id="n-ref" label="Канал YouTube" placeholder="@имя" hint="Знак @ добавится сам" required></hb-text-field>
+    <hb-text-field label="Начать с видео" hint="Ссылка или идентификатор, необязательно"></hb-text-field>
+    <hb-number-field label="Длительность от" unit="с" value="120" hint="Короткие пропускаются"></hb-number-field>
+  </div>
+  <hb-sec-head title="Telegram-канал" tip="Показывается только при выбранном типе Telegram-канал."></hb-sec-head>
+  <hb-text-field label="Канал Telegram" placeholder="имя_канала" hint="Знак @ убирается"></hb-text-field>
+  <hb-sec-head title="Кластер ключей" tip="Показывается только при выбранном типе Кластер ключей."></hb-sec-head>
+  <div class="hb-grid hb-grid--2">
+    <hb-text-field label="Код набора" required></hb-text-field>
+    <hb-textarea label="Ключевые слова" rows="3" hint="По одному в строке"></hb-textarea>
+  </div>
+  <hb-sec-head title="Новости" tip="Режим публикации ставится сам: по расписанию, cron 0 5,9,13,17 * * * (4 прогона в день)."></hb-sec-head>
+  <div class="hb-grid hb-grid--2">
+    <hb-number-field label="Статей за прогон" value="3"></hb-number-field>
+    <hb-number-field label="Качество от" hint="От 1 до 5" value="3"></hb-number-field>
+    <hb-select label="Регион"><hb-option selected>Пхукет</hb-option><hb-option>Таиланд</hb-option><hb-option>Юго-Восточная Азия</hb-option></hb-select>
+    <hb-text-field label="Только сайты" hint="Через запятую, пусто - все"></hb-text-field>
+  </div>
+  <hb-sec-head title="Exa-кластер" tip="Выбор подтемы подставляет готовые запросы, название и cron."></hb-sec-head>
+  <div class="hb-grid hb-grid--2">
+    <hb-select label="Подтема"><hb-option selected>A: зацепка из новостей про Пхукет</hb-option><hb-option>B: интересное об Азии</hb-option><hb-option>C: AI в недвижимости и приглашение на курс</hb-option></hb-select>
+    <hb-number-field label="Свежесть источников" unit="дн. назад" value="7"></hb-number-field>
+    <hb-textarea label="Запросы Exa" rows="3" hint="По одному в строке"></hb-textarea>
+    <hb-link-field label="Ссылка на курс" hint="Только подтема C, в конце статьи"></hb-link-field>
+  </div>
+  <hb-sec-head title="Банк тем" tip="Настроек нет. Режим ставится сам: cron 0 20 * * * (20:00 UTC, после страновых источников), имя подставляется «Банк тем контент-стратегии»."></hb-sec-head>
+  <hb-sec-head title="Публикация"></hb-sec-head>
+  <div class="hb-grid hb-grid--2">
+    <hb-seg label="Режим"><hb-option selected>Раз в N часов</hb-option><hb-option>Сразу</hb-option><hb-option>По расписанию</hb-option></hb-seg>
+    <hb-number-field id="n-int" label="Интервал" unit="ч" value="24"></hb-number-field>
+    <hb-text-field label="Расписание cron" placeholder="0 9 * * *" hint="Пять полей, время UTC"></hb-text-field>
+    <hb-seg label="Серия" hint="Только YouTube и Telegram"><hb-option selected>По одному</hb-option><hb-option>Всю сразу</hb-option></hb-seg>
+  </div>
+  <hb-textarea label="Указания к статьям" rows="4" hint="Необязательно, до 2000 знаков"></hb-textarea>
+  <div class="row--gap"><button type="button" class="btn" data-roles="admin rk mk rm mar mi" data-act="toast:Указания сформулированы по типу источника"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Сформулировать</button></div>
+  <hb-chips label="Бренды" multiple><hb-option selected>housebook</hb-option><hb-option selected>en</hb-option></hb-chips>
+  <hb-notice tone="warn" icon="info">Источник создаётся активным.<hb-info-tip text="Если обязательные поля выбранного типа не заполнены, окно напишет «Заполните обязательные поля для выбранного типа.» и ничего не отправит. Указания не отменяют правила безопасности."></hb-info-tip></hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Создать</button>
+</hb-modal>
+
+<hb-modal id="m-freq" title="Изменить частоту публикаций" size="s" stack data-roles="admin rk mk rm mar mi" data-act="need:#f-mode; $.mode=#f-mode; log:page:sayt-seo-sources|config|clock|in|Частота изменена|{$.name}: {#f-mode}; toast:Частота сохранена: {#f-mode}">
+  <hb-text-field id="f-mode" label="Частота" value="24h" hint="24h, cron по UTC или immediate" required></hb-text-field>
+  <hb-notice tone="warn" icon="clock">Расписание cron считается по UTC.<hb-info-tip text="24h - каждые N часов (минимум 1); пять полей cron, например 0 9 * * *; immediate - сразу. Неверный формат окно покажет красной фразой, без изменения запись не уходит."></hb-info-tip></hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="m-instr" title="Инструкции для статей" size="m" stack data-roles="admin rk mk rm mar mi" data-act="$.instr=#i-text; log:page:sayt-seo-sources|config|pencil|in|Инструкции изменены|{$.name}; toast:Инструкции сохранены">
+  <hb-textarea id="i-text" label="Указания к статьям" rows="6" hint="До 2000 знаков, пусто очищает"></hb-textarea>
+  <div class="row--gap"><button type="button" class="btn" data-roles="admin rk mk rm mar mi" data-act="toast:Указания сформулированы по типу источника"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Сформулировать</button></div>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="m-seeds" title="Ключевые слова" size="s" stack data-roles="admin rk mk rm mar mi" data-act="need:#s-text; $.seeds=#s-text; log:page:sayt-seo-sources|config|pencil|in|Ключевые слова изменены|{$.name}; toast:Ключевые слова сохранены">
+  <hb-textarea id="s-text" label="Ключевые слова" rows="6" required hint="По одному на строку, хотя бы одно"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="m-cursor" title="Сбросить курсор" size="s" stack data-roles="admin rk rm mi">
+  <hb-notice tone="err" icon="triangle-alert" title="Материалы отменятся">Неопубликованные материалы источника не вернуть.<hb-info-tip text="Сброс отменит все материалы источника, ещё не дошедшие до публикации (от «Найдено» до «Статья сгенерирована»). Вернуть отменённое нельзя, можно только найти заново."></hb-info-tip></hb-notice>
+  <hb-text-field id="c-video" label="Стартовое видео" hint="Ссылка или ID из 11 знаков; пусто - с первого"></hb-text-field>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-mock-only>Сбросить курсор</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-show-if="$.k=yt1" data-act="$.cursor=#c-video; sq:q1.status=cancelled; sq:q2.status=cancelled; sq:q7.status=cancelled; log:page:sayt-seo-sources|config|refresh|bad|Курсор сброшен|{$.name}: материалы источника в очереди отменены; toast:Курсор сброшен, материалы источника в очереди отменены">Сбросить курсор</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-show-if="$.k=yt2" data-act="$.cursor=#c-video; sq:q3.status=cancelled; sq:q9.status=cancelled; log:page:sayt-seo-sources|config|refresh|bad|Курсор сброшен|{$.name}: материалы источника в очереди отменены; toast:Курсор сброшен, материалы источника в очереди отменены">Сбросить курсор</button>
+</hb-modal>
+
+<hb-confirm id="cf-pause" title="Поставить источник на паузу?" confirm="Пауза" data-act="$.status=paused; log:page:sayt-seo-sources|status|pause|sys|Источник на паузе|{$.name}; toast:Источник на паузе: {$.name}">Вернуть можно пунктом «Активировать».</hb-confirm>
+<hb-confirm id="cf-run" title="Запустить источник сейчас?" confirm="Запустить" data-act="$.ran=1; $.pub={$.pubNext}; $.last=Сегодня; sh:h8.source={$.name}; sh:h8.title=Новый материал источника {$.name}; sh:h8.exists=1; blog:a9.title=Материал источника {$.name}; blog:a9.exists=1; log:page:sayt-seo-sources|status|play|ai|Запуск выполнен|{$.name}: опубликована 1 статья, она ждёт одобрения в блоге; toast:Запуск выполнен: статья ушла в блог со статусом «На одобрении»">Платная генерация, отменить нельзя.<hb-info-tip text="Русская статья, английские адаптации, обложка и запись в блог, 60-180 секунд. Главный выключатель и суточный потолок продолжают действовать."></hb-info-tip></hb-confirm>
+<hb-confirm id="cf-archive" title="Убрать источник в архив?" tone="danger" confirm="В архив" data-act="$.status=archived; $.exists=0; log:page:sayt-seo-sources|status|trash-2|bad|Источник в архиве|{$.name}; toast:Источник убран в архив: {$.name}"><span data-mock-only>«Phuket Property Show»</span><span data-live-only data-show-if="$.k=yt1">«Phuket Property Show»</span><span data-live-only data-show-if="$.k=yt2">«Dubai Market Talks»</span><span data-live-only data-show-if="$.k=tg1">«Новости рынка Пхукета»</span><span data-live-only data-show-if="$.k=kw1">«Пхукет: ипотека и налоги»</span><span data-live-only data-show-if="$.k=nw1">«Новости Пхукета»</span><span data-live-only data-show-if="$.k=ex1">«Exa A: новости Пхукета»</span><span data-live-only data-show-if="$.k=tb1">«Банк тем контент-стратегии»</span><span data-live-only data-show-if="$.k=new">«Новый источник»</span> будет скрыт, история сохранится. Вернуть источник с экрана нельзя.</hb-confirm>
+<hb-confirm id="cf-master" title="Выключить автопубликацию SEO?" tone="danger" confirm="Выключить" data-act="scfg:seo-auto.on=0; log:page:sayt-seo-sources|config|settings|bad|Автопубликация SEO выключена|Публикация остановлена по всем источникам; toast:Публикация остановлена по всем источникам">Остановится публикация по всем источникам, включая «Запустить сейчас».</hb-confirm>
+
+<div data-mock-only>
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-empty kind="genuine" icon="rss" title="Источники не добавлены">Добавьте первый источник кнопкой выше.</hb-empty>
+  <hb-loading shape="table" rows="5" label="Загрузка источников"></hb-loading>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось получить источники">Попробуйте обновить.<button slot="action" type="button" class="btn btn--s">Обновить</button></hb-empty>
+  <hb-notice tone="warn" icon="lock" data-roles="smm">Только просмотр.</hb-notice>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа к SEO">Раздел открыт контенту, маркетингу и интеграциям.</hb-empty>
+</div>
+
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка прав «Смотреть таблицу источников, состояние автопубликации»: таблица «Источники материалов», панель «Автопубликация SEO», плитки (в том числе «Диспетчер»); страница открыта admin, rk, mk, rm, mar, smm, mi (data-page-roles); у остальных ролей вкладки нет.</li>
+<li>Строка «Пауза / Активировать, Запустить сейчас, правка ключевых слов, частоты, инструкций, Добавить источник, Сформулировать через AI»: меню строки (Пауза/Активировать, Запустить сейчас с подтверждением платной генерации, «Изменить ключи» только у кластеров, Изменить частоту, Изменить инструкции), кнопка «Добавить источник» и окно «Новый источник» с кнопкой «Сформулировать»; открыто admin, rk, mk, rm, mar, mi; SMM кнопок и меню не видит (было: видны, сервер 403, прячем).</li>
+<li>Строка «Главный выключатель Автопубликация SEO»: переключатель в панели с подтверждением, виден admin, rk, rm, mi; mk, mar и smm видят вместо него метку «Включена» (МК и МАР закрыты по решению П2).</li>
+<li>Строка «Сбросить курсор YouTube»: пункт меню у источников YouTube и окно «Сбросить курсор» с предупреждением об отмене материалов; admin, rk, rm, mi (МК и МАР закрыты по П2).</li>
+<li>Строка «В архив источника»: пункт меню «В архив» с подтверждением «Вернуть источник с экрана нельзя»; admin, rk, rm, mi.</li>
+<li>Было в текущем экране и сохранено: колонки Название, Тип, Реф., Режим, Статус, Опубликовано, Последний запуск; кнопки «Обновить» и «Добавить источник»; плитка «Диспетчер» (15 мин, интервал запуска); плашки хода запуска и результата; окна частоты, инструкций, ключевых слов; все шесть типов в форме создания, поля по типу и режимы публикации, бренды; пустое состояние «Источники не добавлены».</li>
+<li>Вид (проход 13.12.2026): четыре плитки вместо hb-stats («Активных» с кольцом 6 из 7); выключатель и новая панель «Публикации» (рейтинг полосами из чисел таблицы, сумма 1 618) стоят рядом; заголовок и таблица источников собраны в одну панель, кнопки «Обновить» и «Добавить источник» в её слоте actions; плашки хода запуска оставлены над панелью.</li>
+<li>Расхождение «в окне частоты не сказано про UTC»: в окне «Изменить частоту» теперь есть подсказка и плашка про UTC.</li>
+<li>Состояния: пусто, загрузка, ошибка, только просмотр (SMM), нет доступа.</li>
+<li>BIT-145: пунктов нет, держимся таблицы прав и справочника.</li>
+<li>НУЖЕН КОМПОНЕНТ: форма с полями по выбранному типу (показ и скрытие групп полей) в окне «Новый источник»; на макете поля всех шести типов показаны подряд под заголовками.</li>
+<li>НУЖЕН КОМПОНЕНТ: переключатель, который открывает подтверждение до смены значения (главный выключатель); сейчас hb-switch с data-open.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 5/5, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось ; нужны компоненты: форма «Новый источник» с показом групп полей по типу; переключатель с подтверждением до смены значения ; не исправить: нет -->
+</body></html>

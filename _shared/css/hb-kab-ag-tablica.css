@@ -1,0 +1,76 @@
+/* Таблицы агента «как у партнёра» (решение владельца 28.11.2026): «Заявки» - строка = заявка (`TransferColTable`, `HbColTable`), «Клиенты» - строка = клиент,
+   внутри заявки со статусами (`ClientsTable`). Сетка, шапка, строки и слоты действий - из `hb-kab-closer-table.css`, карточка телефона - из `hb-kab-client-card.css`;
+   здесь только то, чего в ките нет: раскрытие клиента с подтаблицей заявок и мини-карточки заявок в карточке клиента на телефоне. Только токены кита. */
+.hb .agt-wait { color: var(--hb-ink-3); }
+
+/* Клиент: слева кнопка раскрытия, справа от неё имя и телефон; чипы статусов в один ряд, лишние свёрнуты в «+N» (как было). */
+.hb .hbct__c.agt-cn { flex-direction: row; align-items: center; gap: 8px; } /* два класса: у `.hbct__c` колонка того же веса, шеврон вставал отдельной строкой над именем */
+.hb .agt-nm { display: flex; flex-direction: column; min-width: 0; }
+.hb .hbct__c.agt-chips { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.hb .agt .hbct__row--cl { align-items: center; }
+
+/* «Заявки»: статус в ячейке - плашки переносятся внутри колонки (столбиком, длинная плашка - в две строки), не вылезая на «Долю»; срок закрепления под датой переносится по словам без обрезки. */
+.hb .hbct__l1.agt-chips { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 8px; max-width: 100%; min-width: 0; white-space: normal; overflow: visible; }
+.hb .hbct__l1.agt-chips .badge { flex: 0 1 auto; max-width: 100%; min-width: 0; white-space: normal; text-align: left; overflow-wrap: break-word; }
+.hb .hbct__c .hbct__l2--f { white-space: normal; overflow-wrap: break-word; }
+.hb .agt .hbct__row--cl.is-open,
+.hb .agt .hbct__row--cl.is-open:hover { background: var(--hb-paper); } /* раскрытый клиент на обычном фоне, серый наведения не залипает (владелец 29.11.2026) */
+
+/* Раскрытый клиент: подтаблица заявок на обычном фоне, колонки те же, что у вкладки «Заявки» (кроме клиента). Не уже `--hbct-min`, иначе при прокрутке подложка обрывается. */
+.hb .agt-sub { min-width: var(--hbct-min, 0); padding: 0 16px 8px 52px; border-top: 1px solid var(--hb-line); background: var(--hb-paper); }
+.hb .agt-sh,
+.hb .agt-sr { --agt-sub-cols: 92px minmax(96px, 1fr) minmax(96px, 1.1fr) minmax(96px, 1.1fr) 196px 52px 112px 56px; display: grid; grid-template-columns: var(--agt-sub-cols); column-gap: 12px; align-items: start; padding: 8px 0 8px 12px; } /* слева 12: полоса срочности (.agt-sr--warn, 3 px) стоит у края и не налезает на номер */
+.hb .agt-sh { align-items: center; padding: 8px 0 8px 12px; color: var(--hb-ink-3); font: 600 var(--hb-fs-cap)/var(--hb-lh-cap) var(--font-ui); }
+.hb .agt-sr { border-top: 1px solid var(--hb-line); font-size: var(--hb-fs-small); line-height: var(--hb-lh-small); }
+.hb .agt-sr--warn { box-shadow: inset 3px 0 0 var(--hb-warn); }
+/* Подтаблица: имя менеджера, страна и проект переносятся на новую строку, а не обрезаются многоточием (полный текст в title остаётся). */
+.hb .agt-sr :is(.hbct__l1, .hbct__l2) { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: break-word; }
+.hb .agt-sr .hbct__l1--k { white-space: nowrap; } /* номер, доля, дата не рвутся (колонкам дано место) */
+.hb .agt-sr .hbct__c { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+
+/* Телефон: карточка клиента (`.cl` кита) с мини-карточками заявок внутри; сама карточка не кликается, действия - кнопки подвала. */
+.hb .agt-card { cursor: default; }
+.hb .agt-rq { display: grid; gap: 8px; margin: 0; padding: 8px 0 0; list-style: none; border-top: 1px solid var(--hb-line); }
+.hb .agt-rq > li { display: grid; gap: 4px; padding: 8px 8px; border-radius: var(--hb-r-m); background: var(--hb-sunken); }
+.hb .agt-rq > li.is-warn { box-shadow: inset 3px 0 0 var(--hb-warn); }
+.hb .agt-rq__h { display: flex; justify-content: space-between; gap: 8px; font-size: var(--hb-fs-small); line-height: var(--hb-lh-small); }
+.hb .agt-rq__h span,
+.hb .agt-rq__m { margin: 0; color: var(--hb-ink-3); font-size: var(--hb-fs-cap); line-height: var(--hb-lh-cap); }
+.hb .agt-rq__s { display: flex; flex-wrap: wrap; gap: 8px; }
+.hb .agt-rq__a { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.hb .agt-rq__a .btn { min-height: 40px; }
+
+
+/* Карточка заявки на телефоне: страна и проект под именем, а не в узкой колонке рядом (слова не рвутся посреди); перенос только по словам, длинный токен - в крайнем случае.
+   Кнопки делят ряд: «Подробнее» занимает остаток, чат и «Переоткрыть» по размеру (иначе кнопка с width: 100% уезжала за левый край карточки). */
+/* Д6 (робот 8): шеврона `.cl__go` у этих карточек нет, но пустая вторая колонка `.cl` (20 + зазор 8) давала поле справа 44 против 16 слева: одна колонка. */
+.hb .agt-card { grid-template-columns: minmax(0, 1fr); }
+.hb .agt-card .cl__r1 { flex-direction: column; gap: 4px; }
+.hb .agt-card .cl__bud { margin-top: 0; overflow-wrap: break-word; }
+.hb .agt-card .cl__kv dd { overflow-wrap: break-word; }
+.hb .agt-card .cl__acts > .btn { flex: 1 1 0; width: auto; min-width: 0; }
+.hb .agt-card .cl__acts > .btn--icon { flex: none; width: 40px; }
+
+/* Д9 (робот 8): «Клиенты» агента на 768-1279 при блоке 702-734 держали таблицу шириной 1000 (прокрутка с маской). Второстепенные колонки снимаются, как в «Заявках»:
+   у клиента - «Первая передача» и «Всего заявок», у подтаблицы - «Менеджер», «Доля» и «Передана»; нижняя ширина снимается, колонки делят блок. !important: ширины заданы
+   переменными в style корня (`ClientsTable`), а правило без него их не перебило бы. Телефон (до 767) - карточки, на 1280+ все колонки. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hb .agt.hbct { --hbct-cols: minmax(0, 1.6fr) minmax(0, 2.6fr) 56px !important; --hbct-min: 0px !important; }
+  .hb .agt.hbct .hbct__head > :is(:nth-child(2), :nth-child(3)),
+  .hb .agt.hbct .hbct__row--cl > :is(:nth-child(2), :nth-child(3)) { display: none; }
+  .hb .agt-sh,
+  .hb .agt-sr { --agt-sub-cols: 92px minmax(96px, 1fr) minmax(96px, 1.1fr) 196px 56px; }
+  .hb .agt-sh > :is(:nth-child(4), :nth-child(6), :nth-child(7)),
+  .hb .agt-sr > :is(:nth-child(4), :nth-child(6), :nth-child(7)) { display: none; }
+}
+
+/* «Клиенты» партнёра: в подтаблице заявок девять колонок (действия строки - чат, звонок, «Взять» - стоят в одной линии с данными, а не второй строкой), «Теплота» вмещает слово «Холодный» */
+.hb .agt-sub--cl .agt-sh,
+.hb .agt-sub--cl .agt-sr { --agt-sub-cols: 80px minmax(80px, 1fr) minmax(88px, 1.1fr) minmax(72px, 1fr) 180px 84px 80px 172px 40px; align-items: center; }
+.hb .agt-sub--cl .agt-sr > .agt-rq__a { justify-content: flex-end; } /* «Взять» вместе с чатом и звонком в колонку не влезет - значки переходят на вторую строку ячейки, а не вылезают */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hb .agt-sub--cl .agt-sh,
+  .hb .agt-sub--cl .agt-sr { --agt-sub-cols: 72px minmax(48px, 1fr) minmax(64px, 1.1fr) minmax(104px, 180px) 172px 40px; } /* на 1024 раскрытая строка была шире контейнера на 62 px: звонок и стрелка обрезались (П106); колонки сжимаются, длинные страна и проект переносятся */
+  .hb .agt-sub--cl .agt-sh > :is(:nth-child(4), :nth-child(6), :nth-child(7)),
+  .hb .agt-sub--cl .agt-sr > :is(:nth-child(4), :nth-child(6), :nth-child(7)) { display: none; }
+}

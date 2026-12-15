@@ -1,0 +1,283 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Система · Источники заявок · Провайдеры - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="sistema" data-tab="sources-providers" data-page-roles="admin rpo rm mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Провайдер определяется по меткам адреса; без метки поле провайдера остаётся пустым.<hb-info-tip text="Adjust Sources: правила, по которым заявка привязывается к источнику. Действуют только на новые заявки, старые не пересчитываются. Метка провайдера, например utm_provider. Провайдер не определён: заявка создаётся с пустым полем провайдера. Значения не придумываются. Отдел получает сообщение в Telegram о нераспознанной заявке с кнопками «Открыть» и «Правила»: по нему создают новое правило. Метки адреса и текст сообщения сохраняются в заявке как пришли. Провайдер по метке определяется независимо от текста сообщения и от лендинга."></hb-info-tip></p>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Мессенджеры" data-cnt="srule.group=msg & srule.on=1" value="12" ring="86" data-cnt-note="srule.group=msg & srule.exists=1" note="из 14 правил активны" href="81-sistema-sources-messengers.html"></hb-kpi>
+  <hb-kpi label="Провайдеры" data-cnt="srule.group=prov & srule.on=1" value="5" ring="83" data-cnt-note="srule.group=prov & srule.exists=1" note="из 6 правил активны"></hb-kpi>
+  <hb-kpi label="Площадки" data-cnt="srule.group=plat & srule.on=1" value="6" ring="86" data-cnt-note="srule.group=plat & srule.exists=1" note="из 7 правил активны" href="83-sistema-sources-platforms.html"></hb-kpi>
+  <hb-kpi label="Лендинги" data-cnt="srule.group=land & srule.on=1" value="4" ring="80" data-cnt-note="srule.group=land & srule.exists=1" note="из 5 правил активны" href="84-sistema-sources-landings.html"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-panel title="Провайдеры" tip="Ad Provider Mapping. Правила проверяются сверху вниз, срабатывает первое подходящее. Порядок меняется перетаскиванием за ручку или кнопками со стрелками. Провайдер - это карточка медиапартнёра из раздела «Маркетинг».">
+  <hb-switch slot="actions" label="Скрыть неактивные" data-act-change="scfg:srhide.on=@value"></hb-switch>
+  <button slot="actions" type="button" class="btn" data-open="prov-backfill" data-roles="admin rm mi"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Заполнить старые</button>
+  <button slot="actions" type="button" class="btn btn--acc" data-open="prov-new" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+
+  <div class="stack stack--s">
+    <div class="row--gap">
+      <hb-badge tone="muted" data-cnt="srule.group=prov">6 из 200, неактивных 1</hb-badge>
+    </div>
+
+    <hb-sort-list label="Правила: провайдеры" readonly-roles="rpo">
+      <hb-item data-ent="srule:p1" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" key="r1" name="Провайдер Мераб"><b data-f="$.name" data-f-as="text">Провайдер Мераб</b><small data-f="$.note" data-f-as="text">utm_provider содержит «merab» → Merab Media</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge>
+        <hb-badge slot="actions" tone="ok" data-f="$.outcome">Добавлено</hb-badge>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Провайдер Мераб»" data-tip="Изменить" data-open="prov-edit" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Провайдер Мераб»" data-tip="Удалить" data-open="prov-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+        <hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" checked aria-label="Правило «Провайдер Мераб» активно" data-roles="admin rm mi" data-view="rpo"></hb-switch>
+      </hb-item>
+      <hb-item data-ent="srule:p2" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" key="r2" name="Провайдер Нова"><b data-f="$.name" data-f-as="text">Провайдер Нова</b><small data-f="$.note" data-f-as="text">utm_provider равно «nova» → Nova Leads</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge>
+        <hb-badge slot="actions" tone="ok" data-f="$.outcome">Уже есть</hb-badge>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Провайдер Нова»" data-tip="Изменить" data-open="prov-edit" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Провайдер Нова»" data-tip="Удалить" data-open="prov-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+        <hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" checked aria-label="Правило «Провайдер Нова» активно" data-roles="admin rm mi" data-view="rpo"></hb-switch>
+      </hb-item>
+      <hb-item data-ent="srule:p3" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" key="r3" name="Провайдер Атлас"><b data-f="$.name" data-f-as="text">Провайдер Атлас</b><small data-f="$.note" data-f-as="text">utm_provider начинается с «atlas» → Atlas Digital</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge>
+        <hb-badge slot="actions" tone="warn" data-f="$.outcome">Нет поля</hb-badge>
+        <button slot="actions" type="button" class="btn btn--s" data-show-if="$.outcome=nofield" data-act="$.outcome=added; log:page:sistema-srlog|rule|refresh|ai|Исход пополнения|{$.name}: добавлено в список Ad Provider; toast:Список Ad Provider в Bitrix пополнен: {$.name}" data-roles="admin rm mi" data-view="rpo">Повторить</button>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Провайдер Атлас»" data-tip="Изменить" data-open="prov-edit" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Провайдер Атлас»" data-tip="Удалить" data-open="prov-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+        <hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" checked aria-label="Правило «Провайдер Атлас» активно" data-roles="admin rm mi" data-view="rpo"></hb-switch>
+      </hb-item>
+      <hb-item data-ent="srule:p4" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" key="r4" name="Провайдер Орион"><b data-f="$.name" data-f-as="text">Провайдер Орион</b><small data-f="$.note" data-f-as="text">utm_provider содержит «orion» → Orion Partners</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge>
+        <hb-badge slot="actions" tone="muted" data-f="$.outcome">Идёт</hb-badge>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Провайдер Орион»" data-tip="Изменить" data-open="prov-edit" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Провайдер Орион»" data-tip="Удалить" data-open="prov-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+        <hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" checked aria-label="Правило «Провайдер Орион» активно" data-roles="admin rm mi" data-view="rpo"></hb-switch>
+      </hb-item>
+      <hb-item data-ent="srule:p5" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" key="r5" name="Провайдер Дельта"><b data-f="$.name" data-f-as="text">Провайдер Дельта</b><small data-f="$.note" data-f-as="text">utm_provider равно «delta» → delta (не связан)</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Провайдер Дельта»" data-tip="Изменить" data-open="prov-edit" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Провайдер Дельта»" data-tip="Удалить" data-open="prov-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+        <hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" checked aria-label="Правило «Провайдер Дельта» активно" data-roles="admin rm mi" data-view="rpo"></hb-switch>
+      </hb-item>
+      <hb-item data-ent="srule:p6" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" key="r6" name="Провайдер Кларус (старое)" off><b data-f="$.name" data-f-as="text">Провайдер Кларус (старое)</b><small data-f="$.note" data-f-as="text">utm_campaign содержит «clarus» → Clarus Ads</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Провайдер Кларус»" data-tip="Изменить" data-open="prov-edit" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+        <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Провайдер Кларус»" data-tip="Удалить" data-open="prov-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+        <hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" aria-label="Правило «Провайдер Кларус» активно" data-roles="admin rm mi" data-view="rpo"></hb-switch>
+      </hb-item>
+    <hb-item name="Новое правило" data-ent="srule:p7" data-live-only data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0"><b data-f="$.name" data-f-as="text">Новое правило</b><small data-f="$.note" data-f-as="text">Добавлено вами в режиме «Обычная админка»</small><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить новое правило" data-open="prov-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button><hb-switch slot="actions" aria-label="Новое правило активно" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" data-roles="admin rm mi" data-view="rpo"></hb-switch></hb-item>
+</hb-sort-list>
+  </div>
+</hb-panel>
+
+<hb-panel title="Проверка" tip="Пробный прогон на образце: считает тем же классификатором и теми же правилами, что приём заявок. Ничего не записывает.">
+  <div class="ov-grid ov-grid--even">
+  <div class="stack stack--s">
+    <hb-text-field label="Адрес с метками" value="https://blue-marina.housebook.global/?utm_source=facebook&amp;utm_provider=merab"></hb-text-field>
+    <div>
+      <button type="button" class="btn btn--s" data-roles="admin rpo rm mi" data-act="toast:Пробная проверка: провайдер определён по метке, ничего не записано"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Проверить</button>
+    </div>
+  </div>
+  <div class="stack stack--s">
+    <hb-kv>
+      <hb-fact label="Type Source">B2C</hb-fact>
+      <hb-fact label="Source Category">Landing Pages</hb-fact>
+      <hb-fact label="Lead Source">Blue Marina</hb-fact>
+      <hb-fact label="Form Name">Blue Marina Quiz</hb-fact>
+      <hb-fact label="Ad Provider">Merab Media<hb-info-tip text="Правило «Провайдер Мераб»."></hb-info-tip></hb-fact>
+      <hb-fact label="Ad Platform">Facebook<hb-info-tip text="Правило «Площадка: facebook»."></hb-info-tip></hb-fact>
+    </hb-kv>
+  </div>
+  </div>
+</hb-panel>
+
+<hb-panel title="Разметка ссылок" tip="Единый стандарт меток для маркетинга: одинаковое написание для одной площадки, без случайных вариантов.">
+  <div class="stack stack--s">
+    <hb-col-table id="prov-utm" label="Метки рекламной ссылки" min-width="720px">
+      <hb-col key="p" label="Метка" primary width="150px"></hb-col>
+      <hb-col key="w" label="Смысл" width="minmax(220px, 1.4fr)"></hb-col>
+      <hb-col key="e" label="Пример" width="minmax(150px, 1fr)"></hb-col>
+      <hb-col key="u" label="В правилах" width="minmax(170px, 1fr)"></hb-col>
+      <hb-row key="utm_source"><hb-cell><span class="hbct__l1">utm_source</span></hb-cell><hb-cell><span class="hbct__l1">Рекламная площадка</span></hb-cell><hb-cell><span class="hbct__l1">facebook</span></hb-cell><hb-cell><hb-badge tone="ok">Правила площадок</hb-badge></hb-cell></hb-row>
+      <hb-row key="utm_medium"><hb-cell><span class="hbct__l1">utm_medium</span></hb-cell><hb-cell><span class="hbct__l1">Тип рекламного канала</span></hb-cell><hb-cell><span class="hbct__l1">paid_social</span></hb-cell><hb-cell><hb-badge tone="muted">Только в заявку</hb-badge></hb-cell></hb-row>
+      <hb-row key="utm_campaign"><hb-cell><span class="hbct__l1">utm_campaign</span></hb-cell><hb-cell><span class="hbct__l1">Рекламная кампания</span></hb-cell><hb-cell><span class="hbct__l1">blue_marina_leads</span></hb-cell><hb-cell><hb-badge tone="muted">Только в заявку</hb-badge></hb-cell></hb-row>
+      <hb-row key="utm_content"><hb-cell><span class="hbct__l1">utm_content</span></hb-cell><hb-cell><span class="hbct__l1">Объявление или креатив</span></hb-cell><hb-cell><span class="hbct__l1">video_01</span></hb-cell><hb-cell><hb-badge tone="muted">Только в заявку</hb-badge></hb-cell></hb-row>
+      <hb-row key="utm_term"><hb-cell><span class="hbct__l1">utm_term</span></hb-cell><hb-cell><span class="hbct__l1">Ключевое слово</span></hb-cell><hb-cell><span class="hbct__l1">dubai_property</span></hb-cell><hb-cell><hb-badge tone="muted">Только в заявку</hb-badge></hb-cell></hb-row>
+      <hb-row key="utm_provider"><hb-cell><span class="hbct__l1">utm_provider</span><span class="hbct__l2">свой Housebook</span></hb-cell><hb-cell><span class="hbct__l1">Кто вёл рекламу</span><span class="hbct__l2">настраивал или финансировал</span></hb-cell><hb-cell><span class="hbct__l1">merab</span></hb-cell><hb-cell><hb-badge tone="ok">Правила провайдеров</hb-badge></hb-cell></hb-row>
+    </hb-col-table>
+    <p class="note">Два вида utm_provider: имя провайдера или номер заказа mp-...<hb-info-tip text="Имя провайдера (например merab) определяет провайдера правилами этой вкладки. Метка вида mp-... это номер заказа медиапартнёра: она привязывает заявку к заказу сама, правило провайдера для неё не нужно."></hb-info-tip></p>
+  </div>
+</hb-panel>
+
+<hb-panel title="Журнал" tip="Изменения правил всех подразделов: до и после. По 20 записей.">
+  <div class="stack stack--s">
+    <hb-day-timeline label="Журнал изменений правил" data-events="page:sistema-srlog">
+      <hb-day label="11 декабря">
+        <hb-event type="update" tone="sys" icon="pencil" title="Менеджер интеграций Роман Исаев: Изменено «Провайдер Мераб» (Провайдеры)" time="16:42">
+          <p>Ad Provider: было «merab (не связан)», стало «Merab Media»</p>
+        </hb-event>
+        <hb-event type="status" tone="sys" icon="list-ordered" title="Админ Анна Петрова: Статус «Провайдер Кларус (старое)» (Провайдеры)" time="11:05">
+          <p>Статус: было Активно, стало Неактивно</p>
+        </hb-event>
+      </hb-day>
+      <hb-day label="10 декабря">
+        <hb-event type="create" tone="sys" icon="plus" title="Руководитель маркетинга Елена Орлова: Создано «Провайдер Орион» (Провайдеры)" time="18:20">
+          <p>Параметр: utm_provider</p><p>Условие: Содержит</p><p>Значение: orion</p><p>Ad Provider: Orion Partners</p>
+        </hb-event>
+        <hb-event type="reorder" tone="sys" icon="list-ordered" title="Админ Анна Петрова: Порядок (Провайдеры)" time="12:31"></hb-event>
+        <hb-event type="delete" tone="bad" icon="trash-2" title="Менеджер интеграций Роман Исаев: Удалено «Провайдер Тест» (Провайдеры)" time="10:02">
+          <p>Значение: test</p><p>Ad Provider: Test Media</p>
+        </hb-event>
+      </hb-day>
+    </hb-day-timeline>
+    <div>
+      <button type="button" class="btn btn--s" data-act="toast:Журнал показан целиком: записей больше нет">Показать ещё</button>
+    </div>
+  </div>
+</hb-panel>
+
+<hb-modal id="prov-new" title="Новое правило: провайдеры" size="m" data-act="need:#pn-name,#pn-value; srule:p7.name=#pn-name; srule:p7.param=#pn-param; srule:p7.cond=#pn-cond; srule:p7.value=#pn-value; srule:p7.prov=#pn-prov; srule:p7.on=#pn-on; srule:p7.note={#pn-param} {#pn-cond} «{#pn-value}» → {#pn-prov}; srule:p7.edited=0; srule:p7.exists=1; log:page:sistema-srlog|rule|plus|ai|Правило создано|{#pn-name} (Провайдеры); toast:Правило добавлено в конец списка: {#pn-name}">
+  <div class="stack stack--s">
+    <hb-text-field id="pn-name" label="Название" required placeholder="Провайдер Нова"></hb-text-field>
+    <div class="form__row">
+      <hb-select id="pn-param" label="Параметр">
+        <hb-option value="utm_provider" selected>utm_provider</hb-option><hb-option value="utm_source">utm_source</hb-option><hb-option value="utm_medium">utm_medium</hb-option><hb-option value="utm_campaign">utm_campaign</hb-option><hb-option value="utm_content">utm_content</hb-option><hb-option value="utm_term">utm_term</hb-option>
+      </hb-select>
+      <hb-select id="pn-cond" label="Условие">
+        <hb-option value="содержит" selected>Содержит</hb-option><hb-option value="равно">Равно</hb-option><hb-option value="начинается с">Начинается с</hb-option>
+      </hb-select>
+    </div>
+    <hb-text-field id="pn-value" label="Значение" required placeholder="nova" hint="Каждому провайдеру своё правило"></hb-text-field>
+    <hb-remote-select id="pn-prov" label="Ad Provider" required source="/api/admin/media-partners/partners" placeholder="Медиапартнёр" find="Поиск">
+      <hb-option value="Merab Media" meta="Meta, TikTok">Merab Media</hb-option><hb-option value="Nova Leads" meta="Meta">Nova Leads</hb-option><hb-option value="Atlas Digital" meta="Google">Atlas Digital</hb-option><hb-option value="Orion Partners" meta="Meta">Orion Partners</hb-option><hb-option value="Clarus Ads" meta="TikTok">Clarus Ads</hb-option>
+    </hb-remote-select>
+    <hb-notice icon="info" title="Нет в списке?">Сначала заведите медиапартнёра.<hb-info-tip text="Провайдер - это карточка медиапартнёра. Имя провайдера само попадёт в список Ad Provider в Bitrix, если его там ещё нет."></hb-info-tip></hb-notice>
+    <a class="btn btn--s btn--link" href="68-marketing-media.html" data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Завести партнёра</a>
+    <hb-select id="pn-on" label="Статус">
+      <hb-option value="1" selected>Активно</hb-option><hb-option value="0">Неактивно</hb-option>
+    </hb-select>
+  </div>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc" data-roles="admin rm mi">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="prov-edit" data-f-title="Правило: {$.name}" title="Правило: провайдеры" size="m" data-act="$.name=#pre-name; $.param=#pre-param; $.cond=#pre-cond; $.value=#pre-value; $.prov=#pre-prov; $.on=#pre-on; $.note={#pre-param} {#pre-cond} «{#pre-value}» → {#pre-prov}; $.edited=1; log:page:sistema-srlog|rule|pencil|in|Правило изменено|{$.name}: поля обновлены в окне правила; toast:Правило сохранено: {$.name}">
+  <div class="stack stack--s">
+    <hb-text-field id="pre-name" data-f="$.name" label="Название" required value="Провайдер Мераб"></hb-text-field>
+    <div class="form__row">
+      <hb-select id="pre-param" data-f="$.param" label="Параметр">
+        <hb-option value="utm_provider" selected>utm_provider</hb-option><hb-option value="utm_source">utm_source</hb-option><hb-option value="utm_medium">utm_medium</hb-option><hb-option value="utm_campaign">utm_campaign</hb-option><hb-option value="utm_content">utm_content</hb-option><hb-option value="utm_term">utm_term</hb-option>
+      </hb-select>
+      <hb-select id="pre-cond" data-f="$.cond" label="Условие">
+        <hb-option value="содержит" selected>Содержит</hb-option><hb-option value="равно">Равно</hb-option><hb-option value="начинается с">Начинается с</hb-option>
+      </hb-select>
+    </div>
+    <hb-text-field id="pre-value" data-f="$.value" label="Значение" required value="merab" hint="Каждому провайдеру своё правило"></hb-text-field>
+    <hb-remote-select id="pre-prov" data-f="$.prov" label="Ad Provider" required source="/api/admin/media-partners/partners" placeholder="Медиапартнёр" find="Поиск"><hb-option value="">Не связан</hb-option>
+      <hb-option value="Merab Media" meta="Meta, TikTok" selected>Merab Media</hb-option><hb-option value="Nova Leads" meta="Meta">Nova Leads</hb-option><hb-option value="Atlas Digital" meta="Google">Atlas Digital</hb-option><hb-option value="Orion Partners" meta="Meta">Orion Partners</hb-option><hb-option value="Clarus Ads" meta="TikTok">Clarus Ads</hb-option>
+    </hb-remote-select>
+    <hb-select id="pre-on" data-f="$.on" label="Статус">
+      <hb-option value="1" selected>Активно</hb-option><hb-option value="0">Неактивно</hb-option>
+    </hb-select>
+  </div>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc" data-roles="admin rm mi">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="prov-overlap" title="Новое правило: провайдеры" size="m" data-act="srule:p7.name=Провайдер Мераб 2; srule:p7.on=1; srule:p7.edited=0; srule:p7.exists=1; log:page:sistema-srlog|rule|plus|ai|Правило создано с перекрытием|Провайдер Мераб 2 (Провайдеры): сработает вышестоящее; toast:Правило сохранено так: сработает то, что выше в списке">
+  <div class="stack stack--s">
+    <hb-text-field label="Название" required value="Провайдер Мераб 2"></hb-text-field>
+    <div class="form__row">
+      <hb-select label="Параметр">
+        <hb-option value="utm_provider" selected>utm_provider</hb-option><hb-option value="utm_source">utm_source</hb-option>
+      </hb-select>
+      <hb-select label="Условие">
+        <hb-option value="contains" selected>Содержит</hb-option><hb-option value="equals">Равно</hb-option><hb-option value="starts_with">Начинается с</hb-option>
+      </hb-select>
+    </div>
+    <hb-text-field label="Значение" required value="mera"></hb-text-field>
+    <hb-remote-select label="Ad Provider" required source="/api/admin/media-partners/partners" placeholder="Медиапартнёр" find="Поиск" error="Выберите медиапартнёра из списка">
+      <hb-option value="m1" meta="Meta, TikTok">Merab Media</hb-option><hb-option value="m2" meta="Meta">Nova Leads</hb-option>
+    </hb-remote-select>
+    <hb-notice tone="warn" icon="triangle-alert" title="Правило перекрывается">Сработает то, что выше в списке.<hb-info-tip text="Значение «mera» подходит и под правило «Провайдер Мераб». Чтобы всё равно сохранить, нажмите «Сохранить так»."></hb-info-tip></hb-notice>
+  </div>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc" data-roles="admin rm mi">Сохранить так</button>
+</hb-modal>
+
+<hb-confirm id="prov-del" data-f-title="Удалить «{$.name}»?" title="Удалить правило?" tone="danger" confirm="Удалить" data-act="$.exists=0; log:page:sistema-srlog|rule|trash-2|bad|Правило удалено|{$.name}: снимок правила сохранён в журнале; toast:Правило удалено: {$.name}">«Провайдер Мераб» не вернуть.<hb-info-tip text="Снимок правила останется в журнале. Уже созданные заявки не меняются."></hb-info-tip></hb-confirm>
+
+<hb-modal id="prov-backfill" title="Провайдер в старых заявках" size="m">
+  <div class="stack stack--s">
+    <hb-notice icon="info" title="Одноразовое действие">Сначала посмотрите, что изменится.<hb-info-tip text="Для старых заявок без провайдера, у которых сохранена метка utm_provider, провайдер проставится по активным правилам этой вкладки. Заявки с уже заполненным провайдером не меняются. Просмотр ничего не пишет."></hb-info-tip></hb-notice>
+    <hb-date-range label="Период заявок" all-time preset="all"></hb-date-range>
+    <div>
+      <button type="button" class="btn btn--s" data-roles="admin rm mi" data-act="toast:Посмотрели: определится 171 заявка, без правила 17"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Посмотреть</button>
+    </div>
+    <hb-kv>
+      <hb-fact label="Без провайдера">412</hb-fact>
+      <hb-fact label="С меткой">188</hb-fact>
+      <hb-fact label="Определится">171<hb-info-tip text="Merab Media 120, Nova Leads 38, Atlas Digital 13."></hb-info-tip></hb-fact>
+      <hb-fact label="Без правила">17<hb-info-tip text="Нужны новые правила, например «Нова-2», «Альфа»."></hb-info-tip></hb-fact>
+    </hb-kv>
+  </div>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="toast:Проверьте число заявок и подтвердите заполнение" data-open="prov-backfill-confirm" data-roles="admin rm mi">Заполнить</button>
+</hb-modal>
+
+<hb-confirm id="prov-backfill-confirm" title="Заполнить провайдера в 171 заявке?" tone="danger" confirm="Заполнить" word="ЗАПОЛНИТЬ" data-act="scfg:bfill.done=1; log:page:sistema-srlog|rule|history|ai|Заполнены старые заявки|Провайдер проставлен в 171 заявке; toast:Провайдер заполнен в 171 заявке">Массовая запись в 171 заявку.<hb-info-tip text="Действие выполняется один раз. Прежние значения останутся в истории заявок."></hb-info-tip></hb-confirm>
+
+<div data-mock-only>
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-loading label="Загрузка правил" shape="list" rows="4"></hb-loading>
+  <hb-empty kind="genuine" icon="users" title="Правил пока нет" compact>Добавьте первое правило.</hb-empty>
+  <hb-empty kind="filtered" icon="users" title="Активных правил нет" compact>Все выключены и скрыты.<button slot="action" type="button" class="btn btn--s">Показать все</button></hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Правила не загрузились">Это сбой, а не пустой список. Попробуйте ещё раз.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <hb-notice tone="ok" icon="circle-check">Правило добавлено в конец списка.</hb-notice>
+  <hb-notice tone="ok" icon="circle-check">Правило сохранено.</hb-notice>
+  <hb-notice tone="ok" icon="circle-check">Правило удалено.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert">Правило уже изменили, повторите правку.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Не распознано">Основу источника ни одно правило не дало. Пустые поля остаются пустыми.</hb-notice>
+  <hb-notice tone="ok" icon="circle-check" title="Заполнена 171 заявка">В 17 заявках метка без правила.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Журнал не прочитался">Правила работают как прежде.</hb-notice>
+</div>
+
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Права, смотреть правила подраздела «Провайдеры» и переключатель «Скрыть неактивные»: data-page-roles admin rpo rm mi; у РПО и РМ «смотр.» на строках остальных подразделов (их страницы 81, 83, 84), здесь РМ правит; переключатель «Скрыть неактивные» без data-roles, открыт всем. Остальным ролям страница закрыта. Счётчики четырёх подразделов - полоса вверху.</li>
+<li>Права, «Журнал»: панель «Журнал» под правилами (до и после, лента по дням, кнопка «Показать ещё» на 20 записей), доступна всем ролям страницы, у РПО и РМ только чтение.</li>
+<li>Права, «Проверить»: панель «Проверка» (адрес с метками, кнопка, результат с названиями сработавших правил) и состояние «Не распознано»; кнопка data-roles admin rpo rm mi.</li>
+<li>Права, «Добавить» правило: кнопка в шапке панели и окно «Новое правило: провайдеры» (Название, Параметр, Условие, Значение, Ad Provider через выбор медиапартнёра, Статус); data-roles admin rm mi, data-view rpo (у РПО выключена).</li>
+<li>Права, «Изменить» правило: значок карандаша в строке и окно «Правило: провайдеры»; admin rm mi, у РПО выключен.</li>
+<li>Права, «Удалить» правило: значок корзины и подтверждение «Удалить правило?» с текстом про журнал и старые заявки; admin rm mi, у РПО выключен.</li>
+<li>Права, переключатель активности и перетаскивание порядка: переключатель в каждой строке (admin rm mi, у РПО выключен), порядок кнопками «Выше» и «Ниже» и ручкой. У РПО порядок только для просмотра: hb-sort-list readonly-roles="rpo", ручка и стрелки скрыты.</li>
+<li>Права, НОВОЕ F12: кнопка «Заполнить старые» (data-roles admin rm mi, РПО закрыто) открывает окно «Провайдер в старых заявках» с периодом, просмотром (кнопка «Посмотреть»), результатом и подтверждением с вводом слова ЗАПОЛНИТЬ; итог - в «Состояниях макета».</li>
+<li>BIT-145 T1: четыре подраздела - строки вкладок «Мессенджеры, Провайдеры, Площадки, Лендинги» и плитки счётчиков; доступ расширен с одного Админа на Админ, МИ, РМ, РПО по решению 10.</li>
+<li>BIT-145 T2: переключатель «Скрыть неактивные» (без правила Кларус при включении), состояние «Активных правил нет» с кнопкой «Показать все».</li>
+<li>BIT-145 T3: добавить, изменить, включить и отключить, удалить правило без правки кода: кнопки и переключатель в строке.</li>
+<li>BIT-145 T4: приоритет перетаскиванием, порядок проверки сверху вниз (подсказка у заголовка панели).</li>
+<li>BIT-145 T5: независимость метки и текста: плашка «Провайдер не определён» и результат проверки, где лендинг и провайдер определены разными правилами.</li>
+<li>BIT-145 T6: метки адреса и текст сообщения сохраняются в заявке как пришли, сказано в той же плашке.</li>
+<li>BIT-145 T7: резервный сценарий (правило не найдено, заявка создаётся, пустые поля остаются пустыми): плашка вверху и «Не распознано» в состояниях.</li>
+<li>BIT-145 T8: Telegram о нераспознанной заявке с кнопками «Открыть» и «Правила»: описан в верхней плашке (сам экран сообщения в Telegram не рисуется).</li>
+<li>BIT-145 T9: «Журнал» с «было и стало», по 20 записей и «Показать ещё».</li>
+<li>BIT-145 T10: панель «Проверить».</li>
+<li>BIT-145 B1: провайдер передаётся параметром utm_provider: параметр по умолчанию в окне, строка в таблице меток.</li>
+<li>BIT-145 B2-B7: Название, Параметр (шесть меток), Условие (Содержит, Равно, Начинается с), Значение, Ad Provider (выбор медиапартнёра с поиском), Статус: поля окна правила.</li>
+<li>BIT-145 B8: пример «Провайдер Мераб»: utm_provider содержит «merab» → Merab Media, первая строка списка.</li>
+<li>BIT-145 B9: каждому партнёру своё правило, любое число до 200 на подраздел: метка «6 из 200, неактивных 1» над списком, строки «Нова», «Атлас», «Орион».</li>
+<li>BIT-145 U1-U4: панель «Разметка ссылок»: стандарт меток, utm_source и utm_provider используются в правилах, остальные пишутся в заявку; пояснение про два вида значений utm_provider (имя провайдера и метка mp-).</li>
+<li>BIT-145 из ТЗ полей, раздел Adjust Sources: «справочник значений с добавлением нового»: Ad Provider выбирается из справочника медиапартнёров с поиском; нового провайдера заводят карточкой медиапартнёра (ссылка «Завести партнёра» в окне правила на страницу медиапартнёров), а имя само попадает в список Ad Provider в Bitrix; исход пополнения показан плашкой в строке (Добавлено, Уже есть, Нет поля с кнопкой «Повторить», Идёт).</li>
+<li>Старое правило со свободной строкой показано с пометкой «не связан» (Дельта); пересохранение с выбранным медиапартнёром снимает её.</li>
+<li>Перекрытие правил и «Сохранить так», ошибка поля Ad Provider: окно «Новое правило: провайдеры» с предупреждением; правило, уже изменённое другим администратором, и состояния загрузки, пустоты, ошибки: «Состояния макета».</li>
+<li>Решение 8 (автосообщение WhatsApp лендинга убрано) и решение 10 (права): решение 10 отражено ролями выше; поля автосообщения на этой вкладке нет.</li>
+<li>НУЖЕН КОМПОНЕНТ: список правил с вторым действием «Повторить» и плашкой исхода в строке (поставлены hb-badge и кнопка в слоте строки hb-sort-list).</li>
+<li>У провайдера нового значения нет (решение 26.10): hb-remote-select и ссылка на карточку медиапартнёра. В остальных подразделах справочник с добавлением - hb-select addable.</li>
+<li>Числа правил по подразделам одинаковы на страницах 81-84 и равны строкам списков: Мессенджеры 14 (12 активных), Провайдеры 6 (5), Площадки 7 (6), Лендинги 5 (4); те же числа на строке вкладок оболочки.</li>
+<li>Вид (проход 13.12.2026): плитки «Правил в подразделах» (кольцо активных, ссылки на подразделы) вместо полосы; плашка «Провайдер не определён» слита с вводной строкой в одну строку с «i»; переключатель «Скрыть неактивные» в шапке панели «Провайдеры»; в «Проверке» адрес слева, результат справа; плашка «Два вида utm_provider» стала строкой с «i».</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 8/8, пунктов BIT-145 24/24, самописного: 0, исправлено: ничего (расхождений не найдено; роли, data-roles/data-view/data-page-roles, классы кита, порядок скриптов, значки, консоль проверены, у РПО Добавить выключена, Заполнить в старых заявках скрыта, у МАР страница закрыта) ; нужны компоненты: hb-sort-list в режиме только просмотр (без ручки и стрелок) для РПО; список правил с кнопкой Повторить и плашкой исхода в строке; выбор с добавлением нового значения в справочник на месте ; не исправить: ничего -->
+</body></html>

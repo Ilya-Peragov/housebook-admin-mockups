@@ -1,0 +1,205 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маркетинг · Рассылки - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="marketing" data-tab="broadcasts" data-page-roles="admin rm">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note" data-roles="admin rm">Раздел не рассылает письма, а считает отклики по метке.<hb-info-tip text="Раздел ничего никому не рассылает: он считает отклики по метке utm_campaign в ссылках рассылок и хранит вписанное вручную число отправленных писем. Рассылают из внешнего сервиса."></hb-info-tip></p>
+
+
+
+<hb-kpi-grid cols="4" data-roles="admin rm">
+  <hb-kpi label="Кампании" value="6" data-cnt="bc.exists=1" note="разных меток" meaning="Сколько разных меток utm_campaign знает система: те, по которым пришли отклики, плюс отмеченные вручную." formula="число разных значений utm_campaign среди откликов и ручных записей" source="Лист ожидания, заявки на роль, лиды, партнёры, записи об отправке"></hb-kpi>
+  <hb-kpi label="Отклики" value="187" note="с меткой кампании" meaning="Сколько заявок, лидов и регистраций пришло с меткой кампании. Один человек считается один раз." formula="число записей с непустым utm_campaign по всем источникам" source="Лист ожидания, заявки на роль, лиды, партнёры"></hb-kpi>
+  <hb-kpi label="Отправлено" value="10 000" data-cnt-sum="bc.sent & bc.state=sent" note="писем, число из ручных записей" meaning="Сумма писем по тем кампаниям, где число отправки вписали вручную. Система сама этих чисел не знает." formula="сумма вписанных вручную чисел отправки" source="Ручные записи об отправке"></hb-kpi>
+  <hb-kpi label="Конверсия" value="1,8%" note="по 4 из 6 кампаний" data-note-f="по {cnt:bc.state=sent & bc.exists=1} из {cnt:bc.exists=1} кампаний" meaning="Какая доля отправленных писем обернулась откликом. Считается только по кампаниям с известным числом отправки." formula="отклики этих кампаний / отправлено по ним" source="Отклики и ручные записи об отправке"></hb-kpi>
+</hb-kpi-grid>
+<p class="note" data-roles="admin rm">Скрыто тестовых откликов: 9.<hb-info-tip text="Лист ожидания фильтром не затронут: правила распознавания тестовых заявок для него нет."></hb-info-tip></p>
+
+<hb-panel title="Кампании" tip="Источники откликов: лист ожидания, заявки на роль, клиентские лиды и регистрации партнёров; число отправленных вписывается вручную. Строка открывает отклики кампании." data-roles="admin rm">
+    <button slot="actions" type="button" class="btn btn--acc" data-open="bc-send" data-mock-only data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Отметить отправку</button>
+    <button slot="actions" type="button" class="btn btn--acc" data-open="bc-new" data-live-only data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Создать рассылку</button>
+  <button slot="actions" type="button" class="btn" data-roles="admin rm" data-act="toast:Выгрузка кампаний в CSV собрана"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить CSV</button>
+  <button slot="actions" type="button" class="btn" data-roles="admin rm" data-act="toast:Список кампаний обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <hb-col-table id="bc-list" label="Кампании рассылок" sortable search="Поиск по метке, источнику, каналу" min-width="1200px">
+    <hb-col key="campaign" label="Кампания" primary width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="src" label="Источник" width="minmax(130px, 1fr)"></hb-col>
+    <hb-col key="sent" label="Отправлено" width="120px" numeric></hb-col>
+    <hb-col key="resp" label="Откликов" width="132px" numeric></hb-col>
+    <hb-col key="conv" label="Конверсия" width="120px" numeric></hb-col>
+    <hb-col key="period" label="Период" width="150px"></hb-col>
+    <hb-col key="days" label="По дням" width="120px"></hb-col>
+    <hb-col key="note" label="Примечание" width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="act" label="Отправка" width="130px" nosort></hb-col>
+    <hb-row key="winter-sale" open="bc-resp" data-ent="bc:winter-sale">
+      <hb-cell sort="winter-sale"><span class="hbct__l1">winter-sale-2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">newsletter</span><span class="hbct__l2">email</span></hb-cell>
+      <hb-cell sort="4200"><span class="hbct__l1" data-f="$.sent" data-f-as="text">4 200</span><span class="hbct__l2">до 08.12.2026</span></hb-cell>
+      <hb-cell sort="96"><span>96<hb-info-tip text="52 лист ожидания, 31 лид, 13 партнёров"></hb-info-tip></span></hb-cell>
+      <hb-cell sort="2.3"><span class="hbct__l1">2,3%</span></hb-cell>
+      <hb-cell><span class="hbct__l1">08.12 - 12.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">5 дн., 96</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Unisender</span><span class="hbct__l2">подписчики</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
+    </hb-row>
+    <hb-row key="agents-nov" open="bc-resp" data-ent="bc:agents-nov">
+      <hb-cell sort="agents-nov"><span class="hbct__l1">agents-november</span></hb-cell>
+      <hb-cell><span class="hbct__l1">crm</span><span class="hbct__l2">email</span></hb-cell>
+      <hb-cell sort="3100"><span class="hbct__l1" data-f="$.sent" data-f-as="text">3 100</span><span class="hbct__l2">до 20.11.2026</span></hb-cell>
+      <hb-cell sort="51"><span>51<hb-info-tip text="44 лид, 7 лист ожидания"></hb-info-tip></span></hb-cell>
+      <hb-cell sort="1.6"><span class="hbct__l1">1,6%</span></hb-cell>
+      <hb-cell><span class="hbct__l1">20.11 - 04.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">9 дн., 51</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
+    </hb-row>
+    <hb-row key="dev-digest" open="bc-resp" data-ent="bc:dev-digest">
+      <hb-cell sort="dev-digest"><span class="hbct__l1">developers-digest</span></hb-cell>
+      <hb-cell><span class="hbct__l1">digest</span><span class="hbct__l2">email</span></hb-cell>
+      <hb-cell sort="2100"><span class="hbct__l1" data-f="$.sent" data-f-as="text">2 100</span><span class="hbct__l2">до 01.12.2026</span></hb-cell>
+      <hb-cell sort="28"><span>28<hb-info-tip text="20 заявки на роль, 8 партнёров"></hb-info-tip></span></hb-cell>
+      <hb-cell sort="1.3"><span class="hbct__l1">1,3%</span></hb-cell>
+      <hb-cell><span class="hbct__l1">01.12 - 11.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">7 дн., 28</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Только застройщики</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
+    </hb-row>
+    <hb-row key="webinar" open="bc-resp" data-ent="bc:webinar">
+      <hb-cell sort="webinar"><span class="hbct__l1">webinar-ai-dec</span></hb-cell>
+      <hb-cell><span class="hbct__l1">invite</span><span class="hbct__l2">telegram</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1" data-f="$.sent" data-f-as="text">-</span></hb-cell>
+      <hb-cell sort="12"><span>12<hb-info-tip text="12 лист ожидания"></hb-info-tip></span></hb-cell>
+      <hb-cell sort="-1"><span class="note">нет числа</span><hb-info-tip text="Нужно число отправки: без него конверсия не считается."></hb-info-tip></hb-cell>
+      <hb-cell><span class="hbct__l1">09.12 - 12.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">4 дн., 12</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" data-live-only data-f="$.state">Нет числа</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Вписать</button></hb-cell>
+    </hb-row>
+    <hb-row key="oldbase" data-ent="bc:oldbase">
+      <hb-cell sort="oldbase"><span class="hbct__l1">old-base-reactivation</span></hb-cell>
+      <hb-cell><span class="note">без источника</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1" data-f="$.sent" data-f-as="text">-</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">0</span><span class="hbct__l2">откликов нет</span></hb-cell>
+      <hb-cell sort="-1"><span class="note">нет числа</span><hb-info-tip text="Нужно число отправки: без него конверсия не считается."></hb-info-tip></hb-cell>
+      <hb-cell><span class="note">откликов не было</span></hb-cell>
+      <hb-cell><span class="note">нет откликов</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" data-live-only data-f="$.state">Нет числа</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Вписать</button></hb-cell>
+    </hb-row>
+    <hb-row key="promo-dec" open="bc-resp-empty" data-ent="bc:promo-dec" data-act="toast:Откликов по кампании пока нет">
+      <hb-cell sort="promo-dec"><span class="hbct__l1">promo-december</span></hb-cell>
+      <hb-cell><span class="hbct__l1">promo</span><span class="hbct__l2">email</span></hb-cell>
+      <hb-cell sort="600"><span class="hbct__l1" data-f="$.sent" data-f-as="text">600</span><span class="hbct__l2">до 10.12.2026</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">0</span><span class="hbct__l2">откликов нет</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">0%</span></hb-cell>
+      <hb-cell><span class="note">откликов не было</span></hb-cell>
+      <hb-cell><span class="note">нет откликов</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Ушла, ждём</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
+    </hb-row>
+    <hb-row key="new" open="bc-resp-empty" data-ent="bc:new" data-live-only data-act="toast:Откликов по новой кампании пока нет">
+      <hb-cell sort="new"><span class="hbct__l1" data-f="$.utm" data-f-as="text">new-campaign</span></hb-cell>
+      <hb-cell><span class="hbct__l1">newsletter</span><span class="hbct__l2">email</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1" data-f="$.sent" data-f-as="text">-</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">0</span><span class="hbct__l2">откликов нет</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">0%</span></hb-cell>
+      <hb-cell><span class="note">откликов не было</span></hb-cell>
+      <hb-cell><span class="note">нет откликов</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.note" data-f-as="text">-</span></hb-cell>
+      <hb-cell><hb-badge tone="warn" data-f="$.state">Запланирована</hb-badge><button type="button" class="btn btn--s" data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Новая кампания отмечена отправленной; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button></hb-cell>
+    </hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<hb-drawer id="bc-resp" title="Отклики: winter-sale-2026" data-f-title="Отклики: {$.utm}" width="820" data-roles="admin rm">
+  <hb-col-table id="bc-resp-list" label="Отклики кампании" sortable search="Поиск по имени и контакту" min-width="720px">
+    <hb-col key="when" label="Когда" width="140px"></hb-col>
+    <hb-col key="name" label="Имя" primary width="minmax(140px, 1fr)"></hb-col>
+    <hb-col key="contact" label="Контакт" width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="from" label="Откуда" width="140px"></hb-col>
+    <hb-col key="state" label="Состояние" width="130px"></hb-col>
+    <hb-row key="r1" data-ent="bcresp:r1">
+      <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026, 09:14</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Клиент А.</span></hb-cell>
+      <hb-cell><span class="hbct__l1">+971 50 000 00 01</span><span class="hbct__l2">a.morozov@example.com</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Лист ожидания</span></hb-cell>
+      <hb-cell><hb-badge tone="warn">Новая</hb-badge></hb-cell>
+    </hb-row>
+    <hb-row key="r2" data-ent="bcresp:r2">
+      <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026, 18:40</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Клиент Б.</span></hb-cell>
+      <hb-cell><span class="hbct__l1">+7 700 000 00 02</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Лид</span></hb-cell>
+      <hb-cell><hb-badge status="in-work"></hb-badge></hb-cell>
+    </hb-row>
+    <hb-row key="r3" data-ent="bcresp:r3">
+      <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026, 12:03</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Партнёр В.</span></hb-cell>
+      <hb-cell><span class="note">не оставил</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Партнёр</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">Одобрена</hb-badge></hb-cell>
+    </hb-row>
+  </hb-col-table>
+  <p class="note">Один человек на строку.<hb-info-tip text="Отклик, попавший и в заявку, и в её одобренную копию, показан один раз."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-roles="admin rm" data-act="toast:Отклики кампании выгружены в CSV"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить CSV</button>
+  <button slot="foot" type="button" class="btn" data-open="bc-resp-empty" data-act="toast:Открыты отклики следующей кампании">Следующая</button>
+</hb-drawer>
+
+<hb-drawer id="bc-resp-empty" title="Отклики: promo-december" data-f-title="Отклики: {$.utm}" width="820" data-roles="admin rm">
+  <hb-empty kind="genuine" icon="inbox" title="Откликов пока нет" compact>Отправку отметили вручную, откликов с меткой ещё не было.</hb-empty>
+</hb-drawer>
+
+<hb-drawer id="bc-send" title="Отметить отправку" width="520" data-roles="admin rm">
+  <div class="stack">
+    <p>Число писем знает только сервис рассылки.<hb-info-tip text="Поэтому число вписывается руками. Пока оно не вписано, клетка остаётся пустой, а конверсия по кампании не считается. Пустое поле «Отправлено» снимает отметку и возвращает кампанию в это состояние."></hb-info-tip></p>
+    <hb-text-field label="Метка utm_campaign" value="winter-sale-2026" hint="У существующей кампании не правится" required></hb-text-field>
+    <hb-number-field id="be-sent" label="Отправлено" value="4200" placeholder="например, 420" hint="Пусто снимает отметку"></hb-number-field>
+    <hb-date-pick label="Дата отправки" value="2026-12-08" past></hb-date-pick>
+    <hb-textarea id="be-note" label="Примечание" placeholder="какой список и каким сервисом" value="Список подписчиков, Unisender"></hb-textarea>
+    <hb-select id="be-state" label="Состояние рассылки" data-live-only><hb-option value="sent" selected>Отправлена</hb-option><hb-option value="planned">Запланирована</hb-option><hb-option value="cancelled">Отменена</hb-option></hb-select>
+  </div>
+  <button slot="foot" type="button" class="btn" data-open="bc-discard">Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="$.sent=#be-sent; $.state=#be-state; $.note=#be-note; log:$|bc|pencil|sys|Отправка отмечена|Число писем {#be-sent}, состояние обновлено; toast:Отправка записана">Сохранить</button>
+</hb-drawer>
+<hb-drawer id="bc-new" data-live-only title="Новая рассылка" width="520" data-roles="admin rm">
+  <div class="stack">
+    <p>Число писем знает только сервис рассылки.<hb-info-tip text="Поэтому число вписывается руками. Пока оно не вписано, клетка остаётся пустой, а конверсия по кампании не считается. Пустое поле «Отправлено» снимает отметку и возвращает кампанию в это состояние."></hb-info-tip></p>
+    <hb-text-field id="bn-utm" label="Метка utm_campaign" placeholder="например, spring-2027" hint="Латиница и дефис" required></hb-text-field>
+    <hb-number-field id="bn-sent" label="Тираж" placeholder="например, 420" hint="Число писем по плану или факту"></hb-number-field>
+    <hb-date-pick id="bn-date" label="Дата отправки"></hb-date-pick>
+    <hb-textarea id="bn-note" label="Примечание" placeholder="какой список и каким сервисом"></hb-textarea>
+    <hb-select id="bn-state" label="Состояние рассылки"><hb-option value="planned" selected>Запланирована</hb-option><hb-option value="sent">Отправлена</hb-option></hb-select>
+  </div>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#bn-utm; bc:new.exists=1; bc:new.utm=#bn-utm; bc:new.sent=#bn-sent; bc:new.note=#bn-note; bc:new.state=#bn-state; log:bc:new|bc|plus|sys|Рассылка создана|Метка {#bn-utm}, тираж {#bn-sent}; toast:Рассылка создана">Создать</button>
+</hb-drawer>
+
+<hb-confirm id="bc-discard" title="Закрыть без сохранения?" tone="discard" confirm="Не сохранять" data-act="toast:Изменения не сохранены">В форме есть несохранённые изменения.</hb-confirm>
+
+<h2 data-mock-only>Состояния макета</h2>
+<hb-loading shape="table" rows="4" data-mock-only></hb-loading>
+<hb-empty kind="genuine" icon="mail" title="Кампаний пока нет" compact data-mock-only>Кампания появится после первого отклика с её меткой.<hb-info-tip text="Кампания появляется здесь, когда по ссылке с её меткой пришёл хотя бы один отклик (заявка, обращение клиента или регистрация) или когда её отметили кнопкой «Отметить отправку». Рассылка была, а строки нет? Проверьте ссылку в письме: в адресе должна быть метка кампании (параметр utm_campaign), и вести ссылка должна прямо на страницу с формой. Метка живёт только в адресе и теряется при переходе на другую страницу сайта."></hb-info-tip></hb-empty>
+<hb-empty kind="filtered" icon="search" title="Ничего не найдено" compact data-mock-only>Измените запрос.</hb-empty>
+<hb-empty kind="error" icon="alert-triangle" title="Кампании не загрузились" compact data-mock-only>Это сбой чтения. Нажмите «Обновить».</hb-empty>
+<hb-kpi-grid cols="4" data-mock-only><hb-kpi label="Конверсия" value="не известно" note="нет чисел отправки"></hb-kpi></hb-kpi-grid>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть плитки, таблицу кампаний, список откликов (имя, контакт): четыре плитки, таблица «Кампании», шторка «Отклики кампании» с именем и контактом (Админ, РМ).</li>
+<li>«Отметить отправку» / «Вписать»: кнопка вверху, кнопки «Вписать» и «Изменить» в строках, шторка с числом, датой, примечанием; пустое число снимает запись (текст в шторке); выход с несохранённым спрашивает подтверждение.</li>
+<li>«Выгрузить CSV» кампаний (кнопка вверху) и откликов (кнопка в подвале шторки откликов), собирается в браузере.</li>
+<li>Сохранено с текущего экрана: сноска «Скрыто тестовых откликов», вводная строка «Раздел не рассылает письма», «Нужно число отправки», «не известно» у конверсии, мини-ряд «По дням», поиск, сортировка, «Обновить».</li>
+<li>Состояния: загрузка, пусто (с объяснением, когда появляется кампания), ничего не найдено, ошибка чтения, кампания без откликов, плитка без данных.</li>
+<li>Вид (проход 13.12.2026): вводная плашка стала строкой с «i»; четыре числа стали плитками; три кнопки вверху переехали в панель «Кампании» (slot actions, роли те же); плитка «Конверсия» без данных в состояниях осталась плиткой.</li>
+<li>Скрытый риск из плана (запись и выгрузка только по праву на раздел): страница открыта лишь Админу и РМ, у остальных ролей раздела нет, кнопки не прячутся внутри.</li>
+<li>НУЖЕН КОМПОНЕНТ: мини-линия динамики внутри ячейки таблицы (сейчас текстом «5 дн., 96»).</li>
+<li>В шторке откликов соседние кампании перелистываются кнопкой «Следующая» (как на текущем экране).</li>
+<li>BIT-145: отдельных пунктов нет.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: итог «Отправлено» 10 000 и конверсия 1,8% сведены с таблицей (раньше 9 400 и 1,6% не сходились: 175 откликов по 4 кампаниям), у promo-december число отправки 600 вместо 0 (при 0 конверсия не считается), добавлено перелистывание соседних кампаний в шторке откликов ; нужны компоненты: мини-линия динамики внутри ячейки таблицы (.stat__spark, сейчас текстом) ; не исправить: нет -->
+</body></html>

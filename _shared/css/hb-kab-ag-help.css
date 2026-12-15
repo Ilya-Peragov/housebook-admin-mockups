@@ -1,0 +1,29 @@
+/* Экран агента: help. Файл создан заранее волной 0 (подключён в HbKabRoot): пакет экрана пишет сюда только свои стили, на токенах --hb-*. */
+
+/* Строки «Связаться с нами» и «Гиды»: пояснение длиннее одной строки, поэтому оно переносится по словам, а не обрезается многоточием (по умолчанию .lrow__b держит одну строку). */
+:where(.hb) .hpx-rows .lrow__b > b,
+:where(.hb) .hpx-rows .lrow__b > span { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: break-word; }
+
+/* Чипы тем: названия длинные («Как работает Housebook»), на телефоне чип переносит слова на вторую строку и не шире ряда, а не вылезает за край. */
+:where(.hb) [data-guide$="help.panel.faq"] .chips .pill { max-width: 100%; height: auto; padding-block: 8px; white-space: normal; text-align: start; overflow-wrap: break-word; }
+
+/* Помощь (/partner/help и /broker/help, одна страница), правка владельца 18.11.2026: под вопросами блоки без пустого поля.
+   От 900 блоки идут в порядке DOM (связаться, что улучшить, гиды, обращения) двумя балансными колонками (column-count: 2, блок не рвётся): колонки сами выравниваются по высоте и при 22 обращениях, и при пустом списке.
+   На телефоне колонки раскрываются (display: contents) и блоки идут в порядке: связаться, обращения, что улучшить, гиды. */
+:where(.hb) .hpx-cols { display: grid; gap: var(--hb-ag-gap, 16px); align-items: start; }
+:where(.hb) .hpx-col { display: contents; }
+:where(.hb) .hpx-col > [data-guide$="help.panel.contacts"] { order: 1; }
+:where(.hb) .hpx-col > [data-guide$="help.panel.tickets"] { order: 2; }
+:where(.hb) .hpx-col > [data-guide$="help.panel.ideas"] { order: 3; }
+:where(.hb) .hpx-col > [data-guide$="help.panel.guides"] { order: 4; }
+@media (min-width: 900px) {
+  :where(.hb) .hpx-cols { display: block; column-count: 2; column-gap: 24px; }
+  :where(.hb) .hpx-col > [data-guide] { break-inside: avoid; margin-bottom: var(--hb-ag-gap, 16px); }
+}
+
+/* Обращение (карточка по клику на FB-xxx) в кабинете агента: всё по общему краю колонки и в ритме страницы. «К списку обращений» без левого поля кнопки (текст на краю колонки),
+   «Переписка» отделена от карточки шагом страницы (стопка вокруг карточки), лента без своих полей и подложки, пустое «Пока только Ваше первое сообщение» на краю, а не с отступом 16. */
+:where(.hb) :is(.kab--agent, .hpx-cols) .fb-back { padding-inline-start: 0; margin-inline-start: 0; }
+:where(.hb) :is(.kab--agent, .hpx-cols) .fb-more { padding-inline-start: 0; }
+:where(.hb) :is(.kab--agent, .hpx-cols) section[aria-labelledby="fb-feed-h"] { gap: 8px; }
+:where(.hb) :is(.kab--agent, .hpx-cols) section[aria-labelledby="fb-feed-h"] .chat__log { align-content: start; padding: 0; background: none; overflow: visible; }

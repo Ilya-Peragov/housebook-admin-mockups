@@ -1,0 +1,19 @@
+/*
+ * Leaflet на токенах кита (прогон V9, C1/C2): leaflet.css красит подложку контейнера #ddd, границы
+ * кнопок зума #ccc и #777, фон кнопок #fff, подпись OSM белым с голубой ссылкой, поэтому в «Сумерках»
+ * карта оставалась светлым прямоугольником с чужими цветами. Файл подключают модули карт рядом с
+ * leaflet.css; веса селекторов выше, чем у Leaflet (`.leaflet-touch .leaflet-bar a:last-child`),
+ * порядок подключения не важен. Подложка в «Сумерках» - тот же растр или вектор Positron, перекрашенный
+ * фильтром: ни второго стиля, ни перезагрузки тайлов при переключении темы.
+ */
+.hb .leaflet-container { background: var(--hb-sunken); }
+.hb .leaflet-container .leaflet-bar { border: 1px solid var(--hb-line); }
+.hb .leaflet-container .leaflet-bar a { background-color: var(--hb-paper); color: var(--hb-ink); border-bottom-color: var(--hb-line); }
+.hb .leaflet-container .leaflet-bar a:last-child { border-top-color: var(--hb-line); }
+@media (hover: hover) { .hb .leaflet-container .leaflet-bar a:is(:hover, :focus) { background-color: var(--hb-sunken); } }
+.hb .leaflet-container .leaflet-bar a.leaflet-disabled { background-color: var(--hb-sunken); color: var(--hb-ink-3); }
+.hb .leaflet-container .leaflet-control-attribution { background: color-mix(in srgb, var(--hb-paper) 80%, transparent); color: var(--hb-ink-3); }
+.hb .leaflet-container .leaflet-control-attribution a { color: var(--hb-accent-text); }
+.hb .leaflet-container :is(.leaflet-popup-content-wrapper, .leaflet-popup-tip) { background: var(--hb-paper); color: var(--hb-ink); }
+.hb .leaflet-container a.leaflet-popup-close-button { color: var(--hb-ink-3); }
+html.dusk .hb .leaflet-tile-pane, :root[data-theme="dark"] .hb .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.95) contrast(.9); }

@@ -1,0 +1,157 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Агенты · Подборки Housebook - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="agenty" data-tab="curated" data-page-roles="admin rpo mpo">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Готовые подборки «топ-5 проектов по стране» для агентов. <hb-info-tip text="По каждой стране система собирает черновик, отдел правит состав, порядок и тексты и публикует. Агент видит только опубликованное; пересборка черновика опубликованное не трогает."></hb-info-tip></p>
+
+<hb-panel title="Подборка по стране" tip="Опубликовано 08.12.2026, проектов: 5. Черновик собран 10.12.2026. Пересборка черновика опубликованное не трогает.">
+  <button slot="actions" type="button" class="btn" data-open="cc-rebuild" data-roles="admin rpo mpo" data-show-if="cfg:curated.country=ОАЭ"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Пересобрать</button>
+  <button slot="actions" type="button" class="btn" data-roles="admin rpo mpo" data-show-if="cfg:curated.country=ОАЭ" data-act="log:cc:ae|cc|save|in|Подборка сохранена|Правки записаны в черновик; toast:Сохранено: правки в черновике"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button>
+  <button slot="actions" type="button" class="btn btn--danger" data-open="cc-unpublish" data-roles="admin rpo mpo" data-show-if="cfg:curated.country=ОАЭ">Снять</button>
+  <button slot="actions" type="button" class="btn btn--acc" data-roles="admin rpo mpo" data-show-if="cfg:curated.country=ОАЭ" data-act="cc:ae.state=pub; log:cc:ae|cc|check|in|Подборка опубликована|Агенты видят подборку страны ОАЭ; toast:Подборка по ОАЭ опубликована"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Опубликовать</button>
+  <div class="stack">
+    <hb-chips label="Страна">
+      <hb-option selected data-act="cfg:curated.country=ОАЭ; toast:Выбрана страна: ОАЭ">ОАЭ ✓</hb-option><hb-option data-act="cfg:curated.country=Таиланд; toast:Выбрана страна: Таиланд">Таиланд</hb-option><hb-option data-act="cfg:curated.country=Испания; toast:Выбрана страна: Испания">Испания ✓</hb-option><hb-option data-act="cfg:curated.country=Турция; toast:Выбрана страна: Турция">Турция</hb-option><hb-option data-act="cfg:curated.country=Кипр; toast:Выбрана страна: Кипр">Кипр</hb-option>
+    </hb-chips>
+    <hb-kpi-grid cols="4">
+      <hb-kpi label="Опубликовано" value="08.12" note="проектов: 5" tip="Агент видит только опубликованное. Опубликовано 08.12.2026, проектов: 5."></hb-kpi>
+      <hb-kpi label="Черновик" value="10.12" note="собран заново" tip="Черновик собран 10.12.2026."></hb-kpi>
+      <hb-kpi label="В черновике" value="5" note="проектов" ring="100" data-cnt="ccp.listed=1"></hb-kpi>
+      <hb-kpi label="Без текста" value="1" tone="warn" note="пустое «Почему»" tip="У проекта 4, Palm Jumeirah · Azure Villas, не заполнено «Почему подходит»."></hb-kpi>
+    </hb-kpi-grid>
+    <hb-notice tone="ok" icon="check" data-mock-only>Сохранено.</hb-notice>
+    <hb-notice tone="info" icon="globe" data-live-only data-ent="cfg:curated" data-show-if="$.country!=ОАЭ">Выбрана страна: <span data-f="$.country" data-f-as="text">ОАЭ</span>. Подборка для неё ещё не собрана: состав ниже появится после сборки черновика.</hb-notice>
+    <hb-notice tone="ok" icon="check" data-live-only data-ent="cc:ae" data-show-if="$.state=pub; cfg:curated.country=ОАЭ">Сейчас подборка опубликована: агенты её видят.</hb-notice>
+    <hb-notice tone="warn" icon="eye-off" data-live-only data-ent="cc:ae" data-show-if="$.state=draft; cfg:curated.country=ОАЭ">Подборка снята с публикации или пересобрана: агенты видят только прежнюю опубликованную версию, если она была.</hb-notice>
+  </div>
+</hb-panel>
+
+<div class="ov-grid">
+<div class="stack">
+  <hb-text-field label="Название" hint="Видит клиент" value="Топ-5 проектов в ОАЭ для вашей семьи" data-roles="admin rpo mpo" data-show-if="cfg:curated.country=ОАЭ"></hb-text-field>
+
+  <hb-panel data-ent="ccp:p1" data-show-if="$.listed=1; cfg:curated.country=ОАЭ" title="1. Dubai Hills Estate · Park Ridge" tip="Почему в черновике: цена обновлена 12 дн. назад; условия комиссии есть; в клиентских подборках 14 раз, «нравится» 31; сдача 4 кв. 2027.">
+    <div slot="actions" class="row--gap">
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Выше" data-act="log:cc:ae|cc|arrow-up|in|Проект поднят|Порядок в черновике изменён; toast:Проект поднят выше" disabled data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Ниже" data-act="log:cc:ae|cc|arrow-down|in|Проект опущен|Порядок в черновике изменён; toast:Проект опущен ниже" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Убрать" data-act="$.listed=0; log:cc:ae|cc|x|bad|Проект убран из подборки|Проектов в черновике стало меньше; toast:Проект убран из подборки" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="stack">
+      <hb-textarea label="Почему подходит" hint="Видит клиент" rows="2" data-roles="admin rpo mpo">Район с парком и школами, высокий спрос у семей, комиссия подтверждена.</hb-textarea>
+    </div>
+  </hb-panel>
+  <hb-panel data-ent="ccp:p2" data-show-if="$.listed=1; cfg:curated.country=ОАЭ" title="2. Creek Harbour · Creek Edge" tip="Почему в черновике: цена обновлена 5 дн. назад; условия комиссии есть; в клиентских подборках 11 раз, «нравится» 24; сдача 2 кв. 2028.">
+    <div slot="actions" class="row--gap">
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Выше" data-act="log:cc:ae|cc|arrow-up|in|Проект поднят|Порядок в черновике изменён; toast:Проект поднят выше" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Ниже" data-act="log:cc:ae|cc|arrow-down|in|Проект опущен|Порядок в черновике изменён; toast:Проект опущен ниже" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Убрать" data-act="$.listed=0; log:cc:ae|cc|x|bad|Проект убран из подборки|Проектов в черновике стало меньше; toast:Проект убран из подборки" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="stack">
+      <hb-textarea label="Почему подходит" hint="Видит клиент" rows="2" data-roles="admin rpo mpo">Вид на воду и метро рядом, понятный график платежей.</hb-textarea>
+    </div>
+  </hb-panel>
+  <hb-panel data-ent="ccp:p3" data-show-if="$.listed=1; cfg:curated.country=ОАЭ" title="3. Business Bay · Sky Residence" tip="Почему в черновике: цена обновлена давно или неизвестно когда; условия комиссии есть; в клиентских подборках 9 раз, «нравится» 17; дом готов.">
+    <div slot="actions" class="row--gap">
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Выше" data-act="log:cc:ae|cc|arrow-up|in|Проект поднят|Порядок в черновике изменён; toast:Проект поднят выше" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Ниже" data-act="log:cc:ae|cc|arrow-down|in|Проект опущен|Порядок в черновике изменён; toast:Проект опущен ниже" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Убрать" data-act="$.listed=0; log:cc:ae|cc|x|bad|Проект убран из подборки|Проектов в черновике стало меньше; toast:Проект убран из подборки" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="stack">
+      <hb-textarea label="Почему подходит" hint="Видит клиент" rows="2" data-roles="admin rpo mpo">Готовый дом: можно сдавать сразу после покупки.</hb-textarea>
+    </div>
+  </hb-panel>
+  <hb-panel data-ent="ccp:p4" data-show-if="$.listed=1; cfg:curated.country=ОАЭ" title="4. Palm Jumeirah · Azure Villas" tip="Почему в черновике: цена обновлена 21 дн. назад; условия комиссии есть; в клиентских подборках 7 раз, «нравится» 22; сдача 1 кв. 2029.">
+    <div slot="actions" class="row--gap">
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Выше" data-act="log:cc:ae|cc|arrow-up|in|Проект поднят|Порядок в черновике изменён; toast:Проект поднят выше" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Ниже" data-act="log:cc:ae|cc|arrow-down|in|Проект опущен|Порядок в черновике изменён; toast:Проект опущен ниже" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Убрать" data-act="$.listed=0; log:cc:ae|cc|x|bad|Проект убран из подборки|Проектов в черновике стало меньше; toast:Проект убран из подборки" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="stack">
+      <hb-textarea label="Почему подходит" hint="Видит клиент" rows="2" data-roles="admin rpo mpo"></hb-textarea>
+    </div>
+  </hb-panel>
+  <hb-panel data-ent="ccp:p5" data-show-if="$.listed=1; cfg:curated.country=ОАЭ" title="5. Dubai South · Green Quarter" tip="Почему в черновике: цена обновлена 3 дн. назад; условия комиссии есть; в клиентских подборках 5 раз, «нравится» 9; сдача 3 кв. 2027.">
+    <div slot="actions" class="row--gap">
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Выше" data-act="log:cc:ae|cc|arrow-up|in|Проект поднят|Порядок в черновике изменён; toast:Проект поднят выше" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Ниже" data-act="log:cc:ae|cc|arrow-down|in|Проект опущен|Порядок в черновике изменён; toast:Проект опущен ниже" disabled data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+      <button type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Убрать" data-act="$.listed=0; log:cc:ae|cc|x|bad|Проект убран из подборки|Проектов в черновике стало меньше; toast:Проект убран из подборки" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="stack">
+      <hb-textarea label="Почему подходит" hint="Видит клиент" rows="2" data-roles="admin rpo mpo">Невысокий порог входа и рассрочка от застройщика.</hb-textarea>
+    </div>
+  </hb-panel>
+
+  <div class="row--gap" data-show-if="cfg:curated.country=ОАЭ">
+    <hb-select id="cc-add" label="Проект страны" placeholder="Выберите проект" data-roles="admin rpo mpo">
+      <hb-option>Dubai Marina · Harbour Gate</hb-option>
+      <hb-option>JVC · Nova Park</hb-option>
+      <hb-option meta="нет условий комиссии">Al Furjan · Garden Row</hb-option>
+    </hb-select>
+    <button type="button" class="btn" data-roles="admin rpo mpo" data-act="need:#cc-add; log:cc:ae|cc|plus|in|Проект добавлен|{#cc-add}; toast:Проект добавлен в черновик: {#cc-add}"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+  </div>
+</div>
+
+<div class="stack">
+  <hb-panel title="Журнал подборки" data-live-only><hb-day-timeline label="Журнал подборки по стране" data-events="cc:ae"></hb-day-timeline></hb-panel>
+  <hb-panel title="Спрос" tip="Сколько раз проект попал в клиентские подборки и сколько раз клиенты отметили «нравится». Из пояснений «Почему в черновике» у проектов.">
+    <hb-bar-list label="Спрос на проекты" name="В подборках" name2="Нравится">
+      <hb-option value="14" value2="31">Dubai Hills Estate</hb-option>
+      <hb-option value="11" value2="24">Creek Harbour</hb-option>
+      <hb-option value="9" value2="17">Business Bay</hb-option>
+      <hb-option value="7" value2="22">Palm Jumeirah</hb-option>
+      <hb-option value="5" value2="9">Dubai South</hb-option>
+    </hb-bar-list>
+  </hb-panel>
+  <hb-panel title="Свежесть цен" tip="Сколько дней назад обновлена цена. У проекта 3, Business Bay, дата неизвестна: в рейтинг не входит.">
+    <hb-bar-list label="Возраст цены, дней" name="Дней">
+      <hb-option value="21" tone="warn">Palm Jumeirah</hb-option>
+      <hb-option value="12">Dubai Hills Estate</hb-option>
+      <hb-option value="5">Creek Harbour</hb-option>
+      <hb-option value="3">Dubai South</hb-option>
+    </hb-bar-list>
+  </hb-panel>
+</div>
+</div>
+
+<hb-confirm id="cc-rebuild" data-act="cc:ae.state=draft; cc:ae.rebuilt=Сегодня; log:cc:ae|cc|refresh|in|Черновик пересобран|Опубликованное не тронуто; toast:Черновик пересобран, опубликованное не тронуто" title="Собрать черновик заново?" confirm="Собрать">Система соберёт новую выборку проектов по ОАЭ. Опубликованная подборка у агентов не изменится.</hb-confirm>
+<hb-confirm id="cc-unpublish" data-act="cc:ae.state=draft; log:cc:ae|cc|eye-off|bad|Подборка снята с публикации|Агенты её больше не видят; toast:Подборка снята с публикации" title="Снять подборку с публикации?" tone="danger" confirm="Снять">Подборка «Топ-5 проектов в ОАЭ» исчезнет из раздела «Мои подборки» у агентов. Черновик останется.</hb-confirm>
+
+<div data-mock-only>
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-loading shape="cards" rows="3"></hb-loading>
+  <p class="note">Страна не опубликована, черновика ещё нет:</p>
+  <p class="note">Не опубликовано: агенты подборку не видят.</p>
+  <hb-empty kind="genuine" icon="list" title="В черновике пока нет проектов">Нажмите «Пересобрать».</hb-empty>
+  <hb-empty kind="genuine" icon="folder-heart" title="Стран для подборок пока нет">Появятся вместе со странами каталога, где есть проекты.</hb-empty>
+  <hb-notice tone="warn" icon="triangle-alert" title="Черновик пуст">Соберите или добавьте проекты и сохраните.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Проектов нет в каталоге">Уберите их, сохраните и опубликуйте снова.</hb-notice>
+  <hb-notice tone="ok" icon="check" title="Опубликовано">Агенты видят подборку в «Моих подборках».</hb-notice>
+  <hb-notice tone="ok" icon="check">Снято с публикации.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert">Не получилось. Попробуйте ещё раз.</hb-notice>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить подборки">Обновите страницу.<button slot="action" type="button" class="btn">Повторить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа">Вкладка «Подборки Housebook» закрыта для вашей роли.</hb-empty>
+</div>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка прав «Смотреть подборку по стране»: admin, rpo, mpo в data-page-roles; остальным закрыто. Страны - чипы (у опубликованных значок ✓), выбрана ОАЭ; состояние «Опубликовано ... проектов: N», «Черновик собран ...», название, список проектов с справкой.</li>
+<li>Строка прав «Собрать черновик заново», «Сохранить черновик» (порядок, название, пояснения): кнопки в шапке панели «Подборка по стране» («Пересобрать», «Сохранить»), поле названия, поля «Почему подходит», кнопки «Выше», «Ниже», «Убрать», выбор «Проект страны» с кнопкой «Добавить» и пометкой «нет условий комиссии»; всё с data-roles admin rpo mpo. Перед пересборкой добавлено подтверждение (в коде его нет; ручные правки при пересборке не проверялись).</li>
+<li>Строка прав «Опубликовать сохранённый черновик»: главная кнопка «Опубликовать»; ошибка пустого черновика и итог публикации в блоке состояний.</li>
+<li>Строка прав «Снять с публикации»: красная кнопка «Снять», видна только у опубликованной страны; открывает подтверждение.</li>
+<li>Состояния как сейчас: загрузка, «Стран для подборок пока нет», «В черновике пока нет проектов», ошибки сохранения и каталога, ошибка загрузки с «Повторить», нет доступа.</li>
+<li>Расхождение справочника снято: подборки Housebook открыты РПО и МПО, как таблица прав.</li>
+<li>Пунктов BIT-145 нет.</li>
+<li>Вид (проход 13.12.2026): сверху панель «Подборка по стране» (чипы стран, плитки состояния, кнопки «Пересобрать», «Сохранить», «Снять» и главная «Опубликовать» в её шапке, плашка «Сохранено»); ниже форма слева (название, пять проектов с «Почему подходит», выбор проекта) и справа справка «Спрос» и «Свежесть цен» из данных пояснений проектов. Роли, подтверждения и поля прежние.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось ; нужны компоненты: нет ; не исправить: нет -->
+</body></html>

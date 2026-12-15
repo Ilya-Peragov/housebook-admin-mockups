@@ -1,0 +1,262 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Локальные партнёры · Правила страны - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="partnery" data-tab="rules" data-page-roles="admin rpo">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <button type="button" class="btn btn--s" data-roles="admin rpo" data-act="toast:Правила обновлены: версия не менялась"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+</div>
+<p class="note">Правка поля сразу меняет правила страны. <hb-info-tip text="Номер версии растёт, прежняя версия уходит в архив, изменение записывается в журнал внизу карточки. Деньги здесь только показываются."></hb-info-tip></p>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Страны открыты" value="4 из 6" note="Кипр, Черногория ждут" ring="67" tip="Запущены ОАЭ, Таиланд, Испания и Турция." data-roles="admin rpo"></hb-kpi>
+  <hb-kpi label="Версия правил" value="14" note="Таиланд, от 05.12.2026" data-cnt="rules.version=15"></hb-kpi>
+  <hb-kpi label="Не решено" value="2" tone="warn" note="значения Таиланда без решения" data-cnt="rl.decided=0"></hb-kpi>
+  <hb-kpi label="Правок" value="2" note="в журнале Таиланда" data-cnt="rl.done=1"></hb-kpi>
+</hb-kpi-grid>
+
+<div class="split">
+  <hb-panel title="Страны" tip="Под каждой страной номер версии пакета правил и дата последнего изменения">
+    <hb-radio-group label="Страна" tips data-roles="admin rpo">
+      <hb-option selected note="версия 14 · 05.12">Таиланд</hb-option>
+      <hb-option note="версия 9 · 28.11">ОАЭ</hb-option>
+      <hb-option note="версия 6 · 20.11">Испания</hb-option>
+      <hb-option note="версия 3 · 14.10">Турция</hb-option>
+      <hb-option note="версия 1">Кипр</hb-option>
+      <hb-option note="версия 1">Черногория</hb-option>
+    </hb-radio-group>
+  </hb-panel>
+
+  <div class="stack">
+    <hb-sec-head title="Таиланд"></hb-sec-head>
+    <p class="note" data-f="rules:th.verText" data-f-as="text">Версия 14 от 05.12.2026 11:20.</p>
+
+    <hb-panel title="Работа с заявками" tip="Сроки ответа в минутах: принять, ответить клиенту, напомнить, передать другому.">
+      <hb-col-table id="rules-work" label="Работа с заявками" min-width="760px">
+        <hb-col key="rule" label="Правило" primary width="minmax(220px, 1fr)"></hb-col>
+        <hb-col key="value" label="Значение" nosort width="minmax(320px, 2fr)"></hb-col>
+        <hb-col key="edit" label="Правка" nosort width="140px" data-roles="admin rpo"></hb-col>
+        <hb-row key="hours" data-ent="rl:hours">
+          <hb-cell><span class="hbct__l1">Рабочие часы</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.value" data-f-as="text">10:00-19:00</span><span class="hbct__l2" data-f="$.value2" data-f-as="text">Asia/Bangkok, UTC+07:00</span></hb-cell>
+          <hb-cell><button type="button" class="btn btn--s" data-open="rule-hours" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+        </hb-row>
+        <hb-row key="lang" data-ent="rl:lang">
+          <hb-cell><span class="hbct__l1">Языки</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.value" data-f-as="text">русский, английский, тайский</span></hb-cell>
+          <hb-cell><button type="button" class="btn btn--s" data-open="rule-text" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+        </hb-row>
+        <hb-row key="sla" data-ent="rl:sla">
+          <hb-cell><span class="hbct__l1">Сроки ответа</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.value" data-f-as="text">Запрос: 15 / 30 / 20 / 60</span><span class="hbct__l2" data-f="$.value2" data-f-as="text">Подбор страны: 30 / 60 / 45 / 120</span></hb-cell>
+          <hb-cell><button type="button" class="btn btn--s" data-open="rule-sla" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+        </hb-row>
+        <hb-row key="cover" data-ent="rl:cover">
+          <hb-cell><span class="hbct__l1">Покрытие и очередь</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.value" data-f-as="text">Несколько партнёров, без соревнования</span><span class="hbct__l2" data-f="$.value2" data-f-as="text">Очередь: партнёрский отдел, 120 мин</span></hb-cell>
+          <hb-cell><button type="button" class="btn btn--s" data-open="rule-cover" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+        </hb-row>
+      </hb-col-table>
+    </hb-panel>
+
+    <hb-panel title="Право и проверки">
+      <hb-col-table id="rules-law" label="Право и проверки" min-width="760px">
+        <hb-col key="rule" label="Правило" primary width="minmax(220px, 1fr)"></hb-col>
+        <hb-col key="value" label="Значение" nosort width="minmax(320px, 2fr)"></hb-col>
+        <hb-col key="edit" label="Правка" nosort width="140px" data-roles="admin rpo"></hb-col>
+        <hb-row key="doc" data-ent="rl:doc">
+          <hb-cell><span class="hbct__l1">Юридическое условие</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.value" data-f-as="text">Документ № TH-2026/14 от 01.01.2026</span><span class="hbct__l2">Разрешает передачу клиентов</span></hb-cell>
+          <hb-cell><button type="button" class="btn btn--s" data-open="rule-text" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+        </hb-row>
+        <hb-row key="check" data-ent="rl:check">
+          <hb-cell><span class="hbct__l1">Проверка застройщика</span><span class="hbct__l2">перед показом</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.value" data-f-as="text">Выписка о праве на землю</span><span class="hbct__l2" data-hide-if="$.fixed=1">Не решено: 1 значение</span></hb-cell>
+          <hb-cell><button type="button" class="btn btn--s" data-open="rule-text" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+        </hb-row>
+      </hb-col-table>
+    </hb-panel>
+
+    <div class="ov-grid ov-grid--even">
+    <hb-panel title="Деньги и юрлица" tip="Только просмотр. Эти правила правит программист по решению владельца, на экране кнопок правки нет.">
+      <hb-col-table id="rules-money" label="Деньги и юрлица" min-width="320px">
+        <hb-col key="rule" label="Правило" primary width="minmax(176px, 1fr)"></hb-col>
+        <hb-col key="value" label="Значение" nosort width="minmax(150px, 1.2fr)"></hb-col>
+        <hb-row key="take"><hb-cell><span class="hbct__l1">Комиссия платформы</span></hb-cell><hb-cell><span class="hbct__l1">10%</span></hb-cell></hb-row>
+        <hb-row key="entity"><hb-cell><span class="hbct__l1">Юрлицо получателя</span></hb-cell><hb-cell><span class="hbct__l1">ООО «Пример Тай»</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-panel>
+
+    <hb-panel title="Остальные правила" tip="Только просмотр.">
+      <hb-col-table id="rules-other" label="Остальные правила" min-width="320px">
+        <hb-col key="rule" label="Правило" primary width="minmax(176px, 1fr)"></hb-col>
+        <hb-col key="value" label="Значение" nosort width="minmax(150px, 1.2fr)"></hb-col>
+        <hb-row key="st"><hb-cell><span class="hbct__l1">Статус пакета</span></hb-cell><hb-cell><hb-badge tone="ok">готов, под контролем</hb-badge></hb-cell></hb-row>
+        <hb-row key="eff"><hb-cell><span class="hbct__l1">Действует с</span></hb-cell><hb-cell><span class="hbct__l1">01.01.2026</span></hb-cell></hb-row>
+        <hb-row key="rev"><hb-cell><span class="hbct__l1">Следующая проверка</span></hb-cell><hb-cell><span class="hbct__l1">01.07.2026</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-panel>
+    </div>
+
+    <hb-panel title="Не решено: 2" data-cnt="rl.decided=0" data-cnt-target="h2" tip="Ещё не решено 2 значения. Нет значения, нет строки: пустых строк и прочерков в блоках выше нет.">
+      <hb-col-table id="rules-undecided" label="Ещё не решено" min-width="760px">
+        <hb-col key="rule" label="Поле" primary width="minmax(180px, 1fr)"></hb-col>
+        <hb-col key="decides" label="Что решает" nosort width="minmax(220px, 1.4fr)"></hb-col>
+        <hb-col key="who" label="Кто вносит" nosort width="minmax(180px, 1fr)"></hb-col>
+        <hb-col key="fill" label="Правка" nosort width="140px" data-roles="admin rpo"></hb-col>
+        <hb-row key="u1" data-ent="rl:u1" data-show-if="$.decided=0">
+          <hb-cell><span class="hbct__l1">Проверка застройщика</span><span class="hbct__l2">1 значение</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Документы до показа</span></hb-cell>
+          <hb-cell><span class="hbct__l1">на этом экране</span></hb-cell>
+          <hb-cell><button type="button" class="btn btn--s" data-open="rule-fill" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Заполнить</button></hb-cell>
+        </hb-row>
+        <hb-row key="u2" data-ent="rl:u2">
+          <hb-cell><span class="hbct__l1">Ставка налога</span><span class="hbct__l2">1 значение</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Налог при выплате</span><span class="hbct__l2">доля сделки партнёра</span></hb-cell>
+          <hb-cell><span class="hbct__l1">программист</span><span class="hbct__l2">по решению владельца</span></hb-cell>
+          <hb-cell><span class="note">не правится</span></hb-cell>
+        </hb-row>
+      </hb-col-table>
+    </hb-panel>
+
+    <hb-panel title="Журнал правок этой сессии" data-live-only><hb-day-timeline label="Журнал правок" data-events="rules:th"></hb-day-timeline></hb-panel>
+
+    <hb-panel title="Журнал изменений">
+      <hb-col-table id="rules-journal" label="Журнал изменений" sortable min-width="1000px">
+        <hb-col key="when" label="Когда и кто" primary width="minmax(160px, 1fr)"></hb-col>
+        <hb-col key="ver" label="Версия" width="100px"></hb-col>
+        <hb-col key="field" label="Поле" width="minmax(140px, 1fr)"></hb-col>
+        <hb-col key="was" label="Было" nosort width="minmax(180px, 1fr)"></hb-col>
+        <hb-col key="now" label="Стало" nosort width="minmax(180px, 1fr)"></hb-col>
+        <hb-col key="why" label="Причина" nosort width="minmax(160px, 1.2fr)"></hb-col>
+        <hb-row key="j15" data-ent="rules:th" data-live-only data-show-if="$.version=15">
+          <hb-cell sort="15"><span class="hbct__l1">Сегодня</span><span class="hbct__l2">вы</span></hb-cell>
+          <hb-cell><span class="hbct__l1">14 → 15</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.lastField" data-f-as="text">-</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.lastWas" data-f-as="text">прежнее значение</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.lastNow" data-f-as="text">-</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.lastWhy" data-f-as="text">-</span></hb-cell>
+        </hb-row>
+        <hb-row key="j14">
+          <hb-cell sort="14"><span class="hbct__l1">05.12.2026 11:20</span><span class="hbct__l2">u-4f21</span></hb-cell>
+          <hb-cell><span class="hbct__l1">13 → 14</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Рабочие часы</span></hb-cell>
+          <hb-cell><span class="hbct__l1">09:00-18:00</span><span class="hbct__l2">Asia/Bangkok</span></hb-cell>
+          <hb-cell><span class="hbct__l1">10:00-19:00</span><span class="hbct__l2">Asia/Bangkok</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Новый график партнёра</span></hb-cell>
+        </hb-row>
+        <hb-row key="j13">
+          <hb-cell sort="13"><span class="hbct__l1">28.11.2026 16:02</span><span class="hbct__l2">u-2c90</span></hb-cell>
+          <hb-cell><span class="hbct__l1">12 → 13</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Языки</span></hb-cell>
+          <hb-cell><span class="hbct__l1">не решено</span></hb-cell>
+          <hb-cell><span class="hbct__l1">ru, en, th</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Подтвердил партнёр</span></hb-cell>
+        </hb-row>
+      </hb-col-table>
+    </hb-panel>
+  </div>
+</div>
+
+<p class="note">Рядом: <a class="btn btn--link btn--t" href="34-partnery-terms.html">условия по странам</a>.</p>
+
+<hb-modal id="rule-hours" title="Рабочие часы: Таиланд" size="m" stack data-roles="admin rpo">
+  <p class="note">Отмены нет: сроки новых заявок пойдут по новым часам. <hb-info-tip text="Письма и внешние системы не затрагиваются. Вернуть прежнее можно только новой правкой с причиной."></hb-info-tip></p>
+  <div class="hb-grid hb-grid--2">
+    <hb-number-field id="rh-from" label="Начало, час" hint="От 0 до 23" value="10" data-f="$.from"></hb-number-field>
+    <hb-number-field id="rh-to" label="Конец, час" hint="От 1 до 24" value="19" data-f="$.to"></hb-number-field>
+    <hb-text-field id="rh-tz" label="Часовой пояс" hint="Например Asia/Bangkok" value="Asia/Bangkok" data-f="$.tz"></hb-text-field>
+    <hb-number-field id="rh-off" label="Сдвиг от UTC" unit="мин" hint="Например 420" value="420" data-f="$.off"></hb-number-field>
+  </div>
+  <hb-textarea id="rh-why" label="Причина" hint="Попадёт в журнал" required rows="2"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#rh-from,#rh-to,#rh-why; rules:th.lastWas={$.value}; $.from=#rh-from; $.to=#rh-to; $.tz=#rh-tz; $.off=#rh-off; $.value={#rh-from}:00-{#rh-to}:00; $.value2={#rh-tz}, сдвиг {#rh-off} мин; $.done=1; rules:th.version=15; rules:th.verText=Версия 15, изменено сегодня.; rules:th.lastField=Рабочие часы; rules:th.lastNow={#rh-from}:00-{#rh-to}:00; rules:th.lastWhy={#rh-why}; log:rules:th|rule|pencil|in|Рабочие часы изменены|{#rh-from}:00-{#rh-to}:00 {#rh-tz}. Причина: {#rh-why}; toast:Рабочие часы Таиланда сохранены, версия правил 15">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="rule-text" title="Языки: Таиланд" data-f-title="{$.label}: Таиланд" size="m" stack data-roles="admin rpo">
+  <p class="note">Языки общения с клиентами страны.</p>
+  <hb-text-field id="rt-codes" label="Коды языков" hint="Через запятую, например ru, en" value="ru, en, th" data-f="$.value"></hb-text-field>
+  <hb-textarea id="rt-why" label="Причина" hint="Попадёт в журнал" required rows="2"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#rt-codes,#rt-why; rules:th.lastWas={$.value}; $.value=#rt-codes; $.done=1; rules:th.version=15; rules:th.verText=Версия 15, изменено сегодня.; rules:th.lastField={$.label}; rules:th.lastNow={#rt-codes}; rules:th.lastWhy={#rt-why}; log:rules:th|rule|pencil|in|{$.label}: правка|{#rt-codes}. Причина: {#rt-why}; toast:Правило «{$.label}» сохранено, версия правил 15">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="rule-sla" title="Сроки ответа: Таиланд" size="w" stack data-roles="admin rpo">
+  <p class="note">Сроки действуют для заявок после сохранения.</p>
+  <hb-col-table id="sla-edit" label="Сроки по типам заявок" min-width="760px">
+    <hb-col key="cls" label="Тип заявки" primary nosort width="minmax(140px, 1fr)"></hb-col>
+    <hb-col key="a" label="Принять, мин" nosort width="140px"></hb-col>
+    <hb-col key="b" label="Ответить, мин" nosort width="140px"></hb-col>
+    <hb-col key="c" label="Напомнить, мин" nosort width="140px"></hb-col>
+    <hb-col key="d" label="Передать, мин" nosort width="140px"></hb-col>
+    <hb-row key="s1"><hb-cell><span class="hbct__l1">Запрос</span></hb-cell><hb-cell><hb-number-field id="sla-a1" label="Принять, мин" value="15" data-f="$.a1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-b1" label="Ответить, мин" value="30" data-f="$.b1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-c1" label="Напомнить, мин" value="20" data-f="$.c1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-d1" label="Передать, мин" value="60" data-f="$.d1" small></hb-number-field></hb-cell></hb-row>
+    <hb-row key="s2"><hb-cell><span class="hbct__l1">Подбор страны</span></hb-cell><hb-cell><hb-number-field id="sla-a2" label="Принять, мин" value="30" data-f="$.a2" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-b2" label="Ответить, мин" value="60" data-f="$.b2" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-c2" label="Напомнить, мин" value="45" data-f="$.c2" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-d2" label="Передать, мин" value="120" data-f="$.d2" small></hb-number-field></hb-cell></hb-row>
+  </hb-col-table>
+  <hb-textarea id="sla-why" label="Причина" hint="Попадёт в журнал" required rows="2"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#sla-a1,#sla-why; rules:th.lastWas={$.value}; $.a1=#sla-a1; $.b1=#sla-b1; $.c1=#sla-c1; $.d1=#sla-d1; $.a2=#sla-a2; $.b2=#sla-b2; $.c2=#sla-c2; $.d2=#sla-d2; $.value=Запрос: {#sla-a1} / {#sla-b1} / {#sla-c1} / {#sla-d1}; $.value2=Подбор страны: {#sla-a2} / {#sla-b2} / {#sla-c2} / {#sla-d2}; $.done=1; rules:th.version=15; rules:th.verText=Версия 15, изменено сегодня.; rules:th.lastField=Сроки ответа; rules:th.lastNow=Запрос: {#sla-a1} / {#sla-b1} / {#sla-c1} / {#sla-d1}; rules:th.lastWhy={#sla-why}; log:rules:th|rule|pencil|in|Сроки ответа изменены|Запрос: {#sla-a1} / {#sla-b1} / {#sla-c1} / {#sla-d1}. Причина: {#sla-why}; toast:Сроки ответа Таиланда сохранены, версия правил 15">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="rule-cover" title="Покрытие: Таиланд" size="m" stack data-roles="admin rpo">
+  <hb-notice tone="warn" icon="info">Меняет, кому уходят новые заявки. <hb-info-tip text="Уже назначенные карточки не двигаются."></hb-info-tip></hb-notice>
+  <hb-radio-group id="rc-mode" label="Партнёров в стране" row>
+    <hb-option selected>Несколько</hb-option><hb-option>Один закреплённый</hb-option>
+  </hb-radio-group>
+  <hb-radio-group id="rc-comp" label="Соревнование" row>
+    <hb-option>Включено</hb-option><hb-option selected>Нет</hb-option>
+  </hb-radio-group>
+  <hb-number-field label="Закреплённый партнёр" hint="Номер участника, для режима «один»"></hb-number-field>
+  <hb-text-field label="Ответственный партнёра" hint="Учётная запись у закреплённого партнёра"></hb-text-field>
+  <hb-radio-group id="rc-owner" label="Владелец очереди" row>
+    <hb-option selected>Партнёрский отдел</hb-option><hb-option>Учётная запись</hb-option>
+  </hb-radio-group>
+  <hb-text-field label="Учётная запись" hint="Владельца очереди"></hb-text-field>
+  <hb-number-field id="rc-min" label="Срок очереди" unit="мин" value="120" data-f="$.queueMin"></hb-number-field>
+  <hb-textarea id="rc-why" label="Причина" hint="Попадёт в журнал" required rows="2"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#rc-why; rules:th.lastWas={$.value}; $.queueMin=#rc-min; $.value={#rc-mode}, соревнование: {#rc-comp}; $.value2=Очередь: {#rc-owner}, {#rc-min} мин; $.done=1; rules:th.version=15; rules:th.verText=Версия 15, изменено сегодня.; rules:th.lastField=Покрытие и очередь; rules:th.lastNow={#rc-mode}, соревнование: {#rc-comp}; rules:th.lastWhy={#rc-why}; log:rules:th|rule|pencil|in|Покрытие изменено|{#rc-mode}, очередь {#rc-owner}. Причина: {#rc-why}; toast:Покрытие Таиланда сохранено, версия правил 15">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="rule-fill" title="Проверка застройщика: Таиланд" size="m" stack data-roles="admin rpo">
+  <p class="note">Поле заполняется впервые: какие документы нужны до показа объекта.</p>
+  <hb-textarea id="rf-text" label="Правило" rows="4" required></hb-textarea>
+  <hb-textarea id="rf-why" label="Причина" hint="Попадёт в журнал" required rows="2" error="Причина обязательна"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#rf-text,#rf-why; rules:th.lastWas=не решено; $.value=#rf-text; $.decided=1; $.done=1; rl:check.value=#rf-text; rl:check.fixed=1; rules:th.version=15; rules:th.verText=Версия 15, изменено сегодня.; rules:th.lastField=Проверка застройщика; rules:th.lastNow={#rf-text}; rules:th.lastWhy={#rf-why}; log:rules:th|rule|pencil|in|Проверка застройщика заполнена|{#rf-text}. Причина: {#rf-why}; toast:Правило заполнено, значение больше не в «Не решено»">Сохранить</button>
+</hb-modal>
+
+<div data-mock-only>
+<h2>Состояния макета</h2>
+<div class="stack">
+  <hb-loading shape="table" rows="4" label="Загружаем правила стран"></hb-loading>
+  <hb-notice tone="err" icon="circle-alert" title="Список не загружен">Это не значит, что правил нет.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Нет доступа">Раздел открыт админам и РПО.</hb-notice>
+  <hb-empty kind="genuine" icon="inbox" title="Правил стран ещё нет"><span>Пакеты правил заводит служебный прогон.</span></hb-empty>
+  <hb-notice tone="ok" icon="check" title="Правило сохранено">Таиланд: версия 15, запись в журнале.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Версия устарела">Список обновлён, повторите правку. <hb-info-tip text="Правила страны изменил другой человек, пока было открыто окно."></hb-info-tip></hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Правило не сохранено">Конец дня раньше начала.</hb-notice>
+</div>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть правила страны, нерешённые поля, журнал изменений, «Обновить» (админ, РПО): data-page-roles admin rpo; ФИН, МПО, РК, МК, РМ, МАР, SMM, МИ и служебные закрыто. Слева список стран с версией и датой, справа карточка выбранной страны с версией и датой последнего изменения.</li>
+<li>Группы правил: «Работа с заявками» и «Право и проверки» с кнопкой «Изменить»; «Деньги и юрлица» и «Остальные правила» (только просмотр, сказано в подсказках) без кнопок. Нет значения, нет строки.</li>
+<li>Блок «Не решено: N» (подсказка «i» - сколько значений не решено) с колонками «Что решает» и «Кто вносит», то есть с пояснением, что поле решает, и кто его вносит; «Заполнить» только у полей, вносимых на экране (админ, РПО).</li>
+<li>«Изменить» и «Заполнить» (админ, РПО): окна rule-hours, rule-text, rule-sla, rule-cover, rule-fill, значение и обязательная причина; при устаревшей версии сообщение 409 в состояниях макета; отмены нет.</li>
+<li>Журнал изменений: когда, кто, версия до и после, поле, было, стало, причина.</li>
+<li>Баннер готовности стран стал плиткой «Страны открыты» (проход 13.12.2026); ссылка «Рядом» ведёт на «Условия по странам».</li>
+<li>Состояния: загрузка, ошибка загрузки, нет доступа, пусто, успех, 409, отказ проверки.</li>
+<li>Вид (проход 13.12.2026): сверху четыре плитки (страны, версия правил, не решено, правок в журнале); «Деньги и юрлица» и «Остальные правила» стоят рядом (ov-grid--even); информационные плашки в окнах правки стали строками примечаний.</li>
+<li>Пунктов BIT-145 для вкладки нет; держимся таблицы прав и справочника текущей админки.</li>
+<li>НУЖЕН КОМПОНЕНТ: список стран слева с подписью («навигация-оглавление» toc--side) - сейчас поставлен hb-radio-group в hb-panel.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 2/2, пунктов BIT-145 0/0, самописного: 0, исправлено: несуществующие классы grid grid--2 заменены на hb-grid hb-grid--2 (окно rule-hours) ; нужны компоненты: список стран слева с подписью версии и даты (toc--side), сейчас hb-radio-group в hb-panel ; не исправить: нет -->
+</body></html>

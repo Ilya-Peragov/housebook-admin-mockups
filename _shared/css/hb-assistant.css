@@ -1,0 +1,127 @@
+/*
+ * Лента помощника агента «Спутник» и её карточки: AssistantThread (src/components/partner/assistant/AssistantThread.tsx, импорт
+ * оттуда), замысел помощника, разделы 5.1 и 5.2, запрос 3; вид по принятому макету (maket/js/screens/voice.js, css/s-voice.css).
+ * Новый общий блок кита (context/kit.md, «Новые компоненты»): одна лента на шторку приложения и окно «Спутника» на сайте.
+ * Пузыри реплик - .msg кита, строка ввода - .chat__bar кита, подсказки - HbChips, карточки - .panel кита; здесь только
+ * раскладка ленты и карточек под корневым классом .asst (строка ввода .asst__bar живёт в подвале листа, вне корня).
+ * Цвета токенами кита, размеры числами шкалы кита. Высоту окна браузера здесь не брать (100vh, 100dvh).
+ */
+
+:where(.hb) .asst { display: grid; gap: var(--hb-sp-3); min-width: 0; }
+:where(.hb) .asst-hello { color: var(--hb-ink-2); font-size: var(--hb-fs-ui); line-height: 22px; }
+:where(.hb) .asst-k { color: var(--hb-ink-3); font: 600 var(--hb-fs-min)/16px var(--font-ui); }
+
+/* лента: вопросы справа, ответы слева, карточка ответа во всю ширину под его фразой */
+:where(.hb) .asst__log { display: grid; gap: var(--hb-sp-3); align-content: start; }
+:where(.hb) .asst__log > .msg--bot { justify-self: start; }
+:where(.hb) .asst-answer { display: grid; gap: var(--hb-sp-2); min-width: 0; }
+:where(.hb) .asst-answer > .msg { justify-self: start; }
+:where(.hb) .asst .msg__b { white-space: pre-wrap; }
+:where(.hb) .asst .msg--fail .msg__m .btn { padding-inline: 0; }
+
+/* подсказки под лентой */
+:where(.hb) .asst-hints { display: grid; gap: var(--hb-sp-2); }
+
+/* карточки */
+:where(.hb) .asst-cards { display: grid; gap: var(--hb-sp-2); min-width: 0; }
+:where(.hb) .asst-card { display: grid; gap: var(--hb-sp-2); min-width: 0; }
+:where(.hb) .asst-acts { display: grid; gap: var(--hb-sp-2); margin-top: var(--hb-sp-1); }
+:where(.hb) .asst-acts > .btn { width: 100%; }
+
+/* заявка: имя и номер слева, стадия справа; последнее событие; менеджер или страны */
+:where(.hb) .asst-rq__h { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hb-sp-2); }
+:where(.hb) .asst-rq__t { display: grid; gap: 4px; min-width: 0; }
+:where(.hb) .asst-rq__t > b { color: var(--hb-ink); font-size: var(--hb-fs-ui); line-height: 22px; overflow-wrap: anywhere; }
+:where(.hb) .asst-rq__t > span { color: var(--hb-ink-3); font-size: var(--hb-fs-small); line-height: 18px; }
+:where(.hb) .asst-rq__ev { display: grid; gap: 4px; }
+:where(.hb) .asst-rq__ev > p:last-child { color: var(--hb-ink); font-size: var(--hb-fs-ui); line-height: 22px; }
+:where(.hb) .asst-rq__m { display: flex; align-items: center; gap: var(--hb-sp-2); color: var(--hb-ink-2); font-size: var(--hb-fs-small); line-height: 18px; }
+:where(.hb) .asst-rq__m .ic { flex: none; }
+:where(.hb) .asst-rq__cs { display: grid; gap: var(--hb-sp-1); }
+:where(.hb) .asst-rq__cs > li { display: grid; gap: 4px; font-size: var(--hb-fs-small); line-height: 18px; }
+:where(.hb) .asst-rq__cs b { color: var(--hb-ink); font-weight: 600; }
+:where(.hb) .asst-rq__cs span { color: var(--hb-ink-2); }
+
+/* «Что с моими заявками»: всего и счёт по стадиям */
+:where(.hb) .asst-sum { display: flex; align-items: center; gap: var(--hb-sp-2); color: var(--hb-ink); font-size: var(--hb-fs-ui); line-height: 22px; }
+:where(.hb) .asst-sum .ic { flex: none; }
+:where(.hb) .asst-stages { display: grid; gap: var(--hb-sp-1); }
+:where(.hb) .asst-stages > li { display: flex; justify-content: space-between; gap: var(--hb-sp-2); color: var(--hb-ink-2); font-size: var(--hb-fs-small); line-height: 18px; }
+:where(.hb) .asst-stages > li > b { color: var(--hb-ink); font-weight: 600; }
+
+/* деньги: «Ожидается к выплате» крупно, «Начислено» и «Выплачено» строками; числа гарнитурой интерфейса */
+:where(.hb) .asst-money__main { display: grid; gap: 4px; }
+:where(.hb) .asst-money__n { color: var(--hb-ink); font: 600 var(--hb-fs-h3)/1.25 var(--font-ui); }
+:where(.hb) .asst-money__rows { display: grid; gap: var(--hb-sp-1); }
+:where(.hb) .asst-money__rows > div { display: flex; justify-content: space-between; gap: var(--hb-sp-2); font-size: var(--hb-fs-small); line-height: 18px; }
+:where(.hb) .asst-money__rows dt { color: var(--hb-ink-2); }
+:where(.hb) .asst-money__rows dd { margin: 0; color: var(--hb-ink); font-weight: 600; }
+
+/* закрытая тема */
+:where(.hb) .asst-closed__t { display: flex; align-items: center; gap: var(--hb-sp-2); color: var(--hb-ink); font-size: var(--hb-fs-ui); line-height: 22px; }
+:where(.hb) .asst-closed__t .ic { flex: none; color: var(--hb-ink-3); }
+
+/* черновик передачи клиента (запрос 7, макет draftCard): поля строками «подпись - значение», значение нажимается для правки;
+   пустое обязательное поле - «уточните», изменённое ответом хода - «изменено»; строка «Черновик. Ничего не отправлено» */
+:where(.hb) .asst-draft__facts { display: grid; gap: 0; margin: 0; }
+:where(.hb) .asst-draft__f { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--hb-sp-2); align-items: start; padding: var(--hb-sp-2) 0; border-bottom: 1px solid var(--hb-line); }
+:where(.hb) .asst-draft__f:last-child { border-bottom: 0; }
+:where(.hb) .asst-draft__f > dt { color: var(--hb-ink-2); font-size: var(--hb-fs-small); line-height: 18px; padding-top: 4px; }
+:where(.hb) .asst-draft__f > dd { margin: 0; min-width: 0; }
+:where(.hb) .asst-draft__f.is-ask > dt { color: var(--hb-warn); font-weight: 600; }
+:where(.hb) .asst-draft__f.is-changed > dt { color: var(--hb-ink); font-weight: 600; }
+:where(.hb) .asst-draft__v { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hb-sp-1); width: 100%; min-height: 24px; padding: 0; border: 0; background: none; color: var(--hb-ink); font: inherit; font-size: var(--hb-fs-ui); line-height: 22px; text-align: start; cursor: pointer; }
+:where(.hb) .asst-draft__v > span { overflow-wrap: anywhere; }
+:where(.hb) .asst-draft__v > .ic { flex: none; margin-inline-start: auto; color: var(--hb-ink-3); }
+:where(.hb) .asst-draft__v:disabled { cursor: default; }
+:where(.hb) .asst-draft__edit { display: grid; gap: var(--hb-sp-2); margin: 0; }
+:where(.hb) .asst-draft__editacts { display: flex; flex-wrap: wrap; gap: var(--hb-sp-2); }
+:where(.hb) .asst-draft__line,
+:where(.hb) .asst-draft__fill,
+:where(.hb) .asst-draft__n { display: flex; align-items: flex-start; gap: var(--hb-sp-2); color: var(--hb-ink-2); font-size: var(--hb-fs-small); line-height: 18px; }
+:where(.hb) .asst-draft__line .ic,
+:where(.hb) .asst-draft__fill .ic,
+:where(.hb) .asst-draft__n .ic { flex: none; margin-top: 1px; }
+:where(.hb) .asst-draft__fill,
+:where(.hb) .asst-draft__n { color: var(--hb-warn); }
+:where(.hb) .asst-draft .check { align-items: flex-start; }
+
+/* подбор проектов (запрос 8): «Подбираю», затем карточки HbObjectCard кита одной колонкой (лента узкая и в шторке, и в окне на
+   сайте), без кнопки выбора на фото, как у итога подборки из заявки; строка «ещё N в подборке» значком и словами */
+:where(.hb) .asst-projects__t { display: flex; align-items: center; gap: var(--hb-sp-2); color: var(--hb-ink); font-size: var(--hb-fs-ui); line-height: 22px; }
+:where(.hb) .asst-projects__t .ic { flex: none; color: var(--hb-ink-3); }
+:where(.hb) .asst-projects .ogrid { grid-template-columns: minmax(0, 1fr); gap: var(--hb-sp-3); }
+:where(.hb) .asst-projects .ocard__pick { display: none; }
+:where(.hb) .asst-projects__more { display: flex; align-items: center; gap: var(--hb-sp-2); margin: 0; color: var(--hb-ink-2); font-size: var(--hb-fs-small); line-height: 18px; }
+:where(.hb) .asst-projects__more .ic { flex: none; }
+
+/* доля по проекту (запрос 8): строка «Тарифов» на проект - название, застройщик и страна, «до X%» с условием, «от X до Y» */
+:where(.hb) .asst-share__rows { display: grid; gap: var(--hb-sp-3); margin: 0; padding: 0; list-style: none; }
+:where(.hb) .asst-share__row { display: grid; gap: var(--hb-sp-2); min-width: 0; }
+:where(.hb) .asst-share__row + .asst-share__row { padding-top: var(--hb-sp-3); border-top: 1px solid var(--hb-line); }
+:where(.hb) .asst-share__t { display: grid; gap: 4px; min-width: 0; }
+:where(.hb) .asst-share__t > b { color: var(--hb-ink); font-size: var(--hb-fs-ui); line-height: 22px; overflow-wrap: anywhere; }
+:where(.hb) .asst-share__t > span { color: var(--hb-ink-3); font-size: var(--hb-fs-small); line-height: 18px; }
+
+/* ответ консультанта (запрос 9, макет refCard): подпись, текст ответа простым текстом с переносами, издатели значком и словами */
+:where(.hb) .asst-ref__t { margin: 0; color: var(--hb-ink); font-size: var(--hb-fs-ui); line-height: 22px; white-space: pre-wrap; overflow-wrap: anywhere; }
+:where(.hb) .asst-ref__src { display: flex; align-items: flex-start; gap: var(--hb-sp-2); margin: 0; color: var(--hb-ink-2); font-size: var(--hb-fs-small); line-height: 18px; }
+:where(.hb) .asst-ref__src .ic { flex: none; margin-top: 1px; }
+
+/* ссылка для клиентов и ссылка-приглашение (запрос 4 выпуска «Главная», макет vc-lk): ссылка крупно с переносом в любом месте,
+   две кнопки ровной сеткой равных колонок, главная кнопка на всю ширину под ними */
+:where(.hb) .asst-link__u { margin: 0; color: var(--hb-ink); font: 600 var(--hb-fs-ui)/22px var(--font-ui); overflow-wrap: anywhere; }
+:where(.hb) .asst-link__a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--hb-sp-2); }
+:where(.hb) .asst-link__a > .btn { min-width: 0; min-height: 44px; }
+
+/* сводка дня (запрос 7 выпуска «Главная», макет vc-dy): заголовок и строка даты под ним; строки групп - .asst-stages, «Ожидается» -
+   .asst-money__rows, число непрочитанных - .asst-sum, последние уведомления - строки кита .drows .app-rows, как на «Главной» */
+:where(.hb) .asst-day__h { display: grid; gap: 4px; margin: 0; }
+:where(.hb) .asst-day__h > b { color: var(--hb-ink); font-size: var(--hb-fs-ui); line-height: 22px; }
+:where(.hb) .asst-day__h > span { color: var(--hb-ink-3); font-size: var(--hb-fs-small); line-height: 18px; }
+
+/* строка ввода в подвале листа: поле тянется, кнопка отправки круглая и своей ширины */
+/* (два класса: правила .chat__bar кита в hb-kab.css могут встать в сборке и раньше, и позже этого файла) */
+:where(.hb) .chat__bar.asst__bar { flex: 1; flex-wrap: nowrap; align-items: center; min-width: 0; padding: 0; border-top: 0; }
+:where(.hb) .chat__bar.asst__bar > .input { flex: 1; min-width: 0; }
+:where(.hb) .drawer__foot .asst__bar > .btn { flex: none; }

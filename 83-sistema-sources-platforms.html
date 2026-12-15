@@ -1,0 +1,216 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Система · Источники заявок · Площадки - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="sistema" data-tab="sources-platforms" data-page-roles="admin rpo rm mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="stack">
+
+<hb-notice tone="warn" data-roles="rpo" title="Только просмотр">Пробная проверка доступна.<hb-info-tip text="Правила площадок правят администратор, менеджер интеграций и руководитель маркетинга. Руководитель партнёрского отдела смотрит правила, журнал и может запускать пробную проверку."></hb-info-tip></hb-notice>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Мессенджеры" data-cnt="srule.group=msg & srule.on=1" value="12" ring="86" data-cnt-note="srule.group=msg & srule.exists=1" note="из 14 правил активны" href="81-sistema-sources-messengers.html"></hb-kpi>
+  <hb-kpi label="Провайдеры" data-cnt="srule.group=prov & srule.on=1" value="5" ring="83" data-cnt-note="srule.group=prov & srule.exists=1" note="из 6 правил активны" href="82-sistema-sources-providers.html"></hb-kpi>
+  <hb-kpi label="Площадки" data-cnt="srule.group=plat & srule.on=1" value="6" ring="86" data-cnt-note="srule.group=plat & srule.exists=1" note="из 7 правил активны"></hb-kpi>
+  <hb-kpi label="Лендинги" data-cnt="srule.group=land & srule.on=1" value="4" ring="80" data-cnt-note="srule.group=land & srule.exists=1" note="из 5 правил активны" href="84-sistema-sources-landings.html"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-panel title="Площадки" tip="Источники заявок по площадкам. Справочник соответствия метки utm_source рекламной площадке (Ad Platforms Mapping). Площадка определяется отдельно от основы источника и от провайдера. Действует только для новых заявок.">
+<hb-switch slot="actions" id="sr-hide" label="Скрыть неактивные" data-act-change="scfg:srhide.on=@value" data-roles="admin rpo rm mi"></hb-switch>
+<button slot="actions" type="button" class="btn btn--acc" data-open="sr-modal" data-mock-only data-roles="admin rm mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить правило</button>
+<button slot="actions" type="button" class="btn btn--acc" data-open="sr-modal-add" data-ctx="srule:pl8" data-live-only data-roles="admin rm mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить правило</button>
+<a slot="actions" class="btn" href="#sr-log-panel" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Журнал</a>
+<a slot="actions" class="btn" href="#sr-check-panel" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg>Проверить</a>
+<div class="stack">
+<p class="note">Срабатывает первое подошедшее сверху; неизвестная метка оставляет Ad Platform пустым.<hb-info-tip text="Порядок сверху вниз - порядок проверки. Перетащите строку за ручку или используйте стрелки. Одна площадка - одно правило: варианты написания метки перечисляются в самом правиле. Неизвестная метка: Метка utm_source, которую не знает ни одно правило, не превращается в догадку. Заявка создаётся как обычно, администраторам уходит сообщение в Telegram с кнопками «Открыть» и «Правила». Lead Source и Form Name от площадки не меняются."></hb-info-tip></p>
+
+<hb-sort-list label="Правила: площадки" readonly-roles="rpo">
+<hb-item data-ent="srule:pl1" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" name="Площадка Facebook"><b data-f="$.name" data-f-as="text">Площадка Facebook</b><small data-f="$.note" data-f-as="text">utm_source равно «facebook» → Ad Platform: Facebook</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge><hb-badge slot="actions" tone="won" icon="circle-check">В списке Bitrix</hb-badge><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Площадка Facebook»" data-open="sr-modal-edit" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Площадка Facebook»" data-open="sr-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button><hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" aria-label="Правило «Площадка Facebook» активно" checked data-roles="admin rm mi" data-view="rpo"></hb-switch></hb-item>
+<hb-item data-ent="srule:pl2" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" name="Площадка Instagram"><b data-f="$.name" data-f-as="text">Площадка Instagram</b><small data-f="$.note" data-f-as="text">utm_source равно «instagram» → Ad Platform: Instagram</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge><hb-badge slot="actions" tone="won" icon="circle-check">В списке Bitrix</hb-badge><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Площадка Instagram»" data-open="sr-modal-edit" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Площадка Instagram»" data-open="sr-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button><hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" aria-label="Правило «Площадка Instagram» активно" checked data-roles="admin rm mi" data-view="rpo"></hb-switch></hb-item>
+<hb-item data-ent="srule:pl3" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" name="Площадка Google"><b data-f="$.name" data-f-as="text">Площадка Google</b><small data-f="$.note" data-f-as="text">utm_source равно «google» → Ad Platform: Google</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge><hb-badge slot="actions" tone="won" icon="circle-check">В списке Bitrix</hb-badge><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Площадка Google»" data-open="sr-modal-edit" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Площадка Google»" data-open="sr-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button><hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" aria-label="Правило «Площадка Google» активно" checked data-roles="admin rm mi" data-view="rpo"></hb-switch></hb-item>
+<hb-item data-ent="srule:pl4" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" name="Площадка TikTok"><b data-f="$.name" data-f-as="text">Площадка TikTok</b><small data-f="$.note" data-f-as="text">utm_source равно «tiktok» → Ad Platform: TikTok</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge><hb-badge slot="actions" tone="won" icon="circle-check">В списке Bitrix</hb-badge><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Площадка TikTok»" data-open="sr-modal-edit" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Площадка TikTok»" data-open="sr-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button><hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" aria-label="Правило «Площадка TikTok» активно" checked data-roles="admin rm mi" data-view="rpo"></hb-switch></hb-item>
+<hb-item data-ent="srule:pl5" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" name="Площадка LinkedIn"><b data-f="$.name" data-f-as="text">Площадка LinkedIn</b><small data-f="$.note" data-f-as="text">utm_source равно «linkedin» → Ad Platform: LinkedIn</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge><hb-badge slot="actions" tone="won" icon="circle-check">В списке Bitrix</hb-badge><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Площадка LinkedIn»" data-open="sr-modal-edit" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Площадка LinkedIn»" data-open="sr-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button><hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" aria-label="Правило «Площадка LinkedIn» активно" checked data-roles="admin rm mi" data-view="rpo"></hb-switch></hb-item>
+<hb-item data-ent="srule:pl6" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" name="Площадка ChatGPT"><b data-f="$.name" data-f-as="text">Площадка ChatGPT</b><small data-f="$.note" data-f-as="text">utm_source равно любому из «chatgpt.com», «chatgpt» → Ad Platform: ChatGPT · варианты написания в одном правиле</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge><hb-badge slot="actions" tone="won" icon="circle-check">В списке Bitrix</hb-badge><hb-badge slot="actions" tone="neutral" icon="layers">2 написания</hb-badge><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Площадка ChatGPT»" data-open="sr-modal-multi" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Площадка ChatGPT»" data-open="sr-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button><hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" aria-label="Правило «Площадка ChatGPT» активно" checked data-roles="admin rm mi" data-view="rpo"></hb-switch></hb-item>
+<hb-item data-ent="srule:pl7" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" name="Площадка Facebook: meta" off><b data-f="$.name" data-f-as="text">Площадка Facebook: meta</b><small data-f="$.note" data-f-as="text">utm_source равно «meta» → Ad Platform: Facebook · условное правило, ждёт ответа Ирины</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge><hb-badge slot="actions" tone="warning" icon="clock" data-show-if="$.on=0">Условное</hb-badge><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Площадка Facebook: meta»" data-open="sr-modal-meta" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Площадка Facebook: meta»" data-open="sr-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button><hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" aria-label="Правило «Площадка Facebook: meta» активно" data-roles="admin rm mi" data-view="rpo"></hb-switch></hb-item>
+<hb-item name="Новое правило" data-ent="srule:pl8" data-live-only data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0"><b data-f="$.name" data-f-as="text">Новое правило</b><small data-f="$.note" data-f-as="text">Добавлено вами в режиме «Обычная админка»</small><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить новое правило" data-open="sr-del" data-roles="admin rm mi" data-view="rpo"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button><hb-switch slot="actions" aria-label="Новое правило активно" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Правило «{$.name}»: статус «{$.on}»" data-roles="admin rm mi" data-view="rpo"></hb-switch></hb-item>
+</hb-sort-list>
+</div>
+</hb-panel>
+
+<hb-panel title="Справочник Ad Platform" tip="Значения, которые правила могут присваивать заявке. Новое значение добавляется здесь или прямо в окне правила и само попадает в список Bitrix после сохранения.">
+<button slot="actions" type="button" class="btn" data-open="sr-dict-modal" data-roles="admin rm mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Новое значение</button>
+<div class="stack stack--s">
+<hb-col-table id="sr-dict" label="Справочник Ad Platform" min-width="760px">
+<hb-col key="v" label="Ad Platform" primary width="minmax(160px, 1fr)"></hb-col>
+<hb-col key="w" label="Метки" width="minmax(200px, 1.4fr)"></hb-col>
+<hb-col key="n" label="Правил" numeric width="90px"></hb-col>
+<hb-col key="b" label="Список Bitrix" width="170px"></hb-col>
+<hb-row key="Facebook"><hb-cell><span class="hbct__l1">Facebook</span></hb-cell><hb-cell><span class="hbct__l1">facebook, meta</span><span class="hbct__l2">meta: условное, выключено</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell><hb-badge tone="won">В списке Bitrix</hb-badge></hb-cell></hb-row>
+<hb-row key="Instagram"><hb-cell><span class="hbct__l1">Instagram</span></hb-cell><hb-cell><span class="hbct__l1">instagram</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell><hb-badge tone="won">В списке Bitrix</hb-badge></hb-cell></hb-row>
+<hb-row key="Google"><hb-cell><span class="hbct__l1">Google</span></hb-cell><hb-cell><span class="hbct__l1">google</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell><hb-badge tone="won">В списке Bitrix</hb-badge></hb-cell></hb-row>
+<hb-row key="TikTok"><hb-cell><span class="hbct__l1">TikTok</span></hb-cell><hb-cell><span class="hbct__l1">tiktok</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell><hb-badge tone="won">В списке Bitrix</hb-badge></hb-cell></hb-row>
+<hb-row key="LinkedIn"><hb-cell><span class="hbct__l1">LinkedIn</span></hb-cell><hb-cell><span class="hbct__l1">linkedin</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell><hb-badge tone="won">В списке Bitrix</hb-badge></hb-cell></hb-row>
+<hb-row key="ChatGPT"><hb-cell><span class="hbct__l1">ChatGPT</span></hb-cell><hb-cell><span class="hbct__l1">chatgpt.com, chatgpt</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell><hb-badge tone="won">В списке Bitrix</hb-badge></hb-cell></hb-row>
+<hb-row key="new" data-ent="adp:new" data-live-only data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">Pinterest</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell><hb-badge tone="won">В списке Bitrix</hb-badge></hb-cell></hb-row>
+</hb-col-table>
+</div>
+</hb-panel>
+
+<hb-panel title="Разметка ссылок" tip="Стандарт для маркетинга: одинаковые значения для одной площадки, без случайных вариантов написания.">
+<hb-kv two-cols>
+<hb-fact label="utm_source">Площадка<hb-info-tip text="facebook, instagram, google, tiktok, linkedin, chatgpt.com. Определяет Ad Platform по этому справочнику."></hb-info-tip></hb-fact>
+<hb-fact label="utm_provider">Кто вёл рекламу<hb-info-tip text="Свой параметр Housebook: кто настраивал или финансировал рекламу. Определяет Ad Provider (подраздел «Провайдеры»)."></hb-info-tip></hb-fact>
+<hb-fact label="utm_medium, utm_campaign">Только в заявку и Bitrix</hb-fact>
+<hb-fact label="utm_content, utm_term">Только в заявку и Bitrix</hb-fact>
+<hb-fact label="Метка медиапартнёра">mp-{заказ}<hb-info-tip text="В utm_provider: заявка привязывается к заказу медиапартнёра (подраздел «Провайдеры»)."></hb-info-tip></hb-fact>
+<hb-fact label="Пример: Blue Marina">Разный Ad Platform, один Lead Source<hb-info-tip text="Facebook: utm_source=facebook, utm_medium=paid_social. Google: utm_source=google, utm_medium=cpc. Ad Platform разный, Lead Source и Form Name одни."></hb-info-tip></hb-fact>
+</hb-kv>
+</hb-panel>
+
+<hb-panel id="sr-check-panel" title="Проверка на образце" tip="Пробный прогон: ничего не записывается ни в заявки, ни в Bitrix.">
+<div class="ov-grid">
+<div class="stack stack--s">
+<hb-text-field label="Адрес с метками" value="https://blue-marina.housebook.global/?utm_source=chatgpt&amp;utm_medium=referral&amp;utm_campaign=blue_marina_leads" hint="Площадка берётся из utm_source"></hb-text-field>
+<div class="row--gap"><button type="button" class="btn" data-roles="admin rpo rm mi" data-act="scfg:srchk.done=1; toast:Пробная проверка: Подошло «Площадка ChatGPT»: Ad Platform ChatGPT, ничего не записано">Проверить</button></div>
+</div>
+<p class="note" data-live-only data-hide-if="scfg:srchk.done=1">Нажмите «Проверить»: правила применятся к образцу, ничего не записывается.</p>
+<div class="stack stack--s" data-show-if="scfg:srchk.done=1">
+<hb-notice tone="ok" title="Подошло «Площадка ChatGPT»">Ничего не записано.<hb-info-tip text="Метка «chatgpt» совпала с одним из вариантов написания."></hb-info-tip></hb-notice>
+<hb-kv two-cols>
+<hb-fact label="Ad Platform">ChatGPT</hb-fact><hb-fact label="Ad Provider">не определён<hb-info-tip text="utm_provider в адресе нет."></hb-info-tip></hb-fact>
+<hb-fact label="Метки" full>utm_source: chatgpt; utm_medium: referral; utm_campaign: blue_marina_leads</hb-fact><hb-fact label="Lead Source, Form Name" full>не меняются</hb-fact>
+</hb-kv>
+</div>
+</div>
+</hb-panel>
+
+<hb-panel id="sr-log-panel" title="Журнал изменений" data-roles="admin rpo rm mi">
+<div class="stack stack--s">
+<hb-day-timeline label="Журнал изменений правил" data-events="page:sistema-srlog" lg>
+<hb-day label="12 декабря"><hb-event type="update" tone="in" icon="pencil" title="Роман Исаев: изменено «Площадка ChatGPT» (Площадки)" meta="Значение: было chatgpt.com, стало chatgpt.com, chatgpt" time="12:03"></hb-event>
+<hb-event type="reorder" tone="sys" icon="arrow-up-down" title="Анна Петрова: порядок правил (Площадки)" meta="«Площадка Google» поднято на место 2" time="11:20"></hb-event></hb-day>
+<hb-day label="10 декабря"><hb-event type="create" tone="ai" icon="plus" title="Роман Исаев: создано «Площадка ChatGPT» (Площадки)" meta="Параметр: utm_source; Условие: Равно; Значение: chatgpt.com; Ad Platform: ChatGPT" time="17:05"></hb-event>
+<hb-event type="status" tone="bad" icon="pause" title="Роман Исаев: статус «Площадка Facebook: meta» (Площадки)" meta="Статус: было Активно, стало Неактивно" time="16:48"></hb-event>
+<hb-event type="delete" tone="bad" icon="trash-2" title="Анна Петрова: удалено «Площадка Twitter» (Площадки)" meta="Снимок правила сохранён в журнале; созданные заявки не менялись" time="10:12"></hb-event></hb-day>
+</hb-day-timeline>
+<div class="row--gap"><button type="button" class="btn btn--s" data-act="toast:Журнал показан целиком: записей больше нет">Показать ещё</button><span class="note">Показано 5, по 20</span></div>
+</div>
+</hb-panel>
+
+<div data-mock-only>
+<h2 class="h3">Состояния макета</h2>
+
+<hb-panel title="Нет правил в подразделе"><hb-empty kind="genuine" icon="globe" title="Правил пока нет" compact>Ad Platform в новых заявках пустой.</hb-empty></hb-panel>
+<hb-panel title="Все неактивны и скрыты"><hb-empty kind="filtered" icon="eye-off" title="Активных правил нет" compact><button slot="action" type="button" class="btn btn--s">Показать все</button></hb-empty></hb-panel>
+<hb-panel title="Загрузка правил"><hb-loading shape="list" rows="4"></hb-loading></hb-panel>
+<hb-panel title="Правила не загрузились"><hb-empty kind="error" icon="triangle-alert" title="Правила не загрузились" compact>Сервер не ответил. Данные не потеряны.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty></hb-panel>
+<hb-panel title="Сообщения над списком">
+<div class="stack stack--s">
+<hb-notice tone="ok">Правило сохранено.</hb-notice>
+<hb-notice tone="err">Правило уже изменили, список обновлён.</hb-notice>
+<hb-notice tone="warn" title="Метка уже занята">Сохранить можно кнопкой «Сохранить так».<hb-info-tip text="Метку «facebook» уже ловит правило «Площадка Facebook». Одна метка - одно правило."></hb-info-tip></hb-notice>
+<hb-notice tone="warn" title="Журнал не прочитался">Правила работают как прежде, журнал можно открыть позже.</hb-notice>
+<hb-notice tone="warn" title="Правило не найдено">Ad Platform остаётся пустым.<hb-info-tip text="Метка utm_source ни одному правилу не подошла, администраторам уйдёт сообщение в Telegram."></hb-info-tip></hb-notice>
+</div>
+
+</div>
+</hb-panel>
+
+<hb-modal id="sr-modal" data-f-title="Правило: {$.name}" title="Правило: площадки" size="m" stack data-act="$.name=#sr-name; $.edited=1; log:page:sistema-srlog|rule|pencil|in|Правило изменено|{$.name}: поля обновлены в окне правила; toast:Правило сохранено: {$.name}">
+<hb-text-field id="sr-name" data-f="$.name" label="Название" value="Площадка Pinterest: pinterest" required></hb-text-field>
+<div class="form__row">
+<hb-select label="Параметр"><hb-option value="utm_source" selected>utm_source</hb-option></hb-select>
+<hb-select label="Условие"><hb-option value="equals" selected>Равно</hb-option><hb-option value="contains">Содержит</hb-option><hb-option value="starts">Начинается с</hb-option></hb-select>
+</div>
+<hb-text-field label="Значение" value="pinterest" required hint="Регистр не важен"></hb-text-field>
+<hb-select label="Ad Platform" required addable new-value="Pinterest" hint="Из справочника"><hb-option value="Facebook">Facebook</hb-option><hb-option value="Instagram">Instagram</hb-option><hb-option value="Google">Google</hb-option><hb-option value="TikTok">TikTok</hb-option><hb-option value="LinkedIn">LinkedIn</hb-option><hb-option value="ChatGPT">ChatGPT</hb-option></hb-select>
+<hb-select label="Статус"><hb-option value="active" selected>Активно</hb-option><hb-option value="inactive">Неактивно</hb-option></hb-select>
+<button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+<hb-modal id="sr-modal-add" data-live-only data-act="need:#ad-name; srule:pl8.name=#ad-name; srule:pl8.param=#ad-param; srule:pl8.cond=#ad-cond; srule:pl8.value=#ad-value; srule:pl8.plat=#ad-plat; srule:pl8.on=#ad-on; srule:pl8.note={#ad-param} {#ad-cond} «{#ad-value}» → Ad Platform: {#ad-plat}; srule:pl8.edited=0; srule:pl8.exists=1; log:page:sistema-srlog|rule|plus|ai|Правило создано|{#ad-name} (Площадки); toast:Правило добавлено в конец списка: {#ad-name}" title="Правило: площадки" size="m" stack>
+<hb-text-field id="ad-name" label="Название" placeholder="Площадка Pinterest: pinterest" required></hb-text-field>
+<div class="form__row">
+<hb-select id="ad-param" label="Параметр"><hb-option value="utm_source" selected>utm_source</hb-option></hb-select>
+<hb-select id="ad-cond" label="Условие"><hb-option value="равно" selected>Равно</hb-option><hb-option value="содержит">Содержит</hb-option><hb-option value="начинается с">Начинается с</hb-option></hb-select>
+</div>
+<hb-text-field id="ad-value" label="Значение" value="pinterest" required hint="Регистр не важен"></hb-text-field>
+<hb-select id="ad-plat" label="Ad Platform" required addable hint="Из справочника"><hb-option value="Facebook">Facebook</hb-option><hb-option value="Instagram">Instagram</hb-option><hb-option value="Google">Google</hb-option><hb-option value="TikTok">TikTok</hb-option><hb-option value="LinkedIn">LinkedIn</hb-option><hb-option value="ChatGPT">ChatGPT</hb-option></hb-select>
+<hb-select id="ad-on" label="Статус"><hb-option value="1" selected>Активно</hb-option><hb-option value="0">Неактивно</hb-option></hb-select>
+<button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="sr-modal-edit" data-f-title="Правило: {$.name}" data-act="$.name=#sre-name; $.param=#sre-param; $.cond=#sre-cond; $.value=#sre-value; $.plat=#sre-plat; $.on=#sre-on; $.note={#sre-param} {#sre-cond} «{#sre-value}» → Ad Platform: {#sre-plat}; $.edited=1; log:page:sistema-srlog|rule|pencil|in|Правило изменено|{$.name}: поля обновлены в окне правила; toast:Правило сохранено: {$.name}" title="Правило: площадки" size="m" stack>
+<hb-text-field id="sre-name" data-f="$.name" label="Название" value="Площадка Facebook" required></hb-text-field>
+<div class="form__row">
+<hb-select id="sre-param" data-f="$.param" label="Параметр"><hb-option value="utm_source" selected>utm_source</hb-option></hb-select>
+<hb-select id="sre-cond" data-f="$.cond" label="Условие"><hb-option value="равно" selected>Равно</hb-option><hb-option value="содержит">Содержит</hb-option><hb-option value="начинается с">Начинается с</hb-option></hb-select>
+</div>
+<hb-text-field id="sre-value" data-f="$.value" label="Значение" value="facebook" required hint="Регистр не важен"></hb-text-field>
+<hb-select id="sre-plat" data-f="$.plat" label="Ad Platform" required hint="Из справочника" addable><hb-option value="Facebook" selected>Facebook</hb-option><hb-option value="Instagram">Instagram</hb-option><hb-option value="Google">Google</hb-option><hb-option value="TikTok">TikTok</hb-option><hb-option value="LinkedIn">LinkedIn</hb-option><hb-option value="ChatGPT">ChatGPT</hb-option></hb-select>
+<hb-select id="sre-on" data-f="$.on" label="Статус"><hb-option value="1" selected>Активно</hb-option><hb-option value="0">Неактивно</hb-option></hb-select>
+<button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="sr-modal-multi" data-f-title="Правило: {$.name}" data-act="$.name=#srm-name; $.param=#srm-param; $.cond=#srm-cond; $.value=#srm-value; $.plat=#srm-plat; $.on=#srm-on; $.note={#srm-param} {#srm-cond} «{#srm-value}» → Ad Platform: {#srm-plat} · варианты написания в одном правиле; $.edited=1; log:page:sistema-srlog|rule|pencil|in|Правило изменено|{$.name}: поля обновлены в окне правила; toast:Правило сохранено: {$.name}" title="Правило: несколько написаний" size="m" stack>
+<hb-text-field id="srm-name" data-f="$.name" label="Название" value="Площадка ChatGPT" required></hb-text-field>
+<div class="form__row">
+<hb-select id="srm-param" data-f="$.param" label="Параметр"><hb-option value="utm_source" selected>utm_source</hb-option></hb-select>
+<hb-select id="srm-cond" data-f="$.cond" label="Условие"><hb-option value="равно">Равно</hb-option><hb-option value="любое из списка" selected>Любое из списка</hb-option><hb-option value="содержит">Содержит</hb-option><hb-option value="начинается с">Начинается с</hb-option></hb-select>
+</div>
+<hb-textarea id="srm-value" data-f="$.value" label="Варианты написания" rows="3" value="chatgpt.com
+chatgpt" hint="По одному в строке"></hb-textarea>
+<hb-select id="srm-plat" data-f="$.plat" label="Ad Platform" required addable><hb-option value="ChatGPT" selected>ChatGPT</hb-option><hb-option value="Facebook">Facebook</hb-option></hb-select>
+<hb-select id="srm-on" data-f="$.on" label="Статус"><hb-option value="1" selected>Активно</hb-option><hb-option value="0">Неактивно</hb-option></hb-select>
+<button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="sr-modal-meta" data-f-title="Условное правило: {$.name}" data-act="$.name=#srt-name; $.value=#srt-value; $.plat=#srt-plat; $.on=#mt-on; $.note=utm_source равно «{#srt-value}» → Ad Platform: {#srt-plat} · условное правило, ждёт ответа Ирины; $.edited=1; log:page:sistema-srlog|rule|pencil|in|Условное правило изменено|{$.name}: включение {#mt-on}; toast:Условное правило сохранено" title="Условное правило: meta" size="m" stack>
+<hb-notice tone="warn" title="Ждёт ответа Ирины">Пока правило выключено.<hb-info-tip text="Метка «meta» может означать и Facebook, и Instagram. Включите правило, когда значение подтверждено."></hb-info-tip></hb-notice>
+<hb-text-field id="srt-name" data-f="$.name" label="Название" value="Площадка Facebook: meta" required></hb-text-field>
+<hb-textarea id="srt-value" data-f="$.value" label="Варианты написания" rows="2" value="meta" hint="По одному в строке"></hb-textarea>
+<hb-select id="srt-plat" data-f="$.plat" label="Ad Platform" required><hb-option value="Facebook" selected>Facebook</hb-option><hb-option value="Instagram">Instagram</hb-option></hb-select>
+<hb-switch id="mt-on" data-f="$.on" label="Включить правило" hint="Для новых заявок"></hb-switch>
+<button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="sr-dict-modal" title="Новое значение Ad Platform" size="s" stack data-act="need:#dv; adp:new.name={#dv}; adp:new.exists=1; log:page:sistema-srlog|rule|plus|ai|Значение справочника добавлено|{#dv} (Ad Platform): уходит в список Bitrix; toast:Значение добавлено в справочник: {#dv}">
+<hb-text-field id="dv" label="Значение" placeholder="Pinterest" required hint="Как в Bitrix, с регистром"></hb-text-field>
+<hb-notice>Правило с ним создаётся отдельно.<hb-info-tip text="Значение появится в справочнике и будет само добавлено в список «Ad Platform» в Bitrix."></hb-info-tip></hb-notice>
+<button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="submit" class="btn btn--acc">Добавить</button>
+</hb-modal>
+
+<hb-confirm id="sr-del" data-f-title="Удалить «{$.name}»?" title="Удалить правило?" tone="danger" confirm="Удалить" data-act="$.exists=0; log:page:sistema-srlog|rule|trash-2|bad|Правило удалено|{$.name}: снимок правила сохранён в журнале; toast:Правило удалено: {$.name}">Вернуть правило нельзя.<hb-info-tip text="Снимок правила останется в журнале. Уже созданные заявки не меняются."></hb-info-tip></hb-confirm>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Права, общие: смотреть правила, переключатель «Скрыть неактивные» - переключатель над списком; РПО видит правила с погашенными кнопками и плашку «Только просмотр», РМ, МИ и Админ правят.</li>
+<li>Права, общие: «Журнал» (до и после, по 20) - панель «Журнал изменений» и кнопка-ссылка «Журнал», строка «Показать ещё».</li>
+<li>Права, общие: «Проверить» - панель «Проверка на образце», кнопка-ссылка «Проверить»; доступна Админу, РПО, РМ, МИ; результат и «не найдено» в состояниях.</li>
+<li>Площадки: «Добавить» (utm_source, Статус) - кнопка «Добавить правило» и окно «Правило: площадки» (Название, Параметр, Условие, Значение, Ad Platform, Статус).</li>
+<li>Площадки: «Изменить», «Удалить» (с подтверждением), переключатель активности, перетаскивание порядка - карандаш, корзина, переключатель и ручка в каждой строке списка, стрелки.</li>
+<li>НОВОЕ C8: условное правило «Площадка Facebook: meta» - выключено, метка «Условное», окно с плашкой «Ждёт ответа Ирины» и переключателем «Включить правило».</li>
+<li>НОВОЕ C10: варианты написания в одном правиле - строка «Площадка ChatGPT» (метка «2 написания»), окно с условием «Любое из списка» и полем «Варианты написания»; предупреждение «Метка уже занята» в состояниях.</li>
+<li>T1: четыре подраздела со счётчиками - плитки «Правил в подразделах» (Площадки: 7, 6 активных), подразделы - строки вкладок раздела; доступ расширен с одного Админа на Админа, РПО, РМ, МИ (решение 10).</li>
+<li>T2: «Скрыть неактивные» - переключатель; состояние «Активных правил нет» с «Показать все». T3: добавить, изменить, включить, отключить без кода - окно и переключатели. T4: приоритет перетаскиванием - ручки и стрелки, подсказка над списком.</li>
+<li>T5: UTM и текст независимы - в проверке площадка определяется по метке без сообщения, Lead Source и Form Name не меняются. T6: исходные данные сохраняются - в проверке строка «Метки».</li>
+<li>T7, T8: плашка про нераспознанную метку (поле пустое, заявка создаётся, сообщение в Telegram с кнопками «Открыть» и «Правила»); сообщение «Правило не найдено» над списком. T9: журнал. T10: проверка.</li>
+<li>C1-C6: справочник utm_source - площадка, правила Facebook, Instagram, Google, TikTok, LinkedIn в списке и панель «Справочник Ad Platform». C7: ChatGPT (chatgpt.com) - правило и значение справочника. C9: площадка по utm_source - результат проверки. C11: одна площадка в одном правиле, Lead Source и Form Name не меняются - подсказка и результат проверки.</li>
+<li>U1-U4: панель «Разметка ссылок» (utm_source - площадка, utm_provider - провайдер, остальные метки пишутся для полноты); U3: два смысла utm_provider (имя и mp-заказ) названы в панели.</li>
+<li>Справочник значений с добавлением нового: панель справочника с кнопкой «Новое значение», окно «Новое значение Ad Platform», пункт «Новое значение» и поле нового значения под списком в окне правила; в строках метка исхода добавления в список Bitrix.</li>
+<li>Язык значений как в Bitrix (решение 6): Facebook, Instagram, ChatGPT, как в списке Ad Platform. Решение 8 (автосообщение WhatsApp убрано): на этом подразделе поля нет. Решение 10: Админ, МИ и РМ правят площадки, РПО смотрит, остальным вкладка закрыта.</li>
+<li>Источники вне правил (SP38 холодная база, SP41 Sourcer Portal / Excel): не относятся к подразделу «Площадки», нарисованы на странице «Мессенджеры» (81).</li>
+<li>Справочник значений в окнах правил - hb-select addable (ValueCombo): «Не выбрано», значения, «Новое значение» с полем под списком; где на макете вводится новое значение, оно уже выбрано и заполнено (new-value).</li>
+<li>Порядок правил у РПО только для просмотра: hb-sort-list readonly-roles="rpo", ручка и стрелки у этих ролей скрыты.</li>
+<li>НУЖЕН КОМПОНЕНТ: ввод нескольких значений списком (теги или строки) для «Варианты написания»; пока hb-textarea по строке на значение.</li>
+<li>Числа правил по подразделам одинаковы на страницах 81-84 и равны строкам списков: Мессенджеры 14 (12 активных), Провайдеры 6 (5), Площадки 7 (6), Лендинги 5 (4); те же числа на строке вкладок оболочки.</li>
+<li>Вид (проход 13.12.2026): плитки «Правил в подразделах» над панелью; кнопки панели и переключатель «Скрыть неактивные» в её шапке; плашка «Неизвестная метка» слита со строкой про порядок в одну строку с «i»; кнопка «Новое значение» в шапке справочника; в «Проверке на образце» адрес слева, результат справа.</li>
+</ul>
+</section>
+
+</div>
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 8/8 (общих 3, площадки 5; строки SP38 и SP41 вынесены на страницу 81), пунктов BIT-145 27/27, самописного: 0, исправлено: нет значка power в спрайте заменён на pause; справочник Facebook приведён к правилам (facebook, meta; правил 2); окно правки обычных правил показывает их данные, а не новое правило Pinterest; нужны компоненты: справочник значений с пунктом Новое значение, hb-sort-list только просмотр, ввод нескольких значений списком, счётчик правил на строке вкладки; не исправить: счётчики полосы подразделов на страницах 81, 82, 84 расходятся с этой (Площадки здесь 7 правил, 6 активных) -->
+</body></html>

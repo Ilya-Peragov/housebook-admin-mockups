@@ -1,0 +1,221 @@
+/* Данные демо раздела Переписки и карточек заявки (страницы 20-29): HBLiveDefine({types, seed}).
+   Загружается из mock.js после live-data.js и live-data-zayavki.js, только в режиме «Обычная админка».
+
+   Свои типы сущностей:
+     dlg:d1..d8, dlg:a5     диалоги с агентами (страницы 26 и 28; поля state, owner, human, unread, bound)
+     cls:c1..c7             клиентские сессии (27)
+     orph:p1,p2,r1,r2       переписки без хозяина (29)
+     bk:HB-30199 ...        брони (20)
+     deal:HB-30202 ...      сделки (21)
+     lnk:rq_p4t77 ...       заявки, которые можно связать с клиентом (25)
+     thr:...                ленты переписки карточек (24), на них держатся отправленные сообщения
+   Общие сущности заявок (app, req, prj, client, agent, partner) описаны в live-data-zayavki.js. Здесь к ним дописаны только
+   свои поля (глубокое слияние): step, contactWith, share, pauseUntil, pauseReason, pausedFrom, addComment, addBudget, addTerm,
+   email, tg, interests, а также заявки, которых там нет (app:HB-30170, строки-заготовки новых стран и проекта). */
+(function () {
+  var staff = {
+    "-": { label: "Не назначен", tone: "neutral" },
+    "Анна Петрова": { label: "Анна Петрова", tone: "neutral" },
+    "Илья Волков": { label: "Илья Волков", tone: "neutral" },
+    "Сергей Ким": { label: "Сергей Ким", tone: "neutral" }
+  };
+  var flag01 = function (on, off) { return { values: { "0": { label: off || "-", tone: "neutral" }, "1": on } }; };
+
+  /* Шаги блока статуса карточки 23 (в списках статус хранится отдельно полем status) */
+  var step = { values: {
+    "new": { label: "Новая", status: "new" },
+    contact: { label: "Установление контакта", status: "qualification" },
+    selection: { label: "Подбор", status: "selection" },
+    showing: { label: "Показ", status: "showing" },
+    booking: { label: "Бронь", status: "booking" },
+    spa: { label: "Договор SPA", status: "deal" },
+    won: { label: "Покупка закрыта", status: "won" },
+    paused: { label: "Пауза", status: "paused" },
+    lost: { label: "Потеряна", status: "lost" },
+    spam: { label: "Спам", status: "spam" }
+  } };
+  var contactWith = { values: { client: { label: "Client", tone: "neutral" }, agent: { label: "Agent", tone: "neutral" } } };
+  var share = { values: { "30": { label: "Доля 30%", tone: "neutral" }, "35": { label: "Доля 35%", tone: "neutral" }, "40": { label: "Доля 40%", tone: "neutral" } } };
+  var extraFields = { step: step, contactWith: contactWith, share: share };
+  var contractReasons = { values: {
+    rechoice: { label: "Перевыбор юнита", tone: "err" },
+    termination: { label: "Расторжение", tone: "err" },
+    terms: { label: "Не договорились по условиям договора", tone: "err" },
+    "dup-contract": { label: "Повторное обращение, дубль заявки", tone: "err" },
+    "no-lot": { label: "Нет подходящего лота", tone: "err" },
+    "dq-nolead": { label: "Клиент не оставлял заявку", tone: "err" },
+    "dq-irrelevant": { label: "Нерелевантный запрос", tone: "err" }
+  } };
+
+  var extraPartners = { values: {
+    "partner:costa-prime": { label: "Costa Prime", tone: "neutral" },
+    "partner:marbella-select": { label: "Marbella Select", tone: "neutral" },
+    "partner:lisboa-prime": { label: "Lisboa Prime Lda", tone: "neutral" },
+    "partner:athens-homes": { label: "Athens Homes", tone: "neutral" },
+    "partner:algarve-invest": { label: "Algarve Invest", tone: "neutral" }
+  } };
+
+  HBLiveDefine({
+    types: {
+      app: { fields: { step: step, contactWith: contactWith, share: share, partner: extraPartners, lostReason: contractReasons } },
+      req: { fields: { step: step, contactWith: contactWith, share: share, partner: extraPartners, lostReason: contractReasons } },
+      prj: { fields: { step: step, contactWith: contactWith, share: share, partner: extraPartners, lostReason: contractReasons } },
+      client: { fields: { dup: { values: { "1": { label: "Дубль", tone: "warn" }, "0": { label: "-", tone: "neutral" } } } } },
+
+      /* Диалог с агентом (26, 28) */
+      dlg: { fields: {
+        state: { values: {
+          waiting: { label: "Ждёт ответа", tone: "warn" },
+          work: { label: "В работе", tone: "neutral" },
+          toclose: { label: "Требует закрытия", tone: "neutral" },
+          finished: { label: "Завершён", tone: "ok" },
+          bitrix: { label: "Закрыт в Bitrix", tone: "neutral" },
+          refused: { label: "Закрыт по отказу", tone: "neutral" },
+          answered: { label: "Отвечено", tone: "ok" }
+        } },
+        owner: { values: staff },
+        human: flag01({ label: "Позвали человека", tone: "err" }),
+        unread: flag01({ label: "Непрочитано", tone: "ok" }),
+        bound: flag01({ label: "Отнесена к клиенту", tone: "neutral" })
+      } },
+      /* Клиентская сессия по закрытой покупке (27) */
+      cls: { fields: { state: { values: {
+        waiting: { label: "Ждёт ответа", tone: "warn" },
+        answered: { label: "Отвечено", tone: "ok" },
+        buy: { label: "Покупка", status: "deal" },
+        lost: { label: "Отказ", status: "lost" },
+        other: { label: "Иное", tone: "neutral" }
+      } } } },
+      /* Переписка без хозяина (29) */
+      orph: { fields: { bound: { values: {
+        "0": { label: "Без хозяина", tone: "err" },
+        "1": { label: "Отнесена", tone: "ok" }
+      } } } },
+      ornote: { fields: {} },
+      /* Бронь (20) */
+      bk: { fields: {
+        state: { values: {
+          active: { label: "Бронь", status: "booking" },
+          cancelled: { label: "Бронь отменена", status: "lost" }
+        } },
+        contract: { values: {
+          draft: { label: "Draft", tone: "neutral" },
+          spa: { label: "SPA", tone: "ok" },
+          deal: { label: "Deal", tone: "ok" },
+          lost: { label: "Lost", tone: "err" }
+        } },
+        viewing: { values: { done: { label: "Viewing Completed", tone: "ok" }, cancel: { label: "Viewing Cancelled", tone: "warn" } } },
+        expiring: flag01({ label: "Истекает", tone: "warn" }),
+        noterm: flag01({ label: "Без срока", tone: "neutral" })
+      } },
+      /* Сделка (21) */
+      deal: { fields: {
+        state: { values: {
+          active: { label: "Покупка", tone: "ok" },
+          paid: { label: "Оплачена полностью", tone: "ok" },
+          closed: { label: "Покупка закрыта", tone: "ok" },
+          refused: { label: "Отказ", tone: "err" }
+        } },
+        contract: { values: {
+          spa: { label: "SPA", tone: "ok" },
+          deal: { label: "Deal", tone: "ok" },
+          lost: { label: "Lost", tone: "err" }
+        } },
+        suff: { values: { "1": { label: "Да", tone: "ok" }, "0": { label: "Нет", tone: "warn" } } },
+        nodocs: flag01({ label: "Нет документов", tone: "warn" })
+      } },
+      lnk: { fields: {} },
+      thr: { fields: {} }
+    },
+
+    seed: {
+      /* ===== 26 и 28: диалоги с агентами ===== */
+      "dlg:d1": { key: "d1", company: "Prime Realty", channels: "WhatsApp, Telegram, Кабинет", msgs: "9", reqText: "Запрос 58210", state: "waiting", owner: "Анна Петрова", human: "1", unread: "1", bound: "0", title: "Ирина Соколова", sub: "Prime Realty · HB-30141", lastWho: "Ответил Анна Петрова", lastWhen: "вчера, 09:40", comment: "Агент ждёт подтверждения показа от партнёра." },
+      "dlg:d2": { key: "d2", company: "Alma Invest", channels: "Telegram", msgs: "2", reqText: "Заявка HB-30160", state: "waiting", owner: "-", human: "1", unread: "0", bound: "1", title: "Марат Алиев", sub: "Alma Invest · HB-30160", lastWho: "Комментарий Илья Волков", lastWhen: "вчера, 16:20", comment: "-" },
+      "dlg:d3": { key: "d3", company: "Номер без карточки", channels: "WhatsApp", msgs: "1", reqText: "Нет, номер без карточки", state: "waiting", owner: "-", human: "0", unread: "0", bound: "0", title: "+7 700 000 00 42", sub: "Номер без карточки", lastWho: "-", lastWhen: "-", comment: "-" },
+      "dlg:d4": { key: "d4", company: "Kim Estate", channels: "Кабинет, WhatsApp Additional", msgs: "2", reqText: "Заявка HB-30194", state: "work", owner: "Анна Петрова", human: "0", unread: "0", bound: "0", title: "Ольга Ким", sub: "Kim Estate · HB-30194", lastWho: "Взял в работу Сергей Ким", lastWhen: "вчера, 12:05", comment: "-" },
+      "dlg:d5": { key: "d5", company: "Orlov Estate", channels: "Кабинет", msgs: "2", reqText: "Заявка HB-30118", state: "toclose", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate · HB-30118", lastWho: "Ответил Анна Петрова", lastWhen: "8 дек, 15:10", comment: "-" },
+      "dlg:d6": { key: "d6", company: "Orlov Estate", channels: "WhatsApp Additional", msgs: "1", reqText: "Заявка HB-30152, покупка закрыта", state: "finished", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate · HB-30152", lastWho: "-", lastWhen: "-", comment: "-" },
+      "dlg:d7": { key: "d7", company: "Белов Недвижимость", channels: "Telegram", msgs: "2", reqText: "Заявка HB-30331, закрыта в Bitrix24", state: "bitrix", owner: "-", human: "0", unread: "0", bound: "0", title: "Артём Белов", sub: "Белов Недвижимость · HB-30331", lastWho: "-", lastWhen: "-", comment: "-" },
+      "dlg:d8": { key: "d8", company: "Prime Realty", channels: "Кабинет", msgs: "1", reqText: "Заявка HB-30119, отказ по заявке", state: "refused", owner: "-", human: "0", unread: "0", bound: "0", title: "Ирина Соколова", sub: "Prime Realty · HB-30119", lastWho: "-", lastWhen: "-", comment: "-" },
+      "dlg:b2": { state: "toclose", owner: "-", human: "0", unread: "0", bound: "0", title: "Ольга Ким", sub: "Kim Estate", lastWho: "-", lastWhen: "-", comment: "-" },
+      "dlg:b3": { state: "toclose", owner: "-", human: "0", unread: "0", bound: "0", title: "+7 700 000 00 17", sub: "Номер без карточки", lastWho: "-", lastWhen: "-", comment: "-" },
+      "dlg:a5": { key: "a5", state: "answered", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate", lastWho: "Ответил Анна Петрова", lastWhen: "8 дек, 15:10", comment: "-" },
+
+      /* ===== 27: клиентские сессии ===== */
+      "cls:c1": { key: "c1", outcome: "Покупка", country: "ОАЭ", reqText: "Подбор страны HB-30141", phone: "+971 50 000 00 01", state: "waiting", title: "Клиент А. Морозов", sub: "HB-30141 · ОАЭ" },
+      "cls:c2": { key: "c2", outcome: "Покупка", country: "Турция", reqText: "Подбор страны HB-30119", phone: "+90 530 000 00 02", state: "waiting", title: "Клиент Е. Лебедев", sub: "HB-30119 · Турция" },
+      "cls:c3": { key: "c3", outcome: "Покупка", country: "Таиланд", reqText: "Подбор страны HB-30088", phone: "+66 80 000 00 03", state: "waiting", title: "Клиент Б. Ахметова", sub: "HB-30088 · Таиланд" },
+      "cls:c4": { key: "c4", outcome: "Покупка", country: "Испания", reqText: "Подбор страны HB-30012", phone: "+34 600 00 00 04", state: "buy", title: "Клиент В. Исаев", sub: "HB-30012 · Испания" },
+      "cls:c5": { key: "c5", outcome: "Отказ", country: "ОАЭ", reqText: "Подбор страны HB-29979", phone: "+971 50 000 00 05", state: "lost", title: "Клиент Д. Романова", sub: "HB-29979 · ОАЭ" },
+      "cls:c6": { key: "c6", outcome: "Иное", country: "Кипр", reqText: "Подбор страны HB-29931", phone: "+357 99 00 00 06", state: "other", title: "Клиент Е. Петросян", sub: "HB-29931 · Кипр" },
+      "cls:c7": { key: "c7", outcome: "Покупка", country: "Турция", reqText: "Подбор страны HB-29902", phone: "+90 530 000 00 07", state: "buy", title: "Клиент Ж. Ким", sub: "HB-29902 · Турция" },
+
+      /* ===== 29: переписки без хозяина ===== */
+      /* Сессии клиентов, которые появляются на 27, когда переписку без хозяина на 29 относят к клиенту */
+      "cls:c8": { exists: "0", key: "c8", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка OL-5120", phone: "+971 50 000 00 11", title: "Переписка OL-5120", target: "Клиент А.", sub: "OL-5120" },
+      "cls:c9": { exists: "0", key: "c9", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка WA-7702", phone: "без телефона", title: "Переписка WA-7702", target: "Клиент А.", sub: "WA-7702" },
+      "cls:c10": { exists: "0", key: "c10", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка WA-7688", phone: "+971 50 000 00 22", title: "Переписка WA-7688", target: "Клиент А.", sub: "WA-7688" },
+      "orph:p1": { bound: "0", channel: "partner", code: "WA-7731", basis: "Клиент не определён", wait: "9 дек, 11:20", replies: "6", line: "WhatsApp партнёров", phone: "+7 700 000 00 42", title: "Переписка WA-7731", sub: "Партнёрский канал" },
+      "orph:p2": { bound: "0", channel: "partner", code: "WA-7702", basis: "По последней активности", wait: "10 дек, 15:05", replies: "3", line: "WhatsApp партнёров", phone: "без телефона", title: "Переписка WA-7702", sub: "Партнёрский канал" },
+      "orph:r1": { bound: "0", channel: "rest", code: "OL-5120", basis: "Клиент не определён", wait: "8 дек, 09:10", replies: "9", line: "Открытая линия", phone: "+971 50 000 00 11", title: "Переписка OL-5120", sub: "Разбор переписки" },
+      "orph:r2": { bound: "0", channel: "rest", code: "WA-7688", basis: "По последней активности", wait: "11 дек, 13:40", replies: "4", line: "WhatsApp", phone: "+971 50 000 00 22", title: "Переписка WA-7688", sub: "Разбор переписки" },
+      "ornote:last": { done: "0", target: "HB-30141, Клиент А." },
+
+      /* ===== 20: брони (строки реестра) ===== */
+      "bk:HB-30199": { status: "booking", bkRow: "1", phase: "agreed", state: "active", contract: "draft", tag: "Agreed to Paid Booking", viewing: "done", expiring: "1", noterm: "0", title: "HB-30199", sub: "Клиент Н. Громов · Dubai Hills Estate" },
+      "bk:HB-30144": { status: "booking", bkRow: "1", phase: "signed", state: "active", contract: "draft", tag: "Booking Agreement Signed", viewing: "done", expiring: "1", noterm: "0", title: "HB-30144", sub: "Клиент Е. Мартынова · Marbella Heights" },
+      "bk:HB-30288": { status: "booking", bkRow: "1", phase: "paid", state: "active", contract: "draft", tag: "Booking Payment Completed", viewing: "done", expiring: "0", noterm: "0", title: "HB-30288", sub: "Клиент Д. Крылов · Aqua Residences" },
+      "bk:HB-30310": { status: "booking", bkRow: "1", phase: "agreed", state: "active", contract: "draft", tag: "Agreed to Paid Booking", viewing: "done", expiring: "0", noterm: "0", title: "HB-30310", sub: "Скрыто · Tejo Gardens" },
+      "bk:HB-30153": { status: "booking", bkRow: "1", phase: "signed", state: "active", contract: "draft", tag: "Booking Agreement Signed", viewing: "cancel", expiring: "1", noterm: "0", title: "HB-30153", sub: "Клиент Т. Белова · Blue Marina Phuket" },
+      "bk:HB-30200": { status: "booking", bkRow: "1", phase: "lost", state: "active", contract: "lost", tag: "отказ по договору", viewing: "done", expiring: "0", noterm: "0", title: "HB-30200", sub: "Клиент Р. Захаров · Creek Harbour Tower" },
+      "bk:HB-30201": { status: "booking", bkRow: "1", phase: "none", state: "active", contract: "draft", tag: "тег не задан", viewing: "done", expiring: "0", noterm: "1", title: "HB-30201", sub: "Клиент С. Ким · Limassol Bay" },
+      "bk:HB-30162": { status: "booking", bkRow: "1", phase: "spa", state: "active", contract: "spa", tag: "SPA (Main Agreement)", viewing: "done", expiring: "0", noterm: "0", title: "HB-30162", sub: "Клиент О. Лебедева · Konyaalti Sky" },
+
+      /* ===== 21: сделки ===== */
+      "deal:HB-30202": { status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA Payment", suff: "1", nodocs: "0", fullTxt: "03.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30202", sub: "Клиент П. Данилов · Dubai Hills Estate" },
+      "deal:HB-30088": { status: "deal", dealRow: "1", state: "paid", contract: "deal", tag: "покупка полностью оплачена", suff: "1", nodocs: "0", fullTxt: "Оплачена полностью", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30088", sub: "Клиент Б. Ахметова · Laguna Views" },
+      "deal:HB-29977": { status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "0", nodocs: "1", fullTxt: "20.05.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29977", sub: "Клиент В. Кузнецов · Marbella Hills" },
+      "deal:HB-29850": { status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA Payment", suff: "1", nodocs: "1", fullTxt: "12.02.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29850", sub: "Клиент Г. Лебедев · Business Bay Tower" },
+      "deal:HB-29702": { status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "0", nodocs: "1", fullTxt: "02.05.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29702", sub: "Клиент Д. Романова · Antalya Coast" },
+      "deal:ref": { state: "refused", reason: "-" },
+      "deal:HB-30199": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30199" },
+      "deal:HB-30144": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30144" },
+      "deal:HB-30288": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30288" },
+      "deal:HB-30310": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30310" },
+      "deal:HB-30153": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30153" },
+      "deal:HB-30201": { exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30201" },
+
+      /* ===== 25: связать заявку с клиентом ===== */
+      "lnk:rq_p4t77": { linked: "0", merge: "1", title: "rq_p4t77" },
+      "lnk:rq_m4c18": { linked: "0", merge: "0", title: "rq_m4c18" },
+
+      /* ===== 24: ленты переписки карточек (сообщения сохраняются как события этих сущностей) ===== */
+      "thr:b2b-client": { title: "С клиентом" }, "thr:b2b-tg": { title: "Telegram" }, "thr:b2b-pc": { title: "Партнёр и клиент" },
+      "thr:b2b-partner": { title: "С партнёром" }, "thr:b2b-sourcer": { title: "Со Sourcer" },
+      "thr:b2c-client": { title: "С клиентом" }, "thr:req-client": { title: "С клиентом" }, "thr:req-sourcer": { title: "Со Sourcer" },
+      "thr:b2c-card": { title: "Заявка сайта HB-20418" }, "thr:req-card": { title: "Запрос 58233" }, "thr:cs-agent": { title: "Sourcer" }, "thr:cs-closer": { title: "Closer" }, "thr:req-chat-agent": { title: "Sourcer" },
+
+      /* ===== Дописанные поля общих заявок (карточки 22, 23, 24, 25) ===== */
+      "req:58210": { bkRow: "1", dealRow: "1", refused: "0", step: "contact", contactWith: "client", addBudget: "до 1,2 млн USD", addTerm: "до 3 месяцев", addComment: "Клиент готов внести бронь на этой неделе.", email: "a.morozov@example.com", pauseUntil: "-", pauseReason: "-" },
+      "req:rq_k2m91": { bkRow: "1", dealRow: "1", refused: "0", addBudget: "-", addTerm: "-", addComment: "-", pauseUntil: "-", pauseReason: "-" },
+      "app:HB-30141": { bkRow: "1", dealRow: "1", refused: "0", stReason: "Клиент просил вернуться к выбору объектов", stComment: "Показ отложен, партнёр подтвердил по телефону", stBy: "Анна Петрова, 12.12.2026 10:20", step: "selection", contactWith: "client", share: "40", addBudget: "USD 450 000 - 600 000", addTerm: "до 3 месяцев", addComment: "Клиент готов внести бронь на этой неделе, рассматривает рассрочку застройщика.", pauseUntil: "-", pauseReason: "-", pausedFrom: "selection" },
+      "app:HB-30142": { bkRow: "1", dealRow: "1", refused: "0", step: "contact", contactWith: "client" },
+      "app:HB-30143": { bkRow: "1", dealRow: "1", refused: "0", stReason: "-", stComment: "0", stBy: "-", step: "new", contactWith: "client", pauseUntil: "-", pauseReason: "-", pausedFrom: "new" },
+      "app:HB-30119": { bkRow: "1", dealRow: "1", refused: "0", stReason: "Дубль заявки", stComment: "Тот же клиент уже ведётся по другой заявке", stBy: "Анна Петрова, 10.12.2026", step: "lost", contactWith: "client", pauseUntil: "-", pauseReason: "-", pausedFrom: "selection" },
+      "prj:58301": { bkRow: "1", dealRow: "1", refused: "0", stReason: "-", stComment: "0", stBy: "-", step: "showing", contactWith: "client", share: "40", pauseUntil: "-", pauseReason: "-", pausedFrom: "showing" },
+      "app:HB-30170": { bkRow: "1", dealRow: "1", refused: "0", stReason: "-", stComment: "0", stBy: "-", kind: "country", status: "in-work", step: "selection", chan: "media", stage: "preparing", partner: "partner:emirates-homes", accept: "accepted", acceptedAt: "10.12.2026 11:02", contactWith: "client", po: "PO-10761", country: "ОАЭ, Абу-Даби", counted: "1", created: "10.12.2026 10:40", title: "HB-30170", sub: "PO-10761 · ОАЭ, Абу-Даби", pauseUntil: "-", pauseReason: "-", pausedFrom: "selection" },
+      "client:lebedev": { dup: "1", phone: "+7 700 000 00 03" },
+      "client:sidorov": { dup: "0" },
+      "client:kovaleva": { dup: "0" },
+      "client:morozov": { dup: "1", email: "a.morozov@example.com", tg: "@a_morozov", interests: "ОАЭ, Таиланд, Испания, Португалия, Турция", keyNote: "971500000001" },
+
+      /* ===== Строки-заготовки: новые страны и проекты (создаются кнопками «Добавить страну», «Добавить проект») ===== */
+      "app:HB-30341": { bkRow: "1", dealRow: "1", refused: "0", exists: "0", kind: "country", status: "new", step: "new", chan: "b2b", partner: "-", accept: "-", parent: "req:58210", client: "client:morozov", po: "PO-10701", country: "Португалия", counted: "1", title: "HB-30341", sub: "PO-10701 · Клиент А. Морозов · Португалия" },
+      "app:HB-30342": { bkRow: "1", dealRow: "1", refused: "0", exists: "0", kind: "country", status: "new", step: "new", chan: "b2b", partner: "-", accept: "-", parent: "req:58210", client: "client:morozov", po: "PO-10702", country: "Греция", counted: "1", title: "HB-30342", sub: "PO-10702 · Клиент А. Морозов · Греция" },
+      "app:HB-30343": { exists: "0", kind: "country", status: "new", step: "new", chan: "b2b", partner: "-", accept: "-", parent: "req:58210", client: "client:morozov", po: "PO-10703", country: "-", counted: "1", title: "HB-30343", sub: "PO-10703 · Клиент А. Морозов" },
+      "app:HB-30344": { exists: "0", kind: "country", status: "new", step: "new", chan: "b2b", partner: "-", accept: "-", parent: "req:rq_k2m91", client: "client:lebedev", po: "PO-10704", country: "-", counted: "1", title: "HB-30344", sub: "PO-10704 · Клиент В. Лебедев" },
+      "prj:58601": { bkRow: "1", dealRow: "1", refused: "0", exists: "0", kind: "project", status: "new", step: "new", chan: "b2b", partner: "partner:emirates-homes", accept: "-", parent: "app:HB-30141", client: "client:morozov", po: "PO-10705", country: "-", counted: "1", title: "58601", sub: "PO-10705 · Клиент А. Морозов" }
+    }
+  });
+})();

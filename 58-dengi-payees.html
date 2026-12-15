@@ -1,0 +1,283 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Деньги · Реквизиты - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="dengi" data-tab="payees" data-page-roles="admin fin compl">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Ручная проверка реквизитов перед выплатой. <hb-info-tip text="Очередь версий реквизитов партнёров и агентов: не платить на чужой или неподтверждённый счёт. Решаете текущую версию записи; выплата берёт только подтверждённую версию. Ваша роль сверяет имя владельца счёта с документом личности и страну банка с каналом коридора, а затем решает судьбу версии."></hb-info-tip></p>
+
+<hb-notice tone="warn" title="Есть записи приёмочного прогона" icon="flask-conical">Это не деньги клиентов. <hb-info-tip text="Записи заведены приёмочным прогоном (окно 2026-08-07), признак виден по идентификатору записи."></hb-info-tip></hb-notice>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="В очереди" value="3" data-cnt="payee.review=pending" note="версий ждут проверки"></hb-kpi>
+  <hb-kpi label="Сверка личности" value="2" data-cnt="payee.flagId=1 & payee.review=pending" ring="67" tone="warn" note="из 3, имя, банк или страна"></hb-kpi>
+  <hb-kpi label="Счёт совпал" value="1" data-cnt="payee.flagDup=1 & payee.review=pending" ring="33" tone="warn" note="из 3, у других участников"></hb-kpi>
+  <hb-kpi label="Остановлены" value="1" data-cnt="payee.record=held & payee.review=pending" ring="33" tone="err" note="из 3, выплат нет"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-panel title="Очередь проверки" tip="Версии реквизитов партнёров и агентов, которые ждут ручной проверки перед выплатой.">
+  <button slot="actions" type="button" class="btn btn--s" data-act="toast:Очередь проверки реквизитов обновлена"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: очередь проверки реквизитов"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать CSV</span></button>
+  <hb-chips label="Фильтры очереди" multiple><hb-option count="2" data-l-filter="pa-table|payee.flagId=1" data-cnt="payee.flagId=1 & payee.review=pending">Сверка личности</hb-option><hb-option count="1" data-l-filter="pa-table|payee.flagDup=1" data-cnt="payee.flagDup=1 & payee.review=pending">Счёт совпал</hb-option><hb-option count="1" data-l-filter="pa-table|payee.record=held" data-cnt="payee.record=held & payee.review=pending">Остановлена</hb-option></hb-chips>
+  <hb-col-table id="pa-table" label="Очередь проверки реквизитов" sortable search="Участник, коридор, банк" min-width="1240px" data-cnt-foot="payee.review=pending">
+    <hb-col key="party" label="Участник" primary width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="cor" label="Коридор" width="140px"></hb-col>
+    <hb-col key="holder" label="Владелец счёта" width="minmax(170px, 1fr)"></hb-col>
+    <hb-col key="bank" label="Банк" width="minmax(200px, 1fr)"></hb-col>
+    <hb-col key="chg" label="Изменения" width="minmax(200px, 1.2fr)"></hb-col>
+    <hb-col key="ver" label="Версия" width="140px"></hb-col>
+    <hb-col key="acc" label="Запись" width="120px"></hb-col>
+    <hb-col key="at" label="Заведена" width="120px"></hb-col>
+    <hb-row key="PT-1042" open="pa-view" data-ent="payee:PT-1042" data-show-if="payee:PT-1042.review=pending">
+      <hb-cell sort="Emirates Homes LLC"><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">PT-1042</span></hb-cell>
+      <hb-cell sort="ОАЭ"><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">через брокера</span></hb-cell>
+      <hb-cell sort="Emirates Homes LLC"><span class="hbct__l1">Emirates Homes LLC</span></hb-cell>
+      <hb-cell sort="Emirates Example Bank"><span class="hbct__l1">Emirates Example Bank</span><span class="hbct__l2">AE</span></hb-cell>
+      <hb-cell sort="identity"><span class="hbct__l1">имя, банк или страна</span><hb-badge tone="warning">сверка личности</hb-badge><hb-badge tone="err">счёт совпал</hb-badge></hb-cell>
+      <hb-cell sort="ждёт проверки"><hb-badge tone="warning" data-f="$.review">ждёт проверки</hb-badge></hb-cell>
+      <hb-cell sort="действует"><hb-badge tone="ok" data-f="$.record">действует</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026</span><span class="hbct__l2">14:05</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия записи PT-1042">
+        <hb-item icon="check" open="pa-view" data-roles="admin fin compl">Решить</hb-item>
+        <hb-item icon="lock" open="pa-view" data-roles="admin fin compl" data-show-if="$.record=active">Остановить</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="AG-2210" open="pa-acc" data-ent="payee:AG-2210" data-show-if="payee:AG-2210.review=pending">
+      <hb-cell sort="Ирина Соколова"><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">AG-2210</span></hb-cell>
+      <hb-cell sort="Казахстан"><span class="hbct__l1">Казахстан</span><span class="hbct__l2">прямая выплата</span></hb-cell>
+      <hb-cell sort="Irina Sokolova"><span class="hbct__l1">Irina Sokolova</span></hb-cell>
+      <hb-cell sort="Example Bank Kazakhstan"><span class="hbct__l1">Example Bank Kazakhstan</span><span class="hbct__l2">KZ</span></hb-cell>
+      <hb-cell sort="account_only"><span class="hbct__l1">только счёт</span><span class="hbct__l2">в том же банке</span></hb-cell>
+      <hb-cell sort="ждёт проверки"><hb-badge tone="warning" data-f="$.review">ждёт проверки</hb-badge></hb-cell>
+      <hb-cell sort="действует"><hb-badge tone="ok" data-f="$.record">действует</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span><span class="hbct__l2">09:40</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия записи AG-2210">
+        <hb-item icon="check" open="pa-acc" data-roles="admin fin compl">Решить</hb-item>
+        <hb-item icon="lock" open="pa-acc" data-roles="admin fin compl" data-show-if="$.record=active">Остановить</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="PT-1077" open="pa-hold" data-ent="payee:PT-1077" data-show-if="payee:PT-1077.review=pending">
+      <hb-cell sort="Siam Estate Co."><span class="hbct__l1">Siam Estate Co.</span><span class="hbct__l2">PT-1077</span></hb-cell>
+      <hb-cell sort="Таиланд"><span class="hbct__l1">Таиланд</span><span class="hbct__l2">через шлюз</span></hb-cell>
+      <hb-cell sort="Siam Estate Co. Ltd"><span class="hbct__l1">Siam Estate Co. Ltd</span></hb-cell>
+      <hb-cell sort="Example Bank Thailand"><span class="hbct__l1">Example Bank Thailand</span><span class="hbct__l2">TH</span></hb-cell>
+      <hb-cell sort="initial"><span class="hbct__l1">первое заведение</span><hb-badge tone="muted">запись остановлена</hb-badge></hb-cell>
+      <hb-cell sort="ждёт проверки"><hb-badge tone="warning" data-f="$.review">ждёт проверки</hb-badge></hb-cell>
+      <hb-cell sort="остановлена"><hb-badge tone="err" data-f="$.record">остановлена</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-08"><span class="hbct__l1">08.12.2026</span><span class="hbct__l2">17:22</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия записи PT-1077">
+        <hb-item icon="check" open="pa-hold" data-roles="admin fin compl">Решить</hb-item>
+        <hb-item icon="lock" open="pa-hold" data-roles="admin fin compl" data-show-if="$.record=held">Снять остановку</hb-item>
+      </hb-menu>
+    </hb-row>
+  </hb-col-table>
+  <hb-list-foot from="1" to="3" total="3" page="1" pages="1"></hb-list-foot>
+</hb-panel>
+
+<hb-drawer id="pa-view" title="Проверка реквизитов" eyebrow="Emirates Homes LLC" width="640">
+  <div class="stack">
+  <hb-panel title="Что проверяем">
+    <p class="note">Сверьте имя, страну банка и шлюз. <hb-info-tip text="Имя владельца счёта с документом личности, страну банка с каналом коридора, назначение шлюза с основанием шлюзового порядка."></hb-info-tip></p>
+    <hb-notice tone="warn" title="Счёт есть у других участников" icon="triangle-alert">Совпадение с PT-1077 и AG-2234. <hb-info-tip text="Совпадение бывает честным (семья, один офис), поэтому оно не запрет, а требование разобрать и отметить разбор."></hb-info-tip></hb-notice>
+    <hb-kv>
+      <hb-fact label="Участник"><span data-f="$.name" data-f-as="text">Emirates Homes LLC (PT-1042)</span></hb-fact>
+      <hb-fact label="Коридор"><span data-f="$.corridor" data-f-as="text">ОАЭ</span></hb-fact>
+      <hb-fact label="Канал"><span data-f="$.channel" data-f-as="text">через лицензированного брокера</span></hb-fact>
+      <hb-fact label="Валюта"><span data-f="$.cur" data-f-as="text">AED</span></hb-fact>
+      <hb-fact label="Запись"><span data-f="$.record" data-f-as="label">действует</span></hb-fact>
+      <hb-fact label="Кто получатель">юридическое лицо</hb-fact>
+      <hb-fact label="Что изменилось"><span data-f="$.changed" data-f-as="text">затронуты имя, банк или страна: нужна повторная сверка личности</span></hb-fact>
+      <hb-fact label="Владелец счёта"><span data-f="$.holder" data-f-as="text">Emirates Homes LLC</span></hb-fact>
+      <hb-fact label="Банк"><span data-f="$.bank" data-f-as="text">Emirates Example Bank</span></hb-fact>
+      <hb-fact label="Страна банка"><span data-f="$.country" data-f-as="text">AE</span></hb-fact>
+      <hb-fact label="Адрес получателя">Office 12, Example Tower, Dubai</hb-fact>
+      <hb-fact label="IBAN">AE00 0000 0000 0000 0000 000</hb-fact>
+      <hb-fact label="SWIFT или BIC">EXAMAEAD</hb-fact>
+      <hb-fact label="Номер счёта">не указан</hb-fact>
+      <hb-fact label="Юридическое лицо">Emirates Homes LLC</hb-fact>
+      <hb-fact label="Свидетельство счёта">https://docs.example.com/own/pt1042.pdf</hb-fact>
+    </hb-kv>
+  </hb-panel>
+  <hb-notice tone="ok" icon="circle-check" title="Версия решена" data-live-only data-show-if="$.review=verified,rejected">Решение: <span data-f="$.review" data-f-as="label">-</span>. Основание: <span data-f="$.basis" data-f-as="text">-</span>.</hb-notice>
+  <hb-panel title="Решение по версии" data-show-if="$.review=pending">
+    <p class="note">Основание обязательно. <hb-info-tip text="Ссылка на свидетельство сверки личности обязательна там, где изменение затрагивает имя, банк или страну."></hb-info-tip></p>
+    <div class="stack">
+      <hb-text-field id="pv-why" label="Основание решения" required data-roles="admin fin compl"></hb-text-field>
+      <hb-link-field id="pv-link" label="Сверка личности" placeholder="https://" hint="Ссылка на документ проверки" required data-roles="admin fin compl"></hb-link-field>
+      <hb-check label="Совпадение счёта разобрано" data-roles="admin fin compl"></hb-check>
+      <div class="row--gap">
+        <button type="button" class="btn btn--acc" data-open="pa-ask-verify" data-roles="admin fin compl" data-act="need:#pv-why,#pv-link; $.basis=#pv-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить</button>
+        <button type="button" class="btn btn--danger" data-open="pa-ask-reject" data-roles="admin fin compl" data-act="need:#pv-why; $.basis=#pv-why"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отклонить</button>
+      </div>
+    </div>
+  </hb-panel>
+  <hb-panel title="Остановка записи">
+    <p class="note">Остановленная запись не даёт инструкций на выплату. <hb-info-tip text="Ни по одной версии. Снять остановку должен не тот, кто её поставил."></hb-info-tip></p>
+    <div class="stack">
+      <hb-text-field id="pv-hwhy" label="Основание остановки" hint="Или снятия" data-roles="admin fin compl"></hb-text-field>
+      <div class="row--gap">
+        <button type="button" data-mock-only class="btn btn--s" data-open="pa-ask-hold" data-roles="admin fin compl">Остановить</button><button type="button" data-live-only data-show-if="$.record=active" class="btn btn--s" data-open="pa-ask-hold" data-roles="admin fin compl" data-act="need:#pv-hwhy; $.basis=#pv-hwhy">Остановить</button>
+        <button type="button" data-mock-only class="btn btn--s" data-open="pa-ask-unhold" data-roles="admin fin compl" disabled>Снять остановку</button><button type="button" data-live-only data-show-if="$.record=held" class="btn btn--s" data-open="pa-ask-unhold" data-roles="admin fin compl" data-act="need:#pv-hwhy; $.basis=#pv-hwhy">Снять остановку</button>
+      </div>
+    </div>
+  </hb-panel>
+  <hb-switch label="Открыть следующую" hint="Не откроется, если аудит дал предупреждение." checked></hb-switch>
+  </div>
+  <button slot="foot" type="button" class="btn" data-open="pa-view" data-act="toast:Предыдущей записи в очереди нет">Предыдущая</button>
+  <button slot="foot" type="button" class="btn" data-open="pa-view" data-act="toast:Следующая запись очереди открыта">Следующая</button>
+</hb-drawer>
+
+<hb-drawer id="pa-acc" title="Проверка реквизитов" eyebrow="Ирина Соколова" width="640">
+  <div class="stack">
+  <hb-panel title="Что проверяем">
+    <p class="note">Сверьте имя, страну банка и шлюз. <hb-info-tip text="Имя владельца счёта с документом личности, страну банка с каналом коридора, назначение шлюза с основанием шлюзового порядка."></hb-info-tip></p>
+    <hb-kv>
+      <hb-fact label="Участник"><span data-f="$.name" data-f-as="text">Ирина Соколова (AG-2210)</span></hb-fact>
+      <hb-fact label="Коридор"><span data-f="$.corridor" data-f-as="text">Казахстан</span></hb-fact>
+      <hb-fact label="Канал"><span data-f="$.channel" data-f-as="text">прямая выплата</span></hb-fact>
+      <hb-fact label="Валюта"><span data-f="$.cur" data-f-as="text">USD</span></hb-fact>
+      <hb-fact label="Запись"><span data-f="$.record" data-f-as="label">действует</span></hb-fact>
+      <hb-fact label="Кто получатель">физическое лицо</hb-fact>
+      <hb-fact label="Что изменилось"><span data-f="$.changed" data-f-as="text">сменился только счёт в том же банке</span></hb-fact>
+      <hb-fact label="Владелец счёта"><span data-f="$.holder" data-f-as="text">Irina Sokolova</span></hb-fact>
+      <hb-fact label="Банк"><span data-f="$.bank" data-f-as="text">Example Bank Kazakhstan</span></hb-fact>
+      <hb-fact label="Страна банка"><span data-f="$.country" data-f-as="text">KZ</span></hb-fact>
+      <hb-fact label="Адрес получателя">Алматы, ул. Примерная, 1</hb-fact>
+      <hb-fact label="IBAN">KZ00 0000 0000 0000 0000</hb-fact>
+      <hb-fact label="SWIFT или BIC">EXMPKZKA</hb-fact>
+      <hb-fact label="Номер счёта">не указан</hb-fact>
+      <hb-fact label="Юридическое лицо">не указано</hb-fact>
+      <hb-fact label="Свидетельство счёта">не приложено</hb-fact>
+    </hb-kv>
+  </hb-panel>
+  <hb-notice tone="ok" icon="circle-check" title="Версия решена" data-live-only data-show-if="$.review=verified,rejected">Решение: <span data-f="$.review" data-f-as="label">-</span>. Основание: <span data-f="$.basis" data-f-as="text">-</span>.</hb-notice>
+  <hb-panel title="Решение по версии" data-show-if="$.review=pending">
+    <p class="note">Основание обязательно. <hb-info-tip text="Ссылка на свидетельство сверки личности обязательна там, где изменение затрагивает имя, банк или страну."></hb-info-tip></p>
+    <div class="stack">
+      <hb-text-field id="pc-why" label="Основание решения" required data-roles="admin fin compl"></hb-text-field>
+      <hb-link-field id="pc-link" label="Сверка личности" placeholder="https://" hint="Не нужна: сменился только счёт." data-roles="admin fin compl"></hb-link-field>
+      <div class="row--gap">
+        <button type="button" class="btn btn--acc" data-open="pa-ask-verify" data-roles="admin fin compl" data-act="need:#pc-why; $.basis=#pc-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить</button>
+        <button type="button" class="btn btn--danger" data-open="pa-ask-reject" data-roles="admin fin compl" data-act="need:#pc-why; $.basis=#pc-why"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отклонить</button>
+      </div>
+    </div>
+  </hb-panel>
+  <hb-panel title="Остановка записи">
+    <p class="note">Остановленная запись не даёт инструкций на выплату. <hb-info-tip text="Ни по одной версии. Снять остановку должен не тот, кто её поставил."></hb-info-tip></p>
+    <div class="stack">
+      <hb-text-field id="pc-hwhy" label="Основание остановки" hint="Или снятия" data-roles="admin fin compl"></hb-text-field>
+      <div class="row--gap">
+        <button type="button" data-mock-only class="btn btn--s" data-open="pa-ask-hold" data-roles="admin fin compl">Остановить</button><button type="button" data-live-only data-show-if="$.record=active" class="btn btn--s" data-open="pa-ask-hold" data-roles="admin fin compl" data-act="need:#pc-hwhy; $.basis=#pc-hwhy">Остановить</button>
+        <button type="button" data-mock-only class="btn btn--s" data-open="pa-ask-unhold" data-roles="admin fin compl" disabled>Снять остановку</button><button type="button" data-live-only data-show-if="$.record=held" class="btn btn--s" data-open="pa-ask-unhold" data-roles="admin fin compl" data-act="need:#pc-hwhy; $.basis=#pc-hwhy">Снять остановку</button>
+      </div>
+    </div>
+  </hb-panel>
+  <hb-switch label="Открыть следующую" hint="Не откроется, если аудит дал предупреждение." checked></hb-switch>
+  </div>
+  <button slot="foot" type="button" class="btn" data-open="pa-acc" data-act="toast:Предыдущей записи в очереди нет">Предыдущая</button>
+  <button slot="foot" type="button" class="btn" data-open="pa-acc" data-act="toast:Следующая запись очереди открыта">Следующая</button>
+</hb-drawer>
+
+<hb-drawer id="pa-hold" title="Проверка реквизитов" eyebrow="Siam Estate Co." width="640">
+  <div class="stack">
+  <hb-panel title="Что проверяем">
+    <p class="note">Сверьте имя, страну банка и шлюз. <hb-info-tip text="Имя владельца счёта с документом личности, страну банка с каналом коридора, назначение шлюза с основанием шлюзового порядка."></hb-info-tip></p>
+    <hb-notice tone="warn" title="Счёт есть у других участников" icon="triangle-alert">Совпадение с PT-1042. <hb-info-tip text="Совпадение бывает честным (семья, один офис), поэтому оно не запрет, а требование разобрать и отметить разбор."></hb-info-tip></hb-notice>
+    <hb-kv>
+      <hb-fact label="Участник"><span data-f="$.name" data-f-as="text">Siam Estate Co. (PT-1077)</span></hb-fact>
+      <hb-fact label="Коридор"><span data-f="$.corridor" data-f-as="text">Таиланд</span></hb-fact>
+      <hb-fact label="Канал"><span data-f="$.channel" data-f-as="text">через шлюз</span></hb-fact>
+      <hb-fact label="Валюта"><span data-f="$.cur" data-f-as="text">THB</span></hb-fact>
+      <hb-fact label="Запись"><span data-f="$.record" data-f-as="label">остановлена</span></hb-fact>
+      <hb-fact label="Кто получатель">шлюз через лицензированного брокера</hb-fact>
+      <hb-fact label="Что изменилось"><span data-f="$.changed" data-f-as="text">первое заведение</span></hb-fact>
+      <hb-fact label="Владелец счёта"><span data-f="$.holder" data-f-as="text">Siam Estate Co. Ltd</span></hb-fact>
+      <hb-fact label="Банк"><span data-f="$.bank" data-f-as="text">Example Bank Thailand</span></hb-fact>
+      <hb-fact label="Страна банка"><span data-f="$.country" data-f-as="text">TH</span></hb-fact>
+      <hb-fact label="Адрес получателя">Bangkok, Example Road 5</hb-fact>
+      <hb-fact label="IBAN">не указан</hb-fact>
+      <hb-fact label="SWIFT или BIC">EXMPTHBK</hb-fact>
+      <hb-fact label="Номер счёта">000-0-00000-0</hb-fact>
+      <hb-fact label="Юридическое лицо">Siam Estate Co. Ltd</hb-fact>
+      <hb-fact label="Свидетельство счёта">https://docs.example.com/own/pt1077.pdf</hb-fact>
+    </hb-kv>
+  </hb-panel>
+  <hb-notice tone="ok" icon="circle-check" title="Версия решена" data-live-only data-show-if="$.review=verified,rejected">Решение: <span data-f="$.review" data-f-as="label">-</span>. Основание: <span data-f="$.basis" data-f-as="text">-</span>.</hb-notice>
+  <hb-panel title="Решение по версии" data-show-if="$.review=pending">
+    <p class="note">Основание обязательно. <hb-info-tip text="Ссылка на свидетельство сверки личности обязательна там, где изменение затрагивает имя, банк или страну."></hb-info-tip></p>
+    <div class="stack">
+      <hb-text-field id="ph-why" label="Основание решения" required data-roles="admin fin compl"></hb-text-field>
+      <hb-link-field id="ph-link" label="Сверка личности" placeholder="https://" hint="Ссылка на документ проверки" required data-roles="admin fin compl"></hb-link-field>
+      <hb-check label="Совпадение счёта разобрано" data-roles="admin fin compl"></hb-check>
+      <div class="row--gap">
+        <button type="button" class="btn btn--acc" data-open="pa-ask-verify" data-roles="admin fin compl" data-act="need:#ph-why,#ph-link; $.basis=#ph-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить</button>
+        <button type="button" class="btn btn--danger" data-open="pa-ask-reject" data-roles="admin fin compl" data-act="need:#ph-why; $.basis=#ph-why"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отклонить</button>
+      </div>
+    </div>
+  </hb-panel>
+  <hb-panel title="Остановка записи">
+    <p class="note">Запись остановлена, инструкций по ней нет. <hb-info-tip text="Снять остановку должен не тот, кто её поставил."></hb-info-tip></p>
+    <div class="stack">
+      <hb-text-field id="ph-hwhy" label="Основание остановки" hint="Или снятия" data-roles="admin fin compl"></hb-text-field>
+      <div class="row--gap">
+        <button type="button" data-mock-only class="btn btn--s" data-open="pa-ask-hold" data-roles="admin fin compl" disabled>Остановить</button><button type="button" data-live-only data-show-if="$.record=active" class="btn btn--s" data-open="pa-ask-hold" data-roles="admin fin compl" data-act="need:#ph-hwhy; $.basis=#ph-hwhy">Остановить</button>
+        <button type="button" data-mock-only class="btn btn--s" data-open="pa-ask-unhold" data-roles="admin fin compl">Снять остановку</button><button type="button" data-live-only data-show-if="$.record=held" class="btn btn--s" data-open="pa-ask-unhold" data-roles="admin fin compl" data-act="need:#ph-hwhy; $.basis=#ph-hwhy">Снять остановку</button>
+      </div>
+    </div>
+  </hb-panel>
+  <hb-switch label="Открыть следующую" hint="Не откроется, если аудит дал предупреждение." checked></hb-switch>
+  </div>
+  <button slot="foot" type="button" class="btn" data-open="pa-hold" data-act="toast:Предыдущей записи в очереди нет">Предыдущая</button>
+  <button slot="foot" type="button" class="btn" data-open="pa-hold" data-act="toast:Следующая запись очереди открыта">Следующая</button>
+</hb-drawer>
+
+<hb-confirm id="pa-ask-verify" title="Подтвердить реквизиты?" data-f-title="Подтвердить реквизиты: {$.name}?" confirm="Подтвердить" data-act="$.review=verified; log:$|payee|shield|in|Реквизиты подтверждены|Основание: {$.basis}; toast:Реквизиты подтверждены: по ним можно формировать выплату">Реквизиты пойдут в выплату, запишется строка аудита. <hb-info-tip text="Подтверждать не может сам владелец записи и тот, кто её завёл."></hb-info-tip></hb-confirm>
+<hb-confirm id="pa-ask-reject" title="Отклонить версию?" data-f-title="Отклонить версию реквизитов: {$.name}?" tone="danger" confirm="Отклонить" data-act="$.review=rejected; log:$|payee|x|bad|Версия реквизитов отклонена|Основание: {$.basis}; toast:Версия отклонена: участнику нужна новая">Участнику понадобится новая версия, а не повтор той же.</hb-confirm>
+<hb-confirm id="pa-ask-hold" title="Остановить запись?" data-f-title="Остановить запись: {$.name}?" tone="danger" confirm="Остановить" data-act="$.record=held; log:$|payee|lock|bad|Запись остановлена|Основание: {$.basis}; toast:Запись остановлена: инструкции по ней не формируются">Инструкции по записи перестанут формироваться.</hb-confirm>
+<hb-confirm id="pa-ask-unhold" title="Снять остановку?" data-f-title="Снять остановку: {$.name}?" confirm="Снять" data-act="$.record=active; log:$|payee|lock|in|Остановка снята|Основание: {$.basis}; toast:Остановка снята: запись снова участвует в выплатах">Запись снова будет участвовать в выплатах.</hb-confirm>
+
+<hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
+<div data-mock-only class="stack">
+  <hb-empty kind="genuine" icon="inbox" title="Проверять нечего">Денежный контур не включён: выплат пока нет, поэтому очередь пуста. <hb-info-tip text="Пока контур не включён ни по одному коридору, реквизиты сдавать незачем. Пустая очередь здесь говорит о деньгах, а не о работе платформы. Реквизиты партнёров заведены, карточки клиентов приходят, но очередь пуста из-за выключенного контура, а не потому, что всё проверено."></hb-info-tip></hb-empty>
+  <hb-empty kind="filtered" icon="search" title="Ничего не найдено">Измените поиск или снимите чипы.</hb-empty>
+  <hb-loading shape="table" rows="4" label="Читаем очередь проверки реквизитов."></hb-loading>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось прочитать очередь">Попробуйте ещё раз.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Раздел за другими ролями">Полномочия в деньгах разделены. <hb-info-tip text="Разделение полномочий в денежном контуре несущее: кто собирает состав выплаты, тот её не утверждает, а кто заводит поступление, тот не назначает адресата платежа."></hb-info-tip></hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Версия реквизитов не читается">Версии нет в документе записи. <hb-info-tip text="У записи назван идентификатор текущей версии, а самой версии в документе нет. Это расхождение данных, а не решение человека: форму подтверждения показывать нечему."></hb-info-tip></hb-empty>
+  <hb-panel title="Решение записано" tip="Какое сообщение видно после каждого решения по версии или записи.">
+    <p class="note">Версия подтверждена: по этим реквизитам можно формировать выплату.</p>
+    <hb-kv>
+      <hb-fact label="Версия подтверждена">По этим реквизитам можно формировать выплату. Запись ушла из очереди.</hb-fact>
+      <hb-fact label="Версия отклонена">Участнику нужна новая версия, а не повтор той же.</hb-fact>
+      <hb-fact label="Запись остановлена">Инструкции по ней не формируются.</hb-fact>
+      <hb-fact label="Остановка снята">Запись снова участвует в выплатах.</hb-fact>
+    </hb-kv>
+  </hb-panel>
+  <hb-notice tone="err" title="Решение записано, аудит нет (207)" icon="circle-alert">Строка аудита не сохранилась, следующая запись не откроется.</hb-notice>
+  <hb-notice tone="err" title="Роль не вправе решать (403)" icon="circle-alert">Решают полный администратор, финансист и комплаенс.</hb-notice>
+  <hb-notice tone="err" title="Проверяющий - сам владелец записи (403)" icon="circle-alert">Свою запись проверить нельзя.</hb-notice>
+  <hb-notice tone="err" title="Проверяющий завёл эту запись (403)" icon="circle-alert">Запись должен проверить другой человек.</hb-notice>
+  <hb-notice tone="err" title="Нет сверки личности (409)" icon="circle-alert">Изменены имя, банк или страна: приложите документ.</hb-notice>
+  <hb-notice tone="err" title="Совпадение счёта не признано (409)" icon="circle-alert">Отметьте, что совпадение с другими участниками разобрано.</hb-notice>
+  <hb-notice tone="err" title="Снять остановку нельзя (403)" icon="circle-alert">Остановку поставили вы: снять её должен другой человек.</hb-notice>
+  <hb-notice tone="warn" title="Решить можно только текущую версию" icon="triangle-alert">Версия устарела или уже решена: перечитайте очередь.</hb-notice>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка «Смотреть очередь, открыть версию реквизитов» (Админ, ФИН, Компл.): data-page-roles admin fin compl; таблица очереди со столбцами «Участник», «Коридор», «Владелец счёта», «Банк», «Изменения», «Версия», «Запись», «Заведена» (канал, страна банка и кто получатель - в шторке), поиск «Участник, коридор, банк», три чипа («Сверка личности», «Счёт совпал», «Остановлена»), кнопка «Обновить», шторка «Проверка реквизитов» с разделом «Что проверяем» (все реквизиты, предупреждение о совпадении отпечатка счёта), «Предыдущая» и «Следующая», переключатель «Открыть следующую».</li>
+<li>Строка «Подтвердить реквизиты» / «Отклонить версию» (Админ, ФИН, Компл.; основание и свидетельство сверки обязательны): раздел «Решение по версии» в шторке с полями «Основание решения», «Сверка личности» (у записи со сменой только счёта необязательно), флажком признания совпадения, кнопками и подтверждениями; ФИН теперь видит их (было: нет, сервер 403); отказы сервера 403 и 409 и предупреждение аудита 207 в состояниях.</li>
+<li>Строка «Остановить» / «Снять остановку» (Админ, ФИН, Компл.; снять может не тот, кто поставил): раздел «Остановка записи» в шторке (у остановленной записи PT-1077 активна только «Снять остановку»), пункт в меню строки, подтверждения; отказ при снятии тем же человеком в состояниях.</li>
+<li>Строка «Скачать CSV» (Админ, ФИН, Компл.): кнопка над таблицей, у остальных ролей скрыта вместе со страницей (было: видна без проверки права).</li>
+<li>Состояния: пустая очередь с причиной «Денежный контур не включён», ничего не найдено, загрузка, ошибка чтения, нет доступа, версия не читается, «Решение записано», окно приёмочного прогона.</li>
+<li>Вид (проход 13.12.2026): сводка очереди плитками (в очереди 3, сверка личности 2, счёт совпал 1, остановлены 1, числа как у чипов и таблицы); чипы, таблица и подвал в панели «Очередь проверки», «Обновить» и «Скачать CSV» в кнопках панели; в состояниях плашка «Денежный контур не включён» слита с пустым состоянием, четыре зелёные плашки результата решения собраны в панель «Решение записано», предупреждения и ошибки оставлены плашками.</li>
+<li>Ссылки на другие страницы не нужны. Пункты BIT-145: нет отдельных.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: тон бейджа «error» (нет в библиотеке, рисовался зелёным) заменён на «err»; у плашки «Денежный контур не включён» убран несуществующий тон «neutral» ; нужны компоненты: нет ; не исправить: нет -->
+</body></html>

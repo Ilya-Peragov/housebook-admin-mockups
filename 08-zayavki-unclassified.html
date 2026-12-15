@@ -1,0 +1,624 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявки · Неразобранные - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="zayavki" data-tab="unclassified" data-page-roles="admin fin rpo mpo mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div data-mock-only>
+<div class="row--gap">
+  <hb-select aria-label="Период" placeholder="Месяц">
+    <hb-option>Неделя</hb-option><hb-option selected>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option>Свои даты</hb-option>
+  </hb-select>
+  <hb-date-range label="Период" preset="last30" compact></hb-date-range>
+  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+  <hb-info-tip text="Период по дате приёма заявки, действует на сводку и список. Страны здесь нет: неразобранная заявка её ещё не получила."></hb-info-tip>
+</div>
+
+<hb-notice icon="send" title="Каждая заявка уходит в Telegram Housebook Ops">Нет подходящего правила - создайте его в «Источниках заявок». <hb-info-tip text="В сообщении причина словами, без данных клиента, и кнопки «Открыть» и «Правила»."></hb-info-tip><a slot="action" class="btn btn--s" href="81-sistema-sources-messengers.html" data-roles="admin rpo mi" data-view="fin">Правила</a></hb-notice>
+
+<hb-panel>
+  <hb-sec-head title="Разбор за период" tip="Те же заявки, что в списке: открытые (новые и в работе) и разобранные. Числа сходятся с подразделами."></hb-sec-head>
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="Открытые" value="4" tone="warn" note="ждут разбора" tip="Новые и в работе: подраздел «Открытые»." data-cnt="req.r10=1 & req.tstat=new,in-work & req.status!=spam,deleted"></hb-kpi>
+    <hb-kpi label="Без ответственного" value="2" tone="warn" note="из 4 открытых" ring="50" tip="Новые заявки: их ещё никто не взял в работу." data-cnt="unc.status=new,in-work & unc.owner=-"></hb-kpi>
+    <hb-kpi label="Разобрано" value="2" note="из 6 за период" ring="33" data-cnt="req.r10=1 & req.tstat=done & req.status!=spam,deleted"></hb-kpi>
+    <hb-kpi label="Сбой Bitrix" value="1" tone="err" note="из 2 разобранных" ring="50" open="triage-failed" tip="Заявка роздана, но запись в Bitrix не прошла. Плитка открывает заявку с кнопкой «Повторить»." data-cnt="unc.bitrix=failed"></hb-kpi>
+  </hb-kpi-grid>
+  <div class="ov-grid ov-grid--even">
+    <div class="stack">
+      <h3 class="h5">Статусы</h3>
+      <hb-share-bar label="Неразобранные по статусам" total="6">
+        <hb-option value="2" tone="warn">Новые</hb-option>
+        <hb-option value="2" tone="1">В работе</hb-option>
+        <hb-option value="2" tone="muted">Разобраны</hb-option>
+      </hb-share-bar>
+    </div>
+    <div class="stack">
+      <h3 class="h5">Ответственные</h3>
+      <hb-bar-list label="Заявки по ответственным">
+        <hb-option value="2" tone="warn">Не назначен</hb-option>
+        <hb-option value="2">Анна Петрова</hb-option>
+        <hb-option value="2">Илья Волков</hb-option>
+        <hb-option value="0">Сергей Ким</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+</hb-panel>
+
+<div data-live-only><hb-sec-head title="Разобранные заявки"></hb-sec-head>
+<hb-col-table id="unc-done-live" label="Разобранные заявки" sortable min-width="1560px">
+      <hb-col key="date" label="Принята" width="150px"></hb-col>
+      <hb-col key="client" label="Клиент" primary width="minmax(170px, 1.1fr)"></hb-col>
+      <hb-col key="email" label="Email" width="minmax(170px, 1fr)"></hb-col>
+      <hb-col key="mode" label="Способ связи" width="120px"></hb-col>
+      <hb-col key="src" label="Источник" width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-col key="utm" label="UTM" width="minmax(150px, 1fr)"></hb-col>
+      <hb-col key="camp" label="utm_campaign" width="minmax(130px, 1fr)"></hb-col>
+      <hb-col key="cont" label="utm_content" width="minmax(110px, 1fr)"></hb-col>
+      <hb-col key="status" label="Статус" width="120px"></hb-col>
+      <hb-col key="owner" label="Ответственный" width="minmax(150px, 1fr)"></hb-col>
+      <hb-row data-ent="unc:PO-20902" data-show-if="unc:PO-20902.status=done" key="PO-20902" open="triage-done">
+        <hb-cell sort="2026-12-11 11:30"><span class="hbct__l1">11.12.2026 11:30</span><span class="hbct__l2">PO-20902</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент Г. Ким</span><span class="hbct__l2">+66 80 000 00 14</span></hb-cell>
+        <hb-cell><span class="hbct__l1">client.g@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Live Manager</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Лендинг: /invest-thailand</span><span class="hbct__l2">Source: lp_unknown_th</span></hb-cell>
+        <hb-cell><span class="hbct__l1">google / cpc</span></hb-cell>
+        <hb-cell><span class="hbct__l1">th_invest_dec</span></hb-cell>
+        <hb-cell><span class="hbct__l1">text_ad_2</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="done">Разобрана</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">Анна Петрова</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки PO-20902">
+          <hb-item icon="pencil" open="triage" data-roles="admin rpo mpo mi">Изменить источник</hb-item>
+          <hb-item icon="info" open="triage-done">Подробнее</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20880" data-show-if="unc:PO-20880.status=done" key="PO-20880" open="triage-failed">
+        <hb-cell sort="2026-12-10 10:05"><span class="hbct__l1">10.12.2026 10:05</span><span class="hbct__l2">PO-20880</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент Е. Титов</span><span class="hbct__l2">+971 55 000 00 16</span></hb-cell>
+        <hb-cell><span class="hbct__l1">client.e@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Live Manager</span></hb-cell>
+        <hb-cell><span class="hbct__l1">WhatsApp: линия 20</span><span class="hbct__l2">Source: wa_line20_unmapped</span></hb-cell>
+        <hb-cell><span class="hbct__l1">wa / direct</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="done">Разобрана</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">Илья Волков</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки PO-20880">
+          <hb-item icon="pencil" open="triage" data-roles="admin rpo mpo mi">Изменить источник</hb-item>
+          <hb-item icon="info" open="triage-failed">Подробнее</hb-item>
+        </hb-menu>
+      </hb-row>
+  <hb-row data-ent="unc:PO-20931" data-show-if="unc:PO-20931.status=done" key="PO-20931" open="triage-new">
+        <hb-cell sort="2026-12-12 09:41"><span class="hbct__l1">12.12.2026 09:41</span><span class="hbct__l2">PO-20931</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент А. Лебедев</span><span class="hbct__l2">+971 50 000 00 11</span></hb-cell>
+        <hb-cell><span class="hbct__l1">a.lebedev@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Live Manager</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Facebook Ads - Dubai Q4</span><span class="hbct__l2">Source: fb_leadform_v7</span></hb-cell>
+        <hb-cell><span class="hbct__l1">facebook / paid_social</span></hb-cell>
+        <hb-cell><span class="hbct__l1">dubai_villas_dec</span></hb-cell>
+        <hb-cell><span class="hbct__l1">carousel_03</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" status="new"></hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки PO-20931"><hb-item icon="pencil" open="triage" data-roles="admin rpo mpo mi">Изменить источник</hb-item><hb-item icon="info" open="triage-done">Подробнее</hb-item></hb-menu>
+      </hb-row>
+<hb-row data-ent="unc:PO-20927" data-show-if="unc:PO-20927.status=done" key="PO-20927" open="triage">
+        <hb-cell sort="2026-12-12 08:15"><span class="hbct__l1">12.12.2026 08:15</span><span class="hbct__l2">PO-20927</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент Б. Соколова</span><span class="hbct__l2">+7 700 000 00 12</span></hb-cell>
+        <hb-cell><span class="hbct__l1">client.b@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Live Manager</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Telegram: неизвестный бот</span><span class="hbct__l2">Source: tg_deeplink_x19</span></hb-cell>
+        <hb-cell><span class="hbct__l1">tg / bot</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" status="in-work"></hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">Анна Петрова (вы)</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки PO-20927"><hb-item icon="pencil" open="triage" data-roles="admin rpo mpo mi">Изменить источник</hb-item><hb-item icon="info" open="triage-done">Подробнее</hb-item></hb-menu>
+      </hb-row>
+<hb-row data-ent="unc:PO-20915" data-show-if="unc:PO-20915.status=done" key="PO-20915" open="triage-foreign">
+        <hb-cell sort="2026-12-11 17:02"><span class="hbct__l1">11.12.2026 17:02</span><span class="hbct__l2">PO-20915</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент В. Орлов</span><span class="hbct__l2">+90 530 000 00 13</span></hb-cell>
+        <hb-cell><span class="hbct__l1">client.v@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Live Manager</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Передача агента: Prime Realty</span><span class="hbct__l2">Source: partner_transfer</span></hb-cell>
+        <hb-cell><span class="hbct__l1">agent / referral</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" status="in-work"></hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">Илья Волков</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки PO-20915"><hb-item icon="pencil" open="triage" data-roles="admin rpo mpo mi">Изменить источник</hb-item><hb-item icon="info" open="triage-done">Подробнее</hb-item></hb-menu>
+      </hb-row>
+<hb-row data-ent="unc:PO-20898" data-show-if="unc:PO-20898.status=done" key="PO-20898" open="triage-type">
+        <hb-cell sort="2026-12-10 19:48"><span class="hbct__l1">10.12.2026 19:48</span><span class="hbct__l2">PO-20898</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент Д. Ахметов</span><span class="hbct__l2">+7 701 000 00 15</span></hb-cell>
+        <hb-cell><span class="hbct__l1">client.d@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Live Manager</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Instagram: история</span><span class="hbct__l2">Source: ig_direct_story</span></hb-cell>
+        <hb-cell><span class="hbct__l1">instagram / story</span></hb-cell>
+        <hb-cell><span class="hbct__l1">uae_story_dec</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" status="new"></hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки PO-20898"><hb-item icon="pencil" open="triage" data-roles="admin rpo mpo mi">Изменить источник</hb-item><hb-item icon="info" open="triage-done">Подробнее</hb-item></hb-menu>
+      </hb-row>
+</hb-col-table>
+</div>
+
+
+
+</div>
+
+<hb-list-screen label="Заявки: Неразобранные" sub-label="Подразделы">
+  <p slot="head" class="note">Не подошли ни под одну категорию: нужен ручной разбор</p>
+  <hb-option selected data-act="page:unc-list.tab=open; toast:Подраздел: Открытые">Открытые</hb-option>
+  <hb-option count="2" data-cnt="req.r10=1 & req.tstat=new & req.status!=spam,deleted" data-act="page:unc-list.tab=new; toast:Подраздел: Новые">Новые</hb-option>
+  <hb-option count="2" data-cnt="req.r10=1 & req.tstat=in-work & req.status!=spam,deleted" data-act="page:unc-list.tab=work; toast:Подраздел: В работе">В работе</hb-option>
+  <hb-option count="2" data-cnt="req.r10=1 & req.tstat=done & req.status!=spam,deleted" data-act="page:unc-list.tab=done; toast:Подраздел: Разобранные">Разобранные</hb-option>
+
+  <hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки" for="unc-list" label="Фильтры неразобранных">
+    <hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
+    <hb-filter data-l-field="modeIn" label="Режим связи" all="Все"><hb-option value="Текст AI">Текст AI</hb-option><hb-option value="Голос AI">Голос AI</hb-option><hb-option value="Сотрудник">Сотрудник</hb-option></hb-filter>
+    <hb-filter data-l-field="owner" label="Ответственный" all="Все"><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option></hb-filter>
+  </hb-list-filter-bar>
+
+  <hb-view key="list" label="Список" icon="list" selected>
+    <hb-col-table id="unc-list" label="Неразобранные заявки" min-width="1440px">
+      <hb-col key="date" label="Дата" width="96px"></hb-col>
+      <hb-col key="client" label="Клиент" width="minmax(150px, 1fr)" primary></hb-col>
+      <hb-col key="phone" label="Телефон" width="128px"></hb-col>
+      <hb-col key="email" label="Email" width="minmax(170px, 1fr)"></hb-col>
+      <hb-col key="mode" label="Режим связи" width="104px"></hb-col>
+      <hb-col key="origin" label="Источник" width="minmax(230px, 1.6fr)"></hb-col>
+      <hb-col key="cont" label="utm_content" width="minmax(120px, 0.8fr)"></hb-col>
+      <hb-col key="status" label="Статус" width="112px"></hb-col>
+      <hb-col key="owner" label="Ответственный" width="minmax(130px, 0.8fr)"></hb-col>
+      <hb-row data-ent="unc:PO-20931" data-show-if="page:unc-list.tab=open,new; $.status=new; $.card.status!=spam" key="PO-20931-n" open="triage">
+        <hb-cell><span class="hbct__l1">12.12 09:41</span></hb-cell><hb-cell><span class="hbct__l1">Клиент А. Лебедев</span></hb-cell><hb-cell><span class="hbct__l1">+971 50 000 00 11</span></hb-cell><hb-cell><span class="hbct__l1">a.lebedev@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Facebook Ads - Dubai Q4</span><span class="hbct__l2">facebook / paid_social / dubai_villas_dec</span></hb-cell><hb-cell><span class="hbct__l1">carousel_03</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="new"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+        <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=in-work; $.card.tstat=in-work; $.owner=Анна Петрова; $.view=form; log:$|status|user-check|in|Взята в работу|Ответственный: Анна Петрова; toast:Заявка взята в работу, форма разбора открыта; open:triage">Взять</button>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20931" data-show-if="page:unc-list.tab=open,work; $.status=in-work; $.card.status!=spam" key="PO-20931-w" open="triage">
+        <hb-cell><span class="hbct__l1">12.12 09:41</span></hb-cell><hb-cell><span class="hbct__l1">Клиент А. Лебедев</span></hb-cell><hb-cell><span class="hbct__l1">+971 50 000 00 11</span></hb-cell><hb-cell><span class="hbct__l1">a.lebedev@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Facebook Ads - Dubai Q4</span><span class="hbct__l2">facebook / paid_social / dubai_villas_dec</span></hb-cell><hb-cell><span class="hbct__l1">carousel_03</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="in-work"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20931" data-show-if="page:unc-list.tab=done; $.status=done" key="PO-20931-d" open="triage">
+        <hb-cell><span class="hbct__l1">12.12 09:41</span></hb-cell><hb-cell><span class="hbct__l1">Клиент А. Лебедев</span></hb-cell><hb-cell><span class="hbct__l1">+971 50 000 00 11</span></hb-cell><hb-cell><span class="hbct__l1">a.lebedev@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Facebook Ads - Dubai Q4</span><span class="hbct__l2">facebook / paid_social / dubai_villas_dec</span></hb-cell><hb-cell><span class="hbct__l1">carousel_03</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" tone="done">Разобрана</hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20927" data-show-if="page:unc-list.tab=open,new; $.status=new; $.card.status!=spam" key="PO-20927-n" open="triage">
+        <hb-cell><span class="hbct__l1">12.12 08:15</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Б. Соколова</span></hb-cell><hb-cell><span class="hbct__l1">+7 700 000 00 12</span></hb-cell><hb-cell><span class="hbct__l1">client.b@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Telegram: неизвестный бот</span><span class="hbct__l2">tg / bot</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="new"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+        <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=in-work; $.card.tstat=in-work; $.owner=Анна Петрова; $.view=form; log:$|status|user-check|in|Взята в работу|Ответственный: Анна Петрова; toast:Заявка взята в работу, форма разбора открыта; open:triage">Взять</button>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20927" data-show-if="page:unc-list.tab=open,work; $.status=in-work; $.card.status!=spam" key="PO-20927-w" open="triage">
+        <hb-cell><span class="hbct__l1">12.12 08:15</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Б. Соколова</span></hb-cell><hb-cell><span class="hbct__l1">+7 700 000 00 12</span></hb-cell><hb-cell><span class="hbct__l1">client.b@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Telegram: неизвестный бот</span><span class="hbct__l2">tg / bot</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="in-work"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">Анна Петрова</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20927" data-show-if="page:unc-list.tab=done; $.status=done" key="PO-20927-d" open="triage">
+        <hb-cell><span class="hbct__l1">12.12 08:15</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Б. Соколова</span></hb-cell><hb-cell><span class="hbct__l1">+7 700 000 00 12</span></hb-cell><hb-cell><span class="hbct__l1">client.b@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Telegram: неизвестный бот</span><span class="hbct__l2">tg / bot</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" tone="done">Разобрана</hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20915" data-show-if="page:unc-list.tab=open,new; $.status=new; $.card.status!=spam" key="PO-20915-n" open="triage">
+        <hb-cell><span class="hbct__l1">11.12 17:02</span></hb-cell><hb-cell><span class="hbct__l1">Клиент В. Орлов</span></hb-cell><hb-cell><span class="hbct__l1">+90 530 000 00 13</span></hb-cell><hb-cell><span class="hbct__l1">client.v@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Передача агента: Prime Realty</span><span class="hbct__l2">agent / referral</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="new"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+        <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=in-work; $.card.tstat=in-work; $.owner=Анна Петрова; $.view=form; log:$|status|user-check|in|Взята в работу|Ответственный: Анна Петрова; toast:Заявка взята в работу, форма разбора открыта; open:triage">Взять</button>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20915" data-show-if="page:unc-list.tab=open,work; $.status=in-work; $.card.status!=spam" key="PO-20915-w" open="triage">
+        <hb-cell><span class="hbct__l1">11.12 17:02</span></hb-cell><hb-cell><span class="hbct__l1">Клиент В. Орлов</span></hb-cell><hb-cell><span class="hbct__l1">+90 530 000 00 13</span></hb-cell><hb-cell><span class="hbct__l1">client.v@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Передача агента: Prime Realty</span><span class="hbct__l2">agent / referral</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="in-work"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">Илья Волков</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20915" data-show-if="page:unc-list.tab=done; $.status=done" key="PO-20915-d" open="triage">
+        <hb-cell><span class="hbct__l1">11.12 17:02</span></hb-cell><hb-cell><span class="hbct__l1">Клиент В. Орлов</span></hb-cell><hb-cell><span class="hbct__l1">+90 530 000 00 13</span></hb-cell><hb-cell><span class="hbct__l1">client.v@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Передача агента: Prime Realty</span><span class="hbct__l2">agent / referral</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" tone="done">Разобрана</hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20898" data-show-if="page:unc-list.tab=open,new; $.status=new; $.card.status!=spam" key="PO-20898-n" open="triage">
+        <hb-cell><span class="hbct__l1">10.12 19:48</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Д. Ахметов</span></hb-cell><hb-cell><span class="hbct__l1">+7 701 000 00 15</span></hb-cell><hb-cell><span class="hbct__l1">client.d@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Instagram: история</span><span class="hbct__l2">instagram / story / uae_story_dec</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="new"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+        <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=in-work; $.card.tstat=in-work; $.owner=Анна Петрова; $.view=form; log:$|status|user-check|in|Взята в работу|Ответственный: Анна Петрова; toast:Заявка взята в работу, форма разбора открыта; open:triage">Взять</button>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20898" data-show-if="page:unc-list.tab=open,work; $.status=in-work; $.card.status!=spam" key="PO-20898-w" open="triage">
+        <hb-cell><span class="hbct__l1">10.12 19:48</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Д. Ахметов</span></hb-cell><hb-cell><span class="hbct__l1">+7 701 000 00 15</span></hb-cell><hb-cell><span class="hbct__l1">client.d@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Instagram: история</span><span class="hbct__l2">instagram / story / uae_story_dec</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="in-work"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20898" data-show-if="page:unc-list.tab=done; $.status=done" key="PO-20898-d" open="triage">
+        <hb-cell><span class="hbct__l1">10.12 19:48</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Д. Ахметов</span></hb-cell><hb-cell><span class="hbct__l1">+7 701 000 00 15</span></hb-cell><hb-cell><span class="hbct__l1">client.d@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Instagram: история</span><span class="hbct__l2">instagram / story / uae_story_dec</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" tone="done">Разобрана</hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20902" data-show-if="page:unc-list.tab=open,new; $.status=new; $.card.status!=spam" key="PO-20902-n" open="triage">
+        <hb-cell><span class="hbct__l1">11.12 11:30</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Г. Ким</span></hb-cell><hb-cell><span class="hbct__l1">+66 80 000 00 14</span></hb-cell><hb-cell><span class="hbct__l1">client.g@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Лендинг: /invest-thailand</span><span class="hbct__l2">google / cpc / th_invest_dec</span></hb-cell><hb-cell><span class="hbct__l1">text_ad_2</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="new"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+        <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=in-work; $.card.tstat=in-work; $.owner=Анна Петрова; $.view=form; log:$|status|user-check|in|Взята в работу|Ответственный: Анна Петрова; toast:Заявка взята в работу, форма разбора открыта; open:triage">Взять</button>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20902" data-show-if="page:unc-list.tab=open,work; $.status=in-work; $.card.status!=spam" key="PO-20902-w" open="triage">
+        <hb-cell><span class="hbct__l1">11.12 11:30</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Г. Ким</span></hb-cell><hb-cell><span class="hbct__l1">+66 80 000 00 14</span></hb-cell><hb-cell><span class="hbct__l1">client.g@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Лендинг: /invest-thailand</span><span class="hbct__l2">google / cpc / th_invest_dec</span></hb-cell><hb-cell><span class="hbct__l1">text_ad_2</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="in-work"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20902" data-show-if="page:unc-list.tab=done; $.status=done" key="PO-20902-d" open="triage">
+        <hb-cell><span class="hbct__l1">11.12 11:30</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Г. Ким</span></hb-cell><hb-cell><span class="hbct__l1">+66 80 000 00 14</span></hb-cell><hb-cell><span class="hbct__l1">client.g@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Лендинг: /invest-thailand</span><span class="hbct__l2">google / cpc / th_invest_dec</span></hb-cell><hb-cell><span class="hbct__l1">text_ad_2</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" tone="done">Разобрана</hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">Анна Петрова</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20880" data-show-if="page:unc-list.tab=open,new; $.status=new; $.card.status!=spam" key="PO-20880-n" open="triage">
+        <hb-cell><span class="hbct__l1">10.12 10:05</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Е. Титов</span></hb-cell><hb-cell><span class="hbct__l1">+971 55 000 00 16</span></hb-cell><hb-cell><span class="hbct__l1">client.e@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">WhatsApp: линия 20</span><span class="hbct__l2">wa / direct</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="new"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+        <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=in-work; $.card.tstat=in-work; $.owner=Анна Петрова; $.view=form; log:$|status|user-check|in|Взята в работу|Ответственный: Анна Петрова; toast:Заявка взята в работу, форма разбора открыта; open:triage">Взять</button>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20880" data-show-if="page:unc-list.tab=open,work; $.status=in-work; $.card.status!=spam" key="PO-20880-w" open="triage">
+        <hb-cell><span class="hbct__l1">10.12 10:05</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Е. Титов</span></hb-cell><hb-cell><span class="hbct__l1">+971 55 000 00 16</span></hb-cell><hb-cell><span class="hbct__l1">client.e@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">WhatsApp: линия 20</span><span class="hbct__l2">wa / direct</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" status="in-work"></hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
+      </hb-row>
+      <hb-row data-ent="unc:PO-20880" data-show-if="page:unc-list.tab=done; $.status=done" key="PO-20880-d" open="triage">
+        <hb-cell><span class="hbct__l1">10.12 10:05</span></hb-cell><hb-cell><span class="hbct__l1">Клиент Е. Титов</span></hb-cell><hb-cell><span class="hbct__l1">+971 55 000 00 16</span></hb-cell><hb-cell><span class="hbct__l1">client.e@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Сотрудник</hb-badge></hb-cell><hb-cell><span class="hbct__l1">WhatsApp: линия 20</span><span class="hbct__l2">wa / direct</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="admapp__stack"><hb-badge data-f="$.status" tone="done">Разобрана</hb-badge><hb-badge tone="err" data-show-if="$.status=done; $.bitrix=failed">Bitrix: сбой</hb-badge></span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">Илья Волков</span></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-view>
+
+  <hb-list-foot slot="foot" cursor pager text="Показано 4 из 4" page="1" page-size="50" data-cnt="req.r10=1 & req.tstat=new,in-work & req.status!=spam,deleted" data-show-if="page:unc-list.tab=open"></hb-list-foot>
+  <hb-list-foot slot="foot" cursor pager text="Показано 2 из 2" page="1" page-size="50" data-cnt="req.r10=1 & req.tstat=new & req.status!=spam,deleted" data-show-if="page:unc-list.tab=new"></hb-list-foot>
+  <hb-list-foot slot="foot" cursor pager text="Показано 2 из 2" page="1" page-size="50" data-cnt="req.r10=1 & req.tstat=in-work & req.status!=spam,deleted" data-show-if="page:unc-list.tab=work"></hb-list-foot>
+  <hb-list-foot slot="foot" cursor pager text="Показано 2 из 2" page="1" page-size="50" data-cnt="req.r10=1 & req.tstat=done & req.status!=spam,deleted" data-show-if="page:unc-list.tab=done"></hb-list-foot>
+</hb-list-screen>
+
+<hb-drawer id="triage" title="Разбор: Клиент Б. Соколова" eyebrow="Неразобранная заявка" width="960" data-f-title="Разбор: {$.name}">
+  <div class="admapp__triage">
+    <section class="stack stack--s" aria-label="Кто пишет">
+      <p class="eyebrow">Кто пишет</p>
+      <div><hb-badge data-f="$.status" status="in-work"></hb-badge></div>
+      <hb-kv>
+        <hb-fact label="Клиент" data-f="$.who" data-f-as="text">Клиент Б. Соколова, +7 700 000 00 12, client.b@example.com</hb-fact>
+        <hb-fact label="Способ связи" data-f="$.modeIn" data-f-as="text">Сотрудник</hb-fact>
+        <hb-fact label="Источник" data-f="$.src" data-f-as="text">Telegram: неизвестный бот</hb-fact>
+        <hb-fact label="Метки" data-f="$.utmLine" data-f-as="text">tg / bot</hb-fact>
+        <hb-fact label="Почему не распознана" data-f="$.reason" data-f-as="text">Нет правила</hb-fact>
+        <hb-fact label="Принята" data-f="$.createdShort" data-f-as="text">12.12 08:15</hb-fact>
+      </hb-kv>
+      <p class="eyebrow">Переписка</p>
+      <div><button type="button" class="btn btn--s" data-card="$.card">Открыть в карточке</button></div>
+      <p class="eyebrow">Журнал</p>
+      <hb-day-timeline label="Журнал разбора" data-events="$"></hb-day-timeline>
+    </section>
+
+    <section class="stack stack--s" aria-label="Куда направить">
+      <p class="eyebrow">Куда направить</p>
+      <hb-notice tone="warn" icon="circle-alert" data-show-if="$.view=foreign">Взял(а) <span data-f="$.owner" data-f-as="label">Илья Волков</span>: разбор за ним.</hb-notice>
+      <hb-notice icon="info" data-show-if="$.view=take">Сначала «Взять».</hb-notice>
+      <hb-notice tone="warn" icon="circle-alert" title="Тип обращения неясен" data-show-if="$.reason=Тип обращения неясен; $.view=take,form">Категория известна (Социальные сети), но два правила дают разный тип: Запрос или Подбор страны. Тип нужно выбрать вручную. <hb-info-tip text="Вторая причина попадания в Неразобранные: правило нашлось, но однозначно тип обращения не определяет. Первая причина: нет подходящего правила."></hb-info-tip></hb-notice>
+      <hb-notice tone="ok" icon="check" title="Помечена спамом" data-show-if="$.view=spam">Данные и запись в Bitrix не тронуты.</hb-notice>
+      <hb-notice tone="err" icon="circle-alert" title="Запись в Bitrix не прошла" data-show-if="$.view=ro; $.bitrix=failed">Портал не ответил. Заявка распределена, данные нужно дозаписать в Bitrix: кнопка «Повторить».</hb-notice>
+      <hb-notice tone="ok" icon="check" data-show-if="$.view=ro; $.bitrix=ok">Запись в Bitrix прошла.</hb-notice>
+      <div class="stack stack--s" data-show-if="$.view=form">
+      <hb-select id="ud-owner" label="Ответственный" placeholder="Выберите" required data-roles="admin rpo mpo mi" data-view="fin">
+        <hb-option mark="АП" selected>Анна Петрова</hb-option><hb-option mark="ИВ">Илья Волков</hb-option><hb-option mark="СК">Сергей Ким</hb-option>
+      </hb-select>
+      <hb-field label="Тип источника" required><hb-seg id="ud-type" label="Тип источника" data-roles="admin rpo mpo mi" data-view="fin"><hb-option value="b2c" selected>B2C</hb-option><hb-option value="b2b">B2B</hb-option></hb-seg></hb-field>
+      <hb-select id="ud-cat" label="Категория источника" placeholder="Выберите" required data-roles="admin rpo mpo mi" data-view="fin">
+        <hb-option value="messengers">Мессенджеры</hb-option><hb-option value="social">Соцсети</hb-option><hb-option value="platform">Платформа</hb-option><hb-option value="landing">Лендинги</hb-option>
+      </hb-select>
+      <hb-select id="ud-src" label="Источник" placeholder="Выберите" required addable data-roles="admin rpo mpo mi" data-view="fin">
+        <hb-option>WhatsApp</hb-option><hb-option>Telegram</hb-option><hb-option>Instagram</hb-option><hb-option>Facebook</hb-option><hb-option>Sourcer Portal</hb-option><hb-option>Admin Panel</hb-option><hb-option>Homepage</hb-option><hb-option>Catalog</hb-option>
+      </hb-select>
+      <hb-select id="ud-form" label="Название формы" placeholder="Выберите" required addable data-roles="admin rpo mpo mi" data-view="fin">
+        <hb-option>Telegram Client</hb-option><hb-option>WhatsApp Client</hb-option><hb-option>Instagram Direct</hb-option><hb-option>Homepage Form</hb-option>
+      </hb-select>
+      <hb-field label="Режим связи" required><hb-seg id="ud-mode" label="Режим связи" data-roles="admin rpo mpo mi" data-view="fin"><hb-option value="text_ai">Текст AI</hb-option><hb-option value="voice_ai">Голос AI</hb-option><hb-option value="live_manager" selected>Сотрудник</hb-option></hb-seg></hb-field>
+      <hb-field label="Тип заявки" required><hb-seg id="ud-apptype" label="Тип заявки" data-act-change="$.pendType=@value" data-roles="admin rpo mpo mi" data-view="fin"><hb-option value="request" selected>Запрос</hb-option><hb-option value="country">Подбор страны</hb-option><hb-option value="project">Проект</hb-option></hb-seg></hb-field>
+      <div class="stack stack--s" data-show-if="$.pendType=country,project">
+        <hb-select id="ud-country" label="Страна" placeholder="Выберите" required data-roles="admin rpo mpo mi" data-view="fin">
+          <hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option>
+        </hb-select>
+        <div class="stack stack--s" data-show-if="$.pendType=project">
+          <hb-select id="ud-project" label="Проект" placeholder="Выберите" required data-roles="admin rpo mpo mi" data-view="fin">
+            <hb-option>Phuket Bay Residence</hb-option><hb-option>Siam Hills Villas</hb-option><hb-option>Naiharn Sky</hb-option>
+          </hb-select>
+        </div>
+        <hb-select id="ud-partner" label="Локальный партнёр" placeholder="Не выбран" data-roles="admin rpo mpo">
+          <hb-option>Siam Estate Co.</hb-option><hb-option>Phuket Homes Ltd.</hb-option>
+        </hb-select>
+      </div>
+      <hb-check id="ud-remember" label="Запомнить для этого источника" data-roles="admin"></hb-check>
+      <p class="note" data-roles="admin">Правило создастся неактивным.</p>
+      <hb-textarea id="ud-note" label="Заметка" rows="3" placeholder="Внутренняя заметка" data-roles="admin rpo mpo mi" data-view="fin"></hb-textarea>
+      </div>
+      <hb-kv data-show-if="$.view=ro">
+          <hb-fact label="Ответственный" data-f="$.owner" data-f-as="label">-</hb-fact>
+          <hb-fact label="Категория источника" data-f="$.category" data-f-as="label">-</hb-fact>
+          <hb-fact label="Тип источника" data-f="$.typeSource" data-f-as="label">-</hb-fact>
+          <hb-fact label="Источник" data-f="$.leadSource" data-f-as="text">-</hb-fact>
+          <hb-fact label="Название формы" data-f="$.formName" data-f-as="text">-</hb-fact>
+          <hb-fact label="Тип заявки" data-f="$.apptype" data-f-as="label">-</hb-fact>
+          <hb-fact label="Страна" data-f="$.country" data-f-as="text" data-show-if="$.apptype=country,project">-</hb-fact>
+          <hb-fact label="Проект" data-f="$.project" data-f-as="text" data-show-if="$.apptype=project">-</hb-fact>
+          <hb-fact label="Партнёр" data-f="$.partner" data-f-as="text" data-show-if="$.partner">-</hb-fact>
+          <hb-fact label="Режим связи" data-f="$.rMode" data-f-as="label">-</hb-fact>
+          <hb-fact label="Распределил(а)" data-f="$.procBy" data-f-as="text">-</hb-fact>
+          <hb-fact label="Когда" data-f="$.procAt" data-f-as="text">-</hb-fact>
+          <hb-fact label="Заметка" data-f="$.note" data-f-as="text" data-show-if="$.note">-</hb-fact>
+          <hb-fact label="Bitrix" data-f="$.bitrix" data-f-as="label">-</hb-fact>
+      </hb-kv>
+      <hb-kv data-show-if="$.view=foreign">
+          <hb-fact label="Ответственный" data-f="$.owner" data-f-as="label">-</hb-fact>
+      </hb-kv>
+    </section>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.view=take" data-act="$.status=in-work; $.card.tstat=in-work; $.owner=Анна Петрова; $.view=form; log:$|status|user-check|in|Взята в работу|Ответственный: Анна Петрова; toast:Заявка взята в работу, форма разбора открыта; open:triage">Взять</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.view=form; $.status=in-work" data-act="need:#ud-owner,#ud-cat,#ud-src,#ud-form; $.owner=#ud-owner; $.category=#ud-cat; $.typeSource=#ud-type; $.leadSource=#ud-src; $.formName=#ud-form; $.rMode=#ud-mode; $.apptype=#ud-apptype; $.country=#ud-country; $.project=#ud-project; $.partner=#ud-partner; $.note=#ud-note; $.procBy=Анна Петрова; $.procAt=Сегодня; $.status=done; $.card.tstat=done; $.bitrix=ok; $.view=ro; log:$|status|send|in|Заявка разобрана и роздана|Источник: {#ud-src}, форма: {#ud-form}; toast:Заявка разобрана и роздана, она в подразделе «Разобранные»">Распределить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.view=form; $.status=done" data-act="need:#ud-owner,#ud-cat,#ud-src,#ud-form; $.owner=#ud-owner; $.category=#ud-cat; $.typeSource=#ud-type; $.leadSource=#ud-src; $.formName=#ud-form; $.rMode=#ud-mode; $.apptype=#ud-apptype; $.country=#ud-country; $.project=#ud-project; $.partner=#ud-partner; $.note=#ud-note; $.procBy=Анна Петрова; $.procAt=Сегодня; $.view=ro; log:$|status|pencil|in|Источник изменён|Источник: {#ud-src}, форма: {#ud-form}; toast:Источник изменён">Сохранить</button>
+  <button slot="foot" type="button" class="btn btn--quiet" data-show-if="$.view=form; $.status=done" data-act="$.view=ro">Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.view=ro; $.status=done" data-act="$.view=form; toast:Форма открыта: правьте источник и нажмите «Сохранить»">Изменить</button>
+  <button slot="foot" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.view=ro; $.bitrix=failed" data-act="$.bitrix=ok; log:$|status|refresh|sys|Запись в Bitrix повторена|Заявка записана в Bitrix; toast:Запись в Bitrix прошла, заявка создана">Повторить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo" data-show-if="$.view=foreign" data-act="$.owner=Анна Петрова; $.view=form; log:$|status|user-check|in|Заявка перехвачена|Ответственный: Анна Петрова; toast:Заявка перехвачена, форма разбора открыта">Взять на себя</button>
+  <button slot="foot" type="button" class="btn btn--quiet" data-open="unc-del" data-roles="admin rpo" data-show-if="$.view=take,form; $.status=new,in-work">Удалить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo" data-show-if="$.view=spam" data-act="$.status=new; $.card.tstat=new; $.card.status=unclassified; $.owner=-; $.view=take; log:$|status|undo-2|sys|Пометка спама снята|Заявка вернулась в открытые; toast:Пометка снята, заявка снова в «Открытых»">Отменить</button>
+</hb-drawer>
+
+<hb-confirm id="unc-del" title="Удалить заявку?" tone="danger" confirm="Удалить" data-roles="admin rpo" data-act="$.status=spam; $.card.tstat=spam; $.card.status=spam; $.view=spam; log:$|status|ban|bad|Помечена спамом|Заявка ушла из списка как спам, данные и запись в Bitrix не тронуты; toast:Заявка помечена спамом и ушла в список «Спам»">Заявка уйдёт из списка как спам. Данные и запись в Bitrix останутся. Это можно отменить.</hb-confirm>
+
+<div data-mock-only>
+<hb-drawer id="triage-new" title="Разбор: Клиент А. Лебедев" eyebrow="Неразобранная заявка · Новая" width="960">
+  <div class="admapp__triage">
+    <section class="stack stack--s" aria-label="Кто пишет">
+      <p class="eyebrow">Кто пишет</p>
+      <hb-kv>
+        <hb-fact label="Клиент">Клиент А. Лебедев</hb-fact>
+        <hb-fact label="Телефон">+971 50 000 00 11</hb-fact>
+        <hb-fact label="Email">a.lebedev@example.com</hb-fact>
+        <hb-fact label="PO ID">PO-20931</hb-fact>
+        <hb-fact label="Способ связи">Live Manager</hb-fact>
+        <hb-fact label="Принята">12.12.2026 09:41</hb-fact>
+        <hb-fact label="Причина">Нет подходящего правила</hb-fact>
+        <hb-fact label="Source">fb_leadform_v7</hb-fact>
+        <hb-fact label="utm_source">facebook</hb-fact>
+        <hb-fact label="utm_medium">paid_social</hb-fact>
+        <hb-fact label="utm_campaign">dubai_villas_dec</hb-fact>
+        <hb-fact label="utm_content">carousel_03</hb-fact>
+      </hb-kv>
+    </section>
+    <section class="stack stack--s" aria-label="Куда направить">
+      <p class="eyebrow">Куда направить</p>
+      <hb-notice icon="info">Форма разбора откроется после «Взять в работу».</hb-notice>
+    </section>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.status=new" data-act="$.status=in-work; $.card.tstat=in-work; $.owner=Анна Петрова; log:$|status|user-check|in|Взята в работу|Ответственный: Анна Петрова; toast:Заявка взята в работу, форма разбора доступна в строке">Взять в работу</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo mi" data-show-if="$.status=in-work" data-act="close; open:triage">Открыть форму разбора</button>
+  <button slot="foot" type="button" class="btn btn--quiet" data-open="unc-del" data-roles="admin rpo">Удалить</button>
+</hb-drawer>
+
+<!-- Окно разбора: заявка новая, причина - тип обращения неясен (BIT-145 V1 п.4.3) -->
+<hb-drawer id="triage-type" title="Разбор: Клиент Д. Ахметов" eyebrow="Неразобранная заявка · Новая" width="960">
+  <div class="admapp__triage">
+    <section class="stack stack--s" aria-label="Кто пишет">
+      <p class="eyebrow">Кто пишет</p>
+      <hb-kv>
+        <hb-fact label="Клиент">Клиент Д. Ахметов</hb-fact>
+        <hb-fact label="Телефон">+7 701 000 00 15</hb-fact>
+        <hb-fact label="Email">client.d@example.com</hb-fact>
+        <hb-fact label="PO ID">PO-20898</hb-fact>
+        <hb-fact label="Способ связи">Live Manager</hb-fact>
+        <hb-fact label="Принята">10.12.2026 19:48</hb-fact>
+        <hb-fact label="Причина">Нужно определить тип обращения вручную</hb-fact>
+        <hb-fact label="Source">ig_direct_story</hb-fact>
+        <hb-fact label="utm_source">instagram</hb-fact>
+        <hb-fact label="utm_medium">story</hb-fact>
+        <hb-fact label="utm_campaign">uae_story_dec</hb-fact>
+        <hb-fact label="utm_content">-</hb-fact>
+      </hb-kv>
+    </section>
+    <section class="stack stack--s" aria-label="Куда направить">
+      <p class="eyebrow">Куда направить</p>
+      <hb-notice tone="warn" icon="circle-alert" title="Тип обращения неясен">Категория известна (Соцсети), но два правила дают разный тип: Request или Подбор страны. Тип нужно выбрать вручную. <hb-info-tip text="Вторая причина попадания в Неразобранные: правило нашлось, но однозначно тип обращения не определяет. Первая причина: нет подходящего правила."></hb-info-tip></hb-notice>
+      <hb-notice icon="info">Форма разбора откроется после «Взять в работу».</hb-notice>
+    </section>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.status=new" data-act="$.status=in-work; $.card.tstat=in-work; $.owner=Анна Петрова; log:$|status|user-check|in|Взята в работу|Ответственный: Анна Петрова; toast:Заявка взята в работу, форма разбора доступна в строке">Взять в работу</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo mi" data-show-if="$.status=in-work" data-act="close; open:triage">Открыть форму разбора</button>
+  <button slot="foot" type="button" class="btn btn--quiet" data-open="unc-del" data-roles="admin rpo">Удалить</button>
+</hb-drawer>
+
+<!-- Окно разбора: заявку взял коллега -->
+<hb-drawer id="triage-foreign" title="Разбор: Клиент В. Орлов" eyebrow="Неразобранная заявка · В работе" width="960">
+  <div class="stack stack--s">
+    <hb-notice tone="warn" icon="circle-alert">Разбирает Илья Волков, вы только смотрите.</hb-notice>
+    <div class="row--gap" data-live-only data-roles="admin rpo"><button type="button" class="btn btn--s" data-act="$.owner=Анна Петрова; log:$|status|user-check|in|Заявка перехвачена|Ответственный: Анна Петрова; toast:Заявка перехвачена у Ильи Волкова">Взять на себя</button></div>
+    <hb-kv>
+      <hb-fact label="Клиент">Клиент В. Орлов</hb-fact>
+      <hb-fact label="PO ID">PO-20915</hb-fact>
+      <hb-fact label="Источник">Передача агента: Prime Realty</hb-fact>
+      <hb-fact label="Source">partner_transfer</hb-fact>
+      <hb-fact label="Ответственный">Илья Волков</hb-fact>
+    </hb-kv>
+  </div>
+</hb-drawer>
+
+<!-- Окно: заявка разобрана, запись в Bitrix не прошла -->
+<hb-drawer id="triage-failed" title="Разбор: Клиент Е. Титов" eyebrow="Неразобранная заявка · Разобрана" width="960">
+  <div class="stack stack--s">
+    <hb-notice tone="err" icon="circle-alert" title="Запись в Bitrix не прошла" data-show-if="$.bitrix=failed">Портал не ответил. Заявка распределена, данные нужно дозаписать в Bitrix.<button slot="action" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-act="$.bitrix=ok; log:$|status|refresh|sys|Запись в Bitrix повторена|Заявка записана в Bitrix; toast:Запись в Bitrix прошла, заявка создана">Повторить</button></hb-notice>
+    <hb-notice tone="ok" icon="check" title="Заявка записана в Bitrix" data-live-only data-show-if="$.bitrix=ok">Повторная запись прошла, сбоя больше нет.</hb-notice>
+    <hb-kv>
+      <hb-fact label="Ответственный">Илья Волков</hb-fact>
+      <hb-fact label="Категория">Мессенджеры</hb-fact>
+      <hb-fact label="Тип источника">B2C</hb-fact>
+      <hb-fact label="Источник">WhatsApp</hb-fact>
+      <hb-fact label="Форма">WhatsApp Client</hb-fact>
+      <hb-fact label="Тип заявки">Подбор страны</hb-fact>
+      <hb-fact label="Страна">ОАЭ</hb-fact>
+      <hb-fact label="Режим связи">Live Manager</hb-fact>
+      <hb-fact label="Распределил(а)">Илья Волков</hb-fact>
+      <hb-fact label="Когда">10.12.2026 10:21</hb-fact>
+      <hb-fact label="Bitrix">Сбой: портал не ответил</hb-fact>
+    </hb-kv>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="triage" data-roles="admin rpo mpo mi">Изменить источник</button>
+  <button slot="foot" type="button" class="btn" data-live-only data-roles="admin rpo mpo mi" data-act="$.status=in-work; $.card.tstat=in-work; log:$|status|undo-2|sys|Возвращена в разбор|Заявка вернулась в открытые, источник можно поправить; toast:Заявка вернулась в открытые">Вернуть в разбор</button>
+</hb-drawer>
+
+<!-- Окно: заявка разобрана, всё записано -->
+<hb-drawer id="triage-done" title="Разбор: Клиент Г. Ким" eyebrow="Неразобранная заявка · Разобрана" width="960">
+  <div class="admapp__triage">
+    <section class="stack stack--s" aria-label="Что распределено">
+      <p class="eyebrow">Что распределено</p>
+      <hb-kv>
+        <hb-fact label="Ответственный">Анна Петрова</hb-fact>
+        <hb-fact label="Категория">Лендинги</hb-fact>
+        <hb-fact label="Тип источника">B2C</hb-fact>
+        <hb-fact label="Источник">Homepage</hb-fact>
+        <hb-fact label="Форма">Homepage Form</hb-fact>
+        <hb-fact label="Тип заявки">Подбор страны</hb-fact>
+        <hb-fact label="Страна">Таиланд</hb-fact>
+        <hb-fact label="Партнёр">Siam Estate Co.</hb-fact>
+        <hb-fact label="Режим связи">Live Manager</hb-fact>
+        <hb-fact label="Распределил(а)">Анна Петрова</hb-fact>
+        <hb-fact label="Когда">11.12.2026 11:48</hb-fact>
+        <hb-fact label="Bitrix">Записано</hb-fact>
+        <hb-fact label="Source">lp_unknown_th</hb-fact>
+        <hb-fact label="utm_content">text_ad_2</hb-fact>
+      </hb-kv>
+    </section>
+    <section class="stack stack--s" aria-label="Журнал">
+      <p class="eyebrow">Журнал</p>
+      <hb-day-timeline label="Журнал разбора" data-events="$">
+        <hb-day label="11 декабря">
+          <hb-event type="status" icon="check" title="Заявка разобрана" meta="Анна Петрова" time="11:48">Страна: Таиланд, партнёр: Siam Estate Co.</hb-event>
+          <hb-event type="status" icon="user-check" title="Взята в работу" meta="Анна Петрова" time="11:36"></hb-event>
+          <hb-event type="status" icon="inbox" title="Принята как неразобранная" meta="Нет подходящего правила" time="11:30"></hb-event>
+        </hb-day>
+      </hb-day-timeline>
+    </section>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="triage" data-roles="admin rpo mpo mi">Изменить источник</button>
+  <button slot="foot" type="button" class="btn" data-live-only data-roles="admin rpo mpo mi" data-act="$.status=in-work; $.card.tstat=in-work; log:$|status|undo-2|sys|Возвращена в разбор|Заявка вернулась в открытые, источник можно поправить; toast:Заявка вернулась в открытые">Вернуть в разбор</button>
+</hb-drawer>
+
+</div>
+
+
+<div data-mock-only><h2 class="h3">Состояния макета</h2>
+<div class="stack">
+  <p class="note">Подраздел «Разобранные» (2): тот же список, строки открывают шторки разобранных заявок.</p>
+  <hb-col-table id="unc-done" label="Разобранные заявки" sortable min-width="1560px">
+      <hb-col key="date" label="Принята" width="150px"></hb-col>
+      <hb-col key="client" label="Клиент" primary width="minmax(170px, 1.1fr)"></hb-col>
+      <hb-col key="email" label="Email" width="minmax(170px, 1fr)"></hb-col>
+      <hb-col key="mode" label="Способ связи" width="120px"></hb-col>
+      <hb-col key="src" label="Источник" width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-col key="utm" label="UTM" width="minmax(150px, 1fr)"></hb-col>
+      <hb-col key="camp" label="utm_campaign" width="minmax(130px, 1fr)"></hb-col>
+      <hb-col key="cont" label="utm_content" width="minmax(110px, 1fr)"></hb-col>
+      <hb-col key="status" label="Статус" width="120px"></hb-col>
+      <hb-col key="owner" label="Ответственный" width="minmax(150px, 1fr)"></hb-col>
+      <hb-row key="PO-20902" open="triage-done">
+        <hb-cell sort="2026-12-11 11:30"><span class="hbct__l1">11.12.2026 11:30</span><span class="hbct__l2">PO-20902</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент Г. Ким</span><span class="hbct__l2">+66 80 000 00 14</span></hb-cell>
+        <hb-cell><span class="hbct__l1">client.g@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Live Manager</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Лендинг: /invest-thailand</span><span class="hbct__l2">Source: lp_unknown_th</span></hb-cell>
+        <hb-cell><span class="hbct__l1">google / cpc</span></hb-cell>
+        <hb-cell><span class="hbct__l1">th_invest_dec</span></hb-cell>
+        <hb-cell><span class="hbct__l1">text_ad_2</span></hb-cell>
+        <hb-cell><hb-badge tone="done">Разобрана</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки PO-20902">
+          <hb-item icon="pencil" open="triage" data-roles="admin rpo mpo mi">Изменить источник</hb-item>
+          <hb-item icon="info" open="triage-done">Подробнее</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row key="PO-20880" open="triage-failed">
+        <hb-cell sort="2026-12-10 10:05"><span class="hbct__l1">10.12.2026 10:05</span><span class="hbct__l2">PO-20880</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент Е. Титов</span><span class="hbct__l2">+971 55 000 00 16</span></hb-cell>
+        <hb-cell><span class="hbct__l1">client.e@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Live Manager</span></hb-cell>
+        <hb-cell><span class="hbct__l1">WhatsApp: линия 20</span><span class="hbct__l2">Source: wa_line20_unmapped</span></hb-cell>
+        <hb-cell><span class="hbct__l1">wa / direct</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><hb-badge tone="done">Разобрана</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки PO-20880">
+          <hb-item icon="pencil" open="triage" data-roles="admin rpo mpo mi">Изменить источник</hb-item>
+          <hb-item icon="info" open="triage-failed">Подробнее</hb-item>
+        </hb-menu>
+      </hb-row>
+  </hb-col-table>
+  <p class="note">Список пуст: все заявки разобраны.</p>
+  <hb-empty icon="inbox" title="Неразобранных заявок нет">Всё, что пришло, платформа определила сама.</hb-empty>
+  <p class="note">Ничего не найдено по фильтрам.</p>
+  <hb-empty kind="filtered" icon="search-x" title="Ничего не найдено">Измените поиск или фильтры.<button slot="action" type="button" class="btn btn--s">Сбросить</button></hb-empty>
+  <p class="note">Загрузка списка.</p>
+  <hb-loading shape="table" rows="4"></hb-loading>
+  <p class="note">Загрузка списков окна разбора.</p>
+  <hb-loading shape="form"></hb-loading>
+  <p class="note">Ошибка загрузки.</p>
+  <hb-empty kind="error" title="Не удалось загрузить заявки" compact>Сервер не ответил.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <p class="note">Ошибка в окне разбора: заявку уже распределил коллега.</p>
+  <hb-notice tone="err" icon="circle-alert">Заявку уже распределил(а) Илья Волков. Список обновлён.</hb-notice>
+  <p class="note">Заявка помечена спамом, можно отменить.</p>
+  <hb-notice tone="ok" icon="check" title="Помечена спамом">Данные и запись в Bitrix не тронуты.<button slot="action" type="button" class="btn btn--s" data-roles="admin rpo">Отменить</button></hb-notice>
+  <p class="note">Заявка разобрана и роздана.</p>
+  <hb-notice tone="ok" icon="check" title="Заявка разобрана">Страна: Таиланд. Партнёр: Siam Estate Co. Запись в Bitrix: записано.</hb-notice>
+</div></div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+  <li>Права: смотреть список, подразделы (Открытые, Новые, В работе, Разобранные), фильтры (Режим связи, Ответственный) - список и строка фильтров, Период - в верхней строке страницы; страница открыта admin, fin, rpo, mpo, mi (data-page-roles); РК, МК, маркетингу закрыта.</li>
+  <li>Верх как на Сводке: период (список «Месяц» и даты «с - по», по умолчанию последние 30 дней) и время обновления одной строкой; период действует на сводку и список. Фильтра страны нет: у неразобранной заявки страны ещё нет (сказано в «i»).</li>
+  <li>Сводка «Разбор за период» над списком, видят все роли страницы (как список): плитки Открытые 4, Без ответственного 2 из 4 (кольцо), Разобрано 2 из 6 (кольцо), Сбой Bitrix 1 из 2 (кольцо, клик открывает шторку triage-failed с «Повторить»); доли статусов (Новые 2, В работе 2, Разобраны 2 = 6 строк списка); рейтинг ответственных (Не назначен 2, Анна Петрова 2, Илья Волков 2, Сергей Ким 0 = 6). Числа сходятся с подразделами: Открытые 4 = Новые 2 + В работе 2; Разобранные 2.</li>
+  <li>Права: «Взять в работу» в строке (меню «⋯») и в нижней части окна; у ФИН кнопка выключена (data-view=fin), у РК, МК нет.</li>
+  <li>Права: окно «Разбор: имя клиента» со всеми полями (ответственный, тип источника, категория, источник, форма, режим связи, тип заявки, страна, проект, партнёр, заметка) - шторка «triage»; ФИН видит, но не меняет.</li>
+  <li>Права: «Раздать» - кнопка внизу шторки «triage», у ФИН кнопки нет (в таблице прав «·»); после неё показан итог «Заявка разобрана» (состояния).</li>
+  <li>Права: поле «Локальный партнёр» только для admin, rpo, mpo; для МИ вместо него плашка «Передача партнёру вашей роли недоступна, шаг пропустится.».</li>
+  <li>Права: «Изменить источник» - в шторках уже разобранных заявок (triage-done, triage-failed), открывает ту же форму.</li>
+  <li>Права: «Повторить» (запись в Bitrix) - плашка в шторке triage-failed, у разобранной со сбоем Bitrix.</li>
+  <li>Права: кнопка «Удалить» с подтверждением «Удалить заявку?» (уходит как спам, можно вернуть) - внизу шторок и окно «unc-del», только admin и rpo; плашка «Помечена спамом» с «Отменить» в состояниях.</li>
+  <li>Права: «Запомнить правило» - флажок только у admin, с пояснением про неактивное правило.</li>
+  <li>Права НОВОЕ V1 п.4.20, 4.21: исходные Source, utm_source, utm_medium, utm_campaign, utm_content в списке (колонки) и в шторке (блок «Кто пишет»).</li>
+  <li>Права НОВОЕ V1 п.4.42: окно переписки Telegram и WhatsApp с полем ответа внутри шторки «triage»; переписка и ответ только у admin, rpo, mpo, mi, у ФИН блока нет.</li>
+  <li>НОВОЕ BIT-145 V1 п.4.3 (13.12.2026): вторая причина попадания в Неразобранные - «Нужно определить тип обращения вручную» (шторка triage-type, строка PO-20898, плашка «Тип обращения неясен» с «i»); первая причина прежняя, «Нет подходящего правила».</li>
+  <li>НОВОЕ BIT-145 V1 п.4.15 (13.12.2026): пункт «Подробнее» в меню строки списка и подраздела «Разобранные» (открывает ту же шторку, что клик по строке), для всех ролей страницы.</li>
+  <li>НОВОЕ BIT-145 V1 п.4.32 (13.12.2026): у поля «Категория» в шторке triage включён addable («Новое значение»).</li>
+  <li>BIT-145 4.1-4.4: условия попадания; причина «Нет подходящего правила» в шторке, неразобранные не показываются в других вкладках.</li>
+  <li>BIT-145 4.5: колонка «Способ связи» везде «Live Manager».</li>
+  <li>BIT-145 4.6: Platform Opportunity ID (PO ID) второй строкой колонки «Принята» и в шторке (поле «PO ID»).</li>
+  <li>BIT-145 4.7-4.14: колонки Принята (с годом), Клиент (имя и телефон), Email, Способ связи, Источник, Статус (Новая, В работе, Разобрана), Ответственный.</li>
+  <li>BIT-145 4.15 (13.12.2026, решение ведущего): в меню каждой строки есть пункт «Подробнее», он открывает ту же шторку, что клик по строке; клик по строке оставлен.</li>
+  <li>BIT-145 4.16 (иначе): «Удалить» только в шторке и как пометка спамом, не физическое удаление; у передач агентов (PO-20915) кнопки нет.</li>
+  <li>BIT-145 4.17-4.22: сырые значения utm_* и Source без преобразований; категория источника в шторке на языке Bitrix (Messengers, Social Media, Platform, Landing Pages), решение 6.</li>
+  <li>BIT-145 4.23-4.28: статусы Новая, В работе, Разобрана - подразделы и бейджи; разобранные уходят в подраздел «Разобранные» (показан в «Состояниях макета»), журнал в шторке triage-done.</li>
+  <li>BIT-145 4.29-4.30: «Взять в работу» ставит ответственным вызвавшего; чужую заявку показывает шторка triage-foreign.</li>
+  <li>BIT-145 4.31-4.38: поля формы - ответственный (только сотрудники Housebook), категория (список с добавлением), режим связи из трёх, тип заявки из трёх, страна, проект, партнёр, Type Source, Lead Source, Form Name.</li>
+  <li>BIT-145 4.39, 4.40, 4.41: запись в Bitrix (Записано или Сбой с «Повторить»), запуск дальнейшей обработки по стране и партнёру, статус Разобрана после раздачи.</li>
+  <li>BIT-145 4.43-4.45: заметка в форме, ответственный, «Взять в работу» в шторке.</li>
+  <li>BIT-145 4.46: в списке «Ответственный» только сотрудники Housebook.</li>
+  <li>BIT-145 4.47-4.50: плашка про Telegram Housebook Ops с кнопкой «Правила» (кнопки «Открыть» и «Правила» - в самом сообщении бота, сказано в подсказке «i»), ссылка на «Источники заявок», флажок «Запомнить правило». Получателей настраивают в меню уведомлений бота, на этой странице списка нет.</li>
+  <li>BIT-145 V4 раздел 9 T7 (fallback): заявка создаётся всегда, без догадок, поля источника пусты, попадает сюда.</li>
+  <li>BIT-145 V4 раздел 9 T8 и Telegram: плашка вверху страницы.</li>
+  <li>Решение 6: значения категорий на языке Bitrix. Решение 8 (автосообщение WhatsApp лендинга) этой страницы не касается.</li>
+  <li>Состояния: пусто, ничего не найдено, загрузка списка и формы, ошибка загрузки, ошибка окна, спам, успех разбора.</li>
+  <li>«Lead Source» и «Form Name» - hb-select addable (ValueCombo, как UnclassifiedDrawer.tsx): «Не выбрано», значения, «Новое значение» с полем. «Категория» тоже hb-select addable («Новое значение»): решение владельца 08.12.2026 по ревью S1, как у Lead Source и Form Name.</li>
+  <li>Ответ клиенту в окне - hb-message-composer (уже есть в библиотеке); канал ответа (Telegram или WhatsApp) берётся из переписки.</li>
+  <li>Решение владельца 12.12.2026: подразделы «Открытые» (ждут разбора, по умолчанию) и «Разобранные», как в коде; подраздела «Все» нет.</li>
+</ul>
+</section>
+
+</div></main></div>
+<!-- CHECK: строк прав 12/12, пунктов BIT-145 52/52, самописного: 0, исправлено: у «Разобрать и раздать» убран data-view=fin (у ФИН в таблице «·», кнопки быть не должно); блок «Переписка» (заголовок и hb-thread) получил data-roles=admin rpo mpo mi (у ФИН «·»); нужны компоненты: поле списка с добавлением нового значения (Lead Source, Form Name, Категория источника), поле ответа клиенту в WhatsApp внутри окна; не исправить: подраздел «Все» в коде называется «Открытые» и не включает разобранные (V1 4.27), в плане и на макете «Все» со всеми шестью строками, решение за владельцем -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script></body></html>

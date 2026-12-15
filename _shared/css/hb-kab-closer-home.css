@@ -1,0 +1,76 @@
+/* Главная кабинета партнёра (раскладка 03.12.2026): две колонки. Слева сводка, «Новые», «Не успели», «Сегодня», «Без записей», «Без времени»; справа «Деньги», «Ждут ответа», «Этапы», «Ответ за 30 дней».
+   Карточки - `.panel` кита. Порядок блоков на телефоне задают `.ch-o1`...`.ch-o10`. */
+:where(.hb) .ch-cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+:where(.hb) .ch-cols__m, :where(.hb) .ch-cols__s { display: grid; gap: 24px; min-width: 0; }
+:where(.hb) .ch-cols__m > div:empty, :where(.hb) .ch-cols__s > div:empty { display: none; }
+:where(.hb) .ch-sec { display: grid; gap: 12px; min-width: 0; }
+:where(.hb) [id^="home-"] { scroll-margin-top: 88px; } /* якорь плитки сводки не прячется под шапкой */
+/* правая колонка прилипает при прокрутке, только когда целиком помещается в окно: класс is-stick ставит CloserHome по высоте колонки */
+@media (min-width: 1100px) { :where(.hb) .ch-cols__s.is-stick { position: sticky; top: 16px; } }
+@media (max-width: 1099px) {
+  :where(.hb) .ch-cols { display: flex; flex-direction: column; gap: 20px; align-items: stretch; }
+  :where(.hb) .ch-cols__m, :where(.hb) .ch-cols__s { display: contents; }
+  :where(.hb) .ch-o1 { order: 1; }
+  :where(.hb) .ch-o2 { order: 2; }
+  :where(.hb) .ch-o3 { order: 3; }
+  :where(.hb) .ch-o4 { order: 4; }
+  :where(.hb) .ch-o5 { order: 5; }
+  :where(.hb) .ch-o6 { order: 6; }
+  :where(.hb) .ch-o7 { order: 7; }
+  :where(.hb) .ch-o8 { order: 8; }
+  :where(.hb) .ch-o9 { order: 9; }
+  :where(.hb) .ch-o10 { order: 10; }
+  :where(.hb) :is(.ch-o1, .ch-o2, .ch-o3, .ch-o4, .ch-o5, .ch-o6, .ch-o7, .ch-o8, .ch-o9, .ch-o10):empty { display: none; }
+}
+
+/* сводка: плитки `.stat--s` кита, нажимаемая плитка - якорь к своему блоку; ноль - серая плитка без нажатия */
+:where(.hb) .ch-sum { gap: 12px; }
+:where(.hb) .ch-sum a.stat { color: inherit; text-decoration: none; cursor: pointer; }
+@media (hover: hover) { :where(.hb) .ch-sum a.stat:hover { border-color: var(--hb-control); } }
+:where(.hb) .ch-sum a.stat:focus-visible { outline: var(--hb-ring); outline-offset: var(--hb-ring-off); }
+:where(.hb) .ch-sum__zero b { color: var(--hb-ink-3); }
+/* Цифры сводки крупнее: средний размер кита (34, на телефоне 28) вместо малого 22 (З-1, 03.12.2026); подписи и поля плитки прежние. */
+:where(.hb) .ch-sum .stat--s b { font-size: var(--hb-fs-num-m); }
+@media (max-width: 899px) { :where(.hb) .ch-sum .stat--s { padding: 12px 12px; } }
+
+/* свёрнутые целиком блоки телефона («Без времени», «Этапы», «Ответ за 30 дней»): стрелка в заголовке; на широком экране блок всегда раскрыт */
+:where(.hb) .ch-fold__t { display: none; }
+:where(.hb) .ch-body { display: grid; gap: 12px; min-width: 0; }
+:where(.hb) .ch-n::before { content: "\00a0\00b7\00a0"; color: var(--hb-ink-2); }
+:where(.hb) .ch-n { color: var(--hb-ink-2); font-weight: 600; }
+@media (max-width: 899px) {
+  :where(.hb) .ch-fold__t { display: inline-flex; }
+  :where(.hb) .ch-fold.is-collapsed .ch-body { display: none; }
+  :where(.hb) .ch-fold__t[aria-expanded="true"] .ic { transform: rotate(180deg); }
+}
+/* «Ещё N», «Свернуть», «Все» под списком */
+:where(.hb) .ch-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+:where(.hb) .ch-more--start { justify-content: flex-start; }
+
+:where(.hb) .ch-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+:where(.hb) .ch-head h2 { display: flex; align-items: center; gap: 8px; margin: 0; min-width: 0; flex-wrap: wrap; }
+:where(.hb) .ch-head h2 a { color: inherit; text-decoration: none; }
+@media (hover: hover) { :where(.hb) .ch-head h2 a:hover { text-decoration: underline; } }
+:where(.hb) .ch-head > .btn--icon { flex: none; box-sizing: border-box; width: var(--hb-h-s); min-width: var(--hb-h-s); height: var(--hb-h-s); padding: 0; overflow: hidden; }
+:where(.hb) .ch-head > .btn--icon::before { inset: 0; } /* «Все деньги»: кит растягивает ::before кнопки S на -7px для зоны касания, и scrollWidth шеврона 37 при 30 (то же решение, что у «Открыть» в hb-kab-dayline.css) */
+:where(.hb) .ch-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; color: var(--hb-ink-2); }
+:where(.hb) .ch-big b { font: 600 var(--hb-fs-h2)/var(--hb-lh-h2) var(--font-ui); font-variant-numeric: tabular-nums; color: var(--hb-ink); white-space: nowrap; }
+:where(.hb) .ch-rows { display: grid; margin: 0; }
+:where(.hb) .ch-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--hb-line); }
+:where(.hb) .ch-rows dt { color: var(--hb-ink-2); }
+:where(.hb) .ch-rows dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--hb-ink); }
+:where(.hb) .ch-cap { margin: 0; font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .ch-wallet { display: grid; gap: 8px; }
+:where(.hb) .ch-wallet__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+@media (max-width: 899px) { :where(.hb) .ch-money :is(.ch-rows__more, .ch-money__more) { display: none; } } /* телефон: сумма с кнопкой и «Ждём», остальное на странице «Деньги» */
+:where(.hb) .ch-wallet + .ch-wallet { padding-top: 12px; border-top: 1px solid var(--hb-line); }
+:where(.hb) .ch-wallet__a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+:where(.hb) .ch-wait__rows { display: grid; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .ch-wait__r { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 8px; padding: 8px 0; border-top: 1px solid var(--hb-line); }
+:where(.hb) .ch-wait__r:first-child { border-top: 0; padding-top: 0; }
+:where(.hb) .ch-wait__b { display: grid; gap: 4px; justify-items: start; min-width: 0; }
+:where(.hb) .ch-wait__b b { font-weight: 600; color: var(--hb-ink); overflow-wrap: anywhere; }
+:where(.hb) .ch-wait__b span { color: var(--hb-ink-2); font-size: var(--hb-fs-small); overflow-wrap: anywhere; }
+:where(.hb) .ch-wait__b .btn { margin-top: 8px; }
+:where(.hb) .ch-wait__t { color: var(--hb-ink-2); font-size: var(--hb-fs-small); white-space: nowrap; }

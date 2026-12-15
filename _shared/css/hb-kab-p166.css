@@ -1,0 +1,11 @@
+/* П166: «Команда». Меню действий в ячейке строки, поле списка без уголка растягивания, телефон без шапки таблицы. */
+.hb .team-acts { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--hb-sp-1); }
+.hb .textarea.team-list { resize: none; }
+
+/* Телефон: строка в две линии (имя и «Сотрудник · 1 заявка»), шапки таблицы нет, числа заявок и дохода отдельными ячейками не стоят. */
+@media (max-width: 639px) {
+  .hb .tbl--team thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hb .tbl--team :is(th, td).num:not(.team-act) { display: none; }
+  /* Вторая линия переносится: обрезаться многоточием может имя, а «Сотрудник · N заявок» и сумма - нет. */
+  .hb .team-who__t > .team-who__sub { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: break-word; }
+}

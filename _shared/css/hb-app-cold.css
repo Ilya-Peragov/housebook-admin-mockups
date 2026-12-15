@@ -1,0 +1,19 @@
+/*
+ * «Холодная база» в телефонном каркасе приложения агента: AppColdBase и AppColdAdd (src/components/partner/app/), замысел приложения
+ * агента, запросы 29 и 30; вид по принятому макету (maket/js/screens/requests.js, вкладка «Холодная база»: две кнопки вверху,
+ * поиск по имени, строки контактов с плашкой статуса). Строки - кит (.drows .app-rows, HbDataRow), общие правила телефонных
+ * списков и строки «Показано N из M» лежат в hb-app-screens.css; итог загрузки и окна добавления и загрузки - те же блоки, что
+ * у страницы сайта (обёртка .zk-kl, hb-kab-ag-klienty.css). Здесь только то, чем «Холодная база» отличается. Все правила под
+ * .kab--app: страница сайта не меняется. Цвета токенами кита; высоту окна браузера здесь не брать.
+ */
+
+/* две кнопки макета («Добавить холодного клиента», «Загрузить файл»): поровну в ряд, длинная подпись переносится */
+:where(.hb) .kab--app .app-cold__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hb-sp-2); }
+:where(.hb) .kab--app .app-cold__acts > .btn { width: 100%; height: auto; min-height: 44px; white-space: normal; }
+
+/* строка контакта: телефон маской с языком, кто общается, комментарий и номера заявок - отдельными строками */
+:where(.hb) .kab--app .app-cold__line { display: block; }
+:where(.hb) .kab--app .app-cold__list :is(.drow__t, .drow__s) { overflow-wrap: anywhere; }
+
+/* «Показано N из M» и «Показать ещё» под списком одной строкой с переносом */
+:where(.hb) .kab--app .app-cold__more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--hb-sp-2); }

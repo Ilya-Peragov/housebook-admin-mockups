@@ -1,0 +1,143 @@
+/*
+ * Телефонный каркас кабинета агента: HbAppFrame (src/components/hb/HbAppFrame.tsx), замысел приложения агента, раздел 2;
+ * вид по принятому макету приложения (maket/css/app.css: шапка .ah, нижняя панель .tabbar, центральная кнопка .tab__fab).
+ * Все правила под .kab--app: прежняя рамка HbFrame и кабинеты партнёра, застройщика и админки не меняются. Единственное
+ * правило вне .kab--app - подъём всплывающих сообщений над рядом, и оно привязано к .kab__bar--app. Цвета и гарнитуры
+ * только токенами кита; размеры токенами, а где у кита такого нет (высота шапки, круг кнопки, кегль заголовка) - числами
+ * макета; hb-kab.css руками не правится.
+ *
+ * Высота окна берётся у оболочки (.kab: min-height var(--hb-kab-h)), в окне Telegram переменную ставит адаптер
+ * (замысел, раздел 2.5). Высоту окна браузера здесь не брать: в окне Telegram на iPhone нижний ряд с ней уезжал за край
+ * (проверено на макете 23.11.2026).
+ */
+
+/* Набор безопасных зон --hb-safe-* (зона оболочки Android, затем env()) - в hb-app-safe.css: его грузят и каркас, и экран входа
+   (запрос М10а). */
+
+/* шапка и нижний ряд видны на любой ширине: в окне Telegram на компьютере кабинет тоже телефонный (кит показывает их до 899) */
+:where(.hb) .kab--app > .kab__top { display: flex; }
+:where(.hb) .kab--app > .kab__bar { display: grid; }
+
+/* шапка: слева крупный заголовок раздела, над ним «назад» второго уровня; справа поиск, микрофон, колокольчик.
+   Как в макете (.ah): на фоне страницы (фон .kab), без черты снизу и без размытия кита, высота 64 под системной полосой,
+   строка заголовка и значков по центру; заголовок 26/32 (в шкале кита кегля 26 нет, число из макета) */
+:where(.hb) .kab--app > .kab__top--app { align-items: center; gap: 4px; min-height: calc(64px + var(--hb-safe-top, env(safe-area-inset-top, 0px))); padding: calc(var(--hb-safe-top, env(safe-area-inset-top, 0px)) + 4px) 8px 8px 16px; border-bottom: 0; background: var(--hb-page); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:where(.hb) .kab--app .kab__ttl { display: grid; justify-items: start; flex: 1; min-width: 0; padding-block: 4px 4px; }
+:where(.hb) .kab--app .kab__ttl > h1 { max-width: 100%; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 26px/32px var(--font-display); letter-spacing: -.01em; color: var(--hb-ink); }
+/* второй уровень: «назад» над заголовком, значки на уровне заголовка; заголовок 24/30, как .ah__h--l2 макета */
+:where(.hb) .kab--app > .kab__top--app:has(.kab__back) { align-items: flex-end; padding-bottom: 8px; }
+:where(.hb) .kab--app .kab__back + h1 { font-size: 24px; line-height: 30px; }
+:where(.hb) .kab--app .kab__back { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 44px; margin-inline-start: -8px; padding: 0 8px 0 4px; border: 0; border-radius: var(--hb-r-m); background: none; color: var(--hb-accent-text); font: 500 var(--hb-fs-text)/22px var(--font-ui); text-decoration: none; cursor: pointer; }
+:where(.hb) .kab--app .kab__back > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.hb) .kab--app .kab__acts { display: flex; flex: none; align-items: center; gap: 4px; }
+/* цель нажатия в шапке не меньше 44 (канон кабинетов, п. 5), кнопки слотов кит рисует по 40 при мыши */
+:where(.hb) .kab--app .kab__acts > :is(a, button) { min-width: 44px; min-height: 44px; }
+
+/* область экрана: поля телефона на любой ширине; запас под круг «Спутника» снизу добавляет следующее правило, когда круг в каркасе есть */
+:where(.hb) .kab.kab--agent.kab--app > .kab__main:not(:has(> .agm)) { padding: 16px 16px 24px; }
+/* П60: если круг «Спутника» в каркасе есть, последняя строка страницы (гиды «Обратной связи» и любой другой конец списка) стоит над ним, а не под ним:
+   круг 40 стоит на 15 (на 480 и уже на 10) выше нижнего края области, плюс зазор 12 - запас 72, как у кабинета агента на сайте (hb-kab-agent.css). */
+:where(.hb) .kab.kab--agent.kab--app:has(.sputnik) > .kab__main:not(:has(> .agm)):not(:has(.app-agr)) { padding-bottom: 72px; } /* вкладка «Договор» держит свой низ (hb-app-agreement.css) */
+
+/* нижний ряд: места ровными колонками (сетка кита), безопасная зона снизу от системы и от Telegram (Bot API 8.0).
+   Как в макете (.tabbar): непрозрачный на бумаге, тонкая черта сверху (её даёт кит), без размытия кита, мягкая тень над
+   рядом `0 -6px 24px -18px` (в макете цвет rgba(18,21,23,.35); у кита это `--hb-scrim`, одинаковый в обеих темах) */
+/* поля мест как у макета (.tabbar без зазора между местами, .tab без полей по бокам): подписи занимают всю колонку, и самая
+   длинная «Моя ссылка» (68 при кегле 12) помещается целиком и на 360, где колонка 70,4 (приёмка 7, Н10: с зазором 2 и полями
+   2 кита на текст оставалось 64,8, и подпись обрезалась многоточием); многоточие кита остаётся на случай подписи длиннее колонки */
+:where(.hb) .kab--app > .kab__bar--app { gap: 0; padding-bottom: max(4px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px)); background: var(--hb-paper); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 -6px 24px -18px var(--hb-scrim); }
+:where(.hb) .kab--app > .kab__bar--app > :is(a, button) { min-height: 52px; padding-inline: 0; }
+/* подпись и значок неактивного места светлее, как .tab макета; текущее место и центральная кнопка остаются акцентом (правила кита и ниже) */
+:where(.hb) .kab--app > .kab__bar--app > :is(a, button):not([aria-current="page"], .kab__center) { color: var(--hb-ink-3); }
+
+/* центральная кнопка «Передать»: круг акцента 60, приподнят над рядом, тень цветом акцента, как в макете (.tab__fab) */
+:where(.hb) .kab--app .kab__center { color: var(--hb-accent-text); font-weight: 600; }
+:where(.hb) .kab--app .kab__fab { display: grid; place-items: center; width: 60px; height: 60px; margin-top: -24px; border: 4px solid var(--hb-paper); border-radius: 50%; background: var(--hb-accent); color: var(--hb-on-accent); box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--hb-accent) 70%, transparent); }
+:where(.hb) .kab--app .kab__center:active .kab__fab { transform: scale(.94); }
+/* передача закрыта: кнопка нажимается и показывает причину, но выглядит выключенной */
+:where(.hb) .kab--app .kab__center[data-state="blocked"] { color: var(--hb-ink-3); }
+:where(.hb) .kab--app .kab__center[data-state="blocked"] .kab__fab { background: var(--hb-sunken); color: var(--hb-ink-3); box-shadow: none; }
+:where(.hb) .kab--app .kab__center[aria-busy="true"] .kab__fab { opacity: .6; }
+
+/* полоса выбранного на «Объектах» (.osel, hb-kab-ag-objects.css) липнет над нижним рядом каркаса на любой ширине. Кит ставит
+   её на 61 (ряд прежней рамки) + 72 (круг «Спутника») от низа окна; в каркасе круга «Спутника» нет, а высота ряда другая.
+   От чего она на деле зависит: черта 1 + поле 4 + строка 60 (её задаёт центральная кнопка: круг 60 поднят на 26, остаётся 34,
+   зазор 2, подпись 16, поля кнопки 4 + 4) + нижнее поле с безопасной зоной системы и Telegram; круг выступает над чертой ещё
+   на 17 (26 - 4 - 4 - 1). Итого 82 + нижнее поле, сверху зазор 8, как над рядом в макете. Замер 24.11.2026 на странице с
+   правилами кита 390x844: ряд 69, круг выше черты на 17, без зоны 86 от низа окна, с зоной Telegram 34 - 116; прежний запас
+   оставлял над кругом 47 пустоты (с зоной 34 - 17). Справа отступ под круг «Спутника» (от 900) в каркасе тоже не нужен. */
+:where(.hb) .kab--agent.kab--app .osel { bottom: calc(90px + max(4px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px))); margin-right: 0; }
+/* Полоса выбранного в каркасе: подпись по центру одной строкой, две кнопки в один ряд равной ширины (аудит 29.11.2026: было 150px и 2 ряда, группа слева). Высота около 88. */
+:where(.hb) .kab--agent.kab--app .osel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 8px 12px; }
+:where(.hb) .kab--agent.kab--app .osel > p { flex: none; text-align: center; }
+:where(.hb) .kab--agent.kab--app .osel__r { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+:where(.hb) .kab--agent.kab--app .osel__r > .btn { min-width: 0; justify-content: center; padding-inline: 8px; }
+
+/* всплывающие сообщения стоят над нижним рядом каркаса на любой ширине (кит делает это только до 899); sonner задаёт смещение сам, поэтому !important, как в ките */
+.hb:has(.kab__bar--app) [data-sonner-toaster][data-y-position="bottom"] { bottom: calc(76px + max(var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px))) !important; }
+
+/* Д7 (робот 8): скелет «Клиентов» и других таблиц в каркасе приложения - как у загруженного экрана: полоса (поиск во всю ширину, два списка в ряд) и карточки,
+   а не таблица с шапкой; список не «прыгает», когда приходят данные. */
+.hb .kab--app .skl[data-shape="table"] .skl__bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.hb .kab--app .skl[data-shape="table"] .skl__seg { display: none; }
+.hb .kab--app .skl[data-shape="table"] .skl__srch { grid-column: 1 / -1; flex: none; }
+.hb .kab--app .skl[data-shape="table"] .skl__flt { display: block; width: auto; }
+.hb .kab--app .skl[data-shape="table"] .skl__tbl { display: grid; gap: 12px; border: 0; background: none; overflow: visible; }
+.hb .kab--app .skl[data-shape="table"] .skl__row--head { display: none; }
+.hb .kab--app .skl[data-shape="table"] .skl__row { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 112px; padding: 16px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+
+/* Окна и листы приложения агента (аудит 29.11.2026). Окна кита рисуются в корне .hb, а не внутри .kab--app, поэтому область приложения
+   задаёт .hb:has(.kab--app): сайт и настольные кабинеты (там рамки .kab--app нет) не меняются. Подвал окон: кнопки по центру;
+   при главной кнопке (.btn--acc) остальные по содержимому, главная берёт остаток, одна кнопка во всю ширину. Окно подтверждения (.modal__foot--confirm) устроено своим правилом кита. */
+.hb:has(.kab--app) .modal:not(.hb-docgate) .modal__foot:not(.modal__foot--confirm) { display: flex; flex-wrap: nowrap; flex-direction: row; justify-content: center; align-items: stretch; gap: var(--hb-sp-2); }
+.hb:has(.kab--app) .modal:not(.hb-docgate) .modal__foot:not(.modal__foot--confirm) > .btn,
+.hb:has(.kab--app) .modal:not(.hb-docgate) .modal__foot:not(.modal__foot--confirm) > .contact > .btn { flex: 1 1 0; width: auto; min-width: 0; justify-content: center; white-space: normal; text-align: center; }
+/* если в подвале есть главная кнопка (.btn--acc), остальные кнопки по содержимому (не больше 40%), главная забирает остаток независимо от места в ряду; без главной кнопки равные */
+.hb:has(.kab--app) .modal:not(.hb-docgate) .modal__foot:not(.modal__foot--confirm):has(> .btn--acc, > .contact > .btn--acc) > .btn:not(.btn--acc),
+.hb:has(.kab--app) .modal:not(.hb-docgate) .modal__foot:not(.modal__foot--confirm):has(> .btn--acc, > .contact > .btn--acc) > .contact > .btn:not(.btn--acc) { flex: 0 1 auto; max-width: 40%; }
+.hb:has(.kab--app) .modal:not(.hb-docgate) .modal__foot:not(.modal__foot--confirm) > .contact { display: flex; flex: 1 1 100%; flex-wrap: nowrap; justify-content: center; gap: var(--hb-sp-2); min-width: 0; }
+/* форма передачи: подвал остаётся сеткой (ошибка над кнопками), ряд кнопок на всю ширину */
+.hb:has(.kab--app) #t-form .modal__foot > .contact { justify-self: stretch; justify-content: center; flex-wrap: nowrap; gap: var(--hb-sp-2); }
+/* «Передать клиента» в одну строку на 360-375 (приёмка 02.12.2026, А4: на 375 подпись в две строки, кнопка 42). «Отмена» уже по
+   содержимому, главная забирает остаток (правило выше), но при полях L 24 главной не хватало около 5: поля 12 и зазор значка 4,
+   тот же приём, что у #cold-form и #cold-file ниже. Расчёт на 375: ряд 323, «Отмена» около 81, главная около 195 из 234 */
+.hb:has(.kab--app) #t-form .modal__foot > .contact > .btn { padding-inline: var(--hb-sp-3); gap: var(--hb-sp-1); }
+/* формы с файлом и холодным клиентом: главная с иконкой не рвётся на 3 строки на 360, поля кнопок и зазор значка уже */
+.hb:has(.kab--app) :is(#cold-form, #cold-file) .modal__foot > .btn { padding-inline: var(--hb-sp-3); gap: var(--hb-sp-1); }
+/* смена почты в Профиле: «Прислать код» и «Подтвердить» в одну строку на 360 */
+.hb:has(.kab--app) #m-mail .modal__foot > .btn--acc { white-space: nowrap; padding-inline: var(--hb-sp-3); }
+
+/* Высота окон по содержимому, без лишнего воздуха. Причина высоты: у окон кита нет своей высоты, она складывается из полей, поля окна 22 и зазоров 14;
+   на телефоне это 20-30% лишних пикселей. В приложении поле окна 16, зазоры 12, предел 90% окна с прокруткой внутри (окна с многими полями
+   - форма передачи, холодный, договор, мастера - не меняются: у них своя полная высота .modal--full, окна с липким подвалом .modal--sticky держат поле 22; окно каталога .sy-cat, мастера .sy-wiz и окно подписи документов .hb-docgate считают высоту и подвал сами). Длинный список проектов в «Новом материале»
+   листается в своём окне, а не растягивает форму. */
+.hb:has(.kab--app) .modal:not(.modal--full, .modal--sticky, .sy-cat, .sy-wiz, .hb-docgate) { max-height: calc(var(--hb-kab-h, 100%) * .9); }
+.hb:has(.kab--app) .modal:not(.modal--full, .modal--sticky, .sy-cat, .sy-wiz, .hb-docgate) .modal__in { gap: var(--hb-sp-3); padding: var(--hb-sp-4); }
+.hb:has(.kab--app) .modal:not(.modal--full, .modal--sticky, .sy-cat, .sy-wiz, .hb-docgate) .modal__body { gap: var(--hb-sp-3); }
+/* Подвал окна виден целиком: окно не листается целиком (подвал подрезало на 7px, когда содержимое чуть выше предела), листается тело, голова и подвал стоят. Только там, где тело - прямой ребёнок .modal__in: окна с обёрткой листаются целиком, как раньше. */
+.hb:has(.kab--app) .modal:not(.modal--full, .modal--sticky, .sy-cat, .sy-wiz, .hb-docgate)[open]:has(> .modal__in > .modal__body) { display: flex; flex-direction: column; overflow: hidden; }
+.hb:has(.kab--app) .modal:not(.modal--full, .modal--sticky, .sy-cat, .sy-wiz, .hb-docgate)[open]:has(> .modal__in > .modal__body) > .modal__in { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.hb:has(.kab--app) .modal:not(.modal--full, .modal--sticky, .sy-cat, .sy-wiz, .hb-docgate):has(> .modal__in > .modal__body) .modal__in > :is(.modal__head, .modal__foot, .modal__above) { flex: none; }
+.hb:has(.kab--app) .modal:not(.modal--full, .modal--sticky, .sy-cat, .sy-wiz, .hb-docgate):has(> .modal__in > .modal__body) .modal__in > .modal__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--hb-sp-1); margin: calc(var(--hb-sp-1) * -1); }
+/* листаемое тело и ряды с прокруткой режут рамку фокуса по краю (overflow-y: auto режет и по горизонтали): поля 4 внутрь и такие же отрицательные наружу, раскладка не сдвигается */
+.hb:has(.kab--app) #m-gen .field > .chips[aria-labelledby="g-p"] { max-height: 168px; overflow-y: auto; overscroll-behavior: contain; padding: var(--hb-sp-1); margin: calc(var(--hb-sp-1) * -1); }
+.hb:has(.kab--app) :not(.app-cols__tabs) > .chips--scroll { padding-top: var(--hb-sp-1); margin-top: calc(var(--hb-sp-1) * -1); padding-inline: var(--hb-sp-1); margin-inline: calc(var(--hb-sp-1) * -1); }
+
+/* Карточка агента сети в приложении: лист снизу по содержимому (аудит: пол-окна пусто), а не панель справа на весь экран.
+   Подписи обычным регистром (в приложении капса нет): «Агент из вашей сети», «Что с этим агентом», «История», дата истории. */
+.hb:has(.kab--app) #net-agent { inset: auto 0 0 0; width: 100%; height: auto; max-height: calc(var(--hb-kab-h, 100%) - 40px); margin: auto 0 0; border-left: 0; border-top: 1px solid var(--hb-line); border-radius: var(--hb-r-xxl) var(--hb-r-xxl) 0 0; }
+.hb:has(.kab--app) #net-agent[open] { animation-name: hb-kab-sheet-in; }
+.hb:has(.kab--app) #net-agent :is(.eyebrow, .nstep__l, .tline__d) { letter-spacing: 0; text-transform: none; }
+.hb:has(.kab--app) #net-agent > :last-child { padding-bottom: max(16px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px)); }
+
+/* Подвал листов приложения (фильтры Объектов): кнопки в один ряд по центру и на 360, подпись при нехватке места переносится внутри кнопки, а не роняет её во второй ряд */
+.hb:has(.kab--app) .drawer__foot { flex-wrap: nowrap; justify-content: center; }
+.hb:has(.kab--app) .drawer__foot > .btn { flex: 1 1 0; min-width: 0; padding-inline: var(--hb-sp-3); justify-content: center; white-space: normal; text-align: center; }
+
+/* Цели нажатия не меньше 40 (I4): видимый размер прежний, зону даёт прозрачный псевдоэлемент. «i» (.infotip) и ссылка-стрелка (.more) её уже имеют в ките (44), здесь флаг страны и открытие строки. */
+.hb .kab--app .sdc__flag::after { content: ""; position: absolute; inset: -8px; }
+.hb .kab--app .rowopen { position: relative; }
+.hb .kab--app .rowopen::after { content: ""; position: absolute; inset: -10px -4px; }
+
+/* Подписи показателей в приложении обычным регистром (аудит 29.11.2026, «Медиа»: РЕКЛАМА, ВАШИ КЛИЕНТЫ). Кабинет на сайте и в браузере не меняется. */
+:where(.hb) .kab--app .mp-ag .w2t__l { text-transform: none; letter-spacing: 0; }

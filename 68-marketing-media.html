@@ -1,0 +1,868 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маркетинг · Медиапартнёры - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="marketing" data-tab="media" data-page-roles="admin fin rpo mpo rm mar utv">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Рабочий стол программы «Медиапартнёр».<hb-info-tip text="Партнёр платит за рекламу, Housebook запускает её в Meta и платит партнёру долю по сделкам. Каждый отдел видит свои задачи, сроки и колонки. Суммы в долларах США, время по Дубаю."></hb-info-tip></p>
+
+<div class="row--gap">
+  <button type="button" class="btn btn--quiet" data-act="toast:Данные медиапартнёров обновлены"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <a class="btn" href="15-zayavki-media.html" data-roles="admin fin rpo mpo rm mar"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Заявки партнёров</a>
+</div>
+
+<hb-notice tone="err" icon="siren" title="Delta Reach: остановить расходы">Отключить до 15.12 09:00, осталось 2 дня 21 час.<hb-info-tip text="Требование получено 12.12.2026 в 11:20 (Дубай). Отключить рекламу до 15.12.2026 в 09:00 (п. 5.3). Ждём отключения: маркетинг."></hb-info-tip>
+  <button slot="action" type="button" class="btn btn--s" data-open="mp-remind" data-roles="admin rpo mpo" data-act="log:mp:delta|mp|bell|in|Напоминание маркетингу|Срочное сообщение об остановке рекламы; toast:Напоминание ушло маркетингу"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Напомнить</button>
+  <button slot="action" type="button" class="btn btn--s" data-open="mp-card" data-act="toast:Карточка партнёра открыта">К карточке</button></hb-notice>
+<hb-notice tone="err" icon="siren" title="Ещё требований остановки: 1">Остальные в карточках партнёров и в таблице.</hb-notice>
+<hb-notice tone="ok" icon="circle-check" title="Реклама остановлена: Atlas Media">Отключена 11.12 в 16:40, в срок.<hb-info-tip text="Строка уйдёт из списка через сутки."></hb-info-tip></hb-notice>
+
+
+<hb-panel title="Задачи сотрудников" data-roles="admin" tip="Администратор видит задачи всех ролей, но выполняют их сами роли.">
+<hb-col-table id="mp-tasks-admin" label="Задачи сотрудников" sortable min-width="900px" data-roles="admin">
+  <hb-col key="p" label="Партнёр" primary width="minmax(150px, 1fr)"></hb-col>
+  <hb-col key="r" label="Роль" width="170px"></hb-col>
+  <hb-col key="t" label="Задача" width="minmax(260px, 2fr)"></hb-col>
+  <hb-col key="d" label="Срок" width="260px"></hb-col>
+  <hb-row key="ta1" tone="err" open="mp-card" data-ent="mp:delta"><hb-cell sort="Delta Reach"><span class="hbct__l1">Delta Reach</span></hb-cell><hb-cell><span class="hbct__l1">Маркетинг</span></hb-cell><hb-cell><span class="hbct__l1">Отключить кампанию в Meta</span></hb-cell><hb-cell sort="1"><hb-badge tone="err">до 15.12 09:00, осталось 2 дня</hb-badge></hb-cell></hb-row>
+  <hb-row key="ta2" open="mp-card" data-ent="mp:nova"><hb-cell sort="Nova Ads"><span class="hbct__l1">Nova Ads</span></hb-cell><hb-cell><span class="hbct__l1">Финансист</span></hb-cell><hb-cell><span class="hbct__l1">Подтвердить поступление по счёту MP-0042</span></hb-cell><hb-cell sort="2"><hb-badge tone="warn">до 13.12 18:00, осталось 1 день</hb-badge></hb-cell></hb-row>
+  <hb-row key="ta3" open="mp-card" data-ent="mp:merab"><hb-cell sort="Merab"><span class="hbct__l1">Merab</span></hb-cell><hb-cell><span class="hbct__l1">Финансовый директор</span></hb-cell><hb-cell><span class="hbct__l1">Одобрить выплату</span></hb-cell><hb-cell sort="3"><hb-badge>до 17.12 12:00, осталось 5 дней</hb-badge></hb-cell></hb-row>
+  <hb-row key="ta4" open="mp-card" data-ent="mp:lumen"><hb-cell sort="Lumen Digital"><span class="hbct__l1">Lumen Digital</span></hb-cell><hb-cell><span class="hbct__l1">Партнёрский отдел</span></hb-cell><hb-cell><span class="hbct__l1">Подтвердить заказ партнёра</span></hb-cell><hb-cell sort="4"><hb-badge tone="warn">до 14.12 10:00, осталось 1 день</hb-badge></hb-cell></hb-row>
+</hb-col-table>
+</hb-panel>
+
+<hb-panel title="Мои задачи" data-hb-except="admin" tip="Очередь считает та же модель, что и «Что сделать сейчас» в карточке партнёра, поэтому экраны не расходятся. Сортировка по ближайшему сроку.">
+<hb-col-table id="mp-tasks-dept" label="Мои задачи" sortable min-width="760px" data-roles="rpo mpo">
+  <hb-col key="p" label="Партнёр" primary width="minmax(150px, 1fr)"></hb-col>
+  <hb-col key="t" label="Задача" width="minmax(260px, 2fr)"></hb-col>
+  <hb-col key="d" label="Срок" width="260px"></hb-col>
+  <hb-row key="td1" open="mp-card" data-ent="mp:lumen"><hb-cell sort="Lumen Digital"><span class="hbct__l1">Lumen Digital</span></hb-cell><hb-cell><span class="hbct__l1">Подтвердить заказ партнёра</span></hb-cell><hb-cell sort="1"><hb-badge tone="warn">до 14.12 10:00, осталось 1 день</hb-badge></hb-cell></hb-row>
+  <hb-row key="td2" open="mp-card" data-ent="mp:merab"><hb-cell sort="Merab"><span class="hbct__l1">Merab</span></hb-cell><hb-cell><span class="hbct__l1">Решить, чей клиент HB-30301: партнёра или агента</span></hb-cell><hb-cell sort="2"><hb-badge>до 24.12, осталось 8 дней</hb-badge></hb-cell></hb-row>
+  <hb-row key="td3" open="mp-admit" data-ent="mpapp:ap1" data-show-if="$.status=new"><hb-cell sort="Orbit Media"><span class="hbct__l1">Orbit Media</span></hb-cell><hb-cell><span class="hbct__l1">Допустить заявку: Orbit Media</span></hb-cell><hb-cell sort="3"><hb-badge tone="warn">до 15.12 09:00, осталось 2 дня</hb-badge></hb-cell></hb-row>
+</hb-col-table>
+
+<hb-col-table id="mp-tasks-fin" label="Мои задачи" sortable min-width="760px" data-roles="fin utv">
+  <hb-col key="p" label="Партнёр" primary width="minmax(150px, 1fr)"></hb-col>
+  <hb-col key="t" label="Задача" width="minmax(260px, 2fr)"></hb-col>
+  <hb-col key="d" label="Срок" width="260px"></hb-col>
+  <hb-row key="tf1" open="mp-card" data-ent="mp:nova"><hb-cell sort="Nova Ads"><span class="hbct__l1">Nova Ads</span></hb-cell><hb-cell><span class="hbct__l1">Подтвердить поступление по счёту MP-0042</span></hb-cell><hb-cell sort="1"><hb-badge tone="warn">до 13.12 18:00, осталось 1 день</hb-badge></hb-cell></hb-row>
+  <hb-row key="tf2" open="mp-card" data-ent="mp:merab"><hb-cell sort="Merab"><span class="hbct__l1">Merab</span></hb-cell><hb-cell><span class="hbct__l1">Запланировать выплату вознаграждения</span></hb-cell><hb-cell sort="2"><hb-badge>до 20.12, осталось 8 дней</hb-badge></hb-cell></hb-row>
+  <hb-row key="tf3" open="mp-card" data-ent="mp:merab"><hb-cell sort="Merab"><span class="hbct__l1">Merab</span></hb-cell><hb-cell><span class="hbct__l1">Одобрить выплату</span></hb-cell><hb-cell sort="3"><hb-badge>до 17.12 12:00, осталось 5 дней</hb-badge></hb-cell></hb-row>
+</hb-col-table>
+
+<hb-col-table id="mp-tasks-mkt" label="Мои задачи" sortable min-width="760px" data-roles="rm mar">
+  <hb-col key="p" label="Партнёр" primary width="minmax(150px, 1fr)"></hb-col>
+  <hb-col key="t" label="Задача" width="minmax(260px, 2fr)"></hb-col>
+  <hb-col key="d" label="Срок" width="260px"></hb-col>
+  <hb-row key="tm1" tone="err" open="mp-card" data-ent="mp:delta"><hb-cell sort="Delta Reach"><span class="hbct__l1">Delta Reach</span></hb-cell><hb-cell><span class="hbct__l1">Отключить кампанию в Meta</span></hb-cell><hb-cell sort="1"><hb-badge tone="err">до 15.12 09:00, осталось 2 дня</hb-badge></hb-cell></hb-row>
+  <hb-row key="tm2" open="mp-card" data-ent="mp:nova"><hb-cell sort="Nova Ads"><span class="hbct__l1">Nova Ads</span></hb-cell><hb-cell><span class="hbct__l1">Запустить кампанию MP-0042, бюджет 2 500 $</span></hb-cell><hb-cell sort="2"><hb-badge>до 16.12, осталось 4 дня</hb-badge></hb-cell></hb-row>
+</hb-col-table>
+</hb-panel>
+
+<hb-sec-head title="Сводка по программе" data-roles="admin" tip="Только администратор. Суммы в долларах США."></hb-sec-head>
+<hb-kpi-grid cols="3" data-roles="admin">
+  <hb-kpi label="Партнёры" value="14" note="допущено в программу" data-cnt="mp.exists=1"></hb-kpi>
+  <hb-kpi label="Заказы" value="9" note="активных: реклама идёт или запускается"></hb-kpi>
+  <hb-kpi label="Внесено" value="38 400 $" note="зачисленные платежи партнёров"></hb-kpi>
+  <hb-kpi label="Расход" value="29 870 $" note="на рекламу по данным Meta и ручному вводу"></hb-kpi>
+  <hb-kpi label="Начислено" value="6 120 $" note="вознаграждения по поступлениям комиссии"></hb-kpi>
+  <hb-kpi label="Выплачено" value="3 800 $" ring="62" note="из 6 120 $ начисленного"></hb-kpi>
+</hb-kpi-grid>
+
+<section id="mp-apps" class="stack" data-roles="admin rpo mpo rm">
+<hb-panel title="Заявки к допуску" tip="Заявки с лендинга «Performance Marketing Partner» и поданные из кабинета агента. Без почты, телефона и текста заявки.">
+<p class="note" data-roles="rm">Вам доступно только «Отклонить»: допуск выдаёт партнёрский отдел.</p>
+<p class="note" data-roles="mpo">Отклонять можно только свои, сначала нажмите «Взять в работу».<hb-info-tip text="Если заявку ведёт другой сотрудник, сервер откажет."></hb-info-tip></p>
+<hb-col-table id="mp-apps-table" label="Заявки к допуску" sortable min-width="900px">
+  <hb-col key="n" label="Заявитель" primary width="minmax(170px, 1.2fr)"></hb-col>
+  <hb-col key="c" label="Страна" width="120px"></hb-col>
+  <hb-col key="s" label="Источник" width="190px"></hb-col>
+  <hb-col key="d" label="Подана" width="130px"></hb-col>
+  <hb-col key="a" label="Решение" width="minmax(300px, 1.6fr)"></hb-col>
+  <hb-row key="ap1" data-ent="mpapp:ap1" data-show-if="$.status=new"><hb-cell sort="Orbit Media"><a class="hbct__l1" href="63-marketing-publish.html" data-roles="admin rpo mpo rm">Orbit Media</a><span class="hbct__l1" data-hb-except="admin rpo mpo rm">Orbit Media</span></hb-cell><hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">с сайта</span></hb-cell><hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026</span></hb-cell>
+    <hb-cell><div class="row--gap">
+      <button type="button" class="btn btn--s" data-open="mp-admit" data-roles="admin rpo mpo">Допустить</button>
+      <button type="button" class="btn btn--s" data-roles="mpo" data-show-if="$.owner=0" data-act="$.owner=Сергей Ким; log:$|mp|user-check|in|Заявка взята в работу|Ведёт Сергей Ким; toast:Заявка взята в работу: ведёт Сергей Ким"><svg class="ic" aria-hidden="true"><use href="#i-user-check"/></svg>Взять в работу</button>
+      <button type="button" class="btn btn--s btn--danger" data-open="mp-decline" data-roles="admin rpo mpo rm">Отклонить</button></div></hb-cell></hb-row>
+  <hb-row key="ap2" data-ent="mpapp:ap2" data-show-if="$.status=new"><hb-cell sort="Kappa Ads"><a class="hbct__l1" href="63-marketing-publish.html" data-roles="admin rpo mpo rm">Kappa Ads</a><span class="hbct__l1" data-hb-except="admin rpo mpo rm">Kappa Ads</span></hb-cell><hb-cell><span class="hbct__l1">Таиланд</span></hb-cell><hb-cell><span class="hbct__l1">из кабинета агента</span></hb-cell><hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span></hb-cell>
+    <hb-cell><div class="row--gap">
+      <button type="button" class="btn btn--s" data-open="mp-admit-agent" data-roles="admin rpo mpo">Выдать допуск</button>
+      <button type="button" class="btn btn--s btn--danger" data-open="mp-decline" data-roles="admin rpo mpo rm">Отклонить</button></div></hb-cell></hb-row>
+</hb-col-table>
+<hb-disclose summary="Решённые за 30 дней: 2">
+  <hb-col-table id="mp-apps-done" label="Недавно решённые заявки" min-width="760px">
+    <hb-col key="n" label="Заявитель" primary width="minmax(170px, 1.2fr)"></hb-col>
+    <hb-col key="r" label="Решение" width="minmax(220px, 1.4fr)"></hb-col>
+    <hb-col key="d" label="Дата решения" width="140px"></hb-col>
+    <hb-row key="dn1" data-ent="mpapp:dn1"><hb-cell><span class="hbct__l1">Lumen Digital</span></hb-cell><hb-cell><hb-badge status="deal">Допущена</hb-badge> <button type="button" class="btn btn--s" data-open="mp-card" data-act="toast:Карточка партнёра открыта">К карточке</button></hb-cell><hb-cell><span class="hbct__l1">08.12.2026</span></hb-cell></hb-row>
+    <hb-row key="dn2" data-ent="mpapp:dn2"><hb-cell><span class="hbct__l1">Zeta Promo</span></hb-cell><hb-cell><hb-badge status="lost">Отклонена</hb-badge><hb-info-tip text="Причина: нет опыта с рекламой недвижимости"></hb-info-tip></hb-cell><hb-cell><span class="hbct__l1">02.12.2026</span></hb-cell></hb-row>
+    <hb-row key="dn3" data-ent="mpapp:ap1" data-live-only data-show-if="$.status!=new"><hb-cell><span class="hbct__l1">Orbit Media</span></hb-cell><hb-cell><hb-badge status="deal" data-f="$.status">Допущена</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Сегодня</span></hb-cell></hb-row>
+    <hb-row key="dn4" data-ent="mpapp:ap2" data-live-only data-show-if="$.status!=new"><hb-cell><span class="hbct__l1">Kappa Ads</span></hb-cell><hb-cell><hb-badge status="deal" data-f="$.status">Допущена</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Сегодня</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-disclose>
+</hb-panel>
+</section>
+
+<hb-panel title="Партнёры" tip="Колонки зависят от роли. Строка открывает карточку партнёра. «На одобр.» - выплаты на одобрение.">
+<hb-col-table id="mp-partners" label="Партнёры" sortable search="Поиск по имени партнёра" min-width="1500px">
+  <hb-col key="p" label="Партнёр" primary width="minmax(160px, 1.2fr)"></hb-col>
+  <hb-col key="st" label="Этап пути" width="minmax(190px, 1.2fr)" data-roles="admin rpo mpo"></hb-col>
+  <hb-col key="cl" label="Клиенты" numeric width="100px" data-roles="admin rpo mpo"></hb-col>
+  <hb-col key="di" label="Споры" numeric width="90px" data-roles="rpo mpo"></hb-col>
+  <hb-col key="ca" label="Кампании" numeric width="100px" data-roles="rm mar"></hb-col>
+  <hb-col key="sp" label="Расход месяца" numeric width="130px" data-roles="admin rm mar"></hb-col>
+  <hb-col key="im" label="Показы" numeric width="110px" data-roles="admin rm mar"></hb-col>
+  <hb-col key="ck" label="Клики" numeric width="90px" data-roles="admin rm mar"></hb-col>
+  <hb-col key="ld" label="Заявки Meta" numeric width="110px" data-roles="admin rm mar"></hb-col>
+  <hb-col key="cp" label="Стоимость заявки" numeric width="140px" data-roles="admin rm mar"></hb-col>
+  <hb-col key="sx" label="Остановки" width="140px" data-roles="admin rm mar"></hb-col>
+  <hb-col key="cr" label="К зачислению" numeric width="130px" data-roles="fin"></hb-col>
+  <hb-col key="po" label="К выплате" numeric width="170px" data-roles="admin fin"></hb-col>
+  <hb-col key="db" label="Долг сторно" numeric width="130px" data-roles="fin"></hb-col>
+  <hb-col key="ap" label="На одобрение" numeric width="150px" data-roles="utv"></hb-col>
+  <hb-row key="Merab" open="mp-card" data-ent="mp:merab">
+    <hb-cell sort="Merab"><span class="hbct__l1">Merab</span></hb-cell>
+    <hb-cell><hb-badge data-f="$.state" status="deal">Реклама идёт</hb-badge></hb-cell><hb-cell sort="14"><span class="hbct__l1">14</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+    <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell sort="3120"><span class="hbct__l1">3 120 $</span></hb-cell><hb-cell sort="184200"><span class="hbct__l1">184 200</span></hb-cell><hb-cell sort="5310"><span class="hbct__l1">5 310</span></hb-cell><hb-cell sort="212"><span class="hbct__l1">212</span></hb-cell><hb-cell sort="14.7"><span class="hbct__l1">14,7 $</span></hb-cell><hb-cell><span class="hbct__l1">нет</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="1240"><span class="hbct__l1">1 240 $</span><span class="hbct__l2">срок 20.12 18:00</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="1240"><span class="hbct__l1">1 240 $</span><span class="hbct__l2">1 выплата</span></hb-cell></hb-row>
+  <hb-row key="Nova Ads" open="mp-card" data-ent="mp:nova">
+    <hb-cell sort="Nova Ads"><span class="hbct__l1">Nova Ads</span></hb-cell>
+    <hb-cell><hb-badge data-f="$.state" tone="warn">Запуск: Счёт и оплата</hb-badge></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">нет</span></hb-cell>
+    <hb-cell sort="2500"><span class="hbct__l1">2 500 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+  <hb-row key="Delta Reach" tone="err" open="mp-card" data-ent="mp:delta">
+    <hb-cell sort="Delta Reach"><span class="hbct__l1">Delta Reach</span></hb-cell>
+    <hb-cell><hb-badge data-f="$.state" tone="err">Остановка запрошена</hb-badge></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell sort="1480"><span class="hbct__l1">1 480 $</span></hb-cell><hb-cell sort="92400"><span class="hbct__l1">92 400</span></hb-cell><hb-cell sort="2210"><span class="hbct__l1">2 210</span></hb-cell><hb-cell sort="96"><span class="hbct__l1">96</span></hb-cell><hb-cell sort="15.4"><span class="hbct__l1">15,4 $</span></hb-cell><hb-cell><hb-badge tone="err">ждёт отключения</hb-badge></hb-cell>
+    <hb-cell sort="380"><span class="hbct__l1">380 $</span></hb-cell><hb-cell sort="380"><span class="hbct__l1">380 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+  <hb-row key="Atlas Media" open="mp-card" data-ent="mp:atlas">
+    <hb-cell sort="Atlas Media"><span class="hbct__l1">Atlas Media</span></hb-cell>
+    <hb-cell><hb-badge data-f="$.state" tone="muted">Закрыт</hb-badge></hb-cell><hb-cell sort="22"><span class="hbct__l1">22</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">отключена в срок</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="640"><span class="hbct__l1">640 $</span><span class="hbct__l2">просрочен 11.12</span></hb-cell><hb-cell sort="210"><span class="hbct__l1">210 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+  <hb-row key="Lumen Digital" open="mp-card" data-ent="mp:lumen">
+    <hb-cell sort="Lumen Digital"><span class="hbct__l1">Lumen Digital</span></hb-cell>
+    <hb-cell><hb-badge data-f="$.state" tone="warn">Запуск: Заказ</hb-badge></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">нет</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+  <hb-row key="Orbit Media" open="mp-card" data-ent="mp:orbit" data-live-only>
+    <hb-cell sort="Orbit Media"><span class="hbct__l1">Orbit Media</span></hb-cell>
+    <hb-cell><hb-badge tone="warn" data-f="$.state">Запуск: Заказ</hb-badge></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+  <hb-row key="Kappa Ads" open="mp-card" data-ent="mp:kappa" data-live-only>
+    <hb-cell sort="Kappa Ads"><span class="hbct__l1">Kappa Ads</span></hb-cell>
+    <hb-cell><hb-badge tone="warn" data-f="$.state">Запуск: Заказ</hb-badge></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+</hb-col-table>
+</hb-panel>
+
+<section id="mp-disputes" class="stack" data-roles="admin rpo mpo">
+<hb-panel title="Спорные случаи" tip="Один и тот же человек оставил заявку с чужой атрибуцией, пока его заявка привязана к заказу медиапартнёра. Деньги по такому лиду стоят до решения человека.">
+<hb-col-table id="mp-disputes-table" label="Спорные случаи" sortable min-width="940px">
+  <hb-col key="o" label="Заказ" width="100px"></hb-col>
+  <hb-col key="l" label="Лид партнёра" primary width="minmax(130px, 1fr)"></hb-col>
+  <hb-col key="a" label="Чужой лид" width="minmax(160px, 1fr)"></hb-col>
+  <hb-col key="m" label="Разница, мин" numeric width="130px"></hb-col>
+  <hb-col key="c" label="Совпадение" width="140px"></hb-col>
+  <hb-col key="f" label="Найден" width="120px"></hb-col>
+  <hb-col key="r" label="Решение" width="minmax(160px, 1fr)"></hb-col>
+  <hb-row key="ds1" data-ent="mpdisp:ds1"><hb-cell><span class="hbct__l1">MP-0038</span></hb-cell><hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30301" target="_blank" data-card="app:HB-30301">HB-30301</a></hb-cell><hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30318" target="_blank" data-card="app:HB-30318">HB-30318</a><span class="hbct__l2">пришла раньше<hb-info-tip text="Лид агента или другого источника. Заявка владельца пришла раньше."></hb-info-tip></span></hb-cell><hb-cell sort="42"><span class="hbct__l1">42</span></hb-cell><hb-cell><span class="hbct__l1">телефон</span></hb-cell><hb-cell sort="2026-12-09"><span class="hbct__l1">09.12.2026</span></hb-cell>
+    <hb-cell><button type="button" class="btn btn--s" data-open="mp-dispute" data-roles="admin rpo" data-show-if="$.status=open">Закрыть спор</button><span class="note" data-roles="mpo">Закрывает РПО</span></hb-cell></hb-row>
+  <hb-row key="ds2" data-ent="mpdisp:ds2"><hb-cell><span class="hbct__l1">MP-0041</span></hb-cell><hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30322" target="_blank" data-card="app:HB-30322">HB-30322</a></hb-cell><hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=app:HB-30340" target="_blank" data-card="app:HB-30340">HB-30340</a><span class="hbct__l2">нужна проверка<hb-info-tip text="Ссылка агента не подтверждена, нужна ручная проверка."></hb-info-tip></span></hb-cell><hb-cell sort="310"><span class="hbct__l1">310</span></hb-cell><hb-cell><span class="hbct__l1">телефон, email</span></hb-cell><hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026</span></hb-cell>
+    <hb-cell><button type="button" class="btn btn--s" data-open="mp-dispute" data-roles="admin rpo" data-show-if="$.status=open">Закрыть спор</button><span class="note" data-roles="mpo">Закрывает РПО</span></hb-cell></hb-row>
+</hb-col-table>
+</hb-panel>
+</section>
+
+<section id="pay-requisites" class="stack" data-roles="admin fin utv">
+<div class="ov-grid">
+<hb-panel title="Реквизиты Housebook" tip="Реквизиты Housebook, куда партнёры платят по счетам. Swift на банк в Дубае, валюта всегда USD. Подмена реквизитов главный путь потери денег партнёров.">
+  <div class="stack">
+    <div class="hb-grid hb-grid--2">
+      <hb-text-field label="Получатель" value="Housebook Global FZ-LLC" required data-roles="admin utv" data-view="fin"></hb-text-field>
+      <hb-text-field label="Банк" value="Emirates BB, Дубай" required data-roles="admin utv" data-view="fin"></hb-text-field>
+      <hb-text-field label="IBAN" value="AE07 0331 2345 6789 0123 456" required data-roles="admin utv" data-view="fin"></hb-text-field>
+      <hb-text-field label="SWIFT" value="EBBLAEAD" hint="8 или 11 знаков" required data-roles="admin utv" data-view="fin"></hb-text-field>
+      <hb-text-field label="Валюта" value="USD" hint="Всегда USD" data-roles="admin utv" data-view="fin" disabled></hb-text-field>
+      <hb-text-field label="Назначение платежа" value="Оплата рекламы по счёту {invoice}" hint="Шаблон обязательно с {invoice}" required data-roles="admin utv" data-view="fin"></hb-text-field>
+    </div>
+    <div class="row--gap"><button type="button" class="btn btn--acc" data-open="mp-req-save" data-roles="admin utv" data-view="fin"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button></div>
+  </div>
+</hb-panel>
+<hb-panel title="Статус реквизитов">
+  <div class="stack">
+    <div class="row--gap"><hb-badge status="deal">Заполнены</hb-badge><button type="button" class="btn btn--s" data-open="mp-req-history" data-act="toast:История изменений реквизитов открыта"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>История (3)</button></div>
+    <p class="note" data-roles="fin">Только чтение: правят финансовый директор и администратор.<hb-info-tip text="Каждая правка уходит срочным сообщением администраторам и финансовому директору."></hb-info-tip></p>
+    <p class="note">Сохраняется только полный набор полей.<hb-info-tip text="Откатить кнопкой нельзя: можно ввести прежние значения, история остаётся. Пока заполнены не все поля, партнёр видит «Реквизиты пришлёт менеджер»."></hb-info-tip></p>
+  </div>
+</hb-panel>
+</div>
+</section>
+
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="hb-grid hb-grid--2">
+  <hb-empty kind="genuine" icon="megaphone" title="Медиапартнёров пока нет">Допуск открывается заявкой или галочкой в карточке агента.</hb-empty>
+  <hb-empty kind="genuine" icon="check-check" title="Сейчас у вас задач нет"></hb-empty>
+  <hb-empty kind="genuine" title="Открытых споров нет" compact data-roles="admin rpo mpo"></hb-empty>
+  <hb-empty kind="filtered" icon="search-x" title="Партнёров с таким именем нет">Измените запрос в поиске.</hb-empty>
+  <hb-empty kind="error" title="Не удалось загрузить список партнёров" compact>Данные не изменены.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа">Раздел открыт партнёрскому отделу, финансам и маркетингу.</hb-empty>
+  <hb-notice tone="err" icon="circle-alert" title="Реквизиты не сохранены" data-roles="admin utv">Проверьте поля.<hb-info-tip text="Заполнены не все поля, шаблон назначения платежа без {invoice} или SWIFT не 8 и не 11 знаков."></hb-info-tip></hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Реквизиты Housebook не заполнены" data-roles="admin fin utv">Партнёры видят «Реквизиты пришлёт менеджер».<hb-info-tip text="Финансовому директору и администратору поставлена задача «К реквизитам»."></hb-info-tip></hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Недостаточно прав" data-roles="rpo mpo rm mar">Сервер не принял действие: оно закреплено за другим отделом.</hb-notice>
+</div>
+<hb-loading shape="table" rows="5"></hb-loading>
+
+<!-- ===================== КАРТОЧКА МЕДИАПАРТНЁРА ===================== -->
+<hb-drawer id="mp-card" title="Merab" eyebrow="Медиапартнёр · запись mp_4a12c8" width="1040" data-f-title="$.name" data-f-sub="Медиапартнёр · запись {$.rec}">
+<div class="stack">
+  <div class="row--gap">
+    <hb-badge tone="muted" data-f="$.origin" data-f-as="text">Из агентов</hb-badge>
+    <hb-badge status="deal" data-f="$.state">Работает</hb-badge>
+    <hb-badge status="deal" icon="circle-check">Ad Provider в Bitrix24: добавлен</hb-badge>
+    <button type="button" class="btn btn--s" data-act="toast:Карточка партнёра обновлена"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  </div>
+  <hb-kv two-cols>
+    <hb-fact label="Происхождение"><span data-f="$.originFull" data-f-as="text">Из агентов (Ирина С., Prime Realty)</span></hb-fact>
+    <hb-fact label="Допуск"><span data-f="$.state" data-f-as="label">Работает</span><hb-info-tip text="Ступени допуска: Приглашён, Проверка, Есть заказ, Работает, На паузе, Закрыт."></hb-info-tip></hb-fact>
+    <hb-fact label="Номер записи"><span data-f="$.rec" data-f-as="text">mp_4a12c8</span></hb-fact>
+    <hb-fact label="Ad Provider">Добавлен 02.11.2026<hb-info-tip text="Имя партнёра в списке Ad Provider портала Bitrix24."></hb-info-tip></hb-fact>
+  </hb-kv>
+
+  <hb-notice tone="err" icon="siren" title="Merab: остановить расходы" data-roles="admin rpo mpo rm mar">Отключить до 15.12 09:00, осталось 2 дня 21 час.<hb-info-tip text="Требование получено 12.12.2026 в 11:20 (Дубай), введено администратором. Отключить рекламу до 15.12.2026 в 09:00 (п. 5.3). Ждём отключения: маркетинг."></hb-info-tip>
+    <button slot="action" type="button" class="btn btn--s" data-open="mp-remind" data-roles="admin rpo mpo" data-act="log:mp:delta|mp|bell|in|Напоминание маркетингу|Срочное сообщение об остановке рекламы; toast:Напоминание ушло маркетингу">Напомнить</button></hb-notice>
+
+  <!-- Что сделать сейчас: у администратора таблица всех ролей, у остальных карточки своей роли -->
+  <hb-panel title="Что сделать сейчас" tip="Очередь задач роли по сроку. Задачи считает та же модель, что и список.">
+    <div class="stack">
+      <p class="note" data-roles="admin">Выполняют задачи сами роли.</p>
+      <hb-col-table id="mp-now-admin" label="Задачи сотрудников по партнёру" min-width="680px" data-roles="admin">
+        <hb-col key="r" label="Роль" width="190px"></hb-col>
+        <hb-col key="t" label="Задача" primary width="minmax(260px, 2fr)"></hb-col>
+        <hb-col key="d" label="Срок" width="220px"></hb-col>
+        <hb-row key="n1"><hb-cell><span class="hbct__l1">Маркетинг</span></hb-cell><hb-cell><span class="hbct__l1">Отключить кампанию в Meta</span></hb-cell><hb-cell><hb-badge tone="err">до 15.12 09:00</hb-badge></hb-cell></hb-row>
+        <hb-row key="n2"><hb-cell><span class="hbct__l1">Финансовый директор</span></hb-cell><hb-cell><span class="hbct__l1">Одобрить выплату</span></hb-cell><hb-cell><hb-badge>до 17.12 12:00</hb-badge></hb-cell></hb-row>
+        <hb-row key="n3"><hb-cell><span class="hbct__l1">Партнёр</span></hb-cell><hb-cell><span class="hbct__l1">Внести реквизиты выплат</span></hb-cell><hb-cell><hb-badge>без срока</hb-badge></hb-cell></hb-row>
+      </hb-col-table>
+      <hb-next-step tone="warn" label="Задач: 1" source="Подтвердить заказ, срок 1 рабочий день" data-roles="rpo mpo">Проверьте заказ партнёра во вкладке «Заказ».</hb-next-step>
+      <hb-next-step tone="warn" label="Задач: 2" source="Поступление по счёту MP-0042" data-roles="fin utv">Сверьте оплату с выпиской во вкладке «Заказ».</hb-next-step>
+      <hb-next-step tone="warn" label="Задача" source="Одобрить выплату" data-roles="fin utv">Выплата 1 240 $ ждёт одобрения во вкладке «Выплаты».</hb-next-step>
+      <hb-next-step tone="warn" label="Задачи: 1" source="Отключить кампанию в Meta" data-roles="rm mar">Срок 15.12 в 09:00, отметка во вкладке «Заказ».</hb-next-step>
+      <hb-empty kind="genuine" compact title="Задач нет" data-roles="rpo mpo">Сейчас ход: финансы</hb-empty>
+      <hb-disclose summary="Запасной вариант" data-roles="admin rpo mpo">
+        <p class="note">Запуск вручную и заказ за партнёра - во вкладке «Заказ».</p>
+      </hb-disclose>
+    </div>
+  </hb-panel>
+
+  <hb-panel title="Путь партнёра" tip="Показывает, где партнёр в цикле и чья сейчас очередь. Только просмотр. Закрытие: заказ закрыт либо пояснение, почему нет. Своя дорожка роли развёрнута, чужие свёрнуты в строку со счётчиком.">
+    <div class="stack">
+      <hb-notice tone="ok" icon="circle-check" title="Запуск пройден, 9 из 9">Реклама запущена.<hb-info-tip text="Заявка, Допуск, Заказ, Счёт и оплата, Деньги зачислены на счёт Housebook, 24 часа на отказ, Кампания создана, Деньги на балансе Facebook, Реклама запущена."></hb-info-tip></hb-notice>
+      <hb-progress steps="9" value="100" label="Запуск: 9 из 9 шагов"></hb-progress>
+      <hb-kpi-grid cols="4" data-roles="admin rm mar">
+        <hb-kpi label="Реклама" value="Идёт" tone="err" note="остановка запрошена" tip="Маркетинг запросил остановку рекламы."></hb-kpi>
+        <hb-kpi label="Клиенты" value="14" note="партнёрский отдел" data-roles="admin"></hb-kpi>
+        <hb-kpi label="Выплаты" value="1 240 $" note="финансы и финдиректор" data-roles="admin"></hb-kpi>
+        <hb-kpi label="Следующий месяц" value="Январь" note="счёт на январь" tip="Счёт на январь видят финансы и партнёр."></hb-kpi>
+      </hb-kpi-grid>
+      <hb-kpi-grid cols="3" data-roles="rpo mpo">
+        <hb-kpi label="Клиенты" value="14" note="партнёрский отдел"></hb-kpi>
+        <hb-kpi label="Реклама" value="Идёт" note="свёрнуто: ведёт маркетинг"></hb-kpi>
+        <hb-kpi label="Следующий месяц" value="Январь" note="счёт на январь" tip="Свёрнуто: счёт на январь видят финансы и партнёр."></hb-kpi>
+      </hb-kpi-grid>
+      <hb-kpi-grid cols="3" data-roles="fin utv">
+        <hb-kpi label="Выплаты" value="1 240 $" note="финансы и финдиректор"></hb-kpi>
+        <hb-kpi label="Следующий месяц" value="Январь" note="счёт на январь" tip="Счёт на январь видят финансы и партнёр."></hb-kpi>
+        <hb-kpi label="Реклама" value="Идёт" note="свёрнуто: ведёт маркетинг"></hb-kpi>
+      </hb-kpi-grid>
+
+    </div>
+  </hb-panel>
+
+  <hb-tabs label="Разделы карточки партнёра">
+    <hb-tab panel="mpt-over" selected data-roles="admin fin rpo mpo utv">Обзор</hb-tab>
+    <hb-tab panel="mpt-work" data-roles="admin fin rpo mpo rm mar utv">Заказ</hb-tab>
+    <hb-tab panel="mpt-ads" data-roles="admin rm mar">Реклама</hb-tab>
+    <hb-tab panel="mpt-clients" count="14" data-roles="admin rpo mpo rm mar">Клиенты</hb-tab>
+    <hb-tab panel="mpt-money" data-roles="admin fin utv">Выплаты</hb-tab>
+    <hb-tab panel="mpt-hist" data-roles="admin fin rpo mpo utv">Архив</hb-tab>
+  </hb-tabs>
+
+  <!-- ---------- Обзор ---------- -->
+  <div id="mpt-over" class="stack" data-roles="admin fin rpo mpo utv">
+    <hb-panel title="Сводка по партнёру" data-roles="admin">
+      <hb-kpi-grid cols="2">
+        <hb-kpi label="Зачислено" value="5 000 $" note="активных заказов: 1 из 2"></hb-kpi>
+        <hb-kpi label="Задач сейчас" value="3" note="у всех ролей"></hb-kpi>
+      </hb-kpi-grid>
+    </hb-panel>
+    <hb-panel title="Допуск и лимит">
+  <button slot="actions" type="button" class="btn" data-open="mp-cycle" data-roles="admin fin utv" data-view="rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Завершить цикл</button>
+  <button slot="actions" type="button" class="btn" data-open="mp-limit" data-roles="admin fin utv" data-view="rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-trending-up"/></svg>Повысить лимит</button>
+      <div class="stack">
+        <hb-kpi-grid cols="3">
+          <hb-kpi label="Допуск" value="Работает"></hb-kpi>
+          <hb-kpi label="Первый цикл" value="идёт" note="потом можно поднять лимит"></hb-kpi>
+          <hb-kpi label="Лимит бюджета" value="4 000 $" note="остаток 1 500 $"></hb-kpi>
+        </hb-kpi-grid>
+        <p class="note" data-roles="rpo mpo">Только чтение: меняют финансы и админ.</p>
+        <p class="note">Лимит только вверх, от 4 000 $.<hb-info-tip text="«Повысить лимит» появляется после «первый цикл завершён». Платёж сверх лимита сервер не зачислит."></hb-info-tip></p>
+      </div>
+    </hb-panel>
+  </div>
+
+  <!-- ---------- Заказ и кампания ---------- -->
+  <div id="mpt-work" class="stack" hidden data-roles="admin fin rpo mpo rm mar utv">
+    <hb-panel title="Заказ" data-roles="admin fin rpo mpo utv">
+  <button slot="actions" data-roles="admin rpo mpo" type="button" class="btn" data-open="mp-order-new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Новый заказ</button>
+  <button slot="actions" data-roles="admin rpo mpo" type="button" class="btn" data-open="mp-order-confirm">Подтвердить заказ</button>
+  <button slot="actions" data-roles="admin rpo mpo" type="button" class="btn" data-open="mp-order-launch">Запустить вручную</button>
+  <button slot="actions" data-roles="admin rpo mpo" type="button" class="btn" data-open="mp-order-country">Сменить страну</button>
+  <button slot="actions" data-roles="admin rpo mpo" type="button" class="btn btn--danger" data-open="mp-order-close">Закрыть заказ</button>
+      <div class="stack">
+        <p class="note" data-roles="fin utv">Только чтение: заказы ведут партнёрский отдел и админ.</p>
+        <hb-kv two-cols>
+          <hb-fact label="Заказ">MP-0038 <hb-badge status="deal">Запущен</hb-badge></hb-fact>
+          <hb-fact label="Рынок" data-f="$.market">Дубай</hb-fact>
+          <hb-fact label="Территории">AE</hb-fact>
+          <hb-fact label="Кто платит">Юридическое лицо: Merab FZ-LLC</hb-fact>
+          <hb-fact label="Оформил">Сам партнёр<hb-info-tip text="Условия договора приняты, подтверждён отделом 04.11.2026."></hb-info-tip></hb-fact>
+          <hb-fact label="Смена страны" data-roles="admin rpo mpo fin utv">Закрыта до 04.01.2027<hb-info-tip text="Заказ оплачен. Следующая смена возможна 04.01.2027."></hb-info-tip></hb-fact>
+          <hb-fact label="Месячный бюджет" data-roles="admin fin utv">2 500 $</hb-fact>
+        </hb-kv>
+        <hb-notice tone="warn" icon="triangle-alert" title="Отказ в окне 24 часа" data-roles="admin rpo mpo fin utv">MP-0036: отказ 03.11, возврат выполнен.<hb-info-tip text="Платёж MP-0036 за ноябрь: отказ 03.11.2026, возврат выполнен (документ BD-77120). Суммы партнёрскому отделу не передаются."></hb-info-tip></hb-notice>
+        <hb-panel title="Замечания к отчёту" data-roles="admin rpo mpo" tip="Ответ партнёру даётся обычным способом вне экрана. Текст замечания видит только отдел.">
+  <button slot="actions" type="button" class="btn btn--s" data-open="mp-remark">Закрыть замечание</button>
+          <div class="stack">
+            <p>За ноябрь: «Расход по Instagram выше, чем в нашем кабинете на 40 $».</p>
+          </div>
+        </hb-panel>
+        <hb-panel title="Деньги по заказу" data-roles="admin fin utv" tip="Лента денег заказа и платежи по счетам. Система деньги не двигает, только записывает факты.">
+  <button slot="actions" type="button" class="btn" data-open="mp-invoice" data-roles="admin fin utv"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Выставить счёт</button>
+          <div class="stack">
+            <hb-day-timeline>
+              <hb-day label="Лента денег заказа">
+                <hb-event type="ok" tone="in" icon="check" title="Счёт MP-0042 выставлен" meta="Дарья Лебедева, 01.12.2026" time="10:05"></hb-event>
+                <hb-event type="ok" tone="in" icon="check" title="Партнёр заявил об оплате" meta="перевод 10.12, платёжка 5521" time="09:40"></hb-event>
+                <hb-event type="warn" tone="wa" icon="clock" title="Идёт сейчас: подтвердить поступление" meta="сверка с банковской выпиской" time="12.12"></hb-event>
+                <hb-event type="status" tone="sys" icon="minus" title="Ещё нет: 24 часа на отказ, баланс Facebook" meta="" time=""></hb-event>
+              </hb-day>
+            </hb-day-timeline>
+            <hb-notice tone="warn" icon="triangle-alert" title="Лимит меньше счёта">Свободно 1 500 $, счёт на январь 2 500 $.<hb-info-tip text="Сервер не примет платёж сверх лимита."></hb-info-tip></hb-notice>
+            <hb-col-table id="mp-pay-table" label="Платежи по счетам" min-width="760px">
+              <hb-col key="i" label="Счёт" primary width="110px"></hb-col>
+              <hb-col key="p" label="Период" width="90px"></hb-col>
+              <hb-col key="s" label="Сумма" numeric width="100px"></hb-col>
+              <hb-col key="st" label="Статус" width="160px"></hb-col>
+              <hb-col key="r" label="Заявление" width="minmax(120px, 1fr)"></hb-col>
+              <hb-col key="d" label="Даты" width="150px"></hb-col>
+              <hb-row key="pm1" data-ent="mpinv:pm1"><hb-cell><span class="hbct__l1">MP-0042</span></hb-cell><hb-cell><span class="hbct__l1">2026-12</span></hb-cell><hb-cell sort="2500"><span class="hbct__l1">2 500 $</span></hb-cell><hb-cell><hb-badge data-f="$.status" tone="warn">Ожидается</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Оплачено 10.12</span><span class="hbct__l2">платёжка 5521</span></hb-cell><hb-cell><span class="hbct__l1">выставлен 01.12</span></hb-cell>
+                <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: счёт MP-0042" data-roles="admin fin utv"><hb-item open="mp-clear" data-roles="fin utv">Подтвердить поступление</hb-item><hb-item open="mp-reject-paid" data-roles="admin fin utv">Снять отметку оплаты</hb-item><hb-item open="mp-void" data-roles="admin fin utv" tone="danger">Аннулировать счёт</hb-item></hb-menu></hb-row>
+              <hb-row key="pm2" data-ent="mpinv:pm2"><hb-cell><span class="hbct__l1">MP-0038</span></hb-cell><hb-cell><span class="hbct__l1">2026-11</span></hb-cell><hb-cell sort="2500"><span class="hbct__l1">2 500 $</span></hb-cell><hb-cell><hb-badge data-f="$.status" status="deal">Зачислен</hb-badge><span class="hbct__l2">отказ ещё 5 ч</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">зачислен 12.12 в 09:00</span></hb-cell>
+                <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: счёт MP-0038" data-roles="admin fin utv"><hb-item open="mp-refuse" data-roles="admin fin utv" tone="danger">Записать отказ</hb-item></hb-menu></hb-row>
+              <hb-row key="pm3" data-ent="mpinv:pm3"><hb-cell><span class="hbct__l1">MP-0036</span></hb-cell><hb-cell><span class="hbct__l1">2026-10</span></hb-cell><hb-cell sort="2500"><span class="hbct__l1">2 500 $</span></hb-cell><hb-cell><hb-badge data-f="$.status" status="lost">Отказ в 24 часа</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Отказ 03.11</span></hb-cell><hb-cell><span class="hbct__l1">вернуть до 17.11</span></hb-cell>
+                <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: счёт MP-0036" data-roles="admin fin utv"><hb-item open="mp-refund" data-roles="admin fin utv">Отметить возврат</hb-item></hb-menu></hb-row>
+              <hb-row key="pm4" data-ent="mpinv:new" data-live-only><hb-cell><span class="hbct__l1">MP-0043</span></hb-cell><hb-cell><span class="hbct__l1">2027-01</span></hb-cell><hb-cell sort="2500"><span class="hbct__l1">2 500 $</span></hb-cell><hb-cell><hb-badge tone="warn" data-f="$.status">Ожидается</hb-badge></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">выставлен сегодня</span></hb-cell>
+                <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: счёт MP-0043" data-roles="admin fin utv"><hb-item open="mp-void" data-roles="admin fin utv" tone="danger">Аннулировать счёт</hb-item></hb-menu></hb-row>
+            </hb-col-table>
+            <hb-panel title="Баланс Facebook" tip="Финансист переводит деньги на баланс рекламного аккаунта своим способом и отмечает здесь сумму. Система деньги не двигает. Если перевод был раньше, не повторяйте его, а отметьте с датой и номером документа. Кнопки отмены нет.">
+  <button slot="actions" type="button" class="btn" data-open="mp-fb" data-roles="admin fin utv">Отметить перевод</button>
+              <div class="stack">
+                <hb-kv two-cols><hb-fact label="Лимит кампании">2 500 $</hb-fact><hb-fact label="Осталось перевести">1 000 $</hb-fact><hb-fact label="Уже отмечено">1 500 $<hb-info-tip text="Платёжка 5498, 05.12.2026."></hb-info-tip></hb-fact></hb-kv>
+              </div>
+            </hb-panel>
+          </div>
+        </hb-panel>
+      </div>
+    </hb-panel>
+
+    <hb-panel title="Кампания и расход" data-roles="admin rm mar" tip="Расход раз в час сверяется с Meta автоматически; вручную вносят, только когда связь недоступна. «Кампания запущена» разблокируется, когда переводы на баланс Facebook покрывают лимит.">
+  <button slot="actions" type="button" class="btn btn--acc" data-open="mp-launched"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Кампания запущена</button>
+  <button slot="actions" type="button" class="btn" data-open="mp-camp-manual">Создана вручную</button>
+  <button slot="actions" type="button" class="btn" data-open="mp-spend">Внести расход</button>
+      <div class="stack">
+        <hb-kv two-cols>
+          <hb-fact label="Кампания">Создана системой<hb-info-tip text="Создана на паузе, метка заказа MP-0038."></hb-info-tip></hb-fact>
+          <hb-fact label="Статус">Запущена 05.12.2026</hb-fact>
+          <hb-fact label="Лимит трат">2 500 $</hb-fact>
+          <hb-fact label="Бюджет в день">85 $</hb-fact>
+          <hb-fact label="Сверка с Meta">Потрачено 1 480 $<hb-info-tip text="Осталось 1 020 $. Сверено 12.12 в 11:00, неудачных сверок подряд: 0."></hb-info-tip></hb-fact>
+          <hb-fact label="Номер в Meta">120219834412907 <a href="#">В Meta</a></hb-fact>
+        </hb-kv>
+        <hb-kpi-grid cols="4">
+          <hb-kpi label="Поступило" value="2 500 $" note="за 2026-11"></hb-kpi>
+          <hb-kpi label="Потрачено" value="1 480 $"></hb-kpi>
+          <hb-kpi label="Резерв" value="250 $" note="из допустимого"></hb-kpi>
+          <hb-kpi label="Остаток" value="770 $" formula="Поступило минус потрачено минус резерв плюс возврат площадки"></hb-kpi>
+        </hb-kpi-grid>
+        <hb-notice tone="warn" icon="triangle-alert" title="Перерасход за 2026-10">Расход выше оплаченного на 120 $.<hb-info-tip text="Красные задачи поставлены финансисту и маркетингу."></hb-info-tip></hb-notice>
+      </div>
+    </hb-panel>
+
+    <hb-panel title="Остановки" data-roles="admin rpo mpo rm mar" tip="Остановки по требованию партнёра. Партнёр вправе остановить расходы в любой момент (п. 5.3), Housebook обязан отключить размещение за рабочий день. Срок отключения: 1 рабочий день от получения; требование после 18:00 по Дубаю считается полученным в 09:00 следующего рабочего дня.">
+  <button slot="actions" type="button" class="btn" data-open="mp-stop-new" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Ввести остановку</button>
+      <div class="stack">
+        <p class="note" data-roles="rpo mpo">Только чтение. «Напомнить» в красной плашке выше.</p>
+        <hb-col-table id="mp-stops" label="Остановки" min-width="900px">
+          <hb-col key="r" label="Требование" primary width="minmax(200px, 1.2fr)"></hb-col>
+          <hb-col key="c" label="Канал" width="170px"></hb-col>
+          <hb-col key="s" label="Срок" width="220px"></hb-col>
+          <hb-col key="a" label="Действия" width="minmax(200px, 1fr)"></hb-col>
+          <hb-row key="sp1" tone="err" data-ent="mpstop:sp1"><hb-cell><span class="hbct__l1">12.12.2026 11:20</span><span class="hbct__l2">пересматриваем бюджет</span></hb-cell><hb-cell><span class="hbct__l1">введено админом</span></hb-cell><hb-cell><hb-badge data-f="$.status" tone="err">до 15.12 09:00</hb-badge></hb-cell>
+            <hb-cell><div class="row--gap"><button type="button" class="btn btn--s" data-open="mp-stop-off" data-roles="admin rm mar" data-show-if="$.status=open">Реклама отключена</button></div></hb-cell></hb-row>
+          <hb-row key="sp2"><hb-cell><span class="hbct__l1">02.12.2026 15:00</span></hb-cell><hb-cell><span class="hbct__l1">из кабинета партнёра</span></hb-cell><hb-cell><hb-badge status="deal">Отключено в срок</hb-badge></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+          <hb-row key="sp3"><hb-cell><span class="hbct__l1">18.11.2026 19:30</span></hb-cell><hb-cell><span class="hbct__l1">из кабинета партнёра</span></hb-cell><hb-cell><hb-badge tone="warn">Отключено с опозданием</hb-badge></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+          <hb-row key="sp4" data-ent="mpstop:new" data-live-only><hb-cell><span class="hbct__l1">Сегодня</span></hb-cell><hb-cell><span class="hbct__l1">введено сотрудником</span></hb-cell><hb-cell><hb-badge tone="err">Ждёт отключения</hb-badge></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+        </hb-col-table>
+
+      </div>
+    </hb-panel>
+  </div>
+
+  <!-- ---------- Реклама и показатели ---------- -->
+  <div id="mpt-ads" class="stack" hidden data-roles="admin rm mar">
+    <p class="note">Только чтение: как видит партнёр, данные Meta на 12.12 11:00.<hb-info-tip text="Ровно то, что партнёр видит в блоке «Реклама по вашему заказу». Вкладка в Meta не ходит."></hb-info-tip></p>
+    <hb-kpi-grid cols="3">
+      <hb-kpi label="Показы" value="184 200"></hb-kpi>
+      <hb-kpi label="Охват" value="121 800"></hb-kpi>
+      <hb-kpi label="Клики" value="5 310"></hb-kpi>
+      <hb-kpi label="CTR" value="2,88%"></hb-kpi>
+      <hb-kpi label="Цена клика" value="0,28 $"></hb-kpi>
+      <hb-kpi label="CPM" value="8,04 $" note="цена 1000 показов"></hb-kpi>
+      <hb-kpi label="Заявки Meta" value="212"></hb-kpi>
+      <hb-kpi label="Обращения" value="198" note="в нашей системе"></hb-kpi>
+      <hb-kpi label="Цена обращения" value="7,48 $"></hb-kpi>
+    </hb-kpi-grid>
+    <hb-line-chart label="Расход по дням, $" name="Расход, $" values="42,55,48,61,70,66,58,72,80,77" labels="03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
+    <hb-line-chart label="Клики по дням" name="Клики" values="120,160,150,210,260,240,200,280,310,290" labels="03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
+    <hb-col-table id="mp-ads-table" label="На что потрачено: по объявлениям" sortable min-width="720px">
+      <hb-col key="a" label="Объявление" primary width="minmax(220px, 1.6fr)"></hb-col>
+      <hb-col key="s" label="Расход" numeric width="110px"></hb-col>
+      <hb-col key="k" label="Клики" numeric width="100px"></hb-col>
+      <hb-col key="l" label="Заявки" numeric width="100px"></hb-col>
+      <hb-row key="ad1"><hb-cell><span class="hbct__l1">Dubai Hills, видео 15 с</span></hb-cell><hb-cell sort="820"><span class="hbct__l1">820 $</span></hb-cell><hb-cell sort="2900"><span class="hbct__l1">2 900</span></hb-cell><hb-cell sort="121"><span class="hbct__l1">121</span></hb-cell></hb-row>
+      <hb-row key="ad2"><hb-cell><span class="hbct__l1">Квиз «Подбор квартиры»</span></hb-cell><hb-cell sort="660"><span class="hbct__l1">660 $</span></hb-cell><hb-cell sort="2410"><span class="hbct__l1">2 410</span></hb-cell><hb-cell sort="91"><span class="hbct__l1">91</span></hb-cell></hb-row>
+    </hb-col-table>
+    <hb-empty kind="genuine" compact title="Реклама запущена, данных Meta пока нет">Они появятся после первой выгрузки, обычно в течение часа.</hb-empty>
+  </div>
+
+  <!-- ---------- Клиенты ---------- -->
+  <div id="mpt-clients" class="stack" hidden data-roles="admin rpo mpo rm mar">
+    <p class="note" data-roles="rm mar">Только чтение, без контактов клиента.</p>
+    <hb-panel title="Лиды партнёра" tip="Лиды, привязанные к заказам партнёра (п. 7.4, 7.6). От привязки зависит начисление вознаграждения.">
+  <button slot="actions" type="button" class="btn" data-open="mp-link" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Привязать лид</button>
+      <div class="stack">
+        <hb-notice tone="warn" icon="triangle-alert" title="Конфликт источников: HB-30301" data-roles="admin rpo mpo">Начисление остановлено до разбора.<hb-info-tip text="Начисление медиапартнёру остановлено до ручного разбора (Прил. 2 п. 8). Повтор заявки HB-30318 с другой атрибуцией."></hb-info-tip></hb-notice>
+        <hb-col-table id="mp-leads" label="Лиды партнёра" sortable search="Номер лида, имя, телефон или почта" min-width="980px">
+          <hb-col key="l" label="Лид" primary width="130px"></hb-col>
+          <hb-col key="o" label="Заказ" width="110px"></hb-col>
+          <hb-col key="s" label="Стадия" width="120px"></hb-col>
+          <hb-col key="r" label="Зарегистрирован" width="140px"></hb-col>
+          <hb-col key="w" label="Атрибуция до" width="120px"></hb-col>
+          <hb-col key="c" label="Клиент" width="minmax(150px, 1fr)" data-roles="admin rpo mpo"></hb-col>
+          <hb-col key="z" label="Заявка" width="minmax(150px, 1fr)" data-roles="admin rpo mpo"></hb-col>
+          <hb-row key="ld1" data-ent="mplead:ld1"><hb-cell><span class="hbct__l1">HB-30301</span><span class="hbct__l2">ОАЭ</span><span class="hbct__l2" data-live-only data-show-if="$.repeat=kept">повтор оставлен как есть</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.order" data-f-as="text">MP-0038</span></hb-cell><hb-cell><hb-badge data-f="$.status" status="in-work"></hb-badge></hb-cell><hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span></hb-cell><hb-cell><span class="hbct__l1">09.03.2027</span></hb-cell>
+            <hb-cell><span class="hbct__l1">Клиент Р. Захаров</span><span class="hbct__l2">+971 50 000 00 41<hb-info-tip text="r.zakharov@example.com · Telegram @rzakh"></hb-info-tip></span></hb-cell><hb-cell><span class="hbct__l1">Dubai Hills, 400 000 $</span><span class="hbct__l2">инвестиция<hb-info-tip text="Кампания Dubai Hills, бюджет 400 000 $, цель: инвестиция. Срок 3 месяца, спам: нет, CRM: сделка 58412."></hb-info-tip></span></hb-cell>
+            <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: лид HB-30301" data-roles="admin rpo mpo"><hb-item open="mp-repeat" data-show-if="$.repeat!=kept">Разбор повтора</hb-item><hb-item open="mp-relink" data-roles="admin rpo">Перепривязать</hb-item><hb-item open="mp-unlink" data-roles="admin rpo" tone="danger">Отвязать</hb-item></hb-menu></hb-row>
+          <hb-row key="ld2" data-ent="mplead:ld2"><hb-cell><span class="hbct__l1">HB-30322</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.order" data-f-as="text">-</span><span class="hbct__l2">ждёт привязки</span></hb-cell><hb-cell><hb-badge data-f="$.status" status="new"></hb-badge></hb-cell><hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell>
+            <hb-cell><span class="hbct__l1">Клиент Т. Белова</span><span class="hbct__l2">+7 701 000 00 42<hb-info-tip text="belova@example.com"></hb-info-tip></span></hb-cell><hb-cell><span class="hbct__l1">Blue Marina, 250 000 $</span><span class="hbct__l2">квиз</span></hb-cell>
+            <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: лид HB-30322" data-roles="admin rpo mpo"><hb-item open="mp-nolink">Не привязывать</hb-item></hb-menu></hb-row>
+        </hb-col-table>
+        <p class="note" data-hb-except="admin rpo mpo">Строки без персональных данных. Конфликты источника и повторы вам не отдаются.</p>
+      </div>
+    </hb-panel>
+    <hb-panel title="Споры о доле" data-roles="admin rpo mpo" tip="Тот же блок «Спорные случаи», но по заказам этого партнёра.">
+      <hb-col-table id="mp-card-disputes" label="Споры о доле по партнёру" min-width="760px">
+        <hb-col key="o" label="Заказ" width="110px"></hb-col>
+        <hb-col key="l" label="Лид партнёра" primary width="150px"></hb-col>
+        <hb-col key="a" label="Лид агента" width="minmax(200px, 1fr)"></hb-col>
+        <hb-col key="r" label="Решение" width="minmax(220px, 1fr)"></hb-col>
+        <hb-row key="cd1" data-ent="mpdisp:ds1"><hb-cell><span class="hbct__l1">MP-0038</span></hb-cell><hb-cell><span class="hbct__l1">HB-30301</span></hb-cell><hb-cell><span class="hbct__l1">HB-30318</span><span class="hbct__l2">пришла раньше</span></hb-cell>
+          <hb-cell><button type="button" class="btn btn--s" data-open="mp-dispute" data-roles="admin rpo" data-show-if="$.status=open">Закрыть спор</button><span class="note" data-roles="mpo">Закрывает РПО</span></hb-cell></hb-row>
+      </hb-col-table>
+    </hb-panel>
+  </div>
+
+  <!-- ---------- Комиссии и выплаты ---------- -->
+  <div id="mpt-money" class="stack" hidden data-roles="admin fin utv">
+    <hb-panel title="Поступления" tip="Поступления выручки по лидам заказов партнёра. Чистую базу, вознаграждение и срок выплаты считает денежный модуль.">
+  <button slot="actions" type="button" class="btn" data-open="mp-rc-new" data-roles="fin utv"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Записать поступление</button>
+      <div class="stack">
+        <p class="note" data-roles="admin">Только чтение: записывают финансы.</p>
+        <hb-kpi-grid cols="4">
+          <hb-kpi label="Получено" value="12 800 $" note="поступлений: 5"></hb-kpi>
+          <hb-kpi label="Выплачено" value="3 800 $" note="вознаграждения"></hb-kpi>
+          <hb-kpi label="К выплате" value="1 240 $" note="вне открытых выплат"></hb-kpi>
+          <hb-kpi label="Долг по сторно" value="0 $"></hb-kpi>
+        </hb-kpi-grid>
+        <hb-col-table id="mp-receipts" label="Поступления по лидам" sortable search="Номер лида" min-width="860px">
+          <hb-col key="l" label="Лид" primary width="120px"></hb-col>
+          <hb-col key="g" label="Получено" numeric width="110px"></hb-col>
+          <hb-col key="v" label="Вычеты" width="minmax(140px, 1fr)"></hb-col>
+          <hb-col key="n" label="База" numeric width="100px"></hb-col>
+          <hb-col key="w" label="Вознаграждение" width="140px"></hb-col>
+          <hb-col key="t" label="Срок" width="120px"></hb-col>
+          <hb-col key="p" label="Выплачено" numeric width="100px"></hb-col>
+          <hb-row key="rc1" open="mp-rc-view" data-ent="mprcpt:rc1" data-act="toast:Поступление HB-30288 открыто"><hb-cell><span class="hbct__l1">HB-30288</span><span class="hbct__l2">заказ MP-0038</span></hb-cell><hb-cell sort="4200"><span class="hbct__l1">4 200 $</span><span class="hbct__l2">11.12.2026</span></hb-cell><hb-cell><span class="hbct__l1">НДС 200 $, налоги 0 $</span><span class="hbct__l2">спорный 300 $<hb-info-tip text="Спорный вычет 300 $ ждёт определения."></hb-info-tip></span></hb-cell><hb-cell sort="3700"><span class="hbct__l1">3 700 $</span><span class="hbct__l2">доля 100%</span></hb-cell><hb-cell><span class="hbct__l1">1 240 $</span><span class="hbct__l2">ожидает спора: 150 $</span></hb-cell><hb-cell><span class="hbct__l1">до 05.01.2027</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0 $</span></hb-cell>
+            <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: поступление HB-30288" data-roles="fin utv"><hb-item open="mp-determined">Вычет определён</hb-item><hb-item open="mp-rc-refund">Записать возврат</hb-item></hb-menu></hb-row>
+          <hb-row key="rc2" open="mp-rc-view" data-ent="mprcpt:new" data-live-only data-act="toast:Новое поступление открыто"><hb-cell><span class="hbct__l1">Новое поступление</span><span class="hbct__l2">заказ MP-0038</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">записано</span><span class="hbct__l2">сегодня</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell></hb-row>
+        </hb-col-table>
+      </div>
+    </hb-panel>
+    <hb-panel title="Выплаты" tip="Выплата партнёру его доли в договорный срок 15 рабочих дней. Запланировал, одобрил (по паролю), провёл по банку и отметил разные люди.">
+  <button slot="actions" type="button" class="btn" data-open="mp-plan" data-roles="admin fin utv"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Запланировать выплату</button>
+      <div class="stack">
+        <p class="note" data-roles="admin">Одобряют финдиректор и финансист, вам: план, отметка «оплачено», отмена.</p>
+        <hb-kpi-grid cols="5">
+          <hb-kpi label="К выплате сейчас" value="1 240 $"></hb-kpi>
+          <hb-kpi label="Запланировано" value="1 240 $"></hb-kpi>
+          <hb-kpi label="Одобрено" value="0 $"></hb-kpi>
+          <hb-kpi label="Выплачено" value="3 800 $"></hb-kpi>
+          <hb-kpi label="Долг по сторно" value="0 $"></hb-kpi>
+        </hb-kpi-grid>
+        <hb-col-table id="mp-payouts" label="Выплаты партнёру" sortable min-width="760px">
+          <hb-col key="d" label="Запланирована" primary width="minmax(170px, 1fr)"></hb-col>
+          <hb-col key="n" label="Начислено" width="160px"></hb-col>
+          <hb-col key="s" label="К выплате" numeric width="120px"></hb-col>
+          <hb-col key="st" label="Статус" width="minmax(230px, 1.2fr)"></hb-col>
+          <hb-row key="po1" data-ent="mppo:po1"><hb-cell><span class="hbct__l1">11.12.2026</span><span class="hbct__l2">HB-30288</span></hb-cell><hb-cell><span class="hbct__l1">1 240 $</span><span class="hbct__l2">зачёт сторно 0 $</span></hb-cell><hb-cell sort="1240"><span class="hbct__l1">1 240 $</span></hb-cell><hb-cell><hb-badge data-f="$.status" tone="warn">Запланирована</hb-badge></hb-cell>
+            <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: выплата 11.12.2026" data-roles="admin fin utv"><hb-item open="mp-approve-modal" data-roles="fin utv">Одобрить</hb-item><hb-item open="mp-payout-cancel" data-roles="admin fin utv" tone="danger">Отменить выплату</hb-item></hb-menu></hb-row>
+          <hb-row key="po2" data-ent="mppo:po2"><hb-cell><span class="hbct__l1">28.11.2026</span><span class="hbct__l2">HB-30244</span></hb-cell><hb-cell><span class="hbct__l1">1 100 $</span><span class="hbct__l2">зачёт 0 $</span></hb-cell><hb-cell sort="1100"><span class="hbct__l1">1 100 $</span></hb-cell><hb-cell><hb-badge data-f="$.status" status="booking">Одобрена 01.12</hb-badge><span class="hbct__l2">открыт спор<hb-info-tip text="По лиду открыт спор, перед переводом проверьте."></hb-info-tip></span></hb-cell>
+            <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: выплата 28.11.2026" data-roles="admin fin utv"><hb-item open="mp-paid" data-roles="admin fin utv">Отметить оплату</hb-item></hb-menu></hb-row>
+          <hb-row key="po3" data-ent="mppo:po3"><hb-cell><span class="hbct__l1">10.11.2026</span><span class="hbct__l2">HB-30190</span></hb-cell><hb-cell><span class="hbct__l1">2 700 $</span><span class="hbct__l2">зачёт 0 $</span></hb-cell><hb-cell sort="2700"><span class="hbct__l1">2 700 $</span></hb-cell><hb-cell><hb-badge data-f="$.status" status="deal">Оплачена 18.11</hb-badge><span class="hbct__l2">документ BD-76802</span></hb-cell></hb-row>
+          <hb-row key="po4" data-ent="mppo:new" data-live-only><hb-cell><span class="hbct__l1">Сегодня</span><span class="hbct__l2">HB-30288</span></hb-cell><hb-cell><span class="hbct__l1">1 240 $</span><span class="hbct__l2">зачёт сторно 0 $</span></hb-cell><hb-cell sort="1240"><span class="hbct__l1">1 240 $</span></hb-cell><hb-cell><hb-badge tone="warn" data-f="$.status">Запланирована</hb-badge></hb-cell>
+            <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: новая выплата" data-roles="admin fin utv"><hb-item open="mp-approve-modal" data-roles="fin utv">Одобрить</hb-item><hb-item open="mp-payout-cancel" data-roles="admin fin utv" tone="danger">Отменить выплату</hb-item></hb-menu></hb-row>
+        </hb-col-table>
+        <hb-panel title="Реквизиты партнёра">
+          <hb-kv two-cols><hb-fact label="Получатель">Merab FZ-LLC<hb-info-tip text="Юридическое лицо"></hb-info-tip></hb-fact><hb-fact label="Банк">Mashreq Bank, ОАЭ</hb-fact><hb-fact label="IBAN">AE45 0260 0010 1234 5678 901</hb-fact><hb-fact label="SWIFT/BIC">BOMLAEAD</hb-fact></hb-kv>
+        </hb-panel>
+      </div>
+    </hb-panel>
+  </div>
+
+  <!-- ---------- Архив и журнал ---------- -->
+  <div id="mpt-hist" class="stack" hidden data-roles="admin fin rpo mpo utv">
+    <hb-panel title="Архив закрытых заказов" tip="Итог по заказу и возврат неиспользованного остатка (п. 5.6). Партнёрскому отделу без сумм.">
+      <div class="stack">
+        <hb-col-table id="mp-archive" label="Закрытые заказы" min-width="840px">
+          <hb-col key="o" label="Заказ" primary width="100px"></hb-col>
+          <hb-col key="m" label="Период" width="minmax(110px, 1fr)"></hb-col>
+          <hb-col key="c" label="Клиентов" numeric width="90px"></hb-col>
+          <hb-col key="p" label="Внесено" numeric width="110px" data-roles="admin fin utv"></hb-col>
+          <hb-col key="s" label="Потрачено" numeric width="110px" data-roles="admin fin utv"></hb-col>
+          <hb-col key="r" label="Вознаграждение" numeric width="140px" data-roles="admin fin utv"></hb-col>
+          <hb-col key="a" label="Остаток" width="minmax(170px, 1fr)" data-roles="admin fin utv"></hb-col>
+          <hb-row key="ar1" data-ent="mparch:ar1"><hb-cell><span class="hbct__l1">MP-0021</span></hb-cell><hb-cell><span class="hbct__l1">Таиланд</span><span class="hbct__l2">2026-08 - 2026-09</span></hb-cell><hb-cell sort="8"><span class="hbct__l1">8</span></hb-cell><hb-cell sort="4000"><span class="hbct__l1">4 000 $</span></hb-cell><hb-cell sort="3640"><span class="hbct__l1">3 640 $</span></hb-cell><hb-cell sort="900"><span class="hbct__l1">900 $</span></hb-cell>
+            <hb-cell><span class="hbct__l1">360 $</span><span class="hbct__l2">к возврату</span><button type="button" class="btn btn--s" data-open="mp-remainder" data-roles="admin fin utv" data-show-if="$.remainder!=returned">Вернуть остаток</button></hb-cell></hb-row>
+        </hb-col-table>
+      </div>
+    </hb-panel>
+    <hb-panel title="Журнал действий" data-roles="admin" tip="Аудит денежных действий сотрудников по партнёру: кто, когда, что. Свободного текста нет.">
+      <div class="stack">
+        <div class="hb-grid hb-grid--2">
+          <hb-select label="Сотрудник" placeholder="Все сотрудники"><hb-option>Дарья Лебедева</hb-option><hb-option>Павел Зимин</hb-option><hb-option>Менеджер партнёрского отдела А.</hb-option></hb-select>
+          <hb-select label="Действие" placeholder="Все действия"><hb-option>Заказ создан</hb-option><hb-option>Счёт выставлен</hb-option><hb-option>Поступление подтверждено</hb-option><hb-option>Отказ партнёра записан</hb-option><hb-option>Расход внесён</hb-option><hb-option>Кампания запущена</hb-option><hb-option>Деньги переведены на баланс Facebook</hb-option><hb-option>Клиент привязан</hb-option><hb-option>Клиент отвязан</hb-option><hb-option>Спор закрыт</hb-option><hb-option>Комиссия записана</hb-option><hb-option>Выплата запланирована</hb-option><hb-option>Выплата одобрена</hb-option><hb-option>Выплата проведена</hb-option><hb-option>Выплата отменена</hb-option><hb-option>Реквизиты выплаты внесены или изменены</hb-option><hb-option>Первый цикл завершён</hb-option><hb-option>Лимит повышен</hb-option></hb-select>
+        </div>
+        <hb-date-range label="Период по Дубаю" preset="custom" from="2026-12-01" to="2026-12-12"></hb-date-range>
+        <hb-day-timeline>
+          <hb-day label="12 декабря">
+            <hb-event type="ok" tone="in" icon="check" title="Остановка введена" meta="Павел Зимин (маркетинг)" time="11:20"></hb-event>
+            <hb-event type="ok" tone="in" icon="check" title="Поступление подтверждено, 2 500 $" meta="Дарья Лебедева (финансист)" time="09:00"></hb-event>
+          </hb-day>
+          <hb-day label="11 декабря">
+            <hb-event type="ok" tone="in" icon="check" title="Выплата запланирована, 1 240 $" meta="Дарья Лебедева (финансист)" time="16:20"></hb-event>
+            <hb-event type="ok" tone="in" icon="check" title="Клиент привязан: HB-30301" meta="Сергей Ким (партнёрский отдел)" time="10:05"></hb-event>
+          </hb-day>
+        </hb-day-timeline>
+        <button type="button" class="btn btn--s" data-act="toast:Показаны все записи архива">Показать ещё</button>
+        <hb-notice tone="err" icon="circle-alert" title="Журнал только полному админу">Сервер отказал: режим наблюдателя.</hb-notice>
+      </div>
+    </hb-panel>
+  </div>
+</div>
+</hb-drawer>
+
+<!-- ===================== ОКНА И ПОДТВЕРЖДЕНИЯ ===================== -->
+<hb-confirm id="mp-remind" title="Напомнить маркетингу?" tone="neutral" confirm="Напомнить" data-act="log:mp:delta|mp|bell|in|Напоминание маркетингу|Срочное сообщение, срок не меняется; toast:Напоминание ушло маркетингу">Уйдёт срочное сообщение, срок не меняется.<hb-info-tip text="Сообщение маркетингу и партнёрскому отделу. Не чаще раза в 10 минут. Действие запишется в журнал и не отменяется."></hb-info-tip></hb-confirm>
+
+<hb-confirm id="mp-admit" title="Допустить Orbit Media?" tone="neutral" confirm="Допустить" data-act="mpapp:ap1.status=admitted; mpapp:ap1.owner=Сергей Ким; mp:orbit.exists=1; mp:orbit.state=order; log:mpapp:ap1|mp|user-check|in|Допущен медиапартнёр|Создана учётка Orbit Media, письмо для пароля отправлено; toast:Orbit Media допущен, письмо для пароля отправлено">Создадим учётку и отправим письмо для пароля.<hb-info-tip text="Будет создана учётка без пароля, карточка партнёра с допуском «Приглашён», заявителю уйдёт письмо установки пароля. Если почта уже есть в системе, допуск включается галочкой в карточке агента."></hb-info-tip></hb-confirm>
+<hb-confirm id="mp-admit-agent" title="Выдать допуск Kappa Ads?" tone="neutral" confirm="Выдать допуск" data-act="mpapp:ap2.status=admitted; mpapp:ap2.owner=Сергей Ким; mp:kappa.exists=1; mp:kappa.state=order; log:mpapp:ap2|mp|user-check|in|Выдан допуск агенту|Раздел открыт агенту Kappa Ads; toast:Kappa Ads получил допуск">Раздел откроется существующему агенту.<hb-info-tip text="Новая учётка не создаётся, агент получит уведомление в колокольчик кабинета."></hb-info-tip></hb-confirm>
+<hb-modal id="mp-decline" title="Отклонить заявку" size="s" stack>
+  <hb-textarea id="mpd-reason" label="Причина отказа" placeholder="Видна сотрудникам в карточке заявки" hint="До 500 знаков, заявителю не уходит" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-act="need:#mpd-reason; $.status=declined; $.reason=#mpd-reason; log:$|mp|x|bad|Заявка отклонена|{#mpd-reason}; toast:Заявка отклонена">Отклонить</button>
+</hb-modal>
+
+<hb-modal id="mp-dispute" title="Закрыть спор о доле" size="m" stack>
+  <hb-notice tone="warn" icon="triangle-alert" title="Решение двигает деньги">Обратной кнопки нет.<hb-info-tip text="Решение пишется в журнал. «Отдать агенту» отвязывает лид от заказа и навсегда закрывает возможность перепривязать его."></hb-info-tip></hb-notice>
+  <hb-radio-group label="Решение"><hb-option selected>Оставить партнёру</hb-option><hb-option>Отдать агенту</hb-option><hb-option>Делить</hb-option></hb-radio-group>
+  <div class="hb-grid hb-grid--2"><hb-number-field label="Доля партнёра" value="60" unit="%" hint="60/40, 50/50, 40/60"></hb-number-field><hb-number-field label="Доля агента" value="40" unit="%" hint="В сумме 100%"></hb-number-field></div>
+  <hb-textarea id="mpx-comment" label="Комментарий" hint="До 1000 знаков" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-act="need:#mpx-comment; $.status=closed; log:$|mp|scale|sys|Спор закрыт|{#mpx-comment}; toast:Спор о доле закрыт, решение записано в журнал">Закрыть спор</button>
+</hb-modal>
+
+<hb-modal id="mp-req-history" title="История изменений реквизитов" size="m">
+  <hb-col-table id="mp-req-hist-tbl" label="История изменений" min-width="480px">
+    <hb-col key="w" label="Кто и когда" primary width="minmax(140px, 1fr)"></hb-col>
+    <hb-col key="f" label="Поле" width="100px"></hb-col>
+    <hb-col key="b" label="Было" width="minmax(110px, 1fr)"></hb-col>
+    <hb-col key="n" label="Стало" width="minmax(110px, 1fr)"></hb-col>
+    <hb-row key="h1"><hb-cell><span class="hbct__l1">Олег Карпов</span><span class="hbct__l2">28.11.2026 14:10</span></hb-cell><hb-cell><span class="hbct__l1">Банк</span></hb-cell><hb-cell><span class="hbct__l1">Mashreq Bank</span></hb-cell><hb-cell><span class="hbct__l1">Emirates BB</span></hb-cell></hb-row>
+    <hb-row key="h2"><hb-cell><span class="hbct__l1">Анна Петрова</span><span class="hbct__l2">02.11.2026 09:30</span></hb-cell><hb-cell><span class="hbct__l1">Все поля</span></hb-cell><hb-cell><span class="hbct__l1">не заполнены</span></hb-cell><hb-cell><span class="hbct__l1">заполнены</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-modal>
+<hb-confirm id="mp-req-save" title="Сохранить реквизиты?" tone="danger" confirm="Сохранить" data-act="mpcard:rq.saved=1; log:mp:merab|mp|landmark|sys|Реквизиты сохранены|Правка записана в историю реквизитов; toast:Реквизиты сохранены">Партнёры будут платить по этим реквизитам.<hb-info-tip text="Правка пишется в историю и журнал, администраторам и финансовому директору уйдёт срочное сообщение. Откатить кнопкой нельзя."></hb-info-tip></hb-confirm>
+
+<hb-modal id="mp-cycle" title="Первый цикл завершён" size="s" stack>
+  <hb-when label="Когда завершён" hint="По Дубаю, пусто - сейчас" past zone="по Дубаю"></hb-when>
+  <hb-notice tone="neutral" icon="info">Открывает повышение лимита. Отменить нельзя.</hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="mp:merab.cycle=done; log:mp:merab|mp|check|in|Первый цикл завершён|Открыто повышение лимита; toast:Первый цикл завершён">Отметить</button>
+</hb-modal>
+<hb-modal id="mp-limit" title="Повысить лимит бюджета" size="s" stack>
+  <hb-money-field label="Новый лимит" value="6000" currency="USD" hint="От 4 000 $, только вверх" required></hb-money-field>
+  <hb-date-pick label="Партнёр уведомлён" hint="По Дубаю, не в будущем" past required></hb-date-pick>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="mp:merab.limit=6000; log:mp:merab|mp|arrow-up|in|Лимит бюджета повышен|Новый лимит 6 000 $; toast:Лимит бюджета повышен до 6 000 $">Повысить лимит</button>
+</hb-modal>
+
+<hb-modal id="mp-order-new" title="Новый заказ" size="m" stack>
+  <hb-select label="Рынок" required><hb-option selected>Дубай</hb-option><hb-option>Таиланд</hb-option><hb-option>Доверяю Housebook</hb-option></hb-select>
+  <hb-money-field label="Бюджет в месяц" value="2500" currency="USD" hint="От 2 000 $" required></hb-money-field>
+  <hb-select label="Кто платит" placeholder="Не указано"><hb-option>Физическое лицо</hb-option><hb-option>Юридическое лицо</hb-option></hb-select>
+  <hb-text-field label="Территории" value="AE" hint="Коды стран, RU запрещена (п. 4.9)"></hb-text-field>
+  <p class="note">Заказ создаётся черновиком.<hb-info-tip text="Партнёру в кабинете появится задача «Принять условия договора». Создание нельзя откатить, заказ можно закрыть. Для рынка «Доверяю Housebook» территории не нужны."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="mporder:new.exists=1; log:mp:lumen|mp|file-plus|in|Создан заказ|Черновик заказа, партнёру придёт задача принять условия; toast:Заказ создан черновиком">Создать заказ</button>
+</hb-modal>
+<hb-confirm id="mp-order-confirm" title="Подтвердить заказ партнёра?" tone="neutral" confirm="Подтвердить" data-act="mp:lumen.state=pay; log:mp:lumen|mp|check|in|Заказ подтверждён|Финансист выставит счёт; toast:Заказ подтверждён, этап: Счёт и оплата">После подтверждения финансист выставит счёт.</hb-confirm>
+<hb-confirm id="mp-order-launch" title="Запустить заказ вручную?" tone="neutral" confirm="Запустить" data-act="mp:nova.state=run; log:mp:nova|mp|play|in|Заказ запущен вручную|Реклама идёт; toast:Заказ запущен вручную">Только если автозапуск не сработал.<hb-info-tip text="Заказ и так запускается сам через 24 часа после зачисления денег. Статусы идут только вперёд. Партнёру уйдёт уведомление «Заказ запущен»."></hb-info-tip></hb-confirm>
+<hb-modal id="mp-order-country" title="Сменить страну заказа" size="s" stack>
+  <hb-select id="mpc-market" label="Новый рынок" required><hb-option selected>Таиланд</hb-option><hb-option>Доверяю Housebook</hb-option></hb-select>
+  <hb-notice tone="warn" icon="lock" title="После оплаты нельзя">Только до первой оплаты, раз в месяц.<hb-info-tip text="У оплаченного заказа сервер откажет (409), кнопка неактивна, следующая возможная смена показана датой. Партнёру нужна другая страна: новый заказ."></hb-info-tip></hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-mock-only data-hb-close disabled>Сменить страну</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-hb-close data-act="need:#mpc-market; $.market=#mpc-market; log:$|mp|map-pin|in|Страна заказа изменена|Новый рынок: {#mpc-market}; toast:Страна заказа изменена: {#mpc-market}">Сменить страну</button>
+</hb-modal>
+<hb-confirm id="mp-order-close" title="Закрыть заказ?" tone="danger" confirm="Закрыть заказ" data-act="mp:merab.state=closed; log:mp:merab|mp|x|bad|Заказ закрыт|Кампания встала на паузу; toast:Заказ закрыт, кампания на паузе">Вернуть в работу нельзя, кампания встанет на паузу.<hb-info-tip text="Платежи, расход и остановки по закрытому заказу больше не принимаются."></hb-info-tip></hb-confirm>
+<hb-confirm id="mp-remark" title="Закрыть замечание партнёра?" tone="neutral" confirm="Закрыть" data-act="log:mp:merab|mp|check|sys|Замечание закрыто|Задача снята; toast:Замечание партнёра закрыто">Вы ответили партнёру вне экрана, задача снимется.</hb-confirm>
+
+<hb-modal id="mp-invoice" title="Ожидаемый платёж" size="s" stack>
+  <hb-text-field label="Период" value="2027-01" hint="ГГГГ-ММ" required></hb-text-field>
+  <hb-money-field label="Сумма, $" value="2500" currency="USD" required></hb-money-field>
+  <hb-text-field label="Номер счёта" value="MP-0043" hint="Следующий номер подставлен" required></hb-text-field>
+  <p class="note">Партнёр увидит «Оплатить счёт».<hb-info-tip text="Номер уникален по всем партнёрам. Отменяется кнопкой «Аннулировать», пока партнёр не заявил об оплате и счёт не зачислен."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="mpinv:new.exists=1; log:mp:merab|mp|file-text|in|Выставлен счёт|Счёт MP-0043 на 2 500 $, период 2027-01; toast:Счёт MP-0043 выставлен">Выставить счёт</button>
+</hb-modal>
+<hb-modal id="mp-clear" title="Подтвердить поступление 2 500 $" size="s" stack>
+  <hb-check label="Сверено с выпиской"></hb-check>
+  <hb-when label="Когда зачислен" hint="По Дубаю, пусто - сейчас" past zone="по Дубаю"></hb-when>
+  <p class="note">Отмены нет.<hb-info-tip text="Деньги уже пришли на счёт Housebook, система ничего не переводит. Запускается 24 часа на отказ, платёж занимает место в лимите. Исправить можно только отказом партнёра в окне 24 часа."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="$.status=cleared; log:$|mp|check|in|Поступление подтверждено|Деньги зачислены; toast:Поступление подтверждено">Подтвердить</button>
+</hb-modal>
+<hb-confirm id="mp-refuse" title="Записать отказ партнёра?" tone="danger" confirm="Записать отказ" data-act="$.status=refused; log:$|mp|x|bad|Отказ партнёра записан|Деньги вернуть за 10 рабочих дней; toast:Отказ партнёра записан">Отменить нельзя, деньги вернуть за 10 рабочих дней.<hb-info-tip text="Платёж выйдет из лимита и бюджета, при отсутствии других зачисленных платежей заказ закроется, а кампания встанет на паузу. Срочное сообщение уйдёт финансам и партнёрскому отделу."></hb-info-tip></hb-confirm>
+<hb-modal id="mp-refund" title="Отметить возврат партнёру" size="s" stack>
+  <hb-text-field id="mpf-doc" label="Номер документа" hint="Банковский документ возврата, до 64 знаков" required></hb-text-field>
+  <p class="note">Необратимо.<hb-info-tip text="Запись факта: деньги возвращены вне системы. Партнёр увидит дату и номер. Повтор с тем же номером безвреден, с другим номером сервер откажет."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#mpf-doc; $.status=refunded; log:$|mp|undo|sys|Возврат партнёру отмечен|Документ {#mpf-doc}; toast:Возврат отмечен">Отметить возврат</button>
+</hb-modal>
+<hb-modal id="mp-void" title="Аннулировать счёт MP-0042" size="s" stack>
+  <hb-textarea id="mpv-reason" label="Причина" hint="До 500 знаков, партнёр не видит" required></hb-textarea>
+  <p class="note">Необратимо.<hb-info-tip text="Пока партнёр заявил об оплате, «Аннулировать» недоступно: сначала «Снять отметку». Период и номер можно выставить заново."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-act="need:#mpv-reason; $.status=void; log:$|mp|x|bad|Счёт аннулирован|{#mpv-reason}; toast:Счёт аннулирован">Аннулировать</button>
+</hb-modal>
+<hb-modal id="mp-reject-paid" title="Снять отметку оплаты" size="s" stack>
+  <hb-textarea id="mpr-reason" label="Причина" hint="Видят только сотрудники" required></hb-textarea>
+  <p class="note">Деньги не поступили, счёт снова ждёт оплаты.<hb-info-tip text="Партнёр получит уведомление «Оплата по счёту не найдена» (причину не видит) и сможет отметить оплату заново."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#mpr-reason; $.status=expected; log:$|mp|undo|sys|Отметка оплаты снята|{#mpr-reason}; toast:Отметка оплаты снята, счёт снова ждёт оплаты">Снять отметку</button>
+</hb-modal>
+<hb-modal id="mp-fb" title="Отметить перевод на баланс Facebook" size="s" stack>
+  <hb-money-field label="Переведено" value="1000" currency="USD" hint="Не больше остатка до лимита" required></hb-money-field>
+  <hb-text-field label="Номер платёжки" hint="Необязательно"></hb-text-field>
+  <p class="note">Отмены нет.<hb-info-tip text="Система деньги не двигает, только считает остаток. Первая отметка открывает маркетингу запуск кампании. Повтор того же номера платёжки не пишет."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="mp:merab.balance=1; log:mp:merab|mp|landmark|in|Перевод на баланс Facebook отмечен|Остаток до лимита пересчитан; toast:Перевод на баланс отмечен">Отметить перевод</button>
+</hb-modal>
+<hb-modal id="mp-remainder" title="Вернуть остаток партнёру" size="s" stack>
+  <hb-notice tone="warn" icon="triangle-alert" title="Только закрытый заказ">Сначала внесите расход по заказу.</hb-notice>
+  <hb-money-field label="Сумма остатка" value="360" currency="USD" hint="Считает сервер по расходу" disabled></hb-money-field>
+  <hb-text-field id="mpo-doc" label="Номер документа" required></hb-text-field>
+  <p class="note">Отметку нельзя отменить.<hb-info-tip text="Запись факта возврата вне системы (п. 5.6)."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#mpo-doc; $.remainder=returned; log:$|mp|undo|sys|Остаток возвращён партнёру|Документ {#mpo-doc}; toast:Остаток возвращён">Отметить возврат</button>
+</hb-modal>
+
+<hb-confirm id="mp-launched" title="Кампания запущена?" tone="neutral" confirm="Отметить" data-act="mp:nova.state=run; log:mp:nova|mp|megaphone|in|Кампания запущена|Шаг «Реклама запущена» закрыт; toast:Кампания отмечена запущенной">Закрывает шаг «Реклама запущена».<hb-info-tip text="Деньги не трогает, повтор не затирает первую отметку."></hb-info-tip></hb-confirm>
+<hb-modal id="mp-camp-manual" title="Кампания создана вручную" size="s" stack>
+  <hb-text-field label="Номер в Meta" hint="Только цифры, 10-25 знаков" required></hb-text-field>
+  <p class="note">Запасной путь, если система не создала кампанию.<hb-info-tip text="Кампанию создают в Ads Manager с меткой заказа в названии, лимит трат равен оплаченному. Номер, созданный системой или внесённый раньше, не перезаписывается."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="log:mp:nova|mp|megaphone|sys|Кампания создана вручную|Номер Meta записан; toast:Номер кампании в Meta записан">Записать номер</button>
+</hb-modal>
+<hb-modal id="mp-spend" title="Внести расход вручную" size="s" stack>
+  <hb-text-field label="Период" value="2026-12" hint="ГГГГ-ММ" required></hb-text-field>
+  <hb-money-field label="Потрачено" currency="USD" required></hb-money-field>
+  <hb-money-field label="Возврат платформы" currency="USD" hint="Не больше расхода"></hb-money-field>
+  <hb-money-field label="Резерв" currency="USD" hint="До 10% бюджета и не выше 500 $"></hb-money-field>
+  <hb-check label="Подтвердить перерасход"></hb-check>
+  <p class="note">Расход выше оплаченного.<hb-info-tip text="Финансисту и маркетингу встанут красные задачи."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="mp:merab.spend=1; log:mp:merab|mp|dollar-sign|sys|Расход внесён вручную|Период 2026-12; toast:Расход внесён">Внести расход</button>
+</hb-modal>
+<hb-modal id="mp-stop-new" title="Ввести остановку" size="s" stack>
+  <hb-when label="Когда потребовал" hint="Письмом или звонком, по Дубаю" past required zone="по Дубаю"></hb-when>
+  <p class="note">Кампания встанет на паузу сразу.<hb-info-tip text="Заказ станет «Остановлен», срочное сообщение уйдёт маркетингу, отделу и администраторам. Повтор при открытой остановке вернёт её же."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-act="mpstop:new.exists=1; mp:merab.state=stop; log:mp:merab|mp|siren|bad|Введена остановка рекламы|Кампания на паузе, срочное сообщение ушло маркетингу; toast:Остановка введена, кампания на паузе">Ввести остановку</button>
+</hb-modal>
+<hb-modal id="mp-stop-off" title="Реклама отключена" size="s" stack>
+  <hb-check label="Отключена в Meta"></hb-check>
+  <hb-date-pick label="Когда отключено" hint="По Дубаю, пусто - сейчас" past></hb-date-pick>
+  <p class="note">Отмены нет.<hb-info-tip text="Если позже срока, запись получит пометку «с опозданием». Повтор не затирает первую отметку."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="mpstop:sp1.status=off; mp:delta.state=off; log:mpstop:sp1|mp|siren|in|Реклама отключена|Остановка закрыта, партнёр Delta Reach на паузе; toast:Отключение рекламы записано">Записать</button>
+</hb-modal>
+
+<hb-modal id="mp-link" title="Привязать лид к заказу" size="s" stack>
+  <hb-select label="Заказ" required><hb-option selected>MP-0038 (запущен)</hb-option></hb-select>
+  <hb-text-field label="Номер лида" placeholder="HB-30322" hint="Из CRM" required></hb-text-field>
+  <hb-check label="Перепривязать" data-roles="admin rpo"></hb-check>
+  <hb-textarea label="Причина" hint="До 500 знаков, при перепривязке" data-roles="admin rpo"></hb-textarea>
+  <p class="note">Только к запущенному заказу.<hb-info-tip text="Флажок «Перепривязать» - если лид уже привязан к другому заказу или раньше отвязывался. Лид, закреплённый за агентом или брокером, не привязывается; лид с закрытым спором «отдать агенту» не привязывается вовсе. Если по лиду уже есть поступления, перепривязка запрещена."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="mplead:ld2.status=in-work; mplead:ld2.order=MP-0038; log:mplead:ld2|mp|link|in|Лид привязан к заказу|HB-30322 к MP-0038; toast:Лид привязан к заказу MP-0038">Привязать</button>
+</hb-modal>
+<hb-confirm id="mp-nolink" title="Не привязывать этот лид?" tone="neutral" confirm="Не привязывать" data-act="$.status=skip; log:$|mp|x|sys|Лид не привязан|Признак ожидания привязки снят; toast:Решение записано в журнал">Признак «ждёт ручной привязки» снимется, решение запишется в журнал заказа.</hb-confirm>
+<hb-modal id="mp-repeat" title="Повтор заявки" size="s" stack>
+  <p>Повтор HB-30318 пришёл с меткой другого источника.<hb-info-tip text="Клиент оставил повторную заявку с другой атрибуцией. Касание повтора подтверждено подписью сервера."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close data-act="$.repeat=kept; log:$|mp|check|sys|Повтор оставлен как есть|Источник первой заявки сохранён; toast:Повтор оставлен как есть">Оставить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="toast:Открыт заказ повтора">К заказу повтора</button>
+</hb-modal>
+<hb-modal id="mp-relink" title="Перепривязать лид HB-30301" size="s" stack>
+  <hb-select label="Новый заказ" required><hb-option selected>MP-0041 (запущен)</hb-option></hb-select>
+  <hb-textarea id="mpl-reason" label="Причина" hint="До 500 знаков" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#mpl-reason; $.order=MP-0041; log:$|mp|link|sys|Лид перепривязан|Заказ MP-0041: {#mpl-reason}; toast:Лид перепривязан">Перепривязать</button>
+</hb-modal>
+<hb-modal id="mp-unlink" title="Отвязать лид HB-30301" size="s" stack>
+  <hb-textarea id="mpu-reason" label="Причина" hint="Обязательна. Если по лиду есть поступления, отвязать нельзя" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-act="need:#mpu-reason; $.status=new; $.order=-; log:$|mp|unlink|bad|Лид отвязан|{#mpu-reason}; toast:Лид отвязан">Отвязать</button>
+</hb-modal>
+
+<hb-modal id="mp-rc-new" title="Новое поступление" size="m" stack>
+  <div class="hb-grid hb-grid--2">
+    <hb-select label="Заказ" required><hb-option selected>MP-0038</hb-option></hb-select>
+    <hb-select label="Лид" required><hb-option selected>HB-30288</hb-option><hb-option>Другой номер</hb-option></hb-select>
+    <hb-text-field label="Номер сделки" hint="Необязательно"></hb-text-field>
+    <hb-money-field label="Получено" currency="USD" hint="Комиссия с НДС от застройщика" required></hb-money-field>
+    <hb-number-field label="Доля атрибуции" value="100" unit="%"></hb-number-field>
+    <hb-money-field label="НДС" currency="USD"></hb-money-field>
+    <hb-money-field label="Налоги и сборы" currency="USD"></hb-money-field>
+    <hb-money-field label="Спорный вычет" currency="USD"></hb-money-field>
+  </div>
+  <hb-date-pick label="Когда получено" hint="По Дубаю, не в будущем, вручную" past required></hb-date-pick>
+  <hb-textarea label="Основание вычетов" hint="Видно партнёру; обязательно при вычете"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="mprcpt:new.exists=1; log:mp:merab|mp|dollar-sign|in|Записано поступление|Новая строка в списке поступлений; toast:Поступление записано">Записать поступление</button>
+</hb-modal>
+<hb-drawer id="mp-rc-view" title="Поступление HB-30288" eyebrow="Подробнее" width="560">
+  <div class="stack">
+    <hb-panel title="Вычеты" tip="Раскрытие вычетов по п. 3.8 договора."><hb-kv two-cols><hb-fact label="НДС">200 $</hb-fact><hb-fact label="Налоги и сборы">0 $</hb-fact><hb-fact label="Спорный вычет">300 $, ждёт</hb-fact><hb-fact label="Основание">Спор с застройщиком, 7%</hb-fact></hb-kv></hb-panel>
+    <hb-panel title="Возвраты плательщику"><hb-empty kind="genuine" compact title="Возвратов нет"></hb-empty></hb-panel>
+  </div>
+</hb-drawer>
+<hb-modal id="mp-determined" title="Вычет определён" size="s" stack>
+  <hb-money-field label="Спорный вычет" currency="USD" hint="Итог, 0 допустим" required></hb-money-field>
+  <hb-date-pick label="Когда определён" past required></hb-date-pick>
+  <hb-textarea label="Основание" required></hb-textarea>
+  <p class="note">Срок выплаты от более поздней даты.<hb-info-tip text="Срок выплаты спорной части считается от более поздней даты. Повтор с другим вычетом сервер отклонит."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="$.deduction=determined; log:$|mp|check|sys|Вычет определён|Срок выплаты пересчитан; toast:Вычет определён">Отметить</button>
+</hb-modal>
+<hb-modal id="mp-rc-refund" title="Возврат плательщику" size="s" stack>
+  <hb-money-field label="Сумма" currency="USD" required></hb-money-field>
+  <hb-date-pick label="Когда возвращено" past required></hb-date-pick>
+  <hb-money-field label="НДС после" currency="USD" hint="Накопленно, иначе пропорционально"></hb-money-field>
+  <hb-money-field label="Налоги после" currency="USD" hint="Накопленно, необязательно"></hb-money-field>
+  <hb-text-field label="Номер возврата" hint="Защита от повтора"></hb-text-field>
+  <p class="note">Отмены нет.<hb-info-tip text="Невыплаченная часть вознаграждения уменьшает долг, по выплаченной считается сторно и зачтётся в следующей выплате."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="$.refund=1; log:$|mp|undo|sys|Возврат плательщику записан|Долг по сторно пересчитан; toast:Возврат плательщику записан">Записать возврат</button>
+</hb-modal>
+
+<hb-modal id="mp-plan" title="Запланировать выплату" size="m" stack>
+  <p class="note">Отметьте поступления.<hb-info-tip text="Спор по лиду или лид, отданный агенту, блокирует выплату; нулевая выплата, полностью зачтённая в сторно, невозможна."></hb-info-tip></p>
+  <hb-check label="HB-30288: 1 240 $" checked></hb-check>
+  <hb-check label="HB-30244: открыт спор, недоступно" disabled></hb-check>
+  <hb-kv two-cols><hb-fact label="Начислено">1 240 $</hb-fact><hb-fact label="Зачёт сторно">0 $</hb-fact><hb-fact label="К выплате">1 240 $</hb-fact></hb-kv>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="mppo:new.exists=1; log:mp:merab|mp|calendar|in|Выплата запланирована|1 240 $ за поступление HB-30288; toast:Выплата запланирована">Запланировать</button>
+</hb-modal>
+<hb-modal id="mp-approve-modal" title="Одобрить выплату 1 240 $" size="s" stack>
+  <hb-notice tone="warn" icon="lock" title="Нужен свежий пароль">Пароль старше 15 минут.<hb-info-tip text="Пока пароль не введён заново, кнопка неактивна. Одобряет не тот, кто запланировал, не сам получатель и не человек с теми же реквизитами. Вход записывается в аудит."></hb-info-tip></hb-notice>
+  <hb-text-field id="mpa-pass" type="password" label="Пароль" required></hb-text-field>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#mpa-pass; $.status=approved; log:$|mp|check|in|Выплата одобрена|Одобрил Олег Карпов; toast:Выплата одобрена">Одобрить</button>
+</hb-modal>
+<hb-modal id="mp-paid" title="Отметить выплату оплаченной" size="s" stack>
+  <hb-text-field id="mpp-doc" label="Номер документа" required></hb-text-field>
+  <hb-date-pick label="Когда оплачено" hint="По Дубаю, пусто - сейчас" past></hb-date-pick>
+  <p class="note">Необратимо.<hb-info-tip text="Запись факта: деньги переведены вне системы Swift-переводом в USD. Отмечает не тот, кто одобрил; неактивна, пока партнёр не внёс реквизиты."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#mpp-doc; $.status=paid; log:$|mp|check|in|Выплата оплачена|Документ {#mpp-doc}; toast:Выплата отмечена оплаченной">Отметить</button>
+</hb-modal>
+<hb-modal id="mp-payout-cancel" title="Отменить выплату" size="s" stack>
+  <hb-textarea id="mpc-reason" label="Причина" hint="До 500 знаков" required></hb-textarea>
+  <p class="note">Поступления освободятся для новой выплаты.<hb-info-tip text="Только «Запланирована». Одобренную и оплаченную отменить нельзя."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Назад</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-act="need:#mpc-reason; $.status=cancelled; log:$|mp|x|bad|Выплата отменена|{#mpc-reason}; toast:Выплата отменена, поступления свободны">Отменить выплату</button>
+</hb-modal>
+
+<section class="mock-notes">
+  <h2>Что на макете</h2>
+  <ul>
+    <li>Смотреть список, красные полосы остановки, «Мои задачи», карточку, «Путь партнёра» (колонки и секции по роли): data-page-roles admin fin rpo mpo rm mar utv; три плашки остановки; четыре таблицы задач по ролям («Задачи сотрудников» с колонкой «Роль» у админа); таблица «Партнёры» с колонками по ролям (отдел, маркетинг, финансист, финдиректор, админ); карточка в шторке «Merab» с вкладками по ролям, «Что сделать сейчас», «Путь партнёра».</li>
+    <li>«Сводка по программе»: шесть плиток, только admin.</li>
+    <li>«Допустить» заявку, «Выдать допуск»: блок «Заявки к допуску», кнопки admin rpo mpo, подтверждения; недавно решённые.</li>
+    <li>«Отклонить» заявку на допуск: кнопка admin rpo mpo rm с окном причины; у МПО строка-пояснение «Отклонять можно только свои» и кнопка «Взять в работу»; у РМ строка-пояснение «Вам доступно только «Отклонить»» и «Допустить» скрыто.</li>
+    <li>«Новый заказ», «Подтвердить заказ», «Запустить вручную», «Сменить страну», «Закрыть заказ», «Закрыть замечание»: вкладка «Заказ», секция «Заказ», кнопки admin rpo mpo, окна и подтверждения; смена страны выключена у оплаченного заказа с датой следующей смены; у ФИН и Утв. подпись «Только чтение».</li>
+    <li>«Напомнить»: красная полоса списка и красная плашка в карточке; admin rpo mpo. В секции «Остановки» у РПО и МПО подпись со ссылкой на плашку (кнопка в строке остановки убрана как повтор).</li>
+    <li>«Допуск и лимит»: вкладка «Обзор», плитки, «Завершить цикл» и «Повысить лимит» (admin fin utv, у РПО и МПО выключены с подписью).</li>
+    <li>Деньги по заказу: «Выставить счёт» (окно «Ожидаемый платёж»), «Аннулировать счёт», «Снять отметку оплаты», «Записать отказ», «Отметить возврат» (admin fin utv); «Подтвердить поступление» платежа (только fin utv, у админа скрыто).</li>
+    <li>«Записать поступление» комиссии, «Вычет определён», «Записать возврат» плательщику: вкладка «Выплаты», только fin utv (админ видит таблицу, кнопок нет).</li>
+    <li>«Баланс Facebook» (отметить перевод) и «Вернуть остаток» (в архиве закрытых заказов, колонка «Остаток»; кнопка в блоке платежей открытого заказа убрана как повтор): admin fin utv.</li>
+    <li>«Кампания запущена», «Создана вручную», «Внести расход» (с подтверждением перерасхода): секция «Кампания и расход», admin rm mar.</li>
+    <li>«Ввести остановку», «Реклама отключена»: секция «Остановки», admin rm mar.</li>
+    <li>«Реклама» Meta, только чтение: вкладка с плитками, графиками и таблицей объявлений, admin rm mar.</li>
+    <li>Лиды партнёра, смотреть строки без контактов: вкладка «Клиенты», admin rpo mpo rm mar; колонки «Клиент» и «Заявка» (контакты) скрыты у РМ и МАР. Сортировка по лиду и по дате регистрации (колонка «Зарегистрирован»), как в живом экране.</li>
+    <li>Контакты клиента и данные заявки: колонки только admin rpo mpo.</li>
+    <li>«Привязать лид», «Не привязывать», разбор повтора заявки: admin rpo mpo.</li>
+    <li>«Перепривязать» и «Отвязать» лид, «Закрыть спор» о доле: admin rpo; у МПО подпись «Закрывает РПО».</li>
+    <li>«Спорные случаи» и «Споры о доле», смотреть: блок на списке и подраздел в карточке, admin rpo mpo.</li>
+    <li>Выплаты: «Запланировать выплату», «Отметить оплату», «Отменить выплату» (admin fin utv); «Одобрить» с паролем (fin utv, задача «Одобрить выплату» стоит и финансисту; у админа плашка «Одобряют финдиректор и финансист»).</li>
+    <li>«Реквизиты для оплаты» Housebook, смотреть: блок на списке, admin fin utv, с историей изменений.</li>
+    <li>«Сохранить реквизиты»: admin и utv правят, fin видит выключенным; подтверждение с предупреждением о срочном сообщении.</li>
+    <li>«Архив закрытых заказов»: вкладка «Архив», admin fin rpo mpo utv; суммы только admin fin utv.</li>
+    <li>«Журнал действий» по партнёру: admin; фильтры, лента, ошибка режима наблюдателя.</li>
+    <li>Пунктов BIT-145 для этой вкладки нет. Состояния: нет партнёров, нет задач, нет споров, пустой поиск, ошибка загрузки, нет доступа, реквизиты не заполнены или не сохранены, отказ сервера, загрузка таблицы.</li>
+    <li>«Решённые за 30 дней» и «Запасной вариант» - hb-disclose, свёрнуты, как в текущей админке. «Пароль» - hb-text-field type="password" с кнопкой «Показать».</li>
+    <li>«Когда завершён», «Когда зачислен», «Когда потребовал» - hb-when (HbWhenPicker) с поясом «по Дубаю»; пустое поле означает «сейчас».</li>
+    <li>Вид (проход 13.12.2026): «Сводка по программе» (шесть плиток, кольцо у «Выплачено» 3 800 из 6 120 $), три полосы «Путь партнёра» и все ряды чисел в карточке (Обзор, Заказ, Реклама, Выплаты) стали плитками hb-kpi; «Мои задачи», «Задачи сотрудников», «Заявки к допуску», «Партнёры», «Спорные случаи» собраны в панели с подсказкой «i»; «Реквизиты Housebook» в двух панелях рядом: поля слева, статус и «История» справа; кнопки панелей карточки («Завершить цикл», «Повысить лимит», «Новый заказ» и остальные, «Внести расход», «Ввести остановку», «Привязать лид», «Записать поступление», «Запланировать выплату», «Выставить счёт», «Отметить перевод», «Закрыть замечание») переехали в шапки своих панелей с теми же ролями; справочные плашки «Только чтение» и подсказки по ролям стали строками-пояснениями, предупреждения, ошибки и статусные плашки остались; заголовок «Реквизиты для оплаты» стал подсказкой панели.</li>
+    <li>НУЖЕН КОМПОНЕНТ: дорожки «Пути партнёра» (названия шагов с отметками «готово» и «СЕЙЧАС»); поставлены плашка, шкала 9 шагов запуска (hb-progress steps="9") и полоса показателей.</li>
+  <li>Полная карточка в шторке (14.12.2026): клик по заявке открывает широкую шторку с полной карточкой этой заявки (страница 22 или 23 внутри шторки, без перехода); короткая сводка и ссылка «Полная карточка» убраны, кнопки действий строки остались над карточкой. </li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 23/23, пунктов BIT-145 0/0, самописного: 0, исправлено: задача и подсказка «Одобрить выплату» открыты ФИН и Утв. (по расхождению 4 плана), убран пустой data-view у «Аннулировать счёт»; нужны компоненты: раскрывашка (disclose), поле пароля, поле даты со временем по Дубаю, дорожки «Пути партнёра»; не исправить: нет -->
+</body></html>

@@ -1,0 +1,217 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог · Приём фида - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="katalog" data-tab="feed" data-page-roles="admin mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <button type="button" class="btn btn--acc" data-open="feed-new" data-roles="admin mi" data-ctx="feed:j4"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Новый источник</button>
+  <a class="btn" href="47-katalog-projects.html" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-building-2"/></svg>К проектам</a>
+  <span class="note">Откуда забираем выгрузку партнёра и что в ней приехало.</span>
+</div>
+
+<hb-kpi-grid cols="4" data-roles="admin mi">
+  <hb-kpi label="Источников" value="3" data-cnt="feed.exists=1" note="партнёров с выгрузкой"></hb-kpi>
+  <hb-kpi label="Без замечаний" value="1" data-cnt="feed.status=clean & feed.exists=1" note="из 3 проверены чисто" ring="33"></hb-kpi>
+  <hb-kpi label="Предупреждения" value="1" data-cnt="feed.status=warn" tone="warn" note="Sunrise Estates, ждёт приёма"></hb-kpi>
+  <hb-kpi label="Ошибки" value="1" data-cnt="feed.status=err" tone="err" note="Costa Verde, адрес недоступен"></hb-kpi>
+</hb-kpi-grid>
+
+<div class="ov-grid">
+  <hb-panel title="Журнал источников" tip="Последний прогон проверки и последний приём в каталог по каждому источнику. Подробности и кнопки в карточках ниже." data-roles="admin mi">
+    <hb-col-table id="feed-journal" label="Журнал источников фида" sortable>
+      <hb-col key="src" label="Источник" primary width="minmax(160px, 1.2fr)"></hb-col>
+      <hb-col key="run" label="Прогон" width="minmax(180px, 1.2fr)"></hb-col>
+      <hb-col key="state" label="Статус" width="150px"></hb-col>
+      <hb-row key="j1" data-ent="feed:j1"><hb-cell sort="Emaar Properties"><span class="hbct__l1">Emaar Properties</span><span class="hbct__l2">JSON, раз в неделю</span></hb-cell><hb-cell sort="2026-12-12 03:40"><span class="hbct__l1">12.12.2026, 03:40</span><span class="hbct__l2">без замечаний, приём 05.12.2026, 04:12</span></hb-cell><hb-cell><hb-badge tone="ok" data-f="$.status">Без замечаний</hb-badge></hb-cell></hb-row>
+      <hb-row key="j2" tone="warn" data-ent="feed:j2"><hb-cell sort="Sunrise Estates Thailand"><span class="hbct__l1">Sunrise Estates Thailand</span><span class="hbct__l2">XML, после первого приёма</span></hb-cell><hb-cell sort="2026-12-11 17:25"><span class="hbct__l1">11.12.2026, 17:25</span><span class="hbct__l2">предупреждения, приёма ещё не было</span></hb-cell><hb-cell><hb-badge tone="warning" data-f="$.status">Предупреждения</hb-badge></hb-cell></hb-row>
+      <hb-row key="j3" tone="err" data-ent="feed:j3"><hb-cell sort="Costa Verde Homes"><span class="hbct__l1">Costa Verde Homes</span><span class="hbct__l2">формат определяется, раз в неделю</span></hb-cell><hb-cell sort="2026-12-10 04:05"><span class="hbct__l1">10.12.2026, 04:05</span><span class="hbct__l2">адрес недоступен, приём 03.12.2026, 04:18</span></hb-cell><hb-cell><hb-badge tone="err" data-f="$.status">Ошибки</hb-badge></hb-cell></hb-row>
+    <hb-row key="j4" data-live-only data-ent="feed:j4" data-show-if="feed:j4.exists=1"><hb-cell sort="new"><span class="hbct__l1" data-f="$.name" data-f-as="text">-</span><span class="hbct__l2" data-f="$.fmt" data-f-as="text">-</span></hb-cell><hb-cell sort="now"><span class="hbct__l1" data-f="$.runAt" data-f-as="text">-</span><span class="hbct__l2">источник заведён, приёма ещё не было</span></hb-cell><hb-cell><hb-badge tone="ok" data-f="$.status">Без замечаний</hb-badge></hb-cell></hb-row>
+    </hb-col-table>
+  </hb-panel>
+  <hb-panel title="Что отправить партнёру" tip="Три шага: спецификация, файлы письмом, адрес выгрузки." data-roles="admin mi">
+    <hb-kv>
+      <hb-fact label="1. Спецификация" full><a href="#spec">https://housebook.example/en/partner-feed</a></hb-fact>
+      <hb-fact label="2. Файлы письмом" full>Если партнёр просит файлы, скачайте и приложите их к письму.</hb-fact>
+      <hb-fact label="3. Адрес выгрузки" full>Когда партнёр даст адрес, заведите источник кнопкой «Новый источник» и нажмите «Проверить фид».</hb-fact>
+    </hb-kv>
+    <div class="row--gap">
+      <button type="button" class="btn btn--s" data-roles="admin mi" data-act="toast:Ссылка скопирована"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать ссылку</button>
+    </div>
+    <p class="note">Файлы для письма, открываются без входа.<hb-info-tip text="JSON и XML равноправны, партнёр выбирает один."></hb-info-tip></p>
+    <div class="row--gap">
+      <a class="btn btn--s" href="#schema-json" data-roles="admin mi" data-act="toast:Схема JSON скачана"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Схема JSON</a>
+      <a class="btn btn--s" href="#schema-xsd" data-roles="admin mi" data-act="toast:Схема XML (XSD) скачана"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Схема XML (XSD)</a>
+      <a class="btn btn--s" href="#sample-json" data-roles="admin mi" data-act="toast:Пример JSON скачан"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Пример JSON</a>
+      <a class="btn btn--s" href="#sample-xml" data-roles="admin mi" data-act="toast:Пример XML скачан"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Пример XML</a>
+    </div>
+  </hb-panel>
+</div>
+
+<hb-sec-head title="Источники фида" data-roles="admin mi" tip="Все партнёры, включая общие; свежие сверху. Источник, привязанный к одной карточке каталога, заводится и на её странице: «Приём по API» проекта. Здесь видны все сразу. Проверка ничего не записывает в карточки: чтобы здания и цены попали в каталог, нужен «Принять в каталог»."></hb-sec-head>
+
+<div class="stack" data-roles="admin mi">
+
+<hb-panel title="Emaar Properties" data-roles="admin mi" data-ent="feed:j1">
+  <hb-badge slot="actions" tone="ok" data-f="$.status">Проверен без замечаний</hb-badge>
+  <p class="note">https://feeds.emaar-partner.example/housebook/v1.json</p>
+  <p class="note">Формат: JSON · Ключ доступа: задан · Опрос: раз в неделю</p>
+  <p class="note">Последний прогон: <span data-f="$.runAt" data-f-as="text">12.12.2026, 03:40</span> · без замечаний</p>
+  <hb-kpi-grid cols="3">
+      <hb-kpi label="Зданий" value="38" note="в фиде"></hb-kpi>
+      <hb-kpi label="Юнитов" value="1 204" note="в фиде"></hb-kpi>
+      <hb-kpi label="Медиа" value="3 612" note="фото и планы"></hb-kpi>
+  </hb-kpi-grid>
+  <hb-kv two-cols>
+    <hb-fact label="Страны">ОАЭ</hb-fact>
+    <hb-fact label="Валюты">AED, USD</hb-fact>
+    <hb-fact label="Повторы ID">нет</hb-fact>
+    <hb-fact label="Юнитов без здания">0</hb-fact>
+    <hb-fact label="Зданий без юнитов">0</hb-fact>
+    <hb-fact label="Цены объектов" full>AED: от 780 000 до 14 200 000 (юнитов 1 190); USD: от 210 000 до 3 800 000 (юнитов 14)</hb-fact>
+    <hb-fact label="Цена за метр" full>0</hb-fact>
+  </hb-kv>
+  <p class="note">Последний приём: <span data-f="$.appliedAt" data-f-as="text">05.12.2026, 04:12</span></p>
+  <hb-kpi-grid cols="3">
+      <hb-kpi label="Создано" value="0" note="карточек"></hb-kpi>
+      <hb-kpi label="Обновлено" value="1 188" note="карточек"></hb-kpi>
+      <hb-kpi label="Новых цен" value="214"></hb-kpi>
+      <hb-kpi label="Пропущено" value="16" note="строк"></hb-kpi>
+      <hb-kpi label="Ошибок" value="0" note="при приёме"></hb-kpi>
+      <hb-kpi label="Застройщики" value="0" note="новых"></hb-kpi>
+  </hb-kpi-grid>
+  <div class="row--gap">
+    <button type="button" class="btn btn--s" data-open="feed-check" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить фид</button>
+    <button type="button" class="btn btn--s" data-open="feed-apply" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Принять в каталог</button>
+  </div>
+</hb-panel>
+
+<hb-panel title="Sunrise Estates Thailand" data-roles="admin mi" data-ent="feed:j2">
+  <hb-badge slot="actions" tone="warning" data-f="$.status">Предупреждения</hb-badge>
+  <p class="note">https://api.sunrise-estates.example/export.xml</p>
+  <p class="note">Формат: XML · Ключ доступа: не нужен, фид открытый · Опрос: после первого приёма</p>
+  <p class="note">Последний прогон: <span data-f="$.runAt" data-f-as="text">11.12.2026, 17:25</span> · предупреждения</p>
+  <hb-notice tone="warn" icon="triangle-alert" title="В каталог ещё ничего не попало">Опрос начнётся после первого приёма вручную.<hb-info-tip text="Фид прочитан: зданий 12, юнитов 340. Приём не выполнялся ни разу, поэтому еженедельный опрос ещё не идёт."></hb-info-tip></hb-notice>
+  <hb-kpi-grid cols="3">
+      <hb-kpi label="Зданий" value="12" note="в фиде"></hb-kpi>
+      <hb-kpi label="Юнитов" value="340" note="в фиде"></hb-kpi>
+      <hb-kpi label="Медиа" value="486" note="фото и планы"></hb-kpi>
+  </hb-kpi-grid>
+  <hb-kv two-cols>
+    <hb-fact label="Страны">Таиланд</hb-fact>
+    <hb-fact label="Валюты">THB</hb-fact>
+    <hb-fact label="Повторы ID">зданий 0, юнитов 3</hb-fact>
+    <hb-fact label="Юнитов без здания">2</hb-fact>
+    <hb-fact label="Зданий без юнитов">1</hb-fact>
+    <hb-fact label="Цены объектов" full>THB: от 3 400 000 до 42 000 000 (юнитов 301)</hb-fact>
+    <hb-fact label="Цена за метр" full>39 юнитов<hb-info-tip text="Цена за метр или за фут. Эти юниты не входят в диапазон выше: они несравнимы с ценой объекта целиком."></hb-info-tip></hb-fact>
+  </hb-kv>
+  <p class="note">Предупреждения: всего 6, показаны первые 3</p>
+  <hb-col-table id="feed-issues" label="Предупреждения проверки" min-width="640px">
+    <hb-col key="path" label="Путь" primary width="minmax(200px, 1.2fr)"></hb-col>
+    <hb-col key="field" label="Поле" width="140px"></hb-col>
+    <hb-col key="why" label="Причина" width="minmax(240px, 1.6fr)"></hb-col>
+    <hb-row key="i1"><hb-cell><span class="hbct__l1">buildings[4].units[12]</span></hb-cell><hb-cell><span class="hbct__l1">unit_id</span></hb-cell><hb-cell><span class="hbct__l1">Повтор идентификатора юнита</span></hb-cell></hb-row>
+    <hb-row key="i2"><hb-cell><span class="hbct__l1">buildings[7]</span></hb-cell><hb-cell><span class="hbct__l1">units</span></hb-cell><hb-cell><span class="hbct__l1">У здания нет ни одного юнита</span></hb-cell></hb-row>
+    <hb-row key="i3"><hb-cell><span class="hbct__l1">весь файл</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">39 юнитов с ценой за метр</span></hb-cell></hb-row>
+  </hb-col-table>
+  <div class="row--gap">
+    <button type="button" class="btn btn--s" data-open="feed-check" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить фид</button>
+    <button type="button" class="btn btn--s" data-open="feed-apply" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Принять в каталог</button>
+  </div>
+</hb-panel>
+
+<hb-panel title="Costa Verde Homes" data-roles="admin mi" data-ent="feed:j3">
+  <hb-badge slot="actions" tone="err" data-f="$.status">Ошибки</hb-badge>
+  <p class="note">https://data.costaverde.example/feed.json</p>
+  <p class="note">Формат: определить самим · Ключ доступа: задан · Опрос: раз в неделю</p>
+  <p class="note">Последний прогон: <span data-f="$.runAt" data-f-as="text">10.12.2026, 04:05</span> · адрес недоступен</p>
+  <hb-notice tone="err" icon="circle-alert" title="Адрес недоступен">Сервер партнёра не ответил за 30 секунд.<hb-info-tip text="Предыдущий приём не затронут."></hb-info-tip></hb-notice>
+  <p class="note">Последний приём: <span data-f="$.appliedAt" data-f-as="text">03.12.2026, 04:18</span></p>
+  <hb-notice tone="warn" icon="triangle-alert" title="Каталог партнёра обойдён не весь">Продолжим с места обрыва следующим заходом.</hb-notice>
+  <hb-kpi-grid cols="3">
+      <hb-kpi label="Создано" value="4" note="карточек"></hb-kpi>
+      <hb-kpi label="Обновлено" value="96" note="карточек"></hb-kpi>
+      <hb-kpi label="Новых цен" value="31"></hb-kpi>
+      <hb-kpi label="Пропущено" value="7" note="строк"></hb-kpi>
+      <hb-kpi label="Ошибок" value="2" note="при приёме" tone="err"></hb-kpi>
+      <hb-kpi label="Застройщики" value="1" note="новых, ещё 1 на разбор" tone="warn" tip="В реестре несколько одноимённых застройщиков: выбор оставлен человеку."></hb-kpi>
+  </hb-kpi-grid>
+  <hb-kv two-cols>
+    <hb-fact label="Отказ по гео" full>2: Villa Mar (город не найден), Costa Alta (координаты вне страны)</hb-fact>
+    <hb-fact label="По коридорам" full>ES-MAL: создано 3, обновлено 70, цен 22, пропущено 4; ES-ALC: создано 1, обновлено 26, цен 9, пропущено 3</hb-fact>
+  </hb-kv>
+  <div class="row--gap">
+    <button type="button" class="btn btn--s" data-open="feed-check" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить фид</button>
+    <button type="button" class="btn btn--s" data-open="feed-apply" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Принять в каталог</button>
+  </div>
+</hb-panel>
+
+<hb-panel title="Новый источник" data-roles="admin mi" data-live-only data-ent="feed:j4" data-show-if="feed:j4.exists=1">
+  <hb-badge slot="actions" tone="ok" data-f="$.status">Без замечаний</hb-badge>
+  <p class="note" data-f="$.url" data-f-as="text">-</p>
+  <p class="note">Источник: <span data-f="$.name" data-f-as="text">-</span> · Формат: <span data-f="$.fmt" data-f-as="text">-</span></p>
+  <p class="note">Последний прогон: <span data-f="$.runAt" data-f-as="text">-</span></p>
+  <p class="note">Последний приём: <span data-f="$.appliedAt" data-f-as="text">-</span></p>
+  <div class="row--gap">
+    <button type="button" class="btn btn--s" data-open="feed-check" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить фид</button>
+    <button type="button" class="btn btn--s" data-open="feed-apply" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Принять в каталог</button>
+  </div>
+</hb-panel>
+
+</div>
+<p class="note" data-roles="admin mi">Принятый хотя бы раз источник забирается раз в неделю.<hb-info-tip text="Новые карточки создаются закрытыми, пока по ним не написан наш текст."></hb-info-tip></p>
+
+<hb-modal id="feed-new" title="Новый источник" size="m" stack>
+  <p class="note">Мы забираем выгрузку с адреса партнёра раз в неделю.<hb-info-tip text="Партнёр держит один постоянный адрес. JSON и XML равноправны, форма данных одна и описана в спецификации Housebook Feed v1. Ключ уходит в заголовке Authorization: Bearer и хранится зашифрованным в закрытом пространстве."></hb-info-tip></p>
+  <hb-text-field id="fn-name" label="Поставщик" placeholder="Например: Emaar Properties" required></hb-text-field>
+  <hb-link-field id="fn-url" label="Адрес фида" placeholder="https://..." hint="Только http или https и только внешний адрес" required></hb-link-field>
+  <hb-select id="fn-fmt" label="Формат">
+    <hb-option value="auto" selected>Определить самим</hb-option>
+    <hb-option value="json">JSON</hb-option>
+    <hb-option value="xml">XML</hb-option>
+  </hb-select>
+  <hb-text-field label="Ключ доступа" placeholder="пусто для открытого фида" hint="Только https. После сохранения виден как «задан»."></hb-text-field>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin mi" data-act="need:#fn-name,#fn-url; feed:j4.exists=1; feed:j4.name=#fn-name; feed:j4.url=#fn-url; feed:j4.fmt=#fn-fmt; feed:j4.runAt=Сегодня, только что; log:feed:j4|feed|plus|in|Источник заведён|{#fn-name}, адрес {#fn-url}; toast:Источник заведён: теперь нажмите «Проверить фид»">Завести</button>
+</hb-modal>
+
+<hb-confirm id="feed-check" title="Проверить фид?" data-f-title="Проверить фид «{$.name}»?" tone="neutral" confirm="Проверить" data-act="$.runAt=Сегодня, только что; log:$|feed|refresh|in|Проверка фида выполнена|В каталог ничего не записано; toast:Проверка выполнена, в каталог ничего не записано">В каталог ничего не запишется.<hb-info-tip text="Платформа сходит по адресу партнёра (с ключом, если он задан), разберёт файл и сверит его с городами и прошлым приёмом."></hb-info-tip></hb-confirm>
+
+<hb-confirm id="feed-apply" title="Принять фид «Emaar Properties» в каталог?" data-f-title="Принять фид «{$.name}» в каталог?" tone="danger" confirm="Принять" data-act="$.appliedAt=Сегодня, только что; $.runAt=Сегодня, только что; $.status=clean; log:$|feed|check|in|Фид принят в каталог|Карточки и цены обновлены; toast:Фид принят в каталог: карточки и цены обновлены">Карточки и цены обновятся, отменить нельзя.<hb-info-tip text="Будут созданы и обновлены карточки и цены, при необходимости заведены застройщики, сброшен публичный кеш каталога. Новые карточки создаются закрытыми. Цены и карточки можно исправить вручную. Приём идёт до 9 минут; не дойдя до конца, продолжится ближайшим заходом расписания."></hb-info-tip></hb-confirm>
+
+<hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
+<div data-mock-only class="stack">
+  <hb-empty kind="genuine" icon="rss" title="Источников пока нет">Платформа ещё не принимала фидов, это не поломка.</hb-empty>
+  <hb-loading shape="cards" rows="3" label="Загружаем источники фида."></hb-loading>
+  <hb-notice tone="ok" icon="check" title="Источник заведён">Теперь нажмите «Проверить фид».<hb-info-tip text="Ключ доступа сохранён, на экране он больше не показывается."></hb-info-tip></hb-notice>
+  <hb-notice tone="ok" icon="check" title="Проверка выполнена">Зданий 12, юнитов 340, в каталог не записано.</hb-notice>
+  <hb-notice tone="ok" icon="check" title="Фид принят в каталог">Итог в блоке «Последний приём».</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Источник не заведён">Нужен внешний адрес с http или https.<hb-info-tip text="Ключ доступа принимается только для https."></hb-info-tip></hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Проверка не выполнена">Нет связи с сервером, повторите.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Приём не выполнен">Не выполнен вход. Перезагрузите страницу.</hb-notice>
+  <hb-notice tone="warn" icon="info" title="Ссылка для партнёра">Подпись кнопки меняется на 4 секунды.<hb-info-tip text="Кнопка «Скопировать ссылку» на 4 секунды меняет подпись на «Ссылка скопирована» или «Не скопировалось, скопируйте адрес выше вручную»."></hb-info-tip></hb-notice>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа к приёму фида">Экран открыт администратору и менеджеру интеграций.</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить источники фида">Попробуйте обновить страницу.<button slot="action" type="button" class="btn btn--s">Обновить</button></hb-empty>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка «Смотреть источники, результаты проверки и приёма, «Что отправить партнёру» (ссылка, файлы схем)»: страница открыта Админу и МИ (data-page-roles); панель «Что отправить партнёру» с тремя шагами, ссылкой на спецификацию, кнопкой «Скопировать ссылку» и четырьмя файлами (схема JSON, XSD, примеры JSON и XML); список источников с форматом, ключом («задан» или «открытый»), опросом, последним прогоном, сводкой проверки, итогом приёма числами, ошибками и предупреждениями, строкой «Каталог партнёра обойдён не весь». Для МИ видно так же, как Админу (было: закрыто, решение владельца).</li>
+<li>Строка «Новый источник (название, адрес, формат, ключ доступа)»: главная кнопка вверху и окно «Новый источник» с четырьмя полями, data-roles admin mi.</li>
+<li>Строка «Проверить фид» (в каталог не пишет): кнопка в каждой карточке источника, подтверждение feed-check, подсказка «i» у «Источники фида»: «Проверка ничего не записывает в карточки».</li>
+<li>Строка «Принять в каталог» (создаёт карточки закрытыми, обновляет цены): кнопка в каждой карточке, подтверждение feed-apply со словами про необратимость (вместо подтверждения браузера), data-roles admin mi.</li>
+<li>Прочее из справочника: примечание про недельный опрос и закрытые карточки внизу списка, ссылка «К проектам», пустой список, загрузка, итоги действий (источник заведён, проверка, приём, ошибки, сеть, вход), нет доступа, ошибка загрузки. Кнопки удаления источника нет (как сейчас).</li>
+<li>Пунктов BIT-145 для этой вкладки нет.</li>
+<li>Вид (проход 13.12.2026): сверху четыре плитки по источникам (всего, без замечаний, предупреждения, ошибки); рядом журнал источников (прогон с датой приёма, статус; сводка того, что уже в карточках) и «Что отправить партнёру» (три шага, пояснение в «i»); в карточках источников числа чтения фида (здания, юниты, медиа) и итога приёма стали плитками, остальные факты остались списком.</li>
+<li>НУЖЕН КОМПОНЕНТ: «Скопировать ссылку» с сменой подписи на 4 секунды (в ките HbCopyField) - пока обычная кнопка.</li>
+<li>НУЖЕН КОМПОНЕНТ: карточка источника (панель со статусом, адресом, сводкой и действиями) - пока hb-panel с hb-kv и кнопками.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего, расхождений не найдено ; нужны компоненты: скопировать ссылку со сменой подписи (HbCopyField), карточка источника фида ; не исправить: нет -->
+</body></html>

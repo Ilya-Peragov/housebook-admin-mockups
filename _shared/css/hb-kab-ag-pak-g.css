@@ -1,0 +1,218 @@
+/* Кабинет агента на maket-2, пакет Г «Тарифы и материалы» (18.11.2026). Форма статичных блоков как в макете (k-tarify, k-reglament, k-tarif):
+   плитки показателей, плашка, таблица, метки горячести, матрица, полоса «от - до», условия, пример, ступени, подбор доли, шаги.
+   Только под корнем кабинета агента и только внутри страниц тарифов (маркер .tf на обёртке страницы). Переключаемые элементы
+   (кнопки, сегменты, чипы, поля, страницы пагинатора) не трогаются. Цвета и шрифты: токены --hb-*, Geologica = --font-display. */
+
+/* 1. Ритм страницы: зазор 10 между блоками и разделами, как у .tf макета */
+:where(.hb) .kab--agent .tf { gap: 8px; }
+:where(.hb) .kab--agent .tf > section.stack { gap: 8px; }
+:where(.hb) .kab--agent .tf > section.stack ~ section.stack { margin-top: 8px; }
+:where(.hb) .kab--agent .tf :where(.note) { font-size: 14px; line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .kab--agent .tf h3.h4 { font: 600 16px/22px var(--font-display); }
+
+/* 2. Плитки показателей: поля 8/16, подпись 14/20, число 20/26 */
+:where(.hb) .kab--agent .tf-stats > .stat { gap: 0; padding: 8px 16px; }
+:where(.hb) .kab--agent .tf-stats .stat__l { font-size: 14px; line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .kab--agent .tf-stats .stat__v { font: 600 20px/26px var(--font-display); letter-spacing: -.01em; }
+
+/* 3. Плашка .notice: поля 10/16, зазор 12, заголовок и текст 14/20 */
+:where(.hb) .kab--agent .tf .notice { align-items: start; gap: 4px 12px; padding: 8px 16px; }
+:where(.hb) .kab--agent .tf .notice__t { font: 600 14px/20px var(--font-display); color: var(--hb-ink); }
+:where(.hb) .kab--agent .tf .notice > div { display: grid; justify-items: start; gap: 4px; min-width: 0; }
+
+/* 4. Таблица тарифов: рамка и скругление 12, шапка 12/16 капсом, ячейки 14/20 с полями 10/16 */
+/* Телефон (до 639): таблица .tbl--stack остаётся видом кита (карточки); рамка, подложка и поля ячеек - только там, где кит показывает таблицу */
+@media (min-width: 640px) {
+  :where(.hb) .kab--agent .tf--list .tbl { border-radius: var(--hb-r-m); background: var(--hb-paper); box-shadow: inset 0 0 0 1px var(--hb-line); }
+  :where(.hb) .kab--agent .tf--list .tbl thead th { padding: 8px 16px; background: var(--hb-sunken); font: 600 12px/16px var(--font-display); letter-spacing: .04em; text-transform: uppercase; color: var(--hb-ink-2); }
+  :where(.hb) .kab--agent .tf--list .tbl td, :where(.hb) .kab--agent .tf--list .tbl th[scope="row"] { padding: 8px 16px; vertical-align: middle; font: 400 14px/20px var(--font-ui); text-transform: none; letter-spacing: normal; }
+  :where(.hb) .kab--agent .tf--list .tbl tbody tr:last-child :is(td, th) { border-bottom: 0; }
+  :where(.hb) .kab--agent .tf--list .tbl tbody td:first-child { color: var(--hb-ink-2); }
+  :where(.hb) .kab--agent .tf--list .tbl th[scope="row"] b { font: 600 14px/20px var(--font-display); color: var(--hb-ink); }
+  @media (hover: hover) { :where(.hb) .kab--agent .tf--list .tbl tbody tr:hover :is(td, th) {background: color-mix(in srgb, var(--hb-sunken) 50%, var(--hb-paper));} }
+}
+:where(.hb) .kab--agent .tf .mn { gap: 0; }
+:where(.hb) .kab--agent .tf .mn b { font: 600 16px/22px var(--font-display); color: var(--hb-ink); }
+:where(.hb) .kab--agent .tf .mn__c { font-size: 12px; line-height: 16px; color: var(--hb-ink-2); }
+
+/* 5. Низ списка: страницы слева, пояснение справа в одной строке; текущая страница плоская плитка 36 с подложкой акцента */
+:where(.hb) .kab--agent .tf-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+:where(.hb) .kab--agent .tf-foot .tf-shown { flex: 1 1 420px; }
+
+/* 6. Метка горячести: 24, поля 8, радиус 6, 12/16 капсом с разрядкой; тёплая и горячая на серой подложке, цвет смысла у текста */
+:where(.hb) .kab--agent .tf .badge--heat { gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--hb-r-xs); font: 600 12px/16px var(--font-ui); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+:where(.hb) .kab--agent .tf .badge--heat.badge--warm { background: var(--hb-sunken); color: var(--hb-ink); }
+:where(.hb) .kab--agent .tf .badge--heat.badge--hot { background: var(--hb-sunken); color: var(--hb-err); }
+
+/* 7. Матрица «тип x горячесть»: зазор 6, клетка 52 с полями 8/12, радиус 8, зелёная подложка растёт с долей */
+:where(.hb) .kab--agent .tf .hm, :where(.hb) .kab--agent .tf .hm__r { gap: 8px; }
+/* Колонки только от 640: ниже работает телефонный вид кита (три колонки, шапка скрыта, название на всю строку), иначе рядом с тремя клетками остаётся пустая четвёртая колонка (HBR-453 Ж6) */
+@media (min-width: 640px) {
+  :where(.hb) .kab--agent .tf .hm__r { grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); }
+  :where(.hb) .kab--agent .tf .hm__r--cold { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+:where(.hb) .kab--agent .tf .hm__h { align-self: end; padding-bottom: 4px; }
+:where(.hb) .kab--agent .tf .hm__t { padding: 4px 4px 4px 0; }
+:where(.hb) .kab--agent .tf .hm__t > b { font: 600 16px/22px var(--font-display); }
+:where(.hb) .kab--agent .tf .hm__t .note { font-size: 12px; line-height: 16px; }
+:where(.hb) .kab--agent .tf .hm__c { align-content: center; gap: 0; min-height: 52px; padding: 8px 12px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--hb-tint) calc(25% + var(--lvl, 0) * 75%), var(--hb-paper)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hb-tint) 70%, var(--hb-line)); }
+:where(.hb) .kab--agent .tf .hm__c b, :where(.hb) .kab--agent .tf .hm--pct .hm__c b { font: 600 20px/26px var(--font-display); color: var(--hb-ink); }
+
+/* 8. Полоса «от - до»: поля 10/16, значение 24/30, дорожка 8, подписи ступеней в строку */
+:where(.hb) .kab--agent .tf .rng { gap: 8px; padding: 8px 16px; border: 0; border-radius: var(--hb-r-m); box-shadow: inset 0 0 0 1px var(--hb-line); }
+:where(.hb) .kab--agent .tf .rng__v b { font: 600 24px/30px var(--font-display); letter-spacing: -.01em; }
+:where(.hb) .kab--agent .tf .rng__bar { height: 8px; }
+:where(.hb) .kab--agent .tf .rng__s { display: flex; flex-wrap: wrap; gap: 4px 40px; }
+:where(.hb) .kab--agent .tf .rng__s > span { display: grid; font: 600 14px/18px var(--font-display); color: var(--hb-ink); white-space: nowrap; }
+:where(.hb) .kab--agent .tf .rng__s > span:last-child { margin-left: auto; text-align: right; }
+:where(.hb) .kab--agent .tf .rng__s small { font: 400 12px/16px var(--font-ui); color: var(--hb-ink-2); }
+
+/* 9. Условия проекта: плитка 10/16 с рамкой 1 и радиусом 12, заголовок и текст 16/22, пояснение 12/16 */
+:where(.hb) .kab--agent .tf .cond__i { display: flex; align-items: flex-start; padding: 8px 16px; border: 0; border-radius: var(--hb-r-m); box-shadow: inset 0 0 0 1px var(--hb-line); }
+:where(.hb) .kab--agent .tf .cond__i.is-empty { box-shadow: none; }
+:where(.hb) .kab--agent .tf .cond__i > :last-child { display: grid; gap: 4px; min-width: 0; }
+:where(.hb) .kab--agent .tf .cond__i :is(b, strong) { font: 600 16px/22px var(--font-display); }
+:where(.hb) .kab--agent .tf .cond__i p:not(.note) { margin: 0; font-size: 16px; line-height: 22px; color: var(--hb-ink); }
+:where(.hb) .kab--agent .tf .cond__i .note { margin: 0; font-size: 12px; line-height: 16px; }
+
+/* 10. Пример в деньгах: зелёная панель 12/16 радиус 12, три плитки 8/12 радиус 8, цифры 18/24 */
+:where(.hb) .kab--agent .tf .ex { gap: 8px; padding: 12px 16px; border: 0; border-radius: var(--hb-r-m); }
+:where(.hb) .kab--agent .tf .ex__h { font: 600 16px/22px var(--font-display); }
+:where(.hb) .kab--agent .tf .ex__g > div { padding: 8px 12px; border-radius: 8px; }
+:where(.hb) .kab--agent .tf .ex__g .note, :where(.hb) .kab--agent .tf .ex > .note { font-size: 12px; line-height: 16px; }
+:where(.hb) .kab--agent .tf .ex__g b { font: 600 18px/24px var(--font-display); font-variant-numeric: tabular-nums; }
+
+/* 11. Три ступени горячести: карточки 12/16 зазором 8, цветная полоса сверху 3 */
+:where(.hb) .kab--agent .tf .hs { gap: 8px; }
+:where(.hb) .kab--agent .tf .hs__i { gap: 8px; padding: 12px 16px; border-radius: var(--hb-r-m); border-top-width: 3px; }
+:where(.hb) .kab--agent .tf .hs__n { display: none; }
+:where(.hb) .kab--agent .tf .hs__i > p { font-size: 14px; line-height: 20px; color: var(--hb-ink); }
+
+/* 12. Карточки типов и «как сделать горячим»: поля 12/16, зазор 6, сетка зазором 8; пункты 14/20 */
+:where(.hb) .kab--agent .tf .hb-grid { gap: 8px; }
+:where(.hb) .kab--agent .tf .panel--s { gap: 8px; padding: 12px 16px; border-radius: var(--hb-r-m); }
+:where(.hb) .kab--agent .tf .panel__n--step { font: 600 12px/16px var(--font-display); letter-spacing: normal; }
+:where(.hb) .kab--agent .tf .list--roof { gap: 8px; font-size: 14px; line-height: 20px; color: var(--hb-ink); }
+
+/* 13. «Подберите долю»: панель 12 с зазором 12, результат 12/16 радиус 12 с цифрой 40/44 */
+:where(.hb) .kab--agent .tf .pk { gap: 12px; padding: 12px; border-radius: var(--hb-r-m); }
+:where(.hb) .kab--agent .tf .pk__r { gap: 4px; padding: 12px 16px; border-radius: var(--hb-r-m); }
+:where(.hb) .kab--agent .tf .pk__r b { font: 600 40px/44px var(--font-display); letter-spacing: -.02em; }
+:where(.hb) .kab--agent .tf .pk__r .note { font-size: 12px; line-height: 16px; }
+
+/* 14. Шаги «когда доля фиксируется»: кружок 32, строка 8/0, заголовок 16/22, текст 14/20 */
+:where(.hb) .kab--agent .tf .steps--list .step { padding-block: 8px; }
+:where(.hb) .kab--agent .tf .steps--list .step b, :where(.hb) .kab--agent .tf .steps--list .step h3 { font: 600 16px/22px var(--font-display); }
+:where(.hb) .kab--agent .tf .steps--list .step p { font-size: 14px; line-height: 20px; color: var(--hb-ink-2); }
+
+/* 15. Частые вопросы: строка 44, заголовок 16/22, ответ 14/20 */
+:where(.hb) .kab--agent .tf .faq--card { gap: 8px; }
+:where(.hb) .kab--agent .tf .faq--card details { border-radius: var(--hb-r-m); }
+:where(.hb) .kab--agent .tf .faq--card summary { min-height: 44px; padding: 8px 16px; font: 600 16px/22px var(--font-display); }
+:where(.hb) .kab--agent .tf .faq--card details > :not(summary) { padding: 0 16px 12px; font-size: 14px; line-height: 20px; }
+
+/* 16. Метка горячести в карточке не растягивается на всю ширину */
+:where(.hb) .kab--agent .tf :is(.panel, .hs__i) > .badge--heat { justify-self: start; }
+
+/* ===== Академия (k-biblioteka): якорь .ob-body ===== */
+
+/* 17. Ритм страницы, подписи 14/20, итоговая строка */
+:where(.hb) .kab--agent .ob-body { gap: 12px; }
+:where(.hb) .kab--agent .ob-body :where(.note, .ob-info) { font-size: 14px; line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .kab--agent .ob-body .ob-start { gap: 8px; }
+:where(.hb) .kab--agent .ob-body .ob-grid { gap: 12px; }
+
+/* 18. Прогресс курса: строка 14/20, число 16/22, полоса 6 */
+:where(.hb) .kab--agent .ob-body .ob-prog { gap: 8px; }
+:where(.hb) .kab--agent .ob-body .ob-prog__t { gap: 8px; font-size: 14px; line-height: 20px; }
+:where(.hb) .kab--agent .ob-body .ob-prog__t b { font: 600 16px/22px var(--font-display); }
+:where(.hb) .kab--agent .ob-body .ob-prog .progress { height: 6px; }
+
+/* 19. Шаги курса: плитка радиус 12, кружок 32 слева на три строки, отступы 12/14 */
+:where(.hb) .kab--agent .ob-body .ob-st { grid-template-columns: 32px minmax(0, 1fr); align-items: start; column-gap: 12px; row-gap: 4px; padding: 12px 12px; border-radius: var(--hb-r-m); }
+:where(.hb) .kab--agent .ob-body .ob-st.is-next { padding: 12px 12px; }
+:where(.hb) .kab--agent .ob-body .ob-st > .ob-st__n { grid-row: 1 / 4; font: 600 14px/20px var(--font-display); }
+:where(.hb) .kab--agent .ob-body .ob-st b { font: 600 16px/22px var(--font-display); }
+:where(.hb) .kab--agent .ob-body .ob-st > span:not(.badge, .ob-st__n) { font-size: 14px; line-height: 20px; }
+:where(.hb) .kab--agent .ob-body .ob-st > .badge { grid-column: 2; margin-top: 4px; }
+
+/* 20. Карточка материала: радиус 12, обложка 112, тело 12/16/14, заголовок 16/22 */
+:where(.hb) .kab--agent .ob-body .ob-card { border-radius: var(--hb-r-m); }
+@media (min-width: 600px) {
+  :where(.hb) .kab--agent .ob-body .ob-card__p { aspect-ratio: auto; height: 112px; }
+}
+:where(.hb) .kab--agent .ob-body .ob-card__b { gap: 4px; padding: 12px 16px 12px; }
+:where(.hb) .kab--agent .ob-body .ob-card__b b { font: 600 16px/22px var(--font-display); }
+:where(.hb) .kab--agent .ob-body .ob-card__b > span:not(.badge) { font-size: 14px; line-height: 20px; }
+:where(.hb) .kab--agent .ob-body .ob-card__b > .badge { margin-top: 8px; }
+
+/* ===== Передача по API (k-api): якорь .pgx-api и секция журнала ===== */
+
+/* 21. Пример запроса: моноширинный 13/20, подложка, отступы 14/16 */
+:where(.hb) .kab--agent .pgx-api .copy pre { padding: 12px 16px; font: 400 13px/20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; font-weight: 400; color: var(--hb-ink); }
+:where(.hb) .kab--agent .pgx-api .copy pre code { font: inherit; }
+
+/* 22. «Подробнее»: строка 48, заголовок 16/22 */
+:where(.hb) .kab--agent .pgx-api .disclose--row > summary { min-height: 48px; padding: 8px 16px; align-items: center; font: 600 16px/22px var(--font-display); }
+:where(.hb) .kab--agent .pgx-api .disclose--row > summary > .ic { margin-top: 0; }
+
+/* 23. Журнал: плитки счётчиков 12/16, значение 28/34, подпись 14/20 */
+:where(.hb) .kab--agent section[aria-labelledby="api-j-h"] .stat { gap: 0; padding: 12px 16px; }
+:where(.hb) .kab--agent section[aria-labelledby="api-j-h"] .stat__v { font: 600 28px/34px var(--font-display); letter-spacing: -.01em; }
+:where(.hb) .kab--agent section[aria-labelledby="api-j-h"] .stat__l { font-size: 14px; line-height: 20px; color: var(--hb-ink-2); }
+
+/* ===== Контент (k-kontent, только раскладка): корень .agc ===== */
+
+/* 24. Ритм: секции 24 друг от друга, внутри 10, подпись под заголовком ближе */
+:where(.hb) .kab--agent .agc section.stack { gap: 8px; }
+:where(.hb) .kab--agent .agc > section.stack--l { gap: 24px; padding-top: 12px; }
+:where(.hb) .kab--agent .agc section.stack > :where(.note) { margin-top: -4px; font-size: 14px; line-height: 20px; }
+
+/* 25. Готовые материалы: сетка 12, обложка 96 с кругом 52, тело 14/16/16, надпись 11/14, заголовок 16/22 */
+:where(.hb) .kab--agent .agc .mgrid { gap: 12px; }
+:where(.hb) .kab--agent .agc .mcard__pv { height: 96px; }
+:where(.hb) .kab--agent .agc .mcard__pv > span { width: 52px; height: 52px; box-shadow: none; }
+:where(.hb) .kab--agent .agc .mcard__b { gap: 4px; padding: 12px 16px 16px; }
+:where(.hb) .kab--agent .agc .mcard__t { font: 600 var(--hb-fs-min)/16px var(--font-ui); letter-spacing: 0; }
+:where(.hb) .kab--agent .agc .mcard h3 { font: 600 16px/22px var(--font-display); }
+/* Название в две строки с обрезкой, минимум две строки высоты: плитки ряда одной высоты, кнопки прижаты к низу (.mcard__a margin-top: auto). */
+:where(.hb) .kab--agent .agc .mcard h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 44px; }
+:where(.hb) .kab--agent .agc .mcard__d { font-size: 14px; line-height: 20px; }
+:where(.hb) .kab--agent .agc .mcard__a { padding-top: 12px; }
+
+/* 25а. Экран готовой карусели: крупный кадр липнет слева рядом с полями длинной формы, результат правки виден при прокрутке.
+   Компьютер: колонка кадра 40% карточки, 320-440 px (сторис 9:16 ещё и по высоте экрана), форма уже. Телефон: колонки друг под другом,
+   кадр уменьшен до трети экрана и закреплён сверху над полями (поля прокручиваются под ним, правка видна сразу). */
+:where(.hb) .kab--agent .agc .agc__pv { position: sticky; z-index: 2; top: 0; display: flex; justify-content: center; padding: 8px 0 8px; background: var(--hb-paper); }
+:where(.hb) .kab--agent .agc .agc__split { --agc-pv-h: 26dvh; }
+:where(.hb) .kab--agent .agc .agc__pv > .slide--zoom { width: auto; height: var(--agc-pv-h); max-width: 100%; }
+/* Телефон: в сетке из одной колонки у липкого кадра нет хода (липнет внутри своей строки), поэтому колонки идут столбцом flex;
+   кадр липнет под шапкой кабинета (.kab__top, 56 px), а не уезжает под неё. */
+@media (max-width: 899px) {
+  :where(.hb) .kab--agent .agc .agc__split { display: flex; flex-direction: column; gap: 16px; }
+}
+@container kab (max-width: 899px) {
+  :where(.hb) .kab--agent .agc .agc__pv { top: calc(56px + var(--hb-safe-top, env(safe-area-inset-top, 0px)) + 8px); z-index: var(--hb-z-raise); }
+  /* Кадр (26% окна, не больше) липнет над полями и закрывает прокручиваемое под собой; поле, на которое встал фокус, браузер выводит в видимую часть
+     ниже кадра: запас сверху = высота кадра + его отступы, иначе «Метка» и соседние поля оказываются под кадром. */
+  :where(.hb) .kab--agent .agc .agc__split .agc__f { scroll-margin-top: calc(var(--agc-pv-h) + 24px); }
+}
+@media (min-width: 900px) {
+  /* Кадр 4:5 целиком в окне при прилипании (отступ 16 сверху и снизу): колонка не шире (100dvh - 32px) * 4/5, иначе на низком окне низ кадра срезало. */
+  :where(.hb) .kab--agent .agc .agc__split { --hb-split-cols: minmax(0, min(clamp(320px, 40%, 440px), calc((100dvh - 32px) * 4 / 5))) minmax(0, 1fr); }
+  :where(.hb) .kab--agent .agc .agc__split--story { --hb-split-cols: minmax(0, min(40%, calc((100dvh - 48px) * 9 / 16))) minmax(0, 1fr); }
+  :where(.hb) .kab--agent .agc .agc__pv { top: 16px; display: block; padding: 0; background: none; }
+  :where(.hb) .kab--agent .agc .agc__pv > .slide--zoom { width: 100%; height: auto; }
+}
+/* Лента кадров: стрелки прокрутки по краям, появляются, когда есть куда листать */
+:where(.hb) .kab--agent .agc .agc__strip { position: relative; }
+:where(.hb) .kab--agent .agc .agc__strip-b { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); }
+:where(.hb) .kab--agent .agc .agc__strip-b--p { inset-inline-start: 4px; }
+:where(.hb) .kab--agent .agc .agc__strip-b--n { inset-inline-end: 4px; }
+
+/* 26. Плитки создания: сетка 12, отступы 18/20, значок 40, заголовок 18/24, текст 14/20 */
+:where(.hb) .kab--agent .agc .gcards { gap: 12px; }
+:where(.hb) .kab--agent .agc .gcard { gap: 8px; padding: 16px 20px; }
+:where(.hb) .kab--agent .agc .gcard__i { width: 40px; height: 40px; margin-bottom: 4px; }
+:where(.hb) .kab--agent .agc .gcard h3 { font: 600 18px/24px var(--font-display); }
+:where(.hb) .kab--agent .agc .gcard p { font-size: 14px; line-height: 20px; color: var(--hb-ink-2); }

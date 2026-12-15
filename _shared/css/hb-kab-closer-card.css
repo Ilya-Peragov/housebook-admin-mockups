@@ -1,0 +1,363 @@
+/* Карточка клиента локального партнёра одной страницей (макет klienty-kartochka): основная колонка и правая 380 px, сообщения и история во всю ширину.
+   До 1100 px всё в одну колонку в порядке разметки; порядок: основное, правое («Следующее», агент, комиссия), сообщения и история. */
+.hb .cc-page { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto 1fr auto; gap: 16px 24px; align-items: start; }
+/* Кнопка «Спутника» (fixed, 40 px, 20 px от края окна) не налезает на значения правой колонки («35%» в «Комиссии»): справа оставлено место под неё. */
+@media (min-width: 1100px) { .hb .cc-page { padding-inline-end: 44px; } }
+.hb .cc-col { display: grid; gap: 16px; min-width: 0; }
+/* Обёртка блока: блок без содержимого (нет подборок, комиссия «Покупки закрыта») пустой дыры не оставляет. */
+.hb .cc-blk:empty { display: none; }
+.hb .cc-main { grid-column: 1; grid-row: 1 / span 2; }
+.hb .cc-side { grid-column: 2; grid-row: 1 / span 2; }
+.hb .cc-wide { grid-column: 1 / -1; grid-row: 3; }
+/* Чат внутри панели блока «Сообщения»: те же стили сообщений (.agm), но без собственной рамки и фона (карточка в карточке запрещена). */
+.hb .cc-chat.agm { display: flex; flex-direction: column; height: 520px; min-height: 0; border: 0; border-radius: 0; background: transparent; }
+.hb .cc-chat.agm .dh { padding-inline: 0; }
+/* Лента занимает всю высоту окна, поле ввода прижато к низу: в колонке без этого лента брала высоту по содержимому, а под полем оставалась пустота. */
+.hb .cc-chat.agm .thread { flex: 1 1 0; }
+/* На карточке чат встроен, возвращаться к списку некуда: «Назад» общего ChatView скрыт. */
+.hb .cc-chat .dh > .btn--icon:first-child { display: none; }
+@media (max-width: 1099px) {
+  .hb .cc-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .hb .cc-main, .hb .cc-side, .hb .cc-wide { grid-column: 1; grid-row: auto; }
+  /* Порядок на телефоне: «Следующее» сразу после этапов, как до П149. Колонки растворяются, блоки идут подряд по `order`. */
+  .hb .cc-main, .hb .cc-side { display: contents; }
+  .hb .cc-blk { grid-column: 1; }
+  .hb .cc-blk--stages { order: 1; }
+  .hb .cc-blk--next { order: 2; }
+  .hb .cc-blk--clientNote { order: 2; }
+  .hb .cc-blk--projects { order: 3; }
+  .hb .cc-blk--collections { order: 4; }
+  .hb .cc-blk--agent { order: 5; }
+  .hb .cc-blk--commission { order: 6; }
+  .hb .cc-blk--also { order: 7; }
+  .hb .cc-wide { order: 8; }
+}
+.hb .cc-body { display: grid; gap: 8px; min-width: 0; }
+.hb .cc-body[hidden] { display: none; }
+.hb .cc-fold .ic { transition: transform var(--hb-dur-1); }
+.hb .cc-fold[aria-expanded="true"] .ic { transform: rotate(180deg); }
+/* Вкладка «С менеджером»: реплики чата с отделом столбиком, свои выделены. */
+.hb .cc-sup { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; max-height: 360px; overflow-y: auto; }
+.hb .cc-sup__m { display: grid; gap: 4px; padding: 8px 12px; border-radius: var(--hb-r-m, 8px); background: var(--hb-sunken); min-width: 0; overflow-wrap: anywhere; }
+.hb .cc-sup__m--own { background: var(--hb-accent-soft, var(--hb-sunken)); }
+.hb .cc-sup__m p { margin: 0; }
+/* Переписка карточки по макету klienty-kartochka (.kk-th, .kk-comp, .kk-tpl): лента с днями, свои пузыри справа, чужие слева; строка ввода в одну линию. */
+.hb .cc-th { display: flex; flex-direction: column-reverse; overflow-y: auto; max-height: 380px; min-height: 160px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-sunken); }
+.hb .cc-th__in { display: grid; gap: 8px; padding: 12px; margin-top: auto; }
+.hb .cc-th__d { justify-self: center; margin: 4px 0 0; padding: 4px 8px; border-radius: var(--hb-r-pill); background: var(--hb-paper); color: var(--hb-ink-2); font-size: var(--hb-fs-cap); }
+.hb .cc-th__b { display: grid; gap: 4px; justify-self: start; max-width: min(70%, 560px); min-width: 0; padding: 8px 12px 8px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-xl); border-end-start-radius: var(--hb-r-xs); background: var(--hb-paper); }
+.hb .cc-th__b--me { justify-self: end; border-color: transparent; background: color-mix(in oklab, var(--hb-accent) 12%, var(--hb-paper)); border-end-start-radius: var(--hb-r-xl); border-end-end-radius: var(--hb-r-xs); }
+.hb .cc-th__b--sys { border-color: var(--hb-accent); }
+.hb .cc-th__who { margin: 0; color: var(--hb-accent-text); font-size: var(--hb-fs-cap); font-weight: 600; }
+.hb .cc-th__t { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.hb .cc-th__m { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 8px; color: var(--hb-ink-2); font-size: var(--hb-fs-cap); }
+.hb .cc-th__b > .pill { justify-self: start; }
+.hb .cc-ln { margin: 0; color: var(--hb-ink-2); }
+/* Строка ввода карточки - та же `.mcomp`, что в «Сообщениях» (hb-kab-ag-messages.css), без своей рамки и подложки: она стоит под лентой в блоке карточки. */
+.hb .cc-host .mcomp { padding: 0; border-top: 0; background: none; }
+.hb .cc-tpl { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-paper); }
+.hb .cc-tpl__l { margin: 0; font-weight: 600; }
+@media (max-width: 899px) { .hb .cc-th__b { max-width: 90%; } }
+/* Окна карточки: главная кнопка подвала 40 на компьютере (C1), 48 только касание (`--hb-h-m` в `pointer: coarse`); общее правило кита даёт 48 всем окнам. */
+.hb .cc-page :is(dialog, .modal) .btn--acc:not(.btn--icon, .btn--s, .btn--xs),
+.hb .cc-page :is(dialog, .modal) .btn--danger:not(.btn--icon, .btn--s, .btn--xs) { min-height: var(--hb-h-m); }
+/* B7: капс в кабинете партнёра не применяется - подзаголовки, даты ленты и разделы «Как считается» обычным регистром. */
+.hb .cc-page :is(.eyebrow, .tline__d, .toc__t, .takeaway__t),
+.hb #card-why :is(.eyebrow, .tline__d, .toc__t, .takeaway__t) { text-transform: none; letter-spacing: 0; }
+/* D12 (проклик 29.11): подписи групп «Для депозита нужно» и «Для договора нужно» 13 (текст 12 допустим только бейджу и монограмме). */
+.hb .cc-page .eyebrow { font-size: var(--hb-fs-cap); }
+/* Окно «Как считается» на телефоне: лист снизу, прокрутка внутри (вся высота в экране). */
+@media (max-width: 540px) {
+  .hb #card-why[open] { display: flex; flex-direction: column; overflow: hidden; margin: auto 0 0; width: 100vw; max-width: 100vw; max-height: 92dvh; border-radius: var(--hb-r-xl) var(--hb-r-xl) 0 0; }
+  .hb #card-why[open] > .modal__in { min-height: 0; overflow-y: auto; }
+}
+
+/* C5: «Отказ» - опасное действие не главное: тихая кнопка с красным текстом, без заливки. */
+.hb .cc-danger-quiet { color: var(--hb-err); }
+.hb .cc-danger-line { color: var(--hb-err); } /* П232: «Отказ» видимой кнопкой кита с рамкой, текст и значок цветом отказа, без заливки */
+@media (hover: hover) { .hb .cc-danger-line:where(:hover:not(:disabled)) { color: var(--hb-err); } }
+@media (hover: hover) { .hb .cc-danger-quiet:where(:hover) {color: var(--hb-err);} }
+/* C1: главные кнопки окон карточки - 40 на компьютере (кит даёт окнам 48), на телефоне остаются по кит-размеру. */
+@media (pointer: fine) {
+  .hb .modal[id^="card-"] .modal__foot .btn:not(.btn--s, .btn--xs, .btn--icon) { min-height: var(--hb-h-m); }
+}
+/* Шапка карточки (макет «вариант B»): одна карточка-рамка; слева имя, метка «этап | состояние», номер и телефон; справа кнопки связи и меню «...»; под линией факты колонками и слова запроса блоком с полосой. */
+.hb .cc-head { display: grid; gap: 16px; padding: 20px 24px; background: var(--hb-paper); border: 1px solid var(--hb-line); border-radius: var(--hb-r-xl); }
+.hb .cc-head__top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+.hb .cc-head__id { display: grid; gap: 8px; min-width: 0; flex: 1 1 280px; }
+.hb .cc-head__id h1 { margin: 0; font-size: var(--hb-fs-h2); line-height: var(--hb-lh-h2); overflow-wrap: anywhere; }
+.hb .cc-pair { display: inline-flex; align-items: stretch; justify-self: start; max-width: 100%; font: 600 var(--hb-fs-cap)/18px var(--font-ui); }
+.hb .cc-pair > span { padding: 4px 8px; min-width: 0; overflow-wrap: anywhere; }
+.hb .cc-pair__s { background: var(--hb-accent); color: var(--hb-on-accent); border-radius: var(--hb-r-xs) 0 0 var(--hb-r-xs); }
+.hb .cc-pair__c { background: var(--hb-tint); color: var(--hb-accent-text); border-radius: 0 var(--hb-r-xs) var(--hb-r-xs) 0; }
+.hb .cc-pair__s:last-child { border-radius: var(--hb-r-xs); }
+.hb .cc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; color: var(--hb-ink-3); font: 400 var(--hb-fs-small)/20px var(--font-ui); }
+.hb .cc-meta b { font-weight: 600; color: var(--hb-ink-2); }
+/* П204 (З-8): телефон отдельной строкой под именем, кегль lead (средний, не h2); клик копирует (З-4). На 390 длинный номер не режется: строка переносится целиком, а не слипается с соседями. */
+.hb .cc-phoneline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
+.hb .cc-phone { white-space: nowrap; font: 600 var(--hb-fs-lead)/var(--hb-lh-lead) var(--font-ui); color: var(--hb-ink); }
+.hb .cc-phone .ic { width: 14px; height: 14px; vertical-align: -2px; margin-inline-end: 4px; }
+.hb .cc-phone--hidden { font-weight: 400; font-size: var(--hb-fs-small); line-height: var(--hb-lh-small); color: var(--hb-ink-3); }
+.hb .cc-phone--copy { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: start; }
+.hb .cc-phone--copy .ic { flex: none; margin: 0; width: 16px; height: 16px; color: var(--hb-ink-3); }
+.hb .cc-phone--copy:hover .ic, .hb .cc-phone--copy:focus-visible .ic { color: var(--hb-accent-text); }
+/* HBR-471 B6: телефон в шапке карточки, зона нажатия 25 px -> 41 (невидимое поле по 8 px), вид не меняется. */
+@media (max-width: 767px) {
+  .hb .cc-phone--copy { position: relative; }
+  .hb .cc-phone--copy::after { content: ""; position: absolute; inset: -8px 0; }
+}
+.hb .cc-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* П188: скелеты шапки, пока клиент не пришёл (П182): классами, без инлайн-стилей. Размеры по строкам шапки: имя h2, номер телефона, кнопки связи, факты. */
+.hb .cc-skel--name { width: min(240px, 70%); height: var(--hb-lh-h2); }
+.hb .cc-skel--phone { display: inline-block; width: 9em; height: var(--hb-lh-lead); vertical-align: middle; }
+.hb .cc-skel--acts { width: 12em; max-width: 100%; height: var(--hb-h-s); border-radius: var(--hb-r-m); }
+.hb .cc-skel--dt { width: 40%; height: var(--hb-lh-cap); }
+.hb .cc-skel--dd { width: 70%; height: var(--hb-lh-row); }
+.hb .cc-back { justify-self: start; }
+@media (max-width: 767px) {
+  .hb .cc-head { padding: 16px; }
+  .hb .cc-acts { flex: 1 1 100%; }
+  .hb .cc-acts > .btn:not(.btn--icon) { flex: 1 1 0; }
+  .hb .cc-acts .btn { min-height: var(--hb-h-touch); }
+  .hb .cc-acts .btn.btn--icon { min-width: var(--hb-h-touch); }
+}
+/* Проект в списке: строка `.drow` кита (рамка, радиус, фон), внутри столбиком название со статусом, показ и бронь. */
+/* П135: дорожка грида не шире строки (minmax(0, 1fr)): иначе кнопки в `1fr 1fr` по своему min-content растягивали плашку проекта на 390 шире экрана, и родитель с overflow: hidden обрезал её справа. */
+.hb .cc-proj { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 8px; }
+.hb .cc-proj__t { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.hb .cc-proj__t > b { flex: 1 1 auto; min-width: 0; }
+/* Меню статусов в строке проекта и показа - по ширине содержимого, не на всю ширину (D-проход 28.11.2026). */
+.hb .cc-proj .cs { width: auto; flex: 0 0 auto; }
+/* Этап «Показ» (П113): крупная плашка проекта с обложкой сверху и показы отдельными блоками со своими кнопками; перенос выбирается тут же. */
+.hb .cc-proj--plate { padding-top: 0; overflow: hidden; }
+/* П121: обложка развёрнутой плашки низкая (120 на компьютере, 96 на телефоне): главный блок не растёт на экраны. */
+.hb .cc-proj__ph { position: relative; display: grid; place-items: center; height: 120px; margin: 0 -16px; background: var(--hb-sunken); color: var(--hb-ink-3); overflow: hidden; }
+@media (max-width: 767px) { .hb .cc-proj__ph { height: 96px; } }
+.hb .cc-nophoto::after { display: none; } /* заглушка без фото: узор кита без переливания */
+/* Снимок в потоке грида тянул дорожку по своему росту (307 вместо 120): кадр кладётся поверх рамки и размера ей не задаёт. */
+.hb .cc-proj__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hb .cc-vw { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-paper); min-width: 0; }
+.hb .cc-vw--cancelled { opacity: 0.7; }
+.hb .cc-vw__h, .hb .cc-vw__a { align-items: center; gap: 4px 8px; }
+/* П128 п.6: кнопки строки показа и пары «Назначить показ» / «Перейти к покупке» стоят одним рядом (второе прижато вправо), на телефоне по две в ряд. */
+.hb .cc-vw__a { gap: 4px 8px; }
+/* П139: кнопки показа без значка у «Перенести» и с узкими полями; от 1100 px (там был дефект 1440/1024) четыре кнопки стоят одним рядом, на 768-1099 «Отменить» может уйти на вторую строку; подписи целиком, без многоточия; на телефоне прежняя сетка по две. */
+@media (min-width: 768px) {
+  .hb .cc-vw__a .btn { padding-inline: 8px; }
+  .hb .cc-vw__a .btn:not(.btn--icon) .ic { display: none; } /* П192: триггер «Ещё» (btn--icon) без значка был пустым */
+}
+@media (min-width: 1100px) {
+  .hb .cc-vw__a { flex-wrap: nowrap; }
+  .hb .cc-vw__a .btn { white-space: nowrap; }
+}
+.hb .cc-proj__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hb .cc-proj__row > div:last-child { margin-inline-start: auto; }
+.hb .cc-vw__mv { padding-top: 8px; border-top: 1px solid var(--hb-line); }
+/* Синхронизация проекта и показа: тонкий значок 16 с подсказкой вместо оранжевой плашки. */
+.hb .cc-sync { display: inline-grid; place-items: center; flex: none; color: var(--hb-ink-3); }
+.hb .cc-sync .ic { width: 16px; height: 16px; }
+.hb .cc-sync--bad { color: var(--hb-err); }
+/* C1: переключатели внутри карточки (вкладки сообщений и истории) - пункт 32 на компьютере, 40 на телефоне; значок «i» - значок 16 с зоной касания 32 / 40. */
+.hb .cc-page .seg > button { min-height: 32px; }
+.hb .cc-page .infotip { min-width: 32px; min-height: 32px; }
+@media (max-width: 767px) {
+  .hb .cc-vw .btn { min-height: 40px; }
+  .hb .cc-vw .cc-vw__a, .hb .cc-proj .cc-proj__row, .hb .cc-proj .cc-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  /* П188: кнопки ряда плашки - прямые дети ячеек ряда (`> div > .btn`); окно «Переход к покупке» стоит в DOM внутри ряда, и общий `.btn` растягивал его крестик на всю ширину. */
+  .hb .cc-vw__a .btn, .hb .cc-btns .btn, .hb .cc-proj__row > div > .btn { width: 100%; min-width: 0; min-height: 40px; }
+  .hb .cc-proj__row > div:last-child { margin-inline-start: 0; }
+  .hb .cc-proj__row > * { min-width: 0; }
+  /* П180: «Назначить показ» и «Оформить бронь» на телефоне не рвут подпись на две строки: ряд идёт столбцом, кнопка на всю ширину. */
+  .hb .cc-proj .cc-proj__row { grid-template-columns: minmax(0, 1fr); }
+  .hb .cc-vw__a .btn, .hb .cc-btns .btn { white-space: normal; line-height: 1.2; }
+  .hb .cc-proj__row > div > .btn { white-space: nowrap; line-height: 1.2; }
+  /* П177: у плашки показа одна главная кнопка и «...»: кнопка берёт остаток ряда и держит подпись («Проведён») в одну строку, значок «...» по своей ширине. */
+  .hb .cc-vw .cc-vw__a:has(> .btn:not(.btn--icon)) { grid-template-columns: minmax(0, 1fr) auto; }
+  .hb .cc-vw__a .btn { white-space: nowrap; }
+  .hb .cc-page .seg > button { min-height: 40px; }
+  .hb .cc-page .infotip { min-width: 40px; min-height: 40px; }
+}
+/* D2: поле поиска в выпадающих списках карточки (например «Добавить проект») - 40, как поле. */
+.hb .cc-page .cs__q input, .hb .cc-page .cs__q .input, .hb .cc-page input.cs__q, .hb .modal[id^="card-"] .cs__q input, .hb .modal[id^="card-"] .cs__q .input { min-height: var(--hb-h-m); height: var(--hb-h-m); }
+/* Блок «Что дальше» под текущим этапом (макет П84 V1): светлая подложка без рамки; шапка - подпись мелким капсом и действие крупно слева, плашка срока справа; ряд вторичных кнопок; подвал под тонкой линией: тихие «Отложить»/«Отказ» слева и «Далее» по ширине содержимого справа в той же строке (подписи «Дальше: этап» нет, П140). */
+.hb .cc-way { display: grid; justify-items: start; gap: 12px; min-width: 0; padding: 16px 20px; border-radius: var(--hb-r-l, 16px); background: var(--hb-sunken); }
+.hb .cc-way__h { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; width: 100%; min-width: 0; }
+.hb .cc-way > .stack, .hb .cc-way > section, .hb .cc-way > .panel, .hb .cc-way > #blk-pause, .hb .cc-way > #blk-commission { justify-self: stretch; width: 100%; min-width: 0; } /* П116: содержимое этапа (группы, превью, плашки, пауза) на всю ширину блока, а не по ширине контента */
+.hb .cc-way__hd { display: grid; gap: 4px; min-width: 0; }
+.hb .cc-way__l, .hb .cc-way__t, .hb .cc-way__ln { margin: 0; font: 600 var(--hb-fs-text)/25px var(--font-ui); overflow-wrap: anywhere; }
+.hb .cc-way__l { color: var(--hb-ink-3); font-size: var(--hb-fs-cap); line-height: 18px; text-transform: uppercase; letter-spacing: .04em; }
+.hb .cc-way__t { color: var(--hb-ink); font-size: 18px; line-height: 26px; }
+.hb .cc-way__ln { font-weight: 400; color: var(--hb-ink-2); }
+.hb .cc-way__st { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; max-width: 100%; }
+.hb .cc-way__st .cc-way__ln { font-size: var(--hb-fs-cap); color: var(--hb-ink-3); }
+.hb .cc-way__st .cs { flex: none; width: auto; min-width: 150px; max-width: 100%; }
+.hb .cc-way__f { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; width: 100%; padding-top: 12px; border-top: 1px solid var(--hb-line); }
+.hb .cc-way__f > .btn { flex: none; }
+.hb .cc-way__quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } /* П140: «Отложить покупку» и «Отказ» рядом, слева, в одной строке с «Далее» (П203: «Далее» справа); не помещаются - «Далее» уходит строкой ниже, прижатой вправо */
+.hb .cc-way__f > .cc-way__next { margin-inline-start: auto; } /* П203: «Далее» (или «Взять») справа в ряду, «Отказ» слева */
+/* Кнопка «Заметка»: точка-отметка «заметка есть» (кит `.badge--dot`) стоит в потоке после слова, а не цифрой «1» поверх текста (П121, пункт 39). */
+.hb .btn.cc-notebtn > .badge--dot { margin-inline-start: 4px; }
+/* Заметки этапа и «Заметка о клиенте» (З-14, З-15): записи плашками того же вида, что комментарий клиента (фон sunken, полоса accent слева), слова целиком и переносятся, мелкой строкой кто и когда. */
+.hb .cc-notes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; width: 100%; }
+.hb .cc-notes__i { display: grid; gap: 4px; min-width: 0; padding: 12px 16px; border-radius: var(--hb-r-m); background: var(--hb-sunken); border-inline-start: 3px solid var(--hb-accent); }
+.hb .cc-way .cc-notes__i { background: var(--hb-paper); }
+.hb .cc-notes__t { margin: 0; font: 400 var(--hb-fs-text)/24px var(--font-ui); color: var(--hb-ink-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+.hb .cc-cnote__t { min-height: 72px; resize: none; overflow: hidden; } /* П231: поле заметки растёт по тексту (высоту ставит компонент), без ручки и прокрутки */
+.hb .cc-cnote__f { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.hb .cc-cnote__s { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.hb .cc-way__side { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; } /* П249: без `margin-inline-start: auto`: рядом с заголовком кнопка у правого края (space-between у `.cc-way__h`), перенеслась строкой ниже - слева */
+.hb .cc-way__side > .cc-notebtn:first-child { margin-inline-start: -16px; } /* П249: тихая кнопка без плашки: значок встаёт в левый край текста блока (отступ 16 + рамка 1) */
+.hb .cc-notes__m { margin: 0; font: 400 var(--hb-fs-cap)/18px var(--font-ui); color: var(--hb-ink-3); }
+.hb .cc-way__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } /* ряд кнопок текущего этапа под строкой состояния */
+/* Вторичный текст не мельче 13 (повтор A2): подпись дня ленты. */
+.hb .cc-page .tline__d, .hb #card-why .tline__d { font-size: var(--hb-fs-cap); }
+/* Финальный робот 29.11, Д4: на телефоне (эмуляция 390 без pointer: coarse тоже) кнопки карточки клиента 40, не 32: «Далее», «Отказ», «Записать», «Назначить», «Готово»; значок «Свернуть» 40x40. На компьютере прежние 32. */
+@media (max-width: 767px) {
+  .hb .cc-page .btn:not(.btn--icon) { min-height: var(--hb-h-touch); height: auto; }
+  .hb .cc-page .btn.btn--icon { min-width: var(--hb-h-touch); min-height: var(--hb-h-touch); }
+}
+/* Данные клиента в шапке: до трёх колонок в ряду под тонкой линией (подпись мелко серым, значение обычным весом), на телефоне столбиком с линиями; слова запроса блоком с полосой accent слева, не больше двух строк. */
+.hb .cc-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--hb-line); padding-top: 4px; }
+.hb .cc-facts > div { display: grid; gap: 4px; min-width: 0; padding: 12px 16px 4px 0; }
+.hb .cc-facts > div + div { padding-inline-start: 20px; border-inline-start: 1px solid var(--hb-line); }
+/* Разделитель только между колонками одного ряда: первая колонка каждого ряда (1, 4, ...) без линии и без отступа. */
+.hb .cc-facts > div:not(.cc-quote):nth-child(3n+1) { padding-inline-start: 0; border-inline-start: 0; }
+.hb .cc-facts dt { margin: 0; font: 400 var(--hb-fs-cap)/18px var(--font-ui); color: var(--hb-ink-3); }
+.hb .cc-facts dd { margin: 0; font: 500 var(--hb-fs-text)/24px var(--font-ui); color: var(--hb-ink); overflow-wrap: anywhere; }
+.hb .cc-facts > div.cc-quote { grid-column: 1 / -1; margin-top: 8px; padding: 12px 16px; border-radius: var(--hb-r-m); background: var(--hb-sunken); border-inline-start: 3px solid var(--hb-accent); }
+.hb .cc-quote dd { font-weight: 400; color: var(--hb-ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+.hb .cc-quote--open dd { display: block; overflow: visible; } /* «Ещё»: слова целиком */
+.hb .cc-quote__btn { justify-self: start; margin-top: 4px; margin-inline-start: -16px; } /* боковой отступ кнопки (16 + рамка 1) уходит влево: надпись вровень с текстом, область нажатия прежняя */
+.hb .cc-quote--full dd { display: block; overflow: visible; white-space: pre-line; } /* HBR-464: «От команды» показывается целиком, это указание исполнителю, а не пересказ */
+@media (max-width: 767px) {
+  .hb .cc-facts { grid-template-columns: minmax(0, 1fr); }
+  .hb .cc-facts > div { padding: 8px 0; }
+  .hb .cc-facts > div + div { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid var(--hb-line); }
+  .hb .cc-facts > div.cc-quote { padding: 12px 16px; border-top: 0; }
+}
+/* Подбор (П110, ЭТ-ПОДБ-04/06): превью проектов - картинка, название, «Показ» и «Отказ»; лайкнутый выделен рамкой accent и первым. */
+.hb .cc-prevs { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; } /* П116: маленькие значки внутри главного блока этапа */
+.hb .cc-prev { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-paper); }
+.hb .cc-prev--liked { border-color: var(--hb-accent); background: var(--hb-tint); }
+.hb .cc-prev--out { background: var(--hb-sunken); color: var(--hb-ink-3); } /* З-27: отказанный серый, но «Вернуть» и текст читаются (без прозрачности) */
+.hb .cc-prev--out .cc-prev__ph img { filter: grayscale(1); }
+.hb .cc-prev--out .cc-prev__b > strong { color: var(--hb-ink-3); }
+.hb .cc-prev--out .cc-prev__a .hbmenu > .btn { color: var(--hb-ink); }
+.hb .cc-prev__ph { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--hb-sunken); color: var(--hb-ink-3); overflow: hidden; }
+.hb .cc-prev__ph img { width: 100%; height: 100%; object-fit: cover; }
+.hb .cc-prev__b { display: flex; flex-direction: column; gap: 4px; padding: 8px 8px 0; min-width: 0; }
+.hb .cc-prev__b:last-child { padding-bottom: 8px; }
+.hb .cc-prev__b > strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; min-height: 36px; overflow-wrap: anywhere; font: 500 var(--hb-fs-cap)/18px var(--font-ui); color: var(--hb-ink); } /* П121: превью одной высоты (min-height на две строки); П221: название до трёх строк */
+.hb .cc-prev__a { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: auto; padding: 8px; }
+/* П232: карточка проекта ряда «Подбор» и «Показ» (по образцу блока проекта на странице подборки, компактнее): фото 16:10 с бейджем стадии, название до двух строк, место, цена «от», факты 2 в ряд,
+   кнопки «Показ», «Бронь», «Отказ» одной ширины. Все карточки сетки одной ширины и высоты (`grid-auto-rows: 1fr`, действия прижаты вниз); 3 в ряд на 1440, 2 на 1024, одна на 390. */
+.hb .cc-prevs--cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
+.hb .cc-prev--card { height: 100%; }
+.hb .cc-prev__pic { position: relative; }
+.hb .cc-prev__tag { position: absolute; top: 8px; left: 8px; max-width: calc(100% - 56px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb .cc-prev__like { position: absolute; top: 8px; right: 8px; }
+.hb .cc-prev--card .cc-prev__b { flex: 1 1 auto; gap: 4px; padding: 12px 12px 0; }
+.hb .cc-prev--card .cc-prev__b > strong { -webkit-line-clamp: 2; min-height: 40px; font: 600 var(--hb-fs-ui)/20px var(--font-ui); }
+.hb .cc-prev--card .cc-prev__b .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; align-self: flex-start; }
+.hb .cc-prev__w, .hb .cc-prev__p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb .cc-prev__w { font: 400 var(--hb-fs-cap)/18px var(--font-ui); color: var(--hb-ink-2); }
+.hb .cc-prev__p { font: 600 var(--hb-fs-ui)/20px var(--font-ui); color: var(--hb-ink); }
+.hb .cc-prev__f { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 4px 0 0; padding: 8px 0 0; border-top: 1px solid var(--hb-line); }
+.hb .cc-prev__f > div { min-width: 0; }
+.hb .cc-prev__f dt { font: 400 var(--hb-fs-small)/16px var(--font-ui); color: var(--hb-ink-3); }
+.hb .cc-prev__f dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--hb-fs-cap)/18px var(--font-ui); color: var(--hb-ink); }
+.hb .cc-prev--card .cc-prev__a { gap: 8px; padding: 12px; }
+.hb .cc-prev--card .cc-prev__a > :is(.btn, .hbmenu) { flex: 1 1 72px; min-width: min-content; }
+.hb .cc-prev--card .cc-prev__a > .btn { padding-inline: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; } /* de/it/fr: однословная длинная подпись («Reservierung») не режется: кнопка не уже своего слова, лишняя уходит рядом строкой ниже */
+.hb .cc-prev--card .cc-prev__a > .hbmenu > .btn { width: 100%; }
+.hb .cc-prev__why { flex: 1 0 100%; } /* причина заблокированного «Отказ» текстом под кнопкой */
+/* П140: картинка проекта - ссылка на страницу проекта в новой вкладке. */
+.hb a.cc-thumb--link { cursor: pointer; color: inherit; text-decoration: none; }
+.hb a.cc-thumb--link:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: -2px; }
+/* Плашка подборки (ЭТ-ПОДБ-05): вся плашка ссылка на подборку; цифры отзывов в одну строку с переносом. */
+.hb .cc-plate { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-paper); color: var(--hb-ink); text-decoration: none; } /* П232: плашка подборки белая (фон блока этапа серый, плашка на нём сливалась); так же заметки этапа внутри блока (ниже) */
+.hb .cc-plate:hover { border-color: var(--hb-accent); }
+.hb .cc-plate__s { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 400 var(--hb-fs-cap)/18px var(--font-ui); color: var(--hb-ink-2); }
+.hb .cc-plate__s b { font-weight: 600; color: var(--hb-ink); }
+@media (max-width: 767px) {
+  .hb .cc-prevs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hb .cc-prev__a > .btn { flex: 1 0 100%; }
+  .hb .cc-prevs--cards { grid-template-columns: minmax(0, 1fr); }
+  .hb .cc-prev--card .cc-prev__a > .btn { flex: 1 1 72px; min-height: 40px; }
+  .hb .cc-plate { min-height: var(--hb-h-touch); }
+}
+
+/* П121: свёрнутая строка проекта (миниатюра 56, название, этап, состояние); в группе вся строка кнопка, в списке «Проекты» отдельная «Открыть»; отказанный - серая строка. */
+.hb .cc-line { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; padding: 8px 12px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-paper); color: inherit; font: inherit; text-align: start; list-style: none; }
+.hb .cc-line--out { background: var(--hb-sunken); color: var(--hb-ink-3); }
+/* П129: меню «...» в серой строке не наследует серый цвет строки: кнопка и пункты - обычным цветом кита. */
+.hb .cc-line--out .hbmenu { color: var(--hb-ink); }
+.hb .cc-line--out .hbmenu > .btn { color: var(--hb-ink); }
+.hb .cc-line__ph { position: relative; flex: none; width: 56px; height: 42px; border-radius: var(--hb-r-xs); background: var(--hb-sunken); overflow: hidden; }
+.hb .cc-line__ph img { width: 100%; height: 100%; object-fit: cover; }
+.hb .cc-line__b { display: flex; flex: 1 1 auto; flex-direction: column; gap: 4px; min-width: 0; }
+.hb .cc-line__b > strong { font: 500 var(--hb-fs-text)/20px var(--font-ui); }
+.hb .cc-line__m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+/* Плашка состояния не рвётся по буквам: узкая строка переносит плашку целиком, а не режет слово. */
+.hb .cc-line__m .badge { flex: none; white-space: nowrap; }
+/* П132: действия строки («История», «Открыть», «...») справа одним рядом; события истории раскрываются внутри строки, под названием и чипами, за тонкой линией. */
+.hb .cc-line { flex-wrap: wrap; }
+.hb .cc-line__b { flex: 1 1 140px; }
+.hb .cc-line__act { display: flex; flex: none; align-items: center; gap: 8px; margin-inline-start: auto; }
+.hb .cc-line__act .btn[aria-expanded="true"] .ic { transform: rotate(180deg); }
+/* П232: кнопки живой строки («Показ», «Бронь», «SPA», «Отказ») одной ширины; на телефоне отдельной строкой во всю ширину. */
+.hb .cc-line--acts:not(.cc-line--out) .cc-line__act { flex-wrap: wrap; }
+.hb .cc-line--acts:not(.cc-line--out) .cc-line__act > .btn:not(.btn--quiet):not(.btn--icon) { flex: 1 1 76px; min-width: min-content; padding-inline: 8px; } /* кнопки действий одной ширины, длинное слово (de/it/fr) не режется; кнопки истории и «Открыть» (quiet/icon) по размеру значка */
+@media (max-width: 767px) { .hb .cc-line--acts:not(.cc-line--out) .cc-line__act { flex: 1 1 100%; margin-inline-start: 0; } }
+.hb .cc-line__hist { display: flex; flex: 1 1 100%; flex-direction: column; gap: 4px; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--hb-line); list-style: none; font-size: var(--hb-fs-small); }
+.hb .cc-line__hist > li { display: flex; gap: 12px; min-width: 0; }
+.hb .cc-line__d { flex: none; min-width: 80px; color: var(--hb-ink-3); font-size: var(--hb-fs-cap); font-variant-numeric: tabular-nums; }
+/* П132: вопрос «Все проекты отклонены» - текст слева, кнопки рядом одним рядом; на узком экране кнопки целиком под текстом, не по одной на строку. */
+.hb .cc-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hb .cc-ask > .note { flex: 1 1 240px; margin: 0; }
+.hb .cc-ask > .chips { flex-wrap: nowrap; }
+/* Группа «Подбор»: подпись слева, кнопки группы справа. */
+.hb .cc-grp__h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.hb .cc-grp__h > .note { margin: 0; }
+/* Контакт: два ряда по смыслу («Связаться», «Результат»), комментарий агента между ними. */
+.hb .cc-ctr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.hb .cc-ctr__l { flex: 0 0 88px; margin: 0; }
+/* П231: ряды результата друг под другом; ширина по содержимому, на 390 ряд переносится кнопками. */
+.hb .cc-ctr__rows { display: flex; flex: 1 1 0; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.hb .cc-agentnote { margin: 0; padding: 8px 12px; border-inline-start: 3px solid var(--hb-accent); border-radius: var(--hb-r-s, 6px); background: var(--hb-paper); color: var(--hb-ink-2); font: 400 var(--hb-fs-small)/20px var(--font-ui); }
+/* Правая колонка («Следующее», агент, комиссия) стоит в потоке своей области сетки и не липнет (П190): прежний `position: sticky` (П149) на 1440 ехал при прокрутке поверх полноширинных «Сообщений» и «Истории». */
+/* Б2-23: заголовок блока и ряд кнопок с стрелкой сворачивания: ряд не ломается, на узком экране переносится целиком, стрелка остаётся рядом с кнопками. */
+.hb .cc-page section[aria-labelledby="card-next"] .sec__head--row > .chips { flex-wrap: nowrap; align-items: center; }
+/* Б2-22: лента этапов: название и подпись в одну строку; на телефоне «Вы здесь» не пишется (его несёт кружок), подпись паузы остаётся. */
+.hb .cc-wayline:not(.cc-wayline--paused) > .way > .way__i > .way__r > :is(.way__n, .way__d) { white-space: nowrap; }
+.hb .cc-wayline--paused > .way > .way__i > .way__r > .way__n { white-space: nowrap; }
+@media (max-width: 767px) {
+  .hb .cc-wayline:not(.cc-wayline--paused) > .way > .way__i.is-now > .way__r > .way__d { display: none; }
+}
+@media (max-width: 767px) {
+  /* Пункт 15: на телефоне без двух уровней рамок. Блок «Что дальше» выходит под линией этапов на всю ширину блока, плашка проекта и показ без своей рамки (разделяет линия), две кнопки в ряд. */
+  .hb .cc-page .way__b { margin-inline-start: -40px; }
+  .hb .cc-way { padding: 12px; }
+  .hb .cc-proj--plate { padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--hb-line); border-radius: 0; background: transparent; }
+  .hb .cc-proj__ph { margin: 0; }
+  .hb .cc-vw { padding: 8px 0; border: 0; border-top: 1px solid var(--hb-line); border-radius: 0; background: transparent; }
+  .hb .cc-way__f > .btn { flex: 1 1 auto; }
+  .hb .cc-ctr__l { flex-basis: 100%; }
+  /* Пункт 36: «...» в строку заголовка (у карточки без кнопок связи), плавающая кнопка не лежит на строке этапа. */
+  .hb .cc-head__top { position: relative; }
+  .hb .cc-acts:not(:has(> .btn:not(.btn--icon))) { position: absolute; top: 0; right: 0; flex: none; }
+  .hb .cc-head__top:has(> .cc-acts:not(:has(> .btn:not(.btn--icon)))) .cc-head__id { padding-inline-end: 48px; }
+  .hb .cc-page .way__r { padding-inline-end: 48px; }
+  /* П133: лесенка подэтапов брони и договора стоит внутри «Что дальше»: её строки и содержимое не сдвигаются так, как у внешней линии этапов. */
+  .hb .cc-page .way .way .way__b { margin-inline-start: 0; }
+  .hb .cc-page .way .way .way__r { padding-inline-end: 0; }
+}
+
+/* Подсветка значка проекта после «Открыть» в списке. */
+.hb .cc-prev--hit { outline: 2px solid var(--hb-accent); outline-offset: 2px; border-radius: var(--hb-r-m, 8px); }
+
+/* П133: строка «заголовок + мелкие подписи» (Покупка, Юнит, Файл есть) стоит на одной базовой линии, бейджи и кнопки в ней остаются по своей высоте. */
+:where(.hb) .cc-line { align-items: baseline; }
+/* П190: пустой диалог «С клиентом» - подсказка и «Написать клиенту» в одну строку стояли вразнобой по высоте (текст выше центра кнопки). Кнопка под текстом, по левому краю, отступ 12 px (--hb-sp-3), на всех ширинах. Поле первого сообщения (открытая форма, П188 до 900) этим правилом не затронуто: оно ловит только пару «note + кнопка». */
+.hb .cc-page .contact:has(> .note:first-child + .btn) { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: var(--hb-sp-3); }
+.hb .cc-page .contact:has(> .note:first-child + .btn) > .note { margin: 0; }

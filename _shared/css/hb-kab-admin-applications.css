@@ -1,0 +1,49 @@
+/* Раздел «Заявки» админки (BIT-145, Z2): строки экрана. Блоки кита (HbRoute, HbCursorFoot) живут в своих файлах. Только токены кита. */
+:where(.hb) .admapp__chld { display: grid; gap: var(--hb-sp-1); min-width: 0; align-self: stretch; width: 100%; }
+:where(.hb) .admapp__chld > span { display: block; font-size: var(--hb-fs-cap); line-height: var(--hb-lh-cap); overflow-wrap: anywhere; }
+:where(.hb) .admapp__stack { display: flex; flex-wrap: wrap; gap: var(--hb-sp-1); align-items: flex-start; }
+:where(.hb) .admapp__tabs { min-width: 0; }
+:where(.hb) .admapp__grp { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hb-sp-2); min-width: 0; }
+:where(.hb) .admapp__note { color: var(--hb-ink-3); }
+:where(.hb) .admapp__pick { display: grid; gap: var(--hb-sp-1); min-width: 0; max-width: 520px; }
+:where(.hb) .admapp__chk { display: flex; align-items: center; }
+:where(.hb) .admapp__ref { color: var(--hb-accent-text); text-decoration: none; }
+:where(.hb) .admapp__ref:hover { text-decoration: underline; }
+:where(.hb) .admapp__busy { opacity: 0.55; transition: opacity 0.15s; }
+/* Шторка разбора Неразобранных (BIT-145, Z6): слева «Кто пишет», справа «Куда направить»; на узком экране в одну колонку. */
+:where(.hb) .admapp__triage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--hb-sp-4); align-items: start; }
+/* fieldset формы разбора без рамки браузера */
+:where(.hb) .admapp__fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+@media (max-width: 767px) { :where(.hb) .admapp__triage { grid-template-columns: minmax(0, 1fr); } }
+/* Ряд подразделов и переключателя видов (Z3): подразделы слева и переносятся, переключатель справа; на телефоне он на всю строку */
+:where(.hb) .admapp__bar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--hb-sp-3); min-width: 0; }
+:where(.hb) .admapp__bar > .fpills { flex: 1 1 0; min-width: 0; }
+:where(.hb) .admapp__bar > .seg { flex: none; }
+@media (max-width: 639px) { :where(.hb) .admapp__bar > .seg { flex: 1 0 100%; display: flex; } :where(.hb) .admapp__bar > .seg > button { flex: 1 1 0; justify-content: center; min-width: 0; } }
+:where(.hb) .admapp__bar > .seg > button { display: inline-flex; align-items: center; gap: var(--hb-sp-1); white-space: nowrap; }
+/* Platform Opportunity ID в ячейке списка (Z5): длинный идентификатор обрезается многоточием, полный - во всплывающей подсказке */
+:where(.hb) .admapp__po { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Плитки статусов как фильтр (Z5, `HbStatFilters`): ряд из шести плиток; нажатая плитка с рамкой акцента; значок «откуда число» не нужен */
+:where(.hb) .admapp__tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--hb-sp-2); }
+@media (max-width: 1099px) { :where(.hb) .admapp__tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 599px) { :where(.hb) .admapp__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+:where(.hb) button.stat--filter > span:first-child { padding-inline-end: 0; }
+:where(.hb) button.stat--filter > b { font-variant-numeric: tabular-nums; } /* число плитки цифрами одной ширины: при смене «-» на число и пересчёте плитка не дёргается */
+:where(.hb) button.stat--filter[aria-pressed="true"] { border-color: var(--hb-accent); box-shadow: inset 0 0 0 1px var(--hb-accent); }
+/* Карточка «Подробнее» (Z5): слева факты, справа управление и общение; на узком экране в одну колонку */
+:where(.hb) .admapp__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--hb-sp-4); align-items: start; }
+@media (max-width: 899px) { :where(.hb) .admapp__card { grid-template-columns: minmax(0, 1fr); } }
+:where(.hb) .admapp__events { list-style: none; margin: 0; padding: 0; }
+:where(.hb) .admapp__events p { overflow-wrap: anywhere; margin: 0; }
+
+/* Вкладки «Общение» в шторке «Подробнее»: последняя («История», «Заметки») не режется посреди слова, ряд переносится, как у вкладок профиля агента. */
+:where(.hb) .admapp__talk .tabs__list { flex-wrap: wrap; overflow: visible; }
+/* Таблица заявок уже блока (768-1300): колонка кнопок («Написать», «Взять») закреплена у правого края и видна без горизонтальной прокрутки; слева от неё тень-подсказка, что таблица продолжается. На телефоне строки - карточки. */
+@media (min-width: 768px) {
+  /* Ячейка заходит на правый отступ строки (16): справа нет полосы, через которую просвечивает прокручиваемое. Шапка с той же тенью.
+     Дорожка колонки 96, а кнопка «Разобрать» 104 и вылезает из ячейки влево: подложка должна покрывать кнопку целиком, чтобы под ней не просвечивали статусы и другие данные. Поэтому ячейка растёт по содержимому влево (`justify-self: end; width: max-content`, дорожка фиксированная и не растёт), с запасом 4 слева (внутри зазора колонок 12, соседняя колонка не закрывается). Ширина не меньше `--admapp-acts-w`, общей для шапки и строк: край тени шапки совпадает с краем строк. */
+  .hb .admapp__tbl { --admapp-acts-w: 124px; }
+  .hb .admapp__tbl .hbct__acts { position: sticky; right: 0; z-index: 1; box-sizing: border-box; justify-self: end; width: max-content; min-width: max(calc(100% + 16px), var(--admapp-acts-w)); margin-inline-end: -16px; padding-inline-start: 4px; padding-inline-end: 16px; background: var(--hb-paper); box-shadow: -8px 0 8px -8px rgba(0, 0, 0, 0.18); }
+  .hb .admapp__tbl .hbct__head > :last-child { position: sticky; right: 0; z-index: 1; box-sizing: border-box; justify-self: end; width: max-content; min-width: max(calc(100% + 16px), var(--admapp-acts-w)); margin-inline-end: -16px; background: var(--hb-sunken); box-shadow: -8px 0 8px -8px rgba(0, 0, 0, 0.18); }
+}
+@media (min-width: 768px) and (hover: hover) { .hb .admapp__tbl .hbct__row:hover .hbct__acts { background: var(--hb-sunken); } }

@@ -1,0 +1,24 @@
+/*
+ * «Наши обновления» в телефонном каркасе приложения агента: AppUpdates (src/components/partner/app/AppUpdates.tsx), замысел
+ * приложения агента, запрос 27; вид по принятому макету (maket/js/screens/updates.js, maket/css/s-profile.css: .up-list,
+ * .up-i, .up-asked). Карточка записи - .panel кита, метка вида - .badge кита; здесь только плотность карточки по макету и
+ * переносы. Все правила под .kab--app: прежняя страница раздела на компьютере и на телефоне вне каркаса не меняется. Цвета
+ * и шрифты токенами кита; высоту окна браузера здесь не брать.
+ */
+
+/* длинные слова записей (адреса, названия) переносятся, а не растягивают страницу на 360 и 390 */
+:where(.hb) .kab--app .app-updates { overflow-wrap: anywhere; }
+
+/* записи дня одна под другой, карточка плотнее панели кита (макет .up-list, .up-i) */
+:where(.hb) .kab--app .app-updates__list { display: grid; gap: 8px; }
+:where(.hb) .kab--app .app-updates__item { gap: 0; padding: 12px 16px 16px; }
+
+/* метка вида и «Вы это просили» одной строкой, с переносом на узком экране */
+:where(.hb) .kab--app .app-updates__kind { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:where(.hb) .kab--app .app-updates__kind .badge .ic { width: 14px; height: 14px; }
+:where(.hb) .kab--app .app-updates__asked { display: inline-flex; align-items: center; gap: 4px; font: 500 var(--hb-fs-min)/16px var(--font-ui); color: var(--hb-accent-text); }
+:where(.hb) .kab--app .app-updates__asked .ic { width: 14px; height: 14px; }
+
+/* заголовок и текст записи; переносы строк текста сохраняются, как на сайте */
+:where(.hb) .kab--app .app-updates__title { margin-top: 8px; font: 600 var(--hb-fs-text)/22px var(--font-display); color: var(--hb-ink); }
+:where(.hb) .kab--app .app-updates__text { margin-top: 4px; font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); white-space: pre-wrap; }

@@ -1,0 +1,215 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обзор · Отчёты · Разбор переписок - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="obzor" data-tab="otchety-convo" data-page-roles="admin fin rpo mpo rk mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<hb-sec-head title="Диалоги" tip="AI читает переписки и расшифровки звонков локальных партнёров с клиентами: как себя чувствует клиент, насколько вежлив и компетентен партнёр, предложен ли следующий шаг, есть ли тревожные сигналы. Цифры из реальных диалогов. Смотрите в первую очередь на проблемных партнёров: если копятся красные карточки, клиенты уходят из-за качества общения, а не продукта."></hb-sec-head>
+<div class="row--gap" data-roles="admin fin rpo mpo rk mi">
+  <hb-select aria-label="Период" placeholder="Месяц" data-act-change="ovp:convo.period=@value; log:page:obzor-convo|filter|filter|sys|Период отчёта|{@value}; toast:Период: {@value}. Данные отчёта в демо не меняются">
+    <hb-option>Неделя</hb-option><hb-option selected>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option>Свои даты</hb-option>
+  </hb-select>
+  <hb-date-range label="Период" preset="last30" compact data-act-change="log:page:obzor-convo|filter|filter|sys|Даты отчёта изменены|Свои даты периода; toast:Даты периода изменены. Данные отчёта в демо не меняются"></hb-date-range>
+  <button type="button" class="btn" data-open="backfill-confirm" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Запустить разбор</button>
+  <hb-info-tip text="AI оценивает разговоры партнёров с клиентами. Период попадает в адрес страницы."></hb-info-tip>
+</div>
+
+<hb-notice title="Идёт разбор диалогов" icon="refresh" data-roles="admin fin rpo mpo rk mi"><p>Обработано 120 из 310, в очереди 190. <hb-info-tip text="Партия 39%. Разобрано: 96, без записи: 14, пропущено: 10, ошибок: 0. Вкладку можно закрыть: фоновая задача продолжит работать, прогресс обновляется каждые 5 секунд."></hb-info-tip></p><hb-progress value="39" label="Ход разбора партии"></hb-progress></hb-notice>
+
+<hb-kpi-grid cols="4" data-roles="admin fin rpo mpo rk mi">
+  <hb-kpi label="Разобрано" value="80" note="скрыто тестовых: 2" tip="Диалоги с разбором AI за период. Тестовые записи не в счёт."></hb-kpi>
+  <hb-kpi label="Средняя оценка" value="63" note="из 100" ring="63" tip="Средняя оценка диалогов партнёров за период, вес по числу разборов. Диалоги без оценки (внешний фактор) не в счёт."></hb-kpi>
+  <hb-kpi label="Проблемные" value="13" tone="err" note="из 80 разобранных" ring="16"></hb-kpi>
+  <hb-kpi label="Без шага" value="16" tone="warn" note="нет следующего шага" ring="20"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-panel data-roles="admin fin rpo mpo rk mi">
+  <hb-sec-head title="Проблемные партнёры" tip="По умолчанию только партнёры с проблемными диалогами, сверху больше всего. Показываются только партнёры из текущего списка локальных партнёров. Разборы одного партнёра открываются из меню его строки."></hb-sec-head>
+  <div class="ov-grid">
+    <div class="stack">
+      <h3 class="h5">Разборы по партнёрам</h3>
+      <hb-bar-list label="На контроле и проблемные по партнёрам" name="На контроле" name2="Проблема" stack>
+        <hb-option value="5" value2="6">Phuket Homes Ltd</hb-option>
+        <hb-option value="6" value2="4">Dubai Prime Estates</hb-option>
+        <hb-option value="4" value2="2">Costa Sol Partners</hb-option>
+        <hb-option value="3" value2="1">Antalya Prime</hb-option>
+      </hb-bar-list>
+      <h3 class="h5">Средняя оценка</h3>
+      <hb-kpi-grid cols="2">
+        <hb-kpi label="Phuket Homes Ltd" value="54" tone="err" note="из 100" ring="54"></hb-kpi>
+        <hb-kpi label="Dubai Prime Estates" value="61" tone="warn" note="из 100" ring="61"></hb-kpi>
+        <hb-kpi label="Costa Sol Partners" value="68" tone="warn" note="из 100" ring="68"></hb-kpi>
+        <hb-kpi label="Antalya Prime" value="72" note="из 100" ring="72"></hb-kpi>
+      </hb-kpi-grid>
+    </div>
+    <div class="stack">
+      <h3 class="h5">Итог разборов</h3>
+      <hb-share-bar label="Итог разборов за период" total="80">
+        <hb-option value="13" tone="err">Проблема</hb-option>
+        <hb-option value="18" tone="warn">На контроле</hb-option>
+        <hb-option value="49" tone="ok">Ок</hb-option>
+      </hb-share-bar>
+      <h3 class="h5">Сигналы</h3>
+      <hb-bar-list label="Сигналы, негатив и без шага по всем партнёрам">
+        <hb-option value="38">Сигналов</hb-option>
+        <hb-option value="16">Без шага</hb-option>
+        <hb-option value="13">Негатив</hb-option>
+      </hb-bar-list>
+    </div>
+  </div>
+  <hb-col-table id="cv-brokers" label="Локальные партнёры: где проблемы" sortable min-width="960px" data-roles="admin fin rpo mpo rk mi">
+      <hb-col key="n" label="Партнёр" primary width="minmax(160px, 1.4fr)"></hb-col>
+      <hb-col key="avg" label="Оценка" width="140px"></hb-col>
+      <hb-col key="fl" label="Сигналов" numeric width="96px"></hb-col>
+      <hb-col key="ng" label="Негатив" numeric width="96px"></hb-col>
+      <hb-col key="ns" label="Без шага" numeric width="96px"></hb-col>
+      <hb-col key="pr" label="Проблем" width="96px"></hb-col>
+      <hb-col key="wt" label="На контроле" width="120px"></hb-col>
+      <hb-col key="tot" label="Всего" width="80px"></hb-col>
+      <hb-row key="b0" tone="err"><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell sort="54"><div class="kshare"><hb-progress value="54" label="Оценка: 54 из 100"></hb-progress><span>54/100</span></div></hb-cell><hb-cell sort="17"><span class="hbct__l1">17</span></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell><hb-cell sort="7"><span class="hbct__l1">7</span></hb-cell><hb-cell sort="6"><hb-badge tone="err">6</hb-badge></hb-cell><hb-cell sort="5"><hb-badge tone="warn">5</hb-badge></hb-cell><hb-cell sort="21"><hb-badge tone="muted">21</hb-badge></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по партнёру Phuket Homes Ltd"><hb-item icon="search" href="#focus" data-l-filter="cv-feed|cvd.partner=Phuket Homes Ltd">Разборы партнёра</hb-item></hb-menu></hb-row>
+      <hb-row key="b1" tone="warn"><hb-cell><span class="hbct__l1">Dubai Prime Estates</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell sort="61"><div class="kshare"><hb-progress value="61" label="Оценка: 61 из 100"></hb-progress><span>61/100</span></div></hb-cell><hb-cell sort="12"><span class="hbct__l1">12</span></hb-cell><hb-cell sort="4"><span class="hbct__l1">4</span></hb-cell><hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell><hb-cell sort="4"><hb-badge tone="err">4</hb-badge></hb-cell><hb-cell sort="6"><hb-badge tone="warn">6</hb-badge></hb-cell><hb-cell sort="26"><hb-badge tone="muted">26</hb-badge></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по партнёру Dubai Prime Estates"><hb-item icon="search" href="#focus" data-l-filter="cv-feed|cvd.partner=Dubai Prime Estates">Разборы партнёра</hb-item></hb-menu></hb-row>
+      <hb-row key="b2" tone="warn"><hb-cell><span class="hbct__l1">Costa Sol Partners</span><span class="hbct__l2">Испания</span></hb-cell><hb-cell sort="68"><div class="kshare"><hb-progress value="68" label="Оценка: 68 из 100"></hb-progress><span>68/100</span></div></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell><hb-cell sort="2"><hb-badge tone="err">2</hb-badge></hb-cell><hb-cell sort="4"><hb-badge tone="warn">4</hb-badge></hb-cell><hb-cell sort="19"><hb-badge tone="muted">19</hb-badge></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по партнёру Costa Sol Partners"><hb-item icon="search" href="#focus" data-l-filter="cv-feed|cvd.partner=Costa Sol Partners">Разборы партнёра</hb-item></hb-menu></hb-row>
+      <hb-row key="b3"><hb-cell><span class="hbct__l1">Antalya Prime</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell sort="72"><div class="kshare"><hb-progress value="72" label="Оценка: 72 из 100"></hb-progress><span>72/100</span></div></hb-cell><hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell sort="1"><hb-badge tone="err">1</hb-badge></hb-cell><hb-cell sort="3"><hb-badge tone="warn">3</hb-badge></hb-cell><hb-cell sort="14"><hb-badge tone="muted">14</hb-badge></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по партнёру Antalya Prime"><hb-item icon="search" href="#focus" data-l-filter="cv-feed|cvd.partner=Antalya Prime">Разборы партнёра</hb-item></hb-menu></hb-row>
+  </hb-col-table>
+  <div class="row--gap"><button type="button" class="btn btn--s" data-roles="admin fin rpo mpo rk mi" data-act="toast:Показаны партнёры с проблемными диалогами: в демо 4 из 9, у остальных пяти проблемных разборов нет">Показать всех (9)</button></div>
+</hb-panel>
+
+<hb-panel data-roles="admin fin rpo mpo rk mi">
+  <hb-sec-head title="Разборы диалогов" tip="Лента всех разборов, проблемные сверху. Нажмите строку, чтобы открыть оригинал переписки или звонка и подробный разбор."></hb-sec-head>
+  <div class="row--gap" data-roles="admin fin rpo mpo rk mi">
+    <hb-chips label="Фильтр диалогов"><hb-option selected data-l-filter="cv-feed|">Все</hb-option><hb-option data-l-filter="cv-feed|cvd.verdict=problem">Проблемные</hb-option><hb-option data-l-filter="cv-feed|cvd.sent=neg">Негативные</hb-option><hb-option data-l-filter="cv-feed|cvd.step=no">Без шага</hb-option></hb-chips>
+    <hb-search-field placeholder="Партнёр, телефон" for="cv-feed"></hb-search-field>
+  </div>
+  <hb-col-table id="cv-feed" label="Разборы диалогов" sortable min-width="1600px" data-roles="admin fin rpo mpo rk mi">
+      <hb-col key="deal" label="Сделка" primary width="minmax(170px, 1fr)"></hb-col>
+      <hb-col key="p" label="Партнёр" width="minmax(150px, 1fr)"></hb-col>
+      <hb-col key="st" label="Разбор" width="minmax(170px, 1fr)"></hb-col>
+      <hb-col key="sc" label="Оценка" width="150px"></hb-col>
+      <hb-col key="src" label="Источник" width="110px"></hb-col>
+      <hb-col key="sent" label="Сентимент" width="120px"></hb-col>
+      <hb-col key="pol" label="Вежливость" width="140px"></hb-col>
+      <hb-col key="kn" label="Знание продукта" width="140px"></hb-col>
+      <hb-col key="ns" label="Следующий шаг" width="130px"></hb-col>
+      <hb-col key="sm" label="Сводка" width="minmax(320px, 2fr)"></hb-col>
+      <hb-row key="d58104" tone="err"  data-ent="cvd:d58104" open="conv-1"><hb-cell><span class="hbct__l1">Сделка #58104</span><span class="hbct__l2" data-roles="admin fin rpo mpo rk mi">+971 50 000 01 11</span></hb-cell><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span></hb-cell><hb-cell><hb-badge tone="err">проблема</hb-badge> <hb-badge tone="info" data-live-only data-show-if="$.rerun=1">пересчёт идёт</hb-badge></hb-cell><hb-cell sort="38"><div class="kshare"><hb-progress value="38" label="Оценка: 38 из 100"></hb-progress><span>38/100</span></div></hb-cell><hb-cell><span class="hbct__l1">чат</span></hb-cell><hb-cell><span class="hbct__l1">негативный</span></hb-cell><hb-cell sort="4"><div class="kshare"><hb-progress value="40" label="Вежливость: 4 из 10"></hb-progress><span>4/10</span></div></hb-cell><hb-cell sort="3"><div class="kshare"><hb-progress value="30" label="Знание продукта: 3 из 10"></hb-progress><span>3/10</span></div></hb-cell><hb-cell><span class="hbct__l1">нет</span></hb-cell><hb-cell><span class="hbct__l1">Ответы односложные, без подборки</span><span class="hbct__l2">Ответ через 2 дня · Нет цен · Показ без ответа</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по разбору сделки 58104"><hb-item icon="refresh" data-roles="admin rpo mpo rk mi" data-view="fin" data-act="$.rerun=1; log:$|cvd|refresh|ai|Разбор поставлен на пересчёт|Сделка #{$.deal}, {$.partner}; log:page:obzor-convo|cvd|refresh|ai|Разобрать заново|Сделка #{$.deal}, {$.partner}; toast:Сделка #{$.deal}: разбор поставлен на пересчёт">Разобрать заново</hb-item></hb-menu></hb-row>
+      <hb-row key="d58087" tone="err"  data-ent="cvd:d58087" open="conv-1"><hb-cell><span class="hbct__l1">Сделка #58087</span><span class="hbct__l2" data-roles="admin fin rpo mpo rk mi">+971 50 000 01 12</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Prime Estates</span></hb-cell><hb-cell><hb-badge tone="err">проблема</hb-badge> <hb-badge tone="info" data-live-only data-show-if="$.rerun=1">пересчёт идёт</hb-badge></hb-cell><hb-cell sort="45"><div class="kshare"><hb-progress value="45" label="Оценка: 45 из 100"></hb-progress><span>45/100</span></div></hb-cell><hb-cell><span class="hbct__l1">звонок</span></hb-cell><hb-cell><span class="hbct__l1">смешанный</span></hb-cell><hb-cell sort="5"><div class="kshare"><hb-progress value="50" label="Вежливость: 5 из 10"></hb-progress><span>5/10</span></div></hb-cell><hb-cell sort="4"><div class="kshare"><hb-progress value="40" label="Знание продукта: 4 из 10"></hb-progress><span>4/10</span></div></hb-cell><hb-cell><span class="hbct__l1">нет</span></hb-cell><hb-cell><span class="hbct__l1">Не знал условий рассрочки</span><span class="hbct__l2">Не знает рассрочки · Звонок не назначен</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по разбору сделки 58087"><hb-item icon="refresh" data-roles="admin rpo mpo rk mi" data-view="fin" data-act="$.rerun=1; log:$|cvd|refresh|ai|Разбор поставлен на пересчёт|Сделка #{$.deal}, {$.partner}; log:page:obzor-convo|cvd|refresh|ai|Разобрать заново|Сделка #{$.deal}, {$.partner}; toast:Сделка #{$.deal}: разбор поставлен на пересчёт">Разобрать заново</hb-item></hb-menu></hb-row>
+      <hb-row key="d58190" tone="warn"  data-ent="cvd:d58190" open="conv-1"><hb-cell><span class="hbct__l1">Сделка #58190</span><span class="hbct__l2" data-roles="admin fin rpo mpo rk mi">+971 50 000 01 13</span></hb-cell><hb-cell><span class="hbct__l1">Costa Sol Partners</span></hb-cell><hb-cell><hb-badge tone="warn">на контроле</hb-badge> <hb-badge tone="info" data-live-only data-show-if="$.rerun=1">пересчёт идёт</hb-badge></hb-cell><hb-cell sort="63"><div class="kshare"><hb-progress value="63" label="Оценка: 63 из 100"></hb-progress><span>63/100</span></div></hb-cell><hb-cell><span class="hbct__l1">чат и звонок</span></hb-cell><hb-cell><span class="hbct__l1">нейтральный</span></hb-cell><hb-cell sort="7"><div class="kshare"><hb-progress value="70" label="Вежливость: 7 из 10"></hb-progress><span>7/10</span></div></hb-cell><hb-cell sort="6"><div class="kshare"><hb-progress value="60" label="Знание продукта: 6 из 10"></hb-progress><span>6/10</span></div></hb-cell><hb-cell><span class="hbct__l1">да</span></hb-cell><hb-cell><span class="hbct__l1">Показ в субботу, налоги открыты</span><span class="hbct__l2">Налоги без ответа</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по разбору сделки 58190"><hb-item icon="refresh" data-roles="admin rpo mpo rk mi" data-view="fin" data-act="$.rerun=1; log:$|cvd|refresh|ai|Разбор поставлен на пересчёт|Сделка #{$.deal}, {$.partner}; log:page:obzor-convo|cvd|refresh|ai|Разобрать заново|Сделка #{$.deal}, {$.partner}; toast:Сделка #{$.deal}: разбор поставлен на пересчёт">Разобрать заново</hb-item></hb-menu></hb-row>
+      <hb-row key="d58203"  data-ent="cvd:d58203" open="conv-1"><hb-cell><span class="hbct__l1">Сделка #58203</span><span class="hbct__l2" data-roles="admin fin rpo mpo rk mi">+971 50 000 01 14</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell><hb-cell><hb-badge tone="ok">ок</hb-badge> <hb-badge tone="info" data-live-only data-show-if="$.rerun=1">пересчёт идёт</hb-badge></hb-cell><hb-cell sort="86"><div class="kshare"><hb-progress value="86" label="Оценка: 86 из 100"></hb-progress><span>86/100</span></div></hb-cell><hb-cell><span class="hbct__l1">чат</span></hb-cell><hb-cell><span class="hbct__l1">позитивный</span></hb-cell><hb-cell sort="9"><div class="kshare"><hb-progress value="90" label="Вежливость: 9 из 10"></hb-progress><span>9/10</span></div></hb-cell><hb-cell sort="8"><div class="kshare"><hb-progress value="80" label="Знание продукта: 8 из 10"></hb-progress><span>8/10</span></div></hb-cell><hb-cell><span class="hbct__l1">да</span></hb-cell><hb-cell><span class="hbct__l1">Показ подтверждён</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по разбору сделки 58203"><hb-item icon="refresh" data-roles="admin rpo mpo rk mi" data-view="fin" data-act="$.rerun=1; log:$|cvd|refresh|ai|Разбор поставлен на пересчёт|Сделка #{$.deal}, {$.partner}; log:page:obzor-convo|cvd|refresh|ai|Разобрать заново|Сделка #{$.deal}, {$.partner}; toast:Сделка #{$.deal}: разбор поставлен на пересчёт">Разобрать заново</hb-item></hb-menu></hb-row>
+      <hb-row key="d58231"  data-ent="cvd:d58231" open="conv-2"><hb-cell><span class="hbct__l1">Сделка #58231</span><span class="hbct__l2" data-roles="admin fin rpo mpo rk mi">+971 50 000 01 15</span></hb-cell><hb-cell><span class="hbct__l1">Phuket Homes Ltd</span></hb-cell><hb-cell><hb-badge tone="ok">ок</hb-badge> <hb-badge tone="muted">Клиент не ответил</hb-badge> <hb-badge tone="info" data-live-only data-show-if="$.rerun=1">пересчёт идёт</hb-badge></hb-cell><hb-cell sort="0"><span class="hbct__l1">нет оценки</span></hb-cell><hb-cell><span class="hbct__l1">чат</span></hb-cell><hb-cell><span class="hbct__l1">нейтральный</span></hb-cell><hb-cell sort="8"><div class="kshare"><hb-progress value="80" label="Вежливость: 8 из 10"></hb-progress><span>8/10</span></div></hb-cell><hb-cell sort="7"><div class="kshare"><hb-progress value="70" label="Знание продукта: 7 из 10"></hb-progress><span>7/10</span></div></hb-cell><hb-cell><span class="hbct__l1">да</span></hb-cell><hb-cell><span class="hbct__l1">Клиент не вышел на связь</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по разбору сделки 58231"><hb-item icon="refresh" data-roles="admin rpo mpo rk mi" data-view="fin" data-act="$.rerun=1; log:$|cvd|refresh|ai|Разбор поставлен на пересчёт|Сделка #{$.deal}, {$.partner}; log:page:obzor-convo|cvd|refresh|ai|Разобрать заново|Сделка #{$.deal}, {$.partner}; toast:Сделка #{$.deal}: разбор поставлен на пересчёт">Разобрать заново</hb-item></hb-menu></hb-row>
+      <hb-row key="d58491"  data-ent="cvd:d58491" open="conv-2"><hb-cell><span class="hbct__l1">Сделка #58491</span><span class="hbct__l2" data-roles="admin fin rpo mpo rk mi">+971 50 000 01 16</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Prime Estates</span></hb-cell><hb-cell><hb-badge tone="ok">ок</hb-badge> <hb-badge tone="muted">Клиент отказался</hb-badge> <hb-badge tone="info" data-live-only data-show-if="$.rerun=1">пересчёт идёт</hb-badge></hb-cell><hb-cell sort="0"><span class="hbct__l1">нет оценки</span></hb-cell><hb-cell><span class="hbct__l1">звонок</span></hb-cell><hb-cell><span class="hbct__l1">негативный</span></hb-cell><hb-cell sort="8"><div class="kshare"><hb-progress value="80" label="Вежливость: 8 из 10"></hb-progress><span>8/10</span></div></hb-cell><hb-cell sort="8"><div class="kshare"><hb-progress value="80" label="Знание продукта: 8 из 10"></hb-progress><span>8/10</span></div></hb-cell><hb-cell><span class="hbct__l1">нет</span></hb-cell><hb-cell><span class="hbct__l1">Купил в другом агентстве</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по разбору сделки 58491"><hb-item icon="refresh" data-roles="admin rpo mpo rk mi" data-view="fin" data-act="$.rerun=1; log:$|cvd|refresh|ai|Разбор поставлен на пересчёт|Сделка #{$.deal}, {$.partner}; log:page:obzor-convo|cvd|refresh|ai|Разобрать заново|Сделка #{$.deal}, {$.partner}; toast:Сделка #{$.deal}: разбор поставлен на пересчёт">Разобрать заново</hb-item></hb-menu></hb-row>
+  </hb-col-table>
+  <div class="row--gap" data-roles="admin fin rpo mpo rk mi"><hb-list-foot cursor text="Показано 6 из 80" has-next page-size="6"></hb-list-foot></div>
+</hb-panel>
+
+<hb-drawer id="conv-1" title="Разбор от AI: сделка #58104" eyebrow="Phuket Homes Ltd" width="720" data-f-title="Разбор от AI: сделка #{$.deal}" data-f-sub="$.partner">
+  <div class="stack">
+    <hb-card-head eyebrow="Локальный партнёр: Phuket Homes Ltd" title="Сделка #58104">
+      <hb-badge slot="badges" tone="err">проблема</hb-badge>
+      <hb-fact label="Источник">переписка</hb-fact>
+      <hb-fact label="Разбор от">11.12.2026 14:20</hb-fact>
+      <hb-fact label="Телефон клиента" data-roles="admin fin rpo mpo rk mi">+971 50 000 01 11</hb-fact>
+      <hb-fact label="Сентимент"><hb-badge tone="err">негативный</hb-badge></hb-fact>
+      <hb-fact label="Оценка">38/100</hb-fact>
+    </hb-card-head>
+    <div class="row--gap">
+      <a class="btn btn--s" href="#bitrix" data-roles="admin fin rpo mpo rk mi" data-act="toast:Сделка открыта в Bitrix24 (в демо внешняя ссылка не открывается)"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg>Bitrix24</a>
+      <button type="button" class="btn btn--s" data-roles="admin rpo mpo rk mi" data-view="fin" data-act="$.rerun=1; log:$|cvd|refresh|ai|Разбор поставлен на пересчёт|Сделка #{$.deal}, {$.partner}; log:page:obzor-convo|cvd|refresh|ai|Разобрать заново|Сделка #{$.deal}, {$.partner}; toast:Сделка #{$.deal}: разбор поставлен на пересчёт"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Разобрать заново</button>
+    </div>
+    <hb-kv two-cols>
+      <hb-fact label="Сводка" full>Клиент просил цены на виллу в Пхукете, партнёр отвечал односложно и подборки не предложил.</hb-fact>
+      <hb-fact label="Рекомендация" full>Связаться с клиентом сегодня, отправить подборку с ценами и назначить показ.</hb-fact>
+    </hb-kv>
+    <hb-kpi-grid cols="2">
+      <hb-kpi label="Оценка" value="38/100" tone="err" note="итог разбора" ring="38"></hb-kpi>
+      <hb-kpi label="Вежливость" value="4/10" tone="warn" note="из 10" ring="40"></hb-kpi>
+      <hb-kpi label="Знание продукта" value="3/10" tone="warn" note="из 10" ring="30"></hb-kpi>
+      <hb-kpi label="Вовлечённость" value="4/10" tone="warn" note="из 10" ring="40"></hb-kpi>
+      <hb-kpi label="Следующий шаг" value="нет" tone="warn"></hb-kpi>
+      <hb-kpi label="Ответил клиенту" value="нет" tone="warn"></hb-kpi>
+    </hb-kpi-grid>
+    <div class="hb-grid hb-grid--2">
+      <div class="stack"><h3>Тревожные сигналы</h3><ul><li>Ответ через 2 дня</li><li>Нет цен в ответе</li><li>Вопрос про показ без ответа</li></ul></div>
+      <div class="stack"><h3>Упущенные возможности</h3><ul><li>Не предложил созвониться</li><li>Не прислал подборку вилл</li></ul></div>
+    </div>
+    <h3>Переписка</h3>
+    <p class="note">Оригинал диалога локального партнёра с клиентом из Bitrix24.</p>
+    <hb-thread label="Переписка по сделке 58104">
+      <hb-tab label="Bitrix24" title="Переписка" readonly>
+        <hb-msg from="in" who="Клиент" time="10:12" day="9 декабря">Добрый день! Какие цены на виллы с бассейном?</hb-msg>
+        <hb-msg from="staff" who="Локальный партнёр" time="12:40" day="11 декабря">Здравствуйте, есть варианты.</hb-msg>
+        <hb-msg from="in" who="Клиент" time="12:55" day="11 декабря">Можно показ в субботу?</hb-msg>
+      </hb-tab>
+    </hb-thread>
+    <h3>Телефонные звонки</h3>
+    <p class="note">Входящий, 2 мин: клиент уточнял сроки, партнёр обещал перезвонить. <hb-info-tip text="Расшифровка записей разговоров (Whisper)."></hb-info-tip></p>
+  </div>
+</hb-drawer>
+
+<hb-drawer id="conv-2" title="Разбор от AI: сделка #58231" eyebrow="Phuket Homes Ltd" width="720" data-f-title="Разбор от AI: сделка #{$.deal}" data-f-sub="$.partner">
+  <div class="stack">
+    <hb-card-head eyebrow="Локальный партнёр: Phuket Homes Ltd" title="Сделка #58231">
+      <hb-badge slot="badges" tone="ok">ок</hb-badge>
+      <hb-badge slot="badges" tone="muted">Клиент не ответил</hb-badge>
+      <hb-fact label="Источник">переписка</hb-fact>
+      <hb-fact label="Телефон клиента" data-roles="admin fin rpo mpo rk mi">+971 50 000 01 15</hb-fact>
+    </hb-card-head>
+    <div class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rpo mpo rk mi" data-view="fin" data-act="$.rerun=1; log:$|cvd|refresh|ai|Разбор поставлен на пересчёт|Сделка #{$.deal}, {$.partner}; log:page:obzor-convo|cvd|refresh|ai|Разобрать заново|Сделка #{$.deal}, {$.partner}; toast:Сделка #{$.deal}: разбор поставлен на пересчёт"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Разобрать заново</button></div>
+    <hb-notice tone="ok" title="Внешний фактор">Клиент не вышел на связь: это не вина партнёра, оценка не выставляется.</hb-notice>
+    <hb-kv two-cols><hb-fact label="Сводка" full>Партнёр написал дважды, клиент не ответил.</hb-fact></hb-kv>
+  </div>
+</hb-drawer>
+
+<hb-confirm id="backfill-confirm" title="Запустить массовый разбор?" confirm="Запустить" data-act="log:page:obzor-convo|run|play|ai|Массовый разбор запущен|Период {ovp:convo.period}; toast:Массовый разбор за период «{ovp:convo.period}» поставлен в очередь: одновременно идёт один запуск, партия начнётся после текущей">Разберутся диалоги периода без разбора, это платно. <hb-info-tip text="Расход на расшифровку звонков и модель. Одновременно идёт один запуск."></hb-info-tip></hb-confirm>
+
+<div data-live-only>
+<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
+  <hb-day-timeline label="Журнал действий" data-events="page:obzor-convo"></hb-day-timeline>
+</hb-panel>
+</div>
+
+<h2 data-mock-only>Состояния макета</h2>
+<div class="stack" data-mock-only>
+  <hb-loading shape="table" rows="6"></hb-loading>
+  <hb-notice tone="warn" title="Данные временно недоступны">Источник не отвечает. Показаны последние сохранённые данные.</hb-notice>
+  <hb-notice tone="err" title="Не удалось загрузить данные">HTTP 500</hb-notice>
+  <hb-empty kind="genuine" icon="messages-square" title="Разборов за период нет" data-roles="admin rpo">Запустите разбор вверху или дождитесь ежечасного.</hb-empty>
+  <hb-empty kind="genuine" icon="messages-square" title="Разборов за период нет" data-roles="fin mpo rk mi">Новые диалоги разбираются каждый час.</hb-empty>
+  <hb-empty kind="genuine" icon="messages-square" title="Разбор идёт в фоне">Вернитесь через несколько минут.</hb-empty>
+  <hb-empty kind="genuine" icon="circle-check" title="Проблем нет"></hb-empty>
+  <hb-empty kind="filtered" icon="messages-square" title="Проблемных диалогов нет"></hb-empty>
+  <hb-empty kind="filtered" icon="messages-square" title="Негативных диалогов нет"></hb-empty>
+  <hb-empty kind="filtered" icon="messages-square" title="Диалогов без шага нет"></hb-empty>
+  <hb-empty kind="filtered" icon="search" title="Ничего не найдено"></hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Разбор не найден">Сделки нет или она ещё не разобрана.</hb-empty>
+  <h3 id="focus">Фокус на одном партнёре</h3>
+  <p class="note">Разборы Phuket Homes Ltd, проблемные сверху.</p>
+  <div><button type="button" class="btn btn--s"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg>Все партнёры</button></div>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка прав «Смотреть список партнёров с проблемами, ленту разборов, открыть разбор диалога»: таблица «Локальные партнёры: где проблемы», лента «Разборы диалогов» и шторки разбора (conv-1, conv-2) по строке; страница открыта Админ, ФИН, РПО, МПО, РК, МИ (data-page-roles); у МК, РМ, МАР, SMM закрыта; ФИН видит страницу (было: нет).</li>
+<li>Сверху период одной строкой, как на Сводке (список «Месяц» и даты, по умолчанию последние 30 дней), «Запустить разбор» и «i»; пояснение «Диалоги» - в «i» заголовка.</li>
+<li>Плитки (все роли страницы): «Разобрано» 80 (под числом «скрыто тестовых: 2»), кольца «Средняя оценка» 63 из 100, «Проблемные» 13 из 80, «Без шага» 16 из 80. Числа сходятся с таблицей партнёров: проблем 6+4+2+1 = 13, на контроле 5+6+4+3 = 18, всего 21+26+19+14 = 80, без шага 7+5+3+1 = 16, негатив 13, сигналов 38; средняя 63 - по партнёрам с весом по разборам. Прежняя подпись «проблемных 16» не сходилась с таблицей (13) и исправлена.</li>
+<li>«Проблемные партнёры»: полосы «Разборы по партнёрам» (на контроле и проблема стопкой, проблема тёмным), кольца «Средняя оценка» из 100 по партнёрам (цвет как у строки таблицы), доли «Итог разборов» (проблема 13, на контроле 18, ок 49 = 80), полосы «Сигналы» (сигналов, без шага, негатив); под ними таблица партнёров осталась таблицей: сортировка и меню строки «Разборы партнёра». Оценка в таблице - число с полосой (.kshare кита).</li>
+<li>Лента «Разборы диалогов» осталась таблицей: открытие шторки строкой, меню «Разобрать заново», сортировка, 10 колонок. Оценка 0-100, вежливость и знание продукта 0-10 - число с полосой в ячейке (.kshare и .progress кита); «нет оценки» текстом.</li>
+<li>В шторке разбора итоговая оценка 0-100 и оценки 0-10 (вежливость, знание продукта, вовлечённость) - плитки с кольцом по две в ряд; «Следующий шаг» и «Ответил клиенту» - плитки без кольца.</li>
+<li>Строка прав «Фильтры (Проблемные, Негативные, Без следующего шага), поиск»: чипы «Все, Проблемные, Негативные, Без шага», поиск «Партнёр, телефон», период; кнопка «Показать всех (9)», подвал ленты «Показано 6 из 80» со страницами (Назад, Вперёд), выбор партнёра меню строки и блок «Фокус на одном партнёре» с кнопкой «Все партнёры».</li>
+<li>Строка прав «Разобрать заново»: кнопка в шапке шторки и пункт меню строки, data-roles Админ, РПО, МПО, РК, МИ; у ФИН кнопка видна выключенной (data-view=fin, смотр.).</li>
+<li>Строка прав «Запустить массовый разбор»: кнопка рядом с периодом с окном подтверждения (расход на модель), только Админ и РПО; раньше кнопки не было, теперь есть. Панель «Идёт разбор диалогов» с прогрессом по партиям показана, пока задача идёт.</li>
+<li>Из текущей админки сохранены: заголовок «Диалоги» с пояснением, «Локальные партнёры: где проблемы» с оценкой и счётчиками, лента (сделка, телефон, разбор, внешний фактор, оценка, источник, сентимент, вежливость, знание продукта, следующий шаг, до трёх сигналов коротко вторым рядом «Сводки»), «Скрыто тестовых: N», разбор (сводка, рекомендация, плитки, сигналы, упущенные возможности, переписка, звонки), все пустые состояния и ошибки.</li>
+<li>Телефон клиента обёрнут data-roles без РМ и МАР; их страница и так закрыта.</li>
+<li>Пустое состояние «Запустите разбор вверху или дождитесь ежечасного.» теперь показано только Админ и РПО, у кого кнопка есть; остальным дан текст без кнопки.</li>
+<li>Пунктов BIT-145 для этой вкладки нет.</li>
+<li>Ход партии в панели «Идёт разбор диалогов» - hb-progress внутри hb-notice.</li>
+<li>НУЖЕН КОМПОНЕНТ: строка партнёра как кнопка (lrow) с переходом в фильтр ленты; на макете меню строки таблицы.</li>
+<li>НУЖЕН КОМПОНЕНТ: карточка разбора ленты с бейджами и сигналами; на макете строка hb-col-table.</li>
+<li>Данные приведены к канону 14.12.2026: партнёр Anatolia Property заменён на Antalya Prime; Сделка #58240 (Dubai Prime Estates) переименована в #58491, потому что Сделка 58240 в каноне - Request П. Воронина (страница 11). Сделки 58104, 58087, 58190, 58203, 58231 в каноне не заняты.</li>
+</ul>
+</section>
+
+<!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: убран несуществующий tone=info у hb-notice, несуществующие классы list и btn--quiet, ручная кнопка «Показать ещё» заменена на has-next в hb-list-foot, у «Разобрать заново» добавлен data-view=fin (ФИН смотр.) ; нужны компоненты: полоса прогресса в hb-notice; строка партнёра как кнопка (lrow); карточка разбора ленты с бейджами и сигналами ; не исправить: нет -->
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script></body></html>

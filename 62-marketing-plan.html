@@ -1,0 +1,234 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маркетинг · План - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="marketing" data-tab="plan" data-page-roles="admin rm mar smm">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <button type="button" class="btn btn--acc" data-open="propose-confirm" data-roles="admin rm mar smm"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Предложить план</button>
+  <button type="button" data-mock-only class="btn" data-open="plan-item" data-roles="admin rm mar smm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить пункт</button>
+  <button type="button" class="btn" data-open="plan-item-new" data-live-only data-roles="admin rm mar smm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить пункт</button>
+  <button type="button" class="btn" data-open="accept-build-confirm" data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Принять и собрать</button>
+  <button type="button" class="btn" data-open="accept-plain-confirm" data-roles="admin rm">Только принять</button>
+</div>
+<p class="note" data-roles="admin rm mar">Расход: до 0,30 $</p>
+
+<hb-notice tone="ok" icon="check" title="План принят. Создано материалов: 7" data-roles="admin rm mar smm" data-mock-only>Не собрано: 2. Потолок расходов не задан.</hb-notice>
+<hb-notice tone="ok" icon="check" title="План принят. Создано материалов: 3" data-roles="admin rm mar smm" data-live-only data-show-if="mkplan:cfg.accepted=1">Материалы лежат на стадии «Идея» на странице «Контент».</hb-notice>
+<hb-notice tone="warn" icon="triangle-alert" title="Составлено 6 из 9 пунктов" data-roles="admin rm mar smm" data-mock-only>Добавьте недостающие или составьте заново.</hb-notice>
+<hb-notice tone="warn" icon="triangle-alert" title="Принято 5 из 9 пунктов" data-roles="admin rm" data-mock-only><button slot="action" type="button" class="btn btn--s" data-roles="admin rm">Продолжить</button>Остальные создаст «Продолжить».</hb-notice>
+
+<hb-tabs label="Вид плана">
+  <hb-tab panel="plan-week" selected>Неделя</hb-tab>
+  <hb-tab panel="plan-month">Месяц</hb-tab>
+</hb-tabs>
+
+<div id="plan-week">
+  <div class="row--gap">
+    <button type="button" class="btn btn--s" data-roles="admin rm mar smm" data-act="mkplan:cfg.week=prev; toast:Показана прошлая неделя: 30 ноября - 6 декабря 2026"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>Прошлая неделя</button>
+    <button type="button" class="btn btn--s" data-roles="admin rm mar smm" data-act="mkplan:cfg.week=this; toast:Показана эта неделя: 7 - 13 декабря 2026">Эта неделя</button>
+    <button type="button" class="btn btn--s" data-roles="admin rm mar smm" data-act="mkplan:cfg.week=next; toast:Показана следующая неделя: 14 - 20 декабря 2026">Следующая неделя<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+  </div>
+  <hb-sec-head data-live-only title="30 ноября - 6 декабря 2026" data-show-if="mkplan:cfg.week=prev"></hb-sec-head>
+  <hb-empty data-live-only kind="genuine" icon="calendar" title="На прошлой неделе всё уже принято" compact data-show-if="mkplan:cfg.week=prev">Пункты прошлой недели стали материалами и ушли в работу, к принятию ничего нет.</hb-empty>
+  <hb-sec-head data-live-only title="14 декабря - 20 декабря 2026" data-show-if="mkplan:cfg.week=next"></hb-sec-head>
+  <hb-empty data-live-only kind="genuine" icon="calendar" title="План на следующую неделю ещё не составлен" compact data-show-if="mkplan:cfg.week=next">Его предложит система в воскресенье вечером.</hb-empty>
+  <hb-sec-head data-show-if="mkplan:cfg.week!=prev,next" title="7 декабря - 13 декабря 2026"></hb-sec-head>
+  <hb-kpi-grid data-show-if="mkplan:cfg.week!=prev,next" cols="3" data-roles="admin rm mar smm">
+    <hb-kpi label="Пунктов" value="6" note="на неделю, не больше 30" data-cnt="mkplan.exists=1"></hb-kpi>
+    <hb-kpi label="Предложено" value="3" note="из 6, ждут принятия" ring="50" data-cnt="mkplan.status=proposed"></hb-kpi>
+    <hb-kpi label="Материалов" value="3" note="уже созданы" data-cnt="mkplan.status=accepted"></hb-kpi>
+  </hb-kpi-grid>
+
+  <hb-panel data-show-if="mkplan:cfg.week!=prev,next" title="Понедельник, 7 декабря" data-roles="admin rm mar smm">
+    <hb-col-table id="day-mon" label="Понедельник, 7 декабря" min-width="680px">
+      <hb-col key="title" label="Пункт" primary width="minmax(260px, 1.6fr)"></hb-col>
+      <hb-col key="state" label="Состояние" width="150px"></hb-col>
+      <hb-col key="acts" label="" width="220px"></hb-col>
+      <hb-row key="m1" data-ent="mat:dubai-buy-before-year-end">
+        <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Дубай: что купить до конца года</a><span class="hbct__l2">Пост</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.stage" tone="warn">Согласование</hb-badge></hb-cell>
+        <hb-cell></hb-cell>
+      </hb-row>
+      <hb-row key="p1" data-ent="mkplan:p1">
+        <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Dubai Hills Estate: пост о запуске</span><span class="hbct__l2">Пост, проект: Dubai Hills Estate</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="muted">Предложено</hb-badge></hb-cell>
+        <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
+      </hb-row>
+      <hb-row key="p4" data-ent="mkplan:p4" data-live-only>
+        <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Новый пункт плана</span><span class="hbct__l2">Пункт добавлен вручную</span></hb-cell>
+        <hb-cell><hb-badge tone="muted" data-f="$.status">Предложено</hb-badge></hb-cell>
+        <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-panel>
+
+  <hb-panel data-show-if="mkplan:cfg.week!=prev,next" title="Среда, 9 декабря" data-roles="admin rm mar smm">
+    <hb-col-table id="day-wed" label="Среда, 9 декабря" min-width="680px">
+      <hb-col key="title" label="Пункт" primary width="minmax(260px, 1.6fr)"></hb-col>
+      <hb-col key="state" label="Состояние" width="150px"></hb-col>
+      <hb-col key="acts" label="" width="220px"></hb-col>
+      <hb-row key="m2" data-ent="mat:installment-uae-carousel">
+        <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Рассрочка в ОАЭ: карусель</a><span class="hbct__l2">Карусель, идёт сборка</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.stage" tone="muted">Сценарий</hb-badge></hb-cell>
+        <hb-cell></hb-cell>
+      </hb-row>
+      <hb-row key="p2" data-ent="mkplan:p2">
+        <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Налоги для нерезидента в Таиланде</span><span class="hbct__l2">Статья, тема: налоги для нерезидента</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="muted">Предложено</hb-badge></hb-cell>
+        <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-panel>
+
+  <hb-panel data-show-if="mkplan:cfg.week!=prev,next" title="Пятница, 11 декабря" data-roles="admin rm mar smm">
+    <hb-col-table id="day-fri" label="Пятница, 11 декабря" min-width="680px">
+      <hb-col key="title" label="Пункт" primary width="minmax(260px, 1.6fr)"></hb-col>
+      <hb-col key="state" label="Состояние" width="150px"></hb-col>
+      <hb-col key="acts" label="" width="220px"></hb-col>
+      <hb-row key="m3" data-ent="mat:marbella-three-villas">
+        <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Марбелья: три виллы у моря</a><span class="hbct__l2">Карусель</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.stage" tone="ok">Результат</hb-badge></hb-cell>
+        <hb-cell></hb-cell>
+      </hb-row>
+      <hb-row key="p3" data-ent="mkplan:p3">
+        <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Пхукет для инвестора: сторис</span><span class="hbct__l2">Сторис, проект: Laguna Residence</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="muted">Предложено</hb-badge></hb-cell>
+        <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="plan-item" data-roles="admin rm mar smm">Изменить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin rm mar smm" data-act="$.exists=0; log:$|plan|x|bad|Пункт убран|Пункт исключён из плана; toast:Пункт убран из плана">Убрать</button></span></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-panel>
+</div>
+
+<div id="plan-month">
+  <div class="row--gap">
+    <hb-select label="Месяц" small><hb-option value="11">Ноябрь</hb-option><hb-option value="12" selected>Декабрь</hb-option><hb-option value="1">Январь</hb-option></hb-select>
+    <hb-select label="Год" small><hb-option value="2026" selected>2026</hb-option><hb-option value="2027">2027</hb-option></hb-select>
+  </div>
+  <hb-kpi-grid cols="2" data-roles="admin rm mar smm">
+    <hb-kpi label="В декабре" value="25" note="материалов и публикаций"></hb-kpi>
+    <hb-kpi label="Занято дней" value="16" note="из 31" ring="52"></hb-kpi>
+  </hb-kpi-grid>
+  <div class="ov-grid">
+  <hb-panel title="Декабрь 2026" tip="В каждом дне: материалы плюс запланированные публикации. Неделя начинается с понедельника, время всемирное (UTC).">
+    <hb-col-table id="month-grid" label="Сетка месяца" min-width="560px">
+      <hb-col key="mon" label="Пн" width="1fr" numeric></hb-col>
+      <hb-col key="tue" label="Вт" width="1fr" numeric></hb-col>
+      <hb-col key="wed" label="Ср" width="1fr" numeric></hb-col>
+      <hb-col key="thu" label="Чт" width="1fr" numeric></hb-col>
+      <hb-col key="fri" label="Пт" width="1fr" numeric></hb-col>
+      <hb-col key="sat" label="Сб" width="1fr" numeric></hb-col>
+      <hb-col key="sun" label="Вс" width="1fr" numeric></hb-col>
+      <hb-row key="w0"><hb-cell>30 ноября: 0</hb-cell><hb-cell>1: 1</hb-cell><hb-cell>2: 0</hb-cell><hb-cell>3: 2</hb-cell><hb-cell>4: 0</hb-cell><hb-cell>5: 1</hb-cell><hb-cell>6: 0</hb-cell></hb-row>
+      <hb-row key="w1"><hb-cell>7: 2</hb-cell><hb-cell>8: 0</hb-cell><hb-cell>9: 3</hb-cell><hb-cell>10: 1</hb-cell><hb-cell>11: 2</hb-cell><hb-cell>12: 1</hb-cell><hb-cell>13: 0</hb-cell></hb-row>
+      <hb-row key="w2"><hb-cell>14: 0</hb-cell><hb-cell>15: 2</hb-cell><hb-cell>16: 1</hb-cell><hb-cell>17: 0</hb-cell><hb-cell>18: 3</hb-cell><hb-cell>19: 0</hb-cell><hb-cell>20: 0</hb-cell></hb-row>
+      <hb-row key="w3"><hb-cell>21: 1</hb-cell><hb-cell>22: 0</hb-cell><hb-cell>23: 2</hb-cell><hb-cell>24: 1</hb-cell><hb-cell>25: 0</hb-cell><hb-cell>26: 0</hb-cell><hb-cell>27: 0</hb-cell></hb-row>
+      <hb-row key="w4"><hb-cell>28: 1</hb-cell><hb-cell>29: 0</hb-cell><hb-cell>30: 1</hb-cell><hb-cell>31: 0</hb-cell><hb-cell>1 января: 0</hb-cell><hb-cell>2: 0</hb-cell><hb-cell>3: 0</hb-cell></hb-row>
+    </hb-col-table>
+  </hb-panel>
+
+  <hb-panel title="11 декабря" tip="Список выбранного дня. Время публикации показано по часам компьютера.">
+    <hb-col-table id="month-day" label="Выбранный день, 11 декабря" min-width="360px">
+      <hb-col key="title" label="Материал" primary width="minmax(150px, 1.6fr)"></hb-col>
+      <hb-col key="state" label="Состояние" width="130px"></hb-col>
+      <hb-col key="acts" label="" width="120px"></hb-col>
+      <hb-row key="d1" data-ent="mat:cyprus-residency" data-hide-if="$.moved=1">
+        <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Кипр: ВНЖ через покупку</a><span class="hbct__l2">Сторис</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.stage" tone="muted">Публикация</hb-badge></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-open="move-material" data-roles="admin rm mar smm">Перенести</button></hb-cell>
+      </hb-row>
+      <hb-row key="d2" data-ent="mat:marbella-three-villas">
+        <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Марбелья: три виллы у моря</a><span class="hbct__l2">Карусель</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.stage" tone="ok">Результат</hb-badge></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" disabled data-tip="Материал уже вышел: его дату не перенести" data-roles="admin rm mar smm" data-act="toast:Материал уже вышел, его дату не перенести">Перенести</button></hb-cell>
+      </hb-row>
+      <hb-row key="d3">
+        <hb-cell><a class="hbct__l1" href="63-marketing-publish.html">Кипр: ВНЖ через покупку</a><span class="hbct__l2">публикация в Instagram, 18:30</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">Запланировано</hb-badge></hb-cell>
+        <hb-cell></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-panel>
+  </div>
+</div>
+
+<hb-confirm id="propose-confirm" title="Предложить новый план?" confirm="Предложить" data-roles="admin rm mar smm" data-act="mkplan:cfg.proposed=1; log:mkplan:cfg|plan|sparkles|ai|План предложен заново|Непринятые пункты заменены, расход списан; toast:План предложен заново, расход списан">Непринятые пункты заменятся, расход спишется заново.</hb-confirm>
+<hb-confirm id="accept-build-confirm" title="Принять и собрать?" confirm="Принять и собрать" data-roles="admin rm" data-act="mkplan:p1.status=accepted; mkplan:p2.status=accepted; mkplan:p3.status=accepted; mat:plan-p1.exists=1; mat:plan-p2.exists=1; mat:plan-p3.exists=1; mat:plan-p1.build=building; mat:plan-p2.build=building; mat:plan-p3.build=building; mkplan:cfg.accepted=1; log:mkplan:cfg|plan|check|in|План принят и собирается|Пункты стали материалами на стадии «Идея», сборка запущена; toast:План принят: создано 3 материала, сборка запущена">Пункты станут материалами на стадии «Идея». <hb-info-tip text="Каждый пункт станет материалом на стадии «Идея» с плановой датой. Платные сборки поставятся тем пунктам, которые автомат собирает."></hb-info-tip></hb-confirm>
+<hb-confirm id="accept-plain-confirm" title="Принять без сборки?" confirm="Только принять" data-roles="admin rm" data-act="mkplan:p1.status=accepted; mkplan:p2.status=accepted; mkplan:p3.status=accepted; mat:plan-p1.exists=1; mat:plan-p2.exists=1; mat:plan-p3.exists=1; mat:plan-p1.build=none; mat:plan-p2.build=none; mat:plan-p3.build=none; mkplan:cfg.accepted=1; log:mkplan:cfg|plan|check|in|План принят без сборки|Пункты стали материалами на стадии «Идея»; toast:План принят: создано 3 материала без сборки">Материалы создадутся без платной сборки.</hb-confirm>
+
+<hb-modal id="plan-item" data-act="need:#pe-title; $.title=#pe-title; $.why=#pe-why; log:$|plan|pencil|sys|Пункт изменён|Название: {#pe-title}; toast:Пункт плана сохранён" title="Пункт плана" size="m" stack data-roles="admin rm mar smm" data-f-title="Пункт плана: {$.title}">
+  <hb-seg label="Из чего"><hb-option selected>Проект</hb-option><hb-option>Тема</hb-option></hb-seg>
+  <hb-remote-select label="Проект" source="/api/admin/marketing/projects" placeholder="Найдите проект" required>
+    <hb-option meta="от 420 000 $">Dubai Hills Estate, Дубай, ОАЭ</hb-option>
+    <hb-option meta="от 180 000 $">Laguna Residence, Пхукет, Таиланд</hb-option>
+  </hb-remote-select>
+  <hb-text-field label="Тема" placeholder="От 5 до 280 знаков, без ссылок" hint="У предложенного пункта источник не меняется"></hb-text-field>
+  <div class="hb-grid hb-grid--2">
+  <hb-select label="День" required><hb-option selected>Понедельник</hb-option><hb-option>Вторник</hb-option><hb-option>Среда</hb-option><hb-option>Четверг</hb-option><hb-option>Пятница</hb-option><hb-option>Суббота</hb-option><hb-option>Воскресенье</hb-option></hb-select>
+  <hb-multi-select label="Каналы" placeholder="Хотя бы один"><hb-option selected>Telegram</hb-option><hb-option>Блог на сайте</hb-option><hb-option>Instagram</hb-option></hb-multi-select>
+  </div>
+  <hb-chips label="Формат"><hb-option selected>Пост</hb-option><hb-option>Карусель</hb-option><hb-option>Сторис</hb-option><hb-option disabled>Статья</hb-option></hb-chips>
+  <p class="note">«Статья» только по теме: у источника «Проект» погашена.</p>
+  <hb-text-field id="pe-title" data-f="$.title" label="Название" required hint="До 200 знаков"></hb-text-field>
+  <hb-textarea id="pe-why" data-f="$.why" label="Зачем" hint="До 300 знаков"></hb-textarea>
+  <p class="note">До 30 пунктов на неделю. При смене формата каналы ставятся по умолчанию.</p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+<hb-modal id="plan-item-new" data-live-only data-act="need:#pa-title; mkplan:p4.exists=1; mkplan:p4.status=proposed; mkplan:p4.title=#pa-title; mkplan:p4.why=#pa-why; log:mkplan:p4|plan|plus|sys|Пункт добавлен|{#pa-title}; toast:Пункт «{#pa-title}» добавлен в план" title="Новый пункт плана" size="m" stack data-roles="admin rm mar smm">
+  <hb-seg label="Из чего"><hb-option selected>Проект</hb-option><hb-option>Тема</hb-option></hb-seg>
+  <hb-remote-select label="Проект" source="/api/admin/marketing/projects" placeholder="Найдите проект" required>
+    <hb-option meta="от 420 000 $">Dubai Hills Estate, Дубай, ОАЭ</hb-option>
+    <hb-option meta="от 180 000 $">Laguna Residence, Пхукет, Таиланд</hb-option>
+  </hb-remote-select>
+  <hb-text-field label="Тема" placeholder="От 5 до 280 знаков, без ссылок" hint="У предложенного пункта источник не меняется"></hb-text-field>
+  <div class="hb-grid hb-grid--2">
+  <hb-select label="День" required><hb-option selected>Понедельник</hb-option><hb-option>Вторник</hb-option><hb-option>Среда</hb-option><hb-option>Четверг</hb-option><hb-option>Пятница</hb-option><hb-option>Суббота</hb-option><hb-option>Воскресенье</hb-option></hb-select>
+  <hb-multi-select label="Каналы" placeholder="Хотя бы один"><hb-option selected>Telegram</hb-option><hb-option>Блог на сайте</hb-option><hb-option>Instagram</hb-option></hb-multi-select>
+  </div>
+  <hb-chips label="Формат"><hb-option selected>Пост</hb-option><hb-option>Карусель</hb-option><hb-option>Сторис</hb-option><hb-option disabled>Статья</hb-option></hb-chips>
+  <p class="note">«Статья» только по теме: у источника «Проект» погашена.</p>
+  <hb-text-field id="pa-title" label="Название" required hint="До 200 знаков"></hb-text-field>
+  <hb-textarea id="pa-why" label="Зачем" hint="До 300 знаков"></hb-textarea>
+  <p class="note">До 30 пунктов на неделю. При смене формата каналы ставятся по умолчанию.</p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="move-material" title="Перенести материал" size="s" stack data-roles="admin rm mar smm" data-act="need:#mv-date; $.moved=1; $.plannedDate=#mv-date; log:$|plan|calendar|sys|Плановая дата перенесена|Новая дата: {#mv-date}; toast:Плановая дата перенесена на {#mv-date}">
+  <hb-date-pick id="mv-date" label="Новая дата" hint="Утверждение и версия остаются"></hb-date-pick>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Перенести</button>
+</hb-modal>
+
+<h2 data-mock-only>Состояния макета</h2>
+<hb-notice tone="warn" icon="clock" title="Пишем план недели" data-roles="admin rm mar smm" data-mock-only>До двух минут, экран обновится сам.</hb-notice>
+<hb-loading shape="list" rows="4" data-mock-only></hb-loading>
+<hb-notice tone="err" icon="triangle-alert" title="План не составлен" data-roles="admin rm mar smm" data-mock-only>Годных пунктов нет, предложите ещё раз.</hb-notice>
+<hb-notice tone="err" icon="triangle-alert" title="План успели изменить" data-roles="admin rm mar smm" data-mock-only>Обновите страницу.</hb-notice>
+<hb-notice tone="warn" icon="triangle-alert" title="Потолок расходов не задан" data-roles="admin rm mar" data-mock-only>План не предложить.</hb-notice>
+<hb-empty icon="calendar" title="На эту неделю плана нет" compact data-mock-only>Предложите план кнопкой в шапке. <hb-info-tip text="Система подберёт материалы по проектам и темам."></hb-info-tip></hb-empty>
+<hb-empty kind="error" title="Не удалось загрузить план" compact data-mock-only>Сервер не ответил.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть неделю и месяц: вкладки «Неделя» и «Месяц» (hb-tabs), дни недели панелями, сетка и список дня; страница открыта admin, rm, mar, smm (data-page-roles).</li>
+<li>«Предложить план» (платный ИИ): акцентная кнопка в шапке, подтверждение «Предложить новый план?», подпись «Расход: до 0,30 $» (скрыта у SMM).</li>
+<li>«Добавить пункт», «Изменить», «Убрать»: кнопка в шапке и кнопки в строках «Предложено»; окно «Пункт плана» (Из чего, Проект/Тема, День, Формат, Название, Зачем, Каналы).</li>
+<li>«Перенести» плановую дату: кнопка в списке дня месяца, окно «Перенести материал»; у вышедшего материала кнопка погашена с подсказкой.</li>
+<li>«Принять и собрать», «Только принять» (в строке прав «Принять без сборки»): кнопки в шапке с data-roles admin rm, подтверждения; «Продолжить» - в плашке «Принято 5 из 9 пунктов», admin rm; МАР и SMM их не видят.</li>
+<li>Расхождение: в тексте отказа принятия называется только руководитель маркетинга, принимает и Админ; на макете кнопки у обеих ролей.</li>
+<li>Состояния: пустая неделя, план пишется, не составлен, конфликт версии, потолок не задан, ошибка загрузки; плашки результата принятия сверху.</li>
+<li>Пунктов BIT-145 нет.</li>
+<li>НУЖЕН КОМПОНЕНТ: сетка месяца со счётчиком в каждом дне и выбором дня (PlanMonth); сейчас таблица недель.</li>
+<li>Переключатель «Неделя / Месяц» с панелями - hb-tabs с panel (уже есть в библиотеке; сегмент, который переключает панели, есть в hb-list-screen через hb-view). В текущей админке это HbSeg.</li>
+<li>Вид (проход 13.12.2026): над днями недели три плитки (пунктов, предложено с кольцом 3 из 6, материалов), над месяцем две плитки по сетке (25 в декабре, занято 16 дней из 31); «Декабрь 2026» и «11 декабря» рядом; в окне «Пункт плана» день и каналы парой. Дни недели остались панелями с таблицами.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: значок alert-triangle (нет в спрайте) заменён на triangle-alert в 5 плашках; ключевые проверки grep (select, table, style, свои классы, тире) чисты ; нужны компоненты: сетка месяца со счётчиком в каждом дне и выбором дня (PlanMonth), переключатель вида Неделя / Месяц с панелями (HbSeg панели не переключает) ; не исправить: нет -->
+</body></html>

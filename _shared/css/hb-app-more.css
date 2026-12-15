@@ -1,0 +1,65 @@
+/*
+ * «Ещё», поиск и колокольчик телефонного каркаса кабинета агента (замысел приложения агента, разделы 2.2 и 2.4, запрос 5):
+ * src/components/partner/app/AppMore.tsx (импорт отсюда), AppSearch.tsx, AppInbox.tsx. Вид по принятому макету (maket/css/app.css:
+ * плитки .qa; maket/css/s-core.css: подписи групп .m-g__h, поиск .sr-*). Цвета, шрифты и скругления только токенами кита;
+ * hb-kab.css и hb-app.css не меняются.
+ *
+ * Слои поиска и уведомлений - окна кита (dialog.drawer), они рисуются в корне .hb, а не внутри .kab--app, поэтому правила
+ * стоят под своими классами (app-*, drawer--app), которых в прежней рамке и в других кабинетах нет.
+ *
+ * Высоту окна браузера здесь не брать (100vh, 100dvh): в окне Telegram окно выше видимой части, и низ слоя уезжал бы за край.
+ * Слой во весь экран берёт высоту оболочки --hb-kab-h (в окне Telegram её ставит адаптер), без неё - высоту окна раскладки.
+ */
+
+/* подпись группы «Ещё» и выдачи поиска: обычным регистром, без разрядки, приглушённо (макет .m-g__h) */
+:where(.hb) .app-more__h { margin: 0; padding: 0 4px 8px; font: 500 var(--hb-fs-cap)/18px var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--hb-ink-3); }
+
+/* группа разделов «Ещё»: карточка строк, у строки значок в квадрате, подпись и стрелка; черта между строками от подписи (макет .card.list, .m-row) */
+:where(.hb) .app-more__list { margin: 0; padding: 0; overflow: hidden; list-style: none; border: 1px solid var(--hb-line); border-radius: var(--hb-r-xl); background: var(--hb-paper); }
+:where(.hb) .app-more__list > li { position: relative; }
+:where(.hb) .app-more__list > li + li::before { content: ""; position: absolute; top: 0; left: 56px; right: 0; height: 1px; background: var(--hb-line); }
+:where(.hb) .app-more__list :is(a, button) { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 12px; border: 0; background: none; color: var(--hb-ink); font: 500 var(--hb-fs-text)/22px var(--font-ui); text-align: start; text-decoration: none; cursor: pointer; }
+:where(.hb) .app-more__list :is(a, button) > span:not(.badge, .app-more__ic) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.hb) .app-more__list :is(a, button):active { background: var(--hb-sunken); }
+:where(.hb) .app-more__list :is(a, button):focus-visible { outline: 2px solid var(--hb-accent); outline-offset: -2px; }
+:where(.hb) .app-more__ic { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--hb-r-s); background: var(--hb-sunken); color: var(--hb-ink-2); }
+:where(.hb) .app-more__ic .ic { width: var(--hb-ic-m); height: var(--hb-ic-m); }
+:where(.hb) .app-more__chev { flex: none; width: var(--hb-ic-m); height: var(--hb-ic-m); color: var(--hb-ink-3); }
+@media (hover: hover) { :where(.hb) .app-more__list :is(a, button):hover { background: var(--hb-sunken); } }
+/* опасная строка («Удалить учётную запись», запрос М18): подпись и значок тоном ошибки, как тихая опасная кнопка прежнего профиля (.btn--danger.btn--quiet); стрелка прежняя */
+:where(.hb) .app-more__list :is(a, button).is-danger, :where(.hb) .app-more__list .is-danger .app-more__ic { color: var(--hb-err); }
+
+/* быстрые действия: ровная сетка по четыре плитки (у сотрудника шесть по три), круг значка на подложке акцента (макет .qa) */
+:where(.hb) .app-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 4px; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .app-tiles--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:where(.hb) .app-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 44px; padding: 4px 4px; border: 0; border-radius: var(--hb-r-m); background: none; color: var(--hb-ink-2); font: 500 var(--hb-fs-min)/16px var(--font-ui); text-align: center; overflow-wrap: break-word; cursor: pointer; }
+/* узкие окна (приёмка стенда 02.12.2026, запрос М19): на 360 «Скопировать» (около 75 px кеглем 12) не помещалось в подпись 73 px и рвалось
+   посреди слова. Кегль уже наименьший в ките (--hb-fs-min), поэтому место даёт сетка: до 389 без бокового зазора и полей плитки (подпись
+   80 на 360, 83,75 на 375: неделимое «В поддержку» около 75-76 px и в системном шрифте iPhone), а уже 360 четыре столбца ещё и заходят на
+   поля листа (20 px) на 16 px с каждой стороны: 78 на 320. На 390 и шире вид прежний (подпись 80,5 на 390).
+   Перенос break-word рвёт слово, только если оно не помещается в строку целиком (защита от вылезания очень длинного слова). */
+@media (max-width: 389px) { :where(.hb) .app-tiles { column-gap: 0; } :where(.hb) .app-tile { padding-inline: 0; } }
+@media (max-width: 359px) { :where(.hb) .app-tiles:not(.app-tiles--3) { margin-inline: calc(-1 * var(--hb-sp-4)); } }
+:where(.hb) .app-tile__ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--hb-r-xl); background: var(--hb-tint); color: var(--hb-accent-text); transition: transform var(--hb-dur-1); }
+:where(.hb) .app-tile__ic .ic { width: var(--hb-ic-l); height: var(--hb-ic-l); }
+:where(.hb) .app-tile:active .app-tile__ic { transform: scale(.94); }
+:where(.hb) .app-tile:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { :where(.hb) .app-tile__ic { transition: none; } }
+
+/* слой во весь экран поверх каркаса: поиск (макет: layer full) и уведомления колокольчика (макет: экран второго уровня) */
+:where(.hb) .drawer.drawer--app { inset: auto 0 0 0; width: 100%; height: auto; max-height: calc(var(--hb-kab-h, 100%) - 40px); margin: auto 0 0; border-left: 0; border-top: 1px solid var(--hb-line); border-radius: var(--hb-r-xxl) var(--hb-r-xxl) 0 0; box-shadow: none; }
+:where(.hb) .drawer.drawer--app[open] { animation-name: hb-kab-sheet-in; }
+/* только поиск остаётся слоем во весь экран; уведомления и им подобные листы - снизу, высота по содержимому, предел под системной полосой (аудит 29.11.2026) */
+:where(.hb) .drawer.drawer--app:has(.app-search__bar) { inset: 0 0 auto 0; height: var(--hb-kab-h, 100%); max-height: none; margin: 0; border-top: 0; border-radius: 0; padding-top: var(--hb-safe-top, env(safe-area-inset-top, 0px)); }
+:where(.hb) .drawer.drawer--app[open]:has(.app-search__bar) { animation-name: hb-drawer-in; }
+:where(.hb) .drawer.drawer--app > .drawer__body:last-child { padding-bottom: max(20px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px)); }
+
+/* поиск: поле и «Отмена» в шапке слоя, выдача прокручивается, строка «Спросить Спутника» внизу (макет .sr-*) */
+:where(.hb) .app-search__bar { gap: 4px; padding: 8px 8px 8px 16px; }
+:where(.hb) .app-search__bar > .search { flex: 1; }
+:where(.hb) .app-search__res { gap: 20px; padding-block: 12px 16px; }
+:where(.hb) .app-search__ask { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 16px max(10px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px)); border: 0; border-top: 1px solid var(--hb-line); background: var(--hb-paper); color: var(--hb-ink-3); font: 400 var(--hb-fs-cap)/18px var(--font-ui); text-align: start; cursor: pointer; }
+:where(.hb) .app-search__ask > .ic:first-child { color: var(--hb-accent-text); }
+:where(.hb) .app-search__ask > span { display: grid; flex: 1; min-width: 0; }
+:where(.hb) .app-search__ask b { font: 600 var(--hb-fs-ui)/20px var(--font-ui); color: var(--hb-ink); }
+:where(.hb) .app-search__ask:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: -2px; }

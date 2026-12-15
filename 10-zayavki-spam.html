@@ -1,0 +1,269 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявки · Спам - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="zayavki" data-tab="spam" data-page-roles="admin fin rpo mpo mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div data-mock-only>
+<div class="row--gap">
+  
+</div>
+
+
+
+<hb-panel>
+  <hb-sec-head title="Спам сейчас" tip="Балл - уверенность скоринга, что это спам, из 100. Низкий балл у заявки в спаме - повод проверить её первой и вернуть кнопкой «Не спам»."></hb-sec-head>
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="В спаме" value="5" note="заявок в очереди" data-cnt="spam.state=spam"></hb-kpi>
+    <hb-kpi label="Скорее живые" value="3" tone="warn" note="из 5, балл ниже 50" ring="60" tip="Проверьте первыми: балл низкий, текст осмысленный." data-cnt="spam.state=spam & spam.alive=1"></hb-kpi>
+    <hb-kpi label="Отмечены вручную" value="2" note="из 5" ring="40" data-cnt="spam.state=spam & spam.manual=1"></hb-kpi>
+    <hb-kpi label="Средний балл" value="54" note="из 100" ring="54"></hb-kpi>
+  </hb-kpi-grid>
+  <div class="ov-grid ov-grid--even">
+    <div class="stack">
+      <h3 class="h5">Балл по заявкам</h3>
+      <hb-bar-list label="Балл спама по заявкам" max="100">
+        <hb-option value="92" tone="err" open="spam-2-card">Б. Сидоров</hb-option>
+        <hb-option value="78" tone="err" open="spam-3-card">В. Кузнецов</hb-option>
+        <hb-option value="44" tone="warn" open="spam-4-card">Г. Ахметова</hb-option>
+        <hb-option value="31" tone="warn" open="spam-1-card">А. Орлов</hb-option>
+        <hb-option value="27" tone="warn" open="spam-5-card">Д. Волков</hb-option>
+      </hb-bar-list>
+    </div>
+    <div class="stack">
+      <h3 class="h5">Источники</h3>
+      <hb-share-bar label="Спам по источникам" total="5">
+        <hb-option value="2" tone="1">Форма сайта</hb-option>
+        <hb-option value="1" tone="2">Лендинг</hb-option>
+        <hb-option value="1" tone="3">Реклама Facebook</hb-option>
+        <hb-option value="1" tone="4">Telegram-бот</hb-option>
+      </hb-share-bar>
+    </div>
+  </div>
+</hb-panel>
+
+</div>
+
+<hb-list-screen label="Заявки: Сортировка, Потеряна: спам">
+  <div slot="head" class="row--gap"><span class="note">Сортировка, плитка «Потеряна»: спам. Эти заявки не маршрутизируются.</span><button type="button" class="btn" data-roles="admin rpo" data-act="toast:Файл CSV сформирован: заявки из спама"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Экспорт CSV (5)</button></div>
+  <hb-option count="5" selected data-cnt="app,req,prj.status=spam">Спам</hb-option>
+<hb-notice slot="notice" icon="shield-alert" title="Эти заявки не маршрутизируются">Живого клиента верните кнопкой «Не спам». <hb-info-tip text="Скоринга и распределения нет, пока человек не решит иначе. Это очередь с выходом, а не архив мусора. Заявки, помеченные спамом в «Неразобранных» и в карточке, тоже попадают сюда."></hb-info-tip></hb-notice>
+  <hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки" for="spam-list" label="Фильтры спама">
+    <hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
+  </hb-list-filter-bar>
+
+  <hb-view key="list" label="Список" icon="list" selected>
+  <hb-col-table id="spam-list" label="Спам" min-width="1380px">
+    <hb-col key="date" label="Дата" width="150px"></hb-col>
+    <hb-col key="name" label="Клиент" primary width="minmax(170px, 1fr)"></hb-col>
+    <hb-col key="contact" label="Контакты" width="minmax(190px, 1fr)"></hb-col>
+    <hb-col key="src" label="Источник" width="minmax(170px, 1fr)"></hb-col>
+    <hb-col key="text" label="Обращение" width="minmax(260px, 2fr)"></hb-col>
+    <hb-col key="score" label="Балл" numeric width="110px"></hb-col>
+    <hb-col key="reasons" label="Причины" width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-row data-ent="req:ld_sp001" data-show-if="$.status=spam" key="spam-1" open="spam-1-card" data-card-row="req:ld_sp001">
+        <hb-cell sort="2026-12-12 10:14"><span class="hbct__l1">12.12.2026 10:14</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент А. Орлов</span><hb-badge tone="warn">Отмечен вручную</hb-badge></hb-cell>
+        <hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+971 50 000 00 21</span><span class="hbct__l2">orlov.a@example.com</span></span></hb-cell>
+        <hb-cell><span class="hbct__l1">Форма сайта</span><span class="hbct__l2">Сайт, главная</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Квартира в Дубае до 400 тыс.</span></hb-cell>
+        <hb-cell sort="31"><hb-badge tone="warn">31 из 100</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">Мало совпадений</span><span class="hbct__l2">ещё 2 причины</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент А. Орлов">
+          <hb-item icon="shield-check" open="spam-restore" data-roles="admin rpo mpo mi" data-view="fin">Не спам</hb-item>
+          <hb-item icon="trash-2" tone="danger" open="spam-del" data-roles="admin rpo mi" data-view="fin">Удалить заявку</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row data-ent="req:ld_sp002" data-show-if="$.status=spam" key="spam-2" open="spam-2-card" data-card-row="req:ld_sp002">
+        <hb-cell sort="2026-12-12 09:02"><span class="hbct__l1">12.12.2026 09:02</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент Б. Сидоров</span></hb-cell>
+        <hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+7 700 000 00 22</span><span class="hbct__l2">bot.b@example.com</span></span></hb-cell>
+        <hb-cell><span class="hbct__l1">Лендинг</span><span class="hbct__l2">Лендинг Таиланд</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Купите SEO продвижение!!!</span></hb-cell>
+        <hb-cell sort="92"><hb-badge tone="err">92 из 100</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">Ссылка в тексте</span><span class="hbct__l2">ещё 2 причины</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент Б. Сидоров">
+          <hb-item icon="shield-check" open="spam-restore" data-roles="admin rpo mpo mi" data-view="fin">Не спам</hb-item>
+          <hb-item icon="trash-2" tone="danger" open="spam-del" data-roles="admin rpo mi" data-view="fin">Удалить заявку</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row data-ent="req:ld_sp003" data-show-if="$.status=spam" key="spam-3" open="spam-3-card" data-card-row="req:ld_sp003">
+        <hb-cell sort="2026-12-11 22:47"><span class="hbct__l1">11.12.2026 22:47</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент В. Кузнецов</span></hb-cell>
+        <hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+90 500 000 00 23</span><span class="hbct__l2">kuz.v@example.com</span></span></hb-cell>
+        <hb-cell><span class="hbct__l1">Реклама Facebook</span><span class="hbct__l2">Turkey Q4</span></hb-cell>
+        <hb-cell><span class="hbct__l1">asdf qwer 123</span></hb-cell>
+        <hb-cell sort="78"><hb-badge tone="err">78 из 100</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">Бессмысленный текст</span><span class="hbct__l2">ещё 2 причины</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент В. Кузнецов">
+          <hb-item icon="shield-check" open="spam-restore" data-roles="admin rpo mpo mi" data-view="fin">Не спам</hb-item>
+          <hb-item icon="trash-2" tone="danger" open="spam-del" data-roles="admin rpo mi" data-view="fin">Удалить заявку</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row data-ent="req:ld_sp004" data-show-if="$.status=spam" key="spam-4" open="spam-4-card" data-card-row="req:ld_sp004">
+        <hb-cell sort="2026-12-11 15:30"><span class="hbct__l1">11.12.2026 15:30</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент Г. Ахметова</span></hb-cell>
+        <hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+7 701 000 00 24</span><span class="hbct__l2">akhmetova@example.com</span></span></hb-cell>
+        <hb-cell><span class="hbct__l1">Telegram-бот</span><span class="hbct__l2">Бот Housebook</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Ипотека в Испании?</span></hb-cell>
+        <hb-cell sort="44"><hb-badge tone="warn">44 из 100</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">Новый номер</span><span class="hbct__l2">ещё 2 причины</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент Г. Ахметова">
+          <hb-item icon="shield-check" open="spam-restore" data-roles="admin rpo mpo mi" data-view="fin">Не спам</hb-item>
+          <hb-item icon="trash-2" tone="danger" open="spam-del" data-roles="admin rpo mi" data-view="fin">Удалить заявку</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row data-ent="req:ld_sp005" data-show-if="$.status=spam" key="spam-5" open="spam-5-card" data-card-row="req:ld_sp005">
+        <hb-cell sort="2026-12-10 11:05"><span class="hbct__l1">10.12.2026 11:05</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент Д. Волков</span><hb-badge tone="warn">Отмечен вручную</hb-badge></hb-cell>
+        <hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+971 55 000 00 25</span><span class="hbct__l2">volkov.d@example.com</span></span></hb-cell>
+        <hb-cell><span class="hbct__l1">Форма сайта</span><span class="hbct__l2">Сайт, каталог</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Помещение под кофейню</span></hb-cell>
+        <hb-cell sort="27"><hb-badge tone="warn">27 из 100</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">Мало совпадений</span><span class="hbct__l2">ещё 1 причина</span></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент Д. Волков">
+          <hb-item icon="shield-check" open="spam-restore" data-roles="admin rpo mpo mi" data-view="fin">Не спам</hb-item>
+          <hb-item icon="trash-2" tone="danger" open="spam-del" data-roles="admin rpo mi" data-view="fin">Удалить заявку</hb-item>
+        </hb-menu>
+      </hb-row>
+  <hb-row data-live-only data-ent="req:ld_e1f44" data-show-if="$.status=spam" open="spam-lead-card" data-card-row="req:ld_e1f44"><hb-cell sort="2026-12-11 09:31"><span class="hbct__l1">2026-12-11 09:31</span></hb-cell><hb-cell><span class="hbct__l1">11.12.2026 09:31 Клиент М. Соколов</span><hb-badge tone="warn">Отмечен вручную</hb-badge></hb-cell><hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+971 55 000 00 16</span></span></hb-cell><hb-cell><span class="hbct__l1">Сортировка входящих</span></hb-cell><hb-cell><span class="hbct__l1">Заявка без источника</span></hb-cell><hb-cell sort="0"><hb-badge tone="neutral">Вручную</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Отмечен при разборе на странице «Сортировка»</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент М. Соколов"><hb-item icon="shield-check" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=unclassified; $.type=-; srt:ld_e1f44.type=-; srt:ld_e1f44.sortSt=unclassified; srt:ld_e1f44.pending=-; log:$|status|shield-check|in|Не спам|Заявка вернулась в неразобранные на странице «Сортировка»; toast:Заявка вернулась в сортировку">Не спам</hb-item><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве; toast:Заявка удалена">Удалить заявку</hb-item></hb-menu></hb-row>
+<hb-row data-live-only data-ent="req:PO-20931" data-show-if="$.status=spam" open="spam-unc-card" data-card-row="req:PO-20931"><hb-cell sort="2026-12-12 09:41"><span class="hbct__l1">2026-12-12 09:41</span></hb-cell><hb-cell><span class="hbct__l1">12.12.2026 09:41</span><hb-badge tone="warn">Отмечен вручную</hb-badge></hb-cell><hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+971 50 000 00 11</span></span></hb-cell><hb-cell><span class="hbct__l1">Неразобранные, PO-20931</span></hb-cell><hb-cell><span class="hbct__l1">Обращение без правила</span></hb-cell><hb-cell sort="0"><hb-badge tone="neutral">Вручную</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Удалено на странице «Неразобранные»</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент А. Лебедев"><hb-item icon="shield-check" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=unclassified; $.unc.status=new; log:$|status|shield-check|in|Не спам|Заявка вернулась в неразобранные; toast:Заявка вернулась в «Неразобранные»">Не спам</hb-item><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; $.unc.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве; toast:Заявка удалена">Удалить заявку</hb-item></hb-menu></hb-row>
+<hb-row data-live-only data-ent="req:PO-20927" data-show-if="$.status=spam" open="spam-unc-card" data-card-row="req:PO-20927"><hb-cell sort="2026-12-12 08:15"><span class="hbct__l1">2026-12-12 08:15</span></hb-cell><hb-cell><span class="hbct__l1">12.12.2026 08:15</span><hb-badge tone="warn">Отмечен вручную</hb-badge></hb-cell><hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+7 700 000 00 12</span></span></hb-cell><hb-cell><span class="hbct__l1">Неразобранные, PO-20927</span></hb-cell><hb-cell><span class="hbct__l1">Обращение без правила</span></hb-cell><hb-cell sort="0"><hb-badge tone="neutral">Вручную</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Удалено на странице «Неразобранные»</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент Б. Соколова"><hb-item icon="shield-check" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=unclassified; $.unc.status=new; log:$|status|shield-check|in|Не спам|Заявка вернулась в неразобранные; toast:Заявка вернулась в «Неразобранные»">Не спам</hb-item><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; $.unc.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве; toast:Заявка удалена">Удалить заявку</hb-item></hb-menu></hb-row>
+<hb-row data-live-only data-ent="req:PO-20915" data-show-if="$.status=spam" open="spam-unc-card" data-card-row="req:PO-20915"><hb-cell sort="2026-12-11 17:02"><span class="hbct__l1">2026-12-11 17:02</span></hb-cell><hb-cell><span class="hbct__l1">11.12.2026 17:02</span><hb-badge tone="warn">Отмечен вручную</hb-badge></hb-cell><hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+90 530 000 00 13</span></span></hb-cell><hb-cell><span class="hbct__l1">Неразобранные, PO-20915</span></hb-cell><hb-cell><span class="hbct__l1">Обращение без правила</span></hb-cell><hb-cell sort="0"><hb-badge tone="neutral">Вручную</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Удалено на странице «Неразобранные»</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент В. Орлов"><hb-item icon="shield-check" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=unclassified; $.unc.status=new; log:$|status|shield-check|in|Не спам|Заявка вернулась в неразобранные; toast:Заявка вернулась в «Неразобранные»">Не спам</hb-item><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; $.unc.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве; toast:Заявка удалена">Удалить заявку</hb-item></hb-menu></hb-row>
+<hb-row data-live-only data-ent="req:PO-20898" data-show-if="$.status=spam" open="spam-unc-card" data-card-row="req:PO-20898"><hb-cell sort="2026-12-10 19:48"><span class="hbct__l1">2026-12-10 19:48</span></hb-cell><hb-cell><span class="hbct__l1">10.12.2026 19:48</span><hb-badge tone="warn">Отмечен вручную</hb-badge></hb-cell><hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+7 701 000 00 15</span></span></hb-cell><hb-cell><span class="hbct__l1">Неразобранные, PO-20898</span></hb-cell><hb-cell><span class="hbct__l1">Обращение без правила</span></hb-cell><hb-cell sort="0"><hb-badge tone="neutral">Вручную</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Удалено на странице «Неразобранные»</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент Д. Ахметов"><hb-item icon="shield-check" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=unclassified; $.unc.status=new; log:$|status|shield-check|in|Не спам|Заявка вернулась в неразобранные; toast:Заявка вернулась в «Неразобранные»">Не спам</hb-item><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; $.unc.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве; toast:Заявка удалена">Удалить заявку</hb-item></hb-menu></hb-row>
+<hb-row data-live-only data-ent="req:PO-20902" data-show-if="$.status=spam" open="spam-unc-card" data-card-row="req:PO-20902"><hb-cell sort="2026-12-11 11:30"><span class="hbct__l1">2026-12-11 11:30</span></hb-cell><hb-cell><span class="hbct__l1">11.12.2026 11:30</span><hb-badge tone="warn">Отмечен вручную</hb-badge></hb-cell><hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+66 80 000 00 14</span></span></hb-cell><hb-cell><span class="hbct__l1">Неразобранные, PO-20902</span></hb-cell><hb-cell><span class="hbct__l1">Обращение без правила</span></hb-cell><hb-cell sort="0"><hb-badge tone="neutral">Вручную</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Удалено на странице «Неразобранные»</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент Г. Ким"><hb-item icon="shield-check" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=unclassified; $.unc.status=new; log:$|status|shield-check|in|Не спам|Заявка вернулась в неразобранные; toast:Заявка вернулась в «Неразобранные»">Не спам</hb-item><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; $.unc.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве; toast:Заявка удалена">Удалить заявку</hb-item></hb-menu></hb-row>
+<hb-row data-live-only data-ent="req:PO-20880" data-show-if="$.status=spam" open="spam-unc-card" data-card-row="req:PO-20880"><hb-cell sort="2026-12-10 10:05"><span class="hbct__l1">2026-12-10 10:05</span></hb-cell><hb-cell><span class="hbct__l1">10.12.2026 10:05</span><hb-badge tone="warn">Отмечен вручную</hb-badge></hb-cell><hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">+971 55 000 00 16</span></span></hb-cell><hb-cell><span class="hbct__l1">Неразобранные, PO-20880</span></hb-cell><hb-cell><span class="hbct__l1">Обращение без правила</span></hb-cell><hb-cell sort="0"><hb-badge tone="neutral">Вручную</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Удалено на странице «Неразобранные»</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Клиент Е. Титов"><hb-item icon="shield-check" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=unclassified; $.unc.status=new; log:$|status|shield-check|in|Не спам|Заявка вернулась в неразобранные; toast:Заявка вернулась в «Неразобранные»">Не спам</hb-item><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; $.unc.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве; toast:Заявка удалена">Удалить заявку</hb-item></hb-menu></hb-row>
+<template data-repeat="app,req,prj|status=spam & r10!=1"><hb-row data-live-only data-ent="$" open="spam-lead-card" data-card-row="{$}"><hb-cell sort="{$.created}"><span class="hbct__l1">{$.created}</span></hb-cell><hb-cell><span class="hbct__l1">{$.client.name}</span><hb-badge tone="warn">Отмечен вручную</hb-badge></hb-cell><hb-cell><span data-roles="admin fin rpo mpo mi"><span class="hbct__l1">{$.client.phone}</span></span></hb-cell><hb-cell><span class="hbct__l1">Карточка заявки</span></hb-cell><hb-cell><span class="hbct__l1">Отмечена из карточки</span></hb-cell><hb-cell sort="0"><hb-badge tone="neutral">Вручную</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Отмечена спамом в карточке заявки</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки"><hb-item icon="shield-check" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=new; log:$|status|shield-check|in|Не спам|Заявка возвращена из спама; toast:Заявка вернулась из спама">Не спам</hb-item><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве; toast:Заявка удалена">Удалить заявку</hb-item></hb-menu></hb-row></template>
+</hb-col-table>
+  </hb-view>
+
+  <hb-list-foot slot="foot" cursor pager text="Показано 5 из 5" page="1" page-size="50" data-cnt="app,req,prj.status=spam"></hb-list-foot>
+</hb-list-screen>
+
+<hb-drawer id="spam-1-card" title="Спам: Клиент А. Орлов" eyebrow="Заявка в очереди спама" width="1080">
+  <div class="stack">
+    <hb-kpi-grid cols="2">
+      <hb-kpi label="Балл" value="31" tone="warn" note="из 100" ring="31"></hb-kpi>
+      <hb-kpi label="Пометка" value="Вручную" note="сотрудник"></hb-kpi>
+    </hb-kpi-grid>
+    <hb-next-step tone="warn" source="Решение человека">Отмечен вручную, но балл низкий: скорее всего клиент живой.</hb-next-step>
+    <div class="cardframe" data-card="$.card" data-card-mock="req:ld_sp001"></div>
+  </div>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-open="spam-restore" data-roles="admin rpo mpo mi" data-view="fin">Не спам</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=new; log:$|status|shield-check|in|Не спам|Заявка отправлена на скоринг и распределение; toast:Заявка отправлена в работу, из списка спама ушла">Не спам</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--danger" data-open="spam-del" data-roles="admin rpo mi" data-view="fin">Удалить заявку</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве, запись в Bitrix удалена; toast:Заявка удалена, из списка спама ушёл">Удалить заявку</button>
+</hb-drawer>
+<hb-drawer id="spam-2-card" title="Спам: Клиент Б. Сидоров" eyebrow="Заявка в очереди спама" width="1080">
+  <div class="stack">
+    <hb-kpi-grid cols="2">
+      <hb-kpi label="Балл" value="92" tone="err" note="из 100" ring="92"></hb-kpi>
+      <hb-kpi label="Пометка" value="Скоринг" note="автоматически"></hb-kpi>
+    </hb-kpi-grid>
+    <hb-next-step tone="warn" source="Решение человека">Текст похож на рассылку: ссылка, рекламные слова, нет вопроса про недвижимость.</hb-next-step>
+    <div class="cardframe" data-card="$.card" data-card-mock="req:ld_sp002"></div>
+  </div>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-open="spam-restore" data-roles="admin rpo mpo mi" data-view="fin">Не спам</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=new; log:$|status|shield-check|in|Не спам|Заявка отправлена на скоринг и распределение; toast:Заявка отправлена в работу, из списка спама ушла">Не спам</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--danger" data-open="spam-del" data-roles="admin rpo mi" data-view="fin">Удалить заявку</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве, запись в Bitrix удалена; toast:Заявка удалена, из списка спама ушёл">Удалить заявку</button>
+</hb-drawer>
+<hb-drawer id="spam-3-card" title="Спам: Клиент В. Кузнецов" eyebrow="Заявка в очереди спама" width="1080">
+  <div class="stack">
+    <hb-kpi-grid cols="2">
+      <hb-kpi label="Балл" value="78" tone="err" note="из 100" ring="78"></hb-kpi>
+      <hb-kpi label="Пометка" value="Скоринг" note="автоматически"></hb-kpi>
+    </hb-kpi-grid>
+    <hb-next-step tone="warn" source="Решение человека">Тот же телефон прислал три одинаковых обращения за час.</hb-next-step>
+    <div class="cardframe" data-card="$.card" data-card-mock="req:ld_sp003"></div>
+  </div>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-open="spam-restore" data-roles="admin rpo mpo mi" data-view="fin">Не спам</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=new; log:$|status|shield-check|in|Не спам|Заявка отправлена на скоринг и распределение; toast:Заявка отправлена в работу, из списка спама ушла">Не спам</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--danger" data-open="spam-del" data-roles="admin rpo mi" data-view="fin">Удалить заявку</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве, запись в Bitrix удалена; toast:Заявка удалена, из списка спама ушёл">Удалить заявку</button>
+</hb-drawer>
+<hb-drawer id="spam-4-card" title="Спам: Клиент Г. Ахметова" eyebrow="Заявка в очереди спама" width="1080">
+  <div class="stack">
+    <hb-kpi-grid cols="2">
+      <hb-kpi label="Балл" value="44" tone="warn" note="из 100" ring="44"></hb-kpi>
+      <hb-kpi label="Пометка" value="Скоринг" note="автоматически"></hb-kpi>
+    </hb-kpi-grid>
+    <hb-next-step tone="warn" source="Решение человека">Номер не встречался раньше; остальные признаки слабые. Решение за человеком.</hb-next-step>
+    <div class="cardframe" data-card="$.card" data-card-mock="req:ld_sp004"></div>
+  </div>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-open="spam-restore" data-roles="admin rpo mpo mi" data-view="fin">Не спам</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=new; log:$|status|shield-check|in|Не спам|Заявка отправлена на скоринг и распределение; toast:Заявка отправлена в работу, из списка спама ушла">Не спам</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--danger" data-open="spam-del" data-roles="admin rpo mi" data-view="fin">Удалить заявку</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве, запись в Bitrix удалена; toast:Заявка удалена, из списка спама ушёл">Удалить заявку</button>
+</hb-drawer>
+<hb-drawer id="spam-5-card" title="Спам: Клиент Д. Волков" eyebrow="Заявка в очереди спама" width="1080">
+  <div class="stack">
+    <hb-kpi-grid cols="2">
+      <hb-kpi label="Балл" value="27" tone="warn" note="из 100" ring="27"></hb-kpi>
+      <hb-kpi label="Пометка" value="Вручную" note="сотрудник"></hb-kpi>
+    </hb-kpi-grid>
+    <hb-next-step tone="warn" source="Решение человека">Помечена из карточки заявки сотрудником. Текст осмысленный.</hb-next-step>
+    <div class="cardframe" data-card="$.card" data-card-mock="req:ld_sp005"></div>
+  </div>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-open="spam-restore" data-roles="admin rpo mpo mi" data-view="fin">Не спам</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=new; log:$|status|shield-check|in|Не спам|Заявка отправлена на скоринг и распределение; toast:Заявка отправлена в работу, из списка спама ушла">Не спам</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--danger" data-open="spam-del" data-roles="admin rpo mi" data-view="fin">Удалить заявку</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-roles="admin rpo mi" data-view="fin" data-act="$.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве, запись в Bitrix удалена; toast:Заявка удалена, из списка спама ушёл">Удалить заявку</button>
+</hb-drawer>
+
+<hb-drawer id="spam-lead-card" data-f-title="Спам: {$.client.name}" title="Спам: Клиент М. Соколов" eyebrow="Заявка из сортировки" width="1080" data-live-only>
+  <div class="stack">
+    <div class="cardframe" data-card="$.card" data-card-mock="req:ld_e1f44"></div>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=unclassified; $.type=-; srt:ld_e1f44.type=-; srt:ld_e1f44.sortSt=unclassified; srt:ld_e1f44.pending=-; log:$|status|shield-check|in|Не спам|Заявка вернулась в неразобранные на странице «Сортировка»; toast:Заявка вернулась в сортировку">Не спам</button>
+</hb-drawer>
+<hb-drawer id="spam-unc-card" title="Спам: обращение из «Неразобранных»" eyebrow="Заявка в очереди спама" width="1080" data-live-only>
+  <div class="stack">
+    <hb-notice icon="info">Заявка ушла в спам с вкладки «Неразобранные».</hb-notice>
+    <div class="cardframe" data-card="$.card" data-card-mock="req:PO-20931"></div>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.status=unclassified; $.unc.status=new; log:$|status|shield-check|in|Не спам|Заявка вернулась в неразобранные; toast:Заявка вернулась в «Неразобранные»">Не спам</button>
+</hb-drawer>
+<hb-confirm id="spam-restore" title="Это не спам, отправить в работу?" confirm="Отправить" data-roles="admin rpo mpo mi" data-act="$.status=new; log:$|status|shield-check|in|Не спам|Заявка отправлена на скоринг и распределение; toast:Заявка отправлена в работу, из списка спама ушла">Заявка пройдёт скоринг и распределение, итог появится над списком.</hb-confirm>
+
+<hb-confirm id="spam-del" title="Удалить заявку?" tone="danger" confirm="Удалить" data-roles="admin rpo mi" data-act="$.status=deleted; log:$|status|trash-2|bad|Заявка удалена|Заявка в архиве, запись в Bitrix удалена; toast:Заявка удалена, из списка спама ушёл">Заявка уйдёт в архив, тексты клоузеров сотрутся, запись в Bitrix удалится. Отменить нельзя.</hb-confirm>
+
+<div data-mock-only><h2 class="h3">Состояния макета</h2>
+<div class="stack">
+  <p class="note">Список пуст: спама нет.</p>
+  <hb-empty icon="shield-check" title="Спама нет">Все обращения платформа признала живыми.</hb-empty>
+  <p class="note">Ничего не найдено по поиску.</p>
+  <hb-empty kind="filtered" icon="search-x" title="Ничего не найдено">Измените запрос: имя, email или телефон.<button slot="action" type="button" class="btn btn--s">Сбросить поиск</button></hb-empty>
+  <p class="note">Загрузка списка.</p>
+  <hb-loading shape="table" rows="4"></hb-loading>
+  <p class="note">Ошибка загрузки.</p>
+  <hb-empty kind="error" title="Не удалось загрузить спам" compact>Сервер не ответил.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <p class="note">Заявка возвращена в работу: результат словами над таблицей.</p>
+  <hb-notice tone="ok" icon="check" title="Заявка отправлена в работу">Клиент А. Орлов: скоринг пройден, исполнитель Анна Петрова.</hb-notice>
+  <p class="note">Заявка удалена (в архиве), отмены кнопкой нет.</p>
+  <hb-notice tone="ok" icon="trash-2" title="Заявка удалена">Заявка в архиве, запись в Bitrix удалена.</hb-notice>
+  <p class="note">Ошибка действия: роль только смотрит или заявку уже обработал коллега.</p>
+  <hb-notice tone="err" icon="circle-alert">Заявку уже вернул в работу Илья Волков. Список обновлён.</hb-notice>
+</div></div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+  <li>Права: «Смотреть таблицу, искать (имя, email, телефон)» - таблица и строка поиска; страница открыта admin, fin, rpo, mpo, mi (data-page-roles); РК, МК, маркетингу закрыта.</li>
+  <li>Права: «Не спам» - пункт меню строки, кнопка шторки и окно «spam-restore»; admin, rpo, mpo, mi, у ФИН выключено (data-view=fin).</li>
+  <li>Права: «Удалить лид» (архив, сделка Bitrix удаляется, отмены кнопкой нет) - меню строки, шторка, окно «spam-del» с этим текстом; admin, rpo, mi, у ФИН выключено, у МПО нет.</li>
+  <li>Права: «Экспорт CSV» текущей вкладки - кнопка вверху, только admin и rpo.</li>
+  <li>Что есть сейчас сохранено: поясняющая строка про очередь с выходом, колонки Дата, Имя с пометкой «Отмечен вручную», Контакты (телефон и email), Источник, Обращение (в строке начало, целиком в шторке), Балл «N из 100», Причины (в строке первая и число остальных, все в шторке), действия, «Показано N из M» в подвале, результат возврата словами над списком (состояния).</li>
+  <li>BIT-145 4.16 (иначе): удаления физически нет, «Удалить лид» архивирует; спам из «Неразобранных» пришёл сюда и возвращается кнопкой «Не спам» (аналог «Отменить»).</li>
+  <li>Сводка «Спам сейчас» над списком (видят все роли страницы, как таблицу): плитки В спаме 5, Скорее живые 3 из 5 (балл ниже 50, кольцо), Отмечены вручную 2 из 5 (кольцо), Средний балл 54 из 100 (кольцо); рейтинг баллов по заявкам (шкала из 100, цвет как у бейджа балла в строке; строка открывает ту же шторку, что строка списка); доли источников (Форма сайта 2, Лендинг 1, Реклама Facebook 1, Telegram-бот 1 = 5). Суммы сходятся: 5 = строкам таблицы и подвалу «1-5 из 5»; средний балл (31 + 92 + 78 + 44 + 27) / 5 = 54. Периода на странице нет, поэтому фильтров периода и страны сверху нет.</li>
+  <li>В шторке заявки балл показан плиткой с кольцом (вместо строки «Балл» в фактах), рядом плитка «Пометка»: вручную сотрудником или автоматически скорингом (как бейдж «Отмечен вручную» в строке). Действия шторки не тронуты.</li>
+  <li>Контакты клиента (телефон, почта) обёрнуты в data-roles без rm, mar: у маркетинга страница закрыта, контактов нет.</li>
+  <li>Состояния: пусто, ничего не найдено, загрузка, ошибка загрузки, успех возврата, успех удаления, ошибка действия.</li>
+<li>Полная карточка в шторке (14.12.2026): клик по заявке открывает широкую шторку с полной карточкой этой заявки (страница 22 или 23 внутри шторки, без перехода); короткая сводка и ссылка «Полная карточка» убраны, кнопки действий строки остались над карточкой. </li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 4/4, пунктов BIT-145 1/1, самописного: 0, исправлено: ничего, расхождений не найдено ; нужны компоненты: нет ; не исправить: нет -->
+</body></html>

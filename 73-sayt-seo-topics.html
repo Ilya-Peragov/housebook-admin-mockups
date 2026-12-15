@@ -1,0 +1,229 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сайт · SEO · Банк тем - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="sayt" data-tab="seo-topics" data-page-roles="admin rk mk rm mar smm mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Запас тем для автоматических статей.<hb-info-tip text="Сколько тем свободно и сколько израсходовано по странам и кластерам, и сколько публикаций за сутки разрешено всему контент-заводу."></hb-info-tip></p>
+
+<hb-notice tone="warn" icon="lock" data-roles="smm">Только просмотр.</hb-notice>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Свободно" value="248" note="из 1 009, ещё не взяты" ring="25" data-cnt-sum="tctry.free"></hb-kpi>
+  <hb-kpi label="Израсходовано" value="761" note="взяты, вышли, отклонены" data-cnt-sum="tctry.used"></hb-kpi>
+  <hb-kpi label="Всего тем" value="1 009" note="в книге тем"></hb-kpi>
+  <hb-kpi label="За сутки" value="9" note="из 12 суточного потолка" ring="75" data-cnt-sum="tcfg.busy" tip="Публикаций за сутки: занято 9 из потолка 12."></hb-kpi>
+</hb-kpi-grid>
+
+<hb-notice tone="warn" icon="triangle-alert">Банк не выдаёт темы: Индонезия (Бали).<hb-info-tip text="Этих стран нет в реестре статей генератора."></hb-info-tip></hb-notice>
+
+<div class="ov-grid">
+<hb-panel title="Суточный потолок" tip="Потолок публикаций всего контент-завода. Один потолок на все источники статей, не только на банк тем. Норма делится между направлениями (странами) поровну. Исчерпав норму, источники не падают с ошибкой, а ждут следующих суток по UTC.">
+  <p class="note">Сегодня занято <span data-f="tcfg:cap.busy" data-f-as="text">9</span> публикаций из <span data-f="tcfg:cap.value" data-f-as="text">12</span>, статей вышло 7.</p>
+  <div class="row--gap">
+    <hb-number-field id="cap-v" label="Публикаций в сутки" value="12" hint="От 0 до 50" data-roles="admin rk rm mi"></hb-number-field>
+    <button type="button" class="btn btn--acc" disabled data-roles="admin rk rm mi" data-mock-only><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Сохранить</button>
+    <button type="button" class="btn btn--acc" data-live-only data-roles="admin rk rm mi" data-act="need:#cap-v; tcfg:cap.value=#cap-v; tcfg:cap.label={#cap-v} в сутки; log:page:sayt-seo-topics|config|check|in|Суточный потолок изменён|Теперь {#cap-v} публикаций в сутки; toast:Суточный потолок сохранён: {#cap-v} в сутки"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Сохранить</button>
+    <span data-hb-except="admin rk rm mi"><hb-badge tone="neutral"><span data-f="tcfg:cap.label" data-f-as="text">12 в сутки</span></hb-badge></span>
+  </div>
+  <p class="note" data-hb-except="admin rk rm mi">Потолок меняют руководители.</p>
+  <hb-notice tone="warn" icon="info">Сегодня доля не положена: Кипр, Черногория. Завтра доля достанется: Кипр.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert">Доля положена, но не выбрана: Испания.<hb-info-tip text="У направления нет своего источника, добрать долю может только банк тем."></hb-info-tip></hb-notice>
+</hb-panel>
+<hb-panel title="Следующая тема" tip="Выбирается с учётом дневной доли страны.">
+  <div class="stack">
+    <b>Налоги при покупке квартиры в Таиланде иностранцем</b>
+    <div class="row--gap"><hb-badge tone="neutral">Таиланд</hb-badge><hb-badge tone="neutral">B2C</hb-badge><hb-badge tone="neutral">Налоги и расходы</hb-badge></div>
+    <div class="row--gap" data-live-only data-roles="admin rk mk rm mar mi">
+      <button type="button" class="btn btn--acc" data-show-if="tnext:main.state=free" data-act="tnext:main.state=taken; sq:q10.exists=1; sq:q10.status=queued; tlast:l6.exists=1; tctry:th.free=47; tctry:th.used=161; tclu:k1.free=70; tcfg:cap.busy=10; log:page:sayt-seo-topics|status|play|in|Тема взята в работу|Налоги при покупке квартиры в Таиланде иностранцем, материал в очереди; toast:Тема взята в работу, материал появился в очереди (Очередь)"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Взять в работу</button>
+      <button type="button" class="btn" data-show-if="tnext:main.state=taken" data-act="go:74-sayt-seo-queue.html">Открыть очередь</button>
+    </div>
+    <hb-notice tone="ok" icon="circle-check" data-live-only data-show-if="tnext:main.state=taken">Тема взята в работу и стоит в очереди материалов. Когда статья выйдет, она появится в истории и в блоге.</hb-notice>
+  </div>
+</hb-panel>
+</div>
+
+<hb-panel title="Страны" tip="Выключенная страна перестаёт попадать в очередь. Уже опубликованные статьи не трогает. Переключатель действует сразу и без подтверждения, возвращается тем же нажатием.">
+<hb-col-table id="topics-countries" label="Страны" sortable min-width="760px">
+  <hb-col key="country" label="Страна" primary width="minmax(180px, 1.4fr)"></hb-col>
+  <hb-col key="free" label="Свободно" numeric width="110px"></hb-col>
+  <hb-col key="used" label="Израсходовано" numeric width="140px"></hb-col>
+  <hb-col key="today" label="Сегодня" width="190px"></hb-col>
+  <hb-col key="state" label="Состояние" width="200px"></hb-col>
+    <hb-row key="c-uae" data-ent="tctry:uae">
+      <hb-cell sort="ОАЭ"><span class="hbct__l1">ОАЭ</span></hb-cell>
+      <hb-cell sort="64"><span class="hbct__l1" data-f="$.free" data-f-as="text">64</span></hb-cell>
+      <hb-cell sort="212"><span class="hbct__l1" data-f="$.used" data-f-as="text">212</span></hb-cell>
+      <hb-cell sort="1"><span class="hbct__l1">1 (доля выбрана)</span></hb-cell>
+      <hb-cell sort="1"><hb-switch aria-label="ОАЭ: страна включена" checked data-roles="admin rk mk rm mar mi" data-act-change="$.on=@value; log:page:sayt-seo-topics|config|settings|sys|Страна {$.name}|{$.name}: {$.on}; toast:{$.name}: {$.on}"></hb-switch><span data-hb-except="admin rk mk rm mar mi"><hb-badge tone="won" data-f="$.on">Включена</hb-badge></span></hb-cell>
+    </hb-row>
+    <hb-row key="c-th" data-ent="tctry:th">
+      <hb-cell sort="Таиланд"><span class="hbct__l1">Таиланд</span></hb-cell>
+      <hb-cell sort="48"><span class="hbct__l1" data-f="$.free" data-f-as="text">48</span></hb-cell>
+      <hb-cell sort="160"><span class="hbct__l1" data-f="$.used" data-f-as="text">160</span></hb-cell>
+      <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+      <hb-cell sort="1"><hb-switch aria-label="Таиланд: страна включена" checked data-roles="admin rk mk rm mar mi" data-act-change="$.on=@value; log:page:sayt-seo-topics|config|settings|sys|Страна {$.name}|{$.name}: {$.on}; toast:{$.name}: {$.on}"></hb-switch><span data-hb-except="admin rk mk rm mar mi"><hb-badge tone="won" data-f="$.on">Включена</hb-badge></span></hb-cell>
+    </hb-row>
+    <hb-row key="c-es" data-ent="tctry:es">
+      <hb-cell sort="Испания"><span class="hbct__l1">Испания</span></hb-cell>
+      <hb-cell sort="37"><span class="hbct__l1" data-f="$.free" data-f-as="text">37</span></hb-cell>
+      <hb-cell sort="121"><span class="hbct__l1" data-f="$.used" data-f-as="text">121</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+      <hb-cell sort="1"><hb-switch aria-label="Испания: страна включена" checked data-roles="admin rk mk rm mar mi" data-act-change="$.on=@value; log:page:sayt-seo-topics|config|settings|sys|Страна {$.name}|{$.name}: {$.on}; toast:{$.name}: {$.on}"></hb-switch><span data-hb-except="admin rk mk rm mar mi"><hb-badge tone="won" data-f="$.on">Включена</hb-badge></span></hb-cell>
+    </hb-row>
+    <hb-row key="c-tr" data-ent="tctry:tr">
+      <hb-cell sort="Турция"><span class="hbct__l1">Турция</span></hb-cell>
+      <hb-cell sort="52"><span class="hbct__l1" data-f="$.free" data-f-as="text">52</span></hb-cell>
+      <hb-cell sort="144"><span class="hbct__l1" data-f="$.used" data-f-as="text">144</span></hb-cell>
+      <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+      <hb-cell sort="1"><hb-switch aria-label="Турция: страна включена" checked data-roles="admin rk mk rm mar mi" data-act-change="$.on=@value; log:page:sayt-seo-topics|config|settings|sys|Страна {$.name}|{$.name}: {$.on}; toast:{$.name}: {$.on}"></hb-switch><span data-hb-except="admin rk mk rm mar mi"><hb-badge tone="won" data-f="$.on">Включена</hb-badge></span></hb-cell>
+    </hb-row>
+    <hb-row key="c-cy" data-ent="tctry:cy">
+      <hb-cell sort="Кипр"><span class="hbct__l1">Кипр</span></hb-cell>
+      <hb-cell sort="29"><span class="hbct__l1" data-f="$.free" data-f-as="text">29</span></hb-cell>
+      <hb-cell sort="78"><span class="hbct__l1" data-f="$.used" data-f-as="text">78</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+      <hb-cell sort="0"><hb-switch aria-label="Кипр: страна включена"  data-roles="admin rk mk rm mar mi" data-act-change="$.on=@value; log:page:sayt-seo-topics|config|settings|sys|Страна {$.name}|{$.name}: {$.on}; toast:{$.name}: {$.on}"></hb-switch><span data-hb-except="admin rk mk rm mar mi"><hb-badge tone="lost" data-f="$.on">Выключена</hb-badge></span></hb-cell>
+    </hb-row>
+    <hb-row key="c-me" data-ent="tctry:me">
+      <hb-cell sort="Черногория"><span class="hbct__l1">Черногория</span></hb-cell>
+      <hb-cell sort="18"><span class="hbct__l1" data-f="$.free" data-f-as="text">18</span></hb-cell>
+      <hb-cell sort="46"><span class="hbct__l1" data-f="$.used" data-f-as="text">46</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+      <hb-cell sort="1"><hb-switch aria-label="Черногория: страна включена" checked data-roles="admin rk mk rm mar mi" data-act-change="$.on=@value; log:page:sayt-seo-topics|config|settings|sys|Страна {$.name}|{$.name}: {$.on}; toast:{$.name}: {$.on}"></hb-switch><span data-hb-except="admin rk mk rm mar mi"><hb-badge tone="won" data-f="$.on">Включена</hb-badge></span></hb-cell>
+    </hb-row>
+    <hb-row key="c-id">
+      <hb-cell sort="Индонезия (Бали)"><span class="hbct__l1">Индонезия (Бали)</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+      <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+      <hb-cell sort="нет"><hb-badge tone="warning">нет в реестре статей</hb-badge></hb-cell>
+    </hb-row>
+</hb-col-table>
+</hb-panel>
+
+
+
+<hb-panel title="Шаблоны тем (5)" tip="Пример показан на Турции. B2C: 3 свободно, B2B: 2 свободно. Выключенный шаблон не даёт тем ни по одной стране. Переключатель действует сразу, возвращается тем же нажатием.">
+<hb-col-table id="topics-templates" label="Шаблоны тем" sortable min-width="860px">
+  <hb-col key="topic" label="Тема" primary width="minmax(400px, 2fr)"></hb-col>
+  <hb-col key="seg" label="Метка" width="110px"></hb-col>
+  <hb-col key="state" label="Состояние" width="200px"></hb-col>
+    <hb-row key="t-1" data-ent="ttpl:t1">
+      <hb-cell sort="Налоги на покупку недвижимости в Турции для иностранцев"><span class="hbct__l1">Налоги на покупку недвижимости в Турции для иностранцев</span><span class="hbct__l2">Налоги и расходы</span></hb-cell>
+      <hb-cell sort="B2C"><hb-badge tone="neutral">B2C</hb-badge></hb-cell>
+      <hb-cell sort="1"><hb-switch aria-label="Шаблон: Налоги на покупку недвижимости в Турции для иностранцев" checked data-roles="admin rk mk rm mar mi" data-act-change="$.on=@value; log:page:sayt-seo-topics|config|settings|sys|Шаблон темы|{$.title}: {$.on}; toast:Шаблон темы: {$.on}"></hb-switch><span data-hb-except="admin rk mk rm mar mi"><hb-badge tone="won" data-f="$.on">Включён</hb-badge></span></hb-cell>
+    </hb-row>
+    <hb-row key="t-2" data-ent="ttpl:t2">
+      <hb-cell sort="Как получить ВНЖ при покупке недвижимости в Турции"><span class="hbct__l1">Как получить ВНЖ при покупке недвижимости в Турции</span><span class="hbct__l2">Резидентство</span></hb-cell>
+      <hb-cell sort="B2C"><hb-badge tone="neutral">B2C</hb-badge></hb-cell>
+      <hb-cell sort="1"><hb-switch aria-label="Шаблон: Как получить ВНЖ при покупке недвижимости в Турции" checked data-roles="admin rk mk rm mar mi" data-act-change="$.on=@value; log:page:sayt-seo-topics|config|settings|sys|Шаблон темы|{$.title}: {$.on}; toast:Шаблон темы: {$.on}"></hb-switch><span data-hb-except="admin rk mk rm mar mi"><hb-badge tone="won" data-f="$.on">Включён</hb-badge></span></hb-cell>
+    </hb-row>
+    <hb-row key="t-3" data-ent="ttpl:t3">
+      <hb-cell sort="Доходность аренды в Турции: расчёт для инвестора"><span class="hbct__l1">Доходность аренды в Турции: расчёт для инвестора</span><span class="hbct__l2">Инвестиции</span></hb-cell>
+      <hb-cell sort="B2B"><hb-badge tone="neutral">B2B</hb-badge></hb-cell>
+      <hb-cell sort="1"><hb-switch aria-label="Шаблон: Доходность аренды в Турции: расчёт для инвестора" checked data-roles="admin rk mk rm mar mi" data-act-change="$.on=@value; log:page:sayt-seo-topics|config|settings|sys|Шаблон темы|{$.title}: {$.on}; toast:Шаблон темы: {$.on}"></hb-switch><span data-hb-except="admin rk mk rm mar mi"><hb-badge tone="won" data-f="$.on">Включён</hb-badge></span></hb-cell>
+    </hb-row>
+    <hb-row key="t-4" data-ent="ttpl:t4">
+      <hb-cell sort="Рассрочка от застройщиков в Турции: условия и риски"><span class="hbct__l1">Рассрочка от застройщиков в Турции: условия и риски</span><span class="hbct__l2">Финансирование</span></hb-cell>
+      <hb-cell sort="B2C"><hb-badge tone="neutral">B2C</hb-badge></hb-cell>
+      <hb-cell sort="0"><hb-switch aria-label="Шаблон: Рассрочка от застройщиков в Турции: условия и риски"  data-roles="admin rk mk rm mar mi" data-act-change="$.on=@value; log:page:sayt-seo-topics|config|settings|sys|Шаблон темы|{$.title}: {$.on}; toast:Шаблон темы: {$.on}"></hb-switch><span data-hb-except="admin rk mk rm mar mi"><hb-badge tone="lost" data-f="$.on">Выключен</hb-badge></span></hb-cell>
+    </hb-row>
+    <hb-row key="t-5" data-ent="ttpl:t5">
+      <hb-cell sort="Как агенту сопровождать сделку в Турции: чек-лист"><span class="hbct__l1">Как агенту сопровождать сделку в Турции: чек-лист</span><span class="hbct__l2">Работа с клиентом</span></hb-cell>
+      <hb-cell sort="B2B"><hb-badge tone="neutral">B2B</hb-badge></hb-cell>
+      <hb-cell sort="1"><hb-switch aria-label="Шаблон: Как агенту сопровождать сделку в Турции: чек-лист" checked data-roles="admin rk mk rm mar mi" data-act-change="$.on=@value; log:page:sayt-seo-topics|config|settings|sys|Шаблон темы|{$.title}: {$.on}; toast:Шаблон темы: {$.on}"></hb-switch><span data-hb-except="admin rk mk rm mar mi"><hb-badge tone="won" data-f="$.on">Включён</hb-badge></span></hb-cell>
+    </hb-row>
+</hb-col-table>
+</hb-panel>
+
+<div class="ov-grid ov-grid--even">
+<hb-panel title="Кластеры" tip="Свободно и всего по группам тем.">
+<hb-col-table id="topics-clusters" label="Кластеры" sortable>
+  <hb-col key="cluster" label="Кластер" primary width="minmax(140px, 1.6fr)"></hb-col>
+  <hb-col key="free" label="Свободно" numeric width="104px"></hb-col>
+  <hb-col key="total" label="Всего" numeric width="88px"></hb-col>
+    <hb-row key="k1" data-ent="tclu:k1"><hb-cell sort="Налоги и расходы"><span class="hbct__l1">Налоги и расходы</span></hb-cell><hb-cell sort="71"><span class="hbct__l1" data-f="$.free" data-f-as="text">71</span></hb-cell><hb-cell sort="214"><span class="hbct__l1">214</span></hb-cell></hb-row>
+    <hb-row key="k2" data-ent="tclu:k2"><hb-cell sort="Резидентство"><span class="hbct__l1">Резидентство</span></hb-cell><hb-cell sort="54"><span class="hbct__l1" data-f="$.free" data-f-as="text">54</span></hb-cell><hb-cell sort="188"><span class="hbct__l1">188</span></hb-cell></hb-row>
+    <hb-row key="k3" data-ent="tclu:k3"><hb-cell sort="Финансирование"><span class="hbct__l1">Финансирование</span></hb-cell><hb-cell sort="43"><span class="hbct__l1" data-f="$.free" data-f-as="text">43</span></hb-cell><hb-cell sort="167"><span class="hbct__l1">167</span></hb-cell></hb-row>
+    <hb-row key="k4" data-ent="tclu:k4"><hb-cell sort="Инвестиции"><span class="hbct__l1">Инвестиции</span></hb-cell><hb-cell sort="46"><span class="hbct__l1" data-f="$.free" data-f-as="text">46</span></hb-cell><hb-cell sort="231"><span class="hbct__l1">231</span></hb-cell></hb-row>
+    <hb-row key="k5" data-ent="tclu:k5"><hb-cell sort="Работа с клиентом"><span class="hbct__l1">Работа с клиентом</span></hb-cell><hb-cell sort="34"><span class="hbct__l1" data-f="$.free" data-f-as="text">34</span></hb-cell><hb-cell sort="209"><span class="hbct__l1">209</span></hb-cell></hb-row>
+</hb-col-table>
+</hb-panel>
+<hb-panel title="Последние взятые темы">
+<hb-col-table id="topics-last" label="Последние взятые темы">
+  <hb-col key="topic" label="Тема" primary width="minmax(180px, 2fr)"></hb-col>
+  <hb-col key="state" label="Состояние" width="150px"></hb-col>
+    <hb-row key="l-6" data-ent="tlast:l6" data-live-only>
+      <hb-cell sort="Налоги при покупке в Таиланде"><span class="hbct__l1">Налоги при покупке в Таиланде</span></hb-cell>
+      <hb-cell sort="взята в работу"><hb-badge tone="warning" data-f="$.state">взята в работу</hb-badge></hb-cell>
+    </hb-row>
+    <hb-row key="l-1" data-ent="tlast:l1">
+      <hb-cell sort="Налоги при покупке в ОАЭ"><span class="hbct__l1">Налоги при покупке в ОАЭ</span></hb-cell>
+      <hb-cell sort="опубликована"><hb-badge data-f="$.state" tone="won">опубликована</hb-badge></hb-cell>
+    </hb-row>
+    <hb-row key="l-2" data-ent="tlast:l2">
+      <hb-cell sort="ВНЖ на Пхукете через кондо"><span class="hbct__l1">ВНЖ на Пхукете через кондо</span></hb-cell>
+      <hb-cell sort="взята в работу"><hb-badge data-f="$.state" tone="warning">взята в работу</hb-badge></hb-cell>
+    </hb-row>
+    <hb-row key="l-3" data-ent="tlast:l3">
+      <hb-cell sort="Ипотека для иностранцев в Испании"><span class="hbct__l1">Ипотека для иностранцев в Испании</span></hb-cell>
+      <hb-cell sort="опубликована"><hb-badge data-f="$.state" tone="won">опубликована</hb-badge></hb-cell>
+    </hb-row>
+    <hb-row key="l-4" data-ent="tlast:l4">
+      <hb-cell sort="Налог на аренду в Черногории"><span class="hbct__l1">Налог на аренду в Черногории</span></hb-cell>
+      <hb-cell sort="отклонена"><hb-badge data-f="$.state" tone="lost">отклонена</hb-badge></hb-cell>
+    </hb-row>
+    <hb-row key="l-5" data-ent="tlast:l5">
+      <hb-cell sort="Договор с застройщиком в Дубае"><span class="hbct__l1">Договор с застройщиком в Дубае</span></hb-cell>
+      <hb-cell sort="опубликована"><hb-badge data-f="$.state" tone="won">опубликована</hb-badge></hb-cell>
+    </hb-row>
+</hb-col-table>
+</hb-panel>
+</div>
+
+<div data-live-only>
+<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
+  <hb-day-timeline label="Журнал действий" data-events="page:sayt-seo-topics">
+    <hb-day label="Вчера">
+      <hb-event type="status" tone="sys" icon="check" title="Потолок подтверждён" meta="Елена Орлова" time="09:05">Потолок публикаций в сутки: 12.</hb-event>
+    </hb-day>
+  </hb-day-timeline>
+</hb-panel>
+</div>
+
+<p class="note">Новые темы собирает служебный скрипт.<hb-info-tip text="Через экран темы не добавляются: их собирает служебный скрипт из книги тем. Это справка, а не действие."></hb-info-tip></p>
+
+<div data-mock-only>
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-empty kind="genuine" icon="library" title="Свободных тем в банке нет">Все темы израсходованы или выключены.<hb-info-tip text="Новые темы появляются, когда собрана новая книга тем; включить выключенные страны и шаблоны можно выше."></hb-info-tip></hb-empty>
+  <hb-loading shape="panel" label="Загрузка банка тем"></hb-loading>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось получить банк тем">Попробуйте обновить.<button slot="action" type="button" class="btn btn--s">Обновить</button></hb-empty>
+  <hb-notice tone="err" icon="circle-alert">Потолок не сохранён: нужно число от 0 до 50.</hb-notice>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа к SEO">Раздел открыт контенту, маркетингу и интеграциям.</hb-empty>
+</div>
+
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка прав «Смотреть плитки, страны, кластеры, шаблоны тем, последние взятые темы»: четыре плитки, панель потолка, «Следующая тема», таблицы «Страны», «Кластеры», «Шаблоны тем», «Последние взятые темы»; admin, rk, mk, rm, mar, smm, mi.</li>
+<li>Строка «Включить или выключить страну, шаблон темы»: переключатели в колонке «Состояние» обеих таблиц, мгновенно и без подтверждения; admin, rk, mk, rm, mar, mi. У SMM вместо переключателя метка «Включена/Выключена» (было: кнопки видны, сервер 403).</li>
+<li>Строка «Сохранить суточный потолок (0-50)»: поле и кнопка «Сохранить» (неактивна, пока значение не менялось); admin, rk, rm, mi. МК и МАР видят значение меткой «12 в сутки» с пояснением, кто меняет (было: да, закрыто по таблице прав); SMM тоже только метка (было: кнопка видна, сервер 403).</li>
+<li>Было в текущем экране и сохранено: предупреждения о долях («Сегодня доля не положена», «Завтра доля достанется», «Доля положена, но не выбрана»), предупреждение «Банк не выдаёт темы», «Следующая тема», пометка «доля выбрана», «нет в реестре статей», пустое «Свободных тем в банке нет», три правила потолка.</li>
+<li>«Новые темы через экран не добавляются»: на макете кнопки добавления нет, есть только справка под таблицами без отсылки к скрипту как к действию для человека.</li>
+<li>Вид (проход 13.12.2026): четыре плитки вместо hb-stats («Свободно» с кольцом 248 из 1 009, «За сутки» с кольцом 9 из 12); предупреждение о стране без тем идёт сразу под плитками; «Суточный потолок» и «Следующая тема» стоят рядом; «Страны» и «Шаблоны тем (5)» собраны в панели (заголовок секции стал заголовком панели); «Кластеры» и «Последние взятые темы» рядом в конце, узкие колонки без прокрутки.</li>
+<li>Потолок общий для всех источников, а живёт на вкладке банка тем: сказано в подсказке панели; на вкладке «Источники» его по-прежнему нет.</li>
+<li>Состояния: пусто, загрузка, ошибка сохранения потолка, ошибка загрузки, только просмотр (SMM), нет доступа.</li>
+<li>BIT-145: пунктов нет, держимся таблицы прав и справочника.</li>
+<li>НУЖЕН КОМПОНЕНТ: переключатель в ячейке таблицы с запасной меткой для ролей без права (сейчас пара hb-switch и hb-badge с data-hb-except).</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось ; нужны компоненты: переключатель в ячейке таблицы с запасной меткой для ролей без права ; не исправить: ничего -->
+</body></html>

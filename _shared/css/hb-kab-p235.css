@@ -1,0 +1,71 @@
+/* П235 «Деньги» партнёра, вариант Б макета: шапка HbMoneyHero (зона «Можно запросить» и полоса «Путь денег»), строки запросов выплат, ряд валюты. Только токены кита. */
+:where(.hb) .mlens { display: flex; align-items: center; gap: 12px; min-width: 0; }
+:where(.hb) .mlens__l { display: inline-flex; align-items: center; gap: 4px; flex: none; font: 600 var(--hb-fs-small)/20px var(--font-ui); color: var(--hb-ink-2); }
+:where(.hb) .mlens .chips { flex-wrap: nowrap; min-width: 0; }
+/* HBR-471 Н49: чипы валют («Все в $», «$», «€») 32 px высотой и 38-77 шириной: зона нажатия на телефоне 40+ невидимым полем (вид не меняется).
+   Ряд прокручивается (overflow режет ::before по вертикали), поэтому ряду добавлен отступ сверху 4 px с обратным полем (снизу уже есть 4 px, высота ряда не меняется), зона заходит в него. Соседей по горизонтали зона не касается: между чипами зазор больше 2 px. */
+@media (max-width: 899px) {
+  :where(.hb) .mlens .chips--scroll { padding-top: 4px; margin-top: -4px; } /* сверху поле под зону; низ как был (padding-bottom 4 из hb.css), высота ряда 36 прежняя */
+  :where(.hb) .mlens .chips--scroll > .pill { position: relative; }
+  :where(.hb) .mlens .chips--scroll > .pill::before { content: ""; position: absolute; inset: -5px -2px; } /* inset считается от внутреннего края рамки 1 px: высота 30 + 10 = 40, ширина узких «$», «€» 36 + 4 = 40; соседи через 8 px, зоны не пересекаются (HBR-471 Н28) */
+  :where(.hb) .mlens .chips--scroll { padding-inline: 4px; margin-inline: -4px; } /* overflow-x ряда не режет зону первого и последнего чипа: поле под зону 2 px с обратным полем, раскладка прежняя */
+}
+:where(.hb) .mhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 0; padding: 0; overflow: hidden; }
+:where(.hb) .mhero__w { display: grid; align-content: start; justify-items: start; gap: 8px; padding: 24px 28px; background: var(--hb-tint); min-width: 0; }
+:where(.hb) .mhero__w h2, :where(.hb) .mhero__w p { margin: 0; }
+:where(.hb) .mhero__w h2 { font: 600 var(--hb-fs-small)/20px var(--font-ui); color: var(--hb-ink); }
+:where(.hb) .mhero__big { font: 600 var(--hb-fs-num-m)/1.15 var(--font-ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--hb-ink); overflow-wrap: anywhere; }
+:where(.hb) .mhero__d { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .mhero__w .btn { margin-top: 8px; }
+:where(.hb) .mhero__w .mhero__acts { display: grid; justify-items: start; gap: 8px; margin-top: 8px; }
+:where(.hb) .mhero__w .mhero__acts .btn { margin-top: 0; }
+:where(.hb) .mhero__p { display: grid; align-content: start; gap: 16px; padding: 24px 28px; min-width: 0; }
+:where(.hb) .mhero__bar { display: flex; gap: 4px; height: 12px; border-radius: var(--hb-r-pill); overflow: hidden; }
+:where(.hb) .mhero__bar > i { display: block; min-width: 4px; flex: 1 1 0; border-radius: var(--hb-r-pill); }
+:where(.hb) .mh-paid { background: var(--hb-accent); }
+:where(.hb) .mh-avail { background: var(--hb-tint); box-shadow: inset 0 0 0 1px var(--hb-accent); }
+:where(.hb) .mh-held { background: var(--hb-warn); }
+:where(.hb) .mh-book { background: var(--hb-sunken); box-shadow: inset 0 0 0 1px var(--hb-control); }
+:where(.hb) .mhero__leg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .mhero__leg > li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; row-gap: 4px; align-content: start; min-width: 0; }
+:where(.hb) .mhero__dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 8px; }
+:where(.hb) .mhero__l { font: 600 var(--hb-fs-small)/22px var(--font-ui); color: var(--hb-ink); }
+:where(.hb) .mhero__leg b { grid-column: 1 / -1; font: 600 var(--hb-fs-h2)/28px var(--font-ui); font-variant-numeric: tabular-nums; color: var(--hb-ink); overflow-wrap: anywhere; }
+:where(.hb) .mhero__leg small { grid-column: 1 / -1; font-size: var(--hb-fs-cap); line-height: 18px; color: var(--hb-ink-2); }
+:where(.hb) .mhero__leg .btn { grid-column: 1 / -1; justify-self: start; margin-top: 8px; }
+:where(.hb) .mhero__sum { margin: 0; }
+/* HBR-471 B1: на 900-1199 px правая колонка (1fr из 2,6fr) даёт колонкам легенды по 120 px, кнопки (до 150 px) выходят и налезают друг на друга; шапка встаёт в одну колонку, легенда получает всю ширину карточки. */
+@media (max-width: 1199px) {
+  :where(.hb) .mhero { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  :where(.hb) .mhero { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb) .mhero__w { padding: 20px 16px; }
+  :where(.hb) .mhero__w .btn, :where(.hb) .mhero__w .mhero__acts, :where(.hb) .mhero__w .mhero__acts .btn { width: 100%; justify-content: center; }
+  :where(.hb) .mhero__p { padding: 20px 16px; }
+  :where(.hb) .mhero__leg { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  :where(.hb) .mhero__leg > li { grid-template-columns: auto minmax(0, 1fr) auto; padding: 12px 0; border-top: 1px solid var(--hb-line); align-items: center; }
+  :where(.hb) .mhero__leg > li:first-child { border-top: 0; }
+  :where(.hb) .mhero__leg b { grid-column: 3; grid-row: 1; font-size: var(--hb-fs-num-s); line-height: 26px; justify-self: end; text-align: right; }
+  :where(.hb) .mhero__leg small { grid-column: 2 / -1; }
+  :where(.hb) .mhero__leg .btn { grid-column: 2 / -1; margin-top: 4px; }
+  :where(.hb) .mhero__dot { margin-top: 0; }
+}
+:where(.hb) .mreq { display: grid; align-content: start; gap: 8px; padding: 20px 24px; }
+:where(.hb) .mreq h2 { margin: 0; }
+:where(.hb) .mreq__rows { display: grid; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .mreq__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--hb-line); }
+:where(.hb) .mreq__row:first-child { border-top: 0; }
+:where(.hb) .mreq__i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--hb-sunken); color: var(--hb-ink-2); }
+:where(.hb) .mreq__row.is-warn .mreq__i { color: var(--hb-warn); }
+:where(.hb) .mreq__t { display: grid; min-width: 0; }
+:where(.hb) .mreq__t b { font: 600 var(--hb-fs-small)/20px var(--font-ui); color: var(--hb-ink); }
+:where(.hb) .mreq__t span { font-size: var(--hb-fs-cap); line-height: 18px; color: var(--hb-ink-2); overflow-wrap: anywhere; }
+@media (max-width: 899px) {
+  :where(.hb) .mreq { padding: 16px; }
+  :where(.hb) .mreq__row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  :where(.hb) .mreq__row > .btn { grid-column: 2 / -1; justify-self: start; }
+  :where(.hb) .mreq__row > .badge { grid-column: 3; grid-row: 1; }
+}
+:where(.hb) .mhero__skel { display: inline-block; width: 6em; height: 1em; vertical-align: middle; }
+:where(.hb) .mhero__cur { display: block; }

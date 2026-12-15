@@ -1,0 +1,414 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог · Цены и прайсы - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="katalog" data-tab="prices" data-page-roles="admin rk mk mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<hb-tabs label="Цены и прайсы">
+  <hb-tab panel="pr-over" selected>Обзор</hb-tab>
+  <hb-tab panel="pr-tg" count="5" data-cnt="tgch.exists=1">Telegram</hb-tab>
+  <hb-tab panel="pr-drive">Google Drive</hb-tab>
+  <hb-tab panel="pr-unm" count="2" data-cnt="unm.status=wait">Без привязки</hb-tab>
+</hb-tabs>
+
+<div id="pr-over" class="stack">
+  <p class="note">Как цены из прайсов попадают в каталог.<hb-info-tip text="Каналы Telegram, папки Google Drive, разбор ИИ, правила защиты, папки без проекта. Числа считаются из базы на момент открытия страницы."></hb-info-tip></p>
+  <hb-kpi-grid cols="3">
+    <hb-kpi label="Каналов Telegram" value="5" data-cnt="tgch.exists=1" note="каналов застройщиков" href="#pr-tg" meaning="Сколько каналов застройщиков подключено." formula="Число каналов в состоянии каналов Telegram." source="telegramPriceState"></hb-kpi>
+    <hb-kpi label="Файлов в разборе" value="3" data-cnt="drfile.status=matched,block,manual" note="ждут решения" href="#pr-drive" meaning="Файлы Drive, которые ещё не применены и не отклонены." formula="Файлы в статусах: сопоставлено, не сопоставлено, ошибка." source="auto_prices_files"></hb-kpi>
+    <hb-kpi label="Без привязки" value="2" data-cnt="unm.status=wait" note="папок без проекта" tone="warn" href="#pr-unm" meaning="Папки библиотеки, которым нет пары в каталоге." formula="Непривязанные и не скрытые папки." source="libraryUnmappedProjects"></hb-kpi>
+  </hb-kpi-grid>
+  <hb-panel title="Папки без привязки" tip="Индексатор не привязал их к проекту.">
+    <a slot="actions" class="btn btn--s" href="#pr-unm">Разобрать очередь</a>
+    <div class="row--gap"><hb-badge tone="warning" data-cnt="unm.status=wait">2 в очереди</hb-badge><span class="note">Папки ждут проекта.</span></div>
+  </hb-panel>
+  <div class="ov-grid ov-grid--even">
+    <hb-panel title="Прайсы из Telegram" tip="Обход прошёл до конца. Обход еженедельный, плюс кнопка «Проверить» на вкладке Telegram.">
+      <a slot="actions" class="btn btn--s" href="#pr-tg">Открыть каналы</a>
+      <div class="row--gap"><hb-badge tone="ok">работает</hb-badge><span class="note">Обход 14.12.2026, 07:10: найдено 11 файлов.</span></div>
+    </hb-panel>
+    <hb-panel title="Цены из папок Google Drive" tip="Автообновление включено. Обход каждый понедельник, 02:00 по Бангкоку (Cloud Scheduler).">
+      <a slot="actions" class="btn btn--s" href="#pr-drive">Открыть Drive</a>
+      <div class="row--gap"><hb-badge tone="ok">работает</hb-badge><span class="note">Режим «Полу-авто», обход 14.12.2026.</span></div>
+    </hb-panel>
+  </div>
+</div>
+
+<div id="pr-tg" class="stack">
+  <div class="row--gap">
+    <button type="button" class="btn btn--acc" data-open="tg-run" data-roles="admin rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button>
+    <button type="button" class="btn" data-open="tg-add" data-roles="admin rk mk mi" data-ctx="tgch:new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить канал</button>
+  </div>
+  <hb-kpi-grid cols="3">
+    <hb-kpi label="Обход" value="11 файлов" note="14.12.2026, 07:10, проверка в очереди" tip="Обход прошёл до конца. Запрос на проверку принят 14.12.2026, 09:02, сервер подхватит его в течение 10 минут."></hb-kpi>
+    <hb-kpi label="Каналы" value="5" data-cnt="tgch.exists=1" note="под проверкой"></hb-kpi>
+    <hb-kpi label="Решений" value="5" note="в журнале ниже"></hb-kpi>
+  </hb-kpi-grid>
+  <hb-panel title="Каналы под проверкой">
+  <hb-col-table id="tg-channels" label="Каналы под проверкой" sortable search="Канал" min-width="900px">
+    <hb-col key="ch" label="Канал" primary width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="card" label="Карточка" width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="at" label="Проверяли" width="150px"></hb-col>
+    <hb-col key="found" label="Найдено" numeric width="100px"></hb-col>
+    <hb-col key="st" label="Статус" width="minmax(200px, 1.2fr)"></hb-col>
+<hb-row key="@domus_prices_dubai" open="tg-journal" data-ent="tgch:c1"><hb-cell sort="@domus_prices_dubai"><span class="hbct__l1">@domus_prices_dubai</span></hb-cell><hb-cell sort="Dubai Hills Estate"><span class="hbct__l1">Dubai Hills Estate</span></hb-cell><hb-cell sort="14.12 в 07:10"><span class="hbct__l1" data-f="$.last" data-f-as="text">14.12 в 07:10</span></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell><hb-cell sort="в порядке"><hb-badge tone="ok" data-f="$.status">в порядке</hb-badge></hb-cell><hb-menu slot="actions" icon-only label="Действия канала"><hb-item icon="history" open="tg-journal">Журнал канала</hb-item><hb-item icon="link" open="tg-assign" data-roles="admin rk mk mi" data-show-if="$.status=nocard,ok,check,err,new">Привязать проект</hb-item></hb-menu></hb-row>
+<hb-row key="@siam_estate_news" open="tg-journal" data-ent="tgch:c2"><hb-cell sort="@siam_estate_news"><span class="hbct__l1">@siam_estate_news</span></hb-cell><hb-cell sort="Siam Beach Residences"><span class="hbct__l1">Siam Beach Residences</span></hb-cell><hb-cell sort="08.12 в 07:11"><span class="hbct__l1" data-f="$.last" data-f-as="text">08.12 в 07:11</span></hb-cell><hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell><hb-cell sort="в порядке"><hb-badge tone="ok" data-f="$.status">в порядке</hb-badge></hb-cell><hb-menu slot="actions" icon-only label="Действия канала"><hb-item icon="history" open="tg-journal">Журнал канала</hb-item><hb-item icon="link" open="tg-assign" data-roles="admin rk mk mi" data-show-if="$.status=nocard,ok,check,err,new">Привязать проект</hb-item></hb-menu></hb-row>
+<hb-row key="@costa_sol_offers" open="tg-journal" data-ent="tgch:c3"><hb-cell sort="@costa_sol_offers"><span class="hbct__l1">@costa_sol_offers</span></hb-cell><hb-cell sort="не определена"><span class="hbct__l1">не определена</span></hb-cell><hb-cell sort="08.12 в 07:11"><span class="hbct__l1" data-f="$.last" data-f-as="text">08.12 в 07:11</span></hb-cell><hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell><hb-cell sort="проверить"><hb-badge tone="warning" data-f="$.status">проверить</hb-badge><span class="hbct__l2">нужен выбор карточки: Costa Sol Gardens или Costa Sol Marina</span></hb-cell><hb-menu slot="actions" icon-only label="Действия канала"><hb-item icon="history" open="tg-journal">Журнал канала</hb-item><hb-item icon="link" open="tg-assign" data-roles="admin rk mk mi" data-show-if="$.status=nocard,ok,check,err,new">Привязать проект</hb-item></hb-menu></hb-row>
+<hb-row key="@antalya_lux_prices" open="tg-journal" data-ent="tgch:c4"><hb-cell sort="@antalya_lux_prices"><span class="hbct__l1">@antalya_lux_prices</span></hb-cell><hb-cell sort="Antalya Lux Park"><span class="hbct__l1">Antalya Lux Park</span></hb-cell><hb-cell sort="01.12 в 07:09"><span class="hbct__l1" data-f="$.last" data-f-as="text">01.12 в 07:09</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="ошибка"><hb-badge tone="error" data-f="$.status">ошибка</hb-badge><span class="hbct__l2">канал закрыт для чтения, отключён 05.12</span></hb-cell><hb-menu slot="actions" icon-only label="Действия канала"><hb-item icon="history" open="tg-journal">Журнал канала</hb-item><hb-item icon="link" open="tg-assign" data-roles="admin rk mk mi" data-show-if="$.status=nocard,ok,check,err,new">Привязать проект</hb-item></hb-menu></hb-row>
+<hb-row key="@new_dev_tower" open="tg-journal" data-ent="tgch:c5"><hb-cell sort="@new_dev_tower"><span class="hbct__l1">@new_dev_tower</span></hb-cell><hb-cell sort="не определена"><span class="hbct__l1">не определена</span></hb-cell><hb-cell sort="не проверялся"><span class="hbct__l1" data-f="$.last" data-f-as="text">не проверялся</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-cell sort="не проверялся"><hb-badge tone="muted" data-f="$.status">не проверялся</hb-badge></hb-cell><hb-menu slot="actions" icon-only label="Действия канала"><hb-item icon="history" open="tg-journal">Журнал канала</hb-item><hb-item icon="link" open="tg-assign" data-roles="admin rk mk mi" data-show-if="$.status=nocard,ok,check,err,new">Привязать проект</hb-item></hb-menu></hb-row>
+  </hb-col-table>
+  </hb-panel>
+  <hb-panel title="Журнал · все каналы" tip="Последние 100 решений по найденным файлам.">
+  <hb-col-table id="tg-log" label="Журнал решений" sortable min-width="1100px">
+    <hb-col key="dec" label="Решение" width="200px"></hb-col>
+    <hb-col key="ch" label="Канал" width="170px"></hb-col>
+    <hb-col key="msg" label="Сообщение" numeric width="100px"></hb-col>
+    <hb-col key="tm" label="Время" width="160px"></hb-col>
+    <hb-col key="conf" label="Уверенность" numeric width="110px"></hb-col>
+    <hb-col key="file" label="Файл" width="minmax(170px, 1fr)"></hb-col>
+    <hb-col key="name" label="Найденное имя" width="minmax(150px, 1fr)"></hb-col>
+    <hb-col key="why" label="Причина" width="minmax(200px, 1.2fr)"></hb-col>
+<hb-row key="@costa_sol_offers-4412" data-ent="tglog:l1"><hb-cell sort="нужен выбор"><hb-badge tone="warning" data-f="$.status">нужен выбор</hb-badge><span class="hbct__l2">needs_review_pick_project</span></hb-cell><hb-cell sort="@costa_sol_offers"><span class="hbct__l1">@costa_sol_offers</span></hb-cell><hb-cell sort="4412"><span class="hbct__l1">4412</span></hb-cell><hb-cell sort="08.12.2026, 07:11"><span class="hbct__l1">08.12.2026, 07:11</span></hb-cell><hb-cell sort="0,62"><span class="hbct__l1">0,62</span></hb-cell><hb-cell sort="Costa_Sol_Prices_Dec.pdf"><span class="hbct__l1">Costa_Sol_Prices_Dec.pdf</span></hb-cell><hb-cell sort="Costa Sol"><span class="hbct__l1">Costa Sol</span></hb-cell><hb-cell sort="два кандидата в каталоге"><span class="hbct__l1">два кандидата в каталоге</span></hb-cell><hb-menu slot="actions" icon-only label="Действия решения"><hb-item icon="link" open="tg-assign" data-show-if="$.status=pick,nocard" data-roles="admin rk mk mi">Привязать проект</hb-item><hb-item icon="building" open="tg-pick" data-show-if="$.status=pick,nocard" data-roles="admin rk mk mi">ЖК для файла</hb-item></hb-menu></hb-row>
+<hb-row key="@new_dev_tower-118" data-ent="tglog:l2"><hb-cell sort="нет карточки"><hb-badge tone="warning" data-f="$.status">нет карточки</hb-badge><span class="hbct__l2">needs_review_no_project</span></hb-cell><hb-cell sort="@new_dev_tower"><span class="hbct__l1">@new_dev_tower</span></hb-cell><hb-cell sort="118"><span class="hbct__l1">118</span></hb-cell><hb-cell sort="08.12.2026, 07:12"><span class="hbct__l1">08.12.2026, 07:12</span></hb-cell><hb-cell sort="0,41"><span class="hbct__l1">0,41</span></hb-cell><hb-cell sort="Tower_Price.xlsx"><span class="hbct__l1">Tower_Price.xlsx</span></hb-cell><hb-cell sort="New Dev Tower"><span class="hbct__l1">New Dev Tower</span></hb-cell><hb-cell sort="канал не привязан к проекту"><span class="hbct__l1">канал не привязан к проекту</span></hb-cell><hb-menu slot="actions" icon-only label="Действия решения"><hb-item icon="link" open="tg-assign" data-show-if="$.status=pick,nocard" data-roles="admin rk mk mi">Привязать проект</hb-item><hb-item icon="building" open="tg-pick" data-show-if="$.status=pick,nocard" data-roles="admin rk mk mi">ЖК для файла</hb-item></hb-menu></hb-row>
+<hb-row key="@domus_prices_dubai-9120" data-ent="tglog:l3"><hb-cell sort="сопоставлено"><hb-badge tone="ok" data-f="$.status">сопоставлено</hb-badge><span class="hbct__l2">matched</span></hb-cell><hb-cell sort="@domus_prices_dubai"><span class="hbct__l1">@domus_prices_dubai</span></hb-cell><hb-cell sort="9120"><span class="hbct__l1">9120</span></hb-cell><hb-cell sort="14.12.2026, 07:10"><span class="hbct__l1">14.12.2026, 07:10</span></hb-cell><hb-cell sort="0,94"><span class="hbct__l1">0,94</span></hb-cell><hb-cell sort="Park_Ridge_Dec.pdf"><span class="hbct__l1">Park_Ridge_Dec.pdf</span></hb-cell><hb-cell sort="Park Ridge"><span class="hbct__l1">Park Ridge</span></hb-cell><hb-cell sort="уверенное совпадение по названию"><span class="hbct__l1">уверенное совпадение по названию</span></hb-cell></hb-row>
+<hb-row key="@siam_estate_news-3301" data-ent="tglog:l4"><hb-cell sort="сопоставлено"><hb-badge tone="ok" data-f="$.status">сопоставлено</hb-badge><span class="hbct__l2">matched</span></hb-cell><hb-cell sort="@siam_estate_news"><span class="hbct__l1">@siam_estate_news</span></hb-cell><hb-cell sort="3301"><span class="hbct__l1">3301</span></hb-cell><hb-cell sort="08.12.2026, 07:11"><span class="hbct__l1">08.12.2026, 07:11</span></hb-cell><hb-cell sort="0,88"><span class="hbct__l1">0,88</span></hb-cell><hb-cell sort="Siam_Beach_Q4.pdf"><span class="hbct__l1">Siam_Beach_Q4.pdf</span></hb-cell><hb-cell sort="Siam Beach Residences"><span class="hbct__l1">Siam Beach Residences</span></hb-cell><hb-cell sort="совпало с карточкой канала"><span class="hbct__l1">совпало с карточкой канала</span></hb-cell></hb-row>
+<hb-row key="@siam_estate_news-3300" data-ent="tglog:l5"><hb-cell sort="пропущено"><hb-badge tone="muted" data-f="$.status">пропущено</hb-badge><span class="hbct__l2">skipped</span></hb-cell><hb-cell sort="@siam_estate_news"><span class="hbct__l1">@siam_estate_news</span></hb-cell><hb-cell sort="3300"><span class="hbct__l1">3300</span></hb-cell><hb-cell sort="08.12.2026, 07:11"><span class="hbct__l1">08.12.2026, 07:11</span></hb-cell><hb-cell sort="0,20"><span class="hbct__l1">0,20</span></hb-cell><hb-cell sort="promo.jpg"><span class="hbct__l1">promo.jpg</span></hb-cell><hb-cell sort=""><span class="hbct__l1">нет</span></hb-cell><hb-cell sort="не прайс: картинка без таблицы"><span class="hbct__l1">не прайс: картинка без таблицы</span></hb-cell></hb-row>
+  </hb-col-table>
+  </hb-panel>
+  <hb-panel title="Как подключить канал" tip="1. Добавьте канал кнопкой «Добавить канал» (адрес вида @имя или t.me/...). 2. Найдите карточку проекта и нажмите «Привязать». 3. Дождитесь обхода: еженедельного или по кнопке «Проверить». 4. Файлы, которые система не смогла привязать, разберите в журнале ниже.">
+    <p class="note">Добавить канал, привязать проект, дождаться обхода.</p>
+  </hb-panel>
+  <hb-disclose summary="Архив Калинки: 4 старых канала">
+    <p class="note">Тайские каналы выключены, у каждого есть журнал.</p>
+    <div class="row--gap"><button type="button" class="btn btn--s" data-open="tg-journal" data-ctx="tgch:k1">@kalinka_phuket_1</button><button type="button" class="btn btn--s" data-open="tg-journal" data-ctx="tgch:k2">@kalinka_phuket_2</button><button type="button" class="btn btn--s" data-open="tg-journal" data-ctx="tgch:k3">@kalinka_samui</button><button type="button" class="btn btn--s" data-open="tg-journal" data-ctx="tgch:k4">@kalinka_pattaya</button></div>
+  </hb-disclose>
+</div>
+
+<div id="pr-drive" class="stack">
+  <hb-kpi-grid cols="3">
+    <hb-kpi label="Обход папок" value="Работает" note="каждый понедельник, 02:00 по Бангкоку" tip="Папка к дому привязывается на карточке дома: «Проекты», карточка, «Источники цен проекта», «Папка Google Drive»."></hb-kpi>
+    <hb-kpi label="Файлов" value="18" note="в последнем обходе"></hb-kpi>
+    <hb-kpi label="Ошибок" value="1" note="в последнем обходе" tone="err"></hb-kpi>
+  </hb-kpi-grid>
+  <hb-tabs label="Цены из папок Drive">
+    <hb-tab panel="dr-over" selected>Обзор</hb-tab>
+    <hb-tab panel="dr-src">Источники</hb-tab>
+    <hb-tab panel="dr-proc" count="3" data-cnt="drfile.status=matched,block,manual">Обработка</hb-tab>
+    <hb-tab panel="dr-safe">Защита</hb-tab>
+    <hb-tab panel="dr-log">Журнал</hb-tab>
+    <hb-tab panel="dr-diag">Диагностика</hb-tab>
+  </hb-tabs>
+
+  <div id="dr-over" class="stack">
+    <div class="ov-grid">
+    <hb-panel title="Автообновление цен">
+      <div class="stack">
+        <hb-switch label="Автообновление цен" hint="Включение спрашивает подтверждение, выключение действует сразу." checked data-roles="admin rk mk" data-act-change="cfg:dr.auto=@value; toast:Автообновление цен переключено"></hb-switch>
+        <hb-radio-group label="Режим обработки" data-roles="admin rk mk">
+          <hb-option value="manual" note="Всё применяет человек">Ручной</hb-option>
+          <hb-option value="semi" note="ИИ сопоставляет, применяет человек" selected>Полу-авто</hb-option>
+          <hb-option value="auto" note="Применяется само, после подтверждения режима">Полный авто</hb-option>
+        </hb-radio-group>
+        <hb-switch label="Расписание" checked data-roles="admin rk mk" data-act-change="cfg:dr.sched=@value; toast:Расписание переключено"></hb-switch>
+        <hb-text-field label="Cron-выражение" value="0 6 * * 1" hint="Справочно: живое расписание в Cloud Scheduler." data-roles="admin rk mk"></hb-text-field>
+        <hb-select label="Часовой пояс" data-roles="admin rk mk"><hb-option selected>Asia/Bangkok</hb-option><hb-option>Asia/Dubai</hb-option><hb-option>Europe/Moscow</hb-option></hb-select>
+      </div>
+    </hb-panel>
+    <hb-panel title="Состояние" tip="Итог последнего обхода: 18 файлов, 12 сопоставлено, 9 применено, 1 ошибка.">
+      <hb-kpi-grid cols="2">
+        <hb-kpi label="Файлов" value="18" note="в последнем обходе"></hb-kpi>
+        <hb-kpi label="Сопоставлено" value="12" data-cnt="drfile.status=matched,block,manual,applied" note="из 18" ring="67"></hb-kpi>
+        <hb-kpi label="Применено" value="9" data-cnt="drfile.status=applied" note="из 12 сопоставленных" ring="75"></hb-kpi>
+        <hb-kpi label="Ошибок" value="1" note="файл не разобран" tone="err"></hb-kpi>
+      </hb-kpi-grid>
+      <hb-kv two-cols><hb-fact label="Автообновление">включено</hb-fact><hb-fact label="Режим">Полу-авто</hb-fact><hb-fact label="Скан" data-f="cfg:dr.scanAt">14.12.2026, 02:00</hb-fact><hb-fact label="Обработка" data-f="cfg:dr.procAt">14.12.2026, 02:06</hb-fact><hb-fact label="Применение">11.12.2026, 15:44</hb-fact></hb-kv>
+    </hb-panel>
+    </div>
+    <div class="row--gap">
+      <button type="button" class="btn btn--acc" data-open="dr-run" data-roles="admin rk mk">Запустить обход</button>
+      <button type="button" class="btn" data-open="dr-scan" data-roles="admin rk mk">Сканировать</button>
+      <button type="button" class="btn" data-open="dr-proc-now" data-roles="admin rk mk">Обработать</button>
+    </div>
+  </div>
+
+  <div id="dr-src" class="stack">
+    <hb-panel title="Адрес сервисного аккаунта" data-roles="admin rk mk">
+      <p class="note">Попросите застройщика расшарить папку на этот адрес с правом «Читатель».</p>
+      <hb-text-field copy label="Адрес" value="hb-prices@housebook-dev.iam.example.com" data-roles="admin rk mk"></hb-text-field>
+    </hb-panel>
+    <hb-panel title="Следующий обход" tip="Папки, по которым обход пойдёт в понедельник.">
+    <hb-col-table id="dr-folders" label="Папки следующего обхода" min-width="800px">
+      <hb-col key="n" label="Папка" primary width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-col key="id" label="ID" width="150px"></hb-col>
+      <hb-col key="rec" label="Вложенные" width="140px"></hb-col>
+      <hb-col key="ty" label="Типы файлов" width="160px"></hb-col>
+      <hb-col key="reg" label="Реестр" width="140px"></hb-col>
+<hb-row key="Dubai Hills: прайсы"><hb-cell sort="Dubai Hills: прайсы"><span class="hbct__l1">Dubai Hills: прайсы</span><span class="hbct__l2">1xAq...Hills</span></hb-cell><hb-cell sort="1xAq...Hills"><span class="hbct__l1">1xAq...Hills</span></hb-cell><hb-cell sort="рекурсивно"><span class="hbct__l1">рекурсивно</span></hb-cell><hb-cell sort="pdf, xlsx"><span class="hbct__l1">pdf, xlsx</span></hb-cell><hb-cell sort="новый реестр"><hb-badge tone="ok">новый реестр</hb-badge></hb-cell></hb-row>
+<hb-row key="Siam Beach: папка застройщика"><hb-cell sort="Siam Beach: папка застройщика"><span class="hbct__l1">Siam Beach: папка застройщика</span><span class="hbct__l2">1pQz...Siam</span></hb-cell><hb-cell sort="1pQz...Siam"><span class="hbct__l1">1pQz...Siam</span></hb-cell><hb-cell sort="без вложенных"><span class="hbct__l1">без вложенных</span></hb-cell><hb-cell sort="pdf"><span class="hbct__l1">pdf</span></hb-cell><hb-cell sort="старый реестр"><hb-badge tone="muted">старый реестр</hb-badge></hb-cell></hb-row>
+<hb-row key="Costa Sol: ежемесячные прайсы"><hb-cell sort="Costa Sol: ежемесячные прайсы"><span class="hbct__l1">Costa Sol: ежемесячные прайсы</span><span class="hbct__l2">1mTr...Costa</span></hb-cell><hb-cell sort="1mTr...Costa"><span class="hbct__l1">1mTr...Costa</span></hb-cell><hb-cell sort="рекурсивно"><span class="hbct__l1">рекурсивно</span></hb-cell><hb-cell sort="pdf, xlsx, csv"><span class="hbct__l1">pdf, xlsx, csv</span></hb-cell><hb-cell sort="новый реестр"><hb-badge tone="ok">новый реестр</hb-badge></hb-cell></hb-row>
+    </hb-col-table>
+    </hb-panel>
+    <hb-panel title="Реестр источников">
+      <button slot="actions" type="button" class="btn btn--s btn--acc" data-open="src-add" data-roles="admin rk mk mi" data-ctx="drsrc:new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить источник</button>
+    <hb-col-table id="dr-sources" label="Источники Drive" min-width="1000px">
+      <hb-col key="n" label="Название" primary width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-col key="on" label="Включён" width="120px"></hb-col>
+      <hb-col key="id" label="ID папки" width="150px"></hb-col>
+      <hb-col key="pf" label="Профиль" width="160px"></hb-col>
+      <hb-col key="pr" label="Проекты" width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-col key="t" label="Проверено" width="160px"></hb-col>
+<hb-row key="Dubai Hills: прайсы" open="src-edit" data-ent="drsrc:s1" data-show-if="drsrc:s1.exists=1"><hb-cell sort="Dubai Hills: прайсы"><span class="hbct__l1">Dubai Hills: прайсы</span></hb-cell><hb-cell sort="включён"><hb-badge tone="ok">включён</hb-badge></hb-cell><hb-cell sort="1xAq...Hills"><span class="hbct__l1">1xAq...Hills</span></hb-cell><hb-cell sort="авто"><span class="hbct__l1">авто</span></hb-cell><hb-cell sort="Dubai Hills Estate"><span class="hbct__l1">Dubai Hills Estate</span></hb-cell><hb-cell sort="a"><span class="hbct__l1" data-f="$.checkedAt" data-f-as="text">27.11.2026, 10:02</span></hb-cell><hb-menu slot="actions" icon-only label="Действия источника"><hb-item icon="pencil" open="src-edit" data-roles="admin rk mk mi">Править</hb-item><hb-item icon="check-check" data-roles="admin rk mk mi" data-act="$.checkedAt=Сегодня; toast:Связь с источником есть: проверено сегодня">Проверить связь</hb-item><hb-item icon="trash-2" tone="danger" open="src-del" data-roles="admin rk mi">Удалить</hb-item></hb-menu></hb-row>
+<hb-row key="Siam Beach: папка застройщика" open="src-edit" data-ent="drsrc:s2" data-show-if="drsrc:s2.exists=1"><hb-cell sort="Siam Beach: папка застройщика"><span class="hbct__l1">Siam Beach: папка застройщика</span></hb-cell><hb-cell sort="включён"><hb-badge tone="ok">включён</hb-badge></hb-cell><hb-cell sort="1pQz...Siam"><span class="hbct__l1">1pQz...Siam</span></hb-cell><hb-cell sort="только прайс-лист"><span class="hbct__l1">только прайс-лист</span></hb-cell><hb-cell sort="Siam Beach Residences"><span class="hbct__l1">Siam Beach Residences</span></hb-cell><hb-cell sort="a"><span class="hbct__l1" data-f="$.checkedAt" data-f-as="text">27.11.2026, 10:02</span></hb-cell><hb-menu slot="actions" icon-only label="Действия источника"><hb-item icon="pencil" open="src-edit" data-roles="admin rk mk mi">Править</hb-item><hb-item icon="check-check" data-roles="admin rk mk mi" data-act="$.checkedAt=Сегодня; toast:Связь с источником есть: проверено сегодня">Проверить связь</hb-item><hb-item icon="trash-2" tone="danger" open="src-del" data-roles="admin rk mi">Удалить</hb-item></hb-menu></hb-row>
+<hb-row key="Costa Sol: ежемесячные прайсы" open="src-edit" data-ent="drsrc:s3" data-show-if="drsrc:s3.exists=1"><hb-cell sort="Costa Sol: ежемесячные прайсы"><span class="hbct__l1">Costa Sol: ежемесячные прайсы</span></hb-cell><hb-cell sort="выключен"><hb-badge tone="muted">выключен</hb-badge></hb-cell><hb-cell sort="1mTr...Costa"><span class="hbct__l1">1mTr...Costa</span></hb-cell><hb-cell sort="авто"><span class="hbct__l1">авто</span></hb-cell><hb-cell sort="Costa Sol Gardens, Costa Sol Marina"><span class="hbct__l1">Costa Sol Gardens, Costa Sol Marina</span></hb-cell><hb-cell sort="a"><span class="hbct__l1" data-f="$.checkedAt" data-f-as="text">не проверялся</span></hb-cell><hb-menu slot="actions" icon-only label="Действия источника"><hb-item icon="pencil" open="src-edit" data-roles="admin rk mk mi">Править</hb-item><hb-item icon="check-check" data-roles="admin rk mk mi" data-act="$.checkedAt=Сегодня; toast:Связь с источником есть: проверено сегодня">Проверить связь</hb-item><hb-item icon="trash-2" tone="danger" open="src-del" data-roles="admin rk mi">Удалить</hb-item></hb-menu></hb-row>
+    <hb-row key="srcnew" open="src-edit" data-live-only data-ent="drsrc:new" data-show-if="drsrc:new.exists=1"><hb-cell sort="new"><span class="hbct__l1" data-f="$.name" data-f-as="text">-</span></hb-cell><hb-cell sort="on"><hb-badge tone="ok">включён</hb-badge></hb-cell><hb-cell sort="id"><span class="hbct__l1" data-f="$.folder" data-f-as="text">-</span></hb-cell><hb-cell sort="auto"><span class="hbct__l1">авто</span></hb-cell><hb-cell sort="pj"><span class="hbct__l1">не привязан</span></hb-cell><hb-cell sort="a"><span class="hbct__l1">сегодня</span></hb-cell></hb-row>
+</hb-col-table>
+    </hb-panel>
+  </div>
+
+  <div id="dr-proc" class="stack">
+    <hb-chips label="Статус файла">
+      <hb-option selected>Все</hb-option><hb-option>Обнаружено</hb-option><hb-option>Сопоставлено</hb-option><hb-option>Не сопоставлено</hb-option><hb-option>Применено</hb-option><hb-option>Отклонено</hb-option><hb-option>Ошибки</hb-option><hb-option>Пропущено</hb-option>
+    </hb-chips>
+    <div class="row--gap"><button type="button" class="btn btn--acc" data-open="pf-all" data-roles="admin rk mk">Применить все (1)</button><hb-info-tip text="Подходят файлы со статусом «сопоставлено», с проектом, без блокировки и конфликта."></hb-info-tip></div>
+    <hb-col-table id="dr-files" label="Файлы Drive" sortable search="Файл" min-width="1000px">
+      <hb-col key="f" label="Файл" primary width="minmax(240px, 1.4fr)"></hb-col>
+      <hb-col key="p" label="Проект" width="minmax(180px, 1fr)"></hb-col>
+      <hb-col key="s" label="Статус" width="minmax(180px, 1fr)"></hb-col>
+      <hb-col key="d" label="Разница цен" numeric width="120px"></hb-col>
+      <hb-col key="l" label="Лотов" numeric width="110px"></hb-col>
+<hb-row key="Park_Ridge_Dec.pdf" open="pf-ok" data-ent="drfile:f1"><hb-cell sort="Park_Ridge_Dec.pdf"><span class="hbct__l1">Park_Ridge_Dec.pdf</span></hb-cell><hb-cell sort="Dubai Hills Estate"><span class="hbct__l1">Dubai Hills Estate</span></hb-cell><hb-cell sort="сопоставлено"><hb-badge data-f="$.status" tone="ok">сопоставлено</hb-badge></hb-cell><hb-cell sort="+3,2%"><span class="hbct__l1">+3,2%</span></hb-cell><hb-cell sort="42 лота"><span class="hbct__l1">42 лота</span></hb-cell><hb-menu slot="actions" icon-only label="Действия файла"><hb-item icon="check" open="pf-apply" data-roles="admin rk mk" data-show-if="$.status=matched,block">Применить</hb-item><hb-item icon="ban" open="pf-reject" data-show-if="$.status=matched,block,nomatch,manual,err" data-roles="admin rk mk mi">Отклонить</hb-item></hb-menu></hb-row>
+<hb-row key="Siam_Beach_Q4.pdf" open="pf-block" tone="warn" data-ent="drfile:f2"><hb-cell sort="Siam_Beach_Q4.pdf"><span class="hbct__l1">Siam_Beach_Q4.pdf</span><span class="hbct__l2">выше порога 20%</span></hb-cell><hb-cell sort="Siam Beach Residences"><span class="hbct__l1">Siam Beach Residences</span></hb-cell><hb-cell sort="нужно одобрение"><hb-badge data-f="$.status" tone="warning">нужно одобрение</hb-badge></hb-cell><hb-cell sort="+24,0%"><span class="hbct__l1">+24,0%</span></hb-cell><hb-cell sort="18 лотов"><span class="hbct__l1">18 лотов</span></hb-cell><hb-menu slot="actions" icon-only label="Действия файла"><hb-item icon="check" open="pf-apply" data-roles="admin rk mk" data-show-if="$.status=matched,block">Применить</hb-item><hb-item icon="ban" open="pf-reject" data-show-if="$.status=matched,block,nomatch,manual,err" data-roles="admin rk mk mi">Отклонить</hb-item></hb-menu></hb-row>
+<hb-row key="Costa_Sol_Prices_Dec.pdf" open="pf-no" data-ent="drfile:f3"><hb-cell sort="Costa_Sol_Prices_Dec.pdf"><span class="hbct__l1">Costa_Sol_Prices_Dec.pdf</span></hb-cell><hb-cell sort="не определён"><span class="hbct__l1">не определён</span></hb-cell><hb-cell sort="не сопоставлено"><hb-badge data-f="$.status" tone="muted">не сопоставлено</hb-badge></hb-cell><hb-cell sort="нет"><span class="hbct__l1">нет</span></hb-cell><hb-cell sort="31 лот"><span class="hbct__l1">31 лот</span></hb-cell><hb-menu slot="actions" icon-only label="Действия файла"><hb-item icon="refresh" data-roles="admin rk mk mi" data-show-if="$.status=nomatch,err" data-act="$.status=matched; log:$|drfile|refresh|in|Файл сопоставлен снова|Повторный разбор ИИ; toast:Файл сопоставлен снова">Сопоставить снова</hb-item><hb-item icon="ban" open="pf-reject" data-show-if="$.status=matched,block,nomatch,manual,err" data-roles="admin rk mk mi">Отклонить</hb-item></hb-menu></hb-row>
+<hb-row key="Marina_Gold.xlsx" open="pf-manual" tone="warn" data-ent="drfile:f4"><hb-cell sort="Marina_Gold.xlsx"><span class="hbct__l1">Marina_Gold.xlsx</span><span class="hbct__l2">цена введена вручную 03.12.2026</span></hb-cell><hb-cell sort="Marina Gold"><span class="hbct__l1">Marina Gold</span></hb-cell><hb-cell sort="конфликт происхождения"><hb-badge data-f="$.status" tone="warning">конфликт происхождения</hb-badge></hb-cell><hb-cell sort="-12,5%"><span class="hbct__l1">-12,5%</span></hb-cell><hb-cell sort="9 лотов"><span class="hbct__l1">9 лотов</span></hb-cell><hb-menu slot="actions" icon-only label="Действия файла"><hb-item icon="shield-alert" open="pf-force" data-show-if="$.status=manual" data-roles="admin">Перебить цену</hb-item><hb-item icon="ban" open="pf-reject" data-show-if="$.status=matched,block,nomatch,manual,err" data-roles="admin rk mk mi">Отклонить</hb-item></hb-menu></hb-row>
+<hb-row key="Old_Price_2025.pdf" open="pf-err" tone="err" data-ent="drfile:f5"><hb-cell sort="Old_Price_2025.pdf"><span class="hbct__l1">Old_Price_2025.pdf</span><span class="hbct__l2">ИИ не смог прочитать таблицу</span></hb-cell><hb-cell sort="Antalya Lux Park"><span class="hbct__l1">Antalya Lux Park</span></hb-cell><hb-cell sort="ошибка"><hb-badge data-f="$.status" tone="error">ошибка</hb-badge></hb-cell><hb-cell sort="нет"><span class="hbct__l1">нет</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell><hb-menu slot="actions" icon-only label="Действия файла"><hb-item icon="refresh" data-roles="admin rk mk mi" data-show-if="$.status=nomatch,err" data-act="$.status=matched; log:$|drfile|refresh|in|Файл сопоставлен снова|Повторный разбор ИИ; toast:Файл сопоставлен снова">Сопоставить снова</hb-item><hb-item icon="ban" open="pf-reject" data-show-if="$.status=matched,block,nomatch,manual,err" data-roles="admin rk mk mi">Отклонить</hb-item></hb-menu></hb-row>
+<hb-row key="Hills_Nov.pdf" open="pf-done" data-ent="drfile:f6"><hb-cell sort="Hills_Nov.pdf"><span class="hbct__l1">Hills_Nov.pdf</span><span class="hbct__l2">применил Админ 01.12.2026, 11:20</span></hb-cell><hb-cell sort="Dubai Hills Estate"><span class="hbct__l1">Dubai Hills Estate</span></hb-cell><hb-cell sort="применено"><hb-badge data-f="$.status" tone="done">применено</hb-badge></hb-cell><hb-cell sort="+1,1%"><span class="hbct__l1">+1,1%</span></hb-cell><hb-cell sort="40 лотов"><span class="hbct__l1">40 лотов</span></hb-cell></hb-row>
+    </hb-col-table>
+    <p class="note" data-roles="rk mk mi">Перебить цену, введённую вручную, может только полный администратор.</p>
+  </div>
+
+  <div id="dr-safe" class="stack">
+    <hb-panel title="Правила защиты">
+      <div class="stack">
+        <hb-number-field label="Мин. уверенность" unit="%" value="80" hint="От 0 до 100. Ниже файл не применяется сам." data-roles="admin rk mk"></hb-number-field>
+        <hb-number-field label="Предел цены" unit="%" value="30" hint="Наибольшее изменение цены." data-roles="admin rk mk"></hb-number-field>
+        <hb-number-field label="Предел лотов" unit="%" value="50" hint="Наибольшее изменение числа лотов." data-roles="admin rk mk"></hb-number-field>
+        <hb-number-field label="Одобрение выше" unit="%" value="20" hint="Выше этого изменения цены нужно ручное одобрение." data-roles="admin rk mk"></hb-number-field>
+        <hb-check label="Блокировать неоднозначные" checked data-roles="admin rk mk"></hb-check>
+      </div>
+    </hb-panel>
+    <hb-panel title="Действующие правила" data-roles="mi">
+      <hb-kv two-cols><hb-fact label="Мин. уверенность">80%</hb-fact><hb-fact label="Предел цены">30%</hb-fact><hb-fact label="Предел лотов">50%</hb-fact><hb-fact label="Одобрение выше">20%</hb-fact><hb-fact label="Блокировать неоднозначные">да</hb-fact></hb-kv>
+    </hb-panel>
+    <div class="row--gap"><button type="button" class="btn btn--acc" data-roles="admin rk mk" data-act="toast:Правила защиты сохранены">Сохранить</button></div>
+  </div>
+
+  <div id="dr-log" class="stack">
+    <p class="note">Последние 50 запусков.<hb-info-tip text="Счётчики по порядку: найдено / сопоставлено / одобрено / применено / отклонено / пропущено / ошибок."></hb-info-tip></p>
+    <hb-col-table id="dr-runs" label="Запуски" min-width="900px">
+      <hb-col key="w" label="Кто" width="140px"></hb-col>
+      <hb-col key="t" label="Время" primary width="170px"></hb-col>
+      <hb-col key="s" label="Статус" width="200px"></hb-col>
+      <hb-col key="d" label="Длительность" width="140px"></hb-col>
+      <hb-col key="c" label="Счётчики" width="minmax(200px, 1fr)"></hb-col>
+<hb-row key="14.12.2026, 02:00cron" open="run-card" data-ent="drrun:r1"><hb-cell sort="cron"><span class="hbct__l1">cron</span></hb-cell><hb-cell sort="14.12.2026, 02:00"><span class="hbct__l1">14.12.2026, 02:00</span></hb-cell><hb-cell sort="завершено"><hb-badge tone="done">завершено</hb-badge></hb-cell><hb-cell sort="6 мин 12 с"><span class="hbct__l1">6 мин 12 с</span></hb-cell><hb-cell sort="18 / 14 / 12 / 9 / 2 / 1 / 0"><span class="hbct__l1">18 / 14 / 12 / 9 / 2 / 1 / 0</span></hb-cell></hb-row>
+<hb-row key="11.12.2026, 15:40Админ" open="run-card" data-ent="drrun:r2"><hb-cell sort="Админ"><span class="hbct__l1">Админ</span></hb-cell><hb-cell sort="11.12.2026, 15:40"><span class="hbct__l1">11.12.2026, 15:40</span></hb-cell><hb-cell sort="завершено"><hb-badge tone="done">завершено</hb-badge></hb-cell><hb-cell sort="3 мин 40 с"><span class="hbct__l1">3 мин 40 с</span></hb-cell><hb-cell sort="6 / 6 / 5 / 5 / 0 / 0 / 0"><span class="hbct__l1">6 / 6 / 5 / 5 / 0 / 0 / 0</span></hb-cell></hb-row>
+<hb-row key="07.12.2026, 02:00cron" open="run-card" data-ent="drrun:r3"><hb-cell sort="cron"><span class="hbct__l1">cron</span></hb-cell><hb-cell sort="07.12.2026, 02:00"><span class="hbct__l1">07.12.2026, 02:00</span></hb-cell><hb-cell sort="ошибка"><hb-badge tone="error">ошибка</hb-badge></hb-cell><hb-cell sort="1 мин 05 с"><span class="hbct__l1">1 мин 05 с</span></hb-cell><hb-cell sort="11 / 4 / 0 / 0 / 0 / 0 / 4"><span class="hbct__l1">11 / 4 / 0 / 0 / 0 / 0 / 4</span></hb-cell></hb-row>
+<hb-row key="30.11.2026, 02:00cron" open="run-card" data-ent="drrun:r4"><hb-cell sort="cron"><span class="hbct__l1">cron</span></hb-cell><hb-cell sort="30.11.2026, 02:00"><span class="hbct__l1">30.11.2026, 02:00</span></hb-cell><hb-cell sort="ждёт подтверждения"><hb-badge tone="warning">ждёт подтверждения</hb-badge></hb-cell><hb-cell sort="4 мин 02 с"><span class="hbct__l1">4 мин 02 с</span></hb-cell><hb-cell sort="15 / 15 / 13 / 0 / 1 / 1 / 0"><span class="hbct__l1">15 / 15 / 13 / 0 / 1 / 1 / 0</span></hb-cell></hb-row>
+    <hb-row key="runnew" open="run-card" data-live-only data-ent="drrun:n1" data-show-if="drrun:n1.exists=1"><hb-cell sort="a"><span class="hbct__l1" data-f="$.kind" data-f-as="text">-</span></hb-cell><hb-cell sort="b"><span class="hbct__l1">сегодня</span></hb-cell><hb-cell sort="c"><hb-badge tone="done">идёт</hb-badge></hb-cell><hb-cell sort="d"><span class="hbct__l1">-</span></hb-cell><hb-cell sort="e"><span class="hbct__l1">-</span></hb-cell></hb-row>
+</hb-col-table>
+  </div>
+
+  <div id="dr-diag" class="stack">
+    <hb-panel title="Проверки системы">
+      <button slot="actions" type="button" class="btn btn--s" data-roles="admin rk mk mi" data-act="toast:Проверки системы выполнены заново"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить снова</button>
+    <hb-col-table id="dr-checks" label="Проверки системы" min-width="640px">
+      <hb-col key="n" label="Проверка" primary width="minmax(240px, 1.4fr)"></hb-col>
+      <hb-col key="s" label="Результат" width="160px"></hb-col>
+      <hb-col key="v" label="Значение" width="minmax(160px, 1fr)"></hb-col>
+<hb-row key="Ключ ИИ"><hb-cell sort="Ключ ИИ"><span class="hbct__l1">Ключ ИИ</span></hb-cell><hb-cell sort="в порядке"><hb-badge tone="ok">в порядке</hb-badge></hb-cell><hb-cell sort="задан"><span class="hbct__l1">задан</span></hb-cell></hb-row>
+<hb-row key="Сервисный аккаунт Firebase"><hb-cell sort="Сервисный аккаунт Firebase"><span class="hbct__l1">Сервисный аккаунт Firebase</span></hb-cell><hb-cell sort="в порядке"><hb-badge tone="ok">в порядке</hb-badge></hb-cell><hb-cell sort="найден"><span class="hbct__l1">найден</span></hb-cell></hb-row>
+<hb-row key="Секрет планировщика"><hb-cell sort="Секрет планировщика"><span class="hbct__l1">Секрет планировщика</span></hb-cell><hb-cell sort="в порядке"><hb-badge tone="ok">в порядке</hb-badge></hb-cell><hb-cell sort="задан"><span class="hbct__l1">задан</span></hb-cell></hb-row>
+<hb-row key="Конфигурация автообновления"><hb-cell sort="Конфигурация автообновления"><span class="hbct__l1">Конфигурация автообновления</span></hb-cell><hb-cell sort="в порядке"><hb-badge tone="ok">в порядке</hb-badge></hb-cell><hb-cell sort="есть"><span class="hbct__l1">есть</span></hb-cell></hb-row>
+<hb-row key="Число источников"><hb-cell sort="Число источников"><span class="hbct__l1">Число источников</span></hb-cell><hb-cell sort="в порядке"><hb-badge tone="ok">в порядке</hb-badge></hb-cell><hb-cell sort="3 включено из 3"><span class="hbct__l1">3 включено из 3</span></hb-cell></hb-row>
+    </hb-col-table>
+    </hb-panel>
+    <hb-panel title="Связь с источниками">
+    <hb-col-table id="dr-conn" label="Связь с источниками" min-width="860px">
+      <hb-col key="n" label="Источник" primary width="minmax(220px, 1.2fr)"></hb-col>
+      <hb-col key="s" label="Связь" width="150px"></hb-col>
+      <hb-col key="m" label="Ответ" width="minmax(160px, 1fr)"></hb-col>
+      <hb-col key="f" label="Файлов" numeric width="100px"></hb-col>
+<hb-row key="Dubai Hills: прайсы" ><hb-cell sort="Dubai Hills: прайсы"><span class="hbct__l1">Dubai Hills: прайсы</span></hb-cell><hb-cell sort="связь есть"><hb-badge tone="ok">связь есть</hb-badge></hb-cell><hb-cell sort="отвечает за 1,2 с"><span class="hbct__l1">отвечает за 1,2 с</span></hb-cell><hb-cell sort="214"><span class="hbct__l1">214</span></hb-cell></hb-row>
+<hb-row key="Siam Beach: папка застройщика" ><hb-cell sort="Siam Beach: папка застройщика"><span class="hbct__l1">Siam Beach: папка застройщика</span></hb-cell><hb-cell sort="связь есть"><hb-badge tone="ok">связь есть</hb-badge></hb-cell><hb-cell sort="отвечает за 0,9 с"><span class="hbct__l1">отвечает за 0,9 с</span></hb-cell><hb-cell sort="87"><span class="hbct__l1">87</span></hb-cell></hb-row>
+<hb-row key="Costa Sol: ежемесячные прайсы" tone="err"><hb-cell sort="Costa Sol: ежемесячные прайсы"><span class="hbct__l1">Costa Sol: ежемесячные прайсы</span></hb-cell><hb-cell sort="нет доступа"><hb-badge tone="error">нет доступа</hb-badge></hb-cell><hb-cell sort="таймаут 15 с"><span class="hbct__l1">таймаут 15 с</span><span class="hbct__l2">папка не расшарена</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell></hb-row>
+    </hb-col-table>
+    </hb-panel>
+  </div>
+</div>
+
+<div id="pr-unm" class="stack">
+  <div class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rk mk mi" data-act="toast:Список обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button><span class="note">Папки без проекта, до 200 последних.</span><hb-info-tip text="Папки библиотеки, которые индексатор нашёл, но не смог привязать к проекту."></hb-info-tip></div>
+<hb-panel title="Marina Gold Residences" data-ent="unm:u1" data-show-if="unm:u1.status=wait">
+<div class="row--gap"><hb-badge tone="ok">точность 0,82</hb-badge></div>
+<hb-kv two-cols><hb-fact label="Папка Drive">Marina Gold Residences (1f_marinagold)</hb-fact><hb-fact label="Застройщик">Marina Gold Dev</hb-fact><hb-fact label="Расположение">Дубай, Marina</hb-fact><hb-fact label="Тип">Апартаменты</hb-fact><hb-fact label="Цена">от 310 000 $</hb-fact><hb-fact label="Сдача">Q4 2027</hb-fact><hb-fact label="Планировки">12 планировок</hb-fact></hb-kv>
+<p class="note">ИИ уверенно определил название.</p>
+<div class="row--gap" data-roles="admin rk mk mi"><button type="button" class="btn btn--s" data-open="um-create" data-roles="admin rk mk mi">Создать проект</button><button type="button" class="btn btn--s" data-open="um-link" data-roles="admin rk mk mi">Привязать</button><button type="button" class="btn btn--s btn--quiet" data-open="um-hide" data-roles="admin rk mk mi">Скрыть</button></div>
+</hb-panel>
+<hb-panel title="Palm Villas (черновик)" data-ent="unm:u2" data-show-if="unm:u2.status=wait">
+<div class="row--gap"><hb-badge tone="warning">точность 0,55</hb-badge></div>
+<hb-kv two-cols><hb-fact label="Папка Drive">Palm Villas (2c_palmv)</hb-fact><hb-fact label="Застройщик">не определён</hb-fact><hb-fact label="Расположение">Пхукет</hb-fact><hb-fact label="Тип">Виллы</hb-fact><hb-fact label="Цена">цена не найдена</hb-fact><hb-fact label="Сдача">не найдена</hb-fact><hb-fact label="Планировки">4 планировки</hb-fact></hb-kv>
+<p class="note">Точность низкая: проверьте название и тип.</p>
+<div class="row--gap" data-roles="admin rk mk mi"><button type="button" class="btn btn--s" data-open="um-create" data-roles="admin rk mk mi">Создать проект</button><button type="button" class="btn btn--s" data-open="um-link" data-roles="admin rk mk mi">Привязать</button><button type="button" class="btn btn--s btn--quiet" data-open="um-hide" data-roles="admin rk mk mi">Скрыть</button></div>
+</hb-panel>
+</div>
+
+<hb-modal id="tg-run" title="Запустить проверку каналов?" size="xs">
+  <p>Режим «Полный авто»: цены применятся без одобрения.<hb-info-tip text="Найденные цены применятся к карточкам без ручного одобрения. Запрос встанет в очередь, отменить его нельзя."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-act="tgch:c1.last=Сегодня; tgch:c2.last=Сегодня; tgch:c3.last=Сегодня; tgch:c4.last=Сегодня; tgch:c5.last=Сегодня; tgch:c5.status=nocard; toast:Проверка каналов запущена: время проверки обновлено, у @new_dev_tower нет карточки">Запустить</button>
+</hb-modal>
+<hb-modal id="tg-add" title="Добавить канал" size="s" stack>
+  <hb-text-field id="ta-name" label="Канал" placeholder="@имя или t.me/..." required></hb-text-field>
+  <hb-remote-select id="ta-pj" label="Карточка проекта" source="проекты каталога" placeholder="Найдите проект" required></hb-remote-select>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-act="need:#ta-name; tgch:new.exists=1; tgch:new.name=#ta-name; tgch:new.card=#ta-pj; tgch:new.status=matched; log:tgch:new|tgch|plus|in|Канал добавлен|{#ta-name}, проект {#ta-pj}; toast:Канал добавлен и привязан к проекту">Привязать</button>
+</hb-modal>
+<hb-modal id="tg-assign" title="Привязать канал к проекту" size="s" stack data-f-title="Привязать канал {$.name} к проекту">
+  <hb-remote-select id="tas-pj" label="Проект" source="проекты каталога" placeholder="Найдите проект" required></hb-remote-select>
+  <hb-check label="Обработать историю заново" hint="Сбросит курсор: последнее прочитанное сообщение и время проверки."></hb-check>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-act="$.card=#tas-pj; $.status=matched; log:$|tgch|link|in|Канал привязан к проекту|{#tas-pj}; toast:Канал привязан к проекту">Привязать</button>
+</hb-modal>
+<hb-modal id="tg-pick" title="ЖК для файла" size="s" stack>
+  <p class="note"><span data-f="$.name" data-f-as="text">Costa_Sol_Prices_Dec.pdf</span><hb-info-tip text="Находка перейдёт в сопоставленные; цена здесь не записывается, её применяют на вкладке «Обработка»."></hb-info-tip></p>
+  <hb-select id="tp-pj" label="ЖК для файла" required><hb-option>Costa Sol Gardens</hb-option><hb-option>Costa Sol Marina</hb-option></hb-select>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-act="need:#tp-pj; $.card=#tp-pj; $.status=matched; log:$|tglog|check|in|Файл сопоставлен|ЖК: {#tp-pj}; toast:Файл сопоставлен с ЖК">Применить</button>
+</hb-modal>
+<hb-drawer id="tg-journal" title="Журнал канала" eyebrow="@domus_prices_dubai" width="560" data-f-sub="$.name">
+  <hb-kv><hb-fact label="Статус" data-f="$.status" data-f-as="label">в порядке</hb-fact><hb-fact label="Карточка" data-f="$.card">Dubai Hills Estate</hb-fact><hb-fact label="Последняя проверка" data-f="$.last">14.12.2026, 07:10</hb-fact><hb-fact label="Найдено файлов" data-f="$.files">6</hb-fact></hb-kv>
+  <hb-day-timeline data-events="$"><hb-day label="14 декабря" data-show-if="$.name=@domus_prices_dubai"><hb-event type="ok" tone="in" icon="check" title="Park_Ridge_Dec.pdf: сопоставлено" meta="уверенность 0,94" time="07:10"></hb-event></hb-day><hb-day label="7 декабря" data-show-if="$.name=@domus_prices_dubai"><hb-event type="warn" tone="wa" icon="triangle-alert" title="Prices_Hills_Nov.pdf: нужен выбор" meta="уверенность 0,61" time="07:09"></hb-event></hb-day></hb-day-timeline>
+  <button slot="foot" type="button" class="btn" data-live-only data-act="$.last=Сегодня; log:$|tgch|refresh|in|Канал проверен|Проверка запущена вручную; toast:Проверка канала запущена">Проверить канал</button>
+</hb-drawer>
+
+<hb-confirm id="dr-run" title="Запустить обход?" confirm="Запустить" data-act="drrun:n1.exists=1; toast:Обход запущен: он появится в журнале запусков">Обход пойдёт по всем включённым папкам.<hb-info-tip text="Если автообновление выключено или обход уже идёт, запуск откажет."></hb-info-tip></hb-confirm>
+<hb-confirm id="dr-scan" title="Сканировать папки?" confirm="Сканировать" data-act="cfg:dr.scanAt=Сегодня; toast:Сканирование запущено: время скана обновлено, новые файлы появятся на вкладке «Обработка»">Система найдёт новые файлы в папках, ничего не применяя.</hb-confirm>
+<hb-confirm id="dr-proc-now" title="Обработать файлы?" confirm="Обработать" data-act="cfg:dr.procAt=Сегодня; toast:Разбор запущен: время обработки обновлено, ИИ сопоставляет файлы с карточками">ИИ разберёт найденные файлы и сопоставит их с карточками. Это платный разбор.</hb-confirm>
+<hb-confirm id="pf-all" title="Применить все (1)?" confirm="Применить все" data-act="drfile:f1.status=applied; drfile:f1.appliedBy=Сегодня; log:drfile:f1|drfile|check|in|Файл применён|Применить все подходящие; toast:Подходящие файлы применены: цены записаны в карточки">Цены применятся к карточкам домов.<hb-info-tip text="Источник должен быть всё ещё привязан к карточке, иначе файл откатится в «сопоставлено»."></hb-info-tip></hb-confirm>
+<hb-confirm id="pf-apply" title="Применить изменения?" data-f-title="Применить изменения: {$.file}?" confirm="Применить" data-act="$.status=applied; $.appliedBy=Сегодня; log:$|drfile|check|in|Файл применён|Цена и число лотов записаны в карточку; toast:Изменения применены: цена и лоты записаны в карточку">Цена и число лотов запишутся в карточку дома.</hb-confirm>
+<hb-confirm id="pf-force" title="Перебить ручную цену?" data-f-title="Перебить ручную цену: {$.file}?" tone="danger" confirm="Перебить цену" data-act="$.status=applied; $.appliedBy=Сегодня; log:$|drfile|shield|wa|Ручная цена перебита|Цена из файла заменила ручную; toast:Ручная цена заменена ценой из файла">Ручная цена от 03.12.2026 заменится ценой из файла.<hb-info-tip text="Это может сделать только полный администратор."></hb-info-tip></hb-confirm>
+<hb-confirm id="pf-reject" title="Отклонить файл?" data-f-title="Отклонить файл {$.file}?" tone="danger" confirm="Отклонить" data-act="$.status=rejected; log:$|drfile|x|bad|Файл отклонён|Статус отклонено; toast:Файл отклонён">Файл получит статус «отклонено».<hb-info-tip text="В журнале останется, кто и когда это сделал."></hb-info-tip></hb-confirm>
+<hb-confirm id="src-del" title="Удалить источник?" data-f-title="Удалить источник «{$.name}»?" tone="danger" confirm="Удалить" data-act="$.exists=0; log:$|drsrc|trash|bad|Источник удалён|Обход в эту папку больше не ходит; toast:Источник удалён из реестра">Источник уйдёт из реестра, обход перестанет ходить в эту папку.</hb-confirm>
+<hb-confirm id="um-hide" title="Скрыть папку?" data-f-title="Скрыть папку «{$.title}»?" confirm="Скрыть" data-act="$.status=hidden; log:$|unm|eye-off|in|Папка скрыта|Исчезла из очереди; toast:Папка скрыта из очереди">Папка исчезнет из очереди.<hb-info-tip text="Документ останется, чтобы индексатор не создал его снова."></hb-info-tip></hb-confirm>
+<hb-confirm id="um-create" title="Создать проект из папки?" data-f-title="Создать проект из папки «{$.title}»?" confirm="Создать" data-act="$.status=created; cat:new.exists=1; cat:new.name={$.title}; log:$|unm|plus|in|Проект создан из папки|Проект создан выключенным; toast:Проект создан выключенным: он появился в каталоге проектов">Проект создастся выключенным, отмены нет.<hb-info-tip text="Затем откроется его редактор. Отменить можно только ручной правкой."></hb-info-tip></hb-confirm>
+<hb-modal id="um-link" title="Привязать папку к проекту" size="s" stack data-f-title="Привязать папку «{$.title}» к проекту">
+  <hb-remote-select id="ul-pj" label="Проект" source="проекты каталога" placeholder="Найдите проект" required></hb-remote-select>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-act="$.status=linked; $.pj=#ul-pj; log:$|unm|link|in|Папка привязана к проекту|{#ul-pj}; toast:Папка привязана к проекту">Привязать</button>
+</hb-modal>
+<hb-modal id="src-add" title="Новый источник Drive" size="m" stack>
+  <hb-text-field id="sa-name" label="Название" required></hb-text-field>
+  <hb-text-field id="sa-id" label="ID папки Drive" required></hb-text-field>
+  <hb-switch label="Включён" checked></hb-switch>
+  <hb-switch label="Вложенные папки" checked></hb-switch>
+  <hb-chips label="Типы файлов" multiple><hb-option selected>pdf</hb-option><hb-option selected>xlsx</hb-option><hb-option>csv</hb-option><hb-option>xls</hb-option><hb-option>doc</hb-option><hb-option>docx</hb-option></hb-chips>
+  <hb-text-field label="Включать слова"></hb-text-field>
+  <hb-text-field label="Исключать слова"></hb-text-field>
+  <hb-seg label="Профиль разбора"><hb-option selected>Авто</hb-option><hb-option>Только прайс-лист</hb-option></hb-seg>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn" data-roles="admin rk mk mi" data-act="toast:Связь с папкой проверена">Проверить связь</button><button slot="foot" type="button" class="btn btn--acc" data-act="need:#sa-name,#sa-id; drsrc:new.exists=1; drsrc:new.name=#sa-name; drsrc:new.folder=#sa-id; log:drsrc:new|drsrc|plus|in|Источник Drive добавлен|{#sa-name}; toast:Источник добавлен в реестр">Сохранить</button>
+</hb-modal>
+<hb-modal id="src-edit" title="Источник Google Drive" size="m" stack data-f-title="Источник Google Drive: {$.name}">
+  <hb-text-field label="Название" value="Dubai Hills: прайсы" data-f="$.name" required></hb-text-field>
+  <hb-text-field label="ID папки Drive" value="1xAq...Hills" data-f="$.folder" required></hb-text-field>
+  <hb-switch label="Включён" checked data-f="$.on"></hb-switch>
+  <hb-switch label="Вложенные папки" checked data-f="$.nested"></hb-switch>
+  <hb-chips label="Типы файлов" multiple><hb-option selected>pdf</hb-option><hb-option selected>xlsx</hb-option><hb-option>csv</hb-option><hb-option>xls</hb-option><hb-option>doc</hb-option><hb-option>docx</hb-option></hb-chips>
+  <hb-text-field label="Включать слова" value="прайс, price" data-f="$.inc"></hb-text-field>
+  <hb-text-field label="Исключать слова" value="draft" data-f="$.exc"></hb-text-field>
+  <hb-seg label="Профиль разбора" data-f="$.profile"><hb-option selected>Авто</hb-option><hb-option>Только прайс-лист</hb-option></hb-seg>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn" data-roles="admin rk mk mi" data-act="$.checkedAt=Сегодня; toast:Связь с папкой проверена">Проверить связь</button><button slot="foot" type="button" class="btn btn--acc" data-act="log:$|drsrc|pencil|in|Источник изменён|Настройки сохранены; toast:Источник сохранён">Сохранить</button>
+</hb-modal>
+<hb-drawer id="pf-ok" title="Park_Ridge_Dec.pdf" eyebrow="Файл Drive" width="560">
+  <hb-notice tone="neutral" title="Открыт файл" data-live-only><span data-f="$.file" data-f-as="text">-</span></hb-notice>
+  <hb-kv><hb-fact label="Проект"><span data-f="$.pj" data-f-as="text">Dubai Hills Estate</span></hb-fact><hb-fact label="Статус"><span data-f="$.status" data-f-as="label">сопоставлено</span></hb-fact><hb-fact label="Разница цен">+3,2%</hb-fact><hb-fact label="Лотов">42</hb-fact><hb-fact label="Уверенность">0,94</hb-fact></hb-kv>
+  <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Имя файла скопировано">Скопировать имя</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block,nomatch,manual,err" data-open="pf-reject">Отклонить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block" data-open="pf-apply">Применить</button>
+</hb-drawer>
+<hb-drawer id="pf-block" title="Siam_Beach_Q4.pdf" eyebrow="Файл Drive" width="560">
+  <hb-notice tone="neutral" title="Открыт файл" data-live-only><span data-f="$.file" data-f-as="text">-</span></hb-notice>
+  <hb-notice tone="warn" title="Нужно одобрение">Цена +24,0%, порог 20%.</hb-notice>
+  <hb-kv><hb-fact label="Проект"><span data-f="$.pj" data-f-as="text">Siam Beach Residences</span></hb-fact><hb-fact label="Статус"><span data-f="$.status" data-f-as="label">нужно одобрение</span></hb-fact><hb-fact label="Разница цен">+24,0%</hb-fact></hb-kv>
+  <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Имя файла скопировано">Скопировать имя</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block,nomatch,manual,err" data-open="pf-reject">Отклонить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block" data-open="pf-apply">Применить</button>
+</hb-drawer>
+<hb-drawer id="pf-no" title="Costa_Sol_Prices_Dec.pdf" eyebrow="Файл Drive" width="560">
+  <hb-notice tone="neutral" title="Открыт файл" data-live-only><span data-f="$.file" data-f-as="text">-</span></hb-notice>
+  <hb-kv><hb-fact label="Проект"><span data-f="$.pj" data-f-as="text">не определён</span></hb-fact><hb-fact label="Статус"><span data-f="$.status" data-f-as="label">не сопоставлено</span></hb-fact></hb-kv>
+  <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Имя файла скопировано">Скопировать имя</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block,nomatch,manual,err" data-open="pf-reject">Отклонить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block" data-open="pf-apply">Применить</button>
+</hb-drawer>
+<hb-drawer id="pf-manual" title="Marina_Gold.xlsx" eyebrow="Файл Drive" width="560">
+  <hb-notice tone="neutral" title="Открыт файл" data-live-only><span data-f="$.file" data-f-as="text">-</span></hb-notice>
+  <hb-notice tone="warn" title="Конфликт происхождения">Цена введена вручную 03.12.2026.<hb-info-tip text="Перебить её может только полный администратор."></hb-info-tip></hb-notice>
+  <hb-kv><hb-fact label="Проект"><span data-f="$.pj" data-f-as="text">Marina Gold</span></hb-fact><hb-fact label="Разница цен">-12,5%</hb-fact></hb-kv>
+  <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Имя файла скопировано">Скопировать имя</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block,nomatch,manual,err" data-open="pf-reject">Отклонить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block" data-open="pf-apply">Применить</button>
+</hb-drawer>
+<hb-drawer id="pf-err" title="Old_Price_2025.pdf" eyebrow="Файл Drive" width="560">
+  <hb-notice tone="neutral" title="Открыт файл" data-live-only><span data-f="$.file" data-f-as="text">-</span></hb-notice>
+  <hb-notice tone="err">ИИ не смог прочитать таблицу.</hb-notice>
+  <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Имя файла скопировано">Скопировать имя</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block,nomatch,manual,err" data-open="pf-reject">Отклонить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block" data-open="pf-apply">Применить</button>
+</hb-drawer>
+<hb-drawer id="pf-done" title="Hills_Nov.pdf" eyebrow="Файл Drive" width="560">
+  <hb-notice tone="neutral" title="Открыт файл" data-live-only><span data-f="$.file" data-f-as="text">-</span></hb-notice>
+  <hb-kv><hb-fact label="Статус"><span data-f="$.status" data-f-as="label">применено</span></hb-fact><hb-fact label="Применил">Админ, 01.12.2026, 11:20</hb-fact></hb-kv>
+  <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Имя файла скопировано">Скопировать имя</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block,nomatch,manual,err" data-open="pf-reject">Отклонить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rk mk" data-show-if="$.status=matched,block" data-open="pf-apply">Применить</button>
+</hb-drawer>
+<hb-drawer id="run-card" title="Запуск обхода" eyebrow="Журнал" width="560" data-f-title="Запуск обхода, {$.at}" data-f-sub="Журнал, {$.who}">
+  <hb-kv><hb-fact label="Кто" data-f="$.who">cron</hb-fact><hb-fact label="Статус" data-f="$.state">завершено</hb-fact><hb-fact label="Длительность" data-f="$.dur">6 мин 12 с</hb-fact><hb-fact label="Счётчики" data-f="$.counts">18 / 14 / 12 / 9 / 2 / 1 / 0</hb-fact><hb-fact label="Шаги" data-f="$.steps">сканирование, обработка, применение</hb-fact></hb-kv>
+  <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Идентификатор запуска скопирован">Скопировать идентификатор</button>
+</hb-drawer>
+
+<hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
+<div data-mock-only class="stack">
+  <hb-empty kind="genuine" icon="rss" title="Каналы не привязаны">Добавьте канал застройщика.</hb-empty>
+  <hb-empty kind="genuine" icon="history" title="Запусков ещё не было">Журнал заполнится после первого обхода.</hb-empty>
+  <hb-empty kind="genuine" icon="folder" title="Непривязанных папок нет">Очередь пуста.</hb-empty>
+  <hb-notice tone="err" title="Адрес аккаунта недоступен">Ключ не найден на сервере (503).</hb-notice>
+  <hb-notice tone="warn" title="Автообновление выключено">Запуск обхода откажет, пока переключатель выключен.</hb-notice>
+  <hb-loading shape="table" rows="4" label="Загружаем цены и прайсы."></hb-loading>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить страницу">Попробуйте обновить.<button slot="action" type="button" class="btn btn--s" data-act="toast:Список обновлён">Обновить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа к ценам и прайсам">Раздел открыт контенту и интеграциям.<hb-info-tip text="Раздел открыт администратору, руководителю и менеджеру контента и менеджеру интеграций."></hb-info-tip></hb-empty>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка «Смотреть все подстраницы, Журнал, Диагностику» (Админ, РК, МК, МИ): data-page-roles admin rk mk mi; вкладки «Обзор», «Telegram», «Google Drive» (шесть внутренних вкладок, включая «Журнал» и «Диагностику»), «Без привязки». Обзор считается из базы (плитки и статусы), устаревший текст «пока не работает» убран.</li>
+<li>Строка «Telegram: Проверить сейчас, Добавить канал, Привязать проект, ЖК для файла» (admin rk mk mi): кнопки над таблицей, окна «Запустить проверку каналов?», «Добавить канал», «Привязать канал к проекту» с флажком сброса курсора, «ЖК для файла»; те же действия в меню строк каналов и журнала.</li>
+<li>Строка «Drive, Обзор: автообновление, режим, расписание, Запустить обход, Сканировать, Обработать» (admin rk mk): переключатели, режимы, расписание и три кнопки с подтверждениями только у этих ролей; у МИ остаётся панель «Состояние» без управления (было: кнопки видны, сервер отказывал).</li>
+<li>Строка «Drive, Источники данных: Добавить источник, Сохранить, Проверить подключение» (admin rk mk mi): кнопка «Добавить источник», окна добавления и правки с проверкой подключения.</li>
+<li>Строка «Удалить источник» (admin rk mi): пункт «Удалить» в меню строки реестра со своим подтверждением; у МК скрыт (было: да).</li>
+<li>Строка «адрес сервисного аккаунта» (admin rk mk): панель с полем и кнопкой «Скопировать»; у МИ скрыта (было: блок виден, сервер 403). Состояние ошибки 503 - плашка в состояниях.</li>
+<li>Строка «Обработка: Применить изменения, Применить все» (admin rk mk): пункты меню файлов и кнопка «Применить все (1)».</li>
+<li>Строка «Применить всё равно» (только admin): пункт меню «Перебить цену» у файла с конфликтом происхождения; остальным видна подпись о том, что перебить цену может только полный администратор.</li>
+<li>Строка «Отклонить, Повторить сопоставление» (admin rk mk mi): пункты меню файлов «Отклонить» и «Сопоставить снова».</li>
+<li>Строка «Правила защиты: Сохранить правила безопасности» (admin rk mk): четыре числовых поля, флажок и кнопка; у МИ только панель «Действующие правила» для чтения (только для МИ).</li>
+<li>Строка «Без привязки: Создать проект, Привязать, Скрыть» (admin rk mk mi): карточки папок с точностью, кнопками и подтверждениями.</li>
+<li>Поля Cron и Часовой пояс сохранены на макете, но с подсказкой, что живое расписание лежит в Cloud Scheduler.</li>
+<li>Пунктов BIT-145 для этой вкладки нет.</li>
+<li>НУЖЕН КОМПОНЕНТ: ползунок 0-100 для правил защиты (сейчас числовые поля).</li>
+<li>НУЖЕН КОМПОНЕНТ: раскрывашка HbDisclose для карточек файлов (сейчас шторки).</li>
+<li>«Архив Калинки» - hb-disclose, свёрнут, как в текущей админке. Адрес сервисного аккаунта - hb-text-field copy (HbCopyField).</li>
+<li>Вид (проход 13.12.2026): Обзор: три плитки-ссылки на вкладки (каналы, файлы в разборе, без привязки), очередь папок без привязки первой, Telegram и Drive рядом; ссылки «Открыть ...» и «Разобрать очередь» в actions панелей. Telegram: зелёная плашка обхода стала плиткой, три плитки, таблицы в панелях, «Как подключить канал» уехала вниз, на вкладке число каналов. Drive: плашка «Обход папок работает» стала плиткой; Обзор: форма и «Состояние» рядом, итог обхода плитками, «Добавить источник» и «Проверить снова» в actions панелей.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 11/11, пунктов BIT-145 0/0, самописного: 0, исправлено: тона событий журнала канала (ok и warn не существуют в ките, стали in и wa); панель «Действующие правила» для МИ переведена с data-view на data-roles (иначе была видна всем ролям); нужны компоненты: ползунок 0-100 для правил защиты; раскрывашка HbDisclose (Архив Калинки, карточки файлов); кнопка Копировать (HbCopyField); не исправить: нет -->
+</body></html>

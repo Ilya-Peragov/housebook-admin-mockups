@@ -1,0 +1,69 @@
+/* Экран агента: «Подробнее» заявки (/partner/transfers/{id}). Перенос правил макета `kit-zayavki.css` (раздел «подробнее»)
+   один в один: геометрия, отступы, линии взяты из исходника. Префикс `.hb.hb` макета заменён на `.hb .zk-page` (корень
+   тот же, что у списка заявок: общие правила `.zk-nw`, `.zk-mg`, `.zk-st`, `.zk-iconrow` берутся оттуда).
+   Ритм по правилу владельца: внутри блока стянуто (`.stack--s`), между блоками явный больший шаг (`.stack--l`). */
+
+/* Карточка заявки: поля двумя колонками, полоса «Комментарий» на всю ширину */
+.hb .zk-page .zk-kv2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; align-items: stretch; }
+.hb .zk-page .zk-kv2 > div { flex-wrap: nowrap; }
+.hb .zk-page .zk-kv2 dt { white-space: nowrap; }
+.hb .zk-page .zk-kv2 > div.zk-full { grid-column: 1 / -1; }
+.hb .zk-page .zk-kv2 > div:nth-child(2) { border-top: 0; }
+.hb .zk-page .zk-kv2 > div:nth-child(n+3) { border-top: 1px solid var(--hb-line); }
+@media (max-width: 899px) {
+  .hb .zk-page .zk-kv2 { grid-template-columns: minmax(0, 1fr); }
+  .hb .zk-page .zk-kv2 > div:nth-child(n+2) { border-top: 1px solid var(--hb-line); }
+}
+@media (max-width: 640px) {
+  .hb .zk-page .zk-kv2 > div { flex-wrap: wrap; }
+  /* М3-19 (15.11.2026): значение не шире карточки: телефон и даты в одну строку, длинное слово рвётся, а не уезжает за правый край */
+  .hb .zk-page .zk-kv2 dd { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .hb .zk-page .tbar__end.zk-row { width: 100%; }
+  .hb .zk-page .tbar__end.zk-row .btn { flex: 1 1 100%; justify-content: center; }
+}
+
+/* Строка «Клиент: тип, горячесть · статус» (аудит прохода 3, A-LEAD-13): длинное слово статуса переносится по словам внутри своей колонки и не налезает
+   на соседнюю метку и имя менеджера ни на 390, ни на 1024, ни на 1440. */
+.hb .zk-page .zk-kv2 > div > dd { min-width: 0; flex: 1 1 0; overflow-wrap: anywhere; }
+.hb .zk-page .zk-kv2 .zk-heat-line { display: block; white-space: normal; overflow-wrap: anywhere; }
+
+/* М3-19/М3-20 (15.11.2026): значения карточки заявки (телефон, даты, строки категории) с `white-space: nowrap` и без нулевого минимума
+   выходили за правый край колонки на 390 и на 1280 (DD правее рамки на 100-190 px). Значение сжимается до колонки и переносится по словам. */
+.hb .zk-page .zk-kv2 dd { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.hb .zk-page .zk-kv2 dd .zk-nw { white-space: normal; }
+/* Строка «Менеджер» (`ManagerLine`: аватар и имя либо «Менеджеры по странам») держала `nowrap` списка заявок (`.zk-mg > span` в
+   hb-kab-ag-zayavki.css) и на узком экране выходила за карточку (запрос М10а). Как у соседних значений карточки: переносится по словам. */
+.hb .zk-page .zk-kv2 dd .zk-mg { min-width: 0; max-width: 100%; }
+.hb .zk-page .zk-kv2 dd .zk-mg > span { white-space: normal; overflow-wrap: break-word; }
+
+/* «Страны и проекты»: уровни, значок строки по центру, имя и номер не рвутся */
+.hb .zk-page .zk-cty, .hb .zk-page .zk-inner table { table-layout: fixed; }
+.hb .zk-page .zk-cty td:nth-child(1) { min-width: 200px; }
+.hb .zk-page .zk-cty td:nth-child(2) { min-width: 150px; }
+.hb .zk-page .zk-lv { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hb .zk-page .zk-pf { display: grid; gap: 4px; margin-top: 4px; }
+.hb .zk-page .zk-lv .zk-tx { display: block; min-width: 0; white-space: nowrap; }
+.hb .zk-page .zk-cty .zk-st2:empty { display: none; }
+@media (max-width: 639px) {
+  .hb .zk-page .zk-cty .tbl--stack td { height: auto; }
+}
+
+/* «Комиссия по заявке»: сетка «тип x теплота» слева, пояснение и кнопки справа */
+.hb .zk-page .zk-comm { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px 32px; align-items: start; }
+.hb .zk-page .zk-comm > div { display: grid; gap: 12px; align-content: start; }
+@media (max-width: 1099px) { .hb .zk-page .zk-comm { grid-template-columns: minmax(0, 1fr); } }
+.hb .zk-page .zk-grid { overflow-x: auto; }
+.hb .zk-page .zk-grid table { table-layout: fixed; width: 100%; }
+.hb .zk-page .zk-grid col.zk-c0 { width: 38%; }
+.hb .zk-page .zk-grid th, .hb .zk-page .zk-grid td { text-align: center; white-space: nowrap; padding: 8px 16px; vertical-align: middle; }
+.hb .zk-page .zk-grid th:first-child, .hb .zk-page .zk-grid td:first-child { text-align: left; padding-left: 12px; }
+.hb .zk-page .zk-grid tbody tr { height: auto; }
+.hb .zk-page .zk-grid .is-hl td { font-weight: 600; color: var(--hb-ink); }
+.hb .zk-page .zk-grid .note { font-weight: 400; color: var(--hb-ink-3); }
+.hb .zk-page .zk-pg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* Кнопка «Добавить страну» стоит справа в строке заголовка; открытая форма и итог добавления занимают всю строку ниже */
+.hb .zk-page .zk-addc { margin-inline-start: auto; display: grid; gap: 8px; min-width: 0; }
+.hb .zk-page .zk-addc:has(> .panel, > ul) { flex: 1 1 100%; margin-inline-start: 0; }
+.hb .zk-page .zk-gm tbody tr { height: auto; }
+.hb .zk-page .zk-gm .zk-no { font-weight: 400; color: var(--hb-ink-3); }

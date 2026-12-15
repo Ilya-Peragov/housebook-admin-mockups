@@ -1,0 +1,89 @@
+/* Экран агента: link. Файл создан заранее волной 0 (подключён в HbKabRoot): пакет экрана пишет сюда только свои стили, на токенах --hb-*. */
+
+/* «Моя ссылка» агента (/partner/client-links). Блоки из макета ssylka.dc.html, на токенах --hb-*. */
+
+/* Крупная ссылка для клиентов: слева текст и поле, справа QR. */
+:where(.hb) .linkhero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 32px; align-items: center; padding: 24px 28px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+:where(.hb) .linkhero__main { display: grid; gap: 16px; min-width: 0; }
+:where(.hb) .linkhero__main :is(p, h2) { margin: 0; }
+:where(.hb) .linkhero__ttl { display: flex; align-items: center; gap: 8px; }
+:where(.hb) .linkhero__lang { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+:where(.hb) .linkhero__lang > span { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .modal .field:has(+ .sharech) > .copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; } /* окно «Поделиться»: ссылка, под ней «Копировать» во всю ширину, затем сетка каналов (`HbShareChannels`) */
+:where(.hb) .modal .field:has(+ .sharech) > .copy > .btn { width: 100%; justify-content: center; min-height: var(--hb-h-touch); }
+:where(.hb) .linkhero__qr { display: grid; justify-items: center; gap: 8px; margin: 0; }
+:where(.hb) .linkhero__qr figcaption { max-width: 156px; text-align: center; font-size: var(--hb-fs-cap); line-height: 18px; color: var(--hb-ink-2); }
+@media (max-width: 899px) {
+  :where(.hb) .linkhero { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  :where(.hb) .linkhero__qr { justify-items: start; }
+  :where(.hb) .linkhero__qr figcaption { max-width: none; text-align: start; }
+}
+
+/* Правила закрепления: две короткие карточки, значок, заголовок, одна фраза. */
+:where(.hb) .rcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+:where(.hb) .rcard { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: start; padding: 20px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+:where(.hb) .rcard__i { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--hb-tint); color: var(--hb-accent-text); }
+:where(.hb) .rcard :is(h3, p) { margin: 0; }
+:where(.hb) .rcard > :is(.btn, .note) { grid-column: 2; } /* Д8 (робот 8): кнопка и подсказка «Запросить проверку» под текстом, в колонке текста, а не под значком */
+@media (max-width: 899px) {
+  :where(.hb) .rcards { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb) .rcard { padding: 16px; }
+}
+
+/* «Реквизиты» партнёра: карточка текущего счёта (заголовок и статус в строку, поля в две колонки, на телефоне в одну). */
+:where(.hb) .rq-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+:where(.hb) .rq-head h2 { margin: 0; }
+:where(.hb) .rq-head { flex-wrap: wrap; }
+:where(.hb) .rq-head .btn { flex: none; white-space: nowrap; max-height: var(--hb-h-m); } /* «Написать менеджеру» не переносится в две строки: на 390 стояло 42 (ночной робот 29.11.2026, Н2) */
+:where(.hb) .rq-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
+:where(.hb) .rq-dl > div { display: grid; gap: 4px; min-width: 0; }
+:where(.hb) .rq-dl dt { color: var(--hb-ink-2); font-size: var(--hb-fs-small); line-height: 20px; }
+:where(.hb) .rq-dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 640px) { :where(.hb) .rq-dl { grid-template-columns: minmax(0, 1fr); } }
+
+/* Строка клиента: добавочные строки (агент, спор) под основной. */
+:where(.hb) .agl__line { display: block; }
+
+/* Полоса «Кто пришёл по ссылке» как на доске ssylka: число 24/28 с отрицательным трекингом и подпись 600 (общий кит агента даёт числу 34/40,
+   это значение главной и денег; здесь правило ограничено корнем экрана). */
+:where(.hb) .agl__stats .sstrip--lg b { font: 600 var(--hb-fs-h2)/28px var(--font-ui); letter-spacing: -.01em; }
+:where(.hb) .agl__stats .sstrip--lg > div > span { font-weight: 600; margin-top: 4px; }
+
+/* «Как клиент закрепляется»: на доске переключатель стоит ссылкой высотой в строку. На тонком указателе (мышь) высота цели
+   равна строке, на телефоне и на сенсоре остаётся цель кита (канон кабинетов, 44 px). */
+@media (hover: hover) and (pointer: fine) {
+  :where(.hb) .agl__rules > .disclose > summary { min-height: 0; }
+}
+
+/* Поле ссылки как `.linkcopy` + `.codeline` доски: поле 48 px (кит размеров: 48 главное, 56 и 60 макета в ките нет) в рамке, число 22/26 600, кнопка на всю высоту. Поле остаётся настоящим
+   input (выделяется и копируется), вид у него как у строки кода. */
+:where(.hb) .linkhero .copy { flex-wrap: nowrap; align-items: stretch; gap: 12px; }
+:where(.hb) .linkhero .copy > .btn { min-height: var(--hb-h-l); white-space: nowrap; }
+:where(.hb) .linkhero .copy--code .input { height: var(--hb-h-l); padding: 0 16px; border-radius: var(--hb-r-m); background: var(--hb-sunken); font: 600 var(--hb-fs-text)/24px var(--font-ui); letter-spacing: -.01em; color: var(--hb-ink-2); font-variant-numeric: tabular-nums; }
+@media (max-width: 899px) {
+  :where(.hb) .linkhero .copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  :where(.hb) .linkhero .copy > .btn { width: 100%; justify-content: center; min-height: var(--hb-h-m); }
+  :where(.hb) .linkhero .copy--code .input { height: auto; min-height: var(--hb-h-m); padding: 8px 16px; font-size: var(--hb-fs-card); line-height: var(--hb-lh-card); }
+}
+
+/* Список клиентов по ссылке как `.lrows` доски: одна рамка с разделителями, строка от 64 px, имя 15/20, бейдж-пилюля 13. */
+:where(.hb) .agl__list .drows { gap: 0; overflow: hidden; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+:where(.hb) .agl__list .drow { min-height: 64px; border: 0; border-radius: 0; background: none; }
+:where(.hb) .agl__list .drow + .drow { border-top: 1px solid var(--hb-line); }
+:where(.hb) .agl__list .drow__t { font: 600 var(--hb-fs-ui)/20px var(--font-ui); }
+:where(.hb) .agl__list .badge { padding: 4px 12px 4px 8px; border-radius: var(--hb-r-pill); font-size: var(--hb-fs-cap); }
+
+/* Заголовок карточки правила как на доске: 16 px, а не h3 кита (22). */
+:where(.hb) .rcard h3 { font: 600 var(--hb-fs-text)/24px var(--font-display); }
+
+/* Поле ссылки: подпись и сообщение об ошибке копирования не занимают места, пока не нужны; переключатель языка 32 px у мыши, как на доске.
+   Подпись поля скрывает `.sr-only` (его даёт Tailwind, `globals.css` группы кабинетов, так же, как на остальных страницах кабинета). */
+:where(.hb) .linkhero .field { gap: 0; }
+:where(.hb) .linkhero .field__err[hidden] { display: none; }
+:where(.hb) .linkhero__lang .seg > button { min-height: 32px; }
+/* Цель нажатия на сенсоре не меньше 44 px: вид 40 (`--hb-h-touch` на `pointer: coarse`), зону до 44 даёт невидимый ::before у .btn. */
+@media (pointer: coarse) { :where(.hb) .linkhero__lang .seg > button { min-height: var(--hb-h-touch); } }
+
+/* Строка клиента на телефоне как `.lrow` доски: имя и бейдж столбиком через 4 px, шеврона нет (на доске строка без стрелки). */
+:where(.hb) .agl__list .drow__main { gap: 4px 12px; }
+:where(.hb) .agl__list .drow__main > .ic { display: none; }

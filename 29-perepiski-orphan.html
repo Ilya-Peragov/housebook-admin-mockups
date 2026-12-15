@@ -1,0 +1,192 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Переписки · Без хозяина - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="perepiski" data-tab="orphan" data-page-roles="admin rpo mpo mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note" data-roles="admin rpo mpo mi">Пока переписка здесь, её не видит ни один партнёр.<hb-info-tip text="Переписки WhatsApp и Открытых линий, которые платформа не смогла привязать к клиенту либо привязала по догадке. Ваш выбор сохранится с Вашим именем и причиной: причина обязательна, по ней потом разбирают спор. Дольше всех ждущие стоят сверху."></hb-info-tip></p>
+
+<div class="row--gap" data-roles="admin rpo mpo mi">
+  <hb-seg label="Какие переписки показывать">
+    <hb-option selected data-cnt="orph.bound=0">Все (4)</hb-option>
+    <hb-option data-cnt="orph.bound=0 & orph.channel=partner">Партнёрский (2)</hb-option>
+    <hb-option data-cnt="orph.bound=0 & orph.channel=rest">Остальные (2)</hb-option>
+  </hb-seg>
+  <button type="button" class="btn" data-act="toast:Список переписок обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Обновить</button>
+</div>
+
+<p class="note" data-roles="admin rpo mpo mi">Рядом: <a href="21-zayavki-deals.html">распределение заявок</a> · <a href="28-perepiski-agents.html">сообщения агентов</a> · <a href="09-zayavki-needs.html">требуется помощь</a>. <hb-info-tip text="Это соседние списки: тут решают, чей это клиент, а отвечают партнёру в «Сообщениях агентов»."></hb-info-tip></p>
+
+<hb-notice tone="ok" icon="check" title="Переписка отнесена" data-roles="admin rpo mpo mi" data-show-if="ornote:last.done=1"><span data-f="ornote:last.target" data-f-as="text">HB-30141, Клиент А.</span>: переписка в ленте исполнителя. <hb-info-tip text="Решение записано с Вашим именем и причиной."></hb-info-tip></hb-notice>
+
+<hb-panel title="Партнёрский канал" data-roles="admin rpo mpo mi">
+<hb-col-table id="orph-partner" sortable label="Партнёрский канал" min-width="960px">
+  <hb-col key="sess" label="Переписка" primary width="minmax(200px, 1.2fr)"></hb-col>
+  <hb-col key="basis" label="Основание" width="minmax(200px, 1.2fr)"></hb-col>
+  <hb-col key="wait" label="Ждёт с" width="120px"></hb-col>
+  <hb-col key="line" label="Канал" width="minmax(168px, 1fr)"></hb-col>
+  <hb-col key="last" label="Реплика" width="minmax(168px, 1fr)"></hb-col>
+  <hb-row key="p1" open="orph-partner-drawer" tone="warn" data-ent="orph:p1" data-hide-if="$.bound=1">
+    <hb-cell sort="WA-7731"><span class="hbct__l1">Переписка WA-7731</span><span class="hbct__l2">реплик: 6</span><hb-badge tone="info">Партнёрский канал</hb-badge></hb-cell>
+    <hb-cell><span class="hbct__l1">Клиент не определён</span><hb-badge tone="err">никому не видна</hb-badge></hb-cell>
+    <hb-cell sort="2026-12-09T11:20"><span class="hbct__l1">9 дек, 11:20</span><span class="hbct__l2">3 дня</span></hb-cell>
+    <hb-cell><span class="hbct__l1">WhatsApp партнёров</span><span class="hbct__l2" data-roles="admin rpo mpo mi"><a href="tel:+77000000042">+7 700 000 00 42</a></span></hb-cell>
+    <hb-cell><span class="hbct__l1">Хочу подключиться</span><span class="hbct__l2">агент · 9 дек</span></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия переписки WA-7731">
+      <hb-item icon="send" href="28-perepiski-agents.html">Ответить агенту</hb-item>
+    </hb-menu>
+  </hb-row>
+  <hb-row key="p2" open="orph-conv-drawer" data-ent="orph:p2" data-hide-if="$.bound=1">
+    <hb-cell sort="WA-7702"><span class="hbct__l1">Переписка WA-7702</span><span class="hbct__l2">реплик: 3</span><hb-badge tone="info">Партнёрский канал</hb-badge></hb-cell>
+    <hb-cell><span class="hbct__l1">По последней активности</span><hb-badge tone="warn">видна по догадке</hb-badge></hb-cell>
+    <hb-cell sort="2026-12-10T15:05"><span class="hbct__l1">10 дек, 15:05</span><span class="hbct__l2">2 дня</span></hb-cell>
+    <hb-cell><span class="hbct__l1">WhatsApp партнёров</span><span class="hbct__l2">без телефона</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Отправил список объектов</span><span class="hbct__l2">агент · 10 дек</span></hb-cell>
+  </hb-row>
+</hb-col-table>
+</hb-panel>
+
+<hb-panel title="Остальные переписки" data-roles="admin rpo mpo mi">
+<hb-col-table id="orph-rest" sortable label="Остальные переписки" min-width="960px">
+  <hb-col key="sess" label="Переписка" primary width="minmax(200px, 1.2fr)"></hb-col>
+  <hb-col key="basis" label="Основание" width="minmax(200px, 1.2fr)"></hb-col>
+  <hb-col key="wait" label="Ждёт с" width="120px"></hb-col>
+  <hb-col key="line" label="Канал" width="minmax(168px, 1fr)"></hb-col>
+  <hb-col key="last" label="Реплика" width="minmax(168px, 1fr)"></hb-col>
+  <hb-row key="r1" open="orph-conv-drawer" tone="warn" data-ent="orph:r1" data-hide-if="$.bound=1">
+    <hb-cell sort="OL-5120"><span class="hbct__l1">Переписка OL-5120</span><span class="hbct__l2">реплик: 9</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Клиент не определён</span><hb-badge tone="err">никому не видна</hb-badge></hb-cell>
+    <hb-cell sort="2026-12-08T09:10"><span class="hbct__l1">8 дек, 09:10</span><span class="hbct__l2">4 дня</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Открытая линия</span><span class="hbct__l2" data-roles="admin rpo mpo mi"><a href="tel:+971500000011">+971 50 000 00 11</a></span></hb-cell>
+    <hb-cell><span class="hbct__l1">Что с моей заявкой?</span><span class="hbct__l2">клиент · 8 дек</span></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия переписки OL-5120">
+      <hb-item icon="user" href="25-zayavki-card-client.html">Досье клиента</hb-item>
+    </hb-menu>
+  </hb-row>
+  <hb-row key="r2" open="orph-conv-drawer" data-ent="orph:r2" data-hide-if="$.bound=1">
+    <hb-cell sort="WA-7688"><span class="hbct__l1">Переписка WA-7688</span><span class="hbct__l2">реплик: 4</span></hb-cell>
+    <hb-cell><span class="hbct__l1">По последней активности</span><hb-badge tone="warn">видна по догадке</hb-badge><span class="hbct__l2">сейчас у HB-30177</span></hb-cell>
+    <hb-cell sort="2026-12-11T13:40"><span class="hbct__l1">11 дек, 13:40</span><span class="hbct__l2">вчера</span></hb-cell>
+    <hb-cell><span class="hbct__l1">WhatsApp</span><span class="hbct__l2" data-roles="admin rpo mpo mi"><a href="tel:+971500000022">+971 50 000 00 22</a></span></hb-cell>
+    <hb-cell><span class="hbct__l1">Да, давайте на четверг</span><span class="hbct__l2">клиент · 11 дек</span></hb-cell>
+    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия переписки WA-7688">
+      <hb-item icon="user" href="25-zayavki-card-client.html">Досье клиента</hb-item>
+    </hb-menu>
+  </hb-row>
+</hb-col-table>
+</hb-panel>
+
+<hb-list-foot from="1" to="4" total="4" page="1" pages="1" page-size="20" data-roles="admin rpo mpo mi" data-cnt="orph.bound=0"></hb-list-foot>
+
+<hb-drawer id="orph-conv-drawer" title="Переписка OL-5120" eyebrow="Разбор переписки" width="620" data-roles="admin rpo mpo mi" data-f-title="$.title">
+  <div class="stack">
+    <div data-mock-only>
+    <hb-card-head eyebrow="Открытая линия" title="Переписка OL-5120">
+      <hb-badge slot="badges" tone="err">никому не видна</hb-badge>
+      <hb-fact label="Основание">Клиент не определён</hb-fact>
+      <hb-fact label="Ждёт с">8 дек, 09:10</hb-fact>
+      <hb-fact label="Реплик">9</hb-fact>
+      <hb-fact label="Канал">Открытая линия</hb-fact>
+      <hb-fact label="Телефон"><a href="tel:+971500000011">+971 50 000 00 11</a></hb-fact>
+      <hb-fact label="Сейчас у клиента">нет</hb-fact>
+    </hb-card-head>
+    </div>
+    <hb-card-head data-live-only eyebrow="Разбор переписки" title="Переписка без хозяина">
+      <hb-badge slot="badges" tone="err" data-f="$.bound">Без хозяина</hb-badge>
+      <hb-fact label="Переписка"><span data-f="$.code" data-f-as="text">OL-5120</span></hb-fact>
+      <hb-fact label="Основание"><span data-f="$.basis" data-f-as="text">Клиент не определён</span></hb-fact>
+      <hb-fact label="Ждёт с"><span data-f="$.wait" data-f-as="text">8 дек, 09:10</span></hb-fact>
+      <hb-fact label="Реплик"><span data-f="$.replies" data-f-as="text">9</span></hb-fact>
+      <hb-fact label="Канал"><span data-f="$.line" data-f-as="text">Открытая линия</span></hb-fact>
+      <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">+971 50 000 00 11</span></hb-fact>
+    </hb-card-head>
+    <div class="row--gap">
+      <a class="btn" href="25-zayavki-card-client.html"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Досье клиента</a>
+    </div>
+    <hb-thread label="Вся переписка">
+      <hb-tab key="all" label="Переписка" count="3" selected readonly>
+        <hb-msg from="in" who="клиент" time="Открытая линия · 09:10" day="8 дек">Подскажите, что с моей заявкой?</hb-msg>
+        <hb-msg from="bot" who="бот" time="09:10" day="8 дек">Передаю ваш вопрос менеджеру.</hb-msg>
+        <hb-msg from="staff" who="сотрудник" time="09:45" day="8 дек">Здравствуйте! Уточните, пожалуйста, ваше имя.</hb-msg>
+      </hb-tab>
+    </hb-thread>
+    <hb-panel title="Кандидаты по телефону">
+      <hb-notice icon="info">Найдено по совпадению телефона. Скрыто тестовых совпадений: 1.</hb-notice>
+      <hb-radio-group id="orph-cand" label="Кандидат">
+        <hb-option note="HB-30141 · телефон, имя" selected>Клиент А.</hb-option>
+        <hb-option note="HB-30188 · телефон">Клиент В.</hb-option>
+      </hb-radio-group>
+    </hb-panel>
+    <hb-remote-select label="Найти клиента" source="/api/admin/conversation-triage/clients" placeholder="HB-номер или идентификатор"></hb-remote-select>
+    <hb-chips label="Готовые причины" none>
+      <hb-option>Совпал телефон</hb-option><hb-option>Клиент назвал себя</hb-option><hb-option>По истории переписки</hb-option><hb-option>Подтвердил агент</hb-option>
+    </hb-chips>
+    <hb-textarea id="orph-reason" label="Причина" required hint="Обязательна, по ней разбирают спор." placeholder="Почему именно этот клиент" value="Совпал телефон, клиент назвал имя."></hb-textarea>
+    <hb-notice tone="err" icon="alert-triangle" title="Напишите причину">Без неё решение не сохранится.</hb-notice>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-mock-only data-open="orph-confirm" data-act="need:#orph-reason" data-roles="admin rpo mpo mi">Отнести к клиенту</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=OL-5120" data-roles="admin rpo mpo mi" data-act="need:#orph-reason; $.bound=1; $.target={#orph-cand}; ornote:last.done=1; cls:c8.exists=1; cls:c8.target={#orph-cand}; ornote:last.target={#orph-cand}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand}; close">Отнести к клиенту</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=WA-7702" data-roles="admin rpo mpo mi" data-act="need:#orph-reason; $.bound=1; $.target={#orph-cand}; ornote:last.done=1; cls:c9.exists=1; cls:c9.target={#orph-cand}; ornote:last.target={#orph-cand}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand}; close">Отнести к клиенту</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=WA-7688" data-roles="admin rpo mpo mi" data-act="need:#orph-reason; $.bound=1; $.target={#orph-cand}; ornote:last.done=1; cls:c10.exists=1; cls:c10.target={#orph-cand}; ornote:last.target={#orph-cand}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand}; close">Отнести к клиенту</button>
+</hb-drawer>
+
+<hb-drawer id="orph-partner-drawer" title="Переписка WA-7731" eyebrow="Партнёрский канал" width="560" data-roles="admin rpo mpo mi">
+  <div class="stack">
+    <hb-card-head eyebrow="Партнёрский канал" title="Переписка WA-7731">
+      <hb-badge slot="badges" tone="info">Партнёрский канал</hb-badge>
+      <hb-badge slot="badges" tone="err">никому не видна</hb-badge>
+      <hb-fact label="Основание">Клиент не определён</hb-fact>
+      <hb-fact label="Ждёт с">9 дек, 11:20</hb-fact>
+      <hb-fact label="Телефон"><a href="tel:+77000000042">+7 700 000 00 42</a></hb-fact>
+    </hb-card-head>
+    <hb-thread label="Вся переписка">
+      <hb-tab key="all" label="Переписка" count="2" selected readonly>
+        <hb-msg from="in" who="агент" time="WhatsApp · 11:20" day="9 дек">Хочу подключиться к платформе</hb-msg>
+        <hb-msg from="in" who="агент" time="WhatsApp · 11:21" day="9 дек">Есть клиенты на Таиланд</hb-msg>
+      </hb-tab>
+    </hb-thread>
+    <hb-notice icon="info" title="Формы разбора здесь нет">Агенту отвечают в «Сообщениях агентов». <hb-info-tip text="У партнёрской строки без карточки нет клиента, к которому можно отнести переписку."></hb-info-tip><a slot="action" class="btn" href="28-perepiski-agents.html">Сообщения агентов</a></hb-notice>
+  </div>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-ent="orph:p1" data-act="$.bound=1; log:$|bind|link|in|Передана в «Сообщения агентов»|Агенту отвечает отдел партнёров; toast:Переписка WA-7731 передана в «Сообщения агентов»; close">Передать в «Сообщения агентов»</button>
+</hb-drawer>
+
+<hb-confirm id="orph-confirm" title="Отнести к Клиенту А.?" confirm="Отнести" data-roles="admin rpo mpo mi" data-act="$.bound=1; ornote:last.done=1; ornote:last.target={#orph-cand}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand}">Ручное решение с Вашим именем и причиной уйдёт в аудит. Отменить можно только новым решением.</hb-confirm>
+
+<div data-mock-only>
+<h2 class="h3">Состояния макета</h2>
+<div class="hb-grid hb-grid--2 hb-grid--top">
+  <hb-panel title="Загрузка очереди"><hb-loading shape="list" rows="3"></hb-loading></hb-panel>
+  <hb-panel title="Разбирать нечего"><hb-empty kind="genuine" icon="inbox" title="Разбирать нечего" compact>Все переписки привязаны.</hb-empty></hb-panel>
+  <hb-panel title="В группе переписок нет"><hb-empty kind="filtered" icon="filter" title="В группе пусто" compact>Снимите фильтр.</hb-empty></hb-panel>
+  <hb-panel title="Ошибка загрузки"><hb-empty kind="error" icon="alert-triangle" title="Не удалось загрузить переписки." compact><button slot="action" type="button" class="btn">Повторить</button></hb-empty></hb-panel>
+  <hb-panel title="Кандидаты считаются"><hb-loading shape="lines" rows="2"></hb-loading></hb-panel>
+  <hb-panel title="Кандидаты не собрались"><hb-notice tone="warn" icon="alert-triangle" title="Кандидаты не собраны">Поиск клиента и разбор вручную доступны.</hb-notice></hb-panel>
+  <hb-panel title="Кандидатов нет"><hb-empty kind="genuine" icon="search" title="Кандидатов нет" compact>Найдите клиента вручную.</hb-empty></hb-panel>
+  <hb-panel title="Повтор решения"><hb-notice icon="info" title="Ничего не изменилось">Переписка уже отнесена к этому клиенту Вашим решением.</hb-notice></hb-panel>
+  <hb-panel title="Уже разобрано другим"><hb-notice tone="warn" icon="alert-triangle" title="Переписка уже разобрана">Её разобрал другой сотрудник. Обновите список.</hb-notice></hb-panel>
+  <hb-panel title="Закрыта с передачей"><hb-notice tone="warn" icon="alert-triangle" title="Переложить нельзя">Закрыта с передачей клиента, исправит новая передача.</hb-notice></hb-panel>
+  <hb-panel title="Клиента с таким номером нет"><hb-notice tone="err" icon="alert-triangle" title="Клиент не найден">Проверьте номер.</hb-notice></hb-panel>
+  <hb-panel title="Ограниченный доступ"><hb-empty kind="restricted" icon="lock" title="Раздел закрыт для вашей роли" compact>Доступ у администратора, РПО, МПО и МИ.</hb-empty></hb-panel>
+</div>
+</div>
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть очередь (admin, rpo, mpo, mi): две таблицы-группы «Партнёрский канал» и «Остальные переписки», старые ждущие сверху; сегмент «Все / Партнёрский / Остальные» со счётом; подвал на 20 строк; кнопка «Обновить».</li>
+<li>Раскрыть переписку и разбор: строка таблицы открывает шторку с лентой, основанием, бейджами «никому не видна» и «видна по догадке», каналом, телефоном ссылкой, фактом «Сейчас у клиента».</li>
+<li>Ссылка «Досье клиента»: пункт меню строки и кнопка в шторке (ведёт на карточку клиента).</li>
+<li>Найти клиента вручную (HB-номер или идентификатор): поле поиска клиента в шторке; кандидаты по телефону: выбор из списка, у каждого HB-номер и совпавшие сигналы (телефон, имя), «Скрыто тестовых совпадений: 1».</li>
+<li>Разобрать: кандидат или поиск, готовые причины-чипы, поле причины (обязательна, плашка ошибки), кнопка «Отнести к клиенту» с подтверждением (основание admin_manual, аудит), плашка успеха вверху.</li>
+<li>Партнёрская строка без карточки: шторка без формы разбора, с плашкой и ссылкой на «Сообщения агентов».</li>
+<li>Состояния: загрузка, «Разбирать нечего», пусто в группе, ошибка, кандидаты считаются, не собраны, не найдены, повтор решения, уже разобрано другим, закрыта с передачей, клиент не найден, ограниченный доступ.</li>
+<li>Строки таблицы прав: 3, все четыре роли (admin, rpo, mpo, mi) одинаково, остальным раздел закрыт. Пунктов BIT-145 для вкладки нет.</li>
+<li>Контакты клиента (телефон) в таблицах обёрнуты в data-roles только для четырёх ролей партотдела.</li>
+<li>Вид (проход 13.12.2026): сверху осталась одна справочная плашка; плашка результата «Переписка отнесена» переехала к спискам. Плитки не добавлялись: чисел сводки на странице нет, счётчики уже на сегментах.</li>
+<li>Вводная плашка стала строкой-примечанием с «i». Обе таблицы сортируемые.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: счётчики сегмента и подвала приведены к числу строк (4, 2, 2); нужны компоненты: нет; не исправить: нет -->
+</body></html>

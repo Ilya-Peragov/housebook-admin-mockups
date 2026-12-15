@@ -1,0 +1,697 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявки · Покупки - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="zayavki" data-tab="deals" data-page-roles="admin fin rpo mpo">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap" data-roles="admin fin rpo mpo">
+  <hb-select aria-label="Период" placeholder="Любой период">
+    <hb-option selected>Любой период</hb-option><hb-option>30 дней</hb-option><hb-option>90 дней</hb-option><hb-option>Этот год</hb-option>
+  </hb-select>
+  <button type="button" class="btn" data-roles="admin fin rpo mpo" data-act="toast:Реестр сделок обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+  <hb-info-tip text="Период по дате SPA действует на плитки и список. Страна и партнёр выбираются в строке фильтров списка, можно несколько сразу."></hb-info-tip>
+</div>
+
+<p class="note">Покупки с подписанным SPA, только чтение. <hb-info-tip text="Контроль сделок после бронирования: оплата, дата SPA, взнос, достаточность взноса, срок полного внесения, документы. Деньги и записи отсюда не меняются. Строка - заявка Project со своим HB-номером."></hb-info-tip></p>
+
+<hb-kpi-grid cols="4" data-roles="admin fin rpo mpo">
+  <hb-kpi label="Покупки" value="38" data-cnt="deal,app,req,prj.status=deal,won & deal,app,req,prj.dealRow=1" note="с подписанным SPA" tip="Сколько строк в реестре при текущем отборе, как «Всего сделок» в подвале списка."></hb-kpi>
+  <hb-kpi label="Взнос недостаточен" value="6" data-cnt="deal.suff=0 & deal.state=active,paid,closed" data-cnt-note="deal,app,req,prj.status=deal,won & deal,app,req,prj.dealRow=1" tone="warn" note="из 38 покупок" ring="16" tip="Покупки, где в колонке «Достаточно» стоит «Нет». На этой странице списка их 2: HB-29977, HB-29702."></hb-kpi>
+  <hb-kpi label="Без документов" value="7" data-cnt="deal.nodocs=1 & deal.state=active,paid,closed" note="скрыты, не прочитаны или нет файла" tip="Документ скрыт без согласия клиента, журнал не прочитан или файла нет. На этой странице списка: HB-29977, HB-29850, HB-29702."></hb-kpi>
+  <hb-kpi label="В отказе" value="9" data-cnt="deal,app,req,prj.refused=1" tone="warn" note="договоров, 3 с перевыбором" tip="Договоры, закрытые в Lost с причиной в поле Disqualification Reason: Contract. Из них «Перевыбор юнита» (Want to choose another unit) 3: клиент выбирает другой юнит, заявка страны возвращается в работу; на показанной странице списка таких два: HB-30112, HB-30104. Список - вид «В отказе» ниже."></hb-kpi>
+</hb-kpi-grid>
+
+<hb-list-screen label="Реестр сделок">
+  <hb-list-filter-bar slot="filters" search="Номер, клиент, проект" for="deals-list" label="Отбор сделок">
+    <hb-filter label="Страна" multi>
+      <hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option>
+    </hb-filter>
+    <hb-filter label="Партнёр" multi>
+      <hb-option>Emirates Homes LLC</hb-option><hb-option>Siam Estate Co.</hb-option><hb-option>Costa Sol Partners</hb-option><hb-option>Antalya Prime</hb-option>
+    </hb-filter>
+    <hb-filter label="Договор" all="Любой договор"><hb-option>SPA</hb-option><hb-option>Deal</hb-option><hb-option>Lost</hb-option></hb-filter>
+    <hb-filter label="Показ" all="Любой исход показа"><hb-option>Viewing Completed</hb-option><hb-option>Viewing Cancelled</hb-option></hb-filter>
+    <hb-filter label="Причина отказа" all="Любая причина"><hb-option>Перевыбор юнита</hb-option><hb-option>Расторжение</hb-option><hb-option>Не договорились по условиям договора</hb-option><hb-option>Повторное обращение, дубль заявки</hb-option><hb-option>Нет подходящего лота</hb-option><hb-option>Неизвестно</hb-option></hb-filter>
+  </hb-list-filter-bar>
+
+  <hb-view key="active" label="Действующие" icon="file-check" selected>
+  <hb-col-table id="deals-list" label="Покупки с подписанным SPA" sortable min-width="1900px">
+    <hb-col key="client" label="Клиент" primary width="minmax(200px, 1.2fr)"></hb-col>
+    <hb-col key="partner" label="Партнёр" width="minmax(150px, 1fr)"></hb-col>
+    <hb-col key="country" label="Страна" width="100px"></hb-col>
+    <hb-col key="project" label="Проект" width="minmax(150px, 1fr)"></hb-col>
+    <hb-col key="unit" label="Юнит" width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="price" label="Стоимость" numeric width="140px"></hb-col>
+    <hb-col key="pay" label="Оплата" width="110px"></hb-col>
+    <hb-col key="spa" label="SPA" width="96px"></hb-col>
+    <hb-col key="fee" label="Взнос" width="96px"></hb-col>
+    <hb-col key="suff" label="Достаточно" width="100px"></hb-col>
+    <hb-col key="full" label="Срок оплаты" width="136px"></hb-col>
+    <hb-col key="contract" label="Договор" width="minmax(210px, 1fr)"></hb-col>
+    <hb-col key="viewing" label="Показ" width="170px"></hb-col>
+    <hb-col key="docs" label="Документы" width="minmax(190px, 1fr)"></hb-col>
+    <hb-row key="HB-30202" data-ent="deal:HB-30202" data-hide-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30202">
+      <hb-cell><span class="hbct__l1">Клиент П. Данилов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30202" data-card="app:HB-30202">HB-30202</a> · <span data-f="$.state" data-f-as="label">Покупка</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Emirates Homes LLC</span></hb-cell>
+      <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Dubai Hills Estate</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Park Ridge, кв. 1204</span></hb-cell>
+      <hb-cell sort="1250000"><span class="hbct__l1">1 250 000 AED</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">03.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">05.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.suff" data-f-as="label">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.fullTxt" data-f-as="text">03.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">SPA</hb-badge><span class="hbct__l2" data-f="$.tag" data-f-as="text">SPA Payment</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">Viewing Completed</hb-badge></hb-cell>
+      <hb-cell><span class="stack"><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin fin rpo mpo" data-act="toast:SPA открыт в новой вкладке">SPA</button><button type="button" class="btn btn--s btn--icon" aria-label="Скачать: SPA" data-roles="admin fin rpo mpo" data-act="toast:Файл скачан: SPA"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></button></span><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin fin rpo mpo" data-act="toast:Договор брони открыт в новой вкладке">Договор брони</button><button type="button" class="btn btn--s btn--icon" aria-label="Скачать: Договор брони" data-roles="admin fin rpo mpo" data-act="toast:Файл скачан: Договор брони"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></button></span></span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30202">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-30202" data-card="app:HB-30202">Открыть заявку</hb-item>
+        <hb-item icon="file-text" data-roles="admin fin rpo mpo" data-act="toast:Документ открыт в новой вкладке">Открыть документ</hb-item>
+        <hb-item icon="download" data-roles="admin fin rpo mpo" data-act="toast:Документ скачан">Скачать документ</hb-item>
+        <hb-item icon="check" data-live-only data-show-if="$.state=active" data-act="$.state=paid; $.fullTxt=Оплачена полностью; $.contract=deal; $.tag=покупка полностью оплачена; $.suff=1; log:$|deal|check|in|Оплачена полностью|Клиент внёс всю сумму по договору; toast:HB-30202: покупка оплачена полностью">Оплачена полностью</hb-item>
+        <hb-item icon="check" data-live-only data-show-if="$.state=active,paid" data-act="$.state=closed; $.status=won; $.contract=deal; $.tag=покупка закрыта; log:$|deal|check|in|Покупка закрыта|Покупка закрыта успешно; toast:HB-30202: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-live-only data-show-if="$.state=active,paid,closed" open="deal-refuse">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30088" data-ent="deal:HB-30088" data-hide-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30088">
+      <hb-cell><span class="hbct__l1">Клиент Б. Ахметова</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30088" data-card="app:HB-30088">HB-30088</a> · <span data-f="$.state" data-f-as="label">Покупка</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Siam Estate Co.</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Таиланд</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Laguna Views</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Вилла 7</span></hb-cell>
+      <hb-cell sort="14800000"><span class="hbct__l1">14 800 000 THB</span></hb-cell>
+      <hb-cell><span class="hbct__l1">100% сразу</span></hb-cell>
+      <hb-cell><span class="hbct__l1">28.11.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">29.11.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">Оплачена полностью</hb-badge><span class="hbct__l2">Срока нет</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">Deal</hb-badge><span class="hbct__l2" data-f="$.tag" data-f-as="text">покупка полностью оплачена</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">Viewing Completed</hb-badge></hb-cell>
+      <hb-cell><span class="stack"><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin fin rpo mpo" data-act="toast:SPA открыт в новой вкладке">SPA</button><button type="button" class="btn btn--s btn--icon" aria-label="Скачать: SPA" data-roles="admin fin rpo mpo" data-act="toast:Файл скачан: SPA"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></button></span></span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30088">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-30088" data-card="app:HB-30088">Открыть заявку</hb-item>
+        <hb-item icon="file-text" data-roles="admin fin rpo mpo" data-act="toast:Документ открыт в новой вкладке">Открыть документ</hb-item>
+        <hb-item icon="download" data-roles="admin fin rpo mpo" data-act="toast:Документ скачан">Скачать документ</hb-item>
+        <hb-item icon="check" data-live-only data-show-if="$.state=active" data-act="$.state=paid; $.fullTxt=Оплачена полностью; $.contract=deal; $.tag=покупка полностью оплачена; $.suff=1; log:$|deal|check|in|Оплачена полностью|Клиент внёс всю сумму по договору; toast:HB-30088: покупка оплачена полностью">Оплачена полностью</hb-item>
+        <hb-item icon="check" data-live-only data-show-if="$.state=active,paid" data-act="$.state=closed; $.status=won; $.contract=deal; $.tag=покупка закрыта; log:$|deal|check|in|Покупка закрыта|Покупка закрыта успешно; toast:HB-30088: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-live-only data-show-if="$.state=active,paid,closed" open="deal-refuse">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-29977" data-ent="deal:HB-29977" data-hide-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-29977">
+      <hb-cell><span class="hbct__l1">Клиент В. Кузнецов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-29977" data-card="app:HB-29977">HB-29977</a> · <span data-f="$.state" data-f-as="label">Покупка</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Costa Sol Partners</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Испания</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Marbella Hills</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Апартаменты 3B</span></hb-cell>
+      <hb-cell sort="420000"><span class="hbct__l1">420 000 EUR</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">20.11.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.suff" data-f-as="label">Нет</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.fullTxt" data-f-as="text">20.05.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">SPA</hb-badge><span class="hbct__l2" data-f="$.tag" data-f-as="text">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">Viewing Completed</hb-badge></hb-cell>
+      <hb-cell><small>скрыто: нет согласия клиента</small></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-29977">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-29977" data-card="app:HB-29977">Открыть заявку</hb-item>
+        <hb-item icon="file-text" data-roles="admin fin rpo mpo" data-act="toast:Документ открыт в новой вкладке">Открыть документ</hb-item>
+        <hb-item icon="download" data-roles="admin fin rpo mpo" data-act="toast:Документ скачан">Скачать документ</hb-item>
+        <hb-item icon="check" data-live-only data-show-if="$.state=active" data-act="$.state=paid; $.fullTxt=Оплачена полностью; $.contract=deal; $.tag=покупка полностью оплачена; $.suff=1; log:$|deal|check|in|Оплачена полностью|Клиент внёс всю сумму по договору; toast:HB-29977: покупка оплачена полностью">Оплачена полностью</hb-item>
+        <hb-item icon="check" data-live-only data-show-if="$.state=active,paid" data-act="$.state=closed; $.status=won; $.contract=deal; $.tag=покупка закрыта; log:$|deal|check|in|Покупка закрыта|Покупка закрыта успешно; toast:HB-29977: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-live-only data-show-if="$.state=active,paid,closed" open="deal-refuse">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-29850" data-ent="deal:HB-29850" data-hide-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-29850">
+      <hb-cell><span class="hbct__l1">Клиент Г. Лебедев</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-29850" data-card="app:HB-29850">HB-29850</a> · <span data-f="$.state" data-f-as="label">Покупка</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Emirates Homes LLC</span></hb-cell>
+      <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Business Bay Tower</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Студия 905</span></hb-cell>
+      <hb-cell sort="780000"><span class="hbct__l1">780 000 AED</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Ипотека</span></hb-cell>
+      <hb-cell><span class="hbct__l1">12.11.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.11.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.suff" data-f-as="label">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.fullTxt" data-f-as="text">12.02.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">SPA</hb-badge><span class="hbct__l2" data-f="$.tag" data-f-as="text">SPA Payment</span></hb-cell>
+      <hb-cell><hb-badge tone="warn">Viewing Cancelled</hb-badge></hb-cell>
+      <hb-cell><small role="alert">журнал не прочитан</small></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-29850">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-29850" data-card="app:HB-29850">Открыть заявку</hb-item>
+        <hb-item icon="file-text" data-roles="admin fin rpo mpo" data-act="toast:Документ открыт в новой вкладке">Открыть документ</hb-item>
+        <hb-item icon="download" data-roles="admin fin rpo mpo" data-act="toast:Документ скачан">Скачать документ</hb-item>
+        <hb-item icon="check" data-live-only data-show-if="$.state=active" data-act="$.state=paid; $.fullTxt=Оплачена полностью; $.contract=deal; $.tag=покупка полностью оплачена; $.suff=1; log:$|deal|check|in|Оплачена полностью|Клиент внёс всю сумму по договору; toast:HB-29850: покупка оплачена полностью">Оплачена полностью</hb-item>
+        <hb-item icon="check" data-live-only data-show-if="$.state=active,paid" data-act="$.state=closed; $.status=won; $.contract=deal; $.tag=покупка закрыта; log:$|deal|check|in|Покупка закрыта|Покупка закрыта успешно; toast:HB-29850: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-live-only data-show-if="$.state=active,paid,closed" open="deal-refuse">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-29702" data-ent="deal:HB-29702" data-hide-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-29702">
+      <hb-cell><span class="hbct__l1">Клиент Д. Романова</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-29702" data-card="app:HB-29702">HB-29702</a> · <span data-f="$.state" data-f-as="label">Покупка</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Турция</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Antalya Coast</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Вилла 12</span></hb-cell>
+      <hb-cell sort="310000"><span class="hbct__l1">310 000 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">02.11.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.suff" data-f-as="label">Нет</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.fullTxt" data-f-as="text">02.05.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">SPA</hb-badge><span class="hbct__l2" data-f="$.tag" data-f-as="text">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">Viewing Completed</hb-badge></hb-cell>
+      <hb-cell>-</hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-29702">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-29702" data-card="app:HB-29702">Открыть заявку</hb-item>
+        <hb-item icon="file-text" data-roles="admin fin rpo mpo" data-act="toast:Документ открыт в новой вкладке">Открыть документ</hb-item>
+        <hb-item icon="download" data-roles="admin fin rpo mpo" data-act="toast:Документ скачан">Скачать документ</hb-item>
+        <hb-item icon="check" data-live-only data-show-if="$.state=active" data-act="$.state=paid; $.fullTxt=Оплачена полностью; $.contract=deal; $.tag=покупка полностью оплачена; $.suff=1; log:$|deal|check|in|Оплачена полностью|Клиент внёс всю сумму по договору; toast:HB-29702: покупка оплачена полностью">Оплачена полностью</hb-item>
+        <hb-item icon="check" data-live-only data-show-if="$.state=active,paid" data-act="$.state=closed; $.status=won; $.contract=deal; $.tag=покупка закрыта; log:$|deal|check|in|Покупка закрыта|Покупка закрыта успешно; toast:HB-29702: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-live-only data-show-if="$.state=active,paid,closed" open="deal-refuse">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30199-spa" data-live-only data-ent="deal:HB-30199" data-hide-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30199">
+      <hb-cell><span class="hbct__l1">Клиент Н. Громов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30199" data-card="app:HB-30199">HB-30199</a> · <span data-f="$.state" data-f-as="label">Покупка</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Emirates Homes LLC</span></hb-cell>
+      <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Dubai Hills Estate</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Park Ridge, B-1204</span></hb-cell>
+      <hb-cell sort="2480000"><span class="hbct__l1">2 480 000 AED</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.suff" data-f-as="label">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.fullTxt" data-f-as="text">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">SPA</hb-badge><span class="hbct__l2" data-f="$.tag" data-f-as="text">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30199">
+        <hb-item icon="arrow-right" href="20-zayavki-bookings.html">Открыть бронь</hb-item>
+        <hb-item icon="check" data-show-if="$.state=active,paid" data-act="$.state=closed; $.status=won; $.contract=deal; $.tag=покупка закрыта; log:$|deal|check|in|Покупка закрыта|Покупка закрыта успешно; toast:HB-30199: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.state=active,paid,closed" open="deal-refuse-HB-30199">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30144-spa" data-live-only data-ent="deal:HB-30144" data-hide-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30144">
+      <hb-cell><span class="hbct__l1">Клиент Е. Мартынова</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30144" data-card="app:HB-30144">HB-30144</a> · <span data-f="$.state" data-f-as="label">Покупка</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Costa Homes</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Испания</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Marbella Heights</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Вилла 7</span></hb-cell>
+      <hb-cell sort="890000"><span class="hbct__l1">890 000 EUR</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.suff" data-f-as="label">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.fullTxt" data-f-as="text">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">SPA</hb-badge><span class="hbct__l2" data-f="$.tag" data-f-as="text">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30144">
+        <hb-item icon="arrow-right" href="20-zayavki-bookings.html">Открыть бронь</hb-item>
+        <hb-item icon="check" data-show-if="$.state=active,paid" data-act="$.state=closed; $.status=won; $.contract=deal; $.tag=покупка закрыта; log:$|deal|check|in|Покупка закрыта|Покупка закрыта успешно; toast:HB-30144: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.state=active,paid,closed" open="deal-refuse-HB-30144">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30288-spa" data-live-only data-ent="deal:HB-30288" data-hide-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30288">
+      <hb-cell><span class="hbct__l1">Клиент Д. Крылов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30288" data-card="app:HB-30288">HB-30288</a> · <span data-f="$.state" data-f-as="label">Покупка</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Турция</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Aqua Residences</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Апартамент 5B</span></hb-cell>
+      <hb-cell sort="215000"><span class="hbct__l1">215 000 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.suff" data-f-as="label">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.fullTxt" data-f-as="text">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">SPA</hb-badge><span class="hbct__l2" data-f="$.tag" data-f-as="text">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30288">
+        <hb-item icon="arrow-right" href="20-zayavki-bookings.html">Открыть бронь</hb-item>
+        <hb-item icon="check" data-show-if="$.state=active,paid" data-act="$.state=closed; $.status=won; $.contract=deal; $.tag=покупка закрыта; log:$|deal|check|in|Покупка закрыта|Покупка закрыта успешно; toast:HB-30288: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.state=active,paid,closed" open="deal-refuse-HB-30288">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30310-spa" data-live-only data-ent="deal:HB-30310" data-hide-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30310">
+      <hb-cell><span class="hbct__l1">Скрыто</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30310" data-card="app:HB-30310">HB-30310</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30310" data-card="app:HB-30310">HB-30310</a> · <span data-f="$.state" data-f-as="label">Покупка</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Lisboa Homes</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Португалия</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Tejo Gardens</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Квартира 3.2</span></hb-cell>
+      <hb-cell sort="540000"><span class="hbct__l1">540 000 EUR</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.suff" data-f-as="label">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.fullTxt" data-f-as="text">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">SPA</hb-badge><span class="hbct__l2" data-f="$.tag" data-f-as="text">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30310">
+        <hb-item icon="arrow-right" href="20-zayavki-bookings.html">Открыть бронь</hb-item>
+        <hb-item icon="check" data-show-if="$.state=active,paid" data-act="$.state=closed; $.status=won; $.contract=deal; $.tag=покупка закрыта; log:$|deal|check|in|Покупка закрыта|Покупка закрыта успешно; toast:HB-30310: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.state=active,paid,closed" open="deal-refuse-HB-30310">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30153-spa" data-live-only data-ent="deal:HB-30153" data-hide-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30153">
+      <hb-cell><span class="hbct__l1">Клиент Т. Белова</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30153" data-card="app:HB-30153">HB-30153</a> · <span data-f="$.state" data-f-as="label">Покупка</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Siam Estate Co.</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Таиланд</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Blue Marina Phuket</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Кондо 412</span></hb-cell>
+      <hb-cell sort="7900000"><span class="hbct__l1">7 900 000 THB</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.suff" data-f-as="label">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.fullTxt" data-f-as="text">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">SPA</hb-badge><span class="hbct__l2" data-f="$.tag" data-f-as="text">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30153">
+        <hb-item icon="arrow-right" href="20-zayavki-bookings.html">Открыть бронь</hb-item>
+        <hb-item icon="check" data-show-if="$.state=active,paid" data-act="$.state=closed; $.status=won; $.contract=deal; $.tag=покупка закрыта; log:$|deal|check|in|Покупка закрыта|Покупка закрыта успешно; toast:HB-30153: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.state=active,paid,closed" open="deal-refuse-HB-30153">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="HB-30201-spa" data-live-only data-ent="deal:HB-30201" data-hide-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30201">
+      <hb-cell><span class="hbct__l1">Клиент С. Ким</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30201" data-card="app:HB-30201">HB-30201</a> · <span data-f="$.state" data-f-as="label">Покупка</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Cyprus Prime</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Кипр</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Limassol Bay</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Апартамент 9A</span></hb-cell>
+      <hb-cell sort="420000"><span class="hbct__l1">420 000 EUR</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.suff" data-f-as="label">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.fullTxt" data-f-as="text">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">SPA</hb-badge><span class="hbct__l2" data-f="$.tag" data-f-as="text">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30201">
+        <hb-item icon="arrow-right" href="20-zayavki-bookings.html">Открыть бронь</hb-item>
+        <hb-item icon="check" data-show-if="$.state=active,paid" data-act="$.state=closed; $.status=won; $.contract=deal; $.tag=покупка закрыта; log:$|deal|check|in|Покупка закрыта|Покупка закрыта успешно; toast:HB-30201: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.state=active,paid,closed" open="deal-refuse-HB-30201">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="live-HB-30141" data-live-only data-ent="app:HB-30141" data-show-if="$.status=deal,won" data-card="app:HB-30141">
+      <hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30141" data-card="app:HB-30141">HB-30141</a> · <span data-f="$.status" data-f-as="label">Договор SPA</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Emirates Homes LLC</span></hb-cell>
+      <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Dubai Hills Estate</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Park Ridge, B-1507</span></hb-cell>
+      <hb-cell sort="1950000"><span class="hbct__l1">1 950 000 AED</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">SPA</hb-badge><span class="hbct__l2">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30141">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-30141" data-card="app:HB-30141">Открыть заявку</hb-item>
+        <hb-item icon="check" data-show-if="$.status=deal" data-act="$.status=won; $.step=won; $.stage=spa-pay; $.stReason=Покупка закрыта успешно; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Housebook изменил статус: Договор SPA → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; toast:HB-30141: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.status=deal,won" open="deal-refuse-app">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="live-HB-30142" data-live-only data-ent="app:HB-30142" data-show-if="$.status=deal,won" data-card="app:HB-30142">
+      <hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30142" data-card="app:HB-30142">HB-30142</a> · <span data-f="$.status" data-f-as="label">Договор SPA</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Siam Estate Co.</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Таиланд</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Blue Marina Phuket</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Кондо 305</span></hb-cell>
+      <hb-cell sort="6400000"><span class="hbct__l1">6 400 000 THB</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">SPA</hb-badge><span class="hbct__l2">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30142">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-30142" data-card="app:HB-30142">Открыть заявку</hb-item>
+        <hb-item icon="check" data-show-if="$.status=deal" data-act="$.status=won; $.step=won; $.stage=spa-pay; $.stReason=Покупка закрыта успешно; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Housebook изменил статус: Договор SPA → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; toast:HB-30142: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.status=deal,won" open="deal-refuse-app">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="live-HB-30143" data-live-only data-ent="app:HB-30143" data-show-if="$.status=deal,won" data-card="app:HB-30143">
+      <hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30143" data-card="app:HB-30143">HB-30143</a> · <span data-f="$.status" data-f-as="label">Договор SPA</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Не назначен</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Испания</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Marbella Heights</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Вилла 12</span></hb-cell>
+      <hb-cell sort="920000"><span class="hbct__l1">920 000 EUR</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">SPA</hb-badge><span class="hbct__l2">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30143">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-30143" data-card="app:HB-30143">Открыть заявку</hb-item>
+        <hb-item icon="check" data-show-if="$.status=deal" data-act="$.status=won; $.step=won; $.stage=spa-pay; $.stReason=Покупка закрыта успешно; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Housebook изменил статус: Договор SPA → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; toast:HB-30143: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.status=deal,won" open="deal-refuse-app">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="live-HB-30119" data-live-only data-ent="app:HB-30119" data-show-if="$.status=deal,won" data-card="app:HB-30119">
+      <hb-cell><span class="hbct__l1">Клиент Е. Лебедев</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30119" data-card="app:HB-30119">HB-30119</a> · <span data-f="$.status" data-f-as="label">Договор SPA</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Antalya Prime</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Турция</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Antalya Coast</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Апартамент 8A</span></hb-cell>
+      <hb-cell sort="240000"><span class="hbct__l1">240 000 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">SPA</hb-badge><span class="hbct__l2">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30119">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-30119" data-card="app:HB-30119">Открыть заявку</hb-item>
+        <hb-item icon="check" data-show-if="$.status=deal" data-act="$.status=won; $.step=won; $.stage=spa-pay; $.stReason=Покупка закрыта успешно; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Housebook изменил статус: Договор SPA → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; toast:HB-30119: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.status=deal,won" open="deal-refuse-app">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="live-HB-30170" data-live-only data-ent="app:HB-30170" data-show-if="$.status=deal,won" data-card="app:HB-30170">
+      <hb-cell><span class="hbct__l1">Клиент заявки PO-10761</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30170" data-card="app:HB-30170">HB-30170</a> · <span data-f="$.status" data-f-as="label">Договор SPA</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Emirates Homes LLC</span></hb-cell>
+      <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Yas Bay Residences</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Апартамент 2204</span></hb-cell>
+      <hb-cell sort="1380000"><span class="hbct__l1">1 380 000 AED</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">SPA</hb-badge><span class="hbct__l2">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30170">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-30170" data-card="app:HB-30170">Открыть заявку</hb-item>
+        <hb-item icon="check" data-show-if="$.status=deal" data-act="$.status=won; $.step=won; $.stage=spa-pay; $.stReason=Покупка закрыта успешно; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Housebook изменил статус: Договор SPA → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; toast:HB-30170: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.status=deal,won" open="deal-refuse-app">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="live-HB-30341" data-live-only data-ent="app:HB-30341" data-show-if="$.status=deal,won" data-card="app:HB-30341">
+      <hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30341" data-card="app:HB-30341">HB-30341</a> · <span data-f="$.status" data-f-as="label">Договор SPA</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Не назначен</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Португалия</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Tejo Gardens</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Квартира 4.1</span></hb-cell>
+      <hb-cell sort="610000"><span class="hbct__l1">610 000 EUR</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">SPA</hb-badge><span class="hbct__l2">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30341">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-30341" data-card="app:HB-30341">Открыть заявку</hb-item>
+        <hb-item icon="check" data-show-if="$.status=deal" data-act="$.status=won; $.step=won; $.stage=spa-pay; $.stReason=Покупка закрыта успешно; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Housebook изменил статус: Договор SPA → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; toast:HB-30341: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.status=deal,won" open="deal-refuse-app">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="live-HB-30342" data-live-only data-ent="app:HB-30342" data-show-if="$.status=deal,won" data-card="app:HB-30342">
+      <hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30342" data-card="app:HB-30342">HB-30342</a> · <span data-f="$.status" data-f-as="label">Договор SPA</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Не назначен</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Греция</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Athens Riviera</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Вилла 3</span></hb-cell>
+      <hb-cell sort="780000"><span class="hbct__l1">780 000 EUR</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">SPA</hb-badge><span class="hbct__l2">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки HB-30342">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=app:HB-30342" data-card="app:HB-30342">Открыть заявку</hb-item>
+        <hb-item icon="check" data-show-if="$.status=deal" data-act="$.status=won; $.step=won; $.stage=spa-pay; $.stReason=Покупка закрыта успешно; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Housebook изменил статус: Договор SPA → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; toast:HB-30342: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.status=deal,won" open="deal-refuse-app">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="live-58301" data-live-only data-ent="prj:58301" data-show-if="$.status=deal,won" data-card="prj:58301">
+      <hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=prj:58301" data-card="prj:58301">58301</a> · <span data-f="$.status" data-f-as="label">Договор SPA</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Emirates Homes LLC</span></hb-cell>
+      <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Dubai Hills Estate</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Park Ridge, B-1312</span></hb-cell>
+      <hb-cell sort="2100000"><span class="hbct__l1">2 100 000 AED</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">SPA</hb-badge><span class="hbct__l2">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки 58301">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=prj:58301" data-card="prj:58301">Открыть заявку</hb-item>
+        <hb-item icon="check" data-show-if="$.status=deal" data-act="$.status=won; $.step=won; $.stage=spa-pay; $.stReason=Покупка закрыта успешно; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Housebook изменил статус: Договор SPA → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; toast:58301: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.status=deal,won" open="deal-refuse-app">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="live-58601" data-live-only data-ent="prj:58601" data-show-if="$.status=deal,won" data-card="prj:58601">
+      <hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=prj:58601" data-card="prj:58601">58601</a> · <span data-f="$.status" data-f-as="label">Договор SPA</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Emirates Homes LLC</span></hb-cell>
+      <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Marina Gate</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Dubai Marina, 2208</span></hb-cell>
+      <hb-cell sort="1720000"><span class="hbct__l1">1 720 000 AED</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">SPA</hb-badge><span class="hbct__l2">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки 58601">
+        <hb-item icon="arrow-right" href="23-zayavki-card-cs.html?card=prj:58601" data-card="prj:58601">Открыть заявку</hb-item>
+        <hb-item icon="check" data-show-if="$.status=deal" data-act="$.status=won; $.step=won; $.stage=spa-pay; $.stReason=Покупка закрыта успешно; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Housebook изменил статус: Договор SPA → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; toast:58601: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.status=deal,won" open="deal-refuse-app">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="live-58210" data-live-only data-ent="req:58210" data-show-if="$.status=deal,won" data-card="req:58210">
+      <hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="22-zayavki-card-request.html?card=req:58210" data-card="req:58210">58210</a> · <span data-f="$.status" data-f-as="label">Договор SPA</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Не назначен</span></hb-cell>
+      <hb-cell><span class="hbct__l1">ОАЭ, Таиланд, Испания</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Проект уточняется</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell sort="1200000"><span class="hbct__l1">1 200 000 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">SPA</hb-badge><span class="hbct__l2">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки 58210">
+        <hb-item icon="arrow-right" href="22-zayavki-card-request.html?card=req:58210" data-card="req:58210">Открыть заявку</hb-item>
+        <hb-item icon="check" data-show-if="$.status=deal" data-act="$.status=won; $.step=won; $.stage=spa-pay; $.stReason=Покупка закрыта успешно; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Housebook изменил статус: Договор SPA → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; toast:58210: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.status=deal,won" open="deal-refuse-app">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="live-rq_k2m91" data-live-only data-ent="req:rq_k2m91" data-show-if="$.status=deal,won" data-card="req:rq_k2m91">
+      <hb-cell><span class="hbct__l1">Клиент В. Лебедев</span><span class="hbct__l2"><a href="22-zayavki-card-request.html?card=req:rq_k2m91" data-card="req:rq_k2m91">rq_k2m91</a> · <span data-f="$.status" data-f-as="label">Договор SPA</span></span></hb-cell>
+      <hb-cell><span class="hbct__l1">Не назначен</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Страна не выбрана</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Проект уточняется</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell sort="350000"><span class="hbct__l1">350 000 USD</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Рассрочка</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Да</span></hb-cell>
+      <hb-cell><span class="hbct__l1">14.06.2027</span></hb-cell>
+      <hb-cell><hb-badge tone="ok">SPA</hb-badge><span class="hbct__l2">SPA (Main Agreement)</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l2">SPA готовится</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия покупки rq_k2m91">
+        <hb-item icon="arrow-right" href="22-zayavki-card-request.html?card=req:rq_k2m91" data-card="req:rq_k2m91">Открыть заявку</hb-item>
+        <hb-item icon="check" data-show-if="$.status=deal" data-act="$.status=won; $.step=won; $.stage=spa-pay; $.stReason=Покупка закрыта успешно; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Housebook изменил статус: Договор SPA → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; toast:rq_k2m91: покупка закрыта">Закрыть покупкой</hb-item>
+        <hb-item icon="x" tone="danger" data-show-if="$.status=deal,won" open="deal-refuse-app">Отказ по договору</hb-item>
+      </hb-menu>
+    </hb-row>
+  </hb-col-table>
+  <hb-list-foot data-cnt="deal,app,req,prj.status=deal,won & deal,app,req,prj.dealRow=1" cursor text="Всего сделок: 38. Показано 5" shown="5" page="1" has-next></hb-list-foot>
+  </hb-view>
+
+  <hb-view key="refused" label="В отказе" icon="file-text">
+  <hb-col-table id="deals-refused" label="Договоры в отказе" sortable>
+    <hb-col key="client" label="Клиент" primary width="minmax(200px, 1.2fr)"></hb-col>
+    <hb-col key="partner" label="Партнёр" width="minmax(170px, 1fr)"></hb-col>
+        <hb-col key="project" label="Проект" width="minmax(170px, 1fr)"></hb-col>
+    <hb-col key="price" label="Стоимость" numeric width="140px"></hb-col>
+    <hb-col key="outcome" label="Исход" width="170px"></hb-col>
+    <hb-col key="reason" label="Причина отказа" width="minmax(220px, 1.4fr)"></hb-col>
+    <hb-col key="date" label="Дата отказа" width="120px"></hb-col>
+    <hb-col key="contract" label="Договор" width="minmax(190px, 1fr)"></hb-col>
+    <hb-row key="HB-30112" data-card="app:HB-30112"><hb-cell><span class="hbct__l1">Клиент И. Волков</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30112" data-card="app:HB-30112">HB-30112</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Marina Vista</span><span class="hbct__l2">Апартаменты 2208</span></hb-cell><hb-cell sort="640000"><span class="hbct__l1">640 000 AED</span></hb-cell><hb-cell><hb-badge tone="warn">Перевыбор юнита</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Перевыбор юнита</span><span class="hbct__l2">Want to choose another unit</span></hb-cell><hb-cell sort="20261209"><span class="hbct__l1">09.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30104" data-card="app:HB-30104"><hb-cell><span class="hbct__l1">Клиент Л. Жукова</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30104" data-card="app:HB-30104">HB-30104</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Hills Estate</span><span class="hbct__l2">Апартаменты 904</span></hb-cell><hb-cell sort="720000"><span class="hbct__l1">720 000 AED</span></hb-cell><hb-cell><hb-badge tone="warn">Перевыбор юнита</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Перевыбор юнита</span><span class="hbct__l2">Want to choose another unit</span></hb-cell><hb-cell sort="20261208"><span class="hbct__l1">08.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30095" data-card="app:HB-30095"><hb-cell><span class="hbct__l1">Клиент М. Орлова</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30095" data-card="app:HB-30095">HB-30095</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Siam Estate Co.</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell><span class="hbct__l1">Laguna Views</span><span class="hbct__l2">Вилла 3</span></hb-cell><hb-cell sort="9200000"><span class="hbct__l1">9 200 000 THB</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Расторжение</span><span class="hbct__l2">Contract Termination</span></hb-cell><hb-cell sort="20261207"><span class="hbct__l1">07.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30071" data-card="app:HB-30071"><hb-cell><span class="hbct__l1">Клиент Т. Беляев</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30071" data-card="app:HB-30071">HB-30071</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Costa Sol Partners</span><span class="hbct__l2">Испания</span></hb-cell><hb-cell><span class="hbct__l1">Marbella Hills</span><span class="hbct__l2">Апартаменты 5A</span></hb-cell><hb-cell sort="365000"><span class="hbct__l1">365 000 EUR</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Не договорились по условиям договора</span><span class="hbct__l2">Did Not Agree on Contract Terms</span></hb-cell><hb-cell sort="20261204"><span class="hbct__l1">04.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30049" data-card="app:HB-30049"><hb-cell><span class="hbct__l1">Клиент Е. Гусева</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30049" data-card="app:HB-30049">HB-30049</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Coast</span><span class="hbct__l2">Вилла 4</span></hb-cell><hb-cell sort="280000"><span class="hbct__l1">280 000 USD</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Повторное обращение, дубль заявки</span><span class="hbct__l2">Duplicate</span></hb-cell><hb-cell sort="20261203"><span class="hbct__l1">03.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30033" data-card="app:HB-30033"><hb-cell><span class="hbct__l1">Клиент О. Фёдоров</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30033" data-card="app:HB-30033">HB-30033</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Business Bay Tower</span><span class="hbct__l2">Студия 1207</span></hb-cell><hb-cell sort="810000"><span class="hbct__l1">810 000 AED</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Нет подходящего лота</span><span class="hbct__l2">No Suitable Property Available</span></hb-cell><hb-cell sort="20261201"><span class="hbct__l1">01.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30018" data-card="app:HB-30018"><hb-cell><span class="hbct__l1">Клиент Р. Никитин</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30018" data-card="app:HB-30018">HB-30018</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Siam Estate Co.</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell><span class="hbct__l1">Blue Marina Phuket</span><span class="hbct__l2">Кондо 215</span></hb-cell><hb-cell sort="6400000"><span class="hbct__l1">6 400 000 THB</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Неизвестно</span><span class="hbct__l2">Unknown</span></hb-cell><hb-cell sort="20261128"><span class="hbct__l1">28.11.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+      <hb-row key="HB-30202" data-live-only data-ent="deal:HB-30202" data-show-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30202"><hb-cell><span class="hbct__l1">Клиент П. Данилов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30202" data-card="app:HB-30202">HB-30202</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Hills Estate</span><span class="hbct__l2">Park Ridge, кв. 1204</span></hb-cell><hb-cell sort="1250000"><span class="hbct__l1">1 250 000 AED</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.reason" data-f-as="text">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30088" data-live-only data-ent="deal:HB-30088" data-show-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30088"><hb-cell><span class="hbct__l1">Клиент Б. Ахметова</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30088" data-card="app:HB-30088">HB-30088</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Siam Estate Co.</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell><span class="hbct__l1">Laguna Views</span><span class="hbct__l2">Вилла 7</span></hb-cell><hb-cell sort="14800000"><span class="hbct__l1">14 800 000 THB</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.reason" data-f-as="text">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-29977" data-live-only data-ent="deal:HB-29977" data-show-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-29977"><hb-cell><span class="hbct__l1">Клиент В. Кузнецов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-29977" data-card="app:HB-29977">HB-29977</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Costa Sol Partners</span><span class="hbct__l2">Испания</span></hb-cell><hb-cell><span class="hbct__l1">Marbella Hills</span><span class="hbct__l2">Апартаменты 3B</span></hb-cell><hb-cell sort="420000"><span class="hbct__l1">420 000 EUR</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.reason" data-f-as="text">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-29850" data-live-only data-ent="deal:HB-29850" data-show-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-29850"><hb-cell><span class="hbct__l1">Клиент Г. Лебедев</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-29850" data-card="app:HB-29850">HB-29850</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Business Bay Tower</span><span class="hbct__l2">Студия 905</span></hb-cell><hb-cell sort="780000"><span class="hbct__l1">780 000 AED</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.reason" data-f-as="text">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-29702" data-live-only data-ent="deal:HB-29702" data-show-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-29702"><hb-cell><span class="hbct__l1">Клиент Д. Романова</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-29702" data-card="app:HB-29702">HB-29702</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Coast</span><span class="hbct__l2">Вилла 12</span></hb-cell><hb-cell sort="310000"><span class="hbct__l1">310 000 USD</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.reason" data-f-as="text">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30199-spa" data-live-only data-ent="deal:HB-30199" data-show-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30199"><hb-cell><span class="hbct__l1">Клиент Н. Громов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30199" data-card="app:HB-30199">HB-30199</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Hills Estate</span><span class="hbct__l2">Park Ridge, B-1204</span></hb-cell><hb-cell><span class="hbct__l1">2 480 000 AED</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.reason" data-f-as="text">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30144-spa" data-live-only data-ent="deal:HB-30144" data-show-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30144"><hb-cell><span class="hbct__l1">Клиент Е. Мартынова</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30144" data-card="app:HB-30144">HB-30144</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Costa Homes</span><span class="hbct__l2">Испания</span></hb-cell><hb-cell><span class="hbct__l1">Marbella Heights</span><span class="hbct__l2">Вилла 7</span></hb-cell><hb-cell><span class="hbct__l1">890 000 EUR</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.reason" data-f-as="text">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30288-spa" data-live-only data-ent="deal:HB-30288" data-show-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30288"><hb-cell><span class="hbct__l1">Клиент Д. Крылов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30288" data-card="app:HB-30288">HB-30288</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell><span class="hbct__l1">Aqua Residences</span><span class="hbct__l2">Апартамент 5B</span></hb-cell><hb-cell><span class="hbct__l1">215 000 USD</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.reason" data-f-as="text">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30310-spa" data-live-only data-ent="deal:HB-30310" data-show-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30310"><hb-cell><span class="hbct__l1">Скрыто</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30310" data-card="app:HB-30310">HB-30310</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30310" data-card="app:HB-30310">HB-30310</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Lisboa Homes</span><span class="hbct__l2">Португалия</span></hb-cell><hb-cell><span class="hbct__l1">Tejo Gardens</span><span class="hbct__l2">Квартира 3.2</span></hb-cell><hb-cell><span class="hbct__l1">540 000 EUR</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.reason" data-f-as="text">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30153-spa" data-live-only data-ent="deal:HB-30153" data-show-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30153"><hb-cell><span class="hbct__l1">Клиент Т. Белова</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30153" data-card="app:HB-30153">HB-30153</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Siam Estate Co.</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell><span class="hbct__l1">Blue Marina Phuket</span><span class="hbct__l2">Кондо 412</span></hb-cell><hb-cell><span class="hbct__l1">7 900 000 THB</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.reason" data-f-as="text">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="HB-30201-spa" data-live-only data-ent="deal:HB-30201" data-show-if="$.state=refused" data-card="$.card" data-card-mock="app:HB-30201"><hb-cell><span class="hbct__l1">Клиент С. Ким</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30201" data-card="app:HB-30201">HB-30201</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Cyprus Prime</span><span class="hbct__l2">Кипр</span></hb-cell><hb-cell><span class="hbct__l1">Limassol Bay</span><span class="hbct__l2">Апартамент 9A</span></hb-cell><hb-cell><span class="hbct__l1">420 000 EUR</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.reason" data-f-as="text">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="live-HB-30141" data-live-only data-ent="app:HB-30141" data-show-if="$.refused=1" data-card="app:HB-30141"><hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30141" data-card="app:HB-30141">HB-30141</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Hills Estate</span><span class="hbct__l2">Park Ridge, B-1507</span></hb-cell><hb-cell><span class="hbct__l1">1 950 000 AED</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.lostReason" data-f-as="label">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="live-HB-30142" data-live-only data-ent="app:HB-30142" data-show-if="$.refused=1" data-card="app:HB-30142"><hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30142" data-card="app:HB-30142">HB-30142</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Siam Estate Co.</span><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell><span class="hbct__l1">Blue Marina Phuket</span><span class="hbct__l2">Кондо 305</span></hb-cell><hb-cell><span class="hbct__l1">6 400 000 THB</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.lostReason" data-f-as="label">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="live-HB-30143" data-live-only data-ent="app:HB-30143" data-show-if="$.refused=1" data-card="app:HB-30143"><hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30143" data-card="app:HB-30143">HB-30143</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Не назначен</span><span class="hbct__l2">Испания</span></hb-cell><hb-cell><span class="hbct__l1">Marbella Heights</span><span class="hbct__l2">Вилла 12</span></hb-cell><hb-cell><span class="hbct__l1">920 000 EUR</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.lostReason" data-f-as="label">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="live-HB-30119" data-live-only data-ent="app:HB-30119" data-show-if="$.refused=1" data-card="app:HB-30119"><hb-cell><span class="hbct__l1">Клиент Е. Лебедев</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30119" data-card="app:HB-30119">HB-30119</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Prime</span><span class="hbct__l2">Турция</span></hb-cell><hb-cell><span class="hbct__l1">Antalya Coast</span><span class="hbct__l2">Апартамент 8A</span></hb-cell><hb-cell><span class="hbct__l1">240 000 USD</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.lostReason" data-f-as="label">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="live-HB-30170" data-live-only data-ent="app:HB-30170" data-show-if="$.refused=1" data-card="app:HB-30170"><hb-cell><span class="hbct__l1">Клиент заявки PO-10761</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30170" data-card="app:HB-30170">HB-30170</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Yas Bay Residences</span><span class="hbct__l2">Апартамент 2204</span></hb-cell><hb-cell><span class="hbct__l1">1 380 000 AED</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.lostReason" data-f-as="label">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="live-HB-30341" data-live-only data-ent="app:HB-30341" data-show-if="$.refused=1" data-card="app:HB-30341"><hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30341" data-card="app:HB-30341">HB-30341</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Не назначен</span><span class="hbct__l2">Португалия</span></hb-cell><hb-cell><span class="hbct__l1">Tejo Gardens</span><span class="hbct__l2">Квартира 4.1</span></hb-cell><hb-cell><span class="hbct__l1">610 000 EUR</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.lostReason" data-f-as="label">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="live-HB-30342" data-live-only data-ent="app:HB-30342" data-show-if="$.refused=1" data-card="app:HB-30342"><hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:HB-30342" data-card="app:HB-30342">HB-30342</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Не назначен</span><span class="hbct__l2">Греция</span></hb-cell><hb-cell><span class="hbct__l1">Athens Riviera</span><span class="hbct__l2">Вилла 3</span></hb-cell><hb-cell><span class="hbct__l1">780 000 EUR</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.lostReason" data-f-as="label">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="live-58301" data-live-only data-ent="prj:58301" data-show-if="$.refused=1" data-card="prj:58301"><hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=prj:58301" data-card="prj:58301">58301</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Dubai Hills Estate</span><span class="hbct__l2">Park Ridge, B-1312</span></hb-cell><hb-cell><span class="hbct__l1">2 100 000 AED</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.lostReason" data-f-as="label">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="live-58601" data-live-only data-ent="prj:58601" data-show-if="$.refused=1" data-card="prj:58601"><hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=prj:58601" data-card="prj:58601">58601</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Marina Gate</span><span class="hbct__l2">Dubai Marina, 2208</span></hb-cell><hb-cell><span class="hbct__l1">1 720 000 AED</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.lostReason" data-f-as="label">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="live-58210" data-live-only data-ent="req:58210" data-show-if="$.refused=1" data-card="req:58210"><hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2"><a href="22-zayavki-card-request.html?card=req:58210" data-card="req:58210">58210</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Не назначен</span><span class="hbct__l2">ОАЭ, Таиланд, Испания</span></hb-cell><hb-cell><span class="hbct__l1">Проект уточняется</span><span class="hbct__l2">-</span></hb-cell><hb-cell><span class="hbct__l1">1 200 000 USD</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.lostReason" data-f-as="label">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+    <hb-row key="live-rq_k2m91" data-live-only data-ent="req:rq_k2m91" data-show-if="$.refused=1" data-card="req:rq_k2m91"><hb-cell><span class="hbct__l1">Клиент В. Лебедев</span><span class="hbct__l2"><a href="22-zayavki-card-request.html?card=req:rq_k2m91" data-card="req:rq_k2m91">rq_k2m91</a> · Покупка</span></hb-cell><hb-cell><span class="hbct__l1">Не назначен</span><span class="hbct__l2">Страна не выбрана</span></hb-cell><hb-cell><span class="hbct__l1">Проект уточняется</span><span class="hbct__l2">-</span></hb-cell><hb-cell><span class="hbct__l1">350 000 USD</span></hb-cell><hb-cell><hb-badge tone="err">Отказ</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.lostReason" data-f-as="label">-</span><span class="hbct__l2">Disqualification Reason: Contract</span></hb-cell><hb-cell sort="20261214"><span class="hbct__l1" data-f="$.refusedAt" data-f-as="text">14.12.2026</span></hb-cell><hb-cell><hb-badge tone="err">Lost</hb-badge></hb-cell></hb-row>
+  </hb-col-table>
+  <hb-list-foot data-cnt="deal,app,req,prj.refused=1" cursor text="Договоров в отказе: 9. Показано 7" shown="7" page="1" has-next></hb-list-foot>
+  </hb-view>
+
+</hb-list-screen>
+
+<div data-mock-only>
+<h2 class="h3">Состояния макета</h2>
+<div class="stack">
+  <p class="note">Список пуст.</p>
+  <hb-empty icon="file-check" title="Покупок с подписанным SPA пока нет">Покупка появится здесь после подписания SPA.</hb-empty>
+  <p class="note">Вид «В отказе» пуст.</p>
+  <hb-empty icon="file-check" title="Договоров в отказе пока нет">Договор попадёт сюда, когда его закроют с причиной отказа или перевыбором юнита.</hb-empty>
+  <p class="note">По отбору ничего не нашлось.</p>
+  <hb-empty kind="filtered" icon="search-x" title="По отбору ничего не нашлось">Измените поиск или фильтры.<button slot="action" type="button" class="btn btn--s">Сбросить</button></hb-empty>
+  <p class="note">Загрузка: «Читаем список».</p>
+  <hb-loading shape="table" rows="4"></hb-loading>
+  <p class="note">Ошибка чтения реестра.</p>
+  <hb-notice tone="err" icon="circle-alert">Не удалось прочитать реестр сделок. Попробуйте обновить.</hb-notice>
+  <p class="note">Просмотрена часть истории (последующие страницы по кнопке вперёд).</p>
+  <hb-notice tone="warn" icon="circle-alert">Просмотрена часть истории: продолжение по кнопке «Вперёд».</hb-notice>
+  <p class="note">Документ не открылся.</p>
+  <hb-notice tone="err" icon="circle-alert">Документ не открылся. Попробуйте ещё раз.</hb-notice>
+</div>
+</div>
+<!-- Общая шторка карточки заявки: ширина 1080 (движок строит 1200, если её нет на странице) -->
+<hb-drawer id="hb-card-drawer" title="Карточка заявки" width="1080"><div class="cardframe" data-card-gen></div></hb-drawer>
+
+<hb-modal id="deal-refuse" title="Отказ по договору" size="m" stack data-live-only data-f-title="Отказ по договору {$.title}" data-act="need:#deal-reason; $.state=refused; $.status=lost; $.refused=1; $.contract=lost; $.reason=#deal-reason; $.refusedAt=14.12.2026; log:$|deal|x|bad|Отказ по договору|Причина: {#deal-reason}. Договор закрыт в Lost; toast:Договор {$.title} закрыт в Lost, строка переехала в вид «В отказе»">
+  <hb-select id="deal-reason" label="Причина отказа" required placeholder="Выберите причину">
+    <hb-option value="Перевыбор юнита">Перевыбор юнита</hb-option><hb-option value="Расторжение">Расторжение</hb-option><hb-option value="Не договорились по условиям договора">Не договорились по условиям договора</hb-option><hb-option value="Повторное обращение, дубль заявки">Повторное обращение, дубль заявки</hb-option><hb-option value="Нет подходящего лота">Нет подходящего лота</hb-option><hb-option value="Неизвестно">Неизвестно</hb-option>
+  </hb-select>
+  <hb-notice tone="warn" icon="info" title="Договор закроется в Lost">Покупка выйдет из вида «Действующие» и появится в виде «В отказе». <hb-info-tip text="Перевыбор юнита возвращает заявку страны в работу; остальные причины закрывают договор окончательно."></hb-info-tip></hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Закрыть в Lost</button>
+</hb-modal>
+
+<hb-modal id="deal-refuse-app" title="Отказ по договору" size="m" stack data-live-only>
+  <hb-select id="deal-reason-app" label="Причина отказа" required placeholder="Выберите причину" data-act-change="$.dealPick=@value">
+    <hb-option value="rechoice">Перевыбор юнита</hb-option><hb-option value="termination">Расторжение</hb-option><hb-option value="terms">Не договорились по условиям договора</hb-option><hb-option value="dup-contract">Повторное обращение, дубль заявки</hb-option><hb-option value="no-lot">Нет подходящего лота</hb-option><hb-option value="unknown">Неизвестно</hb-option>
+  </hb-select>
+  <hb-notice tone="warn" icon="info" title="Договор закроется в Lost" data-show-if="$.dealPick!=rechoice">Покупка выйдет из вида «Действующие» и появится в виде «В отказе», заявка в карточке станет «Потеряна» с этой причиной.</hb-notice>
+  <hb-notice tone="info" icon="info" title="Перевыбор юнита" data-show-if="$.dealPick=rechoice">Договор закроется в Lost, а заявка страны вернётся в работу, в шаг «Подбор».</hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-show-if="$.dealPick!=rechoice" data-act="need:#deal-reason-app; $.lostReason=#deal-reason-app; log:$|status|x|bad|Housebook изменил статус: {$.step} → Потеряна|Отказ по договору. Причина: {$.lostReason}; $.status=lost; $.step=lost; $.stage=-; $.refused=1; $.dealPick=-; $.refusedAt=14.12.2026; $.stReason=Отказ по договору; $.stComment=0; $.stBy=Вы, только что; toast:Договор закрыт в Lost, заявка потеряна: {$.lostReason}">Закрыть в Lost</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.dealPick=rechoice" data-act="$.lostReason=rechoice; log:$|status|refresh|in|Housebook изменил статус: {$.step} → Подбор|Договор закрыт в Lost, причина: Перевыбор юнита. Заявка страны возвращена в работу; $.status=selection; $.step=selection; $.stage=preparing; $.refused=1; $.dealPick=-; $.refusedAt=14.12.2026; $.stReason=Перевыбор юнита; $.stComment=0; $.stBy=Вы, только что; toast:Договор закрыт в Lost, заявка вернулась в Подбор">Закрыть в Lost, вернуть в Подбор</button>
+</hb-modal>
+<hb-modal id="deal-refuse-HB-30199" title="Отказ по договору HB-30199" size="m" stack data-live-only data-act="need:#dr-HB-30199; $.state=refused; $.status=lost; $.refused=1; $.contract=lost; $.reason=#dr-HB-30199; $.refusedAt=14.12.2026; bk:HB-30199.contract=lost; bk:HB-30199.phase=lost; bk:HB-30199.tag=отказ по договору; bk:HB-30199.expiring=0; log:$|deal|x|bad|Отказ по договору|Причина: {#dr-HB-30199}. Договор закрыт в Lost; log:bk:HB-30199|booking|x|bad|Договор закрыт отказом|Отказ по договору со страницы сделок; toast:Договор HB-30199 закрыт в Lost, строка переехала в вид «В отказе»">
+  <hb-select id="dr-HB-30199" label="Причина отказа" required placeholder="Выберите причину">
+    <hb-option value="Перевыбор юнита">Перевыбор юнита</hb-option><hb-option value="Расторжение">Расторжение</hb-option><hb-option value="Не договорились по условиям договора">Не договорились по условиям договора</hb-option><hb-option value="Повторное обращение, дубль заявки">Повторное обращение, дубль заявки</hb-option><hb-option value="Нет подходящего лота">Нет подходящего лота</hb-option><hb-option value="Неизвестно">Неизвестно</hb-option>
+  </hb-select>
+  <hb-notice tone="warn" icon="info" title="Договор закроется в Lost">Покупка выйдет из вида «Действующие», в реестре броней у договора появится Lost.</hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Закрыть в Lost</button>
+</hb-modal>
+<hb-modal id="deal-refuse-HB-30144" title="Отказ по договору HB-30144" size="m" stack data-live-only data-act="need:#dr-HB-30144; $.state=refused; $.status=lost; $.refused=1; $.contract=lost; $.reason=#dr-HB-30144; $.refusedAt=14.12.2026; bk:HB-30144.contract=lost; bk:HB-30144.phase=lost; bk:HB-30144.tag=отказ по договору; bk:HB-30144.expiring=0; log:$|deal|x|bad|Отказ по договору|Причина: {#dr-HB-30144}. Договор закрыт в Lost; log:bk:HB-30144|booking|x|bad|Договор закрыт отказом|Отказ по договору со страницы сделок; toast:Договор HB-30144 закрыт в Lost, строка переехала в вид «В отказе»">
+  <hb-select id="dr-HB-30144" label="Причина отказа" required placeholder="Выберите причину">
+    <hb-option value="Перевыбор юнита">Перевыбор юнита</hb-option><hb-option value="Расторжение">Расторжение</hb-option><hb-option value="Не договорились по условиям договора">Не договорились по условиям договора</hb-option><hb-option value="Повторное обращение, дубль заявки">Повторное обращение, дубль заявки</hb-option><hb-option value="Нет подходящего лота">Нет подходящего лота</hb-option><hb-option value="Неизвестно">Неизвестно</hb-option>
+  </hb-select>
+  <hb-notice tone="warn" icon="info" title="Договор закроется в Lost">Покупка выйдет из вида «Действующие», в реестре броней у договора появится Lost.</hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Закрыть в Lost</button>
+</hb-modal>
+<hb-modal id="deal-refuse-HB-30288" title="Отказ по договору HB-30288" size="m" stack data-live-only data-act="need:#dr-HB-30288; $.state=refused; $.status=lost; $.refused=1; $.contract=lost; $.reason=#dr-HB-30288; $.refusedAt=14.12.2026; bk:HB-30288.contract=lost; bk:HB-30288.phase=lost; bk:HB-30288.tag=отказ по договору; bk:HB-30288.expiring=0; log:$|deal|x|bad|Отказ по договору|Причина: {#dr-HB-30288}. Договор закрыт в Lost; log:bk:HB-30288|booking|x|bad|Договор закрыт отказом|Отказ по договору со страницы сделок; toast:Договор HB-30288 закрыт в Lost, строка переехала в вид «В отказе»">
+  <hb-select id="dr-HB-30288" label="Причина отказа" required placeholder="Выберите причину">
+    <hb-option value="Перевыбор юнита">Перевыбор юнита</hb-option><hb-option value="Расторжение">Расторжение</hb-option><hb-option value="Не договорились по условиям договора">Не договорились по условиям договора</hb-option><hb-option value="Повторное обращение, дубль заявки">Повторное обращение, дубль заявки</hb-option><hb-option value="Нет подходящего лота">Нет подходящего лота</hb-option><hb-option value="Неизвестно">Неизвестно</hb-option>
+  </hb-select>
+  <hb-notice tone="warn" icon="info" title="Договор закроется в Lost">Покупка выйдет из вида «Действующие», в реестре броней у договора появится Lost.</hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Закрыть в Lost</button>
+</hb-modal>
+<hb-modal id="deal-refuse-HB-30310" title="Отказ по договору HB-30310" size="m" stack data-live-only data-act="need:#dr-HB-30310; $.state=refused; $.status=lost; $.refused=1; $.contract=lost; $.reason=#dr-HB-30310; $.refusedAt=14.12.2026; bk:HB-30310.contract=lost; bk:HB-30310.phase=lost; bk:HB-30310.tag=отказ по договору; bk:HB-30310.expiring=0; log:$|deal|x|bad|Отказ по договору|Причина: {#dr-HB-30310}. Договор закрыт в Lost; log:bk:HB-30310|booking|x|bad|Договор закрыт отказом|Отказ по договору со страницы сделок; toast:Договор HB-30310 закрыт в Lost, строка переехала в вид «В отказе»">
+  <hb-select id="dr-HB-30310" label="Причина отказа" required placeholder="Выберите причину">
+    <hb-option value="Перевыбор юнита">Перевыбор юнита</hb-option><hb-option value="Расторжение">Расторжение</hb-option><hb-option value="Не договорились по условиям договора">Не договорились по условиям договора</hb-option><hb-option value="Повторное обращение, дубль заявки">Повторное обращение, дубль заявки</hb-option><hb-option value="Нет подходящего лота">Нет подходящего лота</hb-option><hb-option value="Неизвестно">Неизвестно</hb-option>
+  </hb-select>
+  <hb-notice tone="warn" icon="info" title="Договор закроется в Lost">Покупка выйдет из вида «Действующие», в реестре броней у договора появится Lost.</hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Закрыть в Lost</button>
+</hb-modal>
+<hb-modal id="deal-refuse-HB-30153" title="Отказ по договору HB-30153" size="m" stack data-live-only data-act="need:#dr-HB-30153; $.state=refused; $.status=lost; $.refused=1; $.contract=lost; $.reason=#dr-HB-30153; $.refusedAt=14.12.2026; bk:HB-30153.contract=lost; bk:HB-30153.phase=lost; bk:HB-30153.tag=отказ по договору; bk:HB-30153.expiring=0; log:$|deal|x|bad|Отказ по договору|Причина: {#dr-HB-30153}. Договор закрыт в Lost; log:bk:HB-30153|booking|x|bad|Договор закрыт отказом|Отказ по договору со страницы сделок; toast:Договор HB-30153 закрыт в Lost, строка переехала в вид «В отказе»">
+  <hb-select id="dr-HB-30153" label="Причина отказа" required placeholder="Выберите причину">
+    <hb-option value="Перевыбор юнита">Перевыбор юнита</hb-option><hb-option value="Расторжение">Расторжение</hb-option><hb-option value="Не договорились по условиям договора">Не договорились по условиям договора</hb-option><hb-option value="Повторное обращение, дубль заявки">Повторное обращение, дубль заявки</hb-option><hb-option value="Нет подходящего лота">Нет подходящего лота</hb-option><hb-option value="Неизвестно">Неизвестно</hb-option>
+  </hb-select>
+  <hb-notice tone="warn" icon="info" title="Договор закроется в Lost">Покупка выйдет из вида «Действующие», в реестре броней у договора появится Lost.</hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Закрыть в Lost</button>
+</hb-modal>
+<hb-modal id="deal-refuse-HB-30201" title="Отказ по договору HB-30201" size="m" stack data-live-only data-act="need:#dr-HB-30201; $.state=refused; $.status=lost; $.refused=1; $.contract=lost; $.reason=#dr-HB-30201; $.refusedAt=14.12.2026; bk:HB-30201.contract=lost; bk:HB-30201.phase=lost; bk:HB-30201.tag=отказ по договору; bk:HB-30201.expiring=0; log:$|deal|x|bad|Отказ по договору|Причина: {#dr-HB-30201}. Договор закрыт в Lost; log:bk:HB-30201|booking|x|bad|Договор закрыт отказом|Отказ по договору со страницы сделок; toast:Договор HB-30201 закрыт в Lost, строка переехала в вид «В отказе»">
+  <hb-select id="dr-HB-30201" label="Причина отказа" required placeholder="Выберите причину">
+    <hb-option value="Перевыбор юнита">Перевыбор юнита</hb-option><hb-option value="Расторжение">Расторжение</hb-option><hb-option value="Не договорились по условиям договора">Не договорились по условиям договора</hb-option><hb-option value="Повторное обращение, дубль заявки">Повторное обращение, дубль заявки</hb-option><hb-option value="Нет подходящего лота">Нет подходящего лота</hb-option><hb-option value="Неизвестно">Неизвестно</hb-option>
+  </hb-select>
+  <hb-notice tone="warn" icon="info" title="Договор закроется в Lost">Покупка выйдет из вида «Действующие», в реестре броней у договора появится Lost.</hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Закрыть в Lost</button>
+</hb-modal>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+  <li>Права: «Смотреть реестр, искать, фильтры (Страна, Партнёр, Период), листать, Обновить» - строка поиска «Номер, клиент, проект», фильтры «Страна» и «Партнёр», период вверху страницы, таблица, подвал с листанием по курсору и кнопка «Обновить»; страница открыта admin, fin, rpo, mpo (data-page-roles); РК, МК, маркетингу, SMM, МИ закрыта; служебная Фин. = ФИН.</li>
+  <li>Верх как на Сводке: период (Любой период, 30 дней, 90 дней, Этот год; перенесён из строки фильтров), «Обновить», время данных hb-fresh и «i» одной строкой. Поля дат hb-date-range нет: своих дат у реестра нет, только четыре готовых периода. «Страна» и «Партнёр» остались мультивыбором в строке фильтров.</li>
+  <li>Над списком ряд плиток hb-kpi (admin, fin, rpo, mpo, как реестр): «Сделки» 38 (как «Всего сделок: 38» в подвале), «Взнос недостаточен» 6 из 38 с кольцом (на первой странице 2: HB-29977, HB-29702, колонка «Достаточно» = «Нет»), «Без документов» 7 (на первой странице 3). Графиков нет: реестр только для чтения и небольшой, стоимость в четырёх валютах не складывается, ход по дням ничего не решает; плитки показывают, за чем следить финансам и партнёрскому отделу.</li>
+  <li>Права: «Открыть или скачать документ договора» - кнопки документа и скачивания в колонке «Документы» и пункты меню строки; admin, fin, rpo, mpo; без согласия клиента вместо кнопок подпись «скрыто: нет согласия клиента» (файл отдаёт сервер).</li>
+  <li>Что есть сейчас сохранено: колонки Клиент (с номером и стадией), Партнёр, Страна, Проект, Юнит, Стоимость, Оплата, SPA, Взнос, Достаточно, Срок оплаты (срок полного внесения), Документы; пустое состояние «Сделок с подписанным SPA пока нет»; подсказка про часть истории; подпись «журнал не прочитан»; подсказка «не открылся».</li>
+  <li>Правок и выгрузки CSV на вкладке нет и не вводим: ни одной кнопки, меняющей данные; деньги по сделкам отсюда не меняются.</li>
+  <li>Решения этапа 0: строка - Project (дочерняя заявка страны) со своим HB-номером; Request в реестр не входит; контактов клиента в реестре нет.</li>
+  <li>Пунктов BIT-145 для вкладки нет, нужные компоненты есть в библиотеке.</li>
+  <li>Состояния: пусто, ничего не нашлось, загрузка, ошибка чтения, часть истории, документ не открылся.</li>
+  <li>НОВОЕ BIT-145 V6 п.190 (13.12.2026, добор «частично»): признак «Сделка полностью оплачена» - в колонке «Срок оплаты» бейдж «Оплачена полностью» (срока нет), вместе с вехой Deal в колонке «Договор» (HB-30088); у остальных сделок срок полного внесения как прежде.</li>
+  <li>НОВОЕ BIT-145 V5 п.105, 106, 108, 109, 112, 113 и V6 п.178, 179 (13.12.2026): колонка «Договор» в действующих сделках (бейдж тега Contract по ТЗ, SPA или Deal без слова Contract, и под ним тег: SPA (Main Agreement), SPA Payment, «сделка полностью оплачена») и колонка «Показ» (Viewing Completed, Viewing Cancelled); отборы «Договор» и «Показ» в строке фильтров. Lost виден в виде «В отказе». Только чтение; ручной смены тега в админке нет. Админ, ФИН, РПО, МПО.</li>
+  <li>НОВОЕ BIT-145 V6 п.191-194 (13.12.2026): переключатель видов «Действующие» и «В отказе» над таблицей. В виде «В отказе» договоры, закрытые в Lost: колонка «Исход» («Перевыбор юнита» с причиной Want to choose another unit или «Отказ»), колонка «Причина отказа» (одна из шести: Перевыбор юнита, Расторжение, Не договорились по условиям договора, Повторное обращение/дубль заявки, Нет подходящего лота, Неизвестно; под ней английское значение, как уходит в Bitrix), «Дата отказа», «Договор» Lost; отбор «Причина отказа»; плитка «В отказе» 9 (из них 3 перевыбор, на странице два). Причина записывается в Disqualification Reason: Contract. Админ, ФИН, РПО, МПО.</li>
+  <li>НОВОЕ BIT-145 V6 п.191-194 (правка после проверки 13.12.2026): в виде «В отказе» показано семь договоров из девяти, два с «Перевыбором юнита» (HB-30112, HB-30104); подвал «Всего сделок: 38. Показано 5» перенесён внутрь вида «Действующие», чтобы в виде «В отказе» не стояли два подвала сразу. Теги договора названы по ТЗ без слова Contract: Draft, SPA, Deal, Lost.</li>
+  <li>Пустота «Сделок с подписанным SPA пока нет» сохранена как состояние (блок «Состояния макета»), основной вид показывает строки; добавлено состояние «Договоров в отказе пока нет».</li>
+<li>Данные приведены к канону 14.12.2026: HB-30144 заменён на HB-30202 (HB-30144 - бронь Е. Мартыновой на странице 20), клиент этой сделки Dubai Hills теперь П. Данилов (у А. Морозова на карточках 22 и 23 сделки по ОАЭ нет); партнёр Турции Anatolia Realty заменён на Antalya Prime как на страницах 12, 14, 15. Число строк, плитки и подвал не менялись.</li>
+<li>Полная карточка в шторке (14.12.2026): клик по заявке открывает широкую шторку с полной карточкой этой заявки (страница 22 или 23 внутри шторки, без перехода); короткая сводка и ссылка «Полная карточка» убраны, кнопки действий строки остались над карточкой. </li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 2/2, пунктов BIT-145 0/0, самописного: 0, исправлено: нет (расхождений не найдено) ; нужны компоненты: нет ; не исправить: нет -->
+</body>
+</html>

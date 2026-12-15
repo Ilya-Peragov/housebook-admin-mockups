@@ -1,0 +1,66 @@
+/*
+ * «Мой сайт» в телефонном каркасе приложения агента: AppSite (src/components/partner/app/AppSite.tsx, импорт отсюда), замысел
+ * приложения агента, запрос 20; вид по принятому макету (maket/js/screens/site.js, maket/css/s-projects.css, .sy-hero). Экран
+ * собран из классов кита и прежних классов раздела (.sy-head, .sy-addr-big, .sy-off из hb-kab-ag-site.css; строки .drows
+ * .app-rows из hb-app-screens.css): здесь только то, чем телефонная подача отличается от узкого экрана сайта. Все правила под
+ * .kab--app: «Мой сайт» на компьютере и вне каркаса не меняется. Цвета токенами кита; высоту окна браузера здесь не брать.
+ */
+
+/* адрес из имени и домена переносится, а не растягивает страницу на 360 и 390 */
+:where(.hb) .kab--app .app-site__hero { overflow-wrap: anywhere; }
+
+/* «Сайт включён» строкой во всю ширину между чертами, переключатель справа, как в макете (.sy-sw) */
+:where(.hb) .kab--app .app-site__switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-block: 1px solid var(--hb-line); }
+:where(.hb) .kab--app .app-site__switch > span { order: -1; }
+
+/* «Открыть» и «Скопировать» поровну в одну строку над главной кнопкой «Поделиться сайтом» */
+:where(.hb) .kab--app .app-site__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+/*
+ * Мастер сайта (SiteWizard, окно #my-site-wizard на HbSplitStepModal). До 767 кит раскрывает окно во весь экран высотой окна
+ * браузера (hb-kab-ag-site.css, .sy-wiz: 100dvh) с липким низом «Назад / Дальше». В окне Telegram окно браузера выше видимой
+ * части, и низ с кнопками уезжал бы за край. Поэтому окно встаёт сверху и берёт высоту оболочки --hb-kab-h (в окне Telegram её
+ * ставит адаптер), без неё - высоту окна раскладки. То же правило, что у мастера подборки (hb-app-collection.css).
+ */
+@media (max-width: 767px) {
+  :where(.hb) .kab--app #my-site-wizard { inset: 0 0 auto 0; margin: 0 0 auto; height: var(--hb-kab-h, 100%); max-height: var(--hb-kab-h, 100%); }
+}
+
+/*
+ * Быстрая сборка сайта (SiteQuick.tsx, запрос 5 выпуска приложения агента; макет site.js и s-projects.css, .sq-): предпросмотр
+ * в листе «Ваш сайт» и в карточке помощника, карточка «Сайт работает», пустое состояние экрана без сайта (AppSiteEmpty).
+ * Строки - кит (.drows .app-rows, HbDataRow), галочка - .check, кнопки - .btn; здесь только раскладка и цвета токенами.
+ */
+/* монограмма и название на цвете сайта по умолчанию, как шапка будущего сайта */
+:where(.hb) .kab--app .app-sq__top { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 12px; border-radius: var(--hb-r-l); background: var(--hb-accent); color: var(--hb-on-accent); }
+:where(.hb) .kab--app .app-sq__top > b { min-width: 0; overflow-wrap: anywhere; }
+/* монограмма (HbAvatar) кругом 36 цвета текста полосы с буквами цвета полосы, как в макете (.sq-top__m): подложка кита у
+   аватара (--hb-tint и --hb-accent-text) на полосе акцента давала зелёные буквы на зелёном. Четыре класса: правило аватара
+   кабинета агента в «Сумерках» (hb-kab-ag-v2.css, html.dusk .kab--agent .avatar) весит три класса и элемент */
+:where(.hb) .kab--app .app-sq .app-sq__top > .avatar { --hb-av: 36px; background: var(--hb-on-accent); color: var(--hb-accent); }
+/* адрес целиком переносится, а не растягивает лист на 360 */
+:where(.hb) .kab--app .app-sq__addr { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--hb-ink-2); overflow-wrap: anywhere; }
+:where(.hb) .kab--app .app-sq__addr b { color: var(--hb-ink); }
+:where(.hb) .kab--app .app-sq__addr > .ic { flex: none; color: var(--hb-accent-text); }
+:where(.hb) .kab--app .app-sq__done > .ic { flex: none; color: var(--hb-accent-text); }
+/* значение строки и пояснения под ним столбиком */
+:where(.hb) .kab--app .app-sq__rows .drow__s { display: grid; gap: 4px; overflow-wrap: anywhere; }
+:where(.hb) .kab--app .app-sq__v { display: inline-flex; align-items: center; gap: 8px; }
+:where(.hb) .kab--app .app-sq__v > .sy-dot { width: 14px; height: 14px; }
+/* в листе согласие и кнопки стоят внизу видимой части листа, пока строки прокручиваются. Липкий блок держится внутри полей тела
+   листа, а нижнее поле тела у шторки кита max(16px, безопасная зона) (hb-kab.css, .drawer--bottom > :last-child): с bottom: 0
+   под кнопками оставалась полоса этого поля, где просвечивали строки. Блок заходит в поле (отрицательный отступ и сдвиг на
+   ширину поля) и закрывает его своим фоном и полем той же ширины: кнопки стоят там же, фон низа доходит до края листа, как
+   поиск в шторке выбора (hb-sheet-pick.css, .spick__q) */
+:where(.hb) .kab--app .app-sq--sheet .app-sq__acts { position: sticky; bottom: calc(-1 * max(16px, var(--hb-safe-bottom, env(safe-area-inset-bottom)))); z-index: 1; margin-bottom: calc(-1 * max(16px, var(--hb-safe-bottom, env(safe-area-inset-bottom)))); padding-top: 12px; padding-bottom: max(16px, var(--hb-safe-bottom, env(safe-area-inset-bottom))); border-top: 1px solid var(--hb-line); background: var(--hb-paper); }
+:where(.hb) .kab--app .app-sq__acts .check { min-height: 44px; }
+:where(.hb) .kab--app .app-sq__done { display: flex; align-items: center; gap: 8px; margin: 0; }
+
+/* «Мой сайт» без сайта на телефоне (AppSiteEmpty в AppSite.tsx): знак в плитке, заголовок, текст */
+:where(.hb) .kab--app .app-site__new-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--hb-r-l); background: var(--hb-tint); color: var(--hb-accent-text); }
+:where(.hb) .kab--app .app-site__new .drow__s { overflow-wrap: anywhere; }
+
+/* Шаг «Бренд и цвет» мастера сайта (аудит 29.11.2026, большая пустота): зона загрузки логотипа строкой «значок, подпись и подсказка» вместо
+   высокой центрированной колонки; сайт и настольный мастер не меняются. */
+:where(.hb) .kab--app .sy-grp .drop { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; column-gap: 12px; row-gap: 4px; padding: 12px 16px; text-align: left; }
+:where(.hb) .kab--app .sy-grp .drop > .ic { grid-row: 1 / span 2; }

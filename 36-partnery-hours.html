@@ -1,0 +1,105 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Локальные партнёры · Рабочее время - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="partnery" data-tab="hours" data-page-roles="admin rpo">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Рабочее время: пн-пт, 10:00-19:00 по Москве. <hb-info-tip text="Праздники из списка ниже нерабочие весь день. В нерабочее время ИИ-помощники не отвечают клиентам, а переносят ответ. Добавленный день действует в течение минуты, без выката."></hb-info-tip></p>
+
+<hb-kpi-grid cols="3">
+  <hb-kpi label="Сейчас" value="Рабочее время" note="Помощники отвечают как обычно." data-roles="admin rpo"></hb-kpi>
+  <hb-kpi label="Праздников" value="5" note="нерабочих дней в списке" data-cnt="holiday.listed=1"></hb-kpi>
+  <hb-kpi label="Ближайший" value="31.12" note="четверг, 2026" data-show-if="holiday:2026-12-31.listed=1"></hb-kpi>
+  <hb-kpi label="Ближайший" value="01.01" note="пятница, 2027" data-live-only data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=1"></hb-kpi>
+  <hb-kpi label="Ближайший" value="07.01" note="четверг, 2027" data-live-only data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=0; holiday:2027-01-07.listed=1"></hb-kpi>
+  <hb-kpi label="Ближайший" value="23.02" note="вторник, 2027" data-live-only data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=0; holiday:2027-01-07.listed=0; holiday:2027-02-23.listed=1"></hb-kpi>
+  <hb-kpi label="Ближайший" value="08.03" note="понедельник, 2027" data-live-only data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=0; holiday:2027-01-07.listed=0; holiday:2027-02-23.listed=0; holiday:2027-03-08.listed=1"></hb-kpi>
+</hb-kpi-grid>
+
+<div class="ov-grid">
+<hb-panel title="Праздники" tip="Дни из списка считаются нерабочими весь день" data-roles="admin rpo">
+  <hb-col-table id="wt-list" label="Праздники" sortable>
+    <hb-col key="day" label="День" primary width="minmax(240px, 2fr)"></hb-col>
+    <hb-col key="date" label="Дата" width="140px"></hb-col>
+    <hb-row key="2026-12-31" data-ent="holiday:2026-12-31" data-show-if="$.listed=1">
+      <hb-cell><span class="hbct__l1">четверг, 31 декабря 2026 г.</span></hb-cell>
+      <hb-cell sort="2026-12-31"><span class="hbct__l1">2026-12-31</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия дня 2026-12-31"><hb-item icon="trash-2" tone="danger" open="wt-del" data-roles="admin rpo">Убрать из списка</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="2027-01-01" data-ent="holiday:2027-01-01" data-show-if="$.listed=1">
+      <hb-cell><span class="hbct__l1">пятница, 1 января 2027 г.</span></hb-cell>
+      <hb-cell sort="2027-01-01"><span class="hbct__l1">2027-01-01</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия дня 2027-01-01"><hb-item icon="trash-2" tone="danger" open="wt-del" data-roles="admin rpo">Убрать из списка</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="2027-01-07" data-ent="holiday:2027-01-07" data-show-if="$.listed=1">
+      <hb-cell><span class="hbct__l1">четверг, 7 января 2027 г.</span></hb-cell>
+      <hb-cell sort="2027-01-07"><span class="hbct__l1">2027-01-07</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия дня 2027-01-07"><hb-item icon="trash-2" tone="danger" open="wt-del" data-roles="admin rpo">Убрать из списка</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="2027-02-23" data-ent="holiday:2027-02-23" data-show-if="$.listed=1">
+      <hb-cell><span class="hbct__l1">вторник, 23 февраля 2027 г.</span></hb-cell>
+      <hb-cell sort="2027-02-23"><span class="hbct__l1">2027-02-23</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия дня 2027-02-23"><hb-item icon="trash-2" tone="danger" open="wt-del" data-roles="admin rpo">Убрать из списка</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="2027-03-08" data-ent="holiday:2027-03-08" data-show-if="$.listed=1">
+      <hb-cell><span class="hbct__l1">понедельник, 8 марта 2027 г.</span></hb-cell>
+      <hb-cell sort="2027-03-08"><span class="hbct__l1">2027-03-08</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия дня 2027-03-08"><hb-item icon="trash-2" tone="danger" open="wt-del" data-roles="admin rpo">Убрать из списка</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="new1" data-ent="holiday:new1" data-live-only data-show-if="$.listed=1">
+      <hb-cell><span class="hbct__l1">Добавлен сегодня</span></hb-cell>
+      <hb-cell sort="2099-01-01"><span class="hbct__l1" data-f="$.date" data-f-as="text">-</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия добавленного дня"><hb-item icon="trash-2" tone="danger" open="wt-del" data-roles="admin rpo">Убрать из списка</hb-item></hb-menu>
+    </hb-row>
+  </hb-col-table>
+</hb-panel>
+<hb-panel title="Добавить праздник" tip="Сохраняется весь список целиком, в журнал пишется событие working_time.holidays_set" data-roles="admin rpo">
+  <hb-date-pick id="wt-date" label="Дата праздника" hint="День станет нерабочим"></hb-date-pick>
+  <div class="row--gap">
+    <button type="button" class="btn btn--acc" data-open="wt-add-ok" data-roles="admin rpo" data-act="need:#wt-date"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+  </div>
+</hb-panel>
+</div>
+
+<hb-confirm id="wt-add-ok" title="Добавить праздник?" confirm="Добавить" data-roles="admin rpo" data-act="holiday:new1.listed=1; holiday:new1.date=#wt-date; log:page:partnery-hours|holiday|plus|in|Праздник добавлен|{#wt-date}: день стал нерабочим целиком; toast:Праздник {#wt-date} добавлен, день нерабочий целиком"><p>День станет нерабочим целиком. <hb-info-tip text="Список сохранится целиком, в журнал запишется событие working_time.holidays_set."></hb-info-tip></p></hb-confirm>
+<hb-confirm id="wt-del" title="Убрать день?" tone="danger" confirm="Убрать" data-roles="admin rpo" data-act="$.listed=0; log:page:partnery-hours|holiday|trash-2|bad|Праздник убран|День снова рабочий; toast:День убран из списка, он снова рабочий"><p>День снова станет рабочим. <hb-info-tip text="По будням с 10:00 до 19:00 по Москве ИИ-помощники будут отвечать клиентам. Вернуть можно, добавив дату заново."></hb-info-tip></p></hb-confirm>
+
+<hb-panel title="Журнал изменений списка" data-live-only data-roles="admin rpo"><hb-day-timeline label="Журнал списка праздников" data-events="page:partnery-hours"></hb-day-timeline></hb-panel>
+
+<div data-mock-only>
+<h2 class="h3">Состояния макета</h2>
+<div class="stack">
+  <p class="note">Сейчас нерабочее время.</p>
+  <hb-kpi-grid cols="3"><hb-kpi label="Сейчас" value="Нерабочее время" note="Помощники переносят ответ." tone="warn"></hb-kpi></hb-kpi-grid>
+  <p class="note">Дубль: день уже в списке, «Добавить» недоступна.</p>
+  <hb-date-pick label="Дата праздника" value="2027-01-01" error="Этот день уже в списке."></hb-date-pick>
+  <button type="button" class="btn" disabled><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+  <p class="note">Список праздников пуст.</p>
+  <hb-empty icon="timer" title="Праздников нет">Все будние дни рабочие.</hb-empty>
+  <p class="note">Загрузка.</p>
+  <hb-loading shape="detail" label="Загрузка"></hb-loading>
+  <p class="note">Ошибка загрузки.</p>
+  <hb-notice tone="err" icon="circle-alert" title="Список не загружен"><button slot="action" type="button" class="btn btn--s">Повторить</button>Сервер не ответил.</hb-notice>
+  <p class="note">Ошибка сохранения.</p>
+  <hb-notice tone="err" icon="circle-alert" title="Список не сохранён">Сервер отклонил запрос, повторите позже.</hb-notice>
+  <p class="note">После сохранения.</p>
+  <hb-notice tone="ok" icon="check" title="Праздник добавлен">Действует в течение минуты.</hb-notice>
+</div>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+  <li>Строка прав «Смотреть плитку «Сейчас» и таблицу праздников» (Админ, РПО): плитка «Сейчас» (вариант «нерабочее время» в состояниях), панель «Праздники» с таблицей День и Дата; страница открыта только admin и rpo (data-page-roles).</li>
+  <li>Строка прав «Добавить праздник и убрать праздник» (Админ, РПО): панель «Добавить праздник» (дата, предупреждение о дубле в состояниях, кнопка «Добавить» с подтверждением wt-add-ok) и действие «Убрать из списка» в меню строки с подтверждением wt-del; в подсказках и окнах сказано, что список сохраняется целиком и пишется журнал working_time.holidays_set.</li>
+  <li>Вид (проход 13.12.2026): плитка «Сейчас» (в состояниях её вариант «нерабочее время» тоже плитка) стоит в ряду из трёх плиток вместе со счётом праздников и ближайшим днём; список праздников слева, форма «Добавить праздник» справа (ov-grid), у таблицы включена сортировка.</li>
+  <li>Справочник: текст про окно пн-пт 10:00-19:00 по Москве, праздники нерабочие весь день, действует в течение минуты; пустое состояние, загрузка, ошибка загрузки и ошибка сохранения, сообщение об успехе - в «Состояниях макета».</li>
+  <li>Расхождение из плана: ссылка «Настройки» с прежней страницы убрана (РПО она вела на закрытый раздел); возврата в «Настройки» на макете нет.</li>
+  <li>Пунктов BIT-145 для этой вкладки нет.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 2/2, пунктов BIT-145 0/0, самописного: 0, исправлено: плитка «Сейчас» была плашкой hb-notice, заменена на hb-stat (план: плитка «Сейчас»); нужны компоненты: нет ; не исправить: нет -->
+</body></html>

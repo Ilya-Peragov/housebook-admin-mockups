@@ -1,0 +1,29 @@
+/* Строка поиска и фильтров списков (HbListFilterBar) у агента и партнёра: поиск на всю ширину, ниже ряд фильтров слева, всё высотой 40. */
+.hb .hblbar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; max-width: 100%; min-width: 0; margin-bottom: 12px; }
+.hb .hblbar__q { flex: 1 1 auto; width: 100%; max-width: none; min-width: 0; }
+.hb .hblbar__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; min-width: 0; }
+.hb .hblbar__row > * { min-width: 0; max-width: 100%; }
+.hb .hblbar__row .cs { width: auto; flex: 0 0 auto; }
+.hb .hblbar__row .cs__btn { width: auto; max-width: min(100%, 240px); } /* выбранное значение одиночного списка режется многоточием, кнопка не растёт */
+/* Многозначный фильтр как кнопка каталога (`.fbtn`): подпись фильтра и число выбранного, выбор - в токенах --hb-sel-*; перечень выбранного виден в списке. */
+.hb .cs--flt .cs__val { flex: 0 1 auto; min-width: 0; }
+.hb .cs--flt.has-val .cs__btn { border-color: var(--hb-sel-bd); background-color: var(--hb-sel-bg); color: var(--hb-sel-fg); }
+.hb .cs--flt.has-val .cs__val { color: inherit; }
+.hb .cs__n { display: inline-grid; flex: none; place-items: center; min-width: 20px; height: 20px; margin-left: 8px; padding: 0 4px; border-radius: var(--hb-r-pill); background: var(--hb-accent); color: var(--hb-on-accent); font-size: var(--hb-fs-min); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hb .hblbar__extra { display: flex; flex-wrap: wrap; gap: 8px; }
+.hb .hblbar .search .input,
+.hb .hblbar .cs__btn,
+.hb .hblbar__reset { min-height: 40px; }
+@media (max-width: 767px) {
+  .hb .hblbar__row .cs { flex: 1 1 calc(50% - 4px); }
+  .hb .hblbar__row .cs__btn { width: 100%; max-width: 100%; }
+}
+.hb .hblbar__row .check { min-height: 40px; align-items: center; }
+/* Шторка фильтров на телефоне (Д4): списки по одному в строку на всю ширину. */
+.hb .hblbar--sheet { margin-bottom: 0; }
+.hb .hblbar--sheet .hblbar__row { flex-direction: column; align-items: stretch; }
+.hb .hblbar--sheet .hblbar__row .cs { flex: 1 1 auto; width: 100%; }
+/* Поля шторки с подписью над полем (запрос М10а, как лист «Все фильтры» у «Объектов»): между полями 16 (D1); пустое поле одним
+   видом у обоих списков - пункт «все» серым, как подсказка (у многократного так в ките, одиночный показывал его тёмным). */
+.hb .hblbar--sheet .hblbar__row { gap: 16px; }
+.hb .hblbar--sheet .hblbar__f--empty .cs__val { color: var(--hb-ink-3); }

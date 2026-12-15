@@ -1,0 +1,6 @@
+/* П170: «Отправить ссылку» (HbShareChannels): один ряд кнопок со значком и подписью, сетка на странице и в окнах одна. */
+:where(.hb) .sharech { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+:where(.hb) .sharech > .btn { min-width: 0; min-height: var(--hb-h-touch); justify-content: center; white-space: nowrap; }
+/* В окне два столбца равной ширины, нечётная последняя на всю строку (решение владельца 29.11.2026, вариант А) */
+:where(.hb) .modal .sharech { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:where(.hb) .modal .sharech > .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }

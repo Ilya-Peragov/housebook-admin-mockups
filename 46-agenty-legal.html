@@ -1,0 +1,140 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Агенты · Правовые документы - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="agenty" data-tab="legal" data-page-roles="admin rpo rm mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Новые версии документов и журнал рассылок. <hb-info-tip text="Публикация новой версии оферты или политики с рассылкой всем активным партнёрам бренда и журнал рассылок."></hb-info-tip></p>
+
+<hb-notice tone="warn" icon="lock" title="Рассылка вам недоступна" data-roles="mpo">Форма публикации и журнал закрыты для вашей роли.</hb-notice>
+
+<hb-kpi-grid cols="4" data-roles="admin rpo rm mi">
+  <hb-kpi label="Рассылок" value="4" note="в журнале" tip="Строка с нулём писем остаётся в журнале." data-cnt="legal.exists=1"></hb-kpi>
+  <hb-kpi label="Ушло" value="1 183" note="из 1 194 писем" ring="99" tip="412 + 405 + 366 + 0 из 418 + 405 + 371 + 0 по строкам журнала." data-mock-only></hb-kpi>
+  <hb-kpi label="Ушло" value="1 183" note="писем по строкам журнала" tip="412 + 405 + 366 + 0 по строкам журнала; новая публикация добавляет свою строку." data-live-only data-cnt-sum="legal.sent"></hb-kpi>
+  <hb-kpi label="Отказов" value="11" tone="warn" note="6 и 5 в двух рассылках" data-cnt-sum="legal.fail"></hb-kpi>
+  <hb-kpi label="Без писем" value="1" tone="warn" note="реферальная программа" tip="Рассылка условий реферальной программы 1.1 от 21.07.2026: писем нет." data-cnt="legal.sent=0"></hb-kpi>
+</hb-kpi-grid>
+
+<div class="ov-grid">
+  <hb-panel title="Новая версия" tip="Публикация новой версии документа с рассылкой всем активным партнёрам бренда. Отменить рассылку нельзя." data-roles="admin rpo rm mi">
+    <button slot="actions" type="button" class="btn btn--acc" data-open="legal-publish-confirm" data-act="need:#lg-doc,#lg-ver,#lg-type; legal:j5.doc=#lg-doc; legal:j5.ver=#lg-ver; legal:j5.type=#lg-type; legal:j5.brand=#lg-brand" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button>
+    <div class="stack">
+      <hb-notice tone="warn" icon="triangle-alert" title="Сначала проверьте архив версий">Рассылку после публикации не отменить.<hb-info-tip text="Письмо партнёрам ведёт на страницу архива версий документа. Проверьте её до отправки."></hb-info-tip></hb-notice>
+      <div class="hb-grid hb-grid--2">
+        <hb-select id="lg-brand" label="Бренд" required data-roles="admin rpo rm mi">
+          <hb-option value="housebook" selected>Housebook</hb-option>
+          <hb-option value="partner-brand">Бренд-партнёр</hb-option>
+        </hb-select>
+        <hb-select id="lg-doc" label="Документ" required placeholder="Выберите документ" data-roles="admin rpo rm mi">
+          <hb-option value="offer">Оферта для партнёров</hb-option>
+          <hb-option value="privacy">Политика конфиденциальности</hb-option>
+          <hb-option value="commission">Положение о комиссии</hb-option>
+          <hb-option value="referral">Реферальная программа</hb-option>
+        </hb-select>
+        <hb-text-field id="lg-ver" label="Версия" placeholder="Например 2.6" required data-roles="admin rpo rm mi"></hb-text-field>
+        <hb-radio-group id="lg-type" label="Тип изменения" tips data-roles="admin rpo rm mi">
+          <hb-option value="worsening" note="Через 30 суток">Ухудшающее</hb-option>
+          <hb-option value="other" note="Через 15 суток">Прочее</hb-option>
+        </hb-radio-group>
+      </div>
+      <div class="hb-grid hb-grid--2">
+        <hb-textarea label="Изменения, RU" rows="4" required hint="В письмо и ленту кабинета" placeholder="Что изменилось для партнёра" data-roles="admin rpo rm mi"></hb-textarea>
+        <hb-textarea label="Изменения, EN" rows="4" required hint="Для англоязычных партнёров" placeholder="Short summary of the change" data-roles="admin rpo rm mi"></hb-textarea>
+      </div>
+    </div>
+  </hb-panel>
+
+  <hb-panel title="Сроки" tip="Срок вступления считает платформа от даты публикации по типу изменения." data-roles="admin rpo rm mi">
+    <div class="stack">
+      <hb-kv>
+        <hb-fact label="Ухудшающее">вступает через 30 суток</hb-fact>
+        <hb-fact label="Прочее">вступает через 15 суток</hb-fact>
+        <hb-fact label="Последняя"><span data-f="legal:j5.lastLabel" data-f-as="text">Оферта для партнёров 2.6, 10.12.2026</span></hb-fact>
+        <hb-fact label="Вступает"><span data-hide-if="legal:j5.exists=1">09.01.2027</span><span data-live-only data-show-if="legal:j5.exists=1; legal:j5.type=worsening">13.01.2027</span><span data-live-only data-show-if="legal:j5.exists=1; legal:j5.type=other">29.12.2026</span></hb-fact>
+      </hb-kv>
+      <hb-fresh label="Журнал на" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+    </div>
+  </hb-panel>
+</div>
+
+<hb-panel title="Журнал рассылок" tip="Строка с нулём писем остаётся в журнале." data-roles="admin rpo rm mi">
+  <hb-col-table id="legal-journal" label="Журнал рассылок" sortable min-width="760px">
+  <hb-col key="doc" label="Документ" primary width="minmax(220px, 1.4fr)"></hb-col>
+  <hb-col key="ver" label="Версия" width="100px"></hb-col>
+  <hb-col key="type" label="Тип" width="170px"></hb-col>
+  <hb-col key="pub" label="Опубликовано" width="150px"></hb-col>
+  <hb-col key="sent" label="Ушло" width="minmax(170px, 1fr)"></hb-col>
+  <hb-row key="j5" data-ent="legal:j5" data-live-only data-show-if="$.exists=1">
+    <hb-cell sort="Новая версия"><span class="hbct__l1" data-f="$.doc">-</span><span class="hbct__l2" data-f="$.brand">Housebook</span></hb-cell>
+    <hb-cell sort="9"><span class="hbct__l1" data-f="$.ver" data-f-as="text">-</span></hb-cell>
+    <hb-cell><hb-badge tone="warn" data-f="$.type">Тип</hb-badge></hb-cell>
+    <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12.2026</span><span class="hbct__l2">вступает по сроку типа</span></hb-cell>
+    <hb-cell sort="420"><span class="hbct__l1">420 из 424</span><span class="hbct__l2">отказов: 0</span></hb-cell>
+  </hb-row>
+  <hb-row key="j1" data-ent="legal:j1">
+    <hb-cell sort="Оферта для партнёров"><span class="hbct__l1">Оферта для партнёров</span><span class="hbct__l2">Housebook</span></hb-cell>
+    <hb-cell sort="2.6"><span class="hbct__l1">2.6</span></hb-cell>
+    <hb-cell><hb-badge tone="warn">Ухудшающее</hb-badge></hb-cell>
+    <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span><span class="hbct__l2">вступает 09.01.2027</span></hb-cell>
+    <hb-cell sort="412"><span class="hbct__l1">412 из 418</span><span class="hbct__l2">отказов: 6</span></hb-cell>
+  </hb-row>
+  <hb-row key="j2" data-ent="legal:j2">
+    <hb-cell sort="Политика конфиденциальности"><span class="hbct__l1">Политика конфиденциальности</span><span class="hbct__l2">Housebook</span></hb-cell>
+    <hb-cell sort="3.1"><span class="hbct__l1">3.1</span></hb-cell>
+    <hb-cell><hb-badge tone="muted">Прочее</hb-badge></hb-cell>
+    <hb-cell sort="2026-11-18"><span class="hbct__l1">18.11.2026</span><span class="hbct__l2">вступает 03.12.2026</span></hb-cell>
+    <hb-cell sort="405"><span class="hbct__l1">405 из 405</span><span class="hbct__l2">отказов: 0</span></hb-cell>
+  </hb-row>
+  <hb-row key="j3" data-ent="legal:j3">
+    <hb-cell sort="Положение о комиссии"><span class="hbct__l1">Положение о комиссии</span><span class="hbct__l2">Housebook</span></hb-cell>
+    <hb-cell sort="1.4"><span class="hbct__l1">1.4</span></hb-cell>
+    <hb-cell><hb-badge tone="warn">Ухудшающее</hb-badge></hb-cell>
+    <hb-cell sort="2026-09-02"><span class="hbct__l1">02.09.2026</span><span class="hbct__l2">вступает 02.10.2026</span></hb-cell>
+    <hb-cell sort="371"><span class="hbct__l1">366 из 371</span><span class="hbct__l2">отказов: 5</span></hb-cell>
+  </hb-row>
+  <hb-row key="j4" data-ent="legal:j4">
+    <hb-cell sort="Условия реферальной программы"><span class="hbct__l1">Реферальная программа</span><span class="hbct__l2">Housebook</span></hb-cell>
+    <hb-cell sort="1.1"><span class="hbct__l1">1.1</span></hb-cell>
+    <hb-cell><hb-badge tone="muted">Прочее</hb-badge></hb-cell>
+    <hb-cell sort="2026-07-21"><span class="hbct__l1">21.07.2026</span><span class="hbct__l2">вступает 05.08.2026</span></hb-cell>
+    <hb-cell sort="0"><span class="hbct__l1">0 из 0</span><span class="hbct__l2">писем нет</span></hb-cell>
+  </hb-row>
+</hb-col-table>
+</hb-panel>
+<hb-panel title="Журнал публикаций" data-live-only><hb-day-timeline label="Журнал публикаций" data-events="legal:j5"></hb-day-timeline></hb-panel>
+
+<hb-confirm id="legal-publish-confirm" data-act="legal:j5.exists=1; legal:j5.doc=#lg-doc; legal:j5.ver=#lg-ver; legal:j5.type=#lg-type; legal:j5.brand=#lg-brand; legal:j5.sent=420; legal:j5.fail=0; legal:j5.lastLabel={legal:j5.doc} {#lg-ver}, сегодня; log:legal:j5|legal|send|in|Версия опубликована и разослана|{legal:j5.doc} {#lg-ver}, ушло 420 из 424; toast:Версия {#lg-ver} опубликована, рассылка ушла партнёрам" title="Опубликовать версию и разослать партнёрам?" tone="danger" confirm="Опубликовать">Версия <span data-f="legal:j5.ver" data-f-as="text">2.6</span> уйдёт всем активным партнёрам Housebook, <span data-hide-if="legal:j5.type=other">вступит через 30 суток</span><span data-live-only data-show-if="legal:j5.type=other">вступит через 15 суток</span>. Отменить нельзя.</hb-confirm>
+
+<div data-mock-only>
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-loading shape="table" rows="4"></hb-loading>
+  <hb-empty kind="genuine" icon="mail" title="Рассылок пока не было">Появятся после первой публикации.</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Журнал рассылок не загружен">Это сбой, а не пустой журнал.<button slot="action" type="button" class="btn">Обновить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа">Вкладка закрыта для вашей роли.</hb-empty>
+  <hb-notice tone="err" icon="circle-alert" title="Не выбран тип изменения">Без него не посчитать срок вступления.</hb-notice>
+  <hb-notice tone="ok" icon="check" title="Версия опубликована">Ушло 412 из 418, отказов: 6.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Ни одного письма не ушло">Версия в ленте и журнале, проверьте почтовый канал.</hb-notice>
+</div>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть «Журнал рассылок» (admin, rpo, rm, mi; в data-page-roles): заголовок и таблица «Журнал рассылок» с колонками Документ, Версия, Тип, Опубликовано (под датой срок вступления), Ушло (отправлено из всего, число отказов), data-roles admin rpo rm mi. МПО: сервер закрыт, вместо формы и журнала плашка «Рассылка вам недоступна» (data-roles mpo, как на текущем экране). МАР: было открыто, теперь закрыто (нет в data-page-roles).</li>
+<li>«Опубликовать» (рассылка всем партнёрам, отменить нельзя): кнопка под формой, data-roles admin rpo rm mi, открывает подтверждение «Опубликовать версию и разослать партнёрам?», где сказано, что отмены нет. У МАР закрыто (решение владельца), у МПО закрыто.</li>
+<li>Вид (проход 13.12.2026): сверху четыре плитки по журналу (рассылок, ушло с кольцом, отказов, без писем), считаются по его строкам; форма «Новая версия» слева в две колонки с «Опубликовать» (главная) в шапке панели, справа справка «Сроки»; журнал в панели ниже, сортируется.</li>
+<li>Сохраняется то, что есть сейчас: форма «Новая версия» с полями Бренд, Документ, Версия, тип изменения без умолчания (ухудшающее и прочее со сроками 30 и 15 суток, считает платформа), «Изменения, RU» и «Изменения, EN»; предупреждение, что письмо ведёт на страницу архива версий; журнал, строка с нулём писем остаётся в журнале.</li>
+<li>Состояния: загрузка, пусто «Рассылок пока не было», ошибка чтения, нет доступа, ошибка формы, успешная публикация, ноль ушедших писем: блок «Состояния макета».</li>
+<li>Вкладка в разделе «Агенты» (в меню отдельного пункта не было, раньше кнопка «Документы» в шапке списка агентов).</li>
+<li>Пунктов BIT-145 нет.</li>
+<li>НУЖЕН КОМПОНЕНТ: нет, всё собрано из тегов библиотеки (hb-radio-group для типа изменения, hb-textarea для двух текстов).</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 2/2, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего; нужны компоненты: нет; не исправить: плашка МПО (data-roles="mpo") не видна при штатных ролях, так как mpo нет в data-page-roles по таблице прав (там "·"), видна только при переключении роли в макете -->
+</body></html>

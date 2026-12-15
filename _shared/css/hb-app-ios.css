@@ -1,0 +1,115 @@
+/*
+ * Вид приложения агента на iPhone и iPad: слой «родной iPhone» (запрос М14; решение владельца 02.12.2026, кнопка
+ * «Б плюс облегчение кодом»). Перенос двух слоёв дизайнера (dizayn-ios/variant-a/skin.css «лёгкий», затем
+ * variant-b/skin.css «родной iPhone» сверх него) по правилам проекта: свойства, которые вариант Б перекрывает,
+ * не повторяются; цвета и радиусы только токенами кита; своё (стекло, размытие, гарнитуры iPhone, зазор под панелью)
+ * переменными в начале файла.
+ *
+ * ГДЕ ДЕЙСТВУЕТ. Только в приложении из магазина на iPhone и iPad: среда `native`, платформа `ios`. Признак
+ * `data-hb-platform="ios"` ставит на `<html>` слой среды (`markNativePlatform` в src/lib/app-shell/native.ts, его зовёт
+ * `NativeShellBoot`) один раз за загрузку страницы. Каждый селектор файла начинается с этого признака: в браузере, в окне
+ * Telegram и в приложении на Android ни одно правило не совпадает (тест hb-app-ios-css.test.ts).
+ *
+ * ОТСТУПЛЕНИЯ ОТ ПРАВИЛ КОМАНДЫ (свод HBR-461), принятые владельцем 02.12.2026, других нет:
+ * - системный шрифт iPhone вместо пары брендбука; суммы и показатели остаются IBM Plex Sans с tabular-nums;
+ * - заголовок экрана 34/41, на втором уровне 28/34 (чек-лист A1: 20/26, каркас: 26/32);
+ * - «Передать» кругом 40 внутри плавающей панели (в каркасе круг 60 над рядом);
+ * - строки вопроса-подтверждения («Закрыть без отправки?») высотой 44 (C1: 40).
+ * Высота кнопок и полей кита, шрифт полей 16, значки, тексты, разметка экранов не меняются.
+ *
+ * Не в этом файле (стилями не сделать, следующие запросы): движение и жесты, лист «Передать клиента» с зазором сверху (высоту
+ * окна ставит скрипт экрана в style), тема по настройке телефона, шеврон карточек заявок, тексты подписей.
+ */
+
+/* ---------- свои переменные: стекло (бумага 92%: ниже 92% подпись ряда над тёмной картинкой под стеклом падает ниже
+   4,5:1, замер дизайнера 02.12.2026), размытие, гарнитуры iPhone, зазор плавающей панели от низа экрана ---------- */
+[data-hb-platform="ios"] .hb:has(.kab--app) {
+  --ios-glass-page: color-mix(in srgb, var(--hb-page-cab, var(--hb-page)) 92%, transparent);
+  --ios-glass: color-mix(in srgb, var(--hb-paper) 92%, transparent);
+  --ios-blur: saturate(180%) blur(20px);
+  --ios-bar-gap: max(8px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px));
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+}
+
+/* ---------- шрифт: разрядка -0,02em, как у системного шрифта iOS в кеглях 15-17; без неё «Дата передачи» в фильтре
+   «Заявок» на 375 обрезалась многоточием (замер дизайнера: 112 при месте 110). Суммы и показатели - шрифтом бренда: к списку
+   дизайнера добавлены числа полос показателей (.sstrip b: «Ваш доход», «Мои клиенты» на «Главной») и цены проектов
+   (.aprice, .card__price, .p-price__v): на стенде 02.12.2026 они шли системным шрифтом ---------- */
+[data-hb-platform="ios"] .hb:has(.kab--app) :is(.kab--app, dialog.modal, dialog.drawer) { letter-spacing: -.02em; }
+[data-hb-platform="ios"] .hb .kab--app :is(.money, .w2t__v, .stat__v, .kpi__v, .app-money__v, [class*="__sum"], [class*="__num"], .sstrip b, .aprice, .card__price, .p-price__v) { font-family: var(--font-ui-latin), var(--font-ui-cyrillic), sans-serif; font-variant-numeric: tabular-nums; }
+/* выпадающие списки фильтров («Заявки», «Клиенты»): поле справа под стрелку 36 вместо 40 (стрелка 18 на 12 от края, до текста
+   остаётся 6). На 375 «Дата передачи» системным шрифтом с разрядкой занимает 109,6 при месте 109,5 и резалась многоточием
+   (замер на стенде 02.12.2026; шрифтом бренда без слоя 111,4, то есть сейчас режется во всех средах) */
+[data-hb-platform="ios"] .hb .kab--app .hblbar .cs__btn { padding-inline-end: 36px; }
+
+/* ---------- шапка: матовое стекло на подложке кабинета; крупный заголовок слева, как Large Title iOS ---------- */
+[data-hb-platform="ios"] .hb .kab--app > .kab__top--app { background: var(--ios-glass-page); -webkit-backdrop-filter: var(--ios-blur); backdrop-filter: var(--ios-blur); }
+[data-hb-platform="ios"] .hb .kab--app .kab__ttl > h1 { font: 700 34px/41px var(--font-display); letter-spacing: .01em; }
+[data-hb-platform="ios"] .hb .kab--app .kab__back { font-weight: 400; font-size: 17px; }
+[data-hb-platform="ios"] .hb .kab--app .kab__back + h1 { font-size: 28px; line-height: 34px; }
+
+/* ---------- область экрана: под шапкой 12, между блоками 16 (A3, A7 для телефона) ---------- */
+[data-hb-platform="ios"] .hb .kab.kab--agent.kab--app > .kab__main:not(:has(> .agm)) { gap: 16px; padding-top: 12px; }
+
+/* ---------- нижний ряд: плавающая стеклянная панель-пилюля. Панель липкая в потоке документа (hb-kab.css), поэтому
+   содержимое проходит под стеклом. Нижнее поле панели равно её зазору от низа экрана (--ios-bar-gap: 8 либо безопасная
+   зона): в конце прокрутки панель стоит на своём месте в потоке, и последний блок экрана целиком над ней, с прежним
+   нижним полем области экрана (hb-app.css). Без этого в окне с безопасной зоной 34 липкая панель поднималась над своим
+   местом на 26, съедала нижнее поле области экрана 24 и заходила на последний блок (замер на стенде 02.12.2026 при зоне 34:
+   низ блока 772, верх панели 770; недочёт листа дизайнера, запрос М14 п.3а). ---------- */
+[data-hb-platform="ios"] .hb .kab--app > .kab__bar--app { bottom: var(--ios-bar-gap); margin: 0 12px var(--ios-bar-gap); padding: 8px 8px 4px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-pill); background: var(--ios-glass); -webkit-backdrop-filter: var(--ios-blur); backdrop-filter: var(--ios-blur); box-shadow: 0 8px 28px -10px var(--hb-scrim); }
+[data-hb-platform="ios"] .hb .kab--app > .kab__bar--app > :is(a, button) { min-height: 54px; border-radius: var(--hb-r-pill); }
+/* приёмы Android убраны: капля под значком и метка у кромки; текущее место - подложкой во всё место, как вкладка iOS 26 */
+[data-hb-platform="ios"] .hb .kab--app > .kab__bar--app > :is(a, button):not(.kab__center),
+[data-hb-platform="ios"] .hb .kab--app > .kab__bar--app > :is(a, button):not(.kab__center) > .ic { background: none; }
+[data-hb-platform="ios"] .hb .kab--app > .kab__bar--app > :is(a, button)::before { content: none; }
+[data-hb-platform="ios"] .hb .kab--app > .kab__bar--app > a[aria-current="page"]:not(.kab__center) { background: var(--hb-sunken); }
+/* «Передать» внутри панели: круг 40 без кольца и подъёма; соседние значки получают снизу 8, поэтому центры значков и
+   круга на одной высоте, а все подписи на одной линии */
+[data-hb-platform="ios"] .hb .kab--app .kab__fab { width: 40px; height: 40px; margin-block: -8px 0; border: 0; box-shadow: none; }
+[data-hb-platform="ios"] .hb .kab--app > .kab__bar--app > :is(a, button):not(.kab__center) > .ic { margin-bottom: 8px; }
+
+/* ---------- карточки без тени (B1), в том числе карточка «Сейчас» в карточке заявки (.nstep, приёмка 02.12.2026); надписи над
+   заголовком («Сейчас») обычным регистром, как у #net-agent в hb-app.css ---------- */
+[data-hb-platform="ios"] .hb .kab--app :is(.app-act, .app-ask, .card, .panel, .nstep) { box-shadow: none; }
+[data-hb-platform="ios"] .hb .kab--app :is(.eyebrow, .nstep__l) { text-transform: none; letter-spacing: 0; }
+
+/* ---------- вкладки раздела (Заявки, Клиенты, Холодная база) сегментами iOS; только до трёх вкладок: четыре вкладки
+   «Профиля» сегментами на 402 ложатся в две строки, там остаётся подчёркивание кита ---------- */
+[data-hb-platform="ios"] .hb .kab--app .tabs__list:not(:has(> :nth-child(4))) { display: flex; gap: 4px; padding: 4px; border: 0; border-radius: var(--hb-r-m); background: var(--hb-sunken); box-shadow: none; }
+[data-hb-platform="ios"] .hb .kab--app .tabs__list:not(:has(> :nth-child(4))) > :is(a, button) { flex: 1 1 auto; justify-content: center; min-height: 40px; margin: 0; border: 0; border-radius: var(--hb-r-s); }
+[data-hb-platform="ios"] .hb .kab--app .tabs__list:not(:has(> :nth-child(4))) > :is([aria-selected="true"], [aria-current="page"]) { background: var(--hb-paper); box-shadow: var(--hb-e1); }
+/* «Сумерки»: выбранный сегмент paper (#262A2C) темнее дорожки sunken (#303436), 1,15:1, и тонул (приёмка 02.12.2026, А6). Те же
+   токены, что у сегментов кита в тёмной теме (hb.css, правило html.dusk для .seg): фон line (1,64:1 к дорожке), кромка control
+   (3,28:1 к дорожке), текст ink 7,65:1. Тёмную тему ставит класс dusk на <html> (в приложении по системе); светлая прежняя */
+[data-hb-platform="ios"] .hb:is(.dusk *) .kab--app .tabs__list:not(:has(> :nth-child(4))) > :is([aria-selected="true"], [aria-current="page"]) { background: var(--hb-line); box-shadow: inset 0 0 0 1px var(--hb-control); }
+
+/* ---------- окна листом снизу во всю ширину (E1) с ручкой 36x5 полной яркости (control на бумаге 3,8:1). Окна каталога,
+   мастера и подписи документов считают себя сами; вопрос-подтверждение устроен своим правилом ниже. Само окно положения
+   не получает (его ставит браузер, верхний слой); опора ручки - тело окна. В правилах с положением исключения записаны
+   цепочкой :not() без запятых: сторож окон (dialog-position.test.ts) делит селектор по запятым и иначе принял бы тело
+   и ручку за само окно ---------- */
+[data-hb-platform="ios"] .hb:has(.kab--app) dialog.modal:not(.hb-docgate, .sy-cat, .sy-wiz):not(:has(.modal__foot--confirm)) { width: 100%; max-width: 100%; margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--hb-r-xxl) var(--hb-r-xxl) 0 0; }
+[data-hb-platform="ios"] .hb:has(.kab--app) dialog.modal:not(.hb-docgate):not(.sy-cat):not(.sy-wiz):not(:has(.modal__foot--confirm)) > .modal__in { position: relative; padding-top: 24px; padding-bottom: max(16px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px)); }
+[data-hb-platform="ios"] .hb:has(.kab--app) dialog.modal:not(.hb-docgate):not(.sy-cat):not(.sy-wiz):not(:has(.modal__foot--confirm)) > .modal__in::before { content: ""; position: absolute; top: 8px; left: 50%; width: 36px; height: 5px; margin-left: -16px; border-radius: var(--hb-r-pill); background: var(--hb-control); }
+[data-hb-platform="ios"] .hb:has(.kab--app) .drawer--bottom > .drawer__head::before { height: 5px; }
+
+/* ---------- вопрос-подтверждение («Закрыть без отправки?») меню действий iOS: карточка снизу с полями 8 от краёв экрана,
+   стекло, кнопки строками 44 во всю ширину через черту, без заливки; главная жирнее, опасная красным. Раскладка кнопок
+   кита (столбик) прежняя ---------- */
+[data-hb-platform="ios"] .hb:has(.kab--app) dialog.modal:has(.modal__foot--confirm) { width: calc(100% - 16px); max-width: calc(100% - 16px); margin: auto 8px max(8px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px)); border: 0; border-radius: var(--hb-r-l); background: var(--ios-glass); -webkit-backdrop-filter: var(--ios-blur); backdrop-filter: var(--ios-blur); }
+[data-hb-platform="ios"] .hb:has(.kab--app) dialog.modal:has(.modal__foot--confirm) .modal__foot--confirm { margin: 4px calc(var(--hb-sp-4) * -1) calc(var(--hb-sp-4) * -1); gap: 0; }
+[data-hb-platform="ios"] .hb:has(.kab--app) .modal__foot--confirm > .btn { min-height: 44px; border: 0; border-top: 1px solid var(--hb-line); border-radius: 0; background: none; color: var(--hb-accent-text); box-shadow: none; font-weight: 400; }
+[data-hb-platform="ios"] .hb:has(.kab--app) .modal__foot--confirm > .btn--acc { font-weight: 600; }
+[data-hb-platform="ios"] .hb:has(.kab--app) .modal__foot--confirm > .btn--danger { color: var(--hb-err); }
+
+/* ---------- меню действий (HbMenu): стекло, скругление 14, строки через черту ---------- */
+[data-hb-platform="ios"] .hb:has(.kab--app) .hbmenu__l { padding: 0; border: 0; border-radius: var(--hb-r-l); background: var(--ios-glass); -webkit-backdrop-filter: var(--ios-blur); backdrop-filter: var(--ios-blur); box-shadow: var(--hb-e3); overflow: hidden; }
+[data-hb-platform="ios"] .hb:has(.kab--app) .hbmenu__l > li > :is(a, button) { border-radius: 0; }
+[data-hb-platform="ios"] .hb:has(.kab--app) .hbmenu__l > li + li { border-top: 1px solid var(--hb-line); }
+
+/* ---------- выключенный переключатель в подаче iOS: белая ручка с лёгкой тенью на светлой дорожке (дорожку кит уже рисует
+   так: рамка control, заливка sunken); размер кита 40x24 уже в пропорции iOS 51x31 ---------- */
+[data-hb-platform="ios"] .hb:has(.kab--app) .switch input:not(:checked)::before,
+[data-hb-platform="ios"] .hb:has(.kab--app) button.switch[aria-checked="false"]::after { background: var(--hb-paper); box-shadow: 0 1px 3px var(--hb-scrim); }

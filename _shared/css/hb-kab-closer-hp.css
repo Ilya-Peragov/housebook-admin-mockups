@@ -1,0 +1,74 @@
+/* «Помощь» и «Профиль» кабинета локального партнёра (макеты pomoshch, profil). Только токены --hb-*, всё под корнем .hb. */
+
+/* Главная кнопка шапки: 40 (C1), а не L-48 из общего правила «главная кнопка шапки раздела - L». */
+.hb .phead__acts > .btn--acc.chp-main:not(.btn--icon, .btn--s, .btn--xs) { min-height: var(--hb-h-m); }
+
+/* Две колонки (макет): от 900 слева основное, справа вторичное; на телефоне одна колонка в порядке разметки. */
+:where(.hb) .chp-cols { display: grid; gap: var(--hb-sp-4); align-items: start; }
+:where(.hb) .chp-cols > * { min-width: 0; }
+:where(.hb) .chp-col { display: grid; gap: var(--hb-sp-4); align-content: start; min-width: 0; }
+@media (min-width: 900px) {
+  :where(.hb) .chp-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where(.hb) .chp-cols--profile { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+/* HBR-471 B3: на 900-1279 px колонка 3fr даёт карточке «Связь» около 410 px, двухколоночная сетка полей (.fgrid) - по 195 px: почта обрезается, у телефона код (4ch+60 px) съедает ширину и номеру остаётся 70 px. Поля стоят в одну колонку; от 1280 px по 290+ px на поле, как было. */
+@media (min-width: 900px) and (max-width: 1279px) {
+  :where(.hb) .chp-cols--profile .fgrid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* «Частые вопросы»: группы вопросов отделены от чипов фильтра и друг от друга (группировка по близости: внутри группы 12, между группами 24). */
+:where(.hb) [data-guide="closer.help.panel.faq"] > section.stack { margin-top: var(--hb-sp-3); }
+
+/* Строка уведомлений: событие слева (подпись переносится, «i» рядом), выключатель справа. */
+:where(.hb) .chp-matrix { display: grid; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .chp-matrix > li { display: grid; grid-template-columns: minmax(0, 1fr) 88px 88px; align-items: center; gap: var(--hb-sp-3); min-height: var(--hb-h-m); border-top: 1px solid var(--hb-line); }
+/* Шапка матрицы «событие x канал»: подписи каналов над колонками, значок «В кабинете» и выключатель стоят по центру колонки. */
+:where(.hb) .chp-matrix > .chp-matrix__h { min-height: 0; padding-bottom: var(--hb-sp-1); color: var(--hb-ink-3); font-size: var(--hb-fs-cap); line-height: 18px; }
+:where(.hb) .chp-matrix > li > :nth-child(n+2) { justify-self: center; }
+:where(.hb) .chp-matrix__c { display: inline-flex; color: var(--hb-accent-text); }
+:where(.hb) .chp-matrix > li:first-child, :where(.hb) .chp-matrix > .chp-matrix__h + li { border-top: 0; }
+:where(.hb) .chp-matrix__t { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+
+/* «Сеть партнёров» кабинета локального партнёра: панель ссылки как в макете. Заголовок размера карточки кита, кнопки и поле ссылки высотой 40 (у агента 48, там свои правила .kab--agent). */
+.hb .netlink--closer .netlink__ttl { font: 600 var(--hb-fs-lead)/var(--hb-lh-row) var(--font-display); }
+.hb .netlink--closer .copy > .btn { min-height: var(--hb-h-m); }
+.hb .netlink--closer .copy--code .input { height: var(--hb-h-m); }
+
+/* «Команда»: строка открывает карточку целиком (фокус с клавиатуры виден), содержимое ячеек по центру с аватаром, имя и под ним вторая строка. */
+:where(.hb) .tbl--team tbody td { vertical-align: middle; }
+:where(.hb) .tbl--team tbody tr.team-row:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: -2px; }
+:where(.hb) .tbl--team tbody tr.team-row:focus-visible > * { background: var(--hb-sunken); }
+:where(.hb) .team-who { display: flex; align-items: center; gap: var(--hb-sp-3); min-width: 0; }
+:where(.hb) .team-who .avatar { flex: none; }
+:where(.hb) .team-who__t { display: grid; gap: 4px; min-width: 0; }
+:where(.hb) .team-who__t > b { color: var(--hb-ink); font-weight: 600; word-break: normal; overflow-wrap: anywhere; }
+:where(.hb) .team-who__t > .note { margin: 0; word-break: normal; overflow-wrap: anywhere; }
+:where(.hb) .team-who__sub { display: none; }
+/* HBR-471 B2: `overflow-wrap: anywhere` у ячеек таблицы (hb-kab.css) обнуляет минимальную ширину колонки, и на 640-1199 px авто-раскладка сжимала «Сотрудник» до полоски (имя и почта по буквам). Колонка не уже 200 px (см. Д1 ниже): аватар 40 + зазор 12 + имя и почта в 1-2 строки. На телефоне своё правило ниже (width 100%). */
+@media (min-width: 640px) { :where(.hb) .tbl--team :is(thead th, tbody td):first-child { min-width: 200px; } }
+/* HBR-471 Д1: на 1024 при 220 px и обычных полях ячеек 18 px четыре остальные колонки не помещались (кнопка «Напомнить» и меню за краем карточки на 19 px). На 640-1199 поля ячеек sp-2 = 8 px вместо 18 (экономия около 100 px на пять колонок) и колонка сотрудника 200 px: запас около 120 px, имя и почта по-прежнему в 1-2 строки. */
+@media (min-width: 640px) and (max-width: 1199px) { :where(.hb) .tbl--team :is(th, td) { padding-inline: var(--hb-sp-2); } }
+/* Не влезли колонки (640-767: доход и нагрузка включены) - листается рамка таблицы, не страница. */
+@media (min-width: 640px) and (max-width: 767px) { :where(.hb) .tbl--team { overflow-x: auto; } }
+/* Строка «Владелец» ничего не открывает: обычный курсор и без подсветки при наведении (специфичность выше `.tbl--open tbody tr`). */
+:where(.hb) .tbl--team tbody tr.team-row--owner { cursor: auto; }
+@media (hover: hover) { :where(.hb) .tbl--team tbody tr.team-row--owner:hover > * { background: none; } }
+@media (max-width: 639px) { /* телефон: компактный список без карточек, колонка роли скрыта, роль подписана под именем */
+  :where(.hb) .tbl--team :is(th, td) { padding-inline: var(--hb-sp-3); }
+  :where(.hb) .tbl--team :is(.team-role, .team-inc), :where(.hb) .tbl--team .team-who__mail { display: none; }
+  :where(.hb) .team-who__sub { display: block; }
+  /* Колонка сотрудника берёт всё свободное место (`width: 100%` при `max-width: 0`), числа и кнопка остаются по содержимому: слова не рвутся посреди (`overflow-wrap: anywhere` сжимало колонку до нуля), имя и роль в одну строку с многоточием. */
+  :where(.hb) .tbl--team tbody td:first-child { width: 100%; max-width: 0; }
+  :where(.hb) .team-who__t { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb) .team-who__t > .team-who__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
+  /* Имя переносится по словам, а не обрезается многоточием при пустом месте справа (Д7). */
+  :where(.hb) .team-who__t > b { overflow-wrap: break-word; }
+  /* Д3 (робот 8): у партнёра рядом с именем стоят «Заявки» и «Напомнить», колонка имени была ~90 px и слова рвались посреди («Сотрудн/ик»). Аватар меньше, зазор и поля уже, кнопка строки компактнее: колонка имени шире, перенос только по словам. */
+  :where(.hb) .tbl--team :is(th, td) { padding-inline: var(--hb-sp-2); }
+  :where(.hb) .team-who { gap: var(--hb-sp-2); }
+  :where(.hb) .team-who .avatar { --hb-av: 32px; }
+  :where(.hb) .tbl--team tbody td:last-child .btn { padding-inline: 12px; }
+}
+
+/* Кнопки карточки «Уведомления» (подключение Telegram): ровно 40 на любой ширине, одна строка; на 1024 стояло 42 (ночной робот 29.11.2026, Д18). */
+.hb #notifications .btn:not(.btn--icon) { min-height: var(--hb-h-m); max-height: var(--hb-h-m); white-space: nowrap; }

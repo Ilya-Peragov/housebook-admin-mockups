@@ -1,0 +1,609 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявки · Карточка «Подробнее» · Подбор страны - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="zayavki" data-tab="card-cs" data-card-default="app:HB-30141" data-page-roles="admin fin rpo mpo rm mar mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<!-- ============ Карточка Country Selection и Project как на проде: шторка 1080, две колонки (ApplicationCardDrawer) ============ -->
+<div class="stack" data-ent="app:HB-30141" data-card-tpl="cs" data-card-when="$.kind=country,project">
+    <hb-notice tone="warn" icon="lock" title="Заявка медиапартнёра" data-roles="rm mar">Только просмотр, контакты клиента скрыты.</hb-notice>
+    <hb-card-head data-card-head eyebrow="Заявка" title="Клиент" data-f-sub="Заявка · {$.tkind}" data-f-title="$.client.name">
+      <hb-badge slot="badges" status="new" data-f="$.status"></hb-badge>
+      <hb-menu slot="actions" icon-only label="Ещё" aria-label="Действия заявки">
+        <hb-item icon="ban" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.status!=spam" open="cs-spam">Отметить как спам</hb-item>
+        <hb-item icon="check" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.status=spam" data-act="$.status=new; $.step=new; log:$|status|check|in|Заявка восстановлена из спама|Статус: Новая; toast:Заявка восстановлена из спама">Восстановить из спама</hb-item>
+        <hb-item icon="ban" data-roles="admin rpo mpo mi" data-show-if="$.tkind=B2C" open="cs-disq">Дисквалифицировать</hb-item>
+        <hb-item icon="users" data-roles="admin" data-show-if="$.partner!=-" open="cs-unassign">Снять исполнителя</hb-item>
+        <hb-item icon="trash-2" tone="danger" data-roles="admin rpo mi" data-view="fin" open="cs-del">Удалить заявку</hb-item>
+      </hb-menu>
+      <hb-fact label="Страна" data-show-if="$.kind=country"><span data-f="$.head" data-f-as="text">-</span></hb-fact>
+      <hb-fact label="Проект" data-show-if="$.kind=project"><span data-f="$.head" data-f-as="text">-</span></hb-fact>
+    </hb-card-head>
+    <div class="admapp__card">
+      <div class="stack">
+      <hb-panel title="Основная информация">
+        <hb-kv>
+          <hb-fact label="ID заявки" data-f="$.po">-</hb-fact>
+          <hb-fact label="Номер" data-f="$.number">-</hb-fact>
+          <hb-fact label="ID в Bitrix" data-f="$.bitrix">-</hb-fact>
+          <hb-fact label="ID медиапартнёра" data-f="$.mpId">-</hb-fact>
+          <hb-fact label="Провайдер" data-f="$.provider">-</hb-fact>
+          <hb-fact label="Площадка" data-f="$.platform">-</hb-fact>
+          <hb-fact label="Тип источника" data-f="$.typeSource">-</hb-fact>
+          <hb-fact label="Категория" data-f="$.cat" data-f-as="label">-</hb-fact>
+          <hb-fact label="Источник" data-f="$.source">-</hb-fact>
+          <hb-fact label="Форма" data-f="$.form">-</hb-fact>
+          <hb-fact label="Метки" data-f="$.utm">-</hb-fact>
+          <hb-fact label="Кампания" data-show-if="$.campaign; $.campaign!=-" data-f="$.campaign">-</hb-fact>
+          <hb-fact label="Создана" data-f="$.created">-</hb-fact>
+          <hb-fact label="Ответственный" data-show-if="$.kind=request,lead"><span data-f="$.owner" data-f-as="text">-</span></hb-fact>
+          <hb-fact label="Ответственный" data-hide-if="$.kind=request,lead"><span data-f="$.partner.closer" data-f-as="text">-</span></hb-fact>
+          <hb-fact label="Родитель" data-show-if="$.parent; $.parent!=-"><a href="22-zayavki-card-request.html" data-card="$.parent" data-f="$.parent.number" data-f-as="text">-</a> · <span data-f="$.parent.po" data-f-as="text">-</span></hb-fact>
+          <hb-fact label="Создана из" data-show-if="$.createdFrom" data-f="$.createdFrom">-</hb-fact>
+        </hb-kv>
+      </hb-panel>
+      <hb-panel title="Сведения" data-roles="admin fin rpo mpo mi">
+        <hb-menu slot="actions" icon-only label="Ещё" aria-label="Действия блока Сведения" data-roles="admin fin rpo mpo mi">
+          <hb-item icon="info" data-roles="admin fin rpo mpo mi" open="cs-why">Почему столько</hb-item>
+          <hb-item icon="pencil" data-roles="admin rpo mpo mi" data-view="fin" open="cs-fix-share">Поправить долю</hb-item>
+          <hb-item icon="history" data-roles="admin mi" data-act="toast:Журнал Bitrix24 открыт">Журнал Bitrix24</hb-item>
+        </hb-menu>
+        <div class="stack stack--s">
+          <hb-kv>
+            <hb-fact label="Застройщик-партнёр" data-show-if="$.developer; $.developer!=-" data-f="$.developer">-</hb-fact>
+            <hb-fact label="Категория передачи" data-show-if="$.transferCat; $.transferCat!=-" data-f="$.transferCat">-</hb-fact>
+            <hb-fact label="След атрибуции" data-show-if="$.path; $.path!=-" data-f="$.path">-</hb-fact>
+            <hb-fact label="Балл и доля" data-show-if="$.scoreLine; $.scoreLine!=-" data-f="$.scoreLine">-</hb-fact>
+            <hb-fact label="Балл" data-show-if="$.kind=request,lead; $.score" data-f="$.score">-</hb-fact>
+            <hb-fact label="Доля" data-show-if="$.kind=request,lead; $.share" data-f="$.share">-</hb-fact>
+          </hb-kv>
+        </div>
+      </hb-panel>
+      <hb-panel title="Клиент и запрос">
+        <hb-menu slot="actions" icon-only label="Ещё" aria-label="Действия блока Клиент и запрос" data-roles="admin rpo mpo mi" data-show-if="$.addAt; $.addAt!=-">
+          <hb-item icon="user-plus" data-open="cs-add-live">Агент дополняет заявку (демо)</hb-item>
+        </hb-menu>
+        <button slot="actions" type="button" class="btn btn--s" data-open="cs-edit-client" data-roles="admin rpo mpo mi" data-view="fin"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button>
+        <div class="stack stack--s">
+          <hb-kv>
+          <hb-fact label="Клиент"><a href="25-zayavki-card-client.html" data-card="$.client" data-roles="admin fin rpo mpo mi" data-f="$.client.name" data-f-as="text">-</a><span data-hb-except="admin fin rpo mpo mi" data-f="$.client.name" data-f-as="text">-</span></hb-fact>
+          <hb-fact label="Телефон"><span data-roles="admin fin rpo mpo mi" data-f="$.client.phone" data-f-as="text">-</span><span data-hb-except="admin fin rpo mpo mi">-</span></hb-fact>
+          <hb-fact label="Email"><span data-roles="admin fin rpo mpo mi" data-show-if="$.email" data-f="$.email" data-f-as="text">-</span><span data-roles="admin fin rpo mpo mi" data-hide-if="$.email" data-f="$.client.email" data-f-as="text">-</span><span data-hb-except="admin fin rpo mpo mi">-</span></hb-fact>
+          <hb-fact label="Тип заявки" data-show-if="$.kind=request,lead"><span data-f="$.typeLine" data-f-as="text">-</span></hb-fact>
+          <hb-fact label="Тип заявки" data-hide-if="$.kind=request,lead"><span data-f="$.kind" data-f-as="label">-</span></hb-fact>
+          <hb-fact label="Этап"><span data-f="$.status" data-f-as="label">-</span><span data-show-if="$.kind=country">, <span data-f="$.cc" data-f-as="text">-</span></span></hb-fact>
+          <hb-fact label="Бюджет" data-show-if="$.budget; $.budget!=-" data-f="$.budget">-</hb-fact>
+          <hb-fact label="Комнаты" data-show-if="$.rooms; $.rooms!=-" data-f="$.rooms">-</hb-fact>
+          <hb-fact label="Цель покупки" data-show-if="$.goal; $.goal!=-" data-f="$.goal">-</hb-fact>
+          <hb-fact label="Критерии" data-show-if="$.criteria; $.criteria!=-" data-f="$.criteria">-</hb-fact>
+          <hb-fact label="Комментарий агента" data-show-if="$.agentComment; $.agentComment!=-" data-f="$.agentComment">-</hb-fact>
+          <hb-fact label="Квиз: бюджет" data-show-if="$.quizBudget; $.quizBudget!=-" data-f="$.quizBudget">-</hb-fact>
+          <hb-fact label="Квиз: объект" data-show-if="$.quizObject; $.quizObject!=-" data-f="$.quizObject">-</hb-fact>
+          <hb-fact label="Квиз: срок" data-show-if="$.quizTerm; $.quizTerm!=-" data-f="$.quizTerm">-</hb-fact>
+          </hb-kv>
+          <hb-seg id="cs-cw" label="Contact With" hint="С кем Closer держит связь по заявке: с клиентом (Client) или с агентом (Agent). Это другое поле, чем «Режим связи»: тот говорит, кто пишет клиенту, ИИ или сотрудник." data-roles="admin rpo mpo mi" data-view="fin" data-f="$.contactWith" data-act-change="$.contactWith=@value; log:$|partner|users|in|Contact With: @label|Closer держит связь: @label; toast:Contact With: @label"><hb-option value="client">Client</hb-option><hb-option value="agent">Agent</hb-option></hb-seg>
+          <div class="stack stack--s" data-roles="admin fin rpo mpo mi" data-show-if="$.addAt; $.addAt!=-">
+          <p class="eyebrow">Дополнение от Sourcer <hb-info-tip text="Агент дополнил уже переданную заявку: данные сохранены в ней и переданы тем, кто её ведёт. У Request со странами это партнёры стран. Если Local Manager нет, а Live Manager есть, дополнение идёт ответственному сотруднику Housebook, как у Request без страны."></hb-info-tip></p>
+          <hb-kv>
+            <hb-fact label="Дополнено" data-f="$.addAt">-</hb-fact>
+            <hb-fact label="Кто" data-f="$.sourcerFull">-</hb-fact>
+            <hb-fact label="Состав"><span data-f="$.addSet" data-f-as="text">-</span></hb-fact>
+            <hb-fact label="Бюджет" data-show-if="$.addBudget; $.addBudget!=-"><span data-f="$.addBudget" data-f-as="text">-</span></hb-fact>
+            <hb-fact label="Срок покупки" data-show-if="$.addTerm; $.addTerm!=-"><span data-f="$.addTerm" data-f-as="text">-</span></hb-fact>
+            <hb-fact label="Комментарий" data-show-if="$.addComment; $.addComment!=-"><span data-f="$.addComment" data-f-as="text">-</span></hb-fact>
+          </hb-kv>
+          <hb-notice tone="ok" icon="bell" title="Уведомление ушло" data-roles="admin rpo mpo mi"><span data-f="$.addNotice" data-f-as="text">-</span></hb-notice>
+        </div>
+        </div>
+      </hb-panel>
+      <hb-panel title="Агент" data-roles="admin fin rpo mpo mi" data-show-if="$.sourcer; $.sourcer!=-">
+        <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-act="tab:cs-sourcer"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
+        <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="cs-to-agent"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Комментарий агенту</button>
+        <hb-kv>
+          <hb-fact label="Агент"><a href="37-agenty-list.html" data-roles="admin rpo mpo mi" data-f="$.sourcer.name" data-f-as="text">-</a><span data-hb-except="admin rpo mpo mi" data-f="$.sourcer.name" data-f-as="text">-</span></hb-fact>
+          <hb-fact label="Компания"><span data-f="$.sourcer.company" data-f-as="text">-</span></hb-fact>
+          <hb-fact label="Телефон Sourcer" data-roles="admin rpo mpo mi"><span data-f="$.sourcer.phone" data-f-as="text">-</span></hb-fact>
+        </hb-kv>
+      </hb-panel>
+      <hb-panel title="Заявки клиента" data-roles="admin fin rpo mpo mi">
+        <hb-menu slot="actions" data-show-if="$.kind=country" label="Добавить" icon="plus" aria-label="Добавить страну или проект к заявке" data-roles="admin rpo mpo mi">
+          <hb-item icon="plus" data-show-if="$.addCountry!=1" open="cs-add-country">Страна</hb-item>
+          <hb-item icon="plus" data-show-if="$.addCountry=1; app:HB-30341.exists=0" data-act="app:HB-30341.exists=1; log:$|project|plus|in|Добавлена страна Португалия|Создана заявка страны HB-30341, данные скопированы; toast:Страна Португалия добавлена к заявке">Страна: Португалия</hb-item>
+          <hb-item icon="plus" data-show-if="$.addCountry=1; app:HB-30342.exists=0" data-act="app:HB-30342.exists=1; log:$|project|plus|in|Добавлена страна Греция|Создана заявка страны HB-30342, данные скопированы; toast:Страна Греция добавлена к заявке">Страна: Греция</hb-item>
+          <hb-item icon="plus" data-show-if="$.addProject!=1" open="cs-add-project">Проект</hb-item>
+          <hb-item icon="plus" data-show-if="$.addProject=1; prj:58601.exists=0" data-act="prj:58601.exists=1; log:$|project|plus|in|Добавлен проект|Создана заявка Project 58601, партнёру ушло сообщение; toast:Проект добавлен к заявке страны">Проект 58601</hb-item>
+        </hb-menu>
+        <hb-app-tree>
+        <template data-repeat="req|client={$.client}">
+          <hb-node title="Запрос" kind="request" data-ent="$" data-f="$.status" number="{$.number}" po="{$.po}" status="{$.status}" name="{$.client.name}" client-href="25-zayavki-card-client.html" phone="{$.client.phone}" date="{$.dateText}" sourcer="{$.sourcer.name}" sourcer-href="37-agenty-list.html" sourcer-company="{$.sourcer.company}" sourcer-roles="admin rpo mpo mi" client-roles="admin rpo mpo mi" data-card="$">
+            <template data-repeat="app|parent={$}">
+              <hb-node title="Подбор страны" kind="country" data-ent="$" data-f="$.status" number="{$.number}" po="{$.po}" status="{$.status}" subtitle="{$.head}" partner="{$.partnerFull}" date="{$.dateText}" partner-roles="admin rpo mpo mi" data-card="$">
+                
+                <template data-repeat="prj|parent={$}">
+                  <hb-node title="Проект" kind="project" data-ent="$" data-f="$.status" number="{$.number}" po="{$.po}" status="{$.status}" subtitle="{$.head}" partner="{$.partnerFull}" date="{$.dateText}" partner-roles="admin rpo mpo mi" data-card="$"></hb-node>
+                </template>
+              </hb-node>
+            </template>
+            <hb-node title="Подбор страны" data-ent="$" data-show-if="$.foreign" kind="country" foreign="{$.foreign}" foreign-card="{$.foreignCard}" subtitle="{$.foreignPlace}" date="{$.foreignDate}"></hb-node>
+          </hb-node>
+        </template>
+      </hb-app-tree>
+      </hb-panel>
+      </div>
+      <div class="stack">
+      <hb-panel title="Управление" data-roles="admin rpo mpo mi" data-view="fin" tip="Ответственный сотрудник назначается только у Request без страны; у заявки страны и проекта поля нет (решение 5).">
+        <div class="stack">
+          <hb-seg id="cs-mode" label="Режим связи" data-roles="admin rpo mpo mi" data-view="fin" data-f="$.mode"><hb-option value="text-ai">Текст AI</hb-option><hb-option value="voice-ai">Голос AI</hb-option><hb-option value="staff" selected>Сотрудник</hb-option></hb-seg>
+          <div class="stack stack--s">
+          <p class="eyebrow">Статус <hb-info-tip text="Статус страны и проекта ведёт Housebook и партнёр: выберите новый статус из списка и нажмите «Сохранить». Каждый шаг пишет событие в историю и в ленту заявки Bitrix24. Паузу ставят с датой возврата, отказ с причиной."></hb-info-tip></p>
+          <hb-kv>
+            <hb-fact label="Статус"><hb-badge status="selection" data-f="$.step"></hb-badge></hb-fact>
+            <hb-fact label="Причина" data-show-if="$.stReason; $.stReason!=-"><span data-f="$.stReason" data-f-as="text">-</span></hb-fact>
+            <hb-fact label="Комментарий" data-show-if="$.stComment; $.stComment!=0"><span data-f="$.stComment" data-f-as="text">-</span></hb-fact>
+            <hb-fact label="Изменил" data-show-if="$.stBy; $.stBy!=-"><span data-f="$.stBy" data-f-as="text">-</span></hb-fact>
+            <hb-fact label="Причина отказа" data-show-if="$.step=lost"><span data-f="$.lostReason" data-f-as="label">-</span></hb-fact>
+            <hb-fact label="Пауза до" data-show-if="$.step=paused"><span data-f="$.pauseUntil" data-f-as="text">-</span>. <span data-f="$.pauseReason" data-f-as="text">-</span></hb-fact>
+          </hb-kv>
+          <hb-select id="cs-st" label="Новый статус" placeholder="Не менять" search="off" data-roles="admin rpo mpo mi" data-view="fin" data-act-change="$.pendSt=@value; toast:-">
+            <hb-option value="contact" data-show-if="$.step=new" data-opt-act="need:#cs-st-reason; log:$|status|check|in|Housebook изменил статус: {$.step} → Установление контакта|Тег состояния: Trying to Reach the Client; $.step=contact; $.status=qualification; $.stage=trying; $.stReason=#cs-st-reason; $.stComment=#cs-st-comment; $.stBy=Вы, только что; toast:Статус: Установление контакта">Установление контакта</hb-option>
+            <hb-option value="selection" data-show-if="$.step=contact" data-opt-act="need:#cs-st-reason; log:$|status|check|in|Housebook изменил статус: {$.step} → Подбор|Тег состояния: Preparing Selection; $.step=selection; $.status=selection; $.stage=preparing; $.stReason=#cs-st-reason; $.stComment=#cs-st-comment; $.stBy=Вы, только что; toast:Статус: Подбор">Подбор</hb-option>
+            <hb-option value="showing" data-show-if="$.step=selection" data-opt-act="need:#cs-st-reason; log:$|status|check|in|Housebook изменил статус: {$.step} → Показ|Тег состояния: Viewings; $.step=showing; $.status=showing; $.stage=viewings; $.stReason=#cs-st-reason; $.stComment=#cs-st-comment; $.stBy=Вы, только что; toast:Статус: Показ">Показ</hb-option>
+            <hb-option value="booking" data-show-if="$.step=showing" data-opt-act="need:#cs-st-reason; log:$|status|check|in|Housebook изменил статус: {$.step} → Бронь|Контракт: Reservation, тег Agreed to Paid Booking; $.step=booking; $.refused=0; $.status=booking; $.stage=agreed-booking; $.stReason=#cs-st-reason; $.stComment=#cs-st-comment; $.stBy=Вы, только что; toast:Статус: Бронь">Бронь</hb-option>
+            <hb-option value="spa" data-show-if="$.step=showing,booking" data-opt-act="need:#cs-st-reason; log:$|status|check|in|Housebook изменил статус: {$.step} → Договор SPA|Контракт: Draft; $.step=spa; $.refused=0; $.status=deal; $.stage=draft; $.stReason=#cs-st-reason; $.stComment=#cs-st-comment; $.stBy=Вы, только что; toast:Статус: Договор SPA">Договор SPA</hb-option>
+            <hb-option value="won" data-show-if="$.step=spa" data-opt-act="need:#cs-st-reason; log:$|status|check|in|Housebook изменил статус: {$.step} → Покупка закрыта|Контракт: Deal. Покупка закрыта успешно; $.step=won; $.status=won; $.stage=spa-pay; $.stReason=#cs-st-reason; $.stComment=#cs-st-comment; $.stBy=Вы, только что; toast:Статус: Покупка закрыта">Покупка закрыта</hb-option>
+            <hb-option value="back" data-show-if="$.step=showing,booking,spa" data-opt-act="need:#cs-st-reason; log:$|status|check|in|Housebook изменил статус: {$.step} → Подбор|Возврат к выбору проекта; $.step=selection; $.status=selection; $.stage=preparing; $.stReason=#cs-st-reason; $.stComment=#cs-st-comment; $.stBy=Вы, только что; toast:Статус: Подбор">Вернуть в Подбор</hb-option>
+            <hb-option value="paused" data-show-if="$.step=new,contact,selection,showing,booking,spa" data-opt-act="need:#cs-p-reason; $.pausedFrom={$.step}; $.step=paused; $.status=paused; $.stReason=#cs-p-reason; $.stComment=0; $.stBy=Вы, только что; $.pauseUntil=#cs-p-date; $.pauseReason=#cs-p-reason; log:$|status|pause|in|Покупка отложена: пауза до {#cs-p-date}|Причина: {#cs-p-reason}. Записано и в ленту заявки Bitrix24; toast:Заявка на паузе до {#cs-p-date}">Пауза</hb-option>
+            <hb-option value="lost" data-show-if="$.step=new,contact,selection,showing,booking,spa" data-opt-act="need:#cs-lostr; $.lostReason=#cs-lostr; log:$|status|x|bad|Housebook изменил статус: {$.step} → Отказ|Причина: {$.lostReason}; $.step=lost; $.status=lost; $.stage=-; $.stReason={$.lostReason}; $.stComment=0; $.stBy=Вы, только что; toast:Заявка потеряна: {$.lostReason}">Отказ</hb-option>
+            <hb-option value="unpause" data-show-if="$.step=paused" data-opt-act="$.step=selection; $.status=selection; $.stage=preparing; $.stReason=Срок паузы вышел; $.stComment=0; $.stBy=Вы, только что; log:$|status|timer|ai|Заявка вернулась из паузы|Возвращена в Подбор; toast:Заявка вернулась в работу">Вернуть из паузы</hb-option>
+            <hb-option value="reopen" data-show-if="$.step=lost" data-opt-act="$.step=new; $.refused=0; $.status=new; $.stage=-; $.lostReason=-; $.stReason=Карточка возвращена в работу; $.stComment=0; $.stBy=Вы, только что; log:$|status|refresh|in|Карточка возвращена в работу|Статус: Новая; toast:Карточка снова Новая">Вернуть в работу</hb-option>
+          </hb-select>
+          <hb-textarea id="cs-st-reason" label="Причина смены статуса" required rows="2" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.pendSt; $.pendSt!=-,lost,paused,unpause,reopen"></hb-textarea>
+          <hb-textarea id="cs-st-comment" label="Комментарий" hint="Необязательно. Уходит в «Заметки», «Историю» и ленту заявки Bitrix24." rows="2" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.pendSt; $.pendSt!=-,lost,paused,unpause,reopen"></hb-textarea>
+          <hb-select id="cs-lostr" label="Причина отказа" required placeholder="Выберите причину" search="off" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.pendSt=lost"><hb-option value="no-offers">Нет предложений под потребности</hb-option><hb-option value="criteria">Изменились критерии</hb-option><hb-option value="other-country">Выбрал другую страну</hb-option><hb-option value="no-reply">Не выходит на связь</hb-option><hb-option value="not-buying">Не собирался покупать</hb-option><hb-option value="unknown">Неизвестно</hb-option></hb-select>
+          <hb-date-pick id="cs-p-date" label="Вернуться" required value="2026-12-20" min="2026-12-13" hint="Срок возврата из паузы" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.pendSt=paused"></hb-date-pick>
+          <hb-textarea id="cs-p-reason" label="Причина паузы" required rows="2" placeholder="Почему покупка отложена" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.pendSt=paused"></hb-textarea>
+          <div class="row--gap">
+            <button type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-act="toast:Сохранено; chg:#cs-mode,mode|log:$|status|check|in|Режим связи изменён|Режим: {#cs-mode}; $.mode=#cs-mode; opt:#cs-st; $.pendSt=-">Сохранить</button>
+            <button type="button" class="btn" data-open="cs-status-req" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.partner!=-"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>Запросить статус</button>
+          </div>
+          <p class="note" data-show-if="$.askedAt; $.askedAt!=-">Последний запрос: <span data-f="$.askedAt" data-f-as="text">-</span>.<hb-info-tip text="Повторный запрос в тот же час новой записи не создаёт. Кнопка видна, только когда назначен партнёр."></hb-info-tip></p>
+          </div>
+          <div class="stack stack--s" data-roles="admin rpo mpo mi" data-view="fin">
+          <p class="eyebrow">Партнёр и принятие <hb-info-tip text="Партнёр принимает заявку сам, сотрудник за него не принимает и не отказывается. Не принял за 15 минут: система переназначает другому партнёру, у не успевшего заявка в «Потерянных». Отказался: заявка у него в «Потерянных» с причиной. Вручную партнёра меняет только «Сменить партнёра»."></hb-info-tip></p>
+          <hb-notice tone="warn" icon="info" title="Партнёр не назначен" data-show-if="$.partner=-">Выберите партнёра или оставьте заявку на распределение.
+            <button slot="action" type="button" class="btn btn--s btn--acc" data-roles="admin rpo mpo" data-open="cs-pick">Выбрать партнёра</button>
+          </hb-notice>
+          <hb-kv data-show-if="$.partner!=-">
+            <hb-fact label="Локальный партнёр"><span data-f="$.partner.closer" data-f-as="text">-</span>, <span data-f="$.partner.name" data-f-as="text">-</span></hb-fact>
+            <hb-fact label="Состояние" data-show-if="$.accept; $.accept!=-"><hb-badge tone="ok" data-f="$.accept" data-f-as="badge">-</hb-badge></hb-fact>
+            <hb-fact label="Принял" data-show-if="$.accept=accepted"><span data-f="$.partner.closer" data-f-as="text">-</span>, <span data-f="$.acceptedAt" data-f-as="text">-</span></hb-fact>
+            <hb-fact label="Закреплена за" data-show-if="$.accept=accepted"><span data-f="$.partner.closer" data-f-as="text">-</span> <hb-info-tip text="Клоузер партнёра. Заявка закреплена за ним после принятия."></hb-info-tip></hb-fact>
+            <hb-fact label="Срок принятия" data-show-if="$.accept=accepted; $.acceptSla; $.acceptSla!=-"><span data-f="$.acceptSla" data-f-as="text">-</span> <hb-info-tip text="Срок принятия 15 минут."></hb-info-tip></hb-fact>
+          </hb-kv>
+          <div class="row--gap" data-show-if="$.accept=waiting" data-roles="admin rpo mpo mi" data-view="fin">
+            <hb-menu label="Для демо: ответ партнёра" icon="user-check" aria-label="Для демо: ответ партнёра">
+              <hb-item icon="user-check" data-act="$.accept=accepted; $.acceptedAt=14.12.2026 12:05; log:$|partner|user-check|in|Партнёр принял заявку|Принял за 6 минут, заявка закреплена за ним; toast:Партнёр принял заявку">партнёр принял</hb-item>
+              <hb-item icon="user-x" data-act="$.accept=refused; $.partner=-; log:$|partner|user-x|bad|Партнёр отказался|Причина: Отказ. Заявка вернулась на распределение; toast:Партнёр отказался">партнёр отказался</hb-item>
+              <hb-item icon="timer" data-act="$.accept=timeout; $.partner=-; log:$|partner|timer|bad|Партнёр не принял за 15 минут|Заявка уходит на переназначение; toast:Партнёр не принял за срок">не принял за срок</hb-item>
+            </hb-menu>
+          </div>
+          <div class="row--gap" data-roles="admin rpo mpo" data-view="fin">
+            <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.partner!=-" data-open="cs-swap"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>Сменить партнёра</button>
+          </div>
+          <div data-show-if="$.hist=full; $.kind=country">
+            <hb-col-table id="cs-accept" label="Партнёры по заявке" min-width="640px">
+        <hb-col key="p" label="Партнёр" primary width="minmax(200px, 1.2fr)"></hb-col>
+        <hb-col key="t" label="Назначен" width="120px"></hb-col>
+        <hb-col key="r" label="Исход" width="minmax(260px, 1.6fr)"></hb-col>
+        <hb-row key="a1"><hb-cell><span class="hbct__l1">Gulf Properties FZ</span><span class="hbct__l2">Фарид Хан</span></hb-cell><hb-cell><span class="hbct__l1">09.12 18:06</span></hb-cell><hb-cell><hb-badge tone="warn">Не принял за срок</hb-badge><span class="hbct__l2">Не принял за 15 мин, переназначено на Marina Brokers. В «Потерянных»</span></hb-cell></hb-row>
+        <hb-row key="a2"><hb-cell><span class="hbct__l1">Marina Brokers</span><span class="hbct__l2">Лейла Хассан</span></hb-cell><hb-cell><span class="hbct__l1">09.12 18:21</span></hb-cell><hb-cell><hb-badge tone="err">Отказался</hb-badge><span class="hbct__l2">Причина: Отказ. Переназначено на Palm Real Estate. В «Потерянных»</span></hb-cell></hb-row>
+        <hb-row key="a3"><hb-cell><span class="hbct__l1">Palm Real Estate</span><span class="hbct__l2">Лейла Насер</span></hb-cell><hb-cell><span class="hbct__l1">09.12 18:29</span></hb-cell><hb-cell><hb-badge tone="ok">Принята</hb-badge><span class="hbct__l2">09.12 18:33, затем сменён сотрудником. В «Потерянных»</span></hb-cell></hb-row>
+        <hb-row key="a4"><hb-cell><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">Ахмед Рашид</span></hb-cell><hb-cell><span class="hbct__l1">10.12 09:12</span></hb-cell><hb-cell><hb-badge tone="ok">Принята</hb-badge><span class="hbct__l2">10.12 09:19, закреплена за Ахмедом Рашидом</span></hb-cell></hb-row>
+      </hb-col-table>
+          </div>
+        </div>
+          <div class="stack stack--s" data-roles="admin rpo mpo mi">
+          <p class="eyebrow">Подсостояния и теги <hb-info-tip text="Подсостояния шага ведёт партнёр, у сотрудника только просмотр. Trying to Reach the Client и Client Reached живут в шаге «Установление контакта»; Preparing Selection и Waiting for Client в «Подборе»; Viewings в «Показе»."></hb-info-tip></p>
+          <hb-kv>
+            <hb-fact label="Сейчас"><hb-badge tone="neutral" data-f="$.stage"></hb-badge></hb-fact>
+            <hb-fact label="Contract" data-show-if="$.stage=draft,spa,spa-pay"><span>Draft, SPA, SPA Payment: ведёт партнёр</span></hb-fact>
+          </hb-kv>
+          <div class="row--gap" data-view="fin" data-show-if="$.stage=trying,preparing,agreed-booking,booking-signed,booking-paid,draft,spa">
+            <hb-menu label="Для демо: отметка партнёра" icon="check" aria-label="Для демо: отметка партнёра">
+              <hb-item icon="check" data-show-if="$.stage=trying" data-act="$.stage=reached; log:$|status|check|ai|Партнёр отметил: Client Reached|Подсостояние шага «Установление контакта»; toast:Подсостояние: Client Reached">партнёр отметил Client Reached</hb-item>
+              <hb-item icon="check" data-show-if="$.stage=preparing" data-act="$.stage=waiting; log:$|status|check|ai|Партнёр отметил: Waiting for Client|Подсостояние шага «Подбор»; toast:Подсостояние: Waiting for Client">партнёр отметил Waiting for Client</hb-item>
+              <hb-item icon="check" data-show-if="$.stage=agreed-booking" data-act="$.stage=booking-signed; log:$|status|check|ai|Партнёр отметил: Booking Agreement Signed|Подсостояние шага «Бронь»; toast:Подсостояние: Booking Agreement Signed">партнёр отметил Booking Agreement Signed</hb-item>
+              <hb-item icon="check" data-show-if="$.stage=booking-signed" data-act="$.stage=booking-paid; log:$|status|check|ai|Партнёр отметил: Booking Payment Completed|Подсостояние шага «Бронь»; toast:Подсостояние: Booking Payment Completed">партнёр отметил Booking Payment Completed</hb-item>
+              <hb-item icon="check" data-show-if="$.stage=booking-paid" data-act="$.stage=booking-reg; log:$|status|check|ai|Партнёр отметил: Booking Registration|Подсостояние шага «Бронь»; toast:Подсостояние: Booking Registration">партнёр отметил Booking Registration</hb-item>
+              <hb-item icon="check" data-show-if="$.stage=draft" data-act="$.stage=spa; log:$|status|check|ai|Партнёр отметил: SPA (Main Agreement)|Подсостояние шага «Договор SPA»; toast:Подсостояние: SPA (Main Agreement)">партнёр отметил SPA (Main Agreement)</hb-item>
+              <hb-item icon="check" data-show-if="$.stage=spa" data-act="$.stage=spa-pay; log:$|status|check|ai|Партнёр отметил: SPA Payment|Подсостояние шага «Договор SPA»; toast:Подсостояние: SPA Payment">партнёр отметил SPA Payment</hb-item>
+            </hb-menu>
+          </div>
+        </div>
+          <div class="stack stack--s" data-roles="admin fin rpo mpo mi" data-show-if="$.kind=project">
+          <p class="eyebrow">Показ и бронь</p>
+          <hb-kv>
+            <hb-fact label="Показ" data-f="$.viewing">Не назначен</hb-fact>
+            <hb-fact label="Бронь"><span data-show-if="$.stage=agreed-booking,booking-signed,booking-paid,booking-reg" data-f="$.stage" data-f-as="label">-</span><span data-hide-if="$.stage=agreed-booking,booking-signed,booking-paid,booking-reg">Не оформлена</span></hb-fact>
+            <hb-fact label="Договор SPA"><span data-show-if="$.stage=draft,spa,spa-pay" data-f="$.stage" data-f-as="label">-</span><span data-hide-if="$.stage=draft,spa,spa-pay">Не подготовлен</span></hb-fact>
+          </hb-kv>
+        </div>
+        </div>
+      </hb-panel>
+      <hb-panel title="Общение" data-roles="admin fin rpo mpo mi">
+        <hb-tabs label="Общение по заявке">
+          <hb-tab panel="cs-client" data-roles="admin rpo mpo mi" selected>С клиентом</hb-tab>
+          <hb-tab panel="cs-sourcer" data-roles="admin rpo mpo mi" data-show-if="$.sourcer; $.sourcer!=-">С Sourcer</hb-tab>
+          <hb-tab panel="cs-closer" data-roles="admin rpo mpo mi" data-show-if="$.partner!=-">С Closer</hb-tab>
+          <hb-tab panel="cs-notes" data-roles="admin fin rpo mpo mi">Заметки</hb-tab>
+          <hb-tab panel="cs-history" data-roles="admin fin rpo mpo mi">История</hb-tab>
+        </hb-tabs>
+        <div data-events="$">
+          <div id="cs-client"><div data-roles="admin rpo mpo mi"><div class="stack">
+            <hb-notice icon="info">Сообщение клиенту уйдёт с номера платформы, страновый канал.</hb-notice>
+            <hb-thread data-show-if="$.hist=full; $.kind=country" label="Переписка с клиентом" title="Клиент" subtitle="WhatsApp · страновый канал" voice attach>
+              <hb-msg from="in" who="Клиент А. Морозов" time="10:12" day="Вчера">Добрый день! Интересует вилла в Dubai Hills, до 1,2 млн USD.</hb-msg>
+              <hb-msg from="staff" who="Анна Петрова" time="10:20 · доставлено" day="Вчера">Здравствуйте! Подготовлю подборку до вечера.</hb-msg>
+              <hb-msg from="in" who="Клиент А. Морозов" time="09:05" day="Сегодня">Посмотрел, вторая и четвёртая подходят, можно показ в субботу?</hb-msg>
+              <hb-msg from="staff" who="Анна Петрова" time="09:30 · отправлено" day="Сегодня">Да, в субботу в 12:00 партнёр вас встретит.</hb-msg>
+            </hb-thread>
+            <hb-thread data-show-if="$.kind=country; $.hist!=full" label="Переписка с клиентом" title="Клиент" subtitle="WhatsApp · страновый канал" empty="Сообщений от клиента пока нет" voice attach></hb-thread>
+            <hb-thread data-show-if="$.kind=project" label="Переписка с клиентом" title="Клиент" subtitle="WhatsApp · страновый канал" empty="Сообщений от клиента пока нет" voice attach></hb-thread>
+            <hb-thread data-show-if="$.hist!=full" label="Переписка с клиентом" title="Клиент" subtitle="WhatsApp · номер платформы" empty="Сообщений от клиента пока нет" voice attach></hb-thread>
+            <div class="row--gap"><a class="btn btn--s" href="25-zayavki-card-client.html" data-card="$.client" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Досье клиента</a><span class="note">Вся переписка клиента, в том числе WhatsApp.</span></div>
+          </div></div></div>
+          <div id="cs-sourcer"><div data-roles="admin rpo mpo mi"><div class="stack">
+            <hb-thread data-show-if="$.hist=full; $.kind=country" label="Переписка со Sourcer" title="Ирина Соколова" subtitle="Привязана к заявке · PO-10483" voice attach>
+              <hb-msg from="in" who="Ирина Соколова" time="16:20" day="11 декабря">Клиент просит добавить Португалию, можно ли это сделать без новой передачи?</hb-msg>
+              <hb-msg from="staff" who="Анна Петрова" time="16:42">Добавим отдельной заявкой Подбор страны, номер пришлю в ответ.</hb-msg>
+            </hb-thread>
+            <hb-thread data-show-if="$.kind=project" label="Переписка со Sourcer" title="Sourcer" subtitle="Привязана к этой заявке" empty="Сообщений от Sourcer пока нет" voice attach></hb-thread>
+            <hb-thread data-show-if="$.kind=country; $.hist!=full" label="Переписка со Sourcer" title="Sourcer" subtitle="Привязана к этой заявке" empty="Сообщений от Sourcer пока нет" voice attach></hb-thread>
+          </div></div></div>
+          <div id="cs-closer"><div data-roles="admin rpo mpo mi"><div class="stack">
+            <hb-thread data-show-if="$.hist=full; $.kind=country" label="Переписка с Closer" title="Closer" subtitle="Привязана к этой заявке" voice attach>
+              <hb-msg from="staff" who="Анна Петрова" time="11:00 · прочитано" day="Сегодня">Заявка HB-30141: клиент просит показ в субботу, подтвердите.</hb-msg>
+              <hb-msg from="in" who="Ахмед Рашид" time="11:12" day="Сегодня">Заявка HB-30141: подтверждаю, суббота 12:00.</hb-msg>
+              <hb-msg from="in" who="Ахмед Рашид" time="11:15" day="Сегодня">Заявка HB-30141: встречаем у офиса продаж.</hb-msg>
+            </hb-thread>
+            <hb-thread data-show-if="$.hist=full; $.kind=project" label="Переписка с Closer" title="Closer" subtitle="Привязана к этой заявке" voice attach>
+              <hb-msg from="staff" who="Анна Петрова" time="14:10" day="11 декабря">Housebook added a new project to the application.</hb-msg>
+              <hb-msg from="in" who="Ахмед Рашид" time="12:05" day="12 декабря">Клиент подтвердил показ 19 декабря в 12:00.</hb-msg>
+            </hb-thread>
+            <hb-thread data-show-if="$.hist!=full" label="Переписка с Closer" title="Closer" subtitle="Привязана к этой заявке" empty="Сообщений от партнёра пока нет" voice attach></hb-thread>
+          </div></div></div>
+        </div>
+        <div id="cs-notes"><div data-roles="admin fin rpo mpo mi"><div class="stack">
+          <div class="stack stack--s" data-roles="admin rpo mpo mi" data-view="fin">
+            <hb-seg id="cs-note-who" label="Что пишем"><hb-option selected>Внутренний</hb-option><hb-option>Команде</hb-option><hb-option>Агенту</hb-option><hb-option>Клоузеру</hb-option></hb-seg>
+            <hb-textarea id="cs-note" label="Внутренний комментарий" rows="3" placeholder="Внутренний комментарий" hint="Клиент и партнёр не видят, до 2000 знаков. Уходит в Bitrix24."></hb-textarea>
+            <div class="row--gap"><button type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-view="fin" data-act="need:#cs-note; log:$|note|message-circle|in|Заметка ({#cs-note-who})|{#cs-note}; toast:Заметка записана в историю">Добавить</button></div>
+          </div>
+          <div data-show-if="$.hist=full; $.kind=country">
+            <hb-day-timeline label="Заметки заявки" data-events="$">
+        <hb-day label="12 декабря">
+          <hb-event type="note" icon="pencil" title="Причина смены статуса" meta="Анна Петрова" time="10:20">Клиент просил вернуться к выбору объектов. Записано и в ленту заявки Bitrix24.</hb-event>
+        </hb-day>
+        <hb-day label="10 декабря">
+          <hb-event type="note" icon="pencil" title="Комментарий к смене партнёра" meta="Анна Петрова" time="09:12">Партнёр не выходил на связь почти сутки, передаём Emirates Homes LLC.</hb-event>
+        </hb-day>
+      </hb-day-timeline>
+          </div>
+          <hb-day-timeline label="Заметки заявки" data-events="$"></hb-day-timeline>
+          <p class="note" data-show-if="$.hist!=full">Комментариев пока нет.</p>
+        </div></div></div>
+        <div id="cs-history"><div data-roles="admin fin rpo mpo mi"><div class="stack">
+          <div data-show-if="$.hist=full; $.kind=country">
+            <hb-day-timeline label="История заявки ОАЭ" data-events="$">
+        <hb-option value="all" selected>Всё</hb-option><hb-option value="status">Статусы</hb-option><hb-option value="partner">Партнёр</hb-option><hb-option value="project">Проекты</hb-option>
+        <hb-day label="12 декабря">
+          <hb-event type="status" icon="check" title="Housebook изменил статус: Показ → Подбор" meta="Анна Петрова" time="10:20">Причина: клиент просил вернуться к выбору объектов. Партнёр Emirates Homes LLC уведомлён.</hb-event>
+          <hb-event type="partner" icon="send" title="Партнёр написал агенту" meta="Emirates Homes LLC → Ирина Соколова" time="09:15">Комментарий от локального партнёра: «Не удалось связаться с клиентом».</hb-event>
+          <hb-event type="partner" icon="bell" title="Партнёру ушло уведомление о новых данных" meta="Ахмед Рашид, Emirates Homes LLC" time="08:51"></hb-event>
+          <hb-event type="note" icon="user-plus" title="Агент дополнил заявку" meta="Ирина Соколова, Prime Realty" time="08:50">Бюджет, срок покупки, комментарий. Данные сохранены в этой заявке.</hb-event>
+        </hb-day>
+        <hb-day label="11 декабря">
+          <hb-event type="client" icon="message-circle" title="Клиент ответил в Telegram" meta="Чат бота" time="18:10">Клиент подтвердил бюджет и попросил показать апартаменты у моря.</hb-event>
+          <hb-event type="status" icon="bell" title="Запрошена актуализация статуса" meta="Анна Петрова" time="16:20">Emirates Homes LLC получил уведомление в кабинет.</hb-event>
+          <hb-event type="partner" icon="send" title="Партнёр написал агенту" meta="Emirates Homes LLC → Ирина Соколова" time="15:02">Запись разговора с клиентом.<hb-badge tone="neutral" icon="mic">Запись разговора, 3:40</hb-badge></hb-event>
+          <hb-event type="project" icon="plus" title="Добавлен проект Dubai Hills Estate · Park Ridge" meta="Анна Петрова · Проект 58301" time="14:10">Партнёру в чат ушло сообщение: «Housebook added a new project to the application.»</hb-event>
+          <hb-event type="status" icon="timer" title="Пауза закончилась, заявка вернулась в работу" meta="Автоматически, срок возврата 11.12.2026" time="09:00">Причина паузы: клиент в отъезде.</hb-event>
+        </hb-day>
+        <hb-day label="10 декабря">
+          <hb-event type="status" icon="pause" title="Покупка отложена: пауза до 11.12.2026" meta="Анна Петрова" time="19:10">Причина: клиент в отъезде. Срок возврата: 11.12.2026. Записано и в ленту заявки Bitrix24.</hb-event>
+          <hb-event type="partner" icon="send" title="Партнёр написал агенту" meta="Emirates Homes LLC → Ирина Соколова" time="10:30">Комментарий от локального партнёра: «Клиент просит звонить после 18:00».</hb-event>
+          <hb-event type="partner" icon="user-check" title="Партнёр принял заявку" meta="Ахмед Рашид, Emirates Homes LLC" time="09:19">Принял за 7 минут, заявка закреплена за ним.</hb-event>
+          <hb-event type="partner" icon="arrow-left-right" title="Партнёр сменён" meta="Palm Real Estate → Emirates Homes LLC" time="09:12">Комментарий: партнёр не выходил на связь почти сутки. Palm Real Estate получил заявку в «Потерянные».</hb-event>
+        </hb-day>
+        <hb-day label="9 декабря">
+          <hb-event type="partner" icon="user-check" title="Партнёр принял заявку" meta="Лейла Насер, Palm Real Estate" time="18:33">Принял за 4 минуты, заявка закреплена за Лейлой Насер.</hb-event>
+          <hb-event type="partner" tone="bad" icon="user-x" title="Партнёр отказался" meta="Marina Brokers → Palm Real Estate" time="18:29">Причина: Отказ. Заявка у Marina Brokers в «Потерянных», переназначена на Palm Real Estate.</hb-event>
+          <hb-event type="partner" tone="bad" icon="timer" title="Партнёр не принял за 15 минут" meta="Gulf Properties FZ → Marina Brokers" time="18:21">Заявка у Gulf Properties FZ в «Потерянных», переназначена на Marina Brokers.</hb-event>
+          <hb-event type="partner" icon="user-plus" title="Назначен партнёр" meta="Gulf Properties FZ, Фарид Хан" time="18:06">Срок принятия: 15 минут.</hb-event>
+          <hb-event type="system" tone="sys" icon="layers" title="Общее по Request: 3 события" meta="Свёрнуто: создание Request, комментарий агента, добавление стран" time="18:05"></hb-event>
+          <hb-event type="system" icon="layers" title="Создана заявка страны co_8f3a21" meta="Номер HB-30141" time="18:05"></hb-event>
+        </hb-day>
+      </hb-day-timeline>
+          </div>
+          <div data-show-if="$.hist=full; $.kind=project">
+            <hb-day-timeline label="История заявки Project" data-events="$">
+        <hb-day label="12 декабря">
+          <hb-event type="project" icon="file-text" title="Договор подготовлен" meta="Ахмед Рашид, Emirates Homes LLC" time="16:10">Тег Contract: Draft. Договор на регистрации ещё не передан.</hb-event>
+          <hb-event type="project" icon="check" title="Показ подтверждён клиентом" meta="Ахмед Рашид, Emirates Homes LLC" time="12:05">Viewing Confirmed: 19.12.2026, 12:00.</hb-event>
+        </hb-day>
+        <hb-day label="11 декабря">
+          <hb-event type="project" icon="calendar" title="Показ назначен" meta="Ахмед Рашид, Emirates Homes LLC" time="15:05">Viewing Scheduled: 19.12.2026, 12:00, Dubai Hills Estate · Park Ridge.</hb-event>
+          <hb-event type="project" icon="plus" title="Проект добавлен к заявке страны" meta="Анна Петрова" time="14:10">Создана заявка pr_41c7d2. Партнёру в чат ушло сообщение: «Housebook added a new project to the application.»</hb-event>
+        </hb-day>
+      </hb-day-timeline>
+          </div>
+          <div>
+            <hb-day-timeline label="История заявки" data-events="$"><hb-option value="all" selected>Всё</hb-option><hb-option value="status">Статусы</hb-option><hb-option value="partner">Партнёр</hb-option><hb-option value="project">Страны и проекты</hb-option><hb-option value="client">Клиент</hb-option><hb-option value="note">Комментарии</hb-option></hb-day-timeline>
+            <p class="note" data-show-if="$.hist!=full">Ранних событий по заявке нет.</p>
+          </div>
+        </div></div></div>
+      </hb-panel>
+      </div>
+    </div>
+</div>
+
+<hb-modal id="cs-add-live" title="Агент дополняет заявку" size="m" stack data-live-only data-act="need:#cs-ad-c; $.addBudget=#cs-ad-b; $.addTerm=#cs-ad-t; $.addComment=#cs-ad-c; log:$|note|user-plus|in|Агент дополнил заявку|Бюджет {#cs-ad-b}, срок {#cs-ad-t}. Данные сохранены и переданы партнёру; toast:Дополнение от Sourcer сохранено">
+  <hb-text-field id="cs-ad-b" label="Бюджет" value="USD 450 000 - 600 000"></hb-text-field>
+  <hb-text-field id="cs-ad-t" label="Срок покупки" value="до 3 месяцев"></hb-text-field>
+  <hb-textarea id="cs-ad-c" label="Комментарий" required rows="3" placeholder="Что агент добавил"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="cs-to-agent" title="Комментарий агенту" size="m" stack data-live-only data-act="need:#cs-ta-c; log:$|note|message-circle|in|Комментарий агенту|{#cs-ta-c}; toast:Комментарий ушёл Sourcer">
+  <hb-textarea id="cs-ta-c" label="Комментарий" required rows="3" placeholder="Что передать агенту"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Отправить</button>
+</hb-modal>
+
+<hb-drawer id="cs-chat-agent" title="Переписка с Sourcer" eyebrow="Ирина Соколова, Prime Realty" width="560">
+  <hb-thread data-events="thr:cs-agent" label="Переписка с Sourcer" title="Ирина Соколова" subtitle="Привязана к заявке HB-30141 · PO-10483">
+    <hb-msg from="in" who="Ирина Соколова" time="16:20" day="11 декабря">Клиент просит добавить Португалию, можно ли это сделать без новой передачи?</hb-msg>
+    <hb-msg from="staff" who="Анна Петрова" time="16:42">Добавим отдельной заявкой Подбор страны, номер пришлю в ответ.</hb-msg>
+  </hb-thread>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="go:24-zayavki-card-comms.html">Открыть всю переписку</button>
+</hb-drawer>
+<hb-drawer id="cs-chat-closer" title="Переписка с Closer" eyebrow="Ахмед Рашид, Emirates Homes LLC" width="560">
+  <hb-thread data-events="thr:cs-closer" label="Переписка с Closer" title="Ахмед Рашид" subtitle="Привязана к заявке HB-30141 · PO-10483">
+    <hb-msg from="staff" who="Анна Петрова" time="14:10" day="11 декабря">Housebook added a new project to the application.</hb-msg>
+    <hb-msg from="in" who="Ахмед Рашид" time="12:05" day="12 декабря">Клиент подтвердил показ 19 декабря в 12:00.</hb-msg>
+  </hb-thread>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="go:24-zayavki-card-comms.html">Открыть всю переписку</button>
+</hb-drawer>
+
+<!-- ============ Окна действий ============ -->
+<hb-modal id="cs-add-country" title="Добавить страну" size="m" stack data-act="need:#cs-ac-c; log:$|project|plus|in|Добавлена страна|Создана заявка страны, данные скопированы; toast:Страна добавлена к заявке">
+  <hb-notice tone="ok" icon="info" title="Будет новая заявка страны">Данные этой заявки копируются, кроме страны.<hb-info-tip text="Подбор страны со своим ID (co_...), номером HB, статусом и историей. Страну задаёте вы. В Bitrix создаётся заявка «Подбор страны», дочерняя к Request: её ID появится в «Основной информации»."></hb-info-tip></hb-notice>
+  <hb-select id="cs-ac-c" label="Страна" placeholder="Выберите страну" required>
+    <hb-option value="pt">Португалия</hb-option><hb-option value="tr">Турция</hb-option><hb-option value="me">Черногория</hb-option><hb-option value="cy">Кипр</hb-option>
+  </hb-select>
+  <hb-select label="Локальный партнёр">
+    <hb-option value="auto" selected>Стандартное распределение</hb-option><hb-option value="p1">Нуно Феррейра (Lisboa Homes)</hb-option><hb-option value="p2">Мехмет Языджи (Antalya Prime)</hb-option>
+  </hb-select>
+  <hb-notice tone="warn" icon="info" title="Греция">Уже в работе по <a href="22-zayavki-card-request.html?card=req:58120" data-card="req:58120">Request 58120</a>.<hb-info-tip text="Прошлая передача этого клиента. Второй раз страну не добавить: заявка не создаётся и в счёт не идёт."></hb-info-tip></hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Добавить</button>
+</hb-modal>
+
+<hb-modal id="cs-add-project" title="Добавить проект" size="m" stack data-act="need:#cs-ap-p; log:$|project|plus|in|Добавлен проект|Создана заявка Project, партнёру ушло сообщение; toast:Проект добавлен к заявке страны">
+  <hb-remote-select id="cs-ap-p" label="Проект" source="/api/admin/projects" placeholder="Найдите проект в каталоге" required>
+    <hb-option mark="DH" meta="Dubai Hills Estate">Park Ridge</hb-option><hb-option mark="DM" meta="Dubai Marina">Marina Gate</hb-option><hb-option mark="JV" meta="Jumeirah Village Circle">Binghatti Onyx</hb-option>
+  </hb-remote-select>
+  <hb-notice tone="ok" icon="info" title="Проект - дочерняя заявка страны">Появится под этой заявкой страны.<hb-info-tip text="Новая заявка Project получает свой ID (pr_...), номер заявки Project и свою историю."></hb-info-tip></hb-notice>
+  <hb-notice icon="bell" title="Сообщение партнёру">Уйдёт в чат: «Housebook added a new project to the application.»<hb-info-tip text="Только если по заявке назначен партнёр. Если партнёра нет, сообщения нет."></hb-info-tip></hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Добавить</button>
+</hb-modal>
+
+<hb-confirm id="cs-status-req" title="Запросить статус?" confirm="Отправить" data-act="log:$|status|bell|in|Запрошена актуализация статуса|Партнёр получил уведомление в кабинет; toast:Запрос статуса отправлен">Локальный партнёр заявки получит в кабинете просьбу обновить статус. Отменить нельзя.</hb-confirm>
+
+<hb-modal id="cs-swap" title="Сменить партнёра" size="m" stack>
+  <div data-show-if="$.cc=ОАЭ">
+    <hb-select id="cs-swap-p-ae" label="Новый партнёр" placeholder="Партнёры с допуском в ОАЭ" required><hb-option value="partner:emirates-homes" mark="АР" meta="Emirates Homes LLC">Ахмед Рашид</hb-option><hb-option value="partner:gulf-prop" mark="ФХ" meta="Gulf Properties FZ">Фарид Хан</hb-option><hb-option value="partner:marina-brokers" mark="ЛХ" meta="Marina Brokers">Лейла Хассан</hb-option><hb-option value="partner:palm-real" mark="ЛН" meta="Palm Real Estate">Лейла Насер</hb-option><hb-option value="partner:gulf-key" mark="РХ" meta="Gulf Key Realty">Рашид Хан</hb-option></hb-select>
+  </div>
+  <div data-show-if="$.cc=Таиланд">
+    <hb-select id="cs-swap-p-th" label="Новый партнёр" placeholder="Партнёры с допуском в Таиланд" required><hb-option value="partner:siam-estate" mark="СВ" meta="Siam Estate Co.">Сомчай Вонг</hb-option></hb-select>
+  </div>
+  <div data-show-if="$.cc=Испания">
+    <hb-select id="cs-swap-p-es" label="Новый партнёр" placeholder="Партнёры с допуском в Испанию" required><hb-option value="partner:costa-sol" mark="КР" meta="Costa Sol Partners">Карлос Руис</hb-option><hb-option value="partner:costa-homes" mark="ДР" meta="Costa Homes">Диего Руис</hb-option></hb-select>
+  </div>
+  <div data-show-if="$.cc=Португалия">
+    <hb-select id="cs-swap-p-pt" label="Новый партнёр" placeholder="Партнёры с допуском в Португалию" required><hb-option value="partner:lisboa-homes" mark="ЖС" meta="Lisboa Homes">Жуан Силва</hb-option></hb-select>
+  </div>
+  <div data-show-if="$.cc=Турция">
+    <hb-select id="cs-swap-p-tr" label="Новый партнёр" placeholder="Партнёры с допуском в Турцию" required><hb-option value="partner:antalya-prime" mark="МЯ" meta="Antalya Prime">Мехмет Языджи</hb-option></hb-select>
+  </div>
+  <div data-show-if="$.cc=Кипр">
+    <hb-select id="cs-swap-p-cy" label="Новый партнёр" placeholder="Партнёры с допуском на Кипр" required><hb-option value="partner:cyprus-prime" mark="АГ" meta="Cyprus Prime">Андреас Георгиу</hb-option></hb-select>
+  </div>
+  <hb-notice tone="warn" icon="info" title="Нет партнёров с допуском в Грецию" data-show-if="$.cc=Греция">Заявка останется на стандартном распределении.</hb-notice>
+  <hb-notice tone="warn" icon="info" title="Страна заявки не задана" data-show-if="$.cc=-">Укажите страну, тогда появится список партнёров с допуском.</hb-notice>
+  <hb-textarea id="cs-swap-c" label="Комментарий" rows="3" required hint="Уйдёт в «Заметки» и в Bitrix24"></hb-textarea>
+  <hb-switch label="Вне допуска" hint="Рубеж допуска по коридору пропускается; причина обязательна" data-roles="admin rpo mpo"></hb-switch>
+  <hb-textarea label="Причина обхода" rows="2" data-roles="admin rpo mpo"></hb-textarea>
+  <hb-notice icon="info" title="Что произойдёт">Прежний партнёр получит заявку в «Потерянные».<hb-info-tip text="Прежний партнёр получит её с причиной «Передана другому партнёру». Новый партнёр увидит её в кабинете как новую."></hb-info-tip></hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=ОАЭ" data-act="need:#cs-swap-p-ae,#cs-swap-c; $.partner=#cs-swap-p-ae; $.accept=waiting; log:$|partner|arrow-left-right|in|Партнёр сменён|Комментарий: {#cs-swap-c}. Новый партнёр получил заявку, срок принятия 15 минут; toast:Партнёр назначен, ждём принятия">Сменить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=Таиланд" data-act="need:#cs-swap-p-th,#cs-swap-c; $.partner=#cs-swap-p-th; $.accept=waiting; log:$|partner|arrow-left-right|in|Партнёр сменён|Комментарий: {#cs-swap-c}. Новый партнёр получил заявку, срок принятия 15 минут; toast:Партнёр назначен, ждём принятия">Сменить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=Испания" data-act="need:#cs-swap-p-es,#cs-swap-c; $.partner=#cs-swap-p-es; $.accept=waiting; log:$|partner|arrow-left-right|in|Партнёр сменён|Комментарий: {#cs-swap-c}. Новый партнёр получил заявку, срок принятия 15 минут; toast:Партнёр назначен, ждём принятия">Сменить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=Португалия" data-act="need:#cs-swap-p-pt,#cs-swap-c; $.partner=#cs-swap-p-pt; $.accept=waiting; log:$|partner|arrow-left-right|in|Партнёр сменён|Комментарий: {#cs-swap-c}. Новый партнёр получил заявку, срок принятия 15 минут; toast:Партнёр назначен, ждём принятия">Сменить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=Турция" data-act="need:#cs-swap-p-tr,#cs-swap-c; $.partner=#cs-swap-p-tr; $.accept=waiting; log:$|partner|arrow-left-right|in|Партнёр сменён|Комментарий: {#cs-swap-c}. Новый партнёр получил заявку, срок принятия 15 минут; toast:Партнёр назначен, ждём принятия">Сменить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=Кипр" data-act="need:#cs-swap-p-cy,#cs-swap-c; $.partner=#cs-swap-p-cy; $.accept=waiting; log:$|partner|arrow-left-right|in|Партнёр сменён|Комментарий: {#cs-swap-c}. Новый партнёр получил заявку, срок принятия 15 минут; toast:Партнёр назначен, ждём принятия">Сменить</button>
+</hb-modal>
+
+<hb-modal id="cs-pick" title="Выбрать партнёра" size="m" stack>
+  <hb-radio-group label="Как назначить">
+    <hb-option value="manual" selected note="Партнёры с допуском в страну заявки">Вручную</hb-option>
+    <hb-option value="auto" note="Заявка пройдёт стандартное распределение">Распределение</hb-option>
+  </hb-radio-group>
+  <div data-show-if="$.cc=ОАЭ">
+    <hb-select id="cs-pick-p-ae" label="Партнёр" placeholder="Партнёры с допуском в ОАЭ"><hb-option value="partner:emirates-homes" mark="АР" meta="Emirates Homes LLC">Ахмед Рашид</hb-option><hb-option value="partner:gulf-prop" mark="ФХ" meta="Gulf Properties FZ">Фарид Хан</hb-option><hb-option value="partner:marina-brokers" mark="ЛХ" meta="Marina Brokers">Лейла Хассан</hb-option><hb-option value="partner:palm-real" mark="ЛН" meta="Palm Real Estate">Лейла Насер</hb-option><hb-option value="partner:gulf-key" mark="РХ" meta="Gulf Key Realty">Рашид Хан</hb-option></hb-select>
+  </div>
+  <div data-show-if="$.cc=Таиланд">
+    <hb-select id="cs-pick-p-th" label="Партнёр" placeholder="Партнёры с допуском в Таиланд"><hb-option value="partner:siam-estate" mark="СВ" meta="Siam Estate Co.">Сомчай Вонг</hb-option></hb-select>
+  </div>
+  <div data-show-if="$.cc=Испания">
+    <hb-select id="cs-pick-p-es" label="Партнёр" placeholder="Партнёры с допуском в Испанию"><hb-option value="partner:costa-sol" mark="КР" meta="Costa Sol Partners">Карлос Руис</hb-option><hb-option value="partner:costa-homes" mark="ДР" meta="Costa Homes">Диего Руис</hb-option></hb-select>
+  </div>
+  <div data-show-if="$.cc=Португалия">
+    <hb-select id="cs-pick-p-pt" label="Партнёр" placeholder="Партнёры с допуском в Португалию"><hb-option value="partner:lisboa-homes" mark="ЖС" meta="Lisboa Homes">Жуан Силва</hb-option></hb-select>
+  </div>
+  <div data-show-if="$.cc=Турция">
+    <hb-select id="cs-pick-p-tr" label="Партнёр" placeholder="Партнёры с допуском в Турцию"><hb-option value="partner:antalya-prime" mark="МЯ" meta="Antalya Prime">Мехмет Языджи</hb-option></hb-select>
+  </div>
+  <div data-show-if="$.cc=Кипр">
+    <hb-select id="cs-pick-p-cy" label="Партнёр" placeholder="Партнёры с допуском на Кипр"><hb-option value="partner:cyprus-prime" mark="АГ" meta="Cyprus Prime">Андреас Георгиу</hb-option></hb-select>
+  </div>
+  <hb-notice tone="warn" icon="info" title="Нет партнёров с допуском в Грецию" data-show-if="$.cc=Греция">Заявка останется на стандартном распределении.</hb-notice>
+  <hb-notice tone="warn" icon="info" title="Страна заявки не задана" data-show-if="$.cc=-">Укажите страну, тогда появится список партнёров с допуском.</hb-notice>
+  <hb-switch label="Вне допуска" hint="Причина обязательна" data-roles="admin rpo mpo"></hb-switch>
+  <hb-textarea label="Причина обхода" rows="2" data-roles="admin rpo mpo"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=ОАЭ" data-act="need:#cs-pick-p-ae; $.partner=#cs-pick-p-ae; $.accept=waiting; log:$|partner|user-plus|in|Назначен партнёр|Срок принятия: 15 минут; toast:Партнёр назначен, ждём принятия">Назначить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=Таиланд" data-act="need:#cs-pick-p-th; $.partner=#cs-pick-p-th; $.accept=waiting; log:$|partner|user-plus|in|Назначен партнёр|Срок принятия: 15 минут; toast:Партнёр назначен, ждём принятия">Назначить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=Испания" data-act="need:#cs-pick-p-es; $.partner=#cs-pick-p-es; $.accept=waiting; log:$|partner|user-plus|in|Назначен партнёр|Срок принятия: 15 минут; toast:Партнёр назначен, ждём принятия">Назначить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=Португалия" data-act="need:#cs-pick-p-pt; $.partner=#cs-pick-p-pt; $.accept=waiting; log:$|partner|user-plus|in|Назначен партнёр|Срок принятия: 15 минут; toast:Партнёр назначен, ждём принятия">Назначить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=Турция" data-act="need:#cs-pick-p-tr; $.partner=#cs-pick-p-tr; $.accept=waiting; log:$|partner|user-plus|in|Назначен партнёр|Срок принятия: 15 минут; toast:Партнёр назначен, ждём принятия">Назначить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=Кипр" data-act="need:#cs-pick-p-cy; $.partner=#cs-pick-p-cy; $.accept=waiting; log:$|partner|user-plus|in|Назначен партнёр|Срок принятия: 15 минут; toast:Партнёр назначен, ждём принятия">Назначить</button>
+</hb-modal>
+
+<hb-modal id="cs-edit-client" title="Данные клиента" size="m" stack data-act="need:#ce-name; $.client.name=#ce-name; $.client.phone=#ce-phone; $.client.email=#ce-email; $.email=#ce-email; log:$.client|client|pencil|in|Данные клиента изменены|Имя: {#ce-name}. Email: {#ce-email}; toast:Данные клиента сохранены">
+  <hb-text-field id="ce-name" label="Имя" value="" data-f="$.client.name"></hb-text-field>
+  <hb-email-field id="ce-email" label="Email" value="" data-f="$.client.email"></hb-email-field>
+  <hb-phone-field id="ce-phone" label="Телефон" country="AE" data-f="$.client.phone" data-roles="admin"></hb-phone-field>
+  <p class="note" data-roles="admin">Телефон меняет только Админ.<hb-info-tip text="Телефон - ключ защиты клиента за агентом."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="cs-fix-share" title="Поправить долю" size="m" stack data-act="need:#cs-fs-r; $.share=#cs-fs-v; log:$|money|pencil|in|Ступень доли изменена|Новая доля {#cs-fs-v}%. Причина: {#cs-fs-r}; toast:Доля поправлена, запись ушла в денежный журнал">
+  <hb-select id="cs-fs-v" label="Ступень шкалы" required>
+    <hb-option value="30">Доля 30%</hb-option><hb-option value="40" selected>Доля 40%</hb-option><hb-option value="50">Доля 50%</hb-option>
+  </hb-select>
+  <hb-textarea id="cs-fs-r" label="Причина" rows="2" required></hb-textarea>
+  <hb-notice tone="warn" icon="triangle-alert" title="Закрытые поступления не меняются">Новая ступень пишется в денежный журнал.</hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Записать</button>
+</hb-modal>
+
+<hb-modal id="cs-why" title="Почему столько" size="m" stack data-act="toast:Расчёт балла показан">
+  <hb-kv>
+    <hb-fact label="Балл заявки">82 из 100</hb-fact>
+    <hb-fact label="Источник: кабинет агента">+20</hb-fact>
+    <hb-fact label="Бюджет выше порога">+25</hb-fact>
+    <hb-fact label="Готовый объект, срок до 3 месяцев">+22</hb-fact>
+    <hb-fact label="Контакт подтверждён">+15</hb-fact>
+    <hb-fact label="Ступень шкалы">Доля 40%</hb-fact>
+  </hb-kv>
+  <button slot="foot" type="submit" class="btn btn--acc" data-live-only>Понятно</button>
+</hb-modal>
+
+<hb-modal id="cs-disq" title="Дисквалифицировать заявку" size="m" stack data-act="need:#cs-dq-r; $.lostReason=#cs-dq-r; log:$|status|ban|bad|Заявка дисквалифицирована|Заявка закрыта как потерянная. Причина: {$.lostReason}; $.step=lost; $.status=lost; $.stage=-; $.stReason={$.lostReason}; $.stComment=0; $.stBy=Вы, только что; toast:Заявка дисквалифицирована: {$.lostReason}">
+  <hb-select id="cs-dq-r" label="Причина" required>
+    <hb-option value="bad-phone">Неверный номер</hb-option><hb-option value="dq-nolead">Клиент не оставлял заявку</hb-option><hb-option value="duplicate">Дубль заявки</hb-option><hb-option value="dq-irrelevant">Нерелевантный запрос</hb-option>
+  </hb-select>
+  <hb-notice icon="info" title="Только по перечню">Для рекламных заявок из перечня.<hb-info-tip text="Обычные заявки закрываются через блок «Статус»."></hb-info-tip></hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Дисквалифицировать</button>
+</hb-modal>
+
+<hb-confirm id="cs-spam" title="Отметить заявку как спам?" confirm="В спам" data-act="$.status=spam; $.step=spam; log:$|status|ban|bad|Заявка отмечена как спам|Ушла во вкладку «Спам»; toast:Заявка отмечена как спам">Заявка уйдёт во вкладку «Спам», вернуть можно.</hb-confirm>
+<hb-confirm id="cs-unassign" title="Снять исполнителя?" confirm="Снять" tone="danger" data-act="$.partner=-; $.accept=-; log:$|partner|users|bad|Исполнитель снят|Заявка вернулась на стандартное распределение; toast:Исполнитель снят">Заявка вернётся на стандартное распределение.</hb-confirm>
+<hb-confirm id="cs-del" title="Удалить заявку?" confirm="Удалить" tone="danger" word="УДАЛИТЬ" data-act="$.exists=0; log:$|status|trash-2|bad|Заявка удалена|Ушла в архив; toast:Заявка удалена, лежит в архиве">Заявка уйдёт в архив, тексты клоузеров сотрутся, запись в Bitrix24 удалится. Отменить нельзя.</hb-confirm>
+
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-loading shape="detail"></hb-loading>
+  <hb-empty kind="restricted" icon="lock" title="Карточка недоступна">Маркетингу открыты только заявки медиапартнёров.</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Карточка не загрузилась">Обновите страницу.</hb-empty>
+  <hb-notice tone="err" title="Партнёр не сменён">У нового партнёра нет допуска в страну.</hb-notice>
+  <hb-panel title="Заявка на паузе" tip="Пример: строка «Срок возврата» появляется только у заявки в статусе «Пауза». В этот день заявка вернётся в работу сама, событие попадёт в «Историю».">
+    <hb-kv two-cols>
+      <hb-fact label="Статус"><hb-badge status="paused"></hb-badge></hb-fact>
+      <hb-fact label="Срок возврата">20.12.2026</hb-fact>
+      <hb-fact label="Причина" full>Клиент в отъезде</hb-fact>
+      <hb-fact label="Поставил">Анна Петрова, 14.12.2026</hb-fact>
+    </hb-kv>
+  </hb-panel>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>НОВОЕ BIT-145 V6 п.29 (13.12.2026, добор «частично»): автоматическая переназначенность видна в «Истории страны» ОАЭ (9 декабря: «Партнёр не принял за 15 минут» и «Партнёр отказался», заявка у прежнего партнёра в «Потерянных»), ручная - «Сменить партнёра»; список «Потерянные у партнёра» - на странице 16.</li>
+<li>Строка «Открыть карточку, читать основную информацию, клиента и запрос, Sourcer»: панели «Основная информация», «Клиент и запрос», «Sourcer» (Админ, ФИН, РПО, МПО, МИ); РМ и МАР открывают только карточку страны медиапартнёра, без контактов (обёртка с ролями вокруг телефона и почты, плашка «Контакты клиента скрыты»); ФИН и РПО видят то же; Служебная «Фин.» = ФИН.</li>
+<li>Строка «Смотреть вкладки Заметки и История»: панели «Заметки и сообщения» и «История страны».</li>
+<li>Строка «Блок Реклама, Сведения»: панель «Реклама и сведения» (источник, застройщик-партнёр, категория передачи, балл и доля, след атрибуции; у карточки медиапартнёра кампания и ответы квиза), РМ и МАР видят только её на карточке медиапартнёра.</li>
+<li>Строка «Сохранить режим связи и ответственного»: сегмент «Режим связи» и кнопка «Сохранить» (Админ, РПО, МПО, МИ; ФИН смотрит); ответственного у Country Selection нет (см. строку п.37).</li>
+<li>Строка «Запросить статус»: кнопка в панели «Управление заявкой страны», подтверждение; на карточке без партнёра её нет, вместо неё плашка.</li>
+<li>Строка «Добавить внутренний комментарий»: панель «Заметки и сообщения», кнопка «Добавить», запись уходит в Bitrix24.</li>
+<li>Строка «Привязать сотрудника в Bitrix и повтор записи ответственного»: относится к Request без страны, на странице 22 (22-zayavki-card-request.html); здесь у страны ответственного нет.</li>
+<li>Строка «Следующий шаг: Указать страну»: относится к Request и зеркалу заявки сайта, страница 22; на этой странице следующий шаг у страны без партнёра - «Выбрать партнёра».</li>
+<li>Строка «Выбрать партнёра (с фильтром допуска)»: карточка Испании, блок «Что дальше» и окно «Выбрать партнёра» (список с допуском в страну, вариант «Распределение»).</li>
+<li>Строка «Назначить партнёра в обход рубежа допуска»: переключатель «Вне допуска» и обязательная причина в окнах «Выбрать партнёра» и «Сменить партнёра» (Админ, РПО, МПО).</li>
+<li>Строка «Страны заявки: Добавить страну»: кнопка и окно «Добавить страну»; «назвать страну для зеркала заявки сайта» - на странице 22.</li>
+<li>Строка «Перенести другому»: пункт «Сменить партнёра» в меню «⋯» (Админ, РПО, МПО; МИ и ФИН не видят); у закрытой карточки (Турция) пункт выключен.</li>
+<li>Строка «Смена статуса заявки сайта и агентской»: блок «Статус» и окно «Сменить статус» (причина обязательна, при «Потеряна» причина из списка и комментарий необязателен, комментарий уходит в сделку Bitrix24); Админ, РПО, МПО, МИ; у страны ФИН кнопку не видит (строка НОВОЕ п.54, ячейка ФИН пустая), смотр. ФИН остаётся у заявок сайта и агентской.</li>
+<li>Строка «Отметить как спам, Восстановить из спама»: пункты меню «⋯» с подтверждением; «Восстановить» выключен, пока заявка не в спаме.</li>
+<li>Строка «Дисквалифицировать»: пункт меню и кнопка на карточке медиапартнёра, окно с причиной из закрытого списка (Админ, РПО, МПО, МИ по перечню).</li>
+<li>Строка «Удалить лид и заявку»: пункт «Удалить заявку» в меню «⋯», подтверждение вводом слова (Админ, РПО, МИ; МПО не видит; ФИН смотрит).</li>
+<li>Строка «Правка имени и email клиента»: кнопка «Изменить» в панели «Клиент и запрос» и окно «Данные клиента» (Админ, РПО, МПО, МИ; ФИН смотрит).</li>
+<li>Строка «Правка телефона клиента»: поле телефона в том же окне видно только Админу.</li>
+<li>Строка «Снять исполнителя»: пункт меню «⋯» и подтверждение, только Админ.</li>
+<li>Строка «Вернуть закрытую карточку в работу»: пункт меню карточки Турции и подтверждение (Админ, РПО, МПО).</li>
+<li>Строка «Записи карточек страны (card-stage, card-note)»: стадия меняется блоком «Статус», заметка - панелью «Записи карточки страны» (Админ, РПО, МПО).</li>
+<li>Строка «Заметка команды, Обновление для агента, комментарий клоузеру»: выбор «Кому» (Команде, Агенту, Партнёру) и поле заметки.</li>
+<li>Строка «Ответ клиенту в Telegram, реакция, Написать в Telegram и Viber»: на странице 24 (24-zayavki-card-comms.html), ссылка в панели «Заметки и сообщения».</li>
+<li>Строка «Переписка с агентом и партнёрами»: кнопка «Написать» у Sourcer и пункты «Написать Closer», «Написать Sourcer» в меню, шторки переписки с привязкой к номеру заявки (Админ, РПО, МПО, МИ); полный вид - страница 24.</li>
+<li>Строка «Журнал записей Bitrix24»: кнопка «Журнал Bitrix24» в панели «Реклама и сведения» (Админ, МИ).</li>
+<li>Строка «Почему столько»: кнопка и окно с разбором балла (Админ, ФИН, РПО, МПО, МИ).</li>
+<li>Строка «Поправить долю руками»: кнопка и окно со ступенью шкалы, причиной и плашкой про закрытые поступления (Админ, РПО, МПО, МИ; ФИН смотрит).</li>
+<li>Строка НОВОЕ п.38, 39, 40 (Request: несколько стран, партнёры по странам): относится к Request, страница 22; здесь в окне «Добавить страну» есть выбор партнёра или «Стандартное распределение».</li>
+<li>Строка НОВОЕ п.43: окно «Добавить страну» из карточки страны, новая заявка копирует данные исходной, кроме страны; в истории Испании запись «Страна добавлена из HB-30141».</li>
+<li>Строка НОВОЕ п.44, 45: окно «Добавить проект», плашка с текстом «Housebook added a new project to the application.», запись в истории и в переписке с Closer; карточка Project.</li>
+<li>Строка НОВОЕ п.49, 51, 52: окно «Сменить партнёра» с обязательным комментарием; комментарий виден в «Заметки» и «История» и уходит в сделку Bitrix24.</li>
+<li>Строка НОВОЕ п.37: у Country Selection поля «Ответственный» нет, подсказка про Request без страны.</li>
+<li>Строка НОВОЕ п.54, 57, 58: блок «Статус», список как в кабинете клоузера (Новая, Установление контакта, Подбор, Показ, Бронь, Договор SPA, Покупка закрыта, Пауза, Потеряна), причина в «Заметки» и «История».</li>
+<li>Строка НОВОЕ п.55: в окне «Сменить статус» подпись «Локальный партнёр получит уведомление Housebook изменил статус заявки»; в истории строка «Партнёр уведомлён»; без партнёра подпись про отсутствие уведомления (Испания).</li>
+<li>Строка НОВОЕ п.68, 72 (лента WhatsApp с клиентом и отправка): страница 24.</li>
+<li>BIT-145 V3 раздел 2, п.8-23: «Основная информация» (Platform Opportunity ID, Lead number, Bitrix ID, AD Provider ID, AD Platform ID, Type Source, Source Category, Lead Source, Form Name, имя клиента, телефон, email, дата создания, текущий этап, тип заявки, страна у Country Selection); карточка Project (п.22) нарисована отдельной шторкой со своим ID и номером сделки; п.12 AD Platform ID нарисован уже сделанным.</li>
+<li>Раздел 6, п.38-45: п.38-40 в окне «Добавить страну» и на странице 22; п.41 создание дочерней заявки через Bitrix - фраза «В Bitrix создаётся сделка Country Selection, дочерняя к Request» в «i» плашки окна «Добавить страну» (13.12.2026, добор «частично»; прежняя заметка про текст плашки была неточной) и ID в Bitrix в «Основной информации»; п.42 страна в шапке; п.43 «Добавить страну»; п.44, 45 «Добавить проект» и сообщение партнёру.</li>
+<li>Раздел 7, п.46-48: кнопка «Запросить статус», уведомление партнёру в кабинет (текст подтверждения), действие только при назначенном партнёре (плашка у Испании).</li>
+<li>Раздел 8, п.49-53: «Сменить партнёра» в меню «⋯», выбор нового партнёра с допуском, комментарий в «Заметки» и в Bitrix24, у прежнего партнёра заявка в «Потерянные».</li>
+<li>Раздел 9, п.54-60: ручная смена статуса в блоке «Статус», уведомление партнёру, обязательная причина, причина в «Заметки» и «История», статусы как у клоузера, при «Потеряна» список из 16 причин (15 причин портала и запрет связи), комментарий необязателен.</li>
+<li>Этап 0: у каждой страны свой ID (co_...), номер HB, статус, партнёр и своя история; Project со своим ID (pr_...) и номером сделки; номер Request - сделка Bitrix; «Общее по Request: N событий» свёрнутой строкой; серая строка «Уже в работе по Request 58210» в панели «Заявки клиента» и плашка «Уже в работе по Request 58120» в окне «Добавить страну».</li>
+<li>НОВОЕ BIT-145 V4 R26, R31 (13.12.2026): карточка ОАЭ, панель «Дополнение от Sourcer» (дата, кто, состав, бюджет с прежним значением в «i», плашка «Уведомление ушло» партнёру) и события «Агент дополнил заявку», «Партнёру ушло уведомление о новых данных» в «Истории страны»; R29 (ответственному при Live Manager без Local Manager) в «i» панели и на странице 22.</li>
+<li>НОВОЕ BIT-145 V5 п.168 (13.12.2026): факт «Contact With» (Client / Agent) в шапках всех пяти карточек (ОАЭ, Испания, Турция, Project, медиапартнёр), у Турции Agent, остальные Client; в «i» отличие от «Режим связи».</li>
+<li>НОВОЕ BIT-145 V6 п.9, 18, 19, 25, 26, 28, 79, 80, 81 (13.12.2026): панель «Принятие партнёром» у ОАЭ (состояние «Принята», кем и когда, закреплена за клоузером, таблица «Партнёры по заявке» с исходами «Не принял за срок» (через 15 минут после назначения) и «Отказался» (в пределах 15 минут, причина «Отказ»), запись в «Потерянных» у не успевшего и отказавшегося) и у медиапартнёра (состояние «Ждёт принятия», плитка «До переназначения» 7 мин до 09:49, согласована со списком 16: назначена в 09:34; прежнего партнёра нет, других партнёров Турции в списках нет); события «Назначен партнёр», «Партнёр принял заявку», «Партнёр не принял за 15 минут», «Партнёр отказался» в «Истории страны» ОАЭ и Турции; кнопок за партнёра нет, «Сменить партнёра» прежняя; роли Админ, РПО, МПО, МИ (как у факта «Локальный партнёр»).</li>
+<li>НОВОЕ BIT-145 V6 п.106-109, 111, 178, 179 и V5 п.105, 106, 108, 109, 112, 113 (13.12.2026): панель «Подсостояния» у ОАЭ (Trying to Reach the Client, Client Reached, Preparing Selection, Waiting for Client, Viewings бейджами; текущее Preparing Selection, как на списках 12 и 16) и «Подсостояния и теги» у Project (Viewing Completed, Viewing Cancelled, Agreed to Paid Booking, Booking Agreement Signed, Booking Payment Completed, SPA (Main Agreement), SPA Payment и тег Contract: Draft, SPA, Deal, Lost; поле Contract Work Tag названо только в «i» у строк «Бронь» и «Договор SPA»; в статусе «Показ» горит только Viewings, как на 12 и 16); только просмотр, смена тегов дело партнёра (в «i»), роли Админ, РПО, МПО, МИ как у блока «Статус».</li>
+<li>НОВОЕ BIT-145 V3 п.58, V6 п.105 (13.12.2026, добор «частично»): срок возврата паузы - окно «Пауза до даты» с полем даты кита (hb-date-pick, обязательное) и кнопка «Пауза» под блоком статуса; пункта «Пауза» в окне статуса нет, паузу ставят только с датой; строка «Срок возврата» видна только у заявки на паузе (пример в «Состояниях макета»). Сам hb-status-block без поля даты, поэтому окно отдельное (НУЖЕН КОМПОНЕНТ: поле даты в окне смены статуса).</li>
+<li>НОВОЕ BIT-145 V6 п.102 (13.12.2026): факт «Комментарий агента» в «Основной информации» страны ОАЭ, как на странице 22.</li>
+<li>НОВОЕ BIT-145 V6 п.152, V5 п.205 (13.12.2026): в «Истории страны» ОАЭ события паузы (10 декабря вечером «пауза до 11.12.2026» с причиной и сроком, 11 декабря в 09:00 возврат; в паузе работы по заявке нет); в «Истории проекта» события Viewing Scheduled (11.12 15:05), Viewing Confirmed (12.12 12:05) и договора (Draft, 12.12 16:10).</li>
+<li>НОВОЕ BIT-145 V5 п.110 (13.12.2026): теги показа проекта: Viewing Scheduled (бывший Viewing Planned) и Viewing Confirmed рядом с Viewings, Viewing Completed, Viewing Cancelled; пройденные теги (Viewing Scheduled, Viewing Confirmed, Contract Draft) зелёные.</li>
+<li>НОВОЕ BIT-145 V6 п.202-205 (13.12.2026): события «Партнёр написал агенту» в «Истории страны» ОАЭ (не удалось связаться, заметка, запись разговора бейджем с иконкой; текст в формате «Комментарий от локального партнёра: «...»») и Турции (клиент отложил покупку до марта 2027; закрытие как «Дубль» 10.12 говорит, что тот же клиент ведётся в HB-30143). «История страны» ОАЭ и Турции показана Админ, ФИН, РПО, МПО, МИ (по плану у РМ и МАР История закрыта); отдельному событию роль выдать нельзя, hb-event не принимает data-roles, поэтому названия партнёров в событиях видны и ФИН.</li>
+<li>НУЖЕН КОМПОНЕНТ: вложение записи разговора в событии истории (hb-attach работает только внутри hb-msg); пока бейдж hb-badge с иконкой микрофона.</li>
+<li>Состояния: загрузка, нет доступа, ошибка загрузки, ошибка смены партнёра, пример заявки на паузе - блок «Состояния макета».</li>
+<li>Данные приведены к канону 14.12.2026: проект Сделка 58301 добавлен 11.12 14:10, показ назначен 11.12 15:05 на 19.12 12:00, подтверждён 12.12 12:05; пауза HB-30141 10.12 19:10 - 11.12 09:00 без пересечения с работой; лента по убыванию времени; «Срок возврата» только у заявки на паузе, в окне статуса нет пункта «Пауза»; комментарий агента про показы в декабре; причина закрытия HB-30119 без ссылки на чужой номер.</li>
+<li>НУЖЕН КОМПОНЕНТ: у блока статуса (hb-status-block) нет поля даты возврата для статуса «Пауза» (в кабинете клоузера срок паузы обязателен).</li>
+<li>НУЖЕН КОМПОНЕНТ: двухколоночная раскладка карточки «Подробнее» (слева сведения, справа «Управление заявкой страны» и «Заметки и сообщения»); в макете одна колонка в шторке.</li>
+<li>Строки фактов «Локальный партнёр» и «Телефон Sourcer» - hb-fact с data-roles: у закрытых ролей строка скрыта целиком, с подписью.</li>
+<li>Строки НОВОЕ п.70, 71, 73, 74 (переписка партнёра с клиентом, прокрутка истории, голос, файлы): страница 24 (24-zayavki-card-comms.html); здесь шторки переписки с Sourcer и Closer привязаны к номеру заявки (п.69, 76).</li>
+<li>Строка НОВОЕ п.78: в «Истории страны» события смены статуса, смены партнёра, добавления проекта, запроса актуализации и события клиента (ответ в Telegram).</li>
+<li>Решение владельца 12.12.2026: ФИН видит список стран заявки, кнопки «Добавить страну» у него нет.</li><li>Права ФИН по строкам НОВОЕ: «Добавить страну», «Добавить проект», ручная смена статуса и смена партнёра у ФИН скрыты (ячейки таблицы «·»); смотр. у ФИН остаётся на строках «Запросить статус», режим связи, заметки, правка имени и email, «Поправить долю».</li>
+<li>Вкладка карточки открыта и РМ, и МАР (карточка страны медиапартнёра, по плану); роли вкладки в оболочке поправлены.</li>
+<li>PO ID у Country Selection - ID её карточки (co_...), у Request - ID передачи, у Project - ID проекта. Поэтому в фактах одно поле «Platform Opportunity ID», отдельного «ID заявки страны» нет.</li>
+<li>Вид (проход 13.12.2026): справочная плашка «Карточка заявки страны» ушла в «i» панели «Открыть карточку»; факты и панели шторок остались фактами, плиток нет (сводных чисел нет).</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 35/35, пунктов BIT-145 39/39, самописного: 0, исправлено: убран data-view=fin у ручной смены статуса, «Добавить страну», «Добавить проект» и «Дисквалифицировать» (ФИН пусто по таблице); меню карточки медиапартнёра скрыто от РМ и МАР; полный список из 16 причин потери у всех блоков статуса; в основную информацию добавлены AD Provider ID, AD Platform ID, ID в Bitrix, ID страны, дата создания и прочие поля (п.8-23) на карточках Испании, Турции, Project и медиапартнёра; у закрытой Турции добавлены «Основная информация» и «Клиент и запрос»; в историю добавлено событие клиента (п.78); в заметки добавлены п.70-74, п.78 и права ФИН ; нужны компоненты: поле даты возврата у hb-status-block для статуса Пауза; двухколоночная раскладка карточки Подробнее; права на отдельной строке hb-fact ; не исправить: у вкладки card-cs в shell.js (NAV) нет ролей РМ и МАР, файлы _shared/ не правятся -->
+</body>
+</html>

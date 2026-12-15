@@ -1,0 +1,139 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Локальные партнёры · Набор · Лист ожидания - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="partnery" data-tab="waitlist" data-page-roles="admin rpo mpo">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <button type="button" class="btn btn--s" data-roles="admin rpo mpo" data-act="toast:Лист ожидания обновлён: новых заявок нет"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <button type="button" class="btn" data-roles="admin rpo" data-act="log:page:partnery-waitlist|export|download|sys|Выгрузка листа ожидания|CSV с 19 колонками; toast:Файл CSV сформирован: лист ожидания"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Экспорт CSV</button>
+</div>
+<p class="note">Кто оставил заявку на сайте. <hb-info-tip text="Если человек пишет повторно с того же телефона, заявка обновляется, а не задваивается: под датой видно, сколько раз он писал. Локального партнёра берите в работу: его заявку разберут два разных администратора. У агентов и застройщиков разбора нет."></hb-info-tip></p>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Заявки" value="6" note="кандидатов в листе ожидания"></hb-kpi>
+  <hb-kpi label="Локальные" value="4" note="из 6 заявок" ring="67"></hb-kpi>
+  <hb-kpi label="Ждут разбора" value="0" data-cnt="wait.state=pending" tone="warn" note="локальные партнёры без разбора"></hb-kpi>
+  <hb-kpi label="В работе" value="4" data-cnt="wait.state=taken" note="уже в заявках на подключение" href="32-partnery-applications.html"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-list-screen label="Лист ожидания">
+  <hb-option count="6" selected>Все заявки</hb-option>
+
+  <hb-notice slot="notice" tone="warn" icon="triangle-alert" title="Показаны не все заявки" data-roles="admin rpo mpo">Поиск и сортировка - только по загруженным. <hb-info-tip text="Список слишком длинный. Роль и страна уходят на сервер и учитывают весь список; поиск и сортировка работают только по уже загруженной части, а полный список пока выгрузить нечем."></hb-info-tip></hb-notice>
+
+  <hb-list-filter-bar slot="filters" data-roles="admin rpo mpo" search="Имя, почта, телефон, страна" for="wl-list" label="Фильтры листа ожидания">
+    <hb-filter label="Роль" all="Все роли"><hb-option>Локальный партнёр</hb-option><hb-option>Агент</hb-option><hb-option>Застройщик</hb-option></hb-filter>
+    <hb-filter label="Страна" all="Все страны"><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option><hb-option>Казахстан</hb-option></hb-filter>
+  </hb-list-filter-bar>
+
+  <hb-view key="list" label="Список" icon="list" selected>
+    <hb-col-table id="wl-list" label="Заявки кандидатов" sortable min-width="1500px">
+      <hb-col key="created" label="Подана" width="130px"></hb-col>
+      <hb-col key="role" label="Роль" width="150px"></hb-col>
+      <hb-col key="name" label="Кандидат" primary width="minmax(140px, 1fr)"></hb-col>
+      <hb-col key="contacts" label="Контакты" width="minmax(210px, 1.2fr)"></hb-col>
+      <hb-col key="place" label="Где работает" width="minmax(130px, 1fr)"></hb-col>
+      <hb-col key="from" label="Источник" nosort width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-col key="about" label="О себе" nosort width="minmax(240px, 1.3fr)"></hb-col>
+      <hb-col key="review" label="Разбор" nosort width="170px"></hb-col>
+      <hb-row key="w0" data-ent="wait:w0">
+        <hb-cell sort="2026-11-27"><span class="hbct__l1">27.11 14:05</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Тимур Р.</span></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 00 11">+971 50 000 00 11</a><a class="hbct__l2" href="mailto:timur.r@example.com">timur.r@example.com</a></hb-cell>
+        <hb-cell><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">Дубай</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Лендинг /pro/closer</span><span class="hbct__l2">google / cpc / uae-partners</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агентство 6 лет, RERA</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-live-only data-open="wl-take" data-roles="admin rpo mpo" data-show-if="$.state=pending"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Взять в работу</button><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-show-if="$.state=taken">уже в работе</a></hb-cell>
+      </hb-row>
+      <hb-row key="w1" data-ent="wait:w1">
+        <hb-cell sort="2026-11-26"><span class="hbct__l1">26.11 09:40</span><span class="hbct__l2">обращений: 3</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Ана М.</span></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+34 600 000 012">+34 600 000 012</a><a class="hbct__l2" href="mailto:ana.m@example.com">ana.m@example.com</a></hb-cell>
+        <hb-cell><span class="hbct__l1">Испания</span><span class="hbct__l2">Марбелья</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Лендинг /pro/closer</span><span class="hbct__l2">telegram / post / es-launch</span><span class="hbct__l2">ссылка ref-4821</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Русскоязычные клиенты, 3 года</span></hb-cell>
+        <hb-cell><a class="btn btn--link btn--t" href="32-partnery-applications.html">уже в работе</a></hb-cell>
+      </hb-row>
+      <hb-row key="w2">
+        <hb-cell sort="2026-11-25"><span class="hbct__l1">25.11 18:22</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Дмитрий К.</span></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+7 700 000 00 13">+7 700 000 00 13</a><a class="hbct__l2" href="mailto:dmitry.k@example.com">dmitry.k@example.com</a></hb-cell>
+        <hb-cell><span class="hbct__l1">Казахстан</span><span class="hbct__l2">Алматы</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Лендинг /pro/sourcer</span><span class="hbct__l2">прямой заход</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Брокер, 10 клиентов в год</span></hb-cell>
+        <hb-cell><span class="hbct__l2">не требуется</span></hb-cell>
+      </hb-row>
+      <hb-row key="w3">
+        <hb-cell sort="2026-11-25"><span class="hbct__l1">25.11 11:10</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Застройщик</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Reef Development</span></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 00 14">+971 50 000 00 14</a><a class="hbct__l2" href="mailto:info@reef-dev.example">info@reef-dev.example</a></hb-cell>
+        <hb-cell><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">Абу-Даби</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Лендинг /pro/developer</span><span class="hbct__l2">email / newsletter / dev-q4</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Три проекта в продаже</span></hb-cell>
+        <hb-cell><span class="hbct__l2">не требуется</span></hb-cell>
+      </hb-row>
+      <hb-row key="w4" data-ent="wait:w4">
+        <hb-cell sort="2026-11-24"><span class="hbct__l1">24.11 20:47</span><span class="hbct__l2">обращений: 2</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Сомчай П.</span></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+66 80 000 0015">+66 80 000 0015</a><a class="hbct__l2" href="mailto:somchai.p@example.com">somchai.p@example.com</a></hb-cell>
+        <hb-cell><span class="hbct__l1">Таиланд</span><span class="hbct__l2">Пхукет</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Лендинг /pro/closer</span><span class="hbct__l2">прямой заход</span></hb-cell>
+        <hb-cell><span class="hbct__l1">С 2019 года, команда 8</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-live-only data-open="wl-take-4" data-roles="admin rpo mpo" data-show-if="$.state=pending"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Взять в работу</button><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-show-if="$.state=taken">уже в работе</a></hb-cell>
+      </hb-row>
+      <hb-row key="w5" data-ent="wait:w5">
+        <hb-cell sort="2026-11-23"><span class="hbct__l1">23.11 13:31</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Ёлдаш А.</span></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+90 500 000 00 16">+90 500 000 00 16</a><a class="hbct__l2" href="mailto:yoldash.a@example.com">yoldash.a@example.com</a></hb-cell>
+        <hb-cell><span class="hbct__l1">Турция</span><span class="hbct__l2">Анталья</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Лендинг /pro/closer</span><span class="hbct__l2">facebook / cpc / tr-partners</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Продаю 5 лет, лицензия</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-live-only data-open="wl-take-5" data-roles="admin rpo mpo" data-show-if="$.state=pending"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Взять в работу</button><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-show-if="$.state=taken">уже в работе</a></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-view>
+
+  <hb-list-foot slot="foot" from="1" to="6" total="6" page="1" pages="1"></hb-list-foot>
+</hb-list-screen>
+
+<hb-confirm id="wl-take" title="Взять в работу?" confirm="Взять" data-act="$.state=taken; appl:ra_8f3k21.source=wait; log:$|take|arrow-right|in|Взята в работу|Кандидат передан в «Заявки на подключение»; log:appl:ra_8f3k21|wait|inbox|in|Заявка из листа ожидания|Кандидата взяли в работу из листа ожидания; toast:Заявка Тимура Р. в «Заявках на подключение», строка в листе стала «уже в работе»">Заявку Тимура Р. решат два администратора в «Заявках на подключение». Отмены нет.</hb-confirm>
+<hb-confirm id="wl-take-4" title="Взять в работу?" confirm="Взять" data-act="$.state=taken; appl:ra_5t1c90.source=wait; log:$|take|arrow-right|in|Взята в работу|Кандидат передан в «Заявки на подключение»; log:appl:ra_5t1c90|wait|inbox|in|Заявка из листа ожидания|Кандидата взяли в работу из листа ожидания; toast:Заявка Сомчая П. в «Заявках на подключение», строка в листе стала «уже в работе»">Заявку Сомчая П. решат два администратора в «Заявках на подключение». Отмены нет.</hb-confirm>
+<hb-confirm id="wl-take-5" title="Взять в работу?" confirm="Взять" data-act="$.state=taken; appl:ra_7q4b18.source=wait; log:$|take|arrow-right|in|Взята в работу|Кандидат передан в «Заявки на подключение»; log:appl:ra_7q4b18|wait|inbox|in|Заявка из листа ожидания|Кандидата взяли в работу из листа ожидания; toast:Заявка Ёлдаша А. в «Заявках на подключение», строка в листе стала «уже в работе»">Заявку Ёлдаша А. решат два администратора в «Заявках на подключение». Отмены нет.</hb-confirm>
+
+<div data-mock-only>
+<h2>Состояния макета</h2>
+<div class="stack">
+  <hb-loading shape="table" rows="4" label="Загружаем список"></hb-loading>
+  <hb-empty kind="genuine" icon="inbox" title="Заявок нет"><span>Проверьте лендинги и форму.</span></hb-empty>
+  <hb-empty kind="filtered" title="Под запрос ничего не подошло"></hb-empty>
+  <hb-notice tone="err" icon="circle-alert" title="Список не загрузился">Сервер не ответил. Нажмите «Обновить».</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Заявка не передана">На разбор - только «Локальный партнёр».</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Заявка не передана">Уже в работе, дубль отклонён.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Выгрузка не собрана">Сервер не ответил. Повторите выгрузку.</hb-notice>
+</div>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть таблицу, фильтры, поиск, «Обновить» (админ, РПО, МПО): страница открыта только им (data-page-roles); фильтры «Роль» и «Страна», поиск по имени, почте, телефону, стране, кнопка «Обновить» и подвал со счётом.</li>
+<li>Колонки таблицы как сейчас: Подана (с «обращений: N» при повторной подаче), Роль, Кандидат, Контакты (ссылки tel и mailto), Где работает, Источник (страница входа, utm или «прямой заход», реферальная ссылка), О себе, Разбор.</li>
+<li>«Взять в работу» (админ, РПО, МПО): кнопка только у строк «Локальный партнёр» без разбора; открывает подтверждение «Взять в работу?» с текстом «Отмены нет»; дубль отклоняется плашкой «Заявка не передана». У взятой заявки ссылка «уже в работе» на вкладку «Заявки на подключение», у агента и застройщика «не требуется».</li>
+<li>«Экспорт CSV» (админ, РПО; у МПО скрыта, как сейчас): кнопка в шапке; 19 колонок выгрузки включают «Похоже на спам, из 100», в таблице этой колонки нет.</li>
+<li>Состояния: загрузка, пусто («Заявок нет»), «Под запрос ничего не подошло», ошибки загрузки, передачи (не локальный партнёр, дубль) и выгрузки, плашка «Показаны не все заявки» при усечённой пачке.</li>
+<li>Вид (проход 13.12.2026): сверху четыре плитки со счётом (заявки, локальные партнёры, ждут разбора, в работе); справка по-прежнему в «i» у строки под кнопками, плашка «Показаны не все заявки» осталась предупреждением; таблица и окно без изменений.</li>
+<li>Пунктов BIT-145 для вкладки нет; держимся таблицы прав и справочника текущей админки.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: плашка «Показаны не все заявки» перенесена в слот notice списка; нужны компоненты: нет; не исправить: нет -->
+</body></html>

@@ -1,0 +1,10 @@
+/*
+ * Слой замка приложения из магазина (замысел «приложение агента в App Store и Google Play», раздел 7.8; запрос М8):
+ * src/components/partner/app/NativeLock.tsx (импорт отсюда). Окно - dialog кита во весь экран, непрозрачное: под ним
+ * ничего не видно, подложка того же цвета. Содержимое - пустое состояние кита (.empty--restricted) с кнопками кита по центру.
+ * Свои правила только под .app-lock, цвета и шаги токенами кита. Высота - оболочки (--hb-kab-h), как у приветствия.
+ */
+:where(.hb) dialog.app-lock { position: fixed; inset: 0 0 auto 0; width: 100%; max-width: none; height: var(--hb-kab-h, 100%); max-height: none; margin: 0; padding: 0; border: 0; background: var(--hb-page); color: var(--hb-ink); overflow: auto; overscroll-behavior: contain; }
+:where(.hb) dialog.app-lock[open] { display: grid; place-items: center; }
+:where(.hb) dialog.app-lock::backdrop { background: var(--hb-page); }
+:where(.hb) .app-lock__in { width: 100%; max-width: 440px; padding: var(--hb-sp-5); padding-bottom: max(var(--hb-sp-5), env(safe-area-inset-bottom)); }

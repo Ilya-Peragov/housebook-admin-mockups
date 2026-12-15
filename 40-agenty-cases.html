@@ -1,0 +1,163 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Агенты · Кейсы рефералки - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="agenty" data-tab="cases" data-page-roles="admin rpo mpo rm mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Связи, отправленные проверкой на разбор. <hb-info-tip text="Причины: совпадение идентичности, самореферал или цикл приглашений. Замороженная и аннулированная связь денег не платит. Действий над кейсом нет: решение о разморозке сюда не входит, только видимость."></hb-info-tip></p>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Открыто" value="6" note="ждут разбора" tip="Все связи, которые проверка отправила на ручной разбор." data-cnt="case.state=frozen,voided,unchecked,taken"></hb-kpi>
+  <hb-kpi label="Заморожено" value="4" tone="warn" note="из 6 кейсов" ring="67" tip="Замороженная связь денег не платит, пока её не разберут." data-cnt="case.state=frozen"></hb-kpi>
+  <hb-kpi label="Аннулировано" value="1" tone="err" note="цикл приглашений" data-cnt="case.state=voided"></hb-kpi>
+  <hb-kpi label="Не проверено" value="1" tone="warn" note="связь не записана" tip="Гейты проверки упали исключением, связь не записана, ссылка на агента остаётся." data-cnt="case.state=unchecked"></hb-kpi>
+</hb-kpi-grid>
+
+<div class="ov-grid ov-grid--even">
+  <hb-panel title="Причины" tip="Почему связь попала на разбор. Считается по таблице ниже.">
+    <button slot="actions" type="button" class="btn" data-roles="admin rpo mpo rm mi" data-act="toast:Кейсы обновлены"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+    <a slot="actions" class="btn" href="37-agenty-list.html" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-users-round"/></svg>К агентам</a>
+    <div class="stack">
+      <hb-share-bar label="Причины кейсов" total="6">
+        <hb-option value="3" tone="warn">Совпадение идентичности</hb-option>
+        <hb-option value="1" tone="2">Самореферал</hb-option>
+        <hb-option value="1" tone="err">Цикл приглашений</hb-option>
+        <hb-option value="1" tone="muted">Гейты упали</hb-option>
+      </hb-share-bar>
+      <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+    </div>
+  </hb-panel>
+  <hb-panel title="Признаки" tip="По каким признакам нашлось совпадение, у четырёх кейсов из шести; у остальных признаков нет.">
+    <hb-bar-list label="Признаки совпадения" name="Кейсов">
+      <hb-option value="2">Телефон</hb-option>
+      <hb-option value="2">Почта</hb-option>
+      <hb-option value="1">Код приглашения</hb-option>
+      <hb-option value="1">Имя</hb-option>
+    </hb-bar-list>
+  </hb-panel>
+</div>
+
+<hb-list-screen label="Кейсы разбора рефералки">
+  <hb-option count="6" selected data-cnt="case.state=frozen,voided,unchecked,taken">Открытые кейсы</hb-option>
+
+  <hb-list-filter-bar slot="filters" search="Имя или почта" for="cases-list" label="Поиск по кейсам"></hb-list-filter-bar>
+
+  <hb-view key="list" label="Список" icon="list" selected>
+    <hb-col-table id="cases-list" label="Кейсы разбора рефералки" sortable min-width="1020px">
+      <hb-col key="who" label="Кто" primary width="minmax(180px, 1fr)"></hb-col>
+      <hb-col key="match" label="Совпадение" width="minmax(180px, 1fr)"></hb-col>
+      <hb-col key="code" label="Код" width="minmax(320px, 1fr)"></hb-col>
+      <hb-col key="date" label="Дата" width="140px"></hb-col>
+      <hb-col key="agent" label="Агент" width="120px"></hb-col>
+      <hb-row key="c1" data-ent="case:c1" data-show-if="$.state!=resolved">
+        <hb-cell><span class="hbct__l1">Дмитрий С.</span><span class="hbct__l2">dmitri.s@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Анна К.</span><span class="hbct__l2">anna.k@example.com</span><span class="hbct__l2">по: телефон, почта</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" icon="triangle-alert" data-f="$.state">Заморожено</hb-badge><span class="hbct__l2">Совпадение идентичности</span></hb-cell>
+        <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026 14:20</span></hb-cell>
+        <hb-cell><a class="btn btn--link btn--t" href="37-agenty-list.html" data-roles="admin rpo mpo rm mi">Карточка</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кейса Дмитрий С." data-roles="admin rpo mpo rm mi">
+          <hb-item icon="copy" data-act="toast:Скопировано: dmitri.s@example.com" data-roles="admin rpo mpo rm mi">Скопировать почту</hb-item>
+          <hb-item icon="user-check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked" data-act="$.state=taken; log:$|case|user-check|in|Кейс взят в работу|Разбирает текущий пользователь; toast:Кейс взят в работу">Взять в работу</hb-item>
+          <hb-item icon="check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked,taken" data-act="$.state=resolved; log:$|case|check|in|Кейс решён|Связь разобрана, кейс ушёл из открытых; toast:Кейс решён, он ушёл из списка">Решить кейс</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row key="c2" data-ent="case:c2" data-show-if="$.state!=resolved">
+        <hb-cell><span class="hbct__l1">Елена П.</span><span class="hbct__l2">elena.p@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Елена П.</span><span class="hbct__l2">elena.p@example.com</span><span class="hbct__l2">по: код приглашения</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" icon="triangle-alert" data-f="$.state">Заморожено</hb-badge><span class="hbct__l2">Самореферал</span></hb-cell>
+        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 09:05</span></hb-cell>
+        <hb-cell><a class="btn btn--link btn--t" href="37-agenty-list.html" data-roles="admin rpo mpo rm mi">Карточка</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кейса Елена П." data-roles="admin rpo mpo rm mi">
+          <hb-item icon="copy" data-act="toast:Скопировано: elena.p@example.com" data-roles="admin rpo mpo rm mi">Скопировать почту</hb-item>
+          <hb-item icon="user-check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked" data-act="$.state=taken; log:$|case|user-check|in|Кейс взят в работу|Разбирает текущий пользователь; toast:Кейс взят в работу">Взять в работу</hb-item>
+          <hb-item icon="check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked,taken" data-act="$.state=resolved; log:$|case|check|in|Кейс решён|Связь разобрана, кейс ушёл из открытых; toast:Кейс решён, он ушёл из списка">Решить кейс</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row key="c3" data-ent="case:c3" data-show-if="$.state!=resolved">
+        <hb-cell><span class="hbct__l1">Марат Т.</span><span class="hbct__l2">marat.t@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Игорь Л.</span><span class="hbct__l2">igor.l@example.com</span></hb-cell>
+        <hb-cell><hb-badge tone="err" icon="triangle-alert" data-f="$.state">Аннулировано</hb-badge><span class="hbct__l2">Цикл приглашений</span></hb-cell>
+        <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12.2026 18:42</span></hb-cell>
+        <hb-cell><a class="btn btn--link btn--t" href="37-agenty-list.html" data-roles="admin rpo mpo rm mi">Карточка</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кейса Марат Т." data-roles="admin rpo mpo rm mi">
+          <hb-item icon="copy" data-act="toast:Скопировано: marat.t@example.com" data-roles="admin rpo mpo rm mi">Скопировать почту</hb-item>
+          <hb-item icon="user-check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked" data-act="$.state=taken; log:$|case|user-check|in|Кейс взят в работу|Разбирает текущий пользователь; toast:Кейс взят в работу">Взять в работу</hb-item>
+          <hb-item icon="check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked,taken" data-act="$.state=resolved; log:$|case|check|in|Кейс решён|Связь разобрана, кейс ушёл из открытых; toast:Кейс решён, он ушёл из списка">Решить кейс</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row key="c4" data-ent="case:c4" data-show-if="$.state!=resolved">
+        <hb-cell><span class="hbct__l1">Ольга В.</span><span class="hbct__l2">olga.v@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Нина Ф.</span><span class="hbct__l2">nina.f@example.com</span><span class="hbct__l2">по: телефон</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" icon="triangle-alert" data-f="$.state">Заморожено</hb-badge><span class="hbct__l2">Совпадение идентичности</span></hb-cell>
+        <hb-cell sort="2026-12-08"><span class="hbct__l1">08.12.2026 11:10</span></hb-cell>
+        <hb-cell><a class="btn btn--link btn--t" href="37-agenty-list.html" data-roles="admin rpo mpo rm mi">Карточка</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кейса Ольга В." data-roles="admin rpo mpo rm mi">
+          <hb-item icon="copy" data-act="toast:Скопировано: olga.v@example.com" data-roles="admin rpo mpo rm mi">Скопировать почту</hb-item>
+          <hb-item icon="user-check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked" data-act="$.state=taken; log:$|case|user-check|in|Кейс взят в работу|Разбирает текущий пользователь; toast:Кейс взят в работу">Взять в работу</hb-item>
+          <hb-item icon="check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked,taken" data-act="$.state=resolved; log:$|case|check|in|Кейс решён|Связь разобрана, кейс ушёл из открытых; toast:Кейс решён, он ушёл из списка">Решить кейс</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row key="c5" data-ent="case:c5" data-show-if="$.state!=resolved">
+        <hb-cell><span class="hbct__l1">Сергей Н.</span><span class="hbct__l2">sergei.n@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Нет связи</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" icon="triangle-alert" data-f="$.state">Не проверено</hb-badge><span class="hbct__l2">Связь не записана: гейты упали исключением</span></hb-cell>
+        <hb-cell sort="2026-12-05"><span class="hbct__l1">05.12.2026 16:33</span></hb-cell>
+        <hb-cell><a class="btn btn--link btn--t" href="37-agenty-list.html" data-roles="admin rpo mpo rm mi">Карточка</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кейса Сергей Н." data-roles="admin rpo mpo rm mi">
+          <hb-item icon="copy" data-act="toast:Скопировано: sergei.n@example.com" data-roles="admin rpo mpo rm mi">Скопировать почту</hb-item>
+          <hb-item icon="user-check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked" data-act="$.state=taken; log:$|case|user-check|in|Кейс взят в работу|Разбирает текущий пользователь; toast:Кейс взят в работу">Взять в работу</hb-item>
+          <hb-item icon="check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked,taken" data-act="$.state=resolved; log:$|case|check|in|Кейс решён|Связь разобрана, кейс ушёл из открытых; toast:Кейс решён, он ушёл из списка">Решить кейс</hb-item>
+        </hb-menu>
+      </hb-row>
+      <hb-row key="c6" data-ent="case:c6" data-show-if="$.state!=resolved">
+        <hb-cell><span class="hbct__l1">Ирина М.</span><span class="hbct__l2">irina.m@example.com</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Павел Д.</span><span class="hbct__l2">pavel.d@example.com</span><span class="hbct__l2">по: почта, имя</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" icon="triangle-alert" data-f="$.state">Заморожено</hb-badge><span class="hbct__l2">Совпадение идентичности</span></hb-cell>
+        <hb-cell sort="2026-12-02"><span class="hbct__l1">02.12.2026 10:48</span></hb-cell>
+        <hb-cell><a class="btn btn--link btn--t" href="37-agenty-list.html" data-roles="admin rpo mpo rm mi">Карточка</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кейса Ирина М." data-roles="admin rpo mpo rm mi">
+          <hb-item icon="copy" data-act="toast:Скопировано: irina.m@example.com" data-roles="admin rpo mpo rm mi">Скопировать почту</hb-item>
+          <hb-item icon="user-check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked" data-act="$.state=taken; log:$|case|user-check|in|Кейс взят в работу|Разбирает текущий пользователь; toast:Кейс взят в работу">Взять в работу</hb-item>
+          <hb-item icon="check" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.state=frozen,unchecked,taken" data-act="$.state=resolved; log:$|case|check|in|Кейс решён|Связь разобрана, кейс ушёл из открытых; toast:Кейс решён, он ушёл из списка">Решить кейс</hb-item>
+        </hb-menu>
+      </hb-row>
+    </hb-col-table>
+  </hb-view>
+
+  <hb-list-foot slot="foot" from="1" to="6" total="6" page="1" pages="1" data-cnt="case.state=frozen,voided,unchecked,taken"></hb-list-foot>
+</hb-list-screen>
+
+<hb-panel title="Журнал разбора" data-live-only><hb-day-timeline label="Журнал разбора кейсов" data-events="case:c1,case:c2,case:c3,case:c4,case:c5,case:c6"></hb-day-timeline></hb-panel>
+
+<div data-mock-only>
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-loading shape="table" rows="5"></hb-loading>
+  <hb-empty kind="genuine" icon="shield-check" title="Открытых кейсов нет">Автоматическая проверка не отправляла связи на ручной разбор.</hb-empty>
+  <hb-empty kind="filtered" icon="search-x" title="Под запрос ничего не подошло">Проверьте написание имени или почты.</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить кейсы">Попробуйте обновить список.<button slot="action" type="button" class="btn">Обновить</button></hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа">Вкладка «Кейсы рефералки» закрыта для вашей роли.</hb-empty>
+</div>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка таблицы прав «Смотреть таблицу, искать, открыть карточку агента»: роли admin, rpo, mpo, rm, mi в data-page-roles; ФИН, РК, МК, МАР, SMM, Утв. и служебным закрыто (МАР: кнопка «Кейсы разбора» в списке агентов прячется по П11).</li>
+<li>Таблица: колонки Кто, Совпадение (с признаками «по: ...»), Код (бейдж и причины), Дата, Агент.</li>
+<li>Поиск по имени и почте: строка фильтров над таблицей.</li>
+<li>Открыть карточку агента: ссылка «Карточка» в колонке «Агент» каждой строки.</li>
+<li>«Обновить» и «К агентам»: кнопки в панели «Причины» (были «Обновить» и ссылка «назад» в шапке).</li>
+<li>Меню «⋯» со строки: «Скопировать почту»; действий над кейсом (разморозка, закрытие) нет намеренно, решение владельца.</li>
+<li>Три вида кода: «Заморожено», «Аннулировано», «Не проверено» (связь не записана, связи нет, ссылка на агента остаётся).</li>
+<li>Пустые состояния «Открытых кейсов нет» и «Под запрос ничего не подошло», загрузка, ошибка, нет доступа: блок «Состояния макета».</li>
+<li>Пунктов BIT-145 нет.</li>
+<li>Вид (проход 13.12.2026): сверху четыре плитки (открыто, заморожено, аннулировано, не проверено), под ними рядом панели «Причины» (доли, кнопки «Обновить» и «К агентам», метка свежести) и «Признаки» (рейтинг), считаются по строкам таблицы; список без изменений.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 1/1, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего; нужны компоненты: нет; не исправить: нет -->
+</body></html>

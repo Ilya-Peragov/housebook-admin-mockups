@@ -1,0 +1,63 @@
+/* П162 «Каталог и цены»: шапка фильтров и карточки каталога (замечания Б3-15..Б3-23, 03.12.2026).
+   Каталог общий для кабинета агента (/partner/library), кабинета партнёра (/broker/library) и окна выбора: правила привязаны к
+   корню экрана `.hb-p162` (его ставит HbAgentLibrary), чужие экраны с `.ocard` не затронуты. Двойной класс - чтобы перебить
+   `.kab--agent ...` из hb-kab-ag-v2*.css независимо от порядка подключения. Цвета и размеры - только токены кита. */
+
+/* Б3-20: статус был написан дважды (бейдж «Сдан» и строка срока «Сдан»). На фото остаётся бейдж «Строится»; у сданного объекта
+   статус читается из строки срока. */
+.hb-p162.hb-p162 .ocard__pic > .ocard__tag.badge--ok { display: none; }
+
+/* Б3-21: бейдж статуса всегда слева вверху (на десктопе он стоял там, на телефоне уезжал вниз). На телефоне отметка «Выбрать» уже
+   занимает левый верх, поэтому бейдж стоит той же строкой правее неё (10 + 40 + 8). */
+.hb-p162.hb-p162 .ogrid .ocard__pic > .ocard__tag { left: 10px; top: 10px; right: auto; bottom: auto; }
+@container kab (max-width: 899px) {
+  .hb-p162.hb-p162 .ogrid:not(.ogrid--pick) .ocard__pic > .ocard__tag { left: calc(10px + var(--hb-h-touch) + 8px); }
+}
+
+/* Б3-23: «Выбрать» с галочкой на каждой карточке заметна сильнее самой карточки. Остаётся флажок в углу фото (подпись в aria-label),
+   касание 40. В окне выбора (`.ogrid--pick`) флажок и так без подписи, его стили свои. */
+.hb-p162.hb-p162 .ogrid:not(.ogrid--pick) .ocard__pick { width: var(--hb-h-touch); padding: 0; gap: 0; justify-content: center; }
+.hb-p162.hb-p162 .ogrid:not(.ogrid--pick) .ocard__pick > span:last-child { display: none; }
+
+/* Б3-23: ряд ровный. Карточки ряда растянуты по высоте (`.ogrid` stretch, `.ocard` height 100%), но цена повисала под текстом
+   разной длины: цена и доля прижаты к низу карточки. */
+.hb-p162 .ogrid { align-items: stretch; }
+.hb-p162 .ocard__b { display: flex; flex-direction: column; }
+.hb-p162 .ocard__b > .ocard__p { margin-top: auto; }
+
+/* Б3-18: доля одной строкой под ценой, без заливки; «От чего зависит» не в каждой карточке, а один раз у переключателя
+   «Показывать долю» (`.hb-p162__why`). */
+.hb-p162 .ocard__s { padding: 0; margin-top: 4px; border-radius: 0; background: none; }
+.hb-p162 .ocard__s > .pt-link { display: none; }
+.hb-p162 .fmeta > .hb-p162__why { order: 6; }
+
+/* Б3-15: сортировка и валюта той же высоты, шрифта и жирности, что кнопки фильтров (`.fbtn`: 40, 15/600). */
+.hb-p162 .fmeta :is(.fmeta__sort, .fmeta__cur) .cs__btn { min-height: var(--hb-h-touch); border-radius: var(--hb-r-m); font: 600 var(--hb-fs-ui)/1 var(--font-ui); }
+
+
+/* Б3-16: на телефоне поиск и «Все фильтры · N» одной строкой, «Страна или город» следующей; валюта делит строку с порядком. */
+/* Ширина считается по контейнеру кабинета `kab`, как в hb-kab-ag-objects.css (окно шире кабинета на ширину бокового меню). На десктопе чипы переносятся, как там. */
+@container kab (max-width: 899px) {
+  /* Быстрые чипы одной прокручиваемой строкой, а не столбцом из переносов (как в «Мой сайт»). */
+  .hb-p162 .fbar--wrap ~ .qchips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0; }
+  .hb-p162 .fbar--wrap ~ .qchips .pill { flex: none; }
+  /* Явный ряд: на окне уже 900 кит ставит .fbar колонкой, и тогда order/flex-basis ниже не работают (поле «Страна или город» уезжало за край, лупа поиска оказывалась под полем). */
+  .hb-p162 .fbar--wrap { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hb-p162 .fbar--wrap .fbar__row { display: contents; }
+  .hb-p162 .fbar--wrap .fbar__q { order: 1; flex: 1 1 0; min-width: 0; }
+  .hb-p162 .fbar--wrap .fbtn--all { order: 2; flex: none; width: auto; }
+  .hb-p162 .fbar--wrap .fbar__loc { order: 3; flex: 1 0 100%; }
+  .hb-p162 .fmeta__sort { flex: 1 1 200px; min-width: 200px; } /* «Сначала большая доля» целиком, иначе обрезается на 768; не помещается - переносится */
+  .hb-p162 .fmeta__cur { flex: 1 1 110px; min-width: 110px; }
+}
+
+/* Б3-22: бюджет «от» и «до» с видимыми подписями над полями (подсказка в поле стирается вводом). Разметку даёт HbFilterBar (`panelSelects`). */
+.rlab { display: grid; flex: 1 1 0; gap: 4px; min-width: 0; }
+.rlab > .note { font-size: var(--hb-fs-small); line-height: 20px; }
+
+/* Б3-15: на широком кабинете строка фильтров одной линией: «Все фильтры» не переносится на вторую строку (до правки не хватало ~10 px на 1440).
+   Кнопки чуть теснее (отступы 12/8 вместо 14/10) и зазор 6; ширина поля поиска (320) и подсказка целиком не меняются. */
+@container kab (min-width: 900px) {
+  .hb-p162 .fbar--wrap { gap: 8px; }
+  .hb-p162 .fbar--wrap .fbtn { padding: 0 8px 0 12px; }
+}

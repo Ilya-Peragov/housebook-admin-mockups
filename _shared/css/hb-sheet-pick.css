@@ -1,0 +1,36 @@
+/*
+ * HbSheetPick: шторка выбора из списка с поиском и поле-кнопка, которое её открывает (src/components/hb/HbSheetPick.tsx,
+ * импорт из самого компонента). Образец - Kit.pick и Kit.pickField макета приложения агента (maket/js/kit.js, css/app.css:
+ * .pk-q, .pk-list, .pk-i, .pk-n, .pk-c, .pkf). Шторка сама - HbDrawer в положении bottom (.drawer.drawer--bottom кита),
+ * строки - по образцу .sheet-list кита (во всю ширину шторки, высота 48). Цвета, гарнитуры и размеры только токенами кита.
+ */
+
+/* поиск и слова о пределе выбора над списком: остаются на месте, пока список прокручивается под ними (тело шторки .drawer__body
+   с полями 20). Поле поиска внутри - .search кита без своих полей: значок стоит, как у поиска «Объектов», 16 от левой рамки и по
+   середине поля (до 26.11.2026 поля липкого блока стояли на самом .search, и значок съезжал на рамку поля и вверх) */
+:where(.hb) .spick__q { position: sticky; top: -20px; z-index: 1; display: grid; gap: var(--hb-sp-2); margin: -20px -20px 0; padding: 20px 20px 4px; background: var(--hb-paper); }
+
+/* список: строки во всю ширину шторки, как .sheet-list; пункт - кнопка с ролью флажка или переключателя */
+:where(.hb) .spick { display: grid; margin: 0 -20px; padding: 0; list-style: none; }
+:where(.hb) .spick__i { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--hb-h-m); padding: 8px 20px; border: 0; background: none; font: 500 var(--hb-fs-ui)/20px var(--font-ui); color: var(--hb-ink); text-align: start; cursor: pointer; }
+@media (hover: hover) { :where(.hb) .spick__i:hover { background: var(--hb-sunken); } }
+:where(.hb) .spick__i:focus-visible { outline: var(--hb-ring); outline-offset: -3px; } /* кольцо внутри строки: строки стоят вплотную */
+:where(.hb) .spick__i[aria-disabled="true"] { color: var(--hb-ink-3); cursor: not-allowed; }
+@media (hover: hover) { :where(.hb) .spick__i[aria-disabled="true"]:hover { background: none; } }
+:where(.hb) .spick__t { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+:where(.hb) .spick__s { font-size: var(--hb-fs-small); font-weight: 400; line-height: 18px; color: var(--hb-ink-3); }
+:where(.hb) .spick__n { flex: none; font-size: var(--hb-fs-small); font-weight: 400; color: var(--hb-ink-3); font-variant-numeric: tabular-nums; }
+
+/* отметка справа: несколько - квадрат с галочкой, один - галочка у выбранного */
+:where(.hb) .spick__m { display: grid; place-items: center; flex: none; width: 22px; height: 22px; color: var(--hb-accent-text); }
+:where(.hb) .spick__m > .ic { width: var(--hb-ic-s); height: var(--hb-ic-s); visibility: hidden; }
+:where(.hb) .spick__i[aria-checked="true"] .spick__m > .ic { visibility: visible; }
+:where(.hb) .spick__m--box { border: 1.5px solid var(--hb-control); border-radius: var(--hb-r-xs); color: var(--hb-on-accent); }
+:where(.hb) .spick__i[aria-checked="true"] .spick__m--box { border-color: var(--hb-accent); background: var(--hb-accent); }
+
+/* поле-кнопка: вид поля .select кита, выбранное через запятую в одну строку, пустое - приглушённо */
+:where(.hb) .spick-f { overflow: hidden; text-align: start; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+:where(.hb) .spick-f__ph { color: var(--hb-ink-3); }
+/* пустое поле: подсказка переносится, а не режется многоточием. «Выберите одну или несколько стран» формы передачи шрифтом бренда
+   на 375 шире поля на несколько пикселей (запрос М10а); выбранное значение по-прежнему одной строкой с многоточием */
+:where(.hb) .spick-f > .spick-f__ph { white-space: normal; }

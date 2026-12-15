@@ -1,0 +1,104 @@
+/* Блоки «Тарифов» агента (`src/components/hb/HbHeatBlocks.tsx`): метка горячести, матрица «тип x горячесть», полоса «от - до»,
+   условия проекта, пример в деньгах, ступени горячести, подбор доли, короткий блок доли. Только токены кита `--hb-*`.
+   Перенесено из утверждённого макета `housebook-tarify-maket/maket-B.html` (вариант Б, 16.11.2026); запись - в `context/kit.md`,
+   раздел «Новые компоненты». */
+/* Н1. badge--heat (cold/warm/hot): метка горячести со значком; нужен потому, что badge--muted/warn/err читаются как статусы, а не как шкала */
+:where(.hb) .badge--heat{display:inline-flex;align-items:center;gap:8px}
+:where(.hb) .badge--heat .ic{width:14px;height:14px}
+:where(.hb) .badge--heat.badge--cold{background:var(--hb-sunken);color:var(--hb-ink-2)}
+:where(.hb) .badge--heat.badge--warm{background:color-mix(in srgb,var(--hb-warn) 16%,var(--hb-paper));color:var(--hb-warn)}
+:where(.hb) .badge--heat.badge--hot{background:color-mix(in srgb,var(--hb-err) 14%,var(--hb-paper));color:var(--hb-err)}
+/* Н2. HbHeatMatrix (.hm): матрица «тип заявки x горячесть», насыщенность клетки растёт с долей */
+:where(.hb) .hm{display:grid;gap:8px}
+:where(.hb) .hm__r{display:grid;grid-template-columns:minmax(180px,1.4fr) repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+:where(.hb) .hm__r--cold{grid-template-columns:minmax(180px,1.4fr) minmax(0,1fr)}
+:where(.hb) .hm__t{display:grid;gap:4px;align-content:center;padding:8px 4px}
+:where(.hb) .hm__h{display:flex;align-items:center}
+:where(.hb) .hm__c{display:grid;gap:4px;justify-items:start;padding:12px 12px;border-radius:var(--hb-r-m);border:1px solid var(--hb-line);background:color-mix(in srgb,var(--hb-accent) calc(var(--lvl,0)*22%),var(--hb-paper))}
+:where(.hb) .hm__c b{font:600 20px/1.2 var(--font-display)}
+:where(.hb) .hm__l{display:none;font-size:12px;color:var(--hb-ink-3)}
+:where(.hb) .hm--pct .hm__c b{font-size:18px}
+@media (max-width:639px){:where(.hb) .hm__r{grid-template-columns:repeat(3,minmax(0,1fr))} :where(.hb) .hm__r--head{display:none} :where(.hb) .hm__r--cold{grid-template-columns:minmax(0,1fr)}
+ .hm__t{grid-column:1/-1;padding:8px 0 0} :where(.hb) .hm__l{display:block} :where(.hb) .hm__c{padding:8px} :where(.hb) .hm__c b{font-size:17px}}
+/* Н3. HbRangeShare (.rng): «от - до» одной полосой с тремя ступенями */
+:where(.hb) .rng{display:grid;gap:8px;padding:16px;border:1px solid var(--hb-line);border-radius:var(--hb-r-l);background:var(--hb-paper)}
+:where(.hb) .rng__v{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px} :where(.hb) .rng__v b{font:600 28px/1.2 var(--font-display)}
+:where(.hb) .rng__bar{position:relative;height:10px;border-radius:var(--hb-r-pill);background:var(--hb-sunken);overflow:hidden}
+:where(.hb) .rng__bar i{position:absolute;top:0;bottom:0;background:var(--hb-ink-3)} :where(.hb) .rng__bar i.w{background:var(--hb-warn)} :where(.hb) .rng__bar i.h{background:var(--hb-err)}
+:where(.hb) .rng__s{display:grid;grid-template-columns:22% 1fr auto;gap:8px;font:600 14px/1.3 var(--font-ui)} :where(.hb) .rng__s small{display:block;font-weight:400;color:var(--hb-ink-3);font-size:12px}
+@media (max-width:639px){:where(.hb) .rng__s{grid-template-columns:1fr 1fr 1fr} :where(.hb) .rng__v b{font-size:24px}}
+/* Н4. HbConditionList (.cond): условия проекта, явно «указано» или «не указано» */
+:where(.hb) .cond{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+:where(.hb) .cond__i{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 16px;border:1px solid var(--hb-line);border-radius:var(--hb-r-m);background:var(--hb-paper)}
+:where(.hb) .cond__i p{margin:4px 0 0} :where(.hb) .cond__ic .ic{width:20px;height:20px}
+:where(.hb) .cond__i.is-set .cond__ic{color:var(--hb-ok)} :where(.hb) .cond__i.is-empty{background:var(--hb-sunken)} :where(.hb) .cond__i.is-empty .cond__ic{color:var(--hb-warn)}
+/* Н5. HbShareExample (.ex): пример в деньгах на реальной цене проекта */
+:where(.hb) .ex{display:grid;gap:8px;padding:16px;border:1px solid var(--hb-line);border-radius:var(--hb-r-l);background:var(--hb-tint)}
+:where(.hb) .ex__h{display:flex;gap:8px;align-items:center} :where(.hb) .ex__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+:where(.hb) .ex__g>div{display:grid;gap:4px;padding:8px 12px;border-radius:var(--hb-r-m);background:var(--hb-paper)} :where(.hb) .ex__g b{font:600 18px/1.2 var(--font-display)}
+@media (max-width:639px){:where(.hb) .ex__g{grid-template-columns:1fr}}
+/* Н6. HbHeatSteps (.hs): три ступени горячести с номером и пояснением */
+:where(.hb) .hs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+:where(.hb) .hs__i{position:relative;display:grid;gap:8px;align-content:start;padding:16px;border-radius:var(--hb-r-l);border:1px solid var(--hb-line);background:var(--hb-paper)}
+:where(.hb) .hs__i--cold{border-top:4px solid var(--hb-ink-3)} :where(.hb) .hs__i--warm{border-top:4px solid var(--hb-warn)} :where(.hb) .hs__i--hot{border-top:4px solid var(--hb-err)}
+:where(.hb) .hs__n{position:absolute;right:14px;top:10px;font:600 28px/1 var(--font-display);color:var(--hb-line)}
+@media (max-width:899px){:where(.hb) .hs{grid-template-columns:1fr}}
+/* Н7. HbSharePicker (.pk): «подберите свою долю», два переключателя и результат */
+:where(.hb) .pk{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;padding:16px;border:1px solid var(--hb-line);border-radius:var(--hb-r-l);background:var(--hb-paper)}
+:where(.hb) .pk__f{display:grid;gap:12px} :where(.hb) .pk__r{display:grid;gap:4px;align-content:center;padding:16px;border-radius:var(--hb-r-m);background:var(--hb-tint)} :where(.hb) .pk__r b{font:600 40px/1.1 var(--font-display)}
+@media (max-width:899px){:where(.hb) .pk{grid-template-columns:1fr}}
+/* Н8. HbShareShort (.sh): короткий блок доли в карточке объекта вместо списка из десяти строк */
+:where(.hb) .sh{display:grid;gap:12px;padding:16px;border-radius:var(--hb-r-l);background:var(--hb-tint)}
+:where(.hb) .sh__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px} :where(.hb) .sh__v{font:600 28px/1.2 var(--font-display);margin:0 8px}
+:where(.hb) .sh__heat{display:flex;flex-wrap:wrap;gap:8px 16px} :where(.hb) .sh__heat span{display:inline-flex;align-items:center;gap:8px}
+/* Н11. HbShareGrid (.sg): таблица долей «тип заявки x горячесть» в блоке партнёра; наибольшая доля на --hb-tint, в узком блоке короткие подписи (.sg__s) */
+:where(.hb) .sg-blk{container:sgb/inline-size}
+:where(.hb) .sg{display:grid;grid-template-columns:minmax(64px,1.15fr) repeat(3,minmax(0,1fr));font-size:var(--hb-fs-small);line-height:20px}
+:where(.hb) .sg__r{display:contents}
+:where(.hb) .sg__r>*{display:flex;align-items:center;justify-content:center;padding:8px 8px;border-bottom:1px solid var(--hb-line);min-width:0}
+:where(.hb) .sg__r:last-child>*{border-bottom:0}
+:where(.hb) .sg__r--head>*{padding-top:0;padding-bottom:8px}
+:where(.hb) .sg__r>.sg__t{justify-content:flex-start;padding-left:0;color:var(--hb-ink-2)}
+:where(.hb) .sg__c{font-weight:600}
+:where(.hb) .sg__c.is-max{background:var(--hb-tint);color:var(--hb-accent-text)}
+:where(.hb) .sg__c b.is-max{color:var(--hb-accent-text)}
+:where(.hb) .sg__r>.sg__cold{grid-column:2/-1;justify-content:flex-start;flex-wrap:wrap;gap:0 8px;padding-left:12px}
+:where(.hb) .sg__s{display:none}
+/* Бейдж горячести никогда не переносит и не рвёт слово. Подписи переключает ширина самого блока (контейнер .sg-blk), а не окна: на окне 1024 колонка блока около 342 px */
+:where(.hb) .sg .badge--heat{white-space:nowrap}
+@container sgb (max-width:519px){
+  :where(.hb) .sg{grid-template-columns:78px repeat(3,minmax(0,1fr))}
+  :where(.hb) .sg__f{display:none} :where(.hb) .sg__s{display:inline}
+  /* Шапка: поля ячейки 2, бейдж 12/16 с зазором 3 и полями 4, не шире ячейки */
+  :where(.hb) .sg__r--head>.sg__h{padding-inline:4px}
+  :where(.hb) .sg .badge--heat{gap:4px;padding:4px;max-width:100%;min-width:0}
+  :where(.hb) .sg .badge--heat .ic{width:12px;height:12px}
+}
+/* Блок уже 330: первая колонка 64, значок бейджа скрыт (ячейка меньше, бейдж без значка ~46) */
+@container sgb (max-width:329px){
+  :where(.hb) .sg{grid-template-columns:64px repeat(3,minmax(0,1fr))}
+  :where(.hb) .sg .badge--heat .ic{display:none}
+}
+/* Блок партнёра «Ваша доля и условия» (HbMoneyBlock, ветка closerCabinet с сеткой): плашка своей ссылки и группа «Условия» */
+:where(.hb) .sg-own{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px;border-radius:var(--hb-r-m);background:var(--hb-sunken)}
+:where(.hb) .sg-own>span{display:inline-flex;align-items:center;gap:8px;color:var(--hb-ink-2)}
+:where(.hb) .sg-own>b{font:600 18px/24px var(--font-display);color:var(--hb-ink)}
+:where(.hb) .sg-cond{margin-top:8px;padding-top:20px;border-top:1px solid var(--hb-line)}
+:where(.hb) .sg-cond__t{margin:0;font:600 14px/20px var(--font-display);color:var(--hb-ink)}
+:where(.hb) .sg-cond .kv dd{max-width:60%;margin:0;font-weight:500;text-align:right;color:var(--hb-ink)}
+@media (max-width:639px){:where(.hb) .sg-cond .kv dd{max-width:none;flex-basis:100%;text-align:left}}
+/* Н9. HbMinShare (.mn): «от X%» с пометкой «мин., холодный клиент» (снежинка и подпись) в таблице, карточках и карточке объекта */
+:where(.hb) .mn{display:inline-flex;flex-direction:column;align-items:flex-end;gap:4px} :where(.hb) .mn b{font-size:16px}
+:where(.hb) .mn__c{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.3;color:var(--hb-ink-2)} :where(.hb) .mn__c .ic{width:14px;height:14px}
+:where(.hb) .rng__v .note .ic{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+@media (max-width:639px){:where(.hb) .mn{align-items:flex-start}}
+/* Перелистывание «Тарифов»: страницы нажимаются кнопками (состояние живёт на экране), вид тот же, что у ссылок `.pager a` */
+:where(.hb) .pager button{display:inline-flex;align-items:center;justify-content:center;min-width:var(--hb-h-touch);height:var(--hb-h-touch);padding:0 8px;border:1px solid var(--hb-line);border-radius:var(--hb-r-m);background:var(--hb-paper);color:var(--hb-ink-2);font:inherit;font-weight:500;cursor:pointer}
+@media (hover: hover) { :where(.hb) .pager button:hover{border-color:var(--hb-control);color:var(--hb-ink)} }
+/* Н10. HbMinRow (.mnrow): компактная строка доли в карточке каталога и «Похожих» */
+:where(.hb) .mnrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0}
+:where(.hb) .mnrow__v{display:inline-flex;align-items:center;gap:8px} :where(.hb) .mnrow__v .ic{width:16px;height:16px;color:var(--hb-ink-3)}
+:where(.hb) .ocard__s.mnrow{display:flex}
+/* Кнопка «i» (HbInfoTip, вид и фокус в ките `.infotip`) прижата вправо, значок 24px, лежит над растянутой ссылкой карточки (z-index как у .pt-link), иначе клик откроет карточку */
+.hb .mnrow .mnrow__q{position:relative;z-index:2;margin-left:auto}
+.hb .mnrow .mnrow__q .ic{width:24px;height:24px}

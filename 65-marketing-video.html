@@ -1,0 +1,105 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маркетинг · Видео - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="marketing" data-tab="video" data-page-roles="admin rpo mpo rk mk rm mar mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <hb-seg label="Период" data-roles="admin rpo mpo rk mk rm mar mi" data-act-change="mkcfg:video.period=@value; toast:Период: @value. В демо заданы данные за 7 дней, остальные периоды показывают те же числа"><hb-option selected>7 дней</hb-option><hb-option>30 дней</hb-option><hb-option>Всё время</hb-option></hb-seg>
+</div>
+
+<p class="note" data-roles="admin rpo mpo rk mk rm mar mi">Страница только для просмотра. Период меняет только плитки <hb-info-tip text="График, разбивка по источникам и таблица всегда показывают свой срок. Записи, выгрузки и повтора рендера здесь нет."></hb-info-tip></p>
+
+<hb-kpi-grid cols="5" data-roles="admin rpo mpo rk mk rm mar mi">
+  <hb-kpi label="Всего" value="318" note="партнёры 121, агенты 197"></hb-kpi>
+  <hb-kpi label="Успешно" value="276" note="из 318 видео" ring="87"></hb-kpi>
+  <hb-kpi label="Ошибки" value="23" tone="err" note="19 в работе"></hb-kpi>
+  <hb-kpi label="Рендер" value="6 мин" note="в среднем, макс 41 мин"></hb-kpi>
+  <hb-kpi label="Создатели" value="84" note="партнёры 31, агенты 53"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-panel title="Динамика за 30 дней" tip="Два ряда по дням: видео агентов и видео локальных партнёров." data-roles="admin rpo mpo rk mk rm mar mi">
+  <hb-line-chart label="Видео по дням" name="Агенты" values="4,6,5,8,7,9,6,5,7,10,12,9,8,11,13,10,9,12,14,11,10,13,15,12,9,11,14,16,13,12" name2="Локальные партнёры" values2="2,3,2,4,3,5,3,2,4,5,6,4,3,5,6,4,4,5,7,5,4,6,7,5,4,5,6,8,6,5" labels="13.11|14.11|15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
+</hb-panel>
+
+<div class="hb-grid hb-grid--2">
+  <hb-panel title="Локальные партнёры" data-roles="admin rpo mpo rk mk rm mar mi">
+    <p class="note">31 создатель</p>
+    <hb-kv two-cols>
+      <hb-fact label="Всего">412</hb-fact>
+      <hb-fact label="За 7 дней">38</hb-fact>
+      <hb-fact label="За 30 дней">121</hb-fact>
+      <hb-fact label="В очереди">3</hb-fact>
+      <hb-fact label="Рендерится">4</hb-fact>
+      <hb-fact label="Рендерятся сегменты">2</hb-fact>
+      <hb-fact label="Сборка">1</hb-fact>
+      <hb-fact label="Готово">391</hb-fact>
+      <hb-fact label="Ошибка">9</hb-fact>
+      <hb-fact label="Не определено">1</hb-fact>
+      <hb-fact label="не расшифровано (stalled)">1</hb-fact>
+    </hb-kv>
+  </hb-panel>
+  <hb-panel title="Агенты" data-roles="admin rpo mpo rk mk rm mar mi">
+    <p class="note">53 создателя</p>
+    <hb-kv two-cols>
+      <hb-fact label="Всего">806</hb-fact>
+      <hb-fact label="За 7 дней">79</hb-fact>
+      <hb-fact label="За 30 дней">197</hb-fact>
+      <hb-fact label="В очереди">5</hb-fact>
+      <hb-fact label="Рендерится">6</hb-fact>
+      <hb-fact label="Рендерятся сегменты">1</hb-fact>
+      <hb-fact label="Сборка">2</hb-fact>
+      <hb-fact label="Готово">771</hb-fact>
+      <hb-fact label="Ошибка">14</hb-fact>
+      <hb-fact label="Не определено">7</hb-fact>
+    </hb-kv>
+  </hb-panel>
+</div>
+
+<hb-panel title="Последние видео" tip="25 новейших роликов обеих коллекций. Источник: видео локальных партнёров и агентов." data-roles="admin rpo mpo rk mk rm mar mi">
+  <hb-col-table id="recent-videos" label="Последние видео" sortable min-width="760px">
+    <hb-col key="created" label="Создано" width="130px"></hb-col>
+    <hb-col key="source" label="Источник" width="170px"></hb-col>
+    <hb-col key="title" label="Название" primary width="minmax(240px, 1.6fr)"></hb-col>
+    <hb-col key="status" label="Статус" width="170px"></hb-col>
+    <hb-col key="render" label="Рендер" width="90px" numeric></hb-col>
+    <hb-row key="v1"><hb-cell><span class="hbct__l1">12.12 14:08</span></hb-cell><hb-cell><hb-badge tone="muted">агент</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Dubai Hills Estate: обзор проекта</span></hb-cell><hb-cell><hb-badge tone="won">Готово</hb-badge></hb-cell><hb-cell><span class="hbct__l1">5 мин</span></hb-cell></hb-row>
+    <hb-row key="v2"><hb-cell><span class="hbct__l1">12.12 13:41</span></hb-cell><hb-cell><hb-badge tone="inWork">локальный партнёр</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Пхукет: вилла у моря</span></hb-cell><hb-cell><hb-badge tone="warn">Рендерится</hb-badge></hb-cell><hb-cell><span class="hbct__l1"></span></hb-cell></hb-row>
+    <hb-row key="v3" tone="err"><hb-cell><span class="hbct__l1">12.12 12:15</span></hb-cell><hb-cell><hb-badge tone="muted">агент</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Марбелья: квартира с террасой</span></hb-cell><hb-cell><hb-badge tone="err">Ошибка</hb-badge></hb-cell><hb-cell><span class="hbct__l1">41 мин</span></hb-cell></hb-row>
+    <hb-row key="v4"><hb-cell><span class="hbct__l1">12.12 11:02</span></hb-cell><hb-cell><hb-badge tone="inWork">локальный партнёр</hb-badge></hb-cell><hb-cell><span class="note">без названия</span></hb-cell><hb-cell><hb-badge tone="warn">В очереди</hb-badge></hb-cell><hb-cell><span class="hbct__l1"></span></hb-cell></hb-row>
+    <hb-row key="v5"><hb-cell><span class="hbct__l1">11.12 18:30</span></hb-cell><hb-cell><hb-badge tone="muted">агент</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Анталья: апартаменты для инвестора</span></hb-cell><hb-cell><hb-badge tone="warn">Рендерятся сегменты</hb-badge></hb-cell><hb-cell><span class="hbct__l1"></span></hb-cell></hb-row>
+    <hb-row key="v6"><hb-cell><span class="hbct__l1">11.12 16:47</span></hb-cell><hb-cell><hb-badge tone="inWork">локальный партнёр</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Дубай Марина: пентхаус</span></hb-cell><hb-cell><hb-badge tone="won">Готово</hb-badge></hb-cell><hb-cell><span class="hbct__l1">7 мин</span></hb-cell></hb-row>
+    <hb-row key="v7"><hb-cell><span class="hbct__l1">11.12 15:20</span></hb-cell><hb-cell><hb-badge tone="muted">агент</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Сборка</span></hb-cell><hb-cell><hb-badge tone="warn">не расшифровано (stalled)</hb-badge></hb-cell><hb-cell><span class="hbct__l1"></span></hb-cell></hb-row>
+  </hb-col-table>
+  <hb-fresh label="Обновлено 12.12.2026 14:12"></hb-fresh>
+</hb-panel>
+
+<h2 data-mock-only>Состояния макета</h2>
+<hb-loading shape="tiles" data-mock-only></hb-loading>
+<hb-loading shape="panel" data-mock-only></hb-loading>
+<hb-notice tone="err" icon="circle-alert" title="Ошибка 500" data-mock-only>Не удалось загрузить статистику видео.</hb-notice>
+<hb-empty icon="video" title="Видео ещё не создавали" compact data-mock-only>Ролики партнёров и агентов появятся здесь.</hb-empty>
+<hb-empty kind="restricted" icon="lock" title="Нет доступа" compact data-mock-only>Раздел для партнёрского отдела и маркетинга.</hb-empty>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть плитки: «Всего», «Успешно» (кольцо 87%), «Ошибки», «Рендер», «Создатели» (hb-kpi-grid на 5 колонок); плитки «Ср. рендер» нет, когда замеров нет (правило без прочерка из текущего экрана); открыто admin, rpo, mpo, rk, mk, rm, mar, mi (data-page-roles и data-roles).</li>
+<li>Смотреть график: панель «Динамика за 30 дней»; ряды агентов и локальных партнёров.</li>
+<li>Смотреть разбивку по статусам: две панели «Локальные партнёры» и «Агенты» (создатели, всего, 7 и 30 дней, статусы, незнакомый статус «не расшифровано (код)»).</li>
+<li>Смотреть «Последние видео»: таблица из 25 новейших (Создано, Источник, Название, Статус, Рендер), пустая таблица - в состоянии «Видео ещё не создавали».</li>
+<li>Переключатель периода: сегмент «7 дней / 30 дней / Всё время» вверху; меняет только плитки (плашка поясняет).</li>
+<li>Записи, выгрузки и повтора нет: строка с «i» сверху; кнопок действий на странице нет. Роли SMM, ФИН, Компл., Утв. не видят страницу.</li>
+<li>Состояния: загрузка, ошибка, пусто, нет доступа.</li>
+<li>Пунктов BIT-145 нет; расхождений по правам нет.</li>
+<li>Динамика за 30 дней - один hb-line-chart с двумя рядами и легендой: агенты сплошной линией, локальные партнёры второй серией (пунктир).</li>
+<li>Полоса плиток на 5 колонок есть в ките (hb-kpi-grid cols="5"): пятая плитка «Создатели» умещается в ряд.</li>
+<li>Вид (проход 13.12.2026): сводка стала пятью плитками (строка «Создатели» теперь плитка, у «Успешно» кольцо), вводная плашка стала строкой с «i», у «Последних видео» включена сортировка, метка свежести hb-fresh.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 1/1, пунктов BIT-145 0/0, самописного: 0, исправлено: полоса из 5 плиток (в ките нет 5 колонок, плитка «Создатели» переносилась отдельной строкой) заменена полосой из 4 плиток и строкой «Создатели»; нужны компоненты: график с несколькими рядами, полоса плиток на 5 колонок; не исправить: нет -->
+</body></html>

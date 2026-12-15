@@ -1,0 +1,178 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маркетинг · Реклама - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="marketing" data-tab="ads" data-page-roles="admin rm mar mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<hb-notice tone="warn" icon="alert-triangle" title="Запуск тратит деньги" data-roles="admin rm mar mi">Сборка и включённая кампания расходуют бюджет.<hb-info-tip text="Сборка оплачивает генерацию текстов и картинок. Включённая кампания сразу начинает тратить рекламный бюджет в Meta."></hb-info-tip></hb-notice>
+
+<hb-kpi-grid cols="5" data-roles="admin rm mar mi">
+  <hb-kpi label="Запуски" value="6" note="последние в списке" data-cnt="adl.exists=1"></hb-kpi>
+  <hb-kpi label="Сборка" value="2" tone="warn" note="идёт, одна стоит 22 минуты" data-cnt="adl.status=building"></hb-kpi>
+  <hb-kpi label="На паузе" value="1" note="ждёт включения" data-cnt="adl.status=paused"></hb-kpi>
+  <hb-kpi label="Активны" value="2" note="тратят бюджет" data-cnt="adl.status=active"></hb-kpi>
+  <hb-kpi label="Ошибка" value="1" tone="err" note="отказ Meta" data-cnt="adl.status=error"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-panel title="Запуск кампании" tip="Автозапуск рекламы Meta типа «клик в WhatsApp». Страна аудитории - только гео показа. Рынок - страна, объекты которой рекламируем. Страны, где кампания уже запущена, в списке не показываются." data-roles="admin rm mar mi">
+  <div class="stack">
+    <hb-select id="ad-aud" label="Аудитория" placeholder="Страна показа" data-roles="admin rm mar mi">
+      <hb-option value="SG" meta="английский">Сингапур</hb-option>
+      <hb-option value="AE" meta="английский">ОАЭ</hb-option>
+      <hb-option value="AU" meta="английский">Австралия</hb-option>
+      <hb-option value="CH" meta="немецкий">Швейцария</hb-option>
+      <hb-option value="GB" meta="английский">Великобритания</hb-option>
+      <hb-option value="IT" meta="итальянский">Италия</hb-option>
+      <hb-option value="other">Другая страна...</hb-option>
+    </hb-select>
+    <div class="hb-grid hb-grid--2">
+      <hb-text-field label="Код ISO" placeholder="Например, NO" hint="Для «Другой страны»" data-roles="admin rm mar mi"></hb-text-field>
+      <hb-select label="Язык" placeholder="Выберите язык" hint="Для «Другой страны»" data-roles="admin rm mar mi">
+        <hb-option value="en">Английский</hb-option><hb-option value="fr">Французский</hb-option><hb-option value="de">Немецкий</hb-option>
+        <hb-option value="it">Итальянский</hb-option><hb-option value="ru">Русский</hb-option><hb-option value="zh">Китайский</hb-option>
+      </hb-select>
+    </div>
+    <hb-text-field label="Название страны" placeholder="Необязательно, например Норвегия" hint="Для «Другой страны»" data-roles="admin rm mar mi"></hb-text-field>
+    <hb-select id="ad-market" label="Рынок" required placeholder="Что рекламируем" hint="Страны каталога с активными проектами" data-roles="admin rm mar mi">
+      <hb-option value="TH">Таиланд</hb-option><hb-option value="ES">Испания</hb-option><hb-option value="TR">Турция</hb-option>
+      <hb-option value="CY">Кипр</hb-option><hb-option value="AE">ОАЭ</hb-option><hb-option value="PT">Португалия</hb-option>
+    </hb-select>
+    <div class="hb-grid hb-grid--2">
+      <hb-number-field id="ad-budget" label="Бюджет в день" value="1500" unit="THB" hint="От 100 до 20000" data-roles="admin rm mar mi"></hb-number-field>
+      <hb-text-field label="Угол подачи" placeholder="Необязательно, например доходность аренды" data-roles="admin rm mar mi"></hb-text-field>
+    </div>
+    <hb-check id="ad-now" label="Запустить сразу" data-roles="admin rm mar mi" data-act-change="mkcfg:ads.now=@value"></hb-check>
+    <p class="note">Без флажка соберётся на паузе.<hb-info-tip text="Включить собранную кампанию можно кнопкой «Запустить» в списке запусков."></hb-info-tip></p>
+    <div class="row--gap">
+      <button type="button" data-show-if="mkcfg:ads.now=0" class="btn btn--acc" data-open="ads-build-ok" data-roles="admin rm mar mi" data-act="need:#ad-aud,#ad-market; adl:l7.exists=1; adl:l7.status=paused; adl:l7.aud=#ad-aud; adl:l7.market=#ad-market; adl:l7.route=Новая кампания; adl:l7.budget={#ad-budget} THB/день; log:adl:l7|launch|megaphone|sys|Кампания собрана|Собрана на паузе, бюджет {#ad-budget} THB в день; toast:Кампания собрана и стоит на паузе"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>Собрать кампанию</button>
+      <button type="button" data-live-only data-show-if="mkcfg:ads.now=1" class="btn btn--acc" data-open="ads-build-ok" data-roles="admin rm mar mi" data-act="need:#ad-aud,#ad-market; adl:l7.exists=1; adl:l7.status=active; adl:l7.aud=#ad-aud; adl:l7.market=#ad-market; adl:l7.route=Новая кампания; adl:l7.budget={#ad-budget} THB/день; log:adl:l7|launch|megaphone|sys|Кампания собрана|Собрана и запущена, бюджет {#ad-budget} THB в день; toast:Кампания собрана и запущена"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>Собрать кампанию</button>
+    </div>
+  </div>
+</hb-panel>
+
+<hb-panel title="Запуски" tip="Последние 20 запусков. Список обновляется раз в 5 секунд, пока есть незавершённые сборки. Язык объявлений - в шторке запуска. Фильтров и выгрузки нет." data-roles="admin rm mar mi">
+  <hb-col-table id="ads-launches" label="Запуски кампаний" min-width="1000px">
+    <hb-col key="aud" label="Аудитория" primary width="minmax(180px, 1fr)"></hb-col>
+    <hb-col key="market" label="Рынок" width="minmax(176px, 1fr)"></hb-col>
+    <hb-col key="status" label="Статус" width="130px"></hb-col>
+    <hb-col key="budget" label="Бюджет" width="150px"></hb-col>
+    <hb-col key="stage" label="Стадия" width="minmax(200px, 1.2fr)"></hb-col>
+    <hb-col key="go" label="" width="170px"></hb-col>
+    <hb-row key="l1" tone="warn" open="ads-launch-card" data-ent="adl:l1">
+      <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">ОАЭ</span><span class="hbct__l2">12.12.2026, 09:40</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.market" data-f-as="label">Таиланд</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="warn">Сборка</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 500 THB/день</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-show-if="$.stuck!=0">Адсет: 5 из 8</span><span class="hbct__l1" data-live-only data-show-if="$.stuck=0">Адсет: 6 из 8</span><hb-progress steps="8" value="62.5" label="Стадия сборки: 5 из 8"></hb-progress><span class="hbct__l2" data-show-if="$.stuck!=0">стоит 22 минуты</span><span class="hbct__l2" data-live-only data-show-if="$.stuck=0">идёт, возобновлено сегодня</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-show-if="$.stuck!=0" data-act="$.stuck=0; log:$|launch|refresh|sys|Сборка возобновлена|Стоявшая сборка продолжена; toast:Сборка возобновлена"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Возобновить</button></hb-cell>
+    </hb-row>
+    <hb-row key="l2" open="ads-launch-card" data-ent="adl:l2">
+      <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Австралия</span><span class="hbct__l2">12.12.2026, 10:05</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.market" data-f-as="label">Испания</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="warn">Сборка</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">2 000 THB/день</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Картинки: 2 из 8</span><hb-progress steps="8" value="25" label="Стадия сборки: 2 из 8"></hb-progress><span class="hbct__l2">идёт</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+    </hb-row>
+    <hb-row key="l3" open="ads-launch-card" data-ent="adl:l3">
+      <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Сингапур</span><span class="hbct__l2">11.12.2026, 17:20</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.market" data-f-as="label">ОАЭ</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="muted">На паузе</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 500 THB/день</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress><span class="hbct__l2">ждёт включения</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-mock-only><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Запустить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=paused" data-act="$.status=active; log:$|launch|play|in|Кампания запущена|Бюджет начал тратиться; toast:Кампания запущена"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Запустить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=paused,active" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+    </hb-row>
+    <hb-row key="l4" open="ads-launch-card" data-ent="adl:l4">
+      <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Великобритания</span><span class="hbct__l2">10.12.2026, 12:48</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.market" data-f-as="label">Испания</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="ok">АКТИВНА</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 500 THB/день</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress><span class="hbct__l2">с 10.12.2026, 13:02</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+    </hb-row>
+    <hb-row key="l5" tone="err" open="ads-launch-card" data-ent="adl:l5">
+      <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Италия</span><span class="hbct__l2">09.12.2026, 15:31</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.market" data-f-as="label">Кипр</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="err">Ошибка</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 200 THB/день</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Креативы: 3 из 8</span><hb-progress steps="8" value="37.5" label="Стадия сборки: 3 из 8"></hb-progress><span class="note">отказ Meta<hb-info-tip text="Meta отклонила картинку: превышен размер."></hb-info-tip></span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=error" data-act="$.status=building; log:$|launch|refresh|sys|Сборка запущена повторно|После отказа Meta сборка пошла заново; toast:Сборка запущена повторно"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Повторить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+    </hb-row>
+    <hb-row key="l6" open="ads-launch-card" data-ent="adl:l6">
+      <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Швейцария</span><span class="hbct__l2">22.08.2026, 11:10</span></hb-cell>
+      <hb-cell><span>неизвестен<hb-info-tip text="Запуск до разделения полей аудитории и рынка."></hb-info-tip></span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="ok">АКТИВНА</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 000 THB/день</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+    </hb-row>
+    <hb-row key="l7" open="ads-launch-card" data-ent="adl:l7" data-live-only>
+      <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Сингапур</span><span class="hbct__l2">Сегодня</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.market" data-f-as="label">Таиланд</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" data-f="$.status">На паузе</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 500 THB/день</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-show-if="$.status=paused" data-act="$.status=active; log:$|launch|play|in|Кампания запущена|Бюджет начал тратиться; toast:Кампания запущена"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Запустить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+    </hb-row>
+  </hb-col-table>
+</hb-panel>
+
+<hb-drawer id="ads-launch-card" title="Сингапур → ОАЭ" eyebrow="Запуск кампании" data-f-title="$.route" data-roles="admin rm mar mi">
+  <hb-progress steps="8" value="100" label="Стадии сборки: 8 из 8"></hb-progress>
+  <hb-kv two-cols>
+    <hb-fact label="Статус"><hb-badge tone="muted" data-f="$.status">На паузе</hb-badge></hb-fact>
+    <hb-fact label="Аудитория"><span data-f="$.aud" data-f-as="label">Сингапур</span></hb-fact>
+    <hb-fact label="Рынок"><span data-f="$.market" data-f-as="label">ОАЭ</span></hb-fact>
+    <hb-fact label="Язык">Английский</hb-fact>
+    <hb-fact label="Бюджет в день"><span data-f="$.budget" data-f-as="text">1 500 THB/день</span></hb-fact>
+    <hb-fact label="1. Тексты">Готово</hb-fact>
+    <hb-fact label="2. Картинки">Готово</hb-fact>
+    <hb-fact label="3. Креативы">Готово</hb-fact>
+    <hb-fact label="4. Кампания">Готово</hb-fact>
+    <hb-fact label="5. Адсет">Готово</hb-fact>
+    <hb-fact label="6. Объявления">Готово</hb-fact>
+    <hb-fact label="7. Атрибуция">Готово</hb-fact>
+    <hb-fact label="8. Итог">Собрана на паузе</hb-fact>
+    <hb-fact label="Креативы" full><a href="#feed1">Лента: Dubai Marina, обзор</a>, <a href="#story1">Сторис: Dubai Marina, обзор</a>, <a href="#feed2">Лента: Business Bay, доходность</a></hb-fact>
+  </hb-kv>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rm mar mi" data-show-if="$.status=paused" data-act="$.status=active; log:$|launch|play|in|Кампания запущена|Бюджет начал тратиться; toast:Кампания запущена"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Запустить</button>
+  <button slot="foot" type="button" class="btn" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button>
+  <button slot="foot" type="button" class="btn" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button>
+</hb-drawer>
+
+<hb-modal id="ads-build-ok" title="Кампания собирается" size="s" data-roles="admin rm mar mi">
+  <p>Запуск ОАЭ → Таиланд создан, сборка идёт в фоне.<hb-info-tip text="Тексты и картинки генерируются в фоне, список запусков обновится сам. Ошибка сборки придёт администраторам в Telegram."></hb-info-tip></p>
+</hb-modal>
+
+<h2 data-mock-only>Состояния макета</h2>
+<hb-loading shape="list" rows="3" data-mock-only></hb-loading>
+<hb-empty kind="genuine" icon="megaphone" title="Пока нет запусков" compact data-mock-only>Соберите первую кампанию формой выше.</hb-empty>
+<hb-empty kind="error" icon="alert-triangle" title="Запуски не загрузились" compact data-mock-only>Обновите страницу.</hb-empty>
+<hb-notice tone="err" icon="alert-triangle" title="Страна аудитории уже запущена" data-mock-only>Управляйте кампанией из мониторинга.<hb-info-tip text="Страны с запущенной кампанией в списке не показываются."></hb-info-tip></hb-notice>
+<hb-notice tone="warn" icon="alert-triangle" title="Список рынков не прочитался" data-mock-only>Сборка недоступна, пока рынки не загрузятся.</hb-notice>
+<hb-notice tone="ok" icon="check" title="Кампания включена" data-mock-only>Бюджет тратится.</hb-notice>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть список запусков и стадии сборки: панель «Запуски», колонка «Стадия», шторка запуска с восемью стадиями (Админ, РМ, МАР, МИ).</li>
+<li>«Собрать кампанию»: форма «Запуск кампании» и кнопка внизу формы, окно «Кампания собирается» после отправки.</li>
+<li>«Запустить» собранную кампанию: кнопка в строке запуска на паузе и в шторке; включает кампанию сразу, окна подтверждения нет (как в таблице прав). О расходе бюджета предупреждает плашка вверху страницы.</li>
+<li>«Возобновить» зависшую сборку: кнопка в строке запуска без движения больше 15 минут (первая строка).</li>
+<li>Расхождение П11: страны с уже запущенной кампанией в поле «Аудитория» не показываются; ответ 409 показан плашкой в состояниях.</li>
+<li>Поля формы: «Аудитория» (страна показа) с языком, «Другая страна...» (поля «Код ISO», «Язык», «Название страны»), «Рынок» (обязательный, из каталога), «Бюджет в день» 100-20000, «Угол подачи», флажок «Запустить сразу».</li>
+<li>Состояния: загрузка, пусто «Пока нет запусков», ошибка загрузки, ошибка рынков, запуск с ошибкой сборки (строка «Италия»), старый запуск без рынка (строка «Швейцария»).</li>
+<li>Маршруты partner-metrics и partner-map-refresh экран не вызывает, на макете их нет.</li>
+<li>Данных Google Ads нет, список без фильтров и выгрузки, как сейчас.</li>
+<li>BIT-145: отдельных пунктов нет.</li>
+<li>Вид (проход 13.12.2026): над формой пять плиток по строкам списка запусков (всего, сборка, на паузе, активны, ошибка; числа сходятся с таблицей), «Бюджет в день» и «Угол подачи» парой; полосы хода в таблице и шторке не тронуты и плитками не дублируются; плашка «Запуск тратит деньги» осталась как предупреждение.</li>
+<li>Шкала стадий сборки - hb-progress steps="8" в колонке «Стадия» и в шторке запуска, рядом текст стадии и факты по шагам.</li>
+<li>НУЖЕН КОМПОНЕНТ: отметка «идёт» на шкале стадий сборки (hb-progress показывает только пройдено и ждёт); на макете стадия, которая идёт, названа текстом.</li>
+<li>НУЖЕН КОМПОНЕНТ: два поля формы, видимые только при выборе «Другая страна...» (условное раскрытие); на макете показаны всегда с пометкой в подсказке.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: убрано окно подтверждения «Включить кампанию в Meta» (план: окна нет), кнопки «Запустить» включают сразу ; нужны компоненты: шкала стадий сборки, условное раскрытие полей «Другая страна...» ; не исправить: нет -->
+</body></html>

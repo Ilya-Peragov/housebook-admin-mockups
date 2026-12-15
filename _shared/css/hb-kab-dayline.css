@@ -1,0 +1,120 @@
+/* День по времени (HbDayLine, HbDayLineRow, HbDayNow, HbDayCard). Классы из утверждённого макета `glavnaya` (gd-tl, gd-ev, gd-now), на токенах кита. */
+:where(.hb) .dl { display: grid; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .dl__r { --dl-pl: 18px; --dl-pad: 16px; --dl-lead: 44px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 12px; padding-bottom: 12px; }
+:where(.hb) .dl__t { padding-top: 16px; text-align: right; color: var(--hb-ink-2); font-size: var(--hb-fs-small); font-variant-numeric: tabular-nums; font-weight: 600; }
+:where(.hb) .dl__c { position: relative; min-width: 0; padding-left: var(--dl-pl); border-left: 2px solid var(--hb-line); }
+:where(.hb) .dl__c::before { content: ""; position: absolute; left: -7px; top: 20px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: var(--hb-paper); border: 2px solid var(--hb-control); }
+:where(.hb) .dl__r.is-hot .dl__t { color: var(--hb-err); } /* прошедшее несделанное дело дня: красная точка и красное время */
+:where(.hb) .dl__r.is-hot .dl__c::before { border-color: var(--hb-err); background: var(--hb-err); }
+:where(.hb) .dl__r.is-free .dl__c { padding-block: 12px; padding-left: calc(var(--dl-pl) + 5px + var(--dl-pad) + var(--dl-lead) + 12px); color: var(--hb-ink-2); font-size: var(--hb-fs-small); }
+:where(.hb) .dl__now { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; color: var(--hb-err); font-weight: 600; font-size: var(--hb-fs-small); }
+:where(.hb) .dl__now span { width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+:where(.hb) .dl__now::after { content: ""; flex: 1; height: 2px; background: var(--hb-err); }
+:where(.hb) .dl-card { --dl-lead: 44px; display: grid; gap: 8px; padding: var(--dl-pad, 16px); border: 1px solid var(--hb-line); border-left: 5px solid var(--hb-control); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+:where(.hb) .dl-card.is-hot { border-left-color: var(--hb-err); }
+:where(.hb) .dl-card.is-done { opacity: 0.6; }
+:where(.hb) .dl-card__who .check { flex: none; }
+/* колонка lead: флажок, аватар или значок типа в одной колонке фиксированной ширины; название и ряд действий начинаются на одном левом крае */
+:where(.hb) .dl-card__lead { flex: none; display: grid; place-items: center; width: var(--dl-lead); }
+:where(.hb) .dl-card__ico { display: inline-grid; place-items: center; width: var(--hb-h-s); height: var(--hb-h-s); border-radius: 50%; background: var(--hb-tint); color: var(--hb-accent-text); }
+:where(.hb) .dl-card.has-lead > .dl-card__a { padding-left: calc(var(--dl-lead) + 12px); }
+:where(.hb) .dl-card__a:empty { display: none; }
+:where(.hb) .dl-card__end { display: inline-flex; align-items: center; flex: none; gap: 4px; }
+/* Дело с флажком: флажок и значки справа стоят на первой строке названия (центр к центру), а не по центру всей карточки. Высота строки названия одна - --dl-line. */
+:where(.hb) .dl-card:has(.dl-card__lead .check) { --dl-line: 25px; }
+:where(.hb) .dl-card:has(.dl-card__lead .check) .dl-card__h { align-items: flex-start; }
+:where(.hb) .dl-card:has(.dl-card__lead .check) .dl-card__who { align-items: flex-start; }
+:where(.hb) .dl-card:has(.dl-card__lead .check) .dl-card__who b { line-height: var(--dl-line); }
+:where(.hb) .dl-card:has(.dl-card__lead .check) .dl-card__lead { height: var(--dl-line); }
+:where(.hb) .dl-card__lead .check { align-items: center; }
+:where(.hb) .dl-card:has(.dl-card__lead .check) .dl-card__h > :is(.btn--icon, .dl-card__end) { margin-top: calc((var(--dl-line) - var(--hb-h-s)) / 2); }
+/* группа «Без времени» после дня: карточки подряд без колонки времени */
+:where(.hb) .dl-grp { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+:where(.hb) .dl-grp__h { margin: 16px 0 0; color: var(--hb-ink-2); font-size: var(--hb-fs-small); font-weight: 600; }
+:where(.hb) .dl-card.is-warn { border-left-color: var(--hb-warn); }
+:where(.hb) .dl-card__h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+:where(.hb) .dl-card__who { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 0; }
+:where(.hb) .dl-card__who > div { min-width: 0; }
+:where(.hb) .dl-card__who b { display: block; font-weight: 600; color: var(--hb-ink); overflow-wrap: anywhere; }
+:where(.hb) .dl-card__who b a { color: inherit; text-decoration: none; }
+@media (hover: hover) { :where(.hb) .dl-card__who b a:hover { text-decoration: underline; } }
+:where(.hb) .dl-card__who > div { flex: 1 1 auto; }
+/* части подписи (`.dl-sub`): часть переносится целиком, «·» стоит слева от части и в начале строки его нет - внутренний ряд сдвинут влево на ширину точки, внешний обрезает то, что вышло; одна часть шире строки - многоточие */
+:where(.hb) .dl-sub { display: block; overflow: hidden; }
+:where(.hb) .dl-sub__in { display: flex; flex-wrap: wrap; margin-left: -12px; }
+:where(.hb) .dl-sub__p { position: relative; box-sizing: border-box; max-width: 100%; min-width: 0; padding-left: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.hb) .dl-sub__p::before { content: "\00b7"; position: absolute; left: 4px; }
+:where(.hb) .dl-card__who > div > span { display: block; color: var(--hb-ink-2); font-size: var(--hb-fs-small); overflow-wrap: anywhere; }
+/* у карточки с «Взять» имя занимает всё оставшееся место: до двух строк с многоточием, подпись одной строкой; срок, «Взять» и стрелка по своему содержимому */
+:where(.hb) .dl-card__h:has(> .dl-card__take) > .dl-card__who { flex: 1 1 0; min-width: 0; }
+:where(.hb) .dl-card__h:has(> .dl-card__take) .dl-card__who b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+:where(.hb) .dl-card__h:has(> .dl-card__take) .dl-card__who > div > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+:where(.hb) .dl-card__a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+:where(.hb) .dl-card__a > .btn { flex: 0 0 auto; white-space: nowrap; }
+:where(.hb) .dl-card__h > :not(.dl-card__who) { flex: none; }
+:where(.hb) :is(.dl-card__h, .dl-card__end, .ch-list .drow__acts) > .btn--icon { flex: none; box-sizing: border-box; width: var(--hb-h-s); min-width: var(--hb-h-s); height: var(--hb-h-s); padding: 0; overflow: hidden; }
+:where(.hb) :is(.dl-card__h, .dl-card__end, .ch-list .drow__acts) > .btn--icon > .ic { flex: none; }
+:where(.hb) :is(.dl-card__h, .dl-card__end, .ch-list .drow__acts) > .btn--icon::before { inset: 0; } /* телефон и планшет (<=899): кит растягивает ::before кнопки S на -7px для зоны касания, и scrollWidth шеврона 37 при 30; overflow:hidden и так резал зону до 32 */
+:where(.hb) .dl-timer { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: var(--hb-r-pill); background: var(--hb-sunken); color: var(--hb-ink-2); font-size: var(--hb-fs-small); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(.hb) .dl-timer .ic { width: 14px; height: 14px; }
+:where(.hb) .dl-timer.is-late { background: color-mix(in srgb, var(--hb-err) 10%, var(--hb-paper)); color: var(--hb-err); }
+@media (max-width: 899px) {
+  :where(.hb) .dl__r { grid-template-columns: 44px minmax(0, 1fr); gap: 0 8px; }
+  :where(.hb) :is(.dl__r, .dl-grp) { --dl-pl: 14px; --dl-pad: 14px; }
+  :where(.hb) .dl__now span { width: 44px; }
+}
+@media (max-width: 519px) {
+  /* имя и подпись не уже ~120 px: срок уходит отдельной строкой под имя, шеврон остаётся справа в строке имени */
+  :where(.hb) .dl-card__h { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; }
+  :where(.hb) .dl-card__who { grid-column: 1; grid-row: 1; min-width: 0; }
+  :where(.hb) .dl-card__who > div { flex: 1 1 120px; min-width: 0; }
+  :where(.hb) .dl-card__h > :is(.btn--icon, .dl-card__end) { grid-column: 2; grid-row: 1; }
+  :where(.hb) .dl-card__h > :not(.dl-card__who, .btn--icon, .dl-card__end, .dl-card__take) { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+}
+@media (max-width: 767px) {
+  /* карточка с «Взять» на телефоне: первая строка - имя (до двух строк) и стрелка во всю ширину, вторая - срок слева, «Взять» у правого края */
+  :where(.hb) .dl-card__h:has(> .dl-card__take) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+  :where(.hb) .dl-card__h:has(> .dl-card__take) > .dl-card__who { grid-column: 1; grid-row: 1; }
+  :where(.hb) .dl-card__h:has(> .dl-card__take) > :is(.btn--icon, .dl-card__end) { grid-column: 2; grid-row: 1; justify-self: end; }
+  :where(.hb) .dl-card__h:has(> .dl-card__take) > .dl-timer { grid-column: 1; grid-row: 2; justify-self: start; }
+  :where(.hb) .dl-card__h:has(> .dl-card__take) > .dl-card__take { grid-column: 2; grid-row: 2; justify-self: end; }
+}
+@media (max-width: 599px) {
+  :where(.hb) .dl__r { grid-template-columns: 36px minmax(0, 1fr); gap: 0 8px; }
+  :where(.hb) :is(.dl__r, .dl-grp) { --dl-pl: 12px; --dl-pad: 12px; }
+  :where(.hb) .dl__now { gap: 8px; }
+  :where(.hb) .dl__now span { width: 36px; }
+  :where(.hb) .dl-card__a { gap: 8px; }
+}
+/* Списки Главной (`.ch-list`: «Не успели», «Без записей», «Без времени»): одна линия на широком экране, колонки аватара, текста, значка и кнопок общие у всех строк (подсетка),
+   правый край ряда кнопок один; нет клиента - нет слота аватара, текст встаёт на его место */
+:where(.hb) .ch-list .drow__acts:empty { display: none; }
+:where(.hb) .ch-list .ch-slot { visibility: hidden; pointer-events: none; }
+@media (max-width: 767px) { :where(.hb) .ch-list .ch-slot { display: none; } }
+:where(.hb) .ch-list .drow__t .badge { margin-left: 8px; vertical-align: middle; }
+:where(.hb) .ch-list .drow__s { min-width: 0; }
+/* подпись строки (текст дела, проект) переносится на любой ширине, без многоточия: «Отправить подборк...» на Главной (П179, замер робота 83) */
+:where(.hb) .ch-list .dl-sub__p { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+@media (min-width: 768px) {
+  :where(.hb) .ch-list .drows { grid-template-columns: auto minmax(0, 1fr) auto auto; column-gap: 12px; }
+  :where(.hb) .ch-list .drow { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+  :where(.hb) .ch-list .drow__lead { grid-column: 1; }
+  :where(.hb) .ch-list .drow__main { display: contents; }
+  :where(.hb) .ch-list .drow__b { grid-column: 2; }
+  :where(.hb) .ch-list .drow:not(:has(> .drow__lead)) .drow__b { grid-column: 1 / 3; }
+  :where(.hb) .ch-list .drow__x { grid-column: 3; justify-content: flex-start; }
+  :where(.hb) .ch-list .drow__acts { grid-column: 4; flex-wrap: nowrap; justify-content: flex-end; }
+}
+/* телефон: строка не выше ~124 px: аватар, имя и подпись со значком срока, под ними кнопки в один ряд; стрелка у правого верхнего края */
+@media (max-width: 767px) {
+  :where(.hb) .ch-list .drow { flex-wrap: wrap; align-items: flex-start; gap: 8px 8px; padding: 8px 12px; }
+  :where(.hb) .ch-list .drow__lead { flex: none; }
+  :where(.hb) .ch-list .drow__main { flex: 1 1 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 8px; min-height: 0; padding-right: 36px; }
+  :where(.hb) .ch-list .drow__b { display: contents; }
+  :where(.hb) .ch-list .drow__t { grid-column: 1 / -1; }
+  :where(.hb) .ch-list .drow__s { grid-column: 1; }
+  /* значок срока под подписью на всю ширину: подпись и причина не режутся многоточием (Б1-8) */
+  :where(.hb) .ch-list .drow__x { grid-column: 1 / -1; flex-basis: auto; justify-content: flex-start; }
+  :where(.hb) .ch-list .drow__acts { flex: 1 1 100%; flex-wrap: wrap; }
+  :where(.hb) .ch-list .drow__acts > .btn--icon { position: absolute; top: 8px; right: 8px; }
+}

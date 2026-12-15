@@ -1,0 +1,122 @@
+/*
+ * Добавки к hb-kab.css для страниц группы 6-2 (админка, /admin/closer-admission/[id] ... /admin/library/telegram-prices).
+ * Источник: gruppa-6-2.css макетов. Все селекторы под корнем `:where(.hb)`. Кандидаты в расширение кита
+ * (README-6-2.md, «Свой CSS»); пока их там нет, живут отдельным файлом, как hb-kab-6-1.css.
+ */
+
+/* 1. Редактор ячейки (поле и две кнопки) в карточке .tbl--stack на телефоне шире строки: кнопки переносятся под поле. */
+@media (max-width: 639px) {
+  :where(.hb) .tbl--stack .cell:has(> .input) { flex-wrap: wrap; }
+}
+
+/* 2. Список слева и содержимое справа (правила страны, автообновление цен): на узком экране содержимое уходит под список. */
+:where(.hb) .split { display: flex; flex-wrap: wrap; gap: 24px; }
+:where(.hb) .split > :first-child { flex: 1 1 200px; min-width: 0; }
+:where(.hb) .split > :last-child { flex: 999 1 300px; min-width: 0; }
+
+/* 3. Карточка-кнопка (канбан обращений, кандидат в разборе переписок, раскрывающиеся строки): текст слева, как у article.panel. */
+:where(.hb) .board button.panel, :where(.hb) button.panel.stack { text-align: left; align-items: stretch; font: inherit; color: inherit; cursor: pointer; }
+
+/* 4. Широкая таблица (поступления комиссии, лиды сайта): отступ ячеек 12 px; перенос заголовков даёт .tbl--wrap-head из hb-kab-6-1.css. */
+:where(.hb) .tbl--wrap-head :is(th, td) { padding-inline: 12px; }
+
+/* 5. Таблица лидов сайта: телефон не переносится. */
+:where(.hb) .tbl--nowrap-phone td[data-label="Телефон"] { white-space: nowrap; }
+
+/* Многострочный текст правила и журнала: переводы строк хранятся в значении и должны доехать до глаз. */
+:where(.hb) .pre-line { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* Список коротких пунктов в форме (главное, риски): поле в .cell занимает остаток строки, а не 9em ячейки таблицы. */
+:where(.hb) .stack--s > .cell > .input { flex: 1; width: auto; }
+/* строка таблицы открывает карточку по щелчку в любом месте (клавиатуре служит кнопка с именем в первой ячейке) */
+:where(.hb) .tbl tr.is-open { cursor: pointer; }
+@media (hover: hover) { :where(.hb) .tbl tr.is-open:hover > td { background: var(--hb-sunken); } }
+
+/* Подпись-тревога в строке таблицы: разговор без исполнителя, просьба о живом человеке (требование владельца 15.09.2026: не терять красный сигнал). */
+:where(.hb) .t-err { color: var(--hb-err); }
+/* Обёртка страницы админки (AdminKitPage) внутри колонки .kab__main оболочки: детям остаётся её сетка и зазор. */
+:where(.hb) .kab__page { display: contents; }
+
+/* Широкая таблица лидов (аудит экранов 05.11.2026): в прокручиваемой рамке последняя колонка действий («Удалить лид»,
+   «Не спам, отправить») прилипает к правому краю и остаётся под рукой, а не уезжает за край вместе с прокруткой.
+   Только таблица на экране: на телефоне (<640) строки складываются в карточки, и колонка стоит в карточке как есть. */
+@media (min-width: 640px) {
+  :where(.hb) .tbl--act-sticky :is(th, td):last-child { position: sticky; right: 0; z-index: 1; background: var(--hb-paper); box-shadow: inset 1px 0 var(--hb-line); }
+  :where(.hb) .tbl--act-sticky thead th:last-child { background: var(--hb-sunken); }
+  /* Колонка «Последнее действие» агентских лидов перед липкой не сжимается до букв (HBR-471 Н44: «Пос. дей. исп.»): уже ширины нет - таблица прокручивается внутри рамки. */
+  :where(.hb) .tbl--act-sticky[data-guide="admin.leads.partner.table"] :is(th, td):nth-last-child(2) { min-width: 104px; }
+  /* HBR-471 Н44 (вторая попытка, замер на деве): таблица шире рамки на 76 px (1194 при рамке 1118 на 1440), липкая «Удалить» без прокрутки накрывала 60 px соседней колонки («Пос дей», обрезанные значения). Липкая колонка в этой таблице действует только там, где таблица помещается (от 1560 px, прилипать нечему); уже - колонка идёт в потоке в конце, таблица листается внутри рамки. */
+  @media (max-width: 1559px) { :where(.hb) .tbl--act-sticky[data-guide="admin.leads.partner.table"] :is(th, td):last-child { position: static; box-shadow: none; } }
+  @media (hover: hover) { :where(.hb) .tbl--act-sticky tbody tr:hover td:last-child {background: color-mix(in srgb, var(--hb-sunken) 50%, var(--hb-paper));} } /* непрозрачно: липкая ячейка закрывает уехавшие */
+}
+
+/* Карточка на телефоне: имя клиента в строке агентских лидов (кнопка без переноса) раздувало дорожку сетки шире экрана,
+   и «Удалить лид» уезжал за край. Дорожка не шире рамки, длинное имя переносится. */
+@media (max-width: 639px) {
+  :where(.hb) .tbl--act-sticky tbody { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb) .tbl--act-sticky td > .btn { white-space: normal; max-width: 100%; text-align: end; }
+}
+
+/* Таблицы лидов влезают в экран (решение владельца 24.11.2026, модификатор `.tbl--fit`: заявки сайта, агентские, спам, база агентов).
+   Замер на живых данных дева (24.11.2026) показал, что раздувало:
+   - имя клиента это `.btn`, а `.tbl :is(.btn, .pill) { white-space: nowrap }` (hb-kab-raskladka.css) не даёт ему переноситься;
+   - `.tbl :is(td, tbody th) { overflow-wrap: break-word }` не сужает минимальную ширину: комментарий базы агентов без пробелов
+     растянул колонку до 19 872 px (таблица 21 084 px), текст обращения в спаме и причины-плашки в одну строку (1 019 px)
+     тянули «Спам» до 1 990 px;
+   - длинные телефон, метка источника, локальный партнёр, почта и сотни строк «Теплоты» и «Качества» у агентских лидов.
+   Теперь текстовые колонки режутся в одну строку с многоточием (ячейка не шире --fit-w), полный текст лежит в `data-tip`;
+   отступы и кегль теснее, вертикальный отступ 8 px, заголовки переносятся по словам; статус, теплота и качество в агентских
+   лидах держат не больше трёх строк (`.fit-clip`, полный список в подсказке и в карточке заявки). Сумма ширин колонок
+   укладывается в рамку при окне 1440 и шире (в окне 1280 агентским лидам с двенадцатью колонками остаётся небольшая прокрутка).
+   На телефоне (<640) карточки `.tbl--stack` как были. */
+@media (min-width: 640px) {
+  :where(.hb) .tbl--fit { --fit-w: 88px; }
+  :where(.hb) .tbl--fit th { padding-inline: 4px; font-size: var(--hb-fs-min); white-space: normal; }
+  :where(.hb) .tbl--fit td { padding: 8px 4px; font-size: var(--hb-fs-cap); }
+  :where(.hb) .tbl--fit :is(td[data-label="Имя"], td[data-label="Клиент"], td[data-label="Агент"], td[data-label="Обращение"], td[data-label="Комментарий"], td[data-label="Локальный партнёр"], td[data-label="Источник"], td[data-label="Причины"], td[data-label="Телефон"]) { max-width: var(--fit-w); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :where(.hb) .tbl--fit td[data-label="Телефон"] { max-width: 140px; }
+  :where(.hb) .tbl--fit td[data-label="Телефон"] > small { overflow: hidden; text-overflow: ellipsis; }
+  :where(.hb) .tbl--fit :is(td[data-label="Имя"], td[data-label="Клиент"]) > :is(.btn--link, .btn--quiet, small) { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  :where(.hb) .tbl--fit td[data-label="Имя"] > small { white-space: nowrap; }
+  /* Строка рекламного лида (26.11.2026): в колонке «Имя» под именем стоят метка, кнопка и подпись заявки. Колонка шире (под
+     кнопку «Подтвердить»: 123 px текста и отступов .btn--s + 10 px отступов ячейки = 133, запас до 136; кнопка в одну строку), метка и подпись без `data-tip` переносятся на вторую строку, кнопка не режется; многоточие
+     остаётся на имени и почте. Затронуто только `td[data-label="Имя"]` в `.tbl--fit`: заявки сайта (метки «Подозрительный»,
+     «Ждёт разбора», «Ждёт подтверждения», кнопки «Подтвердить»/«Открыть», подпись разметки). */
+  :where(.hb) .tbl--fit td[data-label="Имя"] { max-width: 136px; }
+  :where(.hb) .tbl--fit td[data-label="Имя"] .badge { max-width: 100%; white-space: normal; line-height: 1.25; text-align: left; }
+  :where(.hb) .tbl--fit td[data-label="Имя"] > small:not([data-tip]) { white-space: normal; }
+  :where(.hb) .tbl--fit td[data-label="Имя"] > .btn--s:not(.btn--quiet) { display: block; width: fit-content; max-width: 100%; overflow: hidden; white-space: nowrap; text-align: center; margin-top: 4px; }
+  :where(.hb) .tbl--fit td[data-label="Источник"] .chips { flex-wrap: nowrap; }
+  :where(.hb) .tbl--fit td[data-label="Источник"] .stack > .note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :where(.hb) .tbl--fit td[data-label="Причины"] .chips { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :where(.hb) .tbl--fit .fit-clip { max-height: 72px; overflow: hidden; }
+  /* HBR-471 Н44 (06.12.2026): в агентских лидах «Статус» и «Теплота клиента» резались ПОСРЕДИ строки (замер на деве: 38 из 40 ячеек
+     «Статус» на 1440; max-height 48 px при строке 22 px, плашка + стадия + «Нет связи» не влезали) и стояли по 60-117 px. Теперь
+     «Клиент», «Агент» и «Локальный партнёр» не уже 120 px (имя из трёх-четырёх букв нечем читать), «Статус» и «Теплота клиента»
+     не уже 150 px, а у «Статуса» клипа нет вовсе (плашка, стадия и «Нет связи» - ограниченный набор), у «Теплоты» он три строки. Таблица и так листается внутри рамки; полный текст по-прежнему в подсказке ячейки. */
+  :where(.hb) .tbl--fit[data-guide="admin.leads.partner.table"] :is(td[data-label="Клиент"], td[data-label="Агент"], td[data-label="Локальный партнёр"]) { min-width: 120px; max-width: 160px; }
+  :where(.hb) .tbl--fit[data-guide="admin.leads.partner.table"] :is(td[data-label="Статус"], td[data-label="Теплота клиента"]) { min-width: 150px; }
+  :where(.hb) .tbl--fit[data-guide="admin.leads.partner.table"] td[data-label="Статус"] .fit-clip { max-height: none; overflow: visible; }
+}
+
+/* Дата строки не переносится по словам («16 окт. 2026 г.» на четыре строки в узкой колонке). */
+:where(.hb) .tbl--nowrap-date td[data-label="Дата"] { white-space: nowrap; }
+
+/* Группа в строке инструментов (.tbar__grp): поле и его кнопка не разрываются переносом (панель «Заявки на подключение»);
+   на телефоне группа переносит свои части сама. */
+@media (min-width: 900px) { :where(.hb) .tbar__grp { display: inline-flex; align-items: center; flex-wrap: nowrap; gap: 8px 12px; } }
+
+/* Панель действий .actbar (решение владельца 05.11.2026): группа кнопок ВСЕГДА стоит своей строкой под заголовком или
+   шапкой блока, на любой ширине, а не пробует уместиться рядом с заголовком и рваться посередине. Внутри строки кнопки
+   идут подряд слева и переносятся целыми кнопками. Тот же приём для шапки страницы: .phead__row--own даёт .phead__acts
+   всю строку под .phead__main (AdminKitHead и HbPageHead, свойство actsOwnRow). Остальные .phead__row и .tbar не меняются.
+   На телефоне: до 479 кнопка на всю ширину столбиком, 480-899 кнопки делят строку по ширине подписи. */
+:where(.hb) :is(.actbar, .phead__row--own > .phead__acts) { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; flex: 1 1 100%; width: 100%; min-width: 0; }
+:where(.hb) .phead__row--own { justify-content: flex-start; }
+:where(.hb) .actbar > :is(.seg, .chips) { max-width: 100%; }
+@media (max-width: 899px) {
+  :where(.hb) :is(.actbar, .phead__row--own > .phead__acts) > .btn:not(.btn--icon) { flex: 1 1 auto; min-height: var(--hb-h-touch); }
+}
+@media (max-width: 479px) { /* .btn.btn: вес выше «1 1 auto» из hb-kab-raskladka.css, подключённого позже */
+  :where(.hb) :is(.actbar, .phead__row--own > .phead__acts) > .btn.btn:not(.btn--icon) { flex: 1 1 100%; }
+}

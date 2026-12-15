@@ -1,0 +1,102 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Деньги · Курсы валют - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="dengi" data-tab="fx" data-page-roles="admin fin rpo mpo rk mk mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Курсы к USD, обновляются раз в час.<hb-info-tip text="Конвертация по снимку старше срока годности не выполняется: цена показывается в исходной валюте. Менять курсы на экране нельзя."></hb-info-tip></p>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Возраст снимка" value="0,4" ring="7" note="ч, из 6 допустимых"></hb-kpi>
+  <hb-kpi label="Валюты в снимке" value="168" note="с котировкой"></hb-kpi>
+  <hb-kpi label="Под надзором" value="7" note="6 с котировкой, 1 без" tone="warn"></hb-kpi>
+  <hb-kpi label="В очереди" value="2" note="пары на разбор" tone="warn"></hb-kpi>
+</hb-kpi-grid>
+
+<div class="ov-grid">
+<hb-panel title="Снимок" tip="Когда получены котировки, от кого и не устарели ли">
+  <button slot="actions" type="button" class="btn" data-roles="admin fin rpo mpo rk mk mi" data-act="fx:snapshot.quoteAt=Сегодня, только что; fx:snapshot.ageText=0 ч из 6 допустимых; log:fx:snapshot|fx|refresh|in|Снимок курсов обновлён|Котировки перечитаны; toast:Снимок курсов обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
+  <hb-kv two-cols>
+    <hb-fact label="Котировка от"><span data-f="fx:snapshot.quoteAt" data-f-as="text">12.12, 09:00</span></hb-fact>
+    <hb-fact label="Возраст"><span data-f="fx:snapshot.ageText" data-f-as="text">0,4 ч из 6 допустимых</span></hb-fact>
+    <hb-fact label="Провайдер">openexchangerates, ecb</hb-fact>
+    <hb-fact label="Валюты в снимке">168</hb-fact>
+  </hb-kv>
+</hb-panel>
+
+<hb-panel title="Валюты под надзором" tip="Набор выводится из записей коридоров и из валют, в которых реально стоят цены живых карточек каталога, а не из списка в коде: включение коридора справочником и появление карточки в новой валюте сразу расширяют требование к фиду.">
+  <div class="row--gap">
+    <hb-badge tone="neutral">AED</hb-badge>
+    <hb-badge tone="neutral">THB</hb-badge>
+    <hb-badge tone="neutral">EUR</hb-badge>
+    <hb-badge tone="neutral">TRY</hb-badge>
+    <hb-badge tone="neutral">KZT</hb-badge>
+    <hb-badge tone="neutral">GBP</hb-badge>
+    <hb-badge tone="refused">IDR - нет котировки</hb-badge>
+  </div>
+</hb-panel>
+</div>
+
+<hb-panel title="Очередь разбора" tip="Подозрительные пары, снятые проверкой правдоподобия. По одной строке на валюту и только по валютам под надзором: журнал хранит сотню последних записей, один скачок попадает в него столько раз, сколько после него крутился процесс. Записи старше двух недель считаются разобранными временем. Подозрительный курс в снимок не попадает, его отсутствие видно строкой выше и отказом конвертации на витрине.">
+  <hb-col-table id="fx-queue" label="Очередь разбора" sortable min-width="860px">
+    <hb-col key="cur" label="Валюта" primary width="100px"></hb-col>
+    <hb-col key="why" label="Причина" width="minmax(200px, 1.2fr)"></hb-col>
+    <hb-col key="cand" label="Предложено" numeric width="130px"></hb-col>
+    <hb-col key="ref" label="Эталон" numeric width="130px"></hb-col>
+    <hb-col key="dev" label="Отклонение" numeric width="120px"></hb-col>
+    <hb-col key="when" label="Когда" width="130px"></hb-col>
+    <hb-row key="IDR">
+      <hb-cell sort="IDR"><span class="hbct__l1">IDR</span></hb-cell>
+      <hb-cell sort="скачок"><span class="hbct__l1">скачок к прошлому снимку</span></hb-cell>
+      <hb-cell sort="0.0000302"><span class="hbct__l1">0,0000302</span></hb-cell>
+      <hb-cell sort="0.0000614"><span class="hbct__l1">0,0000614</span></hb-cell>
+      <hb-cell sort="50.8"><hb-badge tone="refused">50,8%</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-12T08:00"><span class="hbct__l1">12.12, 08:00</span></hb-cell>
+    </hb-row>
+    <hb-row key="TRY">
+      <hb-cell sort="TRY"><span class="hbct__l1">TRY</span></hb-cell>
+      <hb-cell sort="расхождение"><span class="hbct__l1">расхождение провайдеров</span></hb-cell>
+      <hb-cell sort="0.0291"><span class="hbct__l1">0,0291</span></hb-cell>
+      <hb-cell sort="0.0287"><span class="hbct__l1">0,0287</span></hb-cell>
+      <hb-cell sort="1.4"><hb-badge tone="warning">1,4%</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-10T14:00"><span class="hbct__l1">10.12, 14:00</span></hb-cell>
+    </hb-row>
+  </hb-col-table>
+  <p class="note">Ещё 5 записей отсеяно.<hb-info-tip text="Повторы одного скачка свёрнуты в строку на валюту. Отсеяны валюты вне надзора и записи старше двух недель."></hb-info-tip></p>
+</hb-panel>
+
+<hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
+<div data-mock-only class="stack">
+  <hb-panel title="Снимок устарел">
+    <hb-kv two-cols>
+      <hb-fact label="Котировка от">11.12, 21:00</hb-fact>
+      <hb-fact label="Возраст">12 ч из 6 допустимых, конвертация остановлена</hb-fact>
+      <hb-fact label="Провайдер">openexchangerates</hb-fact>
+      <hb-fact label="Валюты в снимке">168</hb-fact>
+    </hb-kv>
+  </hb-panel>
+  <hb-notice tone="err" icon="circle-alert" title="Снимка нет">Цены показываются в исходной валюте.<hb-info-tip text="Конвертация не выполняется ни на одной поверхности."></hb-info-tip></hb-notice>
+  <hb-empty kind="genuine" icon="check" title="Очередь разбора пуста">Пар, снятых проверкой правдоподобия, нет.</hb-empty>
+  <hb-loading shape="detail" label="Загрузка"></hb-loading>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось получить состояние курсов">Нажмите «Обновить» в панели «Снимок».</hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа к курсам валют">Раздел открыт финансам и партнёрскому отделу.<hb-info-tip text="Страница открыта администратору, финансисту, руководителю и менеджеру партнёрского отдела, руководителю и менеджеру кабинета партнёров и менеджеру по инвестициям."></hb-info-tip></hb-empty>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка прав «Смотреть снимок, валюты под надзором, очередь разбора; «Обновить»»: три панели «Снимок», «Валюты под надзором», «Очередь разбора» и кнопка «Обновить» в кнопках панели «Снимок»; открыта admin, fin, rpo, mpo, rk, mk, mi (data-page-roles), у rm, mar, smm, compl, utv страницы нет.</li>
+<li>Менять на экране нечего: ни одной кнопки правки, курсы обновляет задача раз в час (сказано в подписи страницы).</li>
+<li>Расхождение «ссылка Настройки ведёт на закрытый раздел»: ссылка убрана, ссылки «Настройки» на макете нет.</li>
+<li>Было в текущем экране и сохранено: котировка от, возраст из допустимых, провайдер, число валют; плашки «нет котировки»; столбцы очереди Валюта, Причина, Предложено, Эталон, Отклонение, Когда; свёрнутые повторы и строка про отсеянные записи.</li>
+<li>Состояния: снимок устарел («конвертация остановлена»), снимка нет, очередь пуста, загрузка, ошибка, нет доступа.</li>
+<li>Вид (проход 13.12.2026): плитки сверху (возраст снимка с кольцом от 6 допустимых часов, валют в снимке, под надзором 7: 6 с котировкой и IDR без неё, в очереди 2 пары, как в таблице); «Снимок» и «Валюты под надзором» стоят рядом (ov-grid), «Обновить» переехала в кнопки панели «Снимок» с теми же ролями; текст состояния ошибки поправлен под новое место кнопки.</li>
+<li>BIT-145: пунктов нет, держимся таблицы прав и справочника.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 1/1, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не требовалось ; нужны компоненты: нет ; не исправить: нет -->
+</body></html>

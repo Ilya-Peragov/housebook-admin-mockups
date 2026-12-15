@@ -1,0 +1,339 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявки · Требуется сотрудник - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="zayavki" data-tab="needs" data-page-roles="admin fin rpo mpo mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div data-mock-only>
+<div class="row--gap">
+  <button type="button" class="btn btn--s" data-roles="admin fin rpo mpo mi" data-act="toast:Очередь обновлена, новых обращений нет"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <hb-fresh label="Обновлено" time="2026-12-12T15:10" age="в 15:10 по Москве"></hb-fresh>
+  <span class="note">Дольше всех ждущие - сверху.</span><hb-info-tip text="Список обновляется сам раз в 30 секунд. Новых заявок эти обращения не создают: работа идёт в рамках существующей заявки."></hb-info-tip>
+</div>
+
+<hb-notice icon="user-check" title="Сегодня дежурит Анна Петрова" data-roles="admin rpo mpo mi">Рядом: <a href="29-perepiski-orphan.html">переписки без хозяина</a>.<a slot="action" class="btn btn--s" href="39-agenty-distribution.html">Дежурства</a></hb-notice>
+
+<hb-panel data-roles="admin rpo mpo mi">
+  <hb-sec-head title="Очередь сейчас" tip="Считаются строки очереди, а не заявки: одна заявка может стоять и здесь, и в подразделе своего типа. Строка уходит, когда сотрудник ответил в любом канале или нажал «Разобрано», и других активных запросов на помощь нет. Как только режим связи меняется на Live Manager, заявка уходит из «Charlie AI» сюда."></hb-sec-head>
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="Ждут ответа" value="10" note="строк очереди" tip="Все строки списка: по заявкам и без заявки." data-cnt="chat.flagged=1"></hb-kpi>
+    <hb-kpi label="Дольше часа" value="5" tone="warn" note="из 10" ring="50" tip="Ждут ответа сотрудника больше 60 минут." data-cnt="chat.flagged=1 & chat.late=1"></hb-kpi>
+    <hb-kpi label="Дольше всех" value="1 д 2 ч" tone="err" note="Skyline Development"></hb-kpi>
+    <hb-kpi label="Без заявки" value="3" note="из 10" ring="30" tip="Беседы, не привязанные к заявке: застройщик, номер без карточки, агент без привязки." data-cnt="chat.flagged=1 & chat.kind=noapp"></hb-kpi>
+  </hb-kpi-grid>
+  <div class="ov-grid ov-grid--even">
+    <div class="stack">
+      <h3 class="h5">Причины</h3>
+      <hb-bar-list label="Очередь по причинам">
+        <hb-option value="4">Нейросотрудник</hb-option>
+        <hb-option value="3">Sourcer написал</hb-option>
+        <hb-option value="3">Closer написал</hb-option>
+      </hb-bar-list>
+    </div>
+    <div class="stack">
+      <h3 class="h5">Сколько ждут</h3>
+      <hb-share-bar label="Очередь по времени ожидания" total="10">
+        <hb-option value="2" tone="1">До 30 мин</hb-option>
+        <hb-option value="3" tone="2">30-60 мин</hb-option>
+        <hb-option value="1" tone="warn">1-3 ч</hb-option>
+        <hb-option value="4" tone="err">Дольше 3 ч</hb-option>
+      </hb-share-bar>
+    </div>
+  </div>
+</hb-panel>
+<p class="note">Сюда попадают заявки, где ждут человека. <hb-info-tip text="1. Sourcer написал: агент ждёт ответа по заявке (кабинет агента или бот агента). 2. Closer написал: локальный партнёр ждёт ответа (кабинет партнёра, бот партнёра, WhatsApp партнёрского номера, линия 20). 3. Нейросотрудник позвал: Charlie AI перевёл режим связи на Live Manager (Холодная база, Request, Подбор страны, Project) либо пообещал передать менеджеру (бот застройщика)."></hb-info-tip> Заявки Text AI и Voice AI - в «Charlie AI» на вкладках <a href="11-zayavki-b2c.html">B2C</a> и <a href="12-zayavki-b2b.html">B2B агентов</a>.</p>
+
+</div>
+
+<hb-list-screen label="Заявки: B2B агентов, Требуется сотрудник" sub-label="Подраздел и причина">
+  <p slot="head" class="note">B2B агентов, подраздел «Требуется сотрудник»: обращения, где ждут человека. Дольше всех ждущие сверху.</p>
+  <hb-option count="10" selected data-cnt="chat.flagged=1" data-l-filter="needs-list|">Требуется сотрудник</hb-option>
+  <hb-option count="3" data-roles="admin rpo mpo mi" data-cnt="chat.flagged=1 & chat.cause=sourcer" data-l-filter="needs-list|chat.cause=sourcer">Sourcer написал</hb-option>
+  <hb-option count="3" data-roles="admin rpo mpo mi" data-cnt="chat.flagged=1 & chat.cause=closer" data-l-filter="needs-list|chat.cause=closer">Closer написал</hb-option>
+  <hb-option count="4" data-cnt="chat.flagged=1 & chat.cause=ai" data-l-filter="needs-list|chat.cause=ai">Нейросотрудник позвал</hb-option>
+  <hb-option count="3" data-roles="admin rpo mpo mi" data-cnt="chat.flagged=1 & chat.kind=noapp" data-l-filter="needs-list|chat.kind=noapp">Без заявки</hb-option>
+
+  <hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" data-roles="admin rpo mpo mi" search="Имя, телефон, ID заявки" for="needs-list" label="Фильтры очереди">
+    <hb-filter data-l-text label="Источник" all="Все источники"><hb-option value="WhatsApp линия 20">WhatsApp линия 20</hb-option><hb-option value="Бот агента">Бот агента</hb-option><hb-option value="Бот локального партнёра">Бот локального партнёра</hb-option><hb-option value="Бот застройщика">Бот застройщика</hb-option><hb-option value="Кабинет агента">Кабинет агента</hb-option><hb-option value="Кабинет партнёра">Кабинет партнёра</hb-option><hb-option value="Charlie AI">Режим «Сотрудник» (Charlie AI)</hb-option></hb-filter>
+    <hb-filter data-l-text label="Роль" all="Все роли"><hb-option value="Sourcer написал">Агент</hb-option><hb-option value="Closer написал">Локальный партнёр</hb-option><hb-option value="Застройщик">Застройщик</hb-option><hb-option value="Нейросотрудник позвал">Клиент (через Charlie AI)</hb-option></hb-filter>
+    <hb-filter data-l-text label="Тип заявки" all="Все типы"><hb-option value="Request">Request</hb-option><hb-option value="Подбор страны">Подбор страны</hb-option><hb-option value="Project">Project</hb-option><hb-option value="Холодная база">Холодная база</hb-option><hb-option value="Без заявки">Без заявки</hb-option></hb-filter>
+  </hb-list-filter-bar>
+
+  <hb-view key="list" label="Список" icon="list" selected>
+    <hb-col-table id="needs-list" label="Требуется сотрудник" min-width="2000px">
+      <hb-col key="id" label="Заявка" width="170px"></hb-col>
+      <hb-col key="type" label="Тип" width="130px"></hb-col>
+      <hb-col key="client" label="Клиент" primary width="minmax(170px, 1fr)"></hb-col>
+      <hb-col key="reason" label="Причина" width="220px"></hb-col>
+      <hb-col key="who" label="Кто позвал" width="minmax(190px, 1fr)"></hb-col>
+      <hb-col key="chan" label="Источник" width="minmax(170px, 1fr)"></hb-col>
+      <hb-col key="text" label="Обращение" width="minmax(280px, 1.6fr)"></hb-col>
+      <hb-col key="wait" label="Ждёт" width="100px"></hb-col>
+      <hb-col key="called" label="Позвали" width="110px"></hb-col>
+      <hb-col key="status" label="Статус" width="130px"></hb-col>
+<hb-row data-ent="chat:dev-call" data-show-if="chat:dev-call.flagged=1" key="dev-call" data-roles="admin rpo mpo mi">
+  <hb-cell><span class="hbct__l1">Без заявки</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Беседа</span></hb-cell>
+  <hb-cell><span class="hbct__l1">-</span></hb-cell>
+  <hb-cell><hb-badge tone="neutral" icon="sparkles">Нейросотрудник позвал</hb-badge></hb-cell>
+  <hb-cell><span class="hbct__l1">Skyline Development</span><span class="hbct__l2">Застройщик</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Бот застройщика</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Новый прайс на башню B</span></hb-cell>
+  <hb-cell><span class="hbct__l1">1 д 2 ч</span></hb-cell>
+  <hb-cell><span class="hbct__l1">11.12 12:40</span></hb-cell>
+  <hb-cell><span class="hbct__l1">-</span></hb-cell>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: застройщик Skyline Development"><hb-item icon="message-circle" data-roles="admin rpo mpo mi" href="28-perepiski-agents.html">Открыть беседу</hb-item><hb-item icon="id-card" data-roles="admin rpo mpo mi" href="49-katalog-developers.html">Карточка участника</hb-item></hb-menu>
+</hb-row>
+<hb-row data-ent="chat:wa-unknown" data-show-if="chat:wa-unknown.flagged=1" key="wa-unknown" data-roles="admin rpo mpo mi">
+  <hb-cell><span class="hbct__l1">Без заявки</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Беседа</span></hb-cell>
+  <hb-cell><span class="hbct__l1">-</span></hb-cell>
+  <hb-cell><hb-badge tone="inWork" icon="handshake">Closer написал</hb-badge></hb-cell>
+  <hb-cell><span class="hbct__l1">+66 80 000 00 00</span><span class="hbct__l2">Не опознан</span></hb-cell>
+  <hb-cell><span class="hbct__l1">WhatsApp линия 20</span><span class="hbct__l2">Номер без карточки</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Payout for Pattaya deal?</span></hb-cell>
+  <hb-cell><span class="hbct__l1">6 ч 10 мин</span></hb-cell>
+  <hb-cell><span class="hbct__l1">12.12 09:00</span></hb-cell>
+  <hb-cell><span class="hbct__l1">-</span></hb-cell>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: участник не опознан"><hb-item icon="message-circle" data-roles="admin rpo mpo mi" href="28-perepiski-agents.html">Открыть беседу</hb-item><hb-item icon="id-card" data-roles="admin rpo mpo mi" disabled data-act="toast:Номер без карточки: сначала привяжите беседу к участнику на странице «Переписки · Без хозяина»">Карточка участника</hb-item></hb-menu>
+</hb-row>
+<hb-row data-ent="chat:rq_k2m91" data-show-if="chat:rq_k2m91.flagged=1" key="rq_k2m91" data-roles="admin rpo mpo mi" open="card-rq2" data-card-row="req:rq_k2m91">
+  <hb-cell><span class="hbct__l1">rq_k2m91</span><span class="hbct__l2">PO-10490</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Request</span></hb-cell>
+  <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент В. Лебедев</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент В. Лебедев</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+7 700 000 00 03</span></hb-cell>
+  <hb-cell><hb-badge tone="warning" icon="message-square-reply">Sourcer написал</hb-badge></hb-cell>
+  <hb-cell><span class="hbct__l1">Марат Алиев</span><span class="hbct__l2">Alma Invest</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Бот агента</span><span class="hbct__l2">Telegram</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Не вижу клиента из файла</span></hb-cell>
+  <hb-cell><span class="hbct__l1">4 ч 05 мин</span></hb-cell>
+  <hb-cell><span class="hbct__l1">12.12 11:05</span></hb-cell>
+  <hb-cell><hb-badge data-f="req:rq_k2m91.status" status="new"></hb-badge></hb-cell>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: Request rq_k2m91"><hb-item icon="message-circle" data-roles="admin rpo mpo mi" href="28-perepiski-agents.html">Открыть беседу</hb-item><hb-item icon="id-card" data-roles="admin rpo mpo mi" href="37-agenty-list.html">Карточка участника</hb-item></hb-menu>
+</hb-row>
+<hb-row data-ent="chat:HB-30141" data-show-if="chat:HB-30141.flagged=1" key="HB-30141" data-roles="admin rpo mpo mi" open="card-cs" data-card-row="app:HB-30141">
+  <hb-cell><span class="hbct__l1">HB-30141</span><span class="hbct__l2">PO-10483</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Подбор страны</span></hb-cell>
+  <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент А. Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент А. Морозов</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+971 50 000 00 01</span></hb-cell>
+  <hb-cell><hb-badge tone="inWork" icon="handshake">Closer написал</hb-badge></hb-cell>
+  <hb-cell><span class="hbct__l1">Ахмед Рашид</span><span class="hbct__l2">Emirates Homes</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Кабинет партнёра</span><span class="hbct__l2">По заявке</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Нужен контакт ответственного</span></hb-cell>
+  <hb-cell><span class="hbct__l1">3 ч 10 мин</span></hb-cell>
+  <hb-cell><span class="hbct__l1">12.12 12:00</span></hb-cell>
+  <hb-cell><hb-badge data-f="app:HB-30141.status" status="selection"></hb-badge></hb-cell>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: HB-30141"><hb-item icon="message-circle" data-roles="admin rpo mpo mi" open="chat-c1">Открыть беседу</hb-item><hb-item icon="id-card" data-roles="admin rpo mpo mi" href="30-partnery-list.html">Карточка участника</hb-item></hb-menu>
+</hb-row>
+<hb-row data-ent="chat:58210" data-show-if="chat:58210.flagged=1" key="58210" data-roles="admin rpo mpo mi" open="card-req" data-card-row="req:58210">
+  <hb-cell><span class="hbct__l1">58210</span><span class="hbct__l2">PO-10482</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Request</span></hb-cell>
+  <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент А. Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент А. Морозов</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+971 50 000 00 01</span></hb-cell>
+  <hb-cell><hb-badge tone="warning" icon="message-square-reply">Sourcer написал</hb-badge></hb-cell>
+  <hb-cell><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">Prime Realty</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Кабинет агента</span><span class="hbct__l2">По заявке</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Добавить Португалию?</span></hb-cell>
+  <hb-cell><span class="hbct__l1">1 ч 20 мин</span></hb-cell>
+  <hb-cell><span class="hbct__l1">12.12 13:50</span></hb-cell>
+  <hb-cell><hb-badge data-f="req:58210.status" status="in-work"></hb-badge></hb-cell>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: 58210"><hb-item icon="message-circle" data-roles="admin rpo mpo mi" open="chat-s1">Открыть беседу</hb-item><hb-item icon="id-card" data-roles="admin rpo mpo mi" href="37-agenty-list.html">Карточка участника</hb-item></hb-menu>
+</hb-row>
+<hb-row data-ent="chat:58301" data-show-if="chat:58301.flagged=1" key="58301" data-roles="admin rpo mpo mi" open="card-prj" data-card-row="prj:58301">
+  <hb-cell><span class="hbct__l1">58301</span><span class="hbct__l2">PO-10486</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Project</span></hb-cell>
+  <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент А. Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент А. Морозов</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+971 50 000 00 01</span></hb-cell>
+  <hb-cell><hb-badge tone="inWork" icon="handshake">Closer написал</hb-badge></hb-cell>
+  <hb-cell><span class="hbct__l1">Ахмед Рашид</span><span class="hbct__l2">Emirates Homes</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Кабинет партнёра</span><span class="hbct__l2">По заявке</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Показ 19.12 в 12:00, как подготовить договор?</span></hb-cell>
+  <hb-cell><span class="hbct__l1">45 мин</span></hb-cell>
+  <hb-cell><span class="hbct__l1">12.12 14:25</span></hb-cell>
+  <hb-cell><hb-badge data-f="prj:58301.status" status="showing"></hb-badge></hb-cell>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: 58301"><hb-item icon="message-circle" data-roles="admin rpo mpo mi" open="chat-c2">Открыть беседу</hb-item><hb-item icon="id-card" data-roles="admin rpo mpo mi" href="30-partnery-list.html">Карточка участника</hb-item></hb-menu>
+</hb-row>
+<hb-row data-ent="chat:58277" data-show-if="chat:58277.flagged=1" key="58277" open="card-req3" data-card-row="req:58277">
+  <hb-cell><span class="hbct__l1">58277</span><span class="hbct__l2">PO-10495</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Request</span></hb-cell>
+  <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент А. Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент А. Морозов</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+971 50 000 00 01</span></hb-cell>
+  <hb-cell><hb-badge tone="neutral" icon="sparkles">Нейросотрудник позвал</hb-badge></hb-cell>
+  <hb-cell><span class="hbct__l1">Charlie AI</span><span class="hbct__l2">из Text AI</span></hb-cell>
+  <hb-cell><span class="hbct__l1">WhatsApp Housebook</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Созвон и цена виллы</span></hb-cell>
+  <hb-cell><span class="hbct__l1">40 мин</span></hb-cell>
+  <hb-cell><span class="hbct__l1">12.12 14:30</span></hb-cell>
+  <hb-cell><hb-badge data-mock-only  status="qualification"></hb-badge><hb-badge data-live-only data-f="req:58277.status" status="qualification">Установление контакта</hb-badge></hb-cell>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: 58277" data-roles="admin rpo mpo mi"><hb-item icon="message-circle" data-roles="admin rpo mpo mi" href="27-perepiski-clients.html">Открыть беседу</hb-item><hb-item icon="id-card" data-roles="admin rpo mpo mi" href="25-zayavki-card-client.html">Карточка клиента</hb-item></hb-menu>
+</hb-row>
+<hb-row data-ent="chat:cl_7d20c4" data-show-if="chat:cl_7d20c4.flagged=1" key="cl_7d20c4" open="card-cold" data-card-row="req:cl_7d20c4">
+  <hb-cell><span class="hbct__l1">cl_7d20c4</span><span class="hbct__l2">без PO</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Холодная база</span></hb-cell>
+  <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент Е. Ветров</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент Е. Ветров</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+7 705 000 00 05</span></hb-cell>
+  <hb-cell><hb-badge tone="neutral" icon="sparkles">Нейросотрудник позвал</hb-badge></hb-cell>
+  <hb-cell><span class="hbct__l1">Charlie AI</span><span class="hbct__l2">из Voice AI</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Telegram-бот</span><span class="hbct__l2">Холодная база</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Сомнения в рассрочке</span></hb-cell>
+  <hb-cell><span class="hbct__l1">35 мин</span></hb-cell>
+  <hb-cell><span class="hbct__l1">12.12 14:35</span></hb-cell>
+  <hb-cell><hb-badge status="new"></hb-badge></hb-cell>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: Холодная база cl_7d20c4" data-roles="admin rpo mpo mi"><hb-item icon="message-circle" data-roles="admin rpo mpo mi" href="27-perepiski-clients.html">Открыть беседу</hb-item><hb-item icon="id-card" data-roles="admin rpo mpo mi" href="25-zayavki-card-client.html">Карточка клиента</hb-item></hb-menu>
+</hb-row>
+<hb-row data-ent="chat:agent-no-app" data-show-if="chat:agent-no-app.flagged=1" key="agent-no-app" data-roles="admin rpo mpo mi">
+  <hb-cell><span class="hbct__l1">Без заявки</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Беседа</span></hb-cell>
+  <hb-cell><span class="hbct__l1">-</span></hb-cell>
+  <hb-cell><hb-badge tone="warning" icon="message-square-reply">Sourcer написал</hb-badge></hb-cell>
+  <hb-cell><span class="hbct__l1">Марат Алиев</span><span class="hbct__l2">Alma Invest</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Бот агента</span><span class="hbct__l2">Привязка пропала <hb-info-tip text="Привязка чата пропала после вызова: бота отвязали или запись сняли. Чат 4408123."></hb-info-tip></span></hb-cell>
+  <hb-cell><span class="hbct__l1">Передача на два города?</span></hb-cell>
+  <hb-cell><span class="hbct__l1">25 мин</span></hb-cell>
+  <hb-cell><span class="hbct__l1">12.12 14:45</span></hb-cell>
+  <hb-cell><span class="hbct__l1">-</span></hb-cell>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: агент Марат Алиев"><hb-item icon="message-circle" data-roles="admin rpo mpo mi" href="28-perepiski-agents.html">Открыть беседу</hb-item><hb-item icon="id-card" data-roles="admin rpo mpo mi" href="37-agenty-list.html">Карточка участника</hb-item></hb-menu>
+</hb-row>
+<hb-row data-ent="chat:HB-30150" data-show-if="chat:HB-30150.flagged=1" key="HB-30150" open="card-cs2" data-card-row="app:HB-30150">
+  <hb-cell><span class="hbct__l1">HB-30150</span><span class="hbct__l2">PO-10496</span></hb-cell>
+  <hb-cell><span class="hbct__l1">Подбор страны</span></hb-cell>
+  <hb-cell><a class="hbct__l1" href="25-zayavki-card-client.html" data-roles="admin rpo mpo mi">Клиент А. Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Клиент А. Морозов</span><span class="hbct__l2" data-roles="admin fin rpo mpo mi">+971 50 000 00 01</span></hb-cell>
+  <hb-cell><hb-badge tone="neutral" icon="sparkles">Нейросотрудник позвал</hb-badge></hb-cell>
+  <hb-cell><span class="hbct__l1">Charlie AI</span><span class="hbct__l2">из Text AI</span></hb-cell>
+  <hb-cell><span class="hbct__l1">WhatsApp Housebook</span><span class="hbct__l2">Интерес к стране</span></hb-cell>
+  <hb-cell><span class="hbct__l1">ВНЖ в Португалии?</span></hb-cell>
+  <hb-cell><span class="hbct__l1">10 мин</span></hb-cell>
+  <hb-cell><span class="hbct__l1">12.12 15:00</span></hb-cell>
+  <hb-cell><hb-badge data-mock-only  status="qualification"></hb-badge><hb-badge data-live-only data-f="app:HB-30150.status" status="qualification">Установление контакта</hb-badge></hb-cell>
+  <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: HB-30150" data-roles="admin rpo mpo mi"><hb-item icon="message-circle" data-roles="admin rpo mpo mi" href="27-perepiski-clients.html">Открыть беседу</hb-item><hb-item icon="id-card" data-roles="admin rpo mpo mi" href="25-zayavki-card-client.html">Карточка клиента</hb-item></hb-menu>
+</hb-row>
+    </hb-col-table>
+  </hb-view>
+
+  <hb-list-foot slot="foot" cursor pager text="Показано 10 из 10" page="1" page-size="50" data-cnt="chat.flagged=1"></hb-list-foot>
+</hb-list-screen>
+
+<hb-drawer id="chat-s1" title="Переписка: 58210" eyebrow="Ирина Соколова, Prime Realty" width="560">
+  <hb-thread data-events="chat:58210" label="Переписка с Sourcer" title="Ирина Соколова" subtitle="Привязана к заявке 58210 · PO-10482" data-roles="admin rpo mpo mi" placeholder="Ответить агенту" no-attach no-voice>
+    <hb-msg from="in" who="Ирина Соколова" time="13:50" day="12 декабря">Клиент просит добавить Португалию, можно ли это сделать без новой передачи?</hb-msg>
+    <hb-msg from="bot" who="Charlie" time="13:50">Передала вопрос сотруднику Housebook, ответ придёт здесь.</hb-msg>
+  </hb-thread>
+  <hb-thread data-events="chat:58210" label="Переписка с Sourcer" title="Ирина Соколова" subtitle="Привязана к заявке 58210 · PO-10482" data-hb-except="admin rpo mpo mi" readonly="Только просмотр.">
+    <hb-msg from="in" who="Ирина Соколова" time="13:50" day="12 декабря">Клиент просит добавить Португалию, можно ли это сделать без новой передачи?</hb-msg>
+    <hb-msg from="bot" who="Charlie" time="13:50">Передала вопрос сотруднику Housebook, ответ придёт здесь.</hb-msg>
+  </hb-thread>
+  <div class="row--gap" data-live-only data-roles="admin rpo mpo mi"><button type="button" class="btn btn--s btn--acc" data-act="chat:58210.flagged=0; log:chat:58210|status|check|in|Пометка «нужен человек» снята|Сотрудник ответил, строка ушла из очереди; toast:Ответ дан, пометка снята">Ответ дан, снять пометку</button></div>
+</hb-drawer>
+<hb-drawer id="chat-c1" title="Переписка: HB-30141" eyebrow="Ахмед Рашид, Emirates Homes LLC" width="560">
+  <hb-thread data-events="chat:HB-30141" label="Переписка с Closer" title="Ахмед Рашид" subtitle="Привязана к заявке HB-30141 · PO-10483" data-roles="admin rpo mpo mi" placeholder="Ответить партнёру" no-attach no-voice>
+    <hb-msg from="in" who="Ахмед Рашид" time="12:00" day="12 декабря">Клиент подтвердил показ на 19 декабря, нужен контакт ответственного от Housebook.</hb-msg>
+  </hb-thread>
+  <hb-thread data-events="chat:HB-30141" label="Переписка с Closer" title="Ахмед Рашид" subtitle="Привязана к заявке HB-30141 · PO-10483" data-hb-except="admin rpo mpo mi" readonly="Только просмотр.">
+    <hb-msg from="in" who="Ахмед Рашид" time="12:00" day="12 декабря">Клиент подтвердил показ на 19 декабря, нужен контакт ответственного от Housebook.</hb-msg>
+  </hb-thread>
+  <div class="row--gap" data-live-only data-roles="admin rpo mpo mi"><button type="button" class="btn btn--s btn--acc" data-act="chat:HB-30141.flagged=0; log:chat:HB-30141|status|check|in|Пометка «нужен человек» снята|Сотрудник ответил, строка ушла из очереди; toast:Ответ дан, пометка снята">Ответ дан, снять пометку</button></div>
+</hb-drawer>
+<hb-drawer id="chat-c2" title="Переписка: 58301" eyebrow="Ахмед Рашид, Emirates Homes LLC" width="560">
+  <hb-thread data-events="chat:58301" label="Переписка с Closer" title="Ахмед Рашид" subtitle="Привязана к заявке 58301 · PO-10486" data-roles="admin rpo mpo mi" placeholder="Ответить партнёру" no-attach no-voice>
+    <hb-msg from="in" who="Ахмед Рашид" time="14:25" day="12 декабря">Застройщик просит подтвердить бронь до пятницы, как поступить с оплатой?</hb-msg>
+  </hb-thread>
+  <hb-thread data-events="chat:58301" label="Переписка с Closer" title="Ахмед Рашид" subtitle="Привязана к заявке 58301 · PO-10486" data-hb-except="admin rpo mpo mi" readonly="Только просмотр.">
+    <hb-msg from="in" who="Ахмед Рашид" time="14:25" day="12 декабря">Застройщик просит подтвердить бронь до пятницы, как поступить с оплатой?</hb-msg>
+  </hb-thread>
+  <div class="row--gap" data-live-only data-roles="admin rpo mpo mi"><button type="button" class="btn btn--s btn--acc" data-act="chat:58301.flagged=0; log:chat:58301|status|check|in|Пометка «нужен человек» снята|Сотрудник ответил, строка ушла из очереди; toast:Ответ дан, пометка снята">Ответ дан, снять пометку</button></div>
+</hb-drawer>
+
+<hb-drawer id="card-req" title="Запрос · 58210" eyebrow="Заявка агента" width="1080">
+  <div class="stack">
+    <hb-next-step tone="warn" label="Что дальше" source="Условие 1: Sourcer написал по заявке">Ответить Ирине Соколовой: ждёт 1 ч 20 мин.<button slot="action" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button></hb-next-step>
+    <div class="cardframe" data-card="$.card" data-card-mock="req:58210"></div>
+  </div>
+</hb-drawer>
+<hb-drawer id="card-rq2" title="Request · rq_k2m91" eyebrow="Заявка агента" width="1080">
+  <div class="stack">
+    <hb-next-step tone="warn" label="Что дальше" source="Условие 1: агент позвал человека в боте">Ответить Ольге Ким в Telegram-боте или в «Сообщениях агентов».<button slot="action" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button></hb-next-step>
+    <div class="cardframe" data-card="$.card" data-card-mock="req:rq_k2m91"></div>
+  </div>
+</hb-drawer>
+<hb-drawer id="card-cs" title="Подбор страны · HB-30141" eyebrow="Заявка агента" width="1080">
+  <div class="stack">
+    <hb-next-step tone="warn" label="Что дальше" source="Условие 2: Closer написал по заявке">Дать Ахмеду Рашиду контакт ответственного.<button slot="action" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button></hb-next-step>
+    <div class="cardframe" data-card="$.card" data-card-mock="app:HB-30141"></div>
+  </div>
+</hb-drawer>
+<hb-drawer id="card-prj" title="Проект · 58301" eyebrow="Заявка агента" width="1080">
+  <div class="stack">
+    <hb-next-step tone="warn" label="Что дальше" source="Условие 2: Closer написал по заявке">Ответить Ахмеду Рашиду про бронь до пятницы и порядок оплаты.<button slot="action" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button></hb-next-step>
+    <div class="cardframe" data-card="$.card" data-card-mock="prj:58301"></div>
+  </div>
+</hb-drawer>
+<hb-drawer id="card-req3" title="Запрос · 58277" eyebrow="Заявка агента" width="1080">
+  <div class="stack">
+    <hb-next-step tone="warn" label="Что дальше" source="Условие 3: нейросотрудник запросил человека">Созвониться с клиентом и назвать цену виллы.<button slot="action" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button></hb-next-step>
+    <div class="row--gap" data-live-only data-roles="admin rpo mpo mi"><button type="button" class="btn btn--s btn--acc" data-act="chat:58277.flagged=0; log:chat:58277|status|check|in|Пометка «нужен человек» снята|Сотрудник ответил, строка ушла из очереди; toast:Ответ дан, пометка снята">Ответ дан, снять пометку</button></div>
+    <div class="cardframe" data-card="$.card" data-card-mock="req:58277"></div>
+  </div>
+</hb-drawer>
+<hb-drawer id="card-cold" title="Холодная база · cl_7d20c4" eyebrow="Заявка агента" width="1080">
+  <div class="stack">
+    <hb-next-step tone="warn" label="Что дальше" source="Условие 3: нейросотрудник запросил человека">Позвонить клиенту: сомневается в условиях рассрочки.<button slot="action" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button></hb-next-step>
+    <div class="row--gap" data-live-only data-roles="admin rpo mpo mi"><button type="button" class="btn btn--s btn--acc" data-act="chat:cl_7d20c4.flagged=0; log:chat:cl_7d20c4|status|check|in|Пометка «нужен человек» снята|Сотрудник ответил, строка ушла из очереди; toast:Ответ дан, пометка снята">Ответ дан, снять пометку</button></div>
+    <div class="cardframe" data-card="$.card" data-card-mock="req:cl_7d20c4"></div>
+  </div>
+</hb-drawer>
+<hb-drawer id="card-cs2" title="Подбор страны · HB-30150" eyebrow="Заявка агента" width="1080">
+  <div class="stack">
+    <hb-next-step tone="warn" label="Что дальше" source="Условие 3: нейросотрудник запросил человека">Ответить клиенту про вид на жительство в Португалии.<button slot="action" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-open="needs-done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Разобрано</span></button></hb-next-step>
+    <div class="row--gap" data-live-only data-roles="admin rpo mpo mi"><button type="button" class="btn btn--s btn--acc" data-act="chat:HB-30150.flagged=0; log:chat:HB-30150|status|check|in|Пометка «нужен человек» снята|Сотрудник ответил, строка ушла из очереди; toast:Ответ дан, пометка снята">Ответ дан, снять пометку</button></div>
+    <div class="cardframe" data-card="$.card" data-card-mock="app:HB-30150"></div>
+  </div>
+</hb-drawer>
+
+<hb-confirm id="needs-done" title="Снять пометку «нужен человек»?" tone="neutral" confirm="Разобрано" data-act="$.flagged=0; log:$|status|check|in|Пометка «нужен человек» снята|Разобрано сотрудником, строка ушла из очереди; toast:Пометка снята, строка ушла из «Требуется сотрудник»">Строка уйдёт из списка и вернётся, только если участник напишет снова.</hb-confirm>
+
+<div data-mock-only><hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-loading shape="list" rows="4" label="Загрузка очереди"></hb-loading>
+  <hb-empty kind="genuine" icon="user-check" title="Никто не звал человека">Когда агент, партнёр, застройщик или Charlie AI позовёт человека, строка появится здесь.</hb-empty>
+  <hb-empty kind="filtered" icon="search-x" title="Ничего не найдено">Измените запрос или сбросьте фильтры.</hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа к очереди">Финансы видят только заявки в режиме «Сотрудник».</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить переписки">Попробуйте обновить страницу.<button slot="action" type="button" class="btn btn--s">Обновить</button></hb-empty>
+  <hb-notice tone="warn" title="Вызовы из WhatsApp линия 20 не загрузились">В списке только остальные каналы, обновите страницу.</hb-notice>
+  <hb-notice tone="warn" title="Показаны первые 200 переписок">Разберите эти и обновите список.</hb-notice>
+  <hb-notice tone="ok" icon="circle-check">Пометка снята: переписка ушла из списка.</hb-notice>
+  <hb-notice tone="warn" icon="info">Эту переписку уже разобрал кто-то другой: список обновлён.</hb-notice>
+  <hb-notice tone="err" title="Не сохранили">Попробуйте ещё раз.</hb-notice>
+</div></div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Верх: «Обновить», время обновления (hb-fresh, 15:10) и подсказка про опрос раз в 30 секунд. Периода нет: это живая очередь, поэтому фильтров периода и страны сверху нет.</li>
+<li>Сводка «Очередь сейчас» на месте прежней панели «Когда заявка попадает сюда» (правило выхода - в «i» заголовка сводки, три условия - в «i» строки под сводкой «Сюда попадают заявки, где ждут человека», её видят все роли страницы): плитки Ждут ответа 10, Дольше часа 5 из 10 (кольцо), Дольше всех 1 д 2 ч (Skyline Development), Без заявки 3 из 10 (кольцо); рейтинг причин (Нейросотрудник 4 - подпись короче пилюли «Нейросотрудник позвал», чтобы не обрезалась, Sourcer написал 3, Closer написал 3 = 10 = пилюля «Все»); доли по времени ожидания (до 30 мин 2, 30-60 мин 3, 1-3 ч 1, дольше 3 ч 4 = 10; дольше часа 1 + 4 = 5 = плитка); ссылки на «Charlie AI» в B2C и B2B - строкой под сводкой.</li>
+<li>Роли сводки - как у данных: сводка собрана из строк очереди, а их видят Админ, РПО, МПО, МИ, поэтому вся панель «Очередь сейчас» с data-roles="admin rpo mpo mi". У ФИН сводки нет: из 10 строк ему видны 3, числа сводки с его списком не сошлись бы. Строку с условиями и ссылками на «Charlie AI» видят все роли.</li>
+<li>Исправлено расхождение: время «Ждёт» у четырёх строк не сходилось с «Позвали» при обновлении в 15:10 (линия 20: 5 ч 10 мин стало 6 ч 10 мин, rq_k2m91: 3 ч 05 мин стало 4 ч 05 мин, HB-30141: 2 ч 10 мин стало 3 ч 10 мин, застройщик: сортировка 26 ч 30 мин).</li>
+<li>Строка прав «Смотреть очередь обращений, фильтры Источник и Роль, поиск, строку Сегодня дежурит»: таблица очереди, фильтры «Источник» и «Роль» (плюс «Тип заявки»), поиск, плашка «Сегодня дежурит Анна Петрова» (скрыта у ФИН), строки очереди обращений видят Админ, РПО, МПО, МИ; у ФИН строки очереди скрыты (data-roles на hb-row).</li>
+<li>Строка «Смотреть заявки в режиме Сотрудник (бывший подраздел B2C и B2B)»: строки с причиной «Нейросотрудник позвал» (Сделка 58277, cl_7d20c4, HB-30150) без data-roles: видны и ФИН; нынешний подраздел «Требуется сотрудник» внутри B2C и B2B переезжает сюда.</li>
+<li>Строка «Разобрано»: кнопка в каждой строке и в блоке «Что дальше» карточки, окно подтверждения needs-done; видна Админ, РПО, МПО, МИ; ФИН кнопки не видит. Состояния ответа: «Пометка снята», «Эту переписку уже разобрал кто-то другой», «Не сохранили».</li>
+<li>Строка «Открыть беседу, Карточка участника (ссылки)»: пункты меню строки: беседа открывается шторкой переписки по заявке (Sourcer или Closer) либо ссылкой на «Сообщения агентов» и «Переписки · Клиенты»; карточка участника ведёт на агента, партнёра, застройщика или клиента; у номера без карточки пункт выключен (подпись «Номер без карточки»).</li>
+<li>Строка НОВОЕ V2 п.56, 57, 60 (признак «агент или партнёр ждёт ответа» и выход после обработки): строки «Sourcer написал» (Сделка 58210, rq_k2m91, без заявки) и «Closer написал» (HB-30141, Сделка 58301, WhatsApp линия 20); исчезновение описано в «i» сводки «Очередь сейчас» и в окне «Разобрано» (по ответу сотрудника в любом канале или по кнопке, если нет другого активного запроса); видят Админ, РПО, МПО, МИ.</li>
+<li>BIT-145 V2 п.54, 55 (подраздел Charlie AI, только текущая AI-обработка): подраздел живёт на вкладках B2C и B2B (ссылки под сводкой «Очередь сейчас»); здесь заявка появляется, когда режим сменился на Live Manager («Text AI → Live Manager» в колонке «Кто позвал»).</li>
+<li>BIT-145 V2 п.56: условие 1 (Sourcer написал по заявке и ждёт ответа): причина «Sourcer написал», подраздел-пилюля, поле «Источник» (кабинет агента, бот агента).</li>
+<li>BIT-145 V2 п.57: условие 2 (Closer написал): причина «Closer написал», источник «Кабинет партнёра», «Бот локального партнёра», «WhatsApp линия 20».</li>
+<li>BIT-145 V2 п.58: условие 3 (нейросотрудник запросил человека, для Cold Lead и Request по режиму связи): причина «Нейросотрудник позвал» у Cold Lead cl_7d20c4 и Request 58277; нарисовано и для Country Selection HB-30150 (ТЗ не ограничивает типы), и для бота застройщика (причина с текстом «пообещал передать менеджеру», без заявки).</li>
+<li>BIT-145 V2 п.59: одна заявка и здесь, и в подразделе своего типа: сказано в «i» сводки «Очередь сейчас»; HB-30141 и Сделка 58210 остаются в B2B агентов.</li>
+<li>BIT-145 V2 п.60: заявка исчезает после обработки: окно «Разобрано», автоматический выход по ответу сотрудника, опрос раз в 30 секунд, кнопка «Обновить».</li>
+<li>BIT-145 V1 п.5.7 и 5.8 (подразделы Charlie AI и «Требуется сотрудник» в B2C): «Требуется сотрудник» - эта вкладка; «Charlie AI» - ссылка на B2C; заявка без журнала режима связи сюда не попадает, но попадает по условиям 1 и 2.</li>
+<li>Нынешняя очередь «Требуется помощь» (/admin/needs-human) целиком: «Сегодня дежурит», ссылка «переписки без хозяина», фильтры «Источник» (WhatsApp линия 20, Бот агента, Бот локального партнёра, Бот застройщика) и «Роль», поиск по имени и тексту, счётчик «Всего», кнопка «Обновить», «Не опознан», «Привязка пропала», предупреждения о не загрузившемся канале и о лимите, три причины вместо бейджа «позвали человека / Чарли пообещал». Расширено: подразделы по причине и «Без заявки», колонки заявки и статуса, у заявочных строк по клику на строку открывается карточка заявки (и у ФИН на строках режима «Сотрудник»); меню «...» с беседой и карточкой участника у ФИН скрыто целиком.</li>
+<li>Три условия попадания и причина у каждой строки: «i» в строке под сводкой (прежняя панель «Когда заявка попадает сюда» свёрнута туда), колонка «Причина» с бейджем и подписью условия, подразделы по причинам.</li>
+<li>Решения этапа 0: у страны свой HB-номер и PO ID (HB-30141, HB-30150), у Request - номер сделки Bitrix или ID без сделки (rq_k2m91), в карточке страны история отдельно; счётчик подразделов считает строки очереди (10), а не заявки.</li>
+<li>Контакты клиента (телефон) в элементе с data-roles без РМ и МАР; имя клиента ссылкой на карточку «Клиент» только у Админ, РПО, МПО, МИ.</li>
+<li>Допущение: роль «Застройщик» из старой очереди отнесена к условию 3 (бот пообещал передать менеджеру), потому что среди трёх условий ТЗ у застройщика своего нет; решение за владельцем страниц.</li>
+<li>Пилюли «Sourcer написал», «Closer написал» и «Без заявки» закрыты от ФИН (data-roles на hb-option подраздела); у ФИН остаются «Все» и «Нейросотрудник позвал». Числа на пилюлях по роли не пересчитываются.</li>
+<li>Строка фильтров спрятана от ФИН целиком (data-roles на hb-list-filter-bar); отдельные hb-filter теперь тоже принимают data-roles, здесь это не нужно.</li>
+<li>Ссылка-кнопка в плашке «Сегодня дежурит» стоит в слоте action у hb-notice (уже есть в библиотеке). Три условия - текст «i» в строке под сводкой.</li>
+<li>Состояния: загрузка, пусто, пусто с фильтром, нет доступа, ошибка, канал не загрузился, список усечён - блок «Состояния макета».</li>
+<li>PO ID у Country Selection - ID её карточки (co_...), у Request - ID передачи, у Project - ID проекта. Поэтому в фактах одно поле «PO ID», отдельного «ID заявки страны» нет.</li>
+<li>Данные приведены к канону 14.12.2026: у rq_k2m91 Sourcer Марат Алиев (Alma Invest) как на странице 22; HB-30141 в статусе «Подбор»; у Сделки 58301 причина ожидания про показ 19.12 в 12:00, а не про бронь (статус «Показ»).</li>
+<li>Полная карточка в шторке (14.12.2026): клик по заявке открывает широкую шторку с полной карточкой этой заявки (страница 22 или 23 внутри шторки, без перехода); короткая сводка и ссылка «Полная карточка» убраны, кнопки действий строки остались над карточкой. </li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 5/5, пунктов BIT-145 9/9, самописного: 0, исправлено: строка фильтров и поиск спрятаны от ФИН (data-roles="admin rpo mpo mi" на hb-list-filter-bar, по строке 1 таблицы прав); нужны компоненты: пилюли подразделов hb-option и hb-filter с data-roles/data-view; нумерованный список условий; ссылка-кнопка в hb-notice не на всю строку; не исправить: пилюли подразделов у ФИН пустые (библиотека не прячет), условие 3 для Country Selection нарисовано по ТЗ, код считает его только для Cold Lead и Request -->
+</body></html>

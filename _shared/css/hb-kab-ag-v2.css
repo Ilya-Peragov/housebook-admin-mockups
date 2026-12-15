@@ -1,0 +1,165 @@
+/* Этап 0 переноса кабинета агента на maket-2 (18.11.2026): форма общих блоков по макету, цвета и шрифты наши (--hb-*).
+   Все правила под корнем `.kab--agent`, который ставит только PartnerShell (HbFrame agent): кабинет локального партнёра
+   (/broker), застройщика и админка этих правил не получают, у них меняется лишь подложка страницы (--hb-page-cab в hb.css).
+   Радиус кнопок и полей остаётся 12, наведение на основную кнопку темнеет, размер текста 15 - по брендбуку, их не трогаем.
+   Элементы управления (кнопки, вкладки, переключатели, поля, фильтры) не меняются вообще (сегменты - единственное исключение, п. 10): перенос только внешнего вида (решение владельца 18.11.2026, 15:13).
+   Этап 1 (общий слой, 18.11.2026) добавил пп. 6-9: шапка страницы, лента событий, значки в бейджах, заголовки разделов, пустые состояния.
+   Не перенесено: порог телефонного вида 960 (контейнерные запросы в hb-kab.css); ширина колонки 1280 (колонка уже растёт до 2000 по решению владельца 13.10.2026, на 1440 она и так шире макета). */
+
+/* 1. Меню: выбранный пункт - градиент из акцента к прозрачному и полоса 3 px слева; колонка - панель со скруглением и мягкой тенью.
+   Счётчик пункта (.badge--n) уже круглая пилюля кита (min-width = height = 20, радиус pill), правок не требует. */
+:where(.hb) .kab--agent .knav a { position: relative; }
+:where(.hb) .kab--agent .knav a[aria-current="page"] { background: linear-gradient(90deg, color-mix(in srgb, var(--hb-accent) 10%, transparent), color-mix(in srgb, var(--hb-accent) 3%, transparent)); }
+:where(.hb) .kab--agent .knav a[aria-current="page"]::before { content: ""; position: absolute; inset-inline-start: 0; top: 6px; bottom: 6px; width: 3px; border-radius: var(--hb-r-pill); background: var(--hb-accent); }
+html.dusk :where(.hb) .kab--agent .knav a[aria-current="page"], :root[data-theme="dark"] :where(.hb) .kab--agent .knav a[aria-current="page"] { background: linear-gradient(90deg, color-mix(in srgb, var(--hb-accent) 16%, transparent), color-mix(in srgb, var(--hb-accent) 4%, transparent)); }
+:where(.hb) .kab--agent .kab__side { border-inline-end: 0; border-radius: 0 var(--hb-r-xl) var(--hb-r-xl) 0; box-shadow: var(--hb-e1); }
+:where(.hb) .kab--agent.kab--rail .kab__side { width: 80px; }
+
+/* 2. Бейджи статусов в таблицах, строках и списках: пилюля с точкой-маркером, без прописных. Не меняем: счётчик .badge--n, точку .badge--dot,
+   метку «Пример» (.badge--sample), бейдж со значком внутри и метки на фото карточек - они лежат поверх снимка и остаются как были:
+   `.ocard__pic > .badge.ocard__tag` (HbObjectCard, каталог объектов), `.card__badges > .badge` (HbCatalogCard и HbCard, `.card__top`),
+   `.pt-cl__pic > .badge` (PropertyCard, подборка). Тег чата `.dlg__tag` (ThreadList) в макете не пилюля с точкой, а плашка радиуса 6 с рамкой (`.km-tag`): остаётся прежним до пакета «Сообщения». */
+:where(.hb) .kab--agent .badge:not(.badge--n, .badge--dot, .ocard__tag, .dlg__tag, :is(.card__badges, .pt-cl__pic, .ocard__pic) .badge) { gap: 8px; padding: 4px 8px; border-radius: var(--hb-r-pill); font: 600 var(--hb-fs-min)/16px var(--font-display); letter-spacing: 0; text-transform: none; }
+:where(.hb) .kab--agent .badge:not(.badge--n, .badge--dot, .badge--sample, .ocard__tag, .dlg__tag, :is(.card__badges, .pt-cl__pic, .ocard__pic) .badge):not(:has(.ic))::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* 3. Плитки показателей .stats: одна рамка со скруглением 12 (как у карточек макета, `--hb-r-m`) и общими разделителями вместо отдельных карточек.
+   Без overflow hidden (он резал бы контур фокуса и подсказки): у плиток своя рамка 1 px, соседние на 1 px заходят друг на друга (отрицательный отступ справа и снизу),
+   контейнер добирает его полем, линия между плитками одна. Скругление ставят сами угловые плитки по числу колонок: 4 (шире 1099) и 2 (до 1099) у обычной полосы,
+   2 у `.stats--2`, 3 (до 639 одна колонка) у `.stats--3`; неполная последняя строка рамку не дорисовывает.
+   Рамка и полоса .stat--ok/--warn/--err и наведение button.stat кита не трогаются; плитка с фокусом или наведением поднята над соседями, чтобы её рамка и контур были целиком.
+   .stats--plain без плашек не меняем. Полоса .sstrip уже одна рамка. */
+:where(.hb) .kab--agent .stats:not(.stats--plain) { gap: 0; padding: 0 1px 1px 0; }
+:where(.hb) .kab--agent .stats:not(.stats--plain) > .stat { margin: 0 -1px -1px 0; border-radius: 0; }
+:where(.hb) .kab--agent .stats:not(.stats--plain) > :is(.stat--ok, .stat--warn, .stat--err) { position: relative; z-index: 1; } /* полоса 5 px лежит поверх рамки соседа, не под ней */
+:where(.hb) .kab--agent .stats:not(.stats--plain) > .stat:focus-within { position: relative; z-index: 1; }
+@media (hover: hover) { :where(.hb) .kab--agent .stats:not(.stats--plain) > .stat:hover { position: relative; z-index: 1; } }
+@media (min-width: 1100px) {
+  :where(.hb) .kab--agent .stats:not(.stats--plain, .stats--2, .stats--3) > .stat:first-child { border-start-start-radius: var(--hb-r-m); }
+  :where(.hb) .kab--agent .stats:not(.stats--plain, .stats--2, .stats--3) > .stat:nth-child(4), :where(.hb) .kab--agent .stats:not(.stats--plain, .stats--2, .stats--3) > .stat:last-child:nth-child(-n+4) { border-start-end-radius: var(--hb-r-m); }
+  :where(.hb) .kab--agent .stats:not(.stats--plain, .stats--2, .stats--3) > .stat:nth-child(4n+1):nth-last-child(-n+4) { border-end-start-radius: var(--hb-r-m); }
+  :where(.hb) .kab--agent .stats:not(.stats--plain, .stats--2, .stats--3) > .stat:last-child { border-end-end-radius: var(--hb-r-m); }
+}
+@media (max-width: 1099px) {
+  :where(.hb) .kab--agent .stats:not(.stats--plain, .stats--2, .stats--3) > .stat:first-child { border-start-start-radius: var(--hb-r-m); }
+  :where(.hb) .kab--agent .stats:not(.stats--plain, .stats--2, .stats--3) > .stat:nth-child(2), :where(.hb) .kab--agent .stats:not(.stats--plain, .stats--2, .stats--3) > .stat:last-child:nth-child(-n+2) { border-start-end-radius: var(--hb-r-m); }
+  :where(.hb) .kab--agent .stats:not(.stats--plain, .stats--2, .stats--3) > .stat:nth-child(2n+1):nth-last-child(-n+2) { border-end-start-radius: var(--hb-r-m); }
+  :where(.hb) .kab--agent .stats:not(.stats--plain, .stats--2, .stats--3) > .stat:last-child { border-end-end-radius: var(--hb-r-m); }
+}
+:where(.hb) .kab--agent .stats.stats--2:not(.stats--plain) > .stat:first-child { border-start-start-radius: var(--hb-r-m); }
+:where(.hb) .kab--agent .stats.stats--2:not(.stats--plain) > .stat:nth-child(2), :where(.hb) .kab--agent .stats.stats--2:not(.stats--plain) > .stat:last-child:nth-child(-n+2) { border-start-end-radius: var(--hb-r-m); }
+:where(.hb) .kab--agent .stats.stats--2:not(.stats--plain) > .stat:nth-child(2n+1):nth-last-child(-n+2) { border-end-start-radius: var(--hb-r-m); }
+:where(.hb) .kab--agent .stats.stats--2:not(.stats--plain) > .stat:last-child { border-end-end-radius: var(--hb-r-m); }
+@media (min-width: 640px) {
+  :where(.hb) .kab--agent .stats.stats--3:not(.stats--plain) > .stat:first-child { border-start-start-radius: var(--hb-r-m); }
+  :where(.hb) .kab--agent .stats.stats--3:not(.stats--plain) > .stat:nth-child(3), :where(.hb) .kab--agent .stats.stats--3:not(.stats--plain) > .stat:last-child:nth-child(-n+3) { border-start-end-radius: var(--hb-r-m); }
+  :where(.hb) .kab--agent .stats.stats--3:not(.stats--plain) > .stat:nth-child(3n+1):nth-last-child(-n+3) { border-end-start-radius: var(--hb-r-m); }
+  :where(.hb) .kab--agent .stats.stats--3:not(.stats--plain) > .stat:last-child { border-end-end-radius: var(--hb-r-m); }
+}
+@media (max-width: 639px) {
+  :where(.hb) .kab--agent .stats.stats--3:not(.stats--plain) > .stat:first-child { border-start-start-radius: var(--hb-r-m); border-start-end-radius: var(--hb-r-m); }
+  :where(.hb) .kab--agent .stats.stats--3:not(.stats--plain) > .stat:last-child { border-end-start-radius: var(--hb-r-m); border-end-end-radius: var(--hb-r-m); }
+}
+
+/* 4. Таблица: без внешней рамки, линии между строками остаются (--hb-line). */
+:where(.hb) .kab--agent .tbl { border: 0; }
+
+/* 5. Нижняя панель телефона: пилюля вокруг значка активного пункта вместо полоски сверху (значок 20 + поля 4 и 18 = 56 x 28). */
+:where(.hb) .kab--agent .kab__bar > :is(a, button) { padding-block: 4px; }
+:where(.hb) .kab--agent .kab__bar > :is(a, button) > .ic { box-sizing: content-box; padding: 4px 16px; border-radius: var(--hb-r-pill); }
+:where(.hb) .kab--agent .kab__bar > [aria-current="page"]::before { content: none; }
+:where(.hb) .kab--agent .kab__bar > [aria-current="page"] > .ic { background: color-mix(in srgb, var(--hb-accent) 12%, transparent); }
+html.dusk :where(.hb) .kab--agent .kab__bar > [aria-current="page"] > .ic, :root[data-theme="dark"] :where(.hb) .kab--agent .kab__bar > [aria-current="page"] > .ic { background: color-mix(in srgb, var(--hb-accent) 16%, transparent); }
+:where(.hb) .kab--agent .kab__bar > :is(a, button) > .badge { inset-inline-start: calc(50% + 14px); }
+
+/* 6. Шапка страницы (HbPageHead, `.phead--kab`) как `.cab-head` макета: кнопки справа на уровне заголовка, подзаголовок под заголовком.
+   Только от 900 (на телефоне кит ставит кнопки своей строкой), кроме шапок с кнопками отдельной строкой (`.phead__row--own`). Раскладка прежняя, flex с переносом:
+   колонка заголовка просит 24em, и если рядом с кнопками (у Главной они не переносят подпись) места нет, кнопки уходят под заголовок, а не сжимают его;
+   длинное слово переносится внутри колонки. Отступы как в макете: сверху 20 (было 40), до содержимого 16 (было 24): у шапки прямо в `.kab__main` это `calc(16px - шаг колонки)` (шаг постраничный 12/16/24, итог всегда 16; у шапки в обёртке `display: contents` то же), у шапки внутри обёртки страницы (без шага колонки, например «Мой сайт») - обычный отступ 16, иначе подзаголовок налезал на первый блок. Подзаголовок и пояснение 14/20 серым. Кнопки и «?» не меняются. */
+@media (min-width: 900px) {
+  :where(.hb) .kab--agent > .kab__main { padding-top: 20px; }
+  :where(.hb) .kab--agent .phead--kab { margin-bottom: 16px; }
+  :where(.hb) .kab--agent > .kab__main > .phead--kab, :where(.hb) .kab--agent > .kab__main > :is(.zk-kl, .zk-page) > .phead--kab,
+  :where(.hb) .kab--agent > .kab__main > :not(.zk-kl, .zk-page) > .phead--kab:not(:has(~ :not(dialog))) { margin-bottom: calc(16px - var(--hb-ag-gap)); }
+  /* Шапка в блоке-стопке со своим шагом (`section.stack` 12, `.stack--s` 8, `.stack--l` шаг колонки, например «Объекты»): тот же итог 16. */
+  :where(.hb) .kab--agent .stack > .phead--kab { margin-bottom: 4px; }
+  :where(.hb) .kab--agent .stack--s > .phead--kab { margin-bottom: 8px; }
+  :where(.hb) .kab--agent .stack--l > .phead--kab { margin-bottom: calc(16px - var(--hb-ag-gap, 16px)); }
+  /* «Объекты»: панель фильтров несёт свой верхний отступ 12 (макет obekty: шапка -> фильтры 24 = шаг 12 + 12), поэтому у шапки остаток 0. */
+  :where(.hb) .kab--agent .stack > .phead--kab:has(+ .fbar--wrap) { margin-bottom: 0; }
+  :where(.hb) .kab--agent .phead__row:not(.phead__row--own) { align-items: flex-start; }
+  :where(.hb) .kab--agent .phead__row:not(.phead__row--own) > .phead__main { flex: 1 1 24em; min-width: 0; }
+  :where(.hb) .kab--agent .phead__row:not(.phead__row--own) > .phead__main > h1 { min-width: 0; overflow-wrap: anywhere; }
+}
+/* Телефон: итог 12 как в макете. Шапка - элемент сетки колонки (прямо в `.kab__main` или в обёртке `display: contents`: `.zk-kl`, `.zk-page`) берёт `calc(12px - шаг колонки)`, шаг на телефоне 12 (10 у Заявок и Каталога, 16 у Медиапартнёра); шапка в настоящей блочной обёртке - свои 12. */
+@media (max-width: 899px) {
+  :where(.hb) .kab--agent :not(.kab__main) > .phead--kab { margin-bottom: 12px; }
+  :where(.hb) .kab--agent > .kab__main > .phead--kab, :where(.hb) .kab--agent > .kab__main > :is(.zk-kl, .zk-page) > .phead--kab,
+  :where(.hb) .kab--agent > .kab__main > :not(.zk-kl, .zk-page) > .phead--kab:not(:has(~ :not(dialog))) { margin-bottom: calc(12px - var(--hb-ag-gap)); }
+  :where(.hb) .kab--agent .stack > .phead--kab { margin-bottom: 0; }
+  :where(.hb) .kab--agent .stack--s > .phead--kab { margin-bottom: 4px; }
+  :where(.hb) .kab--agent .stack--l > .phead--kab { margin-bottom: calc(12px - var(--hb-ag-gap, 12px)); }
+}
+:where(.hb) .kab--agent .phead--kab :is(.note, .lead) { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+
+/* 7. Лента событий без вертикальной линии (`.tline`, HbTimeline: карточка заявки, Главная, карточка клиента): значки и отступы прежние. */
+:where(.hb) .kab--agent .tev::before { content: none; }
+
+/* 8. Значок в статусном бейдже вместо точки (макет: `.badge.cab-st`): 14 px, поля 6 и 8, зазор 4. Сам значок кладёт разметка экрана; точка у таких бейджей
+   уже выключена пунктом 2 (`:not(:has(.ic))`). Исключения те же, что у пункта 2. Заголовок раздела `h2.h4` (HbSecHead) 18/24, как `.panel-h h2` макета. */
+:where(.hb) .kab--agent .badge:not(.badge--n, .badge--dot, .ocard__tag, .dlg__tag, :is(.card__badges, .pt-cl__pic, .ocard__pic) .badge):has(> .ic) { gap: 4px; padding-inline: 8px 8px; }
+:where(.hb) .kab--agent .badge:not(.badge--n, .badge--dot, .ocard__tag, .dlg__tag, :is(.card__badges, .pt-cl__pic, .ocard__pic) .badge) > .ic { width: 14px; height: 14px; }
+:where(.hb) .kab--agent :is(h2.h4, .sec__head--row > h2) { font-size: 18px; line-height: 24px; }
+
+/* 9. Пустое состояние `.empty` (HbEmpty): с 29.11.2026 вид V2 (иллюстрация, без рамки) один на весь кит и живёт в hb.css; здесь правил нет. */
+
+/* 10. Сегментные переключатели (решение владельца 18.11.2026, 16:10): ЕДИНСТВЕННОЕ исключение из правила «переключаемое остаётся нашим».
+   Вид как в макете (`.seg`): серая дорожка-подложка пилюлей, активный пункт белой пилюлей с тенью, значок и подпись, шрифт и размеры макета (пункт 32 на мыши, 48 на тач-экране - кит размеров);
+   цвета - токены кита. Поведение (клики, клавиатура, aria) не меняется: правила только внешние. Вкладки (.tabs) не трогаем. */
+:where(.hb) .kab--agent .seg { gap: 4px; padding: 4px; border: 0; border-radius: var(--hb-r-pill); background: var(--hb-sunken); }
+:where(.hb) .kab--agent .seg > button, :where(.hb) .kab--agent .seg label > span { gap: 8px; min-width: 40px; min-height: var(--hb-h-s); padding: 0 8px; border-radius: var(--hb-r-pill); font: 600 var(--hb-fs-cap)/20px var(--font-display); justify-content: center; }
+@media (hover: hover) { :where(.hb) .kab--agent .seg > button:hover, :where(.hb) .kab--agent .seg label:hover > span { color: var(--hb-ink); } }
+:where(.hb) .kab--agent .seg > button[aria-pressed="true"], :where(.hb) .kab--agent .seg label:has(:checked) > span { background: var(--hb-paper); color: var(--hb-ink); box-shadow: var(--hb-e1); }
+
+/* 11. Общий слой 2 (18.11.2026): цвета поверхностей и отступы по сверке с maket-2 (таблица - housebook-maket-2-sverka/TSVETA-OTSTUPY.md). Только токены кита, новых цветов нет.
+   Токены --hb-ink-2/-3 и --hb-tint в корне не сдвигаются: их читают элементы управления (подсказки полей, .btn--tint, фильтры), поэтому вторичный текст и подложки
+   переопределены точечно для статичных элементов. Основной текст страницы ink (в киту ink-2), вторичный ink-2 (в киту ink-3). Тень колонки меню e1 (в п. 1).
+   Не трогаем: плитки .sstrip (их ведут постраничные пакеты), бейджи (мягкие вместо сплошных - на согласование владельцу), карту сети. */
+:where(.hb) .kab--agent { color: var(--hb-ink); }
+:where(.hb) .kab--agent :is(.note, .tbl thead th, .knav__t, .msg__m) { color: var(--hb-ink-2); }
+:where(.hb) .kab--agent .knav a[aria-current="page"] { color: var(--hb-ink); }
+:where(.hb) .kab--agent .kab__foot { border-top-color: var(--hb-sunken); }
+:where(.hb) .kab--agent .tbl th { border-bottom-color: var(--hb-line); }
+:where(.hb) .kab--agent .tbl td { border-bottom-color: var(--hb-sunken); }
+:where(.hb) .kab--agent .avatar { background: color-mix(in srgb, var(--hb-accent) 10%, transparent); }
+:where(.hb) .kab--agent .chat__log { background: var(--hb-page-cab); }
+:where(.hb) .kab--agent .msg--me .msg__b { background: color-mix(in srgb, var(--hb-accent) 10%, transparent); }
+html.dusk :where(.hb) .kab--agent .avatar, :root[data-theme="dark"] :where(.hb) .kab--agent .avatar { background: color-mix(in srgb, var(--hb-accent) 14%, transparent); }
+html.dusk :where(.hb) .kab--agent .msg--me .msg__b, :root[data-theme="dark"] :where(.hb) .kab--agent .msg--me .msg__b { background: color-mix(in srgb, var(--hb-accent) 14%, transparent); }
+/* Ритм по страницам (доработка по сверке 18.11.2026): шаг между блоками колонки страницы и внутри больших стопок `.stack--l` как в макете на каждой странице
+   (замер `.cab-page`, 1440: 12 - Заявки, Деньги, Каталог; 16 - остальные; 24 - Сеть, Команда, Тарифы, Регламент, Тариф, Обучение, Сообщения; телефон 390: 12, у Заявок и Каталога 10, у Медиапартнёра 16).
+   Страницу называет `data-route` на `.kab__main` (agent-route-key.ts), шаг лежит в `--hb-ag-gap`: колонка берёт его в `gap`, `.stack--l` внутри страницы тот же (вне колонки, например в окне, запас 16).
+   Меньшие стопки (.stack 12, .stack--s 8) уже как в макете. Постраничные пакеты (А: .hgrid, Главная, gap 20) задают свой зазор своими селекторами и перебивают это правило. */
+:where(.hb) .kab--agent > .kab__main { --hb-ag-gap: 12px; gap: var(--hb-ag-gap); }
+:where(.hb) .kab--agent > .kab__main:is([data-route="transfers"], [data-route="library"]) { --hb-ag-gap: 10px; }
+:where(.hb) .kab--agent > .kab__main[data-route="media"] { --hb-ag-gap: 16px; }
+@media (min-width: 900px) {
+  :where(.hb) .kab--agent > .kab__main { --hb-ag-gap: var(--hb-sp-4); }
+  :where(.hb) .kab--agent > .kab__main:is([data-route="transfers"], [data-route="money"], [data-route="library"]) { --hb-ag-gap: 12px; }
+  :where(.hb) .kab--agent > .kab__main:is([data-route="referral"], [data-route="team"], [data-route="tariffs"], [data-route="tariffs-rules"], [data-route="tariff"], [data-route="academy"], [data-route="support"]) { --hb-ag-gap: var(--hb-sp-5); }
+}
+:where(.hb) .kab--agent .stack--l { gap: var(--hb-ag-gap, var(--hb-sp-4)); }
+
+/* 12. Мягкие бейджи статусов (решение владельца 18.11.2026, 17:16), как `.badge-ok/-warn` макета: светлая подложка того же оттенка и цветной текст.
+   done и ok - мята `--hb-tint` и зелёный `--hb-accent-text` (макет ok-soft/ok-ink; ok уже такой в ките); warn и start - подложки из локальных переменных ниже, текст `--hb-ink`.
+   Контраст текста к подложке (расчёт 18.11.2026, светлая / Сумерки): done 5.04 / 6.07, start 15.6 / 8.9, warn 15.3 / 10.6 (порог 4.5). Нейтральный muted (sunken, ink-3 4.85 / 6.08) уже мягкий.
+   Метки на фото карточек и `.dlg__tag` не трогаем, как в п. 2. Поле справа 76 под круг Спутника убрано: от 900 справа обычное поле колонки (var(--hb-gutter)),
+   снизу 88 (круг 48 + 20 от края + зазор), как у телефона в hb-kab-agent.css, чтобы последний блок и его кнопки докручивались из-под круга; экран Сообщений (.agm) со своей раскладкой не трогаем. */
+:where(.hb) .kab--agent { --hb-ag-soft-start: color-mix(in srgb, var(--hb-yellow) 22%, var(--hb-paper)); --hb-ag-soft-warn: color-mix(in srgb, var(--hb-warn) 18%, var(--hb-paper)); }
+:where(.hb) .kab--agent .badge--done:not(.badge--n, .badge--dot, .badge--sample, .ocard__tag, .dlg__tag, :is(.card__badges, .pt-cl__pic, .ocard__pic) .badge--done) { background: var(--hb-tint); color: var(--hb-accent-text); }
+:where(.hb) .kab--agent .badge--start:not(.badge--n, .badge--dot, .badge--sample, .ocard__tag, .dlg__tag, :is(.card__badges, .pt-cl__pic, .ocard__pic) .badge--start) { background: var(--hb-ag-soft-start); color: var(--hb-ink); }
+:where(.hb) .kab--agent .badge--warn:not(.badge--n, .badge--dot, .badge--sample, .ocard__tag, .dlg__tag, :is(.card__badges, .pt-cl__pic, .ocard__pic) .badge--warn) { background: var(--hb-ag-soft-warn); color: var(--hb-ink); }
+/* Ошибка и отказ (.badge--err, hb-kab.css М22 даёт красный контур) в кабинете агента тоже мягкая плашка, как done/warn: подложка из красного и бумаги, красный текст, контура нет (владелец 18.11.2026, «Отказ» на «Клиенты сети»). Контраст --hb-err на такой подложке выше 4.5. */
+:where(.hb) .kab--agent .badge--err:not(.badge--n, .badge--dot, .badge--sample, .ocard__tag, .dlg__tag, :is(.card__badges, .pt-cl__pic, .ocard__pic) .badge--err) { background: color-mix(in srgb, var(--hb-err) 12%, var(--hb-paper)); color: var(--hb-err); box-shadow: none; }
+@media (min-width: 900px) {
+  :where(.hb) .kab--agent > .kab__main:not(:has(> .agm)) { padding-right: var(--hb-gutter); padding-bottom: 88px; }
+}

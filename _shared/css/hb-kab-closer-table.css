@@ -1,0 +1,78 @@
+/* Таблица с колонками из одного массива (`HbColTable`): ширины колонок - ОДНА переменная `--hbct-cols` на корне, шапка и строки читают её же.
+   Замечание владельца 27.11.2026 (план переноса кабинета партнёра, разд. 13): ячейки выравниваются по верху, в ячейке не больше двух строк
+   одной высоты (20 px), зазор между колонками 12 px, второе значение обрезается многоточием, бейджи без переноса. */
+.hb .hbct { display: grid; min-width: 0; max-width: 100%; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); overflow-x: auto; overflow-y: hidden; }
+.hb .hbct__head,
+.hb .hbct__row { display: grid; grid-template-columns: var(--hbct-cols); column-gap: 12px; align-items: start; padding: 12px 16px; min-width: var(--hbct-min, 0); }
+.hb .hbct__head { align-items: center; background: var(--hb-sunken); color: var(--hb-ink-3); font: 600 var(--hb-fs-cap)/var(--hb-lh-cap) var(--font-ui); }
+.hb .hbct__row { border-top: 1px solid var(--hb-line); cursor: pointer; }
+@media (hover: hover) { .hb .hbct__row:hover { background: var(--hb-sunken); } }
+.hb .hbct__row:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: -2px; }
+.hb .hbct__grp { padding: 8px 16px 8px; min-width: var(--hbct-min, 0); border-top: 1px solid var(--hb-line); background: var(--hb-sunken); color: var(--hb-ink); font: 600 var(--hb-fs-small)/var(--hb-lh-small) var(--font-ui); }
+.hb .hbct__grp + .hbct__row { border-top: 0; }
+.hb .hbct__row--warn { box-shadow: inset 3px 0 0 var(--hb-warn); }
+.hb .hbct__row--err { box-shadow: inset 3px 0 0 var(--hb-err); }
+.hb .hbct__c { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; color: var(--hb-ink); font-size: var(--hb-fs-small); line-height: var(--hb-lh-small); }
+.hb .hbct__h--num, .hb .hbct__c--num { text-align: right; } .hb .hbct__c--num { align-items: flex-end; } /* числа по правому краю колонки (правило верстки 9г); на телефоне карточка, там слева */
+.hb .hbct__l1,
+.hb .hbct__l2 { display: block; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: var(--hb-lh-small); }
+.hb .hbct__l2 { color: var(--hb-ink-3); }
+/* Значение ячейки: текст (имя, страна, проект, менеджер, подпись) переносится по словам до двух строк, полный текст в `title`; номера, телефоны, даты и суммы (`--k`) не режутся и не переносятся, колонке даётся место под них. */
+.hb .hbct__l1--w,
+.hb .hbct__l2--w { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: normal; word-break: normal; text-overflow: ellipsis; }
+.hb .hbct__l1--k,
+.hb .hbct__l2--k { overflow: visible; text-overflow: clip; }
+.hb .hbct .hbct__l1--w .zk-lnk { white-space: normal; }
+.hb .hbct__c .badge { flex: none; max-width: none; white-space: nowrap; }
+/* Имя клиента переносится по словам до двух строк (многоточие только после второй), полное имя в подсказке `title`. */
+.hb .hbct__lnk { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 100%; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: 600 var(--hb-fs-small)/var(--hb-lh-small) var(--font-ui); text-align: left; white-space: normal; overflow-wrap: break-word; overflow: hidden; text-overflow: ellipsis; cursor: pointer; text-decoration: none; }
+@media (hover: hover) { .hb .hbct__lnk:hover { text-decoration: underline; } }
+/* Слоты действий (решение владельца 28.11.2026, заменяет 27.11): [Взять/Вернуть 92] [Написать 32] [Позвонить 32] [стрелка 16], зазоры по 4, вся группа у правого края
+   (ширина колонки - `ROW_ACTIONS_WIDTH`). Значки и стрелка всегда на одном месте от правого края; кнопка слева от них, нет кнопки - её места нет (слот скрыт). */
+.hb .hbct__acts { display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; }
+.hb .hbct__slot { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.hb .hbct__acts .hbct__slot { flex: none; width: 32px; }
+.hb .hbct__acts .hbct__slot--main { width: 92px; }
+.hb .hbct__acts .hbct__slot--main:empty { display: none; }
+.hb .hbct__main { width: 92px; justify-content: center; padding-inline: 8px; white-space: nowrap; }
+/* Значки действий строки и карточки доски всегда 32: у сенсора токен `--hb-h-s` равен 48, и значок вылез бы из слота 32 и лёг на соседний. Зона нажатия растёт только вверх и вниз (ряд высокий), вбок слот не даёт места. */
+.hb .hbct__slot > .btn--icon { flex: none; width: 32px; height: 32px; min-height: 32px; padding: 0; }
+@media (pointer: coarse), (max-width: 480px) { .hb .hbct__slot > .btn--icon { position: relative; } .hb .hbct__slot > .btn--icon::before { content: ""; position: absolute; inset: -8px 0; } }
+.hb .hbct__mod { display: contents; }
+.hb .hbct__go { width: 16px; height: 16px; color: var(--hb-ink-3); pointer-events: none; }
+/* Строка таблицы становится карточкой до 767 px; «Потерянные» (`hbct--lost`: семь колонок с фиксированными ширинами) остаются карточками до 899 px: на 768-899 их гибкие колонки сжимались бы до нечитаемых. */
+@media (max-width: 767px) {
+  .hb .hbct__head { display: none; }
+  .hb .hbct__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 8px; min-width: 0; }
+  .hb .hbct__c:first-child,
+  .hb .hbct__c--client { grid-column: 1 / -1; }
+  .hb .hbct__c[data-label]:not(.hbct__c--client)::before { content: attr(data-label); color: var(--hb-ink-3); font-size: var(--hb-fs-cap); line-height: var(--hb-lh-cap); }
+  .hb .hbct__acts { grid-column: 1 / -1; }
+  .hb .hbct__acts .hbct__slot:not(.hbct__slot--main) { width: 40px; }
+  .hb .hbct__slot { min-height: 40px; }
+  .hb .hbct__c--num { text-align: left; align-items: flex-start; }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .hb .hbct--lost .hbct__head { display: none; }
+  .hb .hbct--lost .hbct__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 8px; min-width: 0; }
+  .hb .hbct--lost .hbct__c:first-child,
+  .hb .hbct--lost .hbct__c--client { grid-column: 1 / -1; }
+  .hb .hbct--lost .hbct__c[data-label]:not(.hbct__c--client)::before { content: attr(data-label); color: var(--hb-ink-3); font-size: var(--hb-fs-cap); line-height: var(--hb-lh-cap); }
+  .hb .hbct--lost .hbct__acts { grid-column: 1 / -1; }
+  .hb .hbct--lost .hbct__acts .hbct__slot:not(.hbct__slot--main) { width: 40px; }
+  .hb .hbct--lost .hbct__slot { min-height: 40px; }
+  .hb .hbct--lost .hbct__c--num { text-align: left; align-items: flex-start; }
+}
+/* Главная кнопка окон списка и доски «Клиенты» 40 на компьютере (C1); 48 даёт только касание (`--hb-h-m` в `pointer: coarse`). */
+.hb :is(.hbct, .clb) :is(dialog, .modal) .btn--acc:not(.btn--icon, .btn--s, .btn--xs) { min-height: var(--hb-h-m); }
+/* Переключатель «Список / Доска» в шапке: 32 на компьютере, 40 на телефоне (C1); фильтры строки на телефоне тоже 40, а не 48. */
+.hb .clview .seg button { min-height: 32px; }
+/* Статус заявок (В работе / Покупки / Потерянные) под верхними вкладками: тот же переключатель кита, 32 на компьютере, на телефоне 40 и три значения поровну в одну строку. */
+/* П195: вкладки статуса и «Список / Доска» под ними - одна группа (между ними 8), от строки поиска и фильтров группа отделена 16 (Б1-27); на телефоне внешний зазор 8, чтобы до первой карточки было короче. Переключатель вида слева, по ширине текста. */
+.hb .clstatus { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; }
+.hb .clstatus > .seg button { min-height: 32px; }
+@media (max-width: 767px) {
+  .hb .clview .seg button { min-height: 40px; }
+  .hb .clstatus > .seg { display: flex; flex-wrap: nowrap; width: 100%; }
+  .hb .clstatus > .seg button { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 8px; white-space: nowrap; }
+}

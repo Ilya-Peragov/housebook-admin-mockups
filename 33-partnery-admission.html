@@ -1,0 +1,504 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Локальные партнёры · Набор · Подключение - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="partnery" data-tab="admission" data-page-roles="admin rpo mpo mi compl">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi compl" data-act="toast:Список обновлён: новых одобренных заявок нет"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <button type="button" class="btn" data-open="adm-kyb" data-roles="admin rpo mi compl"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить проверку</button>
+</div>
+<p class="note">Что осталось до первого клиента. <hb-info-tip text="Заявку одобряют на вкладке «Заявки на подключение», здесь кандидата доводят до допуска: проверка личности, реквизиты компании, документы, обучение, запись в список страны. Список обновляется сам."></hb-info-tip></p>
+
+<hb-kpi-grid cols="4">
+  <hb-kpi label="Одобрены" value="6" note="заявок дошли до допуска" data-cnt="puser.appId"></hb-kpi>
+  <hb-kpi label="В допуске" value="4" note="ещё не получают клиентов" ring="67" data-cnt="puser.kind=candidate"></hb-kpi>
+  <hb-kpi label="Допущены" value="2" tone="ok" note="клиентов получают" ring="33" data-cnt="puser.listed=1"></hb-kpi>
+  <hb-kpi label="Шагов осталось" value="10" tone="warn" note="до допуска" tip="Личность, документы, обучение, список страны." data-cnt-sum="puser.stepsLeft"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-list-screen label="Подключение партнёров">
+  <hb-option count="6" selected data-cnt="puser.appId">Одобренные заявки</hb-option>
+
+  <hb-list-filter-bar slot="filters" search="Имя, телефон" for="adm-list" label="Фильтры подключения">
+    <hb-check slot="trail" label="Завершённые (2)" checked data-cnt="puser.kind=partner & puser.appId"></hb-check>
+  </hb-list-filter-bar>
+
+  <hb-view key="list" label="Список" icon="list" selected>
+    <hb-col-table id="adm-list" label="Одобренные заявки" sortable min-width="900px">
+      <hb-col key="name" label="Кандидат" primary width="minmax(200px, 1.3fr)"></hb-col>
+      <hb-col key="phone" label="Телефон" width="170px"></hb-col>
+      <hb-col key="country" label="Страна" width="140px"></hb-col>
+      <hb-col key="date" label="Одобрена" width="140px"></hb-col>
+      <hb-col key="left" label="Что осталось" nosort width="minmax(240px, 1.4fr)"></hb-col>
+      <hb-row key="r1" open="adm-1" data-ent="puser:adm-r1">
+        <hb-cell><span class="hbct__l1">Тимур Р.</span><a class="hbct__l2" href="mailto:timur.r@example.com">timur.r@example.com</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 00 11">+971 50 000 00 11</a></hb-cell>
+        <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+        <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12</span></hb-cell>
+        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 4</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">личность, документы</span><span class="hbct__l2" data-f="$.leftB" data-f-as="text">обучение, список страны</span></hb-cell>
+      </hb-row>
+      <hb-row key="r2" open="adm-1" data-ent="puser:adm-r2">
+        <hb-cell><span class="hbct__l1">Сомчай П.</span><a class="hbct__l2" href="mailto:somchai.p@example.com">somchai.p@example.com</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+66 80 000 0015">+66 80 000 0015</a></hb-cell>
+        <hb-cell><span class="hbct__l1">Таиланд</span></hb-cell>
+        <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12</span></hb-cell>
+        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 3</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">документы, обучение</span><span class="hbct__l2" data-f="$.leftB" data-f-as="text">список страны</span></hb-cell>
+      </hb-row>
+      <hb-row key="r3" open="adm-1" data-ent="puser:adm-r3">
+        <hb-cell><span class="hbct__l1">Ёлдаш А.</span><a class="hbct__l2" href="mailto:yoldash.a@example.com">yoldash.a@example.com</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+90 500 000 00 16">+90 500 000 00 16</a></hb-cell>
+        <hb-cell><span class="hbct__l1">Турция</span></hb-cell>
+        <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12</span></hb-cell>
+        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 2</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">обучение, список страны</span></hb-cell>
+      </hb-row>
+      <hb-row key="r4" open="adm-1" data-ent="puser:adm-r4">
+        <hb-cell><span class="hbct__l1">Мария К.</span><a class="hbct__l2" href="mailto:maria.k@example.com">maria.k@example.com</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 00 17">+971 50 000 00 17</a></hb-cell>
+        <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+        <hb-cell sort="2026-11-30"><span class="hbct__l1">30.11</span></hb-cell>
+        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 1</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">список страны</span></hb-cell>
+      </hb-row>
+      <hb-row key="rn1" open="adm-1" data-ent="puser:adm-n1" data-live-only data-show-if="$.exists=1">
+        <hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">Клиент-партнёр Д.</span><a class="hbct__l2" href="mailto:d.partner@example.com" data-f="$.email" data-f-as="text">d.partner@example.com</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+7 701 000 00 19" data-f="$.phone" data-f-as="text">+7 701 000 00 19</a></hb-cell>
+        <hb-cell><span class="hbct__l1">Казахстан</span></hb-cell>
+        <hb-cell sort="2026-12-14"><span class="hbct__l1">Сегодня</span></hb-cell>
+        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 4</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">личность, документы</span><span class="hbct__l2" data-f="$.leftB" data-f-as="text">обучение, список страны</span></hb-cell>
+      </hb-row>
+      <hb-row key="rn2" open="adm-1" data-ent="puser:adm-n2" data-live-only data-show-if="$.exists=1">
+        <hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">Карим Л.</span><a class="hbct__l2" href="mailto:karim.l@example.com" data-f="$.email" data-f-as="text">karim.l@example.com</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 00 21" data-f="$.phone" data-f-as="text">+971 50 000 00 21</a></hb-cell>
+        <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
+        <hb-cell sort="2026-12-14"><span class="hbct__l1">Сегодня</span></hb-cell>
+        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 4</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">личность, документы</span><span class="hbct__l2" data-f="$.leftB" data-f-as="text">обучение, список страны</span></hb-cell>
+      </hb-row>
+      <hb-row key="rn3" open="adm-1" data-ent="puser:adm-n3" data-live-only data-show-if="$.exists=1">
+        <hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">Лукас Д.</span><a class="hbct__l2" href="mailto:lukas.d@example.com" data-f="$.email" data-f-as="text">lukas.d@example.com</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+34 600 000 021" data-f="$.phone" data-f-as="text">+34 600 000 021</a></hb-cell>
+        <hb-cell><span class="hbct__l1">Испания</span></hb-cell>
+        <hb-cell sort="2026-12-14"><span class="hbct__l1">Сегодня</span></hb-cell>
+        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 4</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">личность, документы</span><span class="hbct__l2" data-f="$.leftB" data-f-as="text">обучение, список страны</span></hb-cell>
+      </hb-row>
+      <hb-row key="r5" open="adm-2" data-ent="puser:adm-r5">
+        <hb-cell><span class="hbct__l1">Ана М.</span><a class="hbct__l2" href="mailto:ana.m@example.com">ana.m@example.com</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+34 600 000 012">+34 600 000 012</a></hb-cell>
+        <hb-cell><span class="hbct__l1">Испания</span></hb-cell>
+        <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12</span></hb-cell>
+        <hb-cell><hb-badge tone="won" data-f="$.stepsLeft">допущен</hb-badge></hb-cell>
+      </hb-row>
+      <hb-row key="r6" open="adm-2" data-ent="puser:adm-r6">
+        <hb-cell><span class="hbct__l1">Нурлан С.</span><a class="hbct__l2" href="mailto:nurlan.s@example.com">nurlan.s@example.com</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+7 700 000 00 18">+7 700 000 00 18</a></hb-cell>
+        <hb-cell><span class="hbct__l1">Казахстан</span></hb-cell>
+        <hb-cell sort="2026-11-21"><span class="hbct__l1">21.11</span></hb-cell>
+        <hb-cell><hb-badge tone="won" data-f="$.stepsLeft">допущен</hb-badge></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-view>
+
+  <hb-list-foot slot="foot" from="1" to="6" total="6" page="1" pages="1" data-cnt="puser.appId"></hb-list-foot>
+</hb-list-screen>
+
+<hb-confirm id="adm-kyb" title="Выгрузить проверку компаний?" confirm="Выгрузить" data-act="log:page:partnery-admission|export|download|sys|Выгрузка проверки компаний|17 колонок; toast:Файл проверки компаний сформирован"><p>Данные проверки уйдут за периметр платформы. <hb-info-tip text="Файл на 17 колонок: организация, страна регистрации, номера, лицензия, ссылки на доказательства, решение, основание, кто решил. Выгружайте только тому, кто имеет право их получать."></hb-info-tip></p></hb-confirm>
+
+<hb-drawer id="adm-1" data-f-title="Досье допуска · {$.name}" title="Досье допуска · Тимур Р." eyebrow="Подключение партнёра" width="860">
+  <div class="stack">
+    <div class="row--gap">
+      <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi compl" data-act="toast:Досье обновлено: положение дел не изменилось"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+    </div>
+    <hb-card-head data-f-title="$.name" eyebrow="Допуск партнёра" title="Тимур Р.">
+      <hb-badge slot="badges" tone="warning" data-f="$.receives">Клиентов не получает</hb-badge>
+      <hb-fact label="Основание"><span data-f="$.basis" data-f-as="label">проверки не пройдены</span></hb-fact>
+      <hb-fact label="Заявка" data-f="$.appId">ap_7c21e4</hb-fact>
+    </hb-card-head>
+    <p class="note" data-hide-if="$.receives=1">Нужны все четыре шага сразу. <hb-info-tip text="Проверенная личность, действующие документы, подтверждённое обучение и запись в списке локальных партнёров страны. Допуск собирается разными руками намеренно."></hb-info-tip></p>
+    <hb-notice tone="warn" icon="triangle-alert" title="Телефон не опознаёт человека" data-hide-if="$.receives=1">Заводить нельзя, пока телефон не исправлен в заявке.<a slot="action" class="btn btn--s" href="32-partnery-applications.html" data-roles="admin rpo mpo mi">Исправить</a></hb-notice>
+    <hb-panel title="1. Кандидат">
+      <p class="note">Что человек написал в заявке и знаем ли мы его</p>
+      <hb-kv two-cols>
+        <hb-fact label="Почта"><a href="mailto:timur.r@example.com" data-f="$.email" data-f-as="text">timur.r@example.com</a></hb-fact>
+        <hb-fact label="Телефон"><a href="tel:+971 50 000 00 11" data-f="$.phone" data-f-as="text">+971 50 000 00 11</a></hb-fact>
+        <hb-fact label="Компания"><span data-f="$.brands" data-f-as="text">Reef Estate Consulting</span></hb-fact>
+        <hb-fact label="Как пришёл">Обычная</hb-fact>
+        <hb-fact label="Страна работы"><span data-f="$.countries" data-f-as="text">ОАЭ</span></hb-fact>
+        <hb-fact label="Проверяется как"><span data-f="$.asKind" data-f-as="text">Локальный партнёр, компания</span></hb-fact>
+      </hb-kv>
+    </hb-panel>
+    <hb-panel title="2. Решение">
+      <p class="note">Только показ: одобряют двое в «Заявках на подключение».</p>
+      <hb-kv two-cols>
+        <hb-fact label="Заявка">Одобрена</hb-fact>
+        <hb-fact label="Решили">Одобрить</hb-fact>
+        <hb-fact label="Подтвердили"><span data-f="$.confirmedBy" data-f-as="text">Администратор А., Администратор Б.</span></hb-fact>
+        <hb-fact label="Когда" data-f="$.decidedAt">11.12.2026 16:20</hb-fact>
+      </hb-kv>
+    </hb-panel>
+    <hb-panel title="3. Кабинет">
+      <p class="note">Только показ: кабинет заводится в «Сотрудниках и ролях».</p>
+      <hb-kv two-cols>
+        <hb-fact label="Идентификатор" data-f="$.uid">u_91b4c2</hb-fact>
+        <hb-fact label="Роль">Локальный партнёр</hb-fact>
+        <hb-fact label="Область работы">не назначена</hb-fact>
+        <hb-fact label="Вход разрешён">да</hb-fact>
+      </hb-kv>
+      <a class="btn btn--s btn--link" href="80-sistema-staff.html" data-roles="admin">Сотрудники и роли</a>
+    </hb-panel>
+    <hb-panel title="4. Проверка личности">
+      <p class="note">Ответ сервиса и решение сотрудника.</p>
+      <h3 class="h4">Ответ сервиса</h3>
+      <hb-kv two-cols>
+        <hb-fact label="Ответ">Проверка идёт</hb-fact>
+        <hb-fact label="Набор документов">не назван</hb-fact>
+        <hb-fact label="Действует до">срок не указан</hb-fact>
+        <hb-fact label="Перепроверить">не назначено</hb-fact>
+      </hb-kv>
+      <h3 class="h4">Решение сотрудника</h3>
+      <hb-kv two-cols>
+        <hb-fact label="Решение"><span data-f="$.decision" data-f-as="label">решения пока нет</span></hb-fact>
+      </hb-kv>
+      <button type="button" class="btn btn--s" data-open="adm-clear" data-roles="admin rpo mpo mi compl" data-show-if="$.idok=0"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Записать решение</button>
+      <p class="note">Свою проверку подтвердить нельзя. <hb-info-tip text="Решение записывается от Вашего имени."></hb-info-tip></p>
+    </hb-panel>
+    <hb-panel title="5. Компания и проверка">
+      <p class="note">Файлы не храним, только ссылки. <hb-info-tip text="Реквизиты организации сотрудник собирает в ходе проверки. Файлы мы не храним: только ссылки на доказательства."></hb-info-tip></p>
+      <hb-kv two-cols>
+        <hb-fact label="Организация"><span data-f="$.org" data-f-as="text">Reef Estate Consulting FZ-LLC</span></hb-fact>
+        <hb-fact label="Страна регистрации" data-f="$.regCountry">AE</hb-fact>
+        <hb-fact label="Номер" data-f="$.regNo">1234567</hb-fact>
+        <hb-fact label="Лицензия">не указана</hb-fact>
+        <hb-fact label="Лицензия до">срок не указан</hb-fact>
+        <hb-fact label="Сайт" data-f="$.site">https://reef-estate.example</hb-fact>
+        <hb-fact label="Записал">Сотрудник партотдела М.</hb-fact>
+        <hb-fact label="Когда">12.12.2026 11:05</hb-fact>
+      </hb-kv>
+      <button type="button" class="btn btn--s" data-open="adm-company" data-roles="admin rpo mpo mi compl"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить реквизиты</button>
+    </hb-panel>
+    <hb-panel title="6. Документы">
+      <p class="note">Без даты окончания документ прав не даёт.</p>
+      <hb-col-table id="adm1-docs" label="Документы допуска" min-width="760px">
+        <hb-col key="d" label="Документ" primary width="minmax(140px, 1fr)"></hb-col>
+        <hb-col key="f" label="Действует с" width="120px"></hb-col>
+        <hb-col key="t" label="Действует до" width="130px"></hb-col>
+        <hb-col key="r" label="Перепроверить" width="130px"></hb-col>
+        <hb-col key="c" label="Подтвердил" width="150px"></hb-col>
+        <hb-col key="s" label="Состояние" width="140px"></hb-col>
+        <hb-row key="d1"><hb-cell><span class="hbct__l1">Лицензия</span></hb-cell><hb-cell><span class="hbct__l1">01.03.2026</span></hb-cell><hb-cell><span class="hbct__l1">28.02.2027</span></hb-cell><hb-cell><span class="hbct__l1">01.02.2027</span></hb-cell><hb-cell><span class="hbct__l1">никто</span></hb-cell><hb-cell><hb-badge tone="warning" data-f="$.docs">Не подтверждён</hb-badge></hb-cell></hb-row>
+      </hb-col-table>
+      <button type="button" class="btn btn--s" data-open="adm-doc" data-roles="admin" data-show-if="$.idok=1; $.docs=0"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Записать документ</button>
+      <hb-notice tone="warn" icon="lock" data-hb-except="admin">Документы допуска записывает администратор, ведущий допуск.</hb-notice>
+    </hb-panel>
+    <hb-panel title="7. Обучение">
+      <hb-notice tone="warn" icon="triangle-alert" title="Обучение не подтверждено" data-hide-if="$.training=1">Пока его нет, клиентов не назначают.</hb-notice>
+      <button type="button" class="btn btn--s" data-open="adm-training" data-roles="admin" data-show-if="$.docs=1; $.training=0"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить обучение</button>
+      <p class="note" data-roles="admin">Своё обучение не подтверждают сами. <hb-info-tip text="Подтверждение записывается от Вашего имени."></hb-info-tip></p>
+      <hb-notice tone="warn" icon="lock" data-hb-except="admin">Обучение подтверждает администратор, ведущий допуск.</hb-notice>
+    </hb-panel>
+    <hb-panel title="8. Список страны">
+      <p><hb-badge tone="warning" data-f="$.listed">Нет в списке ОАЭ</hb-badge></p>
+      <p class="note">Право проверяется при каждом назначении. <hb-info-tip text="Клиенты раздаются по списку страны. Запись в списке локальных партнёров страны сама по себе клиентов не даёт."></hb-info-tip></p>
+      <div class="row--gap"><button type="button" class="btn btn--s btn--acc" data-open="adm-enroll" data-roles="admin" data-show-if="$.training=1; $.listed=0"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Завести в список</button></div>
+      <hb-notice tone="warn" icon="lock" data-hb-except="admin">Заведение в список партнёров выполняет администратор.</hb-notice>
+    </hb-panel>
+    <hb-panel title="9. Получает клиентов?">
+      <hb-badge tone="warning" data-f="$.receives">Клиентов не получает</hb-badge>
+      <p class="note">Отвечает система распределения ОАЭ. <hb-info-tip text="Ответ даёт та же система, которая раздаёт клиентов по стране. Страница его не пересчитывает: свой подсчёт однажды разошёлся бы с настоящим распределением, и никто бы этого не заметил. Без записи в списке ОАЭ три отметки клиентов не дают."></hb-info-tip></p>
+      <div class="hb-grid hb-grid--3" data-hide-if="$.receives=1">
+        <hb-notice tone="err" icon="circle-alert" title="Личность проверена">Проверка идёт. <hb-info-tip text="Исправляет сотрудник комплаенса: дождаться ответа сервиса и подтвердить его."></hb-info-tip></hb-notice>
+        <hb-notice tone="err" icon="circle-alert" title="Документы в порядке">Документ не подтверждён. <hb-info-tip text="Исправляет тот, кто ведёт документы: лицензия, карта брокера, доверенность, каждая с датой окончания."></hb-info-tip></hb-notice>
+        <hb-notice tone="err" icon="circle-alert" title="Обучение пройдено">Не подтверждено. <hb-info-tip text="Исправляет академия: закрыть занятия и подтвердить обучение."></hb-info-tip></hb-notice>
+      </div>
+      <div class="row--gap" data-live-only data-show-if="$.receives=1"><hb-badge tone="ok">Личность проверена</hb-badge><hb-badge tone="ok">Документы в порядке</hb-badge><hb-badge tone="ok">Обучение пройдено</hb-badge><hb-badge tone="ok">В распределении страны</hb-badge></div>
+    </hb-panel>
+    <hb-panel title="История допуска" data-live-only><hb-day-timeline label="История допуска" data-events="$"></hb-day-timeline></hb-panel>
+  </div>
+</hb-drawer>
+
+<hb-drawer id="adm-2" data-f-title="Досье допуска · {$.name}" title="Досье допуска · Ана М." eyebrow="Подключение партнёра" width="860">
+  <div class="stack">
+    <div class="row--gap">
+      <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi compl" data-act="toast:Досье обновлено: положение дел не изменилось"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+    </div>
+    <hb-card-head data-f-title="$.name" eyebrow="Допуск партнёра" title="Ана М.">
+      <hb-badge slot="badges" tone="won">Получает клиентов</hb-badge>
+      <hb-fact label="Основание">проверки пройдены</hb-fact>
+      <hb-fact label="Заявка" data-f="$.appId">ap_5d90a1</hb-fact>
+    </hb-card-head>
+    <p class="note">Нужны все четыре шага сразу. <hb-info-tip text="Проверенная личность, действующие документы, подтверждённое обучение и запись в списке локальных партнёров страны. Допуск собирается разными руками намеренно."></hb-info-tip></p>
+
+    <hb-panel title="1. Кандидат">
+      <p class="note">Что человек написал в заявке и знаем ли мы его</p>
+      <hb-kv two-cols>
+        <hb-fact label="Почта"><a href="mailto:ana.m@example.com">ana.m@example.com</a></hb-fact>
+        <hb-fact label="Телефон"><a href="tel:+34 600 000 012">+34 600 000 012</a></hb-fact>
+        <hb-fact label="Компания"><span data-f="$.brands" data-f-as="text">Marbella Homes SL</span></hb-fact>
+        <hb-fact label="Как пришёл">Обычная</hb-fact>
+        <hb-fact label="Страна работы">Испания</hb-fact>
+        <hb-fact label="Проверяется как">Локальный партнёр, частное лицо</hb-fact>
+      </hb-kv>
+    </hb-panel>
+    <hb-panel title="2. Решение">
+      <p class="note">Только показ: одобряют двое в «Заявках на подключение».</p>
+      <hb-kv two-cols>
+        <hb-fact label="Заявка">Одобрена</hb-fact>
+        <hb-fact label="Решили">Одобрить</hb-fact>
+        <hb-fact label="Подтвердили"><span data-f="$.confirmedBy" data-f-as="text">Администратор А., Администратор В.</span></hb-fact>
+        <hb-fact label="Когда" data-f="$.decidedAt">11.12.2026 10:42</hb-fact>
+      </hb-kv>
+    </hb-panel>
+    <hb-panel title="3. Кабинет">
+      <p class="note">Только показ: кабинет заводится в «Сотрудниках и ролях».</p>
+      <hb-kv two-cols>
+        <hb-fact label="Идентификатор" data-f="$.uid">u_20ffa8</hb-fact>
+        <hb-fact label="Роль">Локальный партнёр</hb-fact>
+        <hb-fact label="Область работы">не назначена</hb-fact>
+        <hb-fact label="Вход разрешён">да</hb-fact>
+      </hb-kv>
+      <a class="btn btn--s btn--link" href="80-sistema-staff.html" data-roles="admin">Сотрудники и роли</a>
+    </hb-panel>
+    <hb-panel title="4. Проверка личности">
+      <p class="note">Ответ сервиса и решение сотрудника.</p>
+      <h3 class="h4">Ответ сервиса</h3>
+      <hb-kv two-cols>
+        <hb-fact label="Ответ">Личность подтверждена</hb-fact>
+        <hb-fact label="Набор документов">Базовый набор</hb-fact>
+        <hb-fact label="Действует до">14.11.2027</hb-fact>
+        <hb-fact label="Перепроверить">01.11.2027</hb-fact>
+      </hb-kv>
+      <h3 class="h4">Решение сотрудника</h3>
+      <hb-kv two-cols>
+        <hb-fact label="Решение">Допустил</hb-fact>
+        <hb-fact label="Кто решил">Комплаенс Л.</hb-fact>
+        <hb-fact label="Когда">12.12.2026 15:10</hb-fact>
+      </hb-kv>
+      <button type="button" class="btn btn--s" data-open="adm-clear" data-roles="admin rpo mpo mi compl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Записать решение</button>
+      <p class="note">Свою проверку подтвердить нельзя. <hb-info-tip text="Решение записывается от Вашего имени."></hb-info-tip></p>
+    </hb-panel>
+    <hb-panel title="5. Компания и проверка">
+      <p class="note">Файлы не храним, только ссылки. <hb-info-tip text="Реквизиты организации сотрудник собирает в ходе проверки. Файлы мы не храним: только ссылки на доказательства."></hb-info-tip></p>
+      <hb-kv two-cols>
+        <hb-fact label="Организация"><span data-f="$.org" data-f-as="text">Marbella Homes SL</span></hb-fact>
+        <hb-fact label="Страна регистрации" data-f="$.regCountry">ES</hb-fact>
+        <hb-fact label="Номер" data-f="$.regNo">B12345678</hb-fact>
+        <hb-fact label="Лицензия">AICAT 1234</hb-fact>
+        <hb-fact label="Лицензия до">31.12.2027</hb-fact>
+        <hb-fact label="Сайт" data-f="$.site">https://marbella-homes.example</hb-fact>
+        <hb-fact label="Записал">Комплаенс Л.</hb-fact>
+        <hb-fact label="Когда">12.12.2026 13:00</hb-fact>
+      </hb-kv>
+      <button type="button" class="btn btn--s" data-open="adm-company" data-roles="admin rpo mpo mi compl"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить реквизиты</button>
+    </hb-panel>
+    <hb-panel title="6. Документы">
+      <p class="note">Без даты окончания документ прав не даёт.</p>
+      <hb-col-table id="adm2-docs" label="Документы допуска" min-width="760px">
+        <hb-col key="d" label="Документ" primary width="minmax(140px, 1fr)"></hb-col>
+        <hb-col key="f" label="Действует с" width="120px"></hb-col>
+        <hb-col key="t" label="Действует до" width="130px"></hb-col>
+        <hb-col key="r" label="Перепроверить" width="130px"></hb-col>
+        <hb-col key="c" label="Подтвердил" width="150px"></hb-col>
+        <hb-col key="s" label="Состояние" width="140px"></hb-col>
+        <hb-row key="d1"><hb-cell><span class="hbct__l1">Лицензия</span></hb-cell><hb-cell><span class="hbct__l1">01.01.2026</span></hb-cell><hb-cell><span class="hbct__l1">31.12.2027</span></hb-cell><hb-cell><span class="hbct__l1">01.12.2027</span></hb-cell><hb-cell><span class="hbct__l1">Администратор А.</span></hb-cell><hb-cell><hb-badge tone="won">Действует</hb-badge></hb-cell></hb-row>
+        <hb-row key="d2"><hb-cell><span class="hbct__l1">Доверенность</span></hb-cell><hb-cell><span class="hbct__l1">15.11.2026</span></hb-cell><hb-cell><span class="hbct__l1">15.11.2027</span></hb-cell><hb-cell><span class="hbct__l1">01.11.2027</span></hb-cell><hb-cell><span class="hbct__l1">Администратор А.</span></hb-cell><hb-cell><hb-badge tone="won">Действует</hb-badge></hb-cell></hb-row>
+      </hb-col-table>
+      <button type="button" class="btn btn--s" data-open="adm-doc" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Записать документ</button>
+      <hb-notice tone="warn" icon="lock" data-hb-except="admin">Документы допуска записывает администратор, ведущий допуск.</hb-notice>
+    </hb-panel>
+    <hb-panel title="7. Обучение">
+      <p class="note">Без подтверждения клиентов не назначают.</p>
+      <hb-kv two-cols>
+        <hb-fact label="Программа">Академия Housebook: локальный партнёр</hb-fact>
+        <hb-fact label="Занятия">6 из 6</hb-fact>
+        <hb-fact label="Подтвердил">Администратор А.</hb-fact>
+        <hb-fact label="Действует до">30.11.2027</hb-fact>
+        <hb-fact label="Состояние">Подтверждено</hb-fact>
+      </hb-kv>
+      <button type="button" class="btn btn--s" data-open="adm-training" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить обучение</button>
+      <p class="note" data-roles="admin">Своё обучение не подтверждают сами. <hb-info-tip text="Подтверждение записывается от Вашего имени."></hb-info-tip></p>
+      <hb-notice tone="warn" icon="lock" data-hb-except="admin">Обучение подтверждает администратор, ведущий допуск.</hb-notice>
+    </hb-panel>
+    <hb-panel title="8. Список страны">
+      <p class="note">Право проверяется при каждом назначении. <hb-info-tip text="Запись в списке локальных партнёров страны сама по себе клиентов не даёт."></hb-info-tip></p>
+      <hb-kv two-cols>
+        <hb-fact label="Работает как">Локальный партнёр, частное лицо</hb-fact>
+        <hb-fact label="Страны"><span data-f="$.countries" data-f-as="text">Испания</span></hb-fact>
+        <hb-fact label="Очередь и место"><span data-f="$.place" data-f-as="text">T1, основной</span></hb-fact>
+        <hb-fact label="Языки"><span data-f="$.langs" data-f-as="text">русский, английский, испанский</span></hb-fact>
+        <hb-fact label="Разрешено">route_lead</hb-fact>
+        <hb-fact label="Берёт клиентов">да</hb-fact>
+      </hb-kv>
+      <div class="row--gap"><button type="button" class="btn btn--s" data-open="adm-amend" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Править положение</button></div>
+      <hb-notice tone="warn" icon="lock" data-hb-except="admin">Заведение в список партнёров выполняет администратор.</hb-notice>
+    </hb-panel>
+    <hb-panel title="9. Получает клиентов?">
+      <hb-badge tone="won">Получает клиентов</hb-badge>
+      <p class="note">Отвечает система распределения Испании. <hb-info-tip text="Ответ даёт та же система, которая раздаёт клиентов по стране. Страница его не пересчитывает: свой подсчёт однажды разошёлся бы с настоящим распределением, и никто бы этого не заметил."></hb-info-tip></p>
+      <div class="row--gap">
+        <hb-badge tone="ok">Личность проверена</hb-badge>
+        <hb-badge tone="ok">Документы в порядке</hb-badge>
+        <hb-badge tone="ok">Обучение пройдено</hb-badge>
+        <hb-badge tone="ok">В распределении Испании</hb-badge>
+      </div>
+    </hb-panel>
+    <hb-panel title="История допуска" data-live-only><hb-day-timeline label="История допуска" data-events="$"></hb-day-timeline></hb-panel>
+  </div>
+</hb-drawer>
+
+<hb-modal id="adm-clear" title="Решение по проверке" size="s" stack>
+  <hb-select id="ac-dec" label="Решение" required><hb-option value="cleared" selected>Допущен</hb-option><hb-option value="denied">Отказано</hb-option><hb-option value="escalated">Передано выше</hb-option></hb-select>
+  <hb-textarea id="ac-why" label="Причина" hint="Обязательна при отказе"></hb-textarea>
+  <p class="note">Свою проверку подтвердить нельзя. <hb-info-tip text="Решение записывается от Вашего имени."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#ac-dec; $.decision=#ac-dec; $.idok=1; $.stepsLeft=3; $.leftA=документы, обучение; $.leftB=список страны; log:$|step|shield-check|in|Решение по проверке записано|{$.decision}. {#ac-why}; toast:Решение записано: {$.decision}. Осталось шагов: 3">Записать</button>
+</hb-modal>
+
+<hb-modal id="adm-company" title="Реквизиты компании" size="m" stack>
+  <hb-text-field id="ad-org" label="Организация" value="Reef Estate Consulting FZ-LLC" data-f="$.org"></hb-text-field>
+  <hb-text-field label="Страна регистрации" hint="Код из двух букв" value="AE"></hb-text-field>
+  <hb-text-field label="Регистрационный номер" value="1234567"></hb-text-field>
+  <hb-text-field label="Номер лицензии" hint="Если есть"></hb-text-field>
+  <hb-date-pick label="Лицензия до"></hb-date-pick>
+  <hb-link-field label="Сайт" hint="Начиная с https://" value="https://reef-estate.example"></hb-link-field>
+  <hb-textarea label="Доказательства" hint="Ссылки, по одной в строке" placeholder="https://"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#ad-org; $.org=#ad-org; log:$|company|building|in|Реквизиты сохранены|{#ad-org}; toast:Реквизиты компании сохранены">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="adm-doc" title="Записать документ" size="s" stack>
+  <hb-select id="ad-doc" label="Документ" required><hb-option value="license" selected>Лицензия</hb-option><hb-option value="broker_card">Карта брокера</hb-option><hb-option value="power_of_attorney">Доверенность</hb-option></hb-select>
+  <hb-date-pick id="ad-from" label="Действует с" required></hb-date-pick>
+  <hb-date-pick id="ad-to" label="Действует до" required hint="Без даты окончания документ прав не даёт."></hb-date-pick>
+  <hb-date-pick label="Перепроверить"></hb-date-pick>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#ad-doc,#ad-to; $.docKind=#ad-doc; $.docs=1; $.stepsLeft=2; $.leftA=обучение, список страны; $.leftB=; log:$|step|file-check|in|Документ записан|{$.docKind} до {#ad-to}; toast:Документ записан: {$.docKind}. Осталось шагов: 2">Записать</button>
+</hb-modal>
+
+<hb-modal id="adm-training" title="Подтвердить обучение" size="s" stack>
+  <hb-text-field id="at-prog" label="Программа" required></hb-text-field>
+  <hb-text-field label="Занятия" hint="Через запятую"></hb-text-field>
+  <hb-number-field label="Нужно занятий" value="6"></hb-number-field>
+  <hb-date-pick label="Действует до"></hb-date-pick>
+  <p class="note">Своё обучение не подтверждают сами. <hb-info-tip text="Подтверждение записывается от Вашего имени."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#at-prog; $.training=1; $.stepsLeft=1; $.leftA=список страны; $.leftB=; log:$|step|graduation-cap|in|Обучение подтверждено|{#at-prog}; toast:Обучение подтверждено. Осталось шагов: 1">Подтвердить</button>
+</hb-modal>
+
+<hb-modal id="adm-enroll" title="Завести в список страны" size="w" stack>
+  <p class="note">Запись клиентов не даёт: личность, документы и обучение проверяются отдельно. <hb-info-tip text="Повторное заведение уже заведённого ничего не перезапишет."></hb-info-tip></p>
+  <hb-select id="ae-work" label="Работает как"><hb-option value="closer" selected>Локальный партнёр, частное лицо</hb-option><hb-option value="closer_company">Локальный партнёр, компания</hb-option></hb-select>
+  <hb-seg id="ae-queue" label="Очередь"><hb-option selected>T1</hb-option><hb-option>T2</hb-option><hb-option>T3</hb-option></hb-seg>
+  <p class="note">T1 получает первым, T3 последним.</p>
+  <hb-multi-select id="ae-countries" label="Страны" placeholder="Выберите страны"><hb-option selected>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option><hb-option>Казахстан</hb-option></hb-multi-select>
+  <hb-select label="Место в стране"><hb-option value="primary" selected>Основной</hb-option><hb-option value="secondary">Вторичный</hb-option><hb-option value="duty">Дежурный</hb-option><hb-option value="overflow">Перелив</hb-option><hb-option value="long_cycle_owner">Владелец длинного цикла</hb-option></hb-select>
+  <hb-text-field label="Регионы" hint="Через запятую; пусто - вся страна"></hb-text-field>
+  <hb-multi-select id="ae-langs" label="Языки" placeholder="Выберите языки"><hb-option selected>русский</hb-option><hb-option>английский</hb-option><hb-option>арабский</hb-option><hb-option>испанский</hb-option></hb-multi-select>
+  <hb-text-field label="Разрешено" value="route_lead" hint="Без route_lead клиентов не получит"></hb-text-field>
+  <hb-text-field label="Застройщик" hint="Пусто, если не от застройщика"></hb-text-field>
+  <hb-text-field label="Связи" hint="Через запятую; своих клиентов вести не даст"></hb-text-field>
+  <hb-radio-group label="Берёт клиентов" row><hb-option>да</hb-option><hb-option>нет</hb-option></hb-radio-group>
+  <p class="note">Пустое поле согласием не считается.</p>
+  <h3 class="h4">Специализация <hb-info-tip text="Насколько подходит по пяти признакам, каждый от 0 до 1."></hb-info-tip></h3>
+  <div class="hb-grid hb-grid--3">
+    <hb-number-field label="Бюджет" value="0.5"></hb-number-field>
+    <hb-number-field label="Тип объекта" value="0.5"></hb-number-field>
+    <hb-number-field label="Цель покупки" value="0.5"></hb-number-field>
+    <hb-number-field label="Портфель" value="0.5"></hb-number-field>
+    <hb-number-field label="Язык и регион" value="0.5"></hb-number-field>
+  </div>
+  <hb-check label="Пустой список стран: осознанно"></hb-check>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="adm-enroll-confirm" data-act="need:#ae-countries; $.enrWork=#ae-work; $.enrCountries=#ae-countries; $.enrLangs=#ae-langs; $.enrQueue=#ae-queue">Проверить</button>
+</hb-modal>
+
+<hb-modal id="adm-enroll-confirm" title="Проверьте значения" size="m" stack>
+  <hb-notice tone="warn" icon="triangle-alert" title="Перезаписи не будет">Ошибку потом исправит только правка положения.</hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="Работает как"><span data-f="$.enrWork" data-f-as="label">Локальный партнёр, компания</span></hb-fact>
+    <hb-fact label="Страны"><span data-f="$.enrCountries" data-f-as="text">ОАЭ</span></hb-fact>
+    <hb-fact label="Регионы">вся страна</hb-fact>
+    <hb-fact label="Языки"><span data-f="$.enrLangs" data-f-as="text">русский, английский</span></hb-fact>
+    <hb-fact label="Разрешено">route_lead</hb-fact>
+    <hb-fact label="Очередь"><span data-f="$.enrQueue" data-f-as="text">T1</span></hb-fact>
+    <hb-fact label="Место в стране">Основной</hb-fact>
+    <hb-fact label="Бюджет">0.5</hb-fact>
+    <hb-fact label="Застройщик">не от застройщика</hb-fact>
+    <hb-fact label="С кем связан">ни с кем</hb-fact>
+    <hb-fact label="Берёт клиентов">да</hb-fact>
+  </hb-kv>
+  <button slot="foot" type="button" class="btn" data-hb-close>Назад</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="$.countries={$.enrCountries}; $.langs={$.enrLangs}; $.listed=1; $.receives=1; $.basis=ok; $.kind=partner; $.access=open; $.stepsLeft=0; $.leftA=; $.leftB=; log:$|step|user-check|in|Допуск завершён|Завёл в список страны, партнёр получает клиентов; toast:Партнёр допущен и появился в списке «Локальные партнёры»">Завести</button>
+</hb-modal>
+
+<hb-modal id="adm-amend" title="Править положение" size="w" stack>
+  <p class="note">Уже заведён: меняйте только то, что нужно исправить. <hb-info-tip text="Поля начинаются с текущего положения. Операционные счётчики (нагрузка, рейтинг, санкции) правка не трогает."></hb-info-tip></p>
+  <hb-select label="Работает как"><hb-option value="closer" selected>Локальный партнёр, частное лицо</hb-option><hb-option value="closer_company">Локальный партнёр, компания</hb-option></hb-select>
+  <hb-seg id="am-q" label="Очередь"><hb-option selected>T1</hb-option><hb-option>T2</hb-option><hb-option>T3</hb-option></hb-seg>
+  <hb-multi-select label="Страны" placeholder="Выберите страны"><hb-option selected>Испания</hb-option><hb-option>ОАЭ</hb-option><hb-option>Турция</hb-option></hb-multi-select>
+  <hb-select label="Место в стране"><hb-option value="primary" selected>Основной</hb-option><hb-option value="secondary">Вторичный</hb-option><hb-option value="duty">Дежурный</hb-option><hb-option value="overflow">Перелив</hb-option><hb-option value="long_cycle_owner">Владелец длинного цикла</hb-option></hb-select>
+  <hb-text-field label="Регионы" hint="Через запятую; пусто - вся страна"></hb-text-field>
+  <hb-multi-select label="Языки" placeholder="Выберите языки"><hb-option selected>русский</hb-option><hb-option selected>английский</hb-option><hb-option selected>испанский</hb-option></hb-multi-select>
+  <hb-text-field label="Разрешено" value="route_lead"></hb-text-field>
+  <hb-radio-group label="Берёт клиентов" row><hb-option selected>да</hb-option><hb-option>нет</hb-option></hb-radio-group>
+  <hb-textarea id="am-why" label="Причина правки" required hint="Остаётся в записи аудита" placeholder="Например: опечатка при заведении"></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="adm-amend-confirm" data-act="need:#am-why">Проверить</button>
+</hb-modal>
+
+<hb-modal id="adm-amend-confirm" title="Проверьте правку" size="m" stack>
+  <hb-notice tone="warn" icon="triangle-alert" title="Значения заменят текущие">Операционные счётчики правка не трогает.</hb-notice>
+  <hb-kv two-cols>
+    <hb-fact label="Причина правки">Добавлен испанский язык</hb-fact>
+    <hb-fact label="Работает как">Локальный партнёр, частное лицо</hb-fact>
+    <hb-fact label="Страны">Испания</hb-fact>
+    <hb-fact label="Языки">русский, английский, испанский</hb-fact>
+    <hb-fact label="Очередь">T1</hb-fact>
+    <hb-fact label="Место в стране">Основной</hb-fact>
+    <hb-fact label="Берёт клиентов">да</hb-fact>
+  </hb-kv>
+  <button slot="foot" type="button" class="btn" data-hb-close>Назад</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="$.place={#am-q}, основной; log:$|step|pencil|in|Положение изменено|Очередь {#am-q}. Причина: {#am-why}; toast:Положение в списке страны изменено">Сохранить</button>
+</hb-modal>
+
+<div data-mock-only>
+<h2 class="h4">Состояния макета</h2>
+<div class="stack">
+  <hb-loading shape="table" rows="4" label="Загружаем список"></hb-loading>
+  <hb-loading shape="detail" label="Загружаем карточку"></hb-loading>
+  <hb-empty kind="genuine" icon="inbox" title="Подключать пока некого"><span>Одобренных заявок нет.</span><a slot="action" class="btn btn--s" href="32-partnery-applications.html" data-roles="admin rpo mpo mi">К заявкам</a></hb-empty>
+  <hb-empty kind="filtered" icon="circle-check" title="Незаконченных нет"><span>Все 6 допущены: отметьте «Завершённые».</span></hb-empty>
+  <hb-empty kind="filtered" title="Ничего не найдено"></hb-empty>
+  <hb-notice tone="err" icon="circle-alert" title="Список не загрузился">Нажмите «Обновить».</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Выгрузка не собрана">Повторите выгрузку.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Карточка не прочитана">Карточку прочитать не удалось. <button slot="action" type="button" class="btn btn--s">Повторить</button></hb-notice>
+  <hb-notice tone="ok" icon="check" title="Решение записано">Положение дел в досье изменилось.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Ничего не записано">Положение дел не изменилось: обновите досье.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Заведение отклонено">Сначала заявку должны одобрить два разных администратора.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Решение не записано">Отказ требует причины.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="По решению владельца">Клиентов получает по решению владельца, не по проверкам. <hb-info-tip text="Красные отметки не поломка: проверки действительно не пройдены. Когда они пройдут, ответ сменится на обычный сам."></hb-info-tip></hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Ответить пока нечем">Не указана страна работы: вердикт по распределению посчитать нельзя.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Ответы расходятся">Поломка платформы, не состояние человека: сообщите разработчику. <hb-info-tip text="Эта страница и система распределения отвечают по-разному."></hb-info-tip></hb-notice>
+</div>
+</div>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Даты (решение ведущего 14.12.2026): «Одобрена» каждого досье с заявкой на странице «Заявки на подключение» равна дате подачи заявки плюс 1-3 дня, не позже 14.12.2026 (Тимур 11.12, Сомчай 10.12, Ёлдаш 09.12, Ана 11.12); записи шагов допуска (реквизиты, решение сотрудника) сдвинуты на 12.12.2026, после решения.</li>
+<li>Смотреть список и досье допуска, искать, «Завершённые», «Обновить» (админ, РПО, МПО, МИ, Компл.): страница открыта этим ролям (data-page-roles); таблица одобренных заявок, поиск «Имя, телефон», флажок «Завершённые (2)» в строке фильтров, кнопка «Обновить» вверху и в досье, строка таблицы открывает шторку с девятью блоками. Строки 1-4 открывают образец досье «в процессе», строки 5-6 образец «допуск завершён» (в макете два образца на все строки).</li>
+<li>«Выгрузить проверку» (админ, РПО, МИ, Компл.; у МПО скрыта): кнопка вверху, подтверждение «Выгрузить проверку компаний?» с описанием 17 колонок и предупреждением о выносе данных за периметр.</li>
+<li>«Записать решение» (админ, РПО, МПО, МИ, Компл.): кнопка в блоке 4 «Проверка личности», окно с решением (допущен, отказано, передано выше) и причиной, обязательной при отказе.</li>
+<li>«Сохранить реквизиты» (админ, РПО, МПО, МИ, Компл.): кнопка в блоке 5 «Компания и проверка», окно с названием, страной регистрации, номером, лицензией и сроком, сайтом, доказательствами.</li>
+<li>«Записать документ» (только админ): кнопка в блоке 6 «Документы», окно с видом, датами «Действует с», «Действует до», «Перепроверить»; остальным роли видна плашка «записывает администратор, ведущий допуск».</li>
+<li>«Подтвердить обучение» (только админ): кнопка в блоке 7 «Обучение», окно с программой, занятиями, сколько нужно, сроком; остальным плашка.</li>
+<li>«Заведение в список страны» (enroll) и правка (amend) (только админ, когда заявку одобрили два разных администратора): «Завести в список» (окно «Завести в список страны») в блоке 8 первого досье, «Править положение» во втором; формы с полем причины правки (обязательно при правке), шаг подтверждения со списком значений до записи, флажок согласия на пустой список стран; плашка «Заведение отклонено» («Сначала заявку должны одобрить два разных администратора») в состояниях. Остальным плашка «выполняет администратор».</li>
+<li>Девять блоков досье как сейчас: Кандидат, Решение (только показ), Кабинет (ссылка на «Сотрудники и роли» только админу), Проверка личности, Компания и проверка, Документы, Обучение, Список страны, «Получает клиентов?» с тремя отметками и бейджем в шапке.</li>
+<li>Состояния: загрузка списка и досье, пусто («Подключать пока некого»), «Незаконченных нет», ничего не подошло, ошибки списка, выгрузки и карточки, успех и «Ничего не записано», решение владельца, «Ответить пока нечем», расхождение ответов.</li>
+<li>Вид (проход 13.12.2026): сверху четыре плитки (одобрены, в допуске, допущены, шагов осталось; числа сходятся с таблицей); в досье справочные плашки «Нет в списке ОАЭ», «Готово» и «В распределении» стали бейджами и подсказкой «i», в окнах «Запись клиентов не даёт» и «Уже заведён» стали строкой с «i»; предупреждения, красные отметки и плашки по ролям остались плашками.</li>
+<li>Пунктов BIT-145 в задании нет: страница держится таблицы прав и справочника текущей админки. Автообновление списка опросом (как сейчас) на статичном макете не показано.</li>
+<li>Заявки со странами (решения владельца этапа 0) вкладку не затрагивают: здесь заявки кандидатов-партнёров, а не клиентов.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 7/7, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось; нужны компоненты: нет; не исправить: нет -->
+</body></html>

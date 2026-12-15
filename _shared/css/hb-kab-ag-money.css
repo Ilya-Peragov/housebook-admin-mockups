@@ -1,0 +1,83 @@
+/* Экран агента: money. Файл создан заранее волной 0 (подключён в HbKabRoot): пакет экрана пишет сюда только свои стили, на токенах --hb-*. */
+
+/* «Деньги» агента (/partner/money). Блоки из макета dengi.dc.html, на токенах --hb-*. */
+
+/* Кошелёк: сколько ждёт выплаты и одна главная дверь экрана. */
+:where(.hb) .wallet { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 40px; align-items: center; padding: 28px 32px; border-radius: var(--hb-r-l); background: var(--hb-tint); color: var(--hb-ink); }
+:where(.hb) .wallet :is(p, h2) { margin: 0; }
+:where(.hb) .wallet__sum { display: grid; gap: 8px; min-width: 0; container-type: inline-size; } /* ширина колонки суммы, а не окна: кегль ниже подстраивается под неё */
+:where(.hb) .wallet__v { font-family: var(--font-ui); font-size: var(--hb-fs-num-m); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--hb-ink); } /* несколько валют переносятся по строкам на « + », а не уходят за край и не лезут под кнопку; число внутри валюты не рвётся: пробелы внутри суммы неразрывные (Intl), обычный пробел стоит только в « + » */
+:where(.hb) .wallet__v { font-size: min(var(--hb-fs-num-m), max(var(--hb-fs-num-s), 11cqi)); } /* кегль подстраивается под ширину колонки суммы, но не ниже токена --hb-fs-num-s (22px): ужатие до нечитаемого запрещено */
+:where(.hb) .wallet__d { color: var(--hb-ink); }
+:where(.hb) .wallet__why { display: block; }
+:where(.hb) .wallet__act { display: grid; gap: 12px; justify-items: start; }
+:where(.hb) .wallet__act .btn { padding: 0 12px; gap: 8px; } /* «Написать менеджеру о выплате» с иконкой в одну строку на 390 и в узкой колонке (поля 24 и зазор 8 не помещали) */
+@media (min-width: 900px) { :where(.hb) .wallet__act .btn { white-space: nowrap; } } /* две колонки: колонка кнопки по её тексту (auto), кнопка в одну строку на 900-1200, а не в две-три */
+:where(.hb) .wallet__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } /* заголовок блока и «Спросить менеджера» вторичным действием справа */
+:where(.hb) .wallet__rows { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; } /* «Можно запросить» по валютам: одна карточка, строка на валюту */
+:where(.hb) .wallet__row { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: center; gap: 8px 16px; } /* колонки одинаковы во всех строках: сумма с валютой слева, кнопка справа; без кнопки колонка пустая и сумма не прыгает */
+:where(.hb) .wallet__rowv { display: grid; gap: 4px; min-width: 0; }
+:where(.hb) .wallet__n { font-family: var(--font-ui); font-size: var(--hb-fs-num-s); line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--hb-ink); }
+:where(.hb) .wallet__row .btn { grid-column: 2; width: 100%; justify-content: center; padding: 0 12px; }
+:where(.hb) .wallet--rows { grid-template-columns: minmax(0, 1fr); }
+:where(.hb) .wallet__act--pay { margin-top: 4px; }
+:where(.hb) .wallet--none { background: var(--hb-sunken); }
+:where(.hb) .wallet--none .wallet__v { color: var(--hb-ink-2); }
+@media (max-width: 899px) {
+  :where(.hb) .wallet { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; gap: 16px; }
+  :where(.hb) .wallet__act { justify-items: stretch; }
+  :where(.hb) .wallet__act .btn { width: 100%; justify-content: center; }
+  :where(.hb) .wallet__row { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb) .wallet__row .btn { grid-column: 1; }
+}
+
+/* Строка листа и выплаты (arow макета): первая строка дата или заявка и сумма справа, ниже подписи серым; пустого правого слота нет, значит нет и пустой вертикальной черты справа. */
+:where(.hb) .arow { display: grid; gap: 4px; justify-items: start; padding: 16px 20px; }
+:where(.hb) .arow__h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; }
+:where(.hb) .arow__h > b { font-size: var(--hb-fs-text); line-height: var(--hb-lh-row); font-weight: 600; }
+:where(.hb) .arow__h > .arow__a { font-family: var(--font-ui); white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(.hb) .arow > span { font-size: var(--hb-fs-text); line-height: var(--hb-lh-row); color: var(--hb-ink-2); }
+
+/* Строки листа и выплат: подписи под названием идут каждая с новой строки, сумма не переносится внутри числа. */
+:where(.hb) .agm__l { display: block; }
+:where(.hb) .agm__rows :is(.arow__a, .agm__l) .money { white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(.hb) .agm__how { padding-block-start: 12px; }
+:where(.hb) .agm__links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Полосы сумм (три состояния, сеть): число не рвётся внутри, переносится только по « + » между валютами; на средней ширине колонки кегль меньше, но не ниже токена --hb-fs-num-s, на узкой полоса в один столбец. Ширина колонки, а не окна: рядом может стоять меню кабинета. */
+:where(.hb) .agm__strip { container-type: inline-size; min-width: 0; }
+:where(.hb) .agm__strip .sstrip b { font-variant-numeric: tabular-nums; line-height: 1.2; } /* несколько валют переносятся по строкам внутри карточки, суммы соседних карточек не наезжают друг на друга */
+:where(.hb) .agm__strip .sstrip--lg b { font: 600 var(--hb-fs-h2)/28px var(--font-ui); }
+:where(.hb) .agm__strip .sstrip--lg > div > span { margin-top: 4px; font-size: var(--hb-fs-small); line-height: 20px; font-weight: 600; color: var(--hb-ink); } /* подпись плитки читается: 14 px, полужирная, тёмная, как в макете */
+:where(.hb) .agm__strip .sstrip--lg small { margin-top: 4px; color: var(--hb-ink-2); font-size: var(--hb-fs-cap); line-height: 18px; }
+:where(.hb) .agm__strip .sstrip b .skel.agm__skel { width: 112px; height: 26px; } /* внутри полосы шрифт ячейки мелкий (.sstrip span), поэтому размер в пикселях, не в em */
+@container (min-width: 600px) and (max-width: 719px) {
+  :where(.hb) .agm__strip .sstrip--lg > :is(div, a) { padding: 12px 12px; }
+  :where(.hb) .agm__strip .sstrip--lg b { font-size: var(--hb-fs-num-s); }
+  :where(.hb) .agm__strip .sstrip b .skel.agm__skel { width: 96px; height: 22px; }
+}
+@container (max-width: 599px) {
+  /* Как в макете на телефоне: вертикальный список одной рамкой, слева подпись с пояснением, справа сумма. Колонка суммы не шире 60% (fit-content): обычная сумма стоит в одну строку, длинная составная переносится по « + », подпись всегда остаётся не уже 40%. */
+  :where(.hb) .agm__strip .sstrip--lg { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb) .agm__strip .sstrip--lg > :is(div, a) { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(60%); align-items: center; column-gap: 12px; border-left: 0; }
+  :where(.hb) .agm__strip .sstrip--lg > :is(div, a) + :is(div, a) { border-top: 1px solid var(--hb-line); }
+  :where(.hb) .agm__strip .sstrip--lg > :is(div, a) > b { grid-column: 2; grid-row: 1 / span 2; justify-self: end; text-align: end; overflow-wrap: anywhere; }
+  :where(.hb) .agm__strip .sstrip--lg > :is(div, a) > :is(span, small) { grid-column: 1; margin-top: 0; }
+}
+
+/* Живой статус «курс грузится»: один на экран, виден только читалке. */
+:where(.hb) .agm__live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Заглушка суммы, пока грузится курс: по высоте строки числа, чтобы экран не прыгал. */
+:where(.hb) .agm__cur { display: block; white-space: nowrap; } /* валюты итога строками, без «+» между ними */
+:where(.hb) .agm-tabs ~ [role="tabpanel"] { padding-bottom: 72px; } /* низ списков не уходит под круг «Спутника» (40 px + 20 от края + запас) */
+:where(.hb) .skel.agm__skel { display: inline-block; width: 4.5em; max-width: 100%; height: 1em; vertical-align: middle; }
+:where(.hb) .wallet__v .skel.agm__skel { width: 5em; height: .9em; } /* кошелёк, пока курс грузится: по высоте строки суммы */
+:where(.hb) .wallet__d .skel.agm__skel { display: block; width: min(100%, 22em); } /* строка описания: высота строки текста, соседи не прыгают */
+
+/* Вкладки «Денег» (Д7, ночной робот 29.11): один ряд с горизонтальной прокруткой и маской краёв из кита (.tabs__list), без переноса во второй ряд под нижнюю панель; вкладки не сжимаются. */
+:where(.hb) .agm-tabs .tabs__list > [role="tab"] { flex: none; }
+:where(.hb) .agm-tabs .tabs__list { padding-inline-end: 24px; } /* последняя вкладка прокручивается от края: на 390 видно, что ряд едет дальше (Б3-37) */
+
+/* Подпись таблицы «Ваша доля от комиссии застройщика» (caption) нужна диктору, глазу она лишняя строка: скрыта визуально классом .sr-only (в ките кабинета его не было, подпись рисовалась). */
+:where(.hb) .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

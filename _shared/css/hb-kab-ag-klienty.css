@@ -1,0 +1,145 @@
+/* Корень экрана не участвует в раскладке: шапка и раздел остаются прямыми детьми колонки `.kab__main` (зазор 24, на телефоне 20), как в макете. */
+.hb .zk-kl { display: contents; }
+
+/* Отступы группируют и разделяют разделы (правило владельца 12.11.2026). Между независимыми блоками - шаг сетки `.kab__main` (24, на телефоне 20):
+   шапка, баннер, раздел. Внутри раздела (`section.stack`, шаг 12): подсказка стянута с показателями, которые открывает (8),
+   показатели отделены от инструментов списка (24), инструменты и таблица одно целое (12, как в макете). */
+.hb .zk-kl .stack > .note:has(+ .sstrip) { margin-bottom: -4px; }
+.hb .zk-kl .stack > .sstrip + .zk-tools { margin-top: 12px; }
+@media (max-width: 899px) { .hb .zk-kl .stack > .sstrip + .zk-tools { margin-top: 8px; } }
+/* Баннер экрана: значок и текст по центру строки (в ките значок сидит у верха строки) */
+.hb :is(.zk-kl, .zk-page) .notice { align-items: center; }
+.hb :is(.zk-kl, .zk-page) .notice > .ic { margin-top: 0; }
+
+/* Экран агента: «Клиенты» и карточка клиента (/partner/leads). Перенос правил макета `kit-zayavki.css` (доски zayavki-klienty и
+   zayavki-klient) один в один: размеры, отступы, высоты строк взяты из исходника. Префикс `.hb.hb` макета заменён на `.hb .zk-kl`
+   (корень экрана: правила не текут на другие экраны). Правил списка и доски передач, дерева и окон здесь нет: это экран Z1. */
+
+.hb .zk-kl .zk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hb .zk-kl .zk-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hb .zk-kl .zk-tools .kl-cs .cs,
+.hb .zk-kl .zk-tools .kl-cs { min-width: 150px; }
+.hb .zk-kl .zk-tools .search { flex: 1 1 260px; max-width: 380px; }
+.hb .zk-kl .zk-numc { display: inline-flex; align-items: center; gap: 8px; }
+.hb .zk-kl .zk-ti { display: inline-flex; color: var(--hb-ink-3); }
+.hb .zk-kl .zk-lnk { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* Длинное имя без пробелов не растягивает таблицу за рамку (HBR-424 A1-07): строка имени режется многоточием, полное имя - в подсказке */
+.hb .zk-kl .zk-ko .zk-lnk { display: inline-block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+.hb .zk-kl .zk-ty { color: var(--hb-ink-3); font-size: var(--hb-fs-cap); }
+.hb .zk-kl .zk-m { white-space: nowrap; }
+.hb .zk-kl .zk-nw,
+.hb .zk-kl .zk-lnk,
+.hb .zk-kl .zk-lnk b,
+.hb .zk-kl .zk-ty { white-space: nowrap; }
+.hb .zk-kl .zk-chips { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.hb .zk-kl .zk-iconrow { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.hb .zk-kl .zk-iconrow .btn { white-space: nowrap; }
+.hb .zk-kl .zk-iconrow .btn--icon { flex: none; }
+.hb .zk-kl .zk-acts { min-width: 185px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.hb .zk-kl .zk-acts .btn { max-width: 190px; height: auto; min-height: var(--hb-h-s); white-space: normal; text-align: left; justify-content: flex-start; }
+/* flex-wrap: «Подробнее» и корзина не вылезают за колонку, а переносятся (HBR-453 П3) */
+.hb .zk-kl .zk-inner .zk-acts { min-width: 0; flex-direction: row; flex-wrap: wrap; align-items: center; }
+.hb .zk-kl .zk-subrow > td { background: var(--hb-sunken); }
+.hb .zk-kl .zk-inner { margin: 4px 0; }
+/* менеджер строки раскрытого клиента: те же клетки, что в «Заявках» (там правила под `.zk-page`) */
+.hb .zk-kl .zk-mg { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.hb .zk-kl .zk-mg > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hb .zk-kl .zk-warn { display: inline-flex; align-items: flex-start; gap: 8px; color: var(--hb-ink-2); font-size: var(--hb-fs-cap); line-height: 18px; }
+.hb .zk-kl .zk-warn .ic { flex: none; margin-top: 1px; color: var(--hb-warn); }
+.hb .zk-kl .zk-inner table { table-layout: fixed; width: 100%; }
+/* Раскрытый клиент: колонки фиксированной ширины, длинное название проекта или страны не налезает на соседнюю клетку - многоточие, полный текст в подсказке (итоговый проход 16.11, F1-4) */
+.hb .zk-kl .zk-inner td:not(.acts) > :is(.zk-nw, .zk-m) { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* статус: строка 1 - бейдж, строка 2 - метка или причина отказа; высота всегда одна */
+.hb .zk-kl .zk-st { display: grid; gap: 4px; justify-items: start; align-content: center; min-width: 0; }
+.hb .zk-kl .zk-st1,
+.hb .zk-kl .zk-st2 { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; max-width: 100%; height: 24px; }
+.hb .zk-kl .zk-st2:empty { display: none; }
+/* во вложенной таблице колонка статуса узкая: плашка «Закрытие на рассмотрении» переносится под бейдж, а не налезает на дату (HBR-453 П3) */
+.hb .zk-kl .zk-inner .zk-st1 { height: auto; min-height: 24px; flex-wrap: wrap; gap: 4px; }
+.hb .zk-kl .zk-inner .zk-st1 .badge { max-width: 100%; white-space: normal; line-height: 1.25; }
+
+/* таблицы: без переносов внутри слов, телефонов, дат, имён; одна высота строк, ячейки по центру */
+.hb .zk-kl .tbl td,
+.hb .zk-kl .tbl th { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.hb .zk-kl .tbl th { white-space: nowrap; text-align: left; }
+.hb .zk-kl .tbl .badge { white-space: nowrap; }
+.hb .zk-kl .tbl :is(td, th) { vertical-align: middle; }
+@media (min-width: 640px) {
+  /* Вложенная таблица раскрытого клиента (HBR-453 П3): ширины колонок 96+100+110+130+170+104+172 = 882, статусу остаётся не меньше 170.
+     Ширина полезной области: окно минус колонка меню 256 и поля 2x32 минус полоса прокрутки и отступы внешней ячейки, то есть на 1440 около 1060-1075, на 1280 около 900-915 (у владельца и у сотрудника одна раскладка: колонки те же). Уже, чем 1052, она не сжимается (колонка «Статус» схлопывалась, заголовки и бейдж налезали на соседей), а прокручивается внутри
+     своей рамки. `width: 0; min-width: 100%` не даёт её внутренней ширине растягивать внешнюю таблицу. */
+  .hb .zk-kl .zk-inner { width: 0; min-width: 100%; overflow-x: auto; }
+  .hb .zk-kl .zk-inner table { min-width: 1052px; }
+  .hb .zk-kl .tbl tbody tr:not(.zk-subrow) { height: 72px; }
+  .hb .zk-kl .zk-ko > table > tbody > tr:not(.zk-subrow) { height: 56px; }
+  .hb .zk-kl .zk-ko .zk-inner tbody tr:not(.zk-subrow) { height: 72px; }
+}
+@media (max-width: 899px) {
+  .hb .zk-kl .zk-tools .search { max-width: none; }
+  .hb .zk-kl .zk-tools .kl-cs { flex: 1 1 150px; }
+  .hb .zk-kl .tbl { overflow-x: auto; }
+}
+@media (max-width: 719px) {
+  .hb .zk-kl .phead__acts { flex-wrap: wrap; overflow: visible; }
+  .hb .zk-kl .phead__acts .btn--acc { order: 1; flex: 1 1 0; min-width: 0; }
+  .hb .zk-kl .phead__acts .btn:not(.btn--acc) { order: 3; flex: 1 1 100%; justify-content: center; }
+}
+@media (max-width: 640px) {
+  .hb .zk-kl .sstrip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hb .zk-kl .sstrip > div { min-width: 0; border-left: 0; border-top: 1px solid var(--hb-line); }
+  .hb .zk-kl .sstrip > div:nth-child(-n + 2) { border-top: 0; }
+  .hb .zk-kl .sstrip b,
+  .hb .zk-kl .sstrip span { white-space: nowrap; }
+  .hb .zk-kl .tbar__end.zk-row { width: 100%; }
+  .hb .zk-kl .tbar__end.zk-row .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (max-width: 639px) {
+  .hb .zk-kl .zk-chips { flex-wrap: wrap; }
+  /* Имя клиента на телефоне читается целиком (M1-23: «Две стран» вместо «Две страны»): многоточие 260px - правило широкой таблицы,
+     в карточке `tbl--stack` имя переносится по словам, а очень длинное слово без пробелов ломается, не расширяя карточку. */
+  .hb .zk-kl .zk-ko .zk-lnk { display: inline; max-width: none; overflow: visible; text-overflow: clip; }
+  .hb .zk-kl .zk-ko .zk-lnk,
+  .hb .zk-kl .zk-ko .zk-lnk b { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Телефон: кнопки строки карточки клиента на всю ширину карточки, высота 40 (кит: касание 40; макет, сетка `zk-bm`). */
+.hb .zk-kl .zk-bm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.hb .zk-kl .zk-bm .btn { margin: 0; width: 100%; min-width: 0; height: auto; min-height: 40px; padding: 8px 12px; justify-content: center; white-space: normal; text-align: center; line-height: 1.25; }
+.hb .zk-kl .zk-bm .btn > span { white-space: normal; }
+.hb .zk-kl .zk-bm .zk-bw1 { grid-column: 1 / -1; }
+.hb .zk-kl .zk-bm--c { grid-template-columns: minmax(0, 1fr); }
+
+/* Экран «Холодная база» (/partner/cold-leads): правила макета `kit-zayavki.css` (zayavki-holodnaya) один в один под корнем `.zk-kl`. */
+.hb .zk-kl .zk-steps { margin-top: 4px; }
+.hb .zk-kl .zk-pg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hb .zk-kl .zk-dec { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; justify-content: flex-end; }
+.hb .zk-kl .zk-dec .btn { white-space: nowrap; }
+.hb .zk-kl .zk-dec--done { gap: 12px; }
+.hb .zk-kl .zk-why { min-width: 160px; }
+/* Таблицы окон и блоков итога: высота строки по содержимому, а не 72 как у списка контактов. */
+.hb .zk-kl .tbl.tbl--auto tbody tr:not(.zk-subrow) { height: auto; }
+@media (max-width: 719px) {
+  .hb .zk-kl .zk-dec { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); width: 100%; }
+  .hb .zk-kl .zk-dec .btn { justify-content: center; padding-inline: 8px; }
+  .hb .zk-kl .zk-dec--done { display: flex; justify-content: space-between; }
+}
+
+/* Таблица «Переданные контакты» (/partner/cold-leads, `.zk-ct`): как в макете zayavki-holodnaya (шесть колонок, язык под именем, на телефоне карточки `.tbl--stack`).
+   Длинное имя и комментарий не раздувают таблицу: без этого `.zk-nw` растягивал её шире рамки, колонки «Кто общается» и «Комментарий» уезжали за край,
+   а комментарий сжимался до слова и строка вырастала на сотни пикселей. Имя обрезается многоточием, комментарий - двумя строками (полный текст в title). */
+.hb .zk-kl .tbl--stack td[data-label]:empty { display: none; }
+.hb .zk-kl .zk-ct td:nth-child(2) > :is(b, .note) { display: block; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.hb .zk-kl .zk-ct td:nth-child(2) > br { display: none; }
+.hb .zk-kl .zk-ct td:nth-child(5) { min-width: 120px; }
+.hb .zk-kl .zk-ct td:nth-child(6) { min-width: 180px; max-width: 300px; }
+.hb .zk-kl .zk-ct .zk-cm { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .hb .zk-kl .tbl--stack { overflow: visible; }
+  .hb .zk-kl .zk-ct td:nth-child(2) > br { display: inline; }
+  .hb .zk-kl .zk-ct td:nth-child(2) > :is(b, .note) { display: inline; max-width: none; overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+  .hb .zk-kl .zk-ct td:nth-child(6) { max-width: none; }
+  .hb .zk-kl .zk-ct .zk-cm { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+  .hb .zk-kl .tbl--stack td.tcell--long { text-align: left; }
+  .hb .zk-kl .tbl--stack td.tcell--long::before { display: block; float: none; max-width: none; margin: 0 0 4px; font-size: var(--hb-fs-cap); line-height: var(--hb-lh-cap); }
+}

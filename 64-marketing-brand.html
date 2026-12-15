@@ -1,0 +1,363 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маркетинг · Память бренда - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="marketing" data-tab="brand" data-page-roles="admin rm mar smm">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <button type="button" class="btn" data-roles="admin rm mar smm" data-act="toast:Память бренда обновлена"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+</div>
+<p class="note" data-roles="admin rm mar smm" data-mock-only>Версия 14. Справочник, по которому проверяются тексты. <hb-info-tip text="Единый справочник бренда: какие факты можно называть, каким слогом писать, какие слова нельзя. По нему проверяется каждый материал и тексты каталога, блога и сторис."></hb-info-tip></p>
+
+<hb-notice tone="warn" icon="info" title="Только просмотр" data-roles="mar smm">Править могут руководитель маркетинга и администратор.</hb-notice>
+
+<hb-kpi-grid cols="5" data-roles="admin rm mar smm">
+  <hb-kpi label="Версия" value="14" note="действует" data-cnt="bver.exists=1"></hb-kpi>
+  <hb-kpi label="Факты" value="9" note="в памяти бренда" data-cnt="bfact.status=active"></hb-kpi>
+  <hb-kpi label="Запреты" value="14" note="запрещённых слов" data-cnt="bforb.exists=1"></hb-kpi>
+  <hb-kpi label="Обещания" value="6" note="признаков обещания" data-cnt="bprom.exists=1"></hb-kpi>
+  <hb-kpi label="Термины" value="11" note="в словаре" data-cnt="bterm.exists=1"></hb-kpi>
+</hb-kpi-grid>
+
+<hb-tabs label="Части памяти бренда">
+  <hb-tab panel="br-facts" count="9" selected data-cnt="bfact.status=active">Факты</hb-tab>
+  <hb-tab panel="br-style">Слог</hb-tab>
+  <hb-tab panel="br-forbidden" count="14" data-cnt="bforb.exists=1">Запреты</hb-tab>
+  <hb-tab panel="br-promise" count="6" data-cnt="bprom.exists=1">Обещания</hb-tab>
+  <hb-tab panel="br-terms" count="11" data-cnt="bterm.exists=1">Термины</hb-tab>
+  <hb-tab panel="br-check">Проверить текст</hb-tab>
+  <hb-tab panel="br-versions" count="14" data-cnt="bver.exists=1">Версии</hb-tab>
+</hb-tabs>
+
+<div id="br-facts">
+  <p class="note">Проверенные числа и утверждения о компании. <hb-info-tip text="Проверка текста предупреждает, если в материале есть число, которого нет среди действующих фактов. Факт не удаляется: его переводят в «Снят». До 300 фактов."></hb-info-tip></p>
+  <hb-list-filter-bar search="Найти факт" for="facts-list" label="Фильтры фактов">
+    <hb-filter label="Группа" all="Все группы"><hb-option>Цифры</hb-option><hb-option>Позиционирование</hb-option><hb-option>Модель работы</hb-option><hb-option>Процесс</hb-option><hb-option>Юридические данные</hb-option><hb-option>События</hb-option><hb-option>Другое</hb-option></hb-filter>
+    <button slot="trail" type="button" class="btn" data-open="fact-edit" data-roles="admin rm" data-mock-only><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить факт</button>
+    <button slot="trail" type="button" class="btn" data-open="fact-new" data-roles="admin rm" data-live-only><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить факт</button>
+  </hb-list-filter-bar>
+  <hb-col-table id="facts-list" label="Факты бренда" sortable min-width="760px">
+    <hb-col key="fact" label="Факт" primary width="minmax(300px, 2fr)"></hb-col>
+    <hb-col key="group" label="Группа" width="170px"></hb-col>
+    <hb-col key="state" label="Состояние" width="120px"></hb-col>
+    <hb-col key="date" label="Верно на" width="120px"></hb-col>
+    <hb-row key="f1" data-ent="bfact:f1">
+      <hb-cell><span class="hbct__l1" data-f="$.text" data-f-as="text">Более 1 200 проверенных проектов в каталоге</span><span class="hbct__l2">Источник: внутренний отчёт каталога</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Цифры</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="ok">Действует</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-01"><span class="hbct__l1">01.12.2026</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия факта 1">
+        <hb-item icon="pencil" open="fact-edit" data-roles="admin rm">Править</hb-item>
+        <hb-item icon="x" open="fact-off" data-roles="admin rm" data-show-if="$.status=active">Снять факт</hb-item>
+        <hb-item icon="info" open="fact-view" data-roles="mar smm" data-act="toast:Факт открыт для чтения">Открыть</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="f2" data-ent="bfact:f2">
+      <hb-cell><span class="hbct__l1" data-f="$.text" data-f-as="text">Работаем в ОАЭ, Таиланде, Испании и Турции</span><span class="hbct__l2">Нет перевода</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Модель работы</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="ok">Действует</hb-badge></hb-cell>
+      <hb-cell sort="2026-11-20"><span class="hbct__l1">20.11.2026</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия факта 2">
+        <hb-item icon="pencil" open="fact-edit" data-roles="admin rm">Править</hb-item>
+        <hb-item icon="x" open="fact-off" data-roles="admin rm" data-show-if="$.status=active">Снять факт</hb-item>
+        <hb-item icon="info" open="fact-view" data-roles="mar smm" data-act="toast:Факт открыт для чтения">Открыть</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="f3" data-ent="bfact:f3">
+      <hb-cell><span class="hbct__l1" data-f="$.text" data-f-as="text">Сделка проходит через договор с локальным партнёром</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Процесс</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="ok">Действует</hb-badge></hb-cell>
+      <hb-cell sort="2026-10-05"><span class="hbct__l1">05.10.2026</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия факта 3">
+        <hb-item icon="pencil" open="fact-edit" data-roles="admin rm">Править</hb-item>
+        <hb-item icon="x" open="fact-off" data-roles="admin rm" data-show-if="$.status=active">Снять факт</hb-item>
+        <hb-item icon="info" open="fact-view" data-roles="mar smm" data-act="toast:Факт открыт для чтения">Открыть</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="f4" data-ent="bfact:f4">
+      <hb-cell><span class="hbct__l1" data-f="$.text" data-f-as="text">Выставка в Дубае, март 2026: 40 партнёров</span></hb-cell>
+      <hb-cell><span class="hbct__l1">События</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="muted">Снят</hb-badge></hb-cell>
+      <hb-cell sort="2026-03-15"><span class="hbct__l1">15.03.2026</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия факта 4">
+        <hb-item icon="pencil" open="fact-edit" data-roles="admin rm">Править</hb-item>
+        <hb-item icon="info" open="fact-view" data-roles="mar smm" data-act="toast:Факт открыт для чтения">Открыть</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="fnew" data-ent="bfact:new" data-live-only>
+      <hb-cell><span class="hbct__l1" data-f="$.text" data-f-as="text">Новый факт</span><span class="hbct__l2">Источник не указан</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Другое</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.status">Действует</hb-badge></hb-cell>
+      <hb-cell sort="2026-12-14"><span class="hbct__l1">Сегодня</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия нового факта"><hb-item icon="pencil" open="fact-edit" data-roles="admin rm">Править</hb-item><hb-item icon="x" open="fact-off" data-roles="admin rm" data-show-if="$.status=active">Снять факт</hb-item></hb-menu>
+    </hb-row>
+  </hb-col-table>
+  <div class="row--gap">
+    <button type="button" class="btn btn--acc" data-open="save-facts-confirm" data-roles="admin rm">Сохранить</button>
+  </div>
+</div>
+
+<div id="br-style">
+  <hb-notice tone="warn" icon="triangle-alert" title="Слог меняет тексты каталога, блога и сторис">Новый слог сразу уходит в генераторы.</hb-notice>
+  <p class="note">До 4000 знаков на язык. <hb-info-tip text="Русский слог действует на описания каталога на русском и на русские материалы кабинета. Английский действует на тексты, которые платформа пишет на любом языке: материалы кабинета, блог, статьи по источникам, сторис и карусели на свою тему, описания каталога. Не действует на карусели проектов агентов, биографии и рекламу."></hb-info-tip></p>
+  <div class="hb-grid hb-grid--2">
+  <hb-textarea label="Слог, русский" value="Пишем просто и по делу. Короткие предложения, конкретные числа вместо оценок. Не обещаем доход, говорим о фактах и условиях." data-roles="admin rm"></hb-textarea>
+  <hb-textarea label="Слог, английский" value="Plain, factual, calm. Short sentences. Numbers over adjectives. No promises of returns." data-roles="admin rm"></hb-textarea>
+  </div>
+  <div class="hb-grid hb-grid--2">
+  <hb-textarea label="Слог, русский" value="Пишем просто и по делу. Короткие предложения, конкретные числа вместо оценок. Не обещаем доход, говорим о фактах и условиях." readonly data-roles="mar smm"></hb-textarea>
+  <hb-textarea label="Слог, английский" value="Plain, factual, calm. Short sentences. Numbers over adjectives. No promises of returns." readonly data-roles="mar smm"></hb-textarea>
+  </div>
+  <div class="row--gap">
+    <button type="button" class="btn btn--acc" data-open="save-style-confirm" data-roles="admin rm">Сохранить</button>
+  </div>
+</div>
+
+<div id="br-forbidden">
+  <p class="note">С таким словом материал не уйдёт на согласование. <hb-info-tip text="Звёздочка в конце слова значит любое окончание: гарант* найдёт «гарантия» и «гарантируем». Регистр и буквы е/ё не важны. До 100 строк на язык."></hb-info-tip></p>
+  <hb-seg label="Язык списка"><hb-option selected>Русский</hb-option><hb-option>Английский</hb-option></hb-seg>
+  <div class="ov-grid">
+  <hb-panel title="Запрещённые слова" tip="Фразы, с которыми материал не уйдёт на согласование.">
+  <button slot="actions" data-mock-only type="button" class="btn" data-open="rule-edit" data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить строку</button>
+  <button slot="actions" type="button" class="btn" data-open="rule-new-forb" data-live-only data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить строку</button>
+  <hb-col-table id="forbidden-list" label="Запрещённые слова" min-width="620px">
+    <hb-col key="phrase" label="Фраза" primary width="minmax(240px, 1.4fr)"></hb-col>
+    <hb-col key="note" label="Примечание" width="minmax(240px, 1.6fr)"></hb-col>
+    <hb-row key="w1" data-ent="bforb:w1"><hb-cell><span class="hbct__l1" data-f="$.phrase" data-f-as="text">гарант*</span></hb-cell><hb-cell><span class="hbct__l1">Юридически нельзя обещать результат</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия строки гарант*" data-roles="admin rm"><hb-item icon="pencil" open="rule-edit">Править</hb-item><hb-item icon="trash-2" tone="danger" open="rule-del">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="w2" data-ent="bforb:w2"><hb-cell><span class="hbct__l1" data-f="$.phrase" data-f-as="text">без рисков</span></hb-cell><hb-cell><span class="hbct__l1">Инвестиции всегда с риском</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия строки без рисков" data-roles="admin rm"><hb-item icon="pencil" open="rule-edit">Править</hb-item><hb-item icon="trash-2" tone="danger" open="rule-del">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="w3" data-ent="bforb:w3"><hb-cell><span class="hbct__l1" data-f="$.phrase" data-f-as="text">эксклюзив*</span></hb-cell><hb-cell><span class="hbct__l1">Не подтверждается условиями партнёров</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия строки эксклюзив*" data-roles="admin rm"><hb-item icon="pencil" open="rule-edit">Править</hb-item><hb-item icon="trash-2" tone="danger" open="rule-del">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="wnew" data-ent="bforb:new" data-live-only><hb-cell><span class="hbct__l1" data-f="$.phrase" data-f-as="text">Новая строка</span></hb-cell><hb-cell><span class="hbct__l1">Добавлено вручную</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия новой строки" data-roles="admin rm"><hb-item icon="pencil" open="rule-edit">Править</hb-item><hb-item icon="trash-2" tone="danger" open="rule-del">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+  </hb-col-table>
+  </hb-panel>
+  <hb-panel title="Встроенные правила" tip="Написаны разработчиками. Переключатель сохраняет сразу.">
+  <hb-switch label="Основа в слове" hint="Запрещённая основа внутри длинного слова: «высокодоходный»" checked data-roles="admin rm" data-act-change="mkcfg:brand.ruleStem=@value; toast:Правило «Основа в слове» переключено, сохраните версию"></hb-switch>
+  <hb-switch label="Английские обещания" hint="risk free, payback, money back в любом написании" checked data-roles="admin rm" data-act-change="mkcfg:brand.ruleEnPromise=@value; toast:Правило «Английские обещания» переключено, сохраните версию"></hb-switch>
+  <hb-switch label="Доля комиссии" hint="В процентах рядом с комиссией или получателем, решение 393" checked data-roles="admin rm" data-act-change="mkcfg:brand.ruleCommission=@value; toast:Правило «Доля комиссии» переключено, сохраните версию"></hb-switch>
+  <hb-switch label="Основа в слове" hint="Запрещённая основа внутри длинного слова: «высокодоходный»" checked disabled reason="Правят руководитель маркетинга и администратор" data-roles="mar smm"></hb-switch>
+  <hb-switch label="Английские обещания" hint="risk free, payback, money back в любом написании" checked disabled reason="Правят руководитель маркетинга и администратор" data-roles="mar smm"></hb-switch>
+  <hb-switch label="Доля комиссии" hint="В процентах рядом с комиссией или получателем, решение 393" checked disabled reason="Правят руководитель маркетинга и администратор" data-roles="mar smm"></hb-switch>
+  </hb-panel>
+  </div>
+
+  <div class="ov-grid ov-grid--even">
+  <hb-panel title="Проверить на примере" tip="Проверка идёт по сохранённой памяти и ничего не сохраняет.">
+  <button slot="actions" type="button" class="btn" data-roles="admin rm mar smm" data-act="need:#bc-sample-1; mkcfg:brand.checked=1; toast:Проверено по версии 14: найдено запрещённое слово «гарант*», обещание «окупится за» и число 12, которого нет в фактах">Проверить</button>
+  <hb-textarea id="bc-sample-1" label="Пример текста" placeholder="Вставьте фразу, например: гарантируем доход"></hb-textarea>
+  <hb-notice tone="warn" icon="triangle-alert" title="Результат проверки" data-live-only data-show-if="mkcfg:brand.checked=1">Проверено по версии 14: найдено запрещённое слово «гарант*», обещание «окупится за» и число 12, которого нет в фактах.</hb-notice>
+  </hb-panel>
+  <hb-panel title="Разрешённый капслок" tip="Слова, которые можно писать заглавными. HOUSEBOOK разрешено всегда. Нажмите на слово, чтобы убрать его.">
+  <hb-chips label="Разрешённые слова" multiple data-roles="admin rm"><hb-option selected>HOUSEBOOK</hb-option><hb-option selected>ОАЭ</hb-option><hb-option selected>ВНЖ</hb-option><hb-option selected>CRM</hb-option></hb-chips>
+  <hb-chips label="Разрешённые слова" multiple disabled data-roles="mar smm"><hb-option selected disabled>HOUSEBOOK</hb-option><hb-option selected disabled>ОАЭ</hb-option><hb-option selected disabled>ВНЖ</hb-option><hb-option selected disabled>CRM</hb-option></hb-chips>
+  <div class="row--gap" data-roles="admin rm">
+    <hb-text-field id="caps-new" label="Новое слово" placeholder="Например: ДДУ" small></hb-text-field>
+    <button type="button" class="btn" data-roles="admin rm" data-act="need:#caps-new; log:mkcfg:brand|rule|plus|sys|Слово для капслока добавлено|{#caps-new}; toast:Слово «{#caps-new}» добавлено, нажмите «Сохранить»">Добавить</button>
+    <button type="button" class="btn btn--acc" data-open="save-caps-confirm" data-roles="admin rm">Сохранить</button>
+  </div>
+  </hb-panel>
+  </div>
+</div>
+
+<div id="br-promise">
+  <p class="note">С признаком обещания материал не уйдёт на согласование. <hb-info-tip text="Ловит формулировки, звучащие как обещание дохода и гарантий. Промо-наборы память бренда не читают: их правила вшиты в код."></hb-info-tip></p>
+  <hb-seg label="Язык списка"><hb-option selected>Русский</hb-option><hb-option>Английский</hb-option></hb-seg>
+  <div class="ov-grid">
+  <hb-panel title="Признаки обещания" tip="Фразы, с которыми материал не уйдёт на согласование.">
+  <button slot="actions" data-mock-only type="button" class="btn btn--acc" data-open="rule-edit" data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить строку</button>
+  <button slot="actions" type="button" class="btn btn--acc" data-open="rule-new-prom" data-live-only data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить строку</button>
+  <hb-col-table id="promise-list" label="Признаки обещания" min-width="620px">
+    <hb-col key="phrase" label="Фраза" primary width="minmax(240px, 1.4fr)"></hb-col>
+    <hb-col key="note" label="Примечание" width="minmax(240px, 1.6fr)"></hb-col>
+    <hb-row key="p1" data-ent="bprom:p1"><hb-cell><span class="hbct__l1" data-f="$.phrase" data-f-as="text">окупится за</span></hb-cell><hb-cell><span class="hbct__l1">Обещание срока окупаемости</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия строки окупится за" data-roles="admin rm"><hb-item icon="pencil" open="rule-edit">Править</hb-item><hb-item icon="trash-2" tone="danger" open="rule-del">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="p2" data-ent="bprom:p2"><hb-cell><span class="hbct__l1" data-f="$.phrase" data-f-as="text">рост цены на</span></hb-cell><hb-cell><span class="hbct__l1">Прогноз роста подаётся как обещание</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия строки рост цены на" data-roles="admin rm"><hb-item icon="pencil" open="rule-edit">Править</hb-item><hb-item icon="trash-2" tone="danger" open="rule-del">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="pnew" data-ent="bprom:new" data-live-only><hb-cell><span class="hbct__l1" data-f="$.phrase" data-f-as="text">Новая строка</span></hb-cell><hb-cell><span class="hbct__l1">Добавлено вручную</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия новой строки" data-roles="admin rm"><hb-item icon="pencil" open="rule-edit">Править</hb-item><hb-item icon="trash-2" tone="danger" open="rule-del">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+  </hb-col-table>
+  </hb-panel>
+  <hb-panel title="Проверить на примере" tip="Проверка идёт по сохранённой памяти и ничего не сохраняет.">
+  <button slot="actions" type="button" class="btn" data-roles="admin rm mar smm" data-act="need:#bc-sample-2; mkcfg:brand.checked=1; toast:Проверено по версии 14: найдено запрещённое слово «гарант*», обещание «окупится за» и число 12, которого нет в фактах">Проверить</button>
+  <hb-textarea id="bc-sample-2" label="Пример текста" placeholder="Например: квартира окупится за пять лет"></hb-textarea>
+  <hb-notice tone="warn" icon="triangle-alert" title="Результат проверки" data-live-only data-show-if="mkcfg:brand.checked=1">Проверено по версии 14: найдено запрещённое слово «гарант*», обещание «окупится за» и число 12, которого нет в фактах.</hb-notice>
+  </hb-panel>
+  </div>
+</div>
+
+<div id="br-terms">
+  <p class="note">Как называть и как нельзя. <hb-info-tip text="Единый словарь: как называть «агент», «локальный партнёр» и так далее и как называть нельзя. До 200 терминов, до 10 вариантов «не писать»."></hb-info-tip></p>
+  <hb-panel title="Термины" tip="Единый словарь написания.">
+  <button slot="actions" data-mock-only type="button" class="btn btn--acc" data-open="term-edit" data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить термин</button>
+  <button slot="actions" type="button" class="btn btn--acc" data-open="term-new" data-live-only data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить термин</button>
+  <hb-col-table id="terms-list" label="Термины" min-width="820px">
+    <hb-col key="ru" label="Русский" primary width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="en" label="Английский" width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="bad" label="Не писать" width="minmax(220px, 1.4fr)"></hb-col>
+    <hb-col key="strict" label="Строго" width="100px"></hb-col>
+    <hb-row key="t1" data-ent="bterm:t1"><hb-cell><span class="hbct__l1" data-f="$.phrase" data-f-as="text">агент</span></hb-cell><hb-cell><span class="hbct__l1">agent</span></hb-cell><hb-cell><span class="hbct__l1">риелтор, брокер, realtor</span></hb-cell><hb-cell><hb-badge tone="warn">да</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия термина агент" data-roles="admin rm"><hb-item icon="pencil" open="term-edit">Править</hb-item><hb-item icon="trash-2" tone="danger" open="term-del">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="t2" data-ent="bterm:t2"><hb-cell><span class="hbct__l1" data-f="$.phrase" data-f-as="text">локальный партнёр</span></hb-cell><hb-cell><span class="hbct__l1">local partner</span></hb-cell><hb-cell><span class="hbct__l1">местный посредник</span></hb-cell><hb-cell><hb-badge tone="muted">нет</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия термина локальный партнёр" data-roles="admin rm"><hb-item icon="pencil" open="term-edit">Править</hb-item><hb-item icon="trash-2" tone="danger" open="term-del">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+    <hb-row key="tnew" data-ent="bterm:new" data-live-only><hb-cell><span class="hbct__l1" data-f="$.phrase" data-f-as="text">Новый термин</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><hb-badge tone="warn">да</hb-badge></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия новой строки" data-roles="admin rm"><hb-item icon="pencil" open="term-edit">Править</hb-item><hb-item icon="trash-2" tone="danger" open="term-del">Удалить строку</hb-item></hb-menu>
+    </hb-row>
+  </hb-col-table>
+  </hb-panel>
+</div>
+
+<div id="br-check">
+  <p class="note">Проверка черновика, ничего не сохраняется. <hb-info-tip text="Прогоните черновик по правилам бренда до отправки на согласование. Память читается из базы на каждую проверку."></hb-info-tip></p>
+  <div class="ov-grid">
+  <hb-panel title="Текст для проверки" tip="Ничего не сохраняется.">
+  <button slot="actions" type="button" class="btn btn--acc" data-roles="admin rm mar smm" data-act="need:#bc-sample-3; mkcfg:brand.checked=1; toast:Проверено по версии 14: найдено запрещённое слово «гарант*», обещание «окупится за» и число 12, которого нет в фактах">Проверить</button>
+  <hb-seg label="Язык текста"><hb-option selected>Русский</hb-option><hb-option>Английский</hb-option></hb-seg>
+  <hb-textarea id="bc-sample-3" label="Текст" hint="До 20 000 знаков" value="Гарантируем доход 12% годовых. Квартира окупится за пять лет - берите СЕЙЧАС!" data-roles="admin rm mar smm"></hb-textarea>
+  <hb-notice tone="warn" icon="triangle-alert" title="Результат проверки" data-live-only data-show-if="mkcfg:brand.checked=1">Проверено по версии 14: найдено запрещённое слово «гарант*», обещание «окупится за» и число 12, которого нет в фактах.</hb-notice>
+  </hb-panel>
+  <hb-panel title="Находки" tip="Результат по сохранённой памяти бренда.">
+  <hb-notice tone="err" icon="circle-alert" title="Нельзя отправить на согласование" data-roles="admin rm mar smm">Запрещённое слово: «гарант*» (Гарантируем). Похоже на обещание: «окупится за». Число 12 нет в фактах бренда.</hb-notice>
+  <hb-notice tone="warn" icon="triangle-alert" title="Увидит согласующий" data-roles="admin rm mar smm">Служебный адрес тестового стенда в тексте. Слово заглавными буквами: «СЕЙЧАС».</hb-notice>
+  <p class="note">Проверено по версии 14.</p>
+  </hb-panel>
+  </div>
+</div>
+
+<div id="br-versions">
+  <p class="note">Последние 20 сохранений. <hb-info-tip text="Новые сверху. Возврат создаёт новую версию с содержимым выбранной; текущая остаётся в списке."></hb-info-tip></p>
+  <hb-col-table id="versions-list" label="Версии памяти бренда" min-width="760px">
+    <hb-col key="v" label="Версия" primary width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="part" label="Что" width="minmax(200px, 1.2fr)"></hb-col>
+    <hb-col key="who" label="Кто" width="minmax(150px, 1fr)"></hb-col>
+    <hb-col key="time" label="Когда" width="150px"></hb-col>
+    <hb-col key="go" label="" width="190px"></hb-col>
+        <hb-row key="v15" data-ent="bver:v15" data-live-only><hb-cell><span class="hbct__l1">Версия 15</span><span class="hbct__l2">Действует</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.part" data-f-as="text">Факты</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.who" data-f-as="text">Вы</span></hb-cell><hb-cell sort="2026-12-14"><span class="hbct__l1">Сегодня</span></hb-cell>
+      <hb-cell><span class="hbct__l2">текущая</span></hb-cell></hb-row>
+<hb-row key="v14" data-ent="bver:v14"><hb-cell><span class="hbct__l1">Версия 14</span><span class="hbct__l2" data-show-if="bver:v15.exists=0">Действует</span></hb-cell><hb-cell><span class="hbct__l1">Факты</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026 14:20</span></hb-cell><hb-cell></hb-cell></hb-row>
+    <hb-row key="v13"><hb-cell><span class="hbct__l1">Версия 13</span></hb-cell><hb-cell><span class="hbct__l1">Запрещённые слова</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell sort="2026-12-08"><span class="hbct__l1">08.12.2026 11:05</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="restore-confirm" data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Вернуть</button></hb-cell></hb-row>
+    <hb-row key="v12"><hb-cell><span class="hbct__l1">Версия 12</span><span class="hbct__l2">Вернули версию 10</span></hb-cell><hb-cell><span class="hbct__l1">Возврат версии</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell sort="2026-12-05"><span class="hbct__l1">05.12.2026 09:40</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="restore-confirm" data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Вернуть</button></hb-cell></hb-row>
+    <hb-row key="v0"><hb-cell><span class="hbct__l1">Версия 0</span></hb-cell><hb-cell><span class="hbct__l1">Стартовый набор</span></hb-cell><hb-cell><span class="hbct__l1">Система</span></hb-cell><hb-cell sort="2026-10-01"><span class="hbct__l1">01.10.2026 00:00</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="restore-confirm" data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Вернуть</button></hb-cell></hb-row>
+  </hb-col-table>
+</div>
+
+<hb-modal id="fact-edit" data-act="need:#fe-ru; $.text=#fe-ru; mkcfg:brand.dirty=1; log:$|fact|pencil|sys|Факт изменён|{#fe-ru}; toast:Факт изменён, сохраните список новой версией" title="Факт" size="m" stack data-roles="admin rm">
+  <hb-select label="Группа"><hb-option selected>Цифры</hb-option><hb-option>Позиционирование</hb-option><hb-option>Модель работы</hb-option><hb-option>Процесс</hb-option><hb-option>Юридические данные</hb-option><hb-option>События</hb-option><hb-option>Другое</hb-option></hb-select>
+  <hb-textarea id="fe-ru" data-f="$.text" label="Русский текст" required hint="До 600 знаков" value="Более 1 200 проверенных проектов в каталоге"></hb-textarea>
+  <hb-textarea label="Английский текст" hint="Пусто: метка «нет перевода»"></hb-textarea>
+  <hb-text-field label="Источник" hint="До 200 знаков" value="Внутренний отчёт каталога"></hb-text-field>
+  <hb-date-pick label="Верно на" value="01.12.2026"></hb-date-pick>
+  <hb-select label="Состояние"><hb-option selected>Действует</hb-option><hb-option>Снят</hb-option></hb-select>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+<hb-modal id="fact-new" data-live-only data-act="need:#fn-ru; bfact:new.exists=1; bfact:new.status=active; bfact:new.text=#fn-ru; mkcfg:brand.dirty=1; log:bfact:new|fact|plus|sys|Факт добавлен|{#fn-ru}; toast:Факт добавлен в память бренда, сохраните список новой версией" title="Факт" size="m" stack data-roles="admin rm">
+  <hb-select label="Группа"><hb-option selected>Цифры</hb-option><hb-option>Позиционирование</hb-option><hb-option>Модель работы</hb-option><hb-option>Процесс</hb-option><hb-option>Юридические данные</hb-option><hb-option>События</hb-option><hb-option>Другое</hb-option></hb-select>
+  <hb-textarea id="fn-ru" label="Русский текст" required hint="До 600 знаков" value=""></hb-textarea>
+  <hb-textarea label="Английский текст" hint="Пусто: метка «нет перевода»"></hb-textarea>
+  <hb-text-field label="Источник" hint="До 200 знаков" value="Внутренний отчёт каталога"></hb-text-field>
+  <hb-date-pick label="Верно на" value="01.12.2026"></hb-date-pick>
+  <hb-select label="Состояние"><hb-option selected>Действует</hb-option><hb-option>Снят</hb-option></hb-select>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="fact-view" title="Факт" size="m" stack data-roles="mar smm">
+  <hb-kv two-cols><hb-fact label="Группа">Цифры</hb-fact><hb-fact label="Состояние">Действует</hb-fact><hb-fact label="Верно на">01.12.2026</hb-fact><hb-fact label="Источник">Внутренний отчёт каталога</hb-fact><hb-fact label="Текст на русском" full>Более 1 200 проверенных проектов в каталоге</hb-fact></hb-kv>
+</hb-modal>
+
+<hb-modal id="rule-edit" data-act="need:#re-phrase; $.phrase=#re-phrase; bver:v15.exists=1; bver:v15.part=Правка строки; bver:v15.who=Вы; mkcfg:brand.version=15; log:$|rule|pencil|sys|Строка изменена|{#re-phrase}; toast:Строка изменена, создана версия 15" title="Строка списка" size="s" stack data-roles="admin rm">
+  <hb-text-field id="re-phrase" data-f="$.phrase" label="Фраза" required hint="Словами; звёздочка только в конце слова" value="гарант*"></hb-text-field>
+  <hb-text-field label="Примечание" value="Юридически нельзя обещать результат"></hb-text-field>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+<hb-modal id="rule-new-prom" data-live-only data-act="need:#rq-phrase; bprom:new.exists=1; bprom:new.phrase=#rq-phrase; bver:v15.exists=1; bver:v15.part=Признаки обещания; bver:v15.who=Вы; mkcfg:brand.version=15; log:bprom:new|rule|plus|sys|Строка добавлена|Признак обещания: {#rq-phrase}; toast:Строка добавлена в обещания, создана версия 15" title="Строка списка" size="s" stack data-roles="admin rm">
+  <hb-text-field id="rq-phrase" label="Фраза" required hint="Словами; звёздочка только в конце слова" value=""></hb-text-field>
+  <hb-text-field label="Примечание" value=""></hb-text-field>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+<hb-modal id="rule-new-forb" data-live-only data-act="need:#rf-phrase; bforb:new.exists=1; bforb:new.phrase=#rf-phrase; bver:v15.exists=1; bver:v15.part=Запрещённые слова; bver:v15.who=Вы; mkcfg:brand.version=15; log:bforb:new|rule|plus|sys|Строка добавлена|Запрещённое слово: {#rf-phrase}; toast:Строка добавлена в запреты, создана версия 15" title="Строка списка" size="s" stack data-roles="admin rm">
+  <hb-text-field id="rf-phrase" label="Фраза" required hint="Словами; звёздочка только в конце слова" value=""></hb-text-field>
+  <hb-text-field label="Примечание" value=""></hb-text-field>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-modal id="term-edit" data-act="need:#te-ru; $.phrase=#te-ru; bver:v15.exists=1; bver:v15.part=Термины; bver:v15.who=Вы; mkcfg:brand.version=15; log:$|rule|pencil|sys|Термин изменён|{#te-ru}; toast:Термин изменён, создана версия 15" title="Термин" size="m" stack data-roles="admin rm">
+  <hb-text-field id="te-ru" data-f="$.phrase" label="Русский" required value="агент"></hb-text-field>
+  <hb-text-field label="Английский" value="agent"></hb-text-field>
+  <hb-text-field label="Не писать по-русски" hint="Через запятую" value="риелтор, брокер"></hb-text-field>
+  <hb-text-field label="Не писать по-английски" hint="Через запятую" value="realtor"></hb-text-field>
+  <hb-text-field label="Примечание"></hb-text-field>
+  <hb-switch label="Строго" hint="Вариант из списка не пустит на согласование" checked></hb-switch>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+<hb-modal id="term-new" data-live-only data-act="need:#tn-ru; bterm:new.exists=1; bterm:new.phrase=#tn-ru; bver:v15.exists=1; bver:v15.part=Термины; bver:v15.who=Вы; mkcfg:brand.version=15; log:bterm:new|rule|plus|sys|Термин добавлен|{#tn-ru}; toast:Термин добавлен, создана версия 15" title="Термин" size="m" stack data-roles="admin rm">
+  <hb-text-field id="tn-ru" label="Русский" required value=""></hb-text-field>
+  <hb-text-field label="Английский" value=""></hb-text-field>
+  <hb-text-field label="Не писать по-русски" hint="Через запятую" value=""></hb-text-field>
+  <hb-text-field label="Не писать по-английски" hint="Через запятую" value=""></hb-text-field>
+  <hb-text-field label="Примечание"></hb-text-field>
+  <hb-switch label="Строго" hint="Вариант из списка не пустит на согласование" checked></hb-switch>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<hb-confirm id="fact-off" title="Снять факт?" confirm="Снять факт" data-roles="admin rm" data-act="$.status=off; mkcfg:brand.dirty=1; log:$|fact|x|bad|Факт снят|Факт перестал подтверждать числа; toast:Факт снят, список можно сохранить новой версией">Факт перестанет подтверждать числа, вернуть можно правкой.</hb-confirm>
+<hb-confirm id="rule-del" title="Удалить строку?" data-f-title="Удалить строку «{$.phrase}»?" tone="danger" confirm="Удалить" data-roles="admin rm" data-act="$.exists=0; bver:v15.exists=1; bver:v15.part=Удаление строки; bver:v15.who=Вы; mkcfg:brand.version=15; log:mkcfg:brand|rule|trash-2|bad|Строка удалена|Список сохранён новой версией 15; toast:Строка удалена, создана версия 15">Список сохранится новой версией, вернуть можно в «Версиях».</hb-confirm>
+<hb-confirm id="term-del" title="Удалить строку?" data-f-title="Удалить строку «{$.phrase}»?" tone="danger" confirm="Удалить" data-roles="admin rm" data-act="$.exists=0; bver:v15.exists=1; bver:v15.part=Удаление термина; bver:v15.who=Вы; mkcfg:brand.version=15; log:mkcfg:brand|rule|trash-2|bad|Термин удалён|Словарь сохранён новой версией 15; toast:Термин удалён, создана версия 15">Словарь сохранится новой версией, вернуть можно в «Версиях».</hb-confirm>
+<hb-confirm id="save-facts-confirm" title="Сохранить факты?" confirm="Сохранить" data-roles="admin rm" data-act="bver:v15.exists=1; bver:v15.part=Факты; bver:v15.who=Вы; mkcfg:brand.version=15; log:mkcfg:brand|version|check|in|Сохранена версия 15|Список фактов записан новой версией; toast:Список фактов сохранён версией 15">Весь список фактов запишется новой версией 15.</hb-confirm>
+<hb-confirm id="save-style-confirm" title="Сохранить слог?" confirm="Сохранить" data-roles="admin rm" data-act="bver:v15.exists=1; bver:v15.part=Слог; bver:v15.who=Вы; mkcfg:brand.version=15; log:mkcfg:brand|version|check|in|Сохранена версия 15|Слог записан и ушёл в генераторы; toast:Слог сохранён версией 15">Слог сразу уйдёт в генераторы каталога, блога и сторис.</hb-confirm>
+<hb-confirm id="save-caps-confirm" title="Сохранить капслок?" confirm="Сохранить" data-roles="admin rm" data-act="bver:v15.exists=1; bver:v15.part=Капслок; bver:v15.who=Вы; mkcfg:brand.version=15; log:mkcfg:brand|version|check|in|Сохранена версия 15|Список слов заглавными записан; toast:Капслок сохранён версией 15">Список слов запишется новой версией 15.</hb-confirm>
+<hb-confirm id="restore-confirm" title="Вернуть версию 13?" confirm="Вернуть" data-roles="admin rm" data-act="bver:v15.exists=1; bver:v15.part=Возврат версии; bver:v15.who=Вы; mkcfg:brand.version=15; bfact:f2.status=off; bfact:f3.status=off; log:mkcfg:brand|version|undo|ai|Возврат версии|Создана версия 15, два факта сняты; toast:Версия возвращена: создана версия 15, два факта сняты">Снимет 2 факта, добавленных позже, и создаст версию 15. <hb-info-tip text="Возврат снимет 2 действующих факта, добавленных позже: «Более 1 200 проверенных проектов в каталоге», «Сделка проходит через договор с локальным партнёром». Факты не удаляются, а получают состояние «Снят». Возврат можно отменить таким же возвратом."></hb-info-tip></hb-confirm>
+
+<h2 data-mock-only>Состояния макета</h2>
+<hb-loading shape="table" rows="4" data-mock-only></hb-loading>
+<hb-empty icon="file-text" title="Фактов пока нет" compact data-mock-only>Добавьте первый проверенный факт.</hb-empty>
+<hb-empty kind="filtered" title="Под отбор ничего не подошло" compact data-mock-only>Измените поиск или группу.</hb-empty>
+<hb-empty icon="list" title="Строк пока нет" compact data-mock-only>В списке этого языка ещё нет фраз.</hb-empty>
+<hb-empty icon="book-open-check" title="Терминов пока нет" compact data-mock-only>Словарь пуст.</hb-empty>
+<hb-empty icon="history" title="Правок не было" compact data-mock-only>Действует исходная версия.</hb-empty>
+<hb-notice tone="ok" icon="check" title="Не найдено нарушений" data-roles="admin rm mar smm" data-mock-only>Находок нет. Проверено по версии 14.</hb-notice>
+<hb-notice tone="err" icon="triangle-alert" title="Память бренда успели изменить" data-roles="admin rm" data-mock-only>Кто-то сохранил версию раньше, обновите страницу.</hb-notice>
+<hb-notice tone="err" icon="triangle-alert" title="Фраза не принята: строка 3" data-roles="admin rm" data-mock-only>Звёздочка допустима только в конце слова.</hb-notice>
+<hb-empty kind="error" title="Не удалось загрузить память бренда" compact data-mock-only>Сервер не ответил.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Смотреть все семь вкладок, «Обновить»: hb-tabs с семью вкладками и кнопка «Обновить» в шапке, версия в подзаголовке; страница открыта admin, rm, mar, smm (data-page-roles).</li>
+<li>«Проверить текст» и «Проверить на примере» (ничего не сохраняет): вкладка «Проверить текст» с плашками находок и строкой «Проверено по версии»; блок «Проверить на примере» с кнопкой «Проверить» на вкладках «Запреты» и «Обещания»; кнопки у admin, rm, mar, smm.</li>
+<li>Править и «Сохранить» части: «Факты» (окно факта, «Добавить факт», «Снять факт», «Сохранить»), «Слог» (два поля, «Сохранить»), «Запреты» и «Обещания» (добавить, править, удалить строку), «Термины» (окно термина, переключатель «Строго»), «Разрешённый капслок» (чипы, «Добавить», «Сохранить»), встроенные правила (переключатели, сохраняют сразу); у admin и rm, у mar и smm эти элементы скрыты или погашены.</li>
+<li>«Вернуть»: кнопка в строках вкладки «Версии» (кроме действующей) у admin и rm, подтверждение называет число и первые факты, которые возврат снимет.</li>
+<li>Расхождение: кнопки правки видны только admin и rm (П11), у mar и smm строки фактов открываются на чтение (окно «Факт»), поля слога погашены, переключатели погашены с подсказкой.</li>
+<li>Расхождение: плашка для читателей (mar, smm) названа без ошибки: править могут руководитель маркетинга и администратор.</li>
+<li>Состояния: загрузка, пустые «Фактов пока нет», «Под отбор ничего не подошло», «Строк пока нет», «Терминов пока нет», «Правок не было», конфликт версии, отказ по фразе, ошибка загрузки.</li>
+<li>Пунктов BIT-145 нет.</li>
+<li>Правила слога у МАР и SMM - hb-textarea readonly (текст выделяется и копируется, правки нет). НУЖЕН КОМПОНЕНТ: чипы только для чтения (сейчас через disabled).</li>
+<li>НУЖЕН КОМПОНЕНТ: ячейка таблицы с открытием строки по клику для одних ролей и карточкой на чтение для других (сейчас два пункта меню по ролям).</li>
+<li>Вид (проход 13.12.2026): над вкладками пять плиток по числам вкладок (версия, факты, запреты, обещания, термины); «Слог»: русский и английский текст парами; «Запреты»: список слева, «Встроенные правила» справа, «Проверить на примере» и «Разрешённый капслок» рядом, кнопки «Добавить строку» и «Проверить» в шапках панелей; «Обещания»: список и проверка на примере рядом; «Термины»: «Добавить термин» в шапке панели; «Проверить текст»: текст слева, находки справа.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (расхождений не найдено) ; нужны компоненты: поле только для чтения у hb-textarea и чипы только для чтения; строка таблицы с правкой у одних ролей и чтением у других ; не исправить: нет -->
+</body></html>

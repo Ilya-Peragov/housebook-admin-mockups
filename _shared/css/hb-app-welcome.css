@@ -1,0 +1,66 @@
+/*
+ * Приветствие при запуске мини-приложения агента (замысел «Главная, приветствие, умения «Спутника», быстрая сборка сайта»,
+ * раздел 6.3; запрос 6 выпуска): src/components/partner/app/AppWelcome.tsx (импорт отсюда). Вид и движение по принятому
+ * макету (maket/css/s-core.css, приставка wl-), код макета не переносился: разметка из классов кита (.btn, .card), свои
+ * правила только под .app-welcome, цвета, гарнитуры, радиусы и шаги токенами кита; где у кита такого нет (кегль заголовка,
+ * высота строки списка, круг значка), числа макета.
+ *
+ * Окно - dialog кита во весь экран поверх каркаса. Высоту окна браузера здесь не брать (100vh, 100dvh): в окне Telegram окно
+ * выше видимой части, и низ с кнопками уехал бы за край. Высота - оболочки, --hb-kab-h (в окне Telegram её ставит адаптер).
+ *
+ * Движение только токенами кита (--hb-dur-1, --hb-dur-2, --hb-ease) и только при prefers-reduced-motion: no-preference; длина
+ * отсчёта до автовхода приходит переменной --app-welcome-wait из константы компонента. Классы хода ставит компонент:
+ * .is-play (пары по очереди), .is-count (отсчёт), .is-end (конечный список); у строк .is-wait, .is-say, .is-done, .is-end.
+ */
+
+:where(.hb) dialog.app-welcome { position: fixed; inset: 0 0 auto 0; width: 100%; max-width: none; height: var(--hb-kab-h, 100%); max-height: none; margin: 0; padding: 0; border: 0; background: var(--hb-page); color: var(--hb-ink); overflow: auto; overscroll-behavior: contain; }
+:where(.hb) dialog.app-welcome[open] { display: flex; }
+:where(.hb) dialog.app-welcome::backdrop { background: var(--hb-page); }
+:where(.hb) .app-welcome__in { flex: 1; display: flex; flex-direction: column; gap: var(--hb-sp-5); width: 100%; max-width: 560px; min-height: 100%; margin-inline: auto; padding: calc(24px + var(--hb-safe-top, env(safe-area-inset-top, 0px))) 20px max(16px, var(--hb-safe-bottom, env(safe-area-inset-bottom)), var(--tg-safe-area-inset-bottom, 0px)); }
+:where(.hb) .app-welcome__top { display: grid; gap: var(--hb-sp-3); justify-items: start; }
+:where(.hb) .app-welcome__mark { display: block; width: 56px; height: 56px; border-radius: var(--hb-r-xl); }
+/* заголовок 30/36 гарнитурой заголовков, как .wl-h макета (в шкале кита кегля 30 для заголовка нет) */
+:where(.hb) .app-welcome__h { margin: 0; font: 600 30px/36px var(--font-display); letter-spacing: -.01em; color: var(--hb-ink); }
+/* заголовок - первый фокус окна (не элемент управления, вне порядка Tab): рамку фокуса он не рисует, кнопки рисуют */
+:where(.hb) .app-welcome__h:focus { outline: none; }
+:where(.hb) .app-welcome__lead { margin: 0; font-size: var(--hb-fs-text); line-height: 24px; color: var(--hb-ink-2); }
+
+/* список пар: карточка кита без подъёма при наведении (на телефоне наведение залипает после касания) */
+:where(.hb) .app-welcome .app-welcome__list { display: block; margin: 0; padding: var(--hb-sp-1) 0; list-style: none; }
+@media (hover: hover) { :where(.hb) .app-welcome .app-welcome__list:hover { transform: none; border-color: var(--hb-line); box-shadow: var(--hb-e1); } }
+:where(.hb) .app-welcome__row { position: relative; display: flex; align-items: center; gap: var(--hb-sp-3); min-height: 60px; padding: var(--hb-sp-2) var(--hb-sp-4); }
+:where(.hb) .app-welcome__row + .app-welcome__row::before { content: ""; position: absolute; top: 0; inset-inline: 64px 0; height: 1px; background: var(--hb-line); }
+:where(.hb) .app-welcome__ic { position: relative; display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--hb-accent); color: var(--hb-on-accent); }
+:where(.hb) .app-welcome__ic > .ic { position: absolute; width: var(--hb-ic-m); height: var(--hb-ic-m); stroke-width: 2.25; }
+:where(.hb) .app-welcome__say-ic { opacity: 0; }
+:where(.hb) .app-welcome__b { display: grid; gap: 1px; min-width: 0; }
+:where(.hb) .app-welcome__t { font: 600 var(--hb-fs-text)/22px var(--font-ui); color: var(--hb-ink); overflow-wrap: anywhere; }
+:where(.hb) .app-welcome__s { font-size: var(--hb-fs-cap); line-height: 18px; color: var(--hb-ink-3); overflow-wrap: anywhere; }
+:where(.hb) .app-welcome__w { display: inline-block; }
+
+/* ход анимации: строки ждут своей очереди; фраза в работе - значок микрофона на светлом, подпись скрыта */
+:where(.hb) .app-welcome__row.is-wait { visibility: hidden; }
+:where(.hb) .app-welcome__row.is-wait::before, :where(.hb) .app-welcome__row.is-say::before { opacity: 0; }
+:where(.hb) .app-welcome__row.is-say .app-welcome__ic { background: var(--hb-tint); color: var(--hb-accent-text); }
+:where(.hb) .app-welcome__row.is-say .app-welcome__say-ic { opacity: 1; }
+:where(.hb) .app-welcome__row.is-say .app-welcome__done-ic { opacity: 0; }
+:where(.hb) .app-welcome__row.is-say .app-welcome__s { visibility: hidden; }
+:where(.hb) .app-welcome__row.is-say .app-welcome__t { font-weight: 500; color: var(--hb-ink-2); }
+
+/* кнопки внизу; «Войти в приложение» несёт полосу отсчёта до автовхода */
+:where(.hb) .app-welcome__acts { display: grid; gap: var(--hb-sp-2); margin-top: auto; }
+:where(.hb) .app-welcome__enter { position: relative; overflow: hidden; }
+:where(.hb) .app-welcome__bar { position: absolute; inset: auto 0 0 0; height: 3px; background: var(--hb-accent); transform: scaleX(0); transform-origin: left center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.hb) .app-welcome__row { transition: opacity var(--hb-dur-2) var(--hb-ease), transform var(--hb-dur-2) var(--hb-ease); }
+  :where(.hb) .app-welcome__in.is-play .app-welcome__row.is-say { animation: app-welcome-in var(--hb-dur-2) var(--hb-ease) both; }
+  :where(.hb) .app-welcome__row.is-say .app-welcome__w { animation: app-welcome-w var(--hb-dur-1) var(--hb-ease) both; animation-delay: calc(var(--j) * var(--hb-dur-1) / 3); }
+  :where(.hb) .app-welcome__row.is-done .app-welcome__ic { animation: app-welcome-pop var(--hb-dur-2) var(--hb-ease) both; }
+  :where(.hb) .app-welcome__row.is-done .app-welcome__t, :where(.hb) .app-welcome__row.is-done .app-welcome__s { animation: app-welcome-w var(--hb-dur-2) var(--hb-ease) both; }
+  :where(.hb) .app-welcome__ic, :where(.hb) .app-welcome__ic > .ic { transition: background-color var(--hb-dur-1) var(--hb-ease), color var(--hb-dur-1) var(--hb-ease), opacity var(--hb-dur-1) var(--hb-ease); }
+  :where(.hb) .app-welcome__in.is-count .app-welcome__bar { transform: scaleX(1); transition: transform var(--app-welcome-wait, 4000ms) var(--hb-ease); }
+}
+@keyframes app-welcome-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes app-welcome-w { from { opacity: 0; transform: translateY(4px); } }
+@keyframes app-welcome-pop { 0% { transform: scale(.6); } 70% { transform: scale(1.08); } 100% { transform: none; } }

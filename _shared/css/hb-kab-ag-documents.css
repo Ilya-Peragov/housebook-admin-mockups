@@ -1,0 +1,13 @@
+/* Раздел «Документы» кабинета агента (шапка, согласия, регламент). Только токены --hb-*, всё под корнем .hb.
+   Макет: design-canvas dokumenty.dc.html. Остальные правила раздела (xlist, xrow, agp-standards) лежат в hb-kab-ag-profile.css. */
+
+/* .badge--w макета: слово-статус пилюлей (строка согласия, метка «Договор подписан» в шапке). */
+html .hb :is(.xrow__h, .phead__acts) .badge--w { padding: 4px 8px 4px 8px; border-radius: var(--hb-r-pill); }
+html .hb :is(.xrow__h, .phead__acts) .badge--w.badge--muted { color: var(--hb-ink-2); }
+
+/* Читалка регламента по макету dokumenty.dc.html: абзацы и пункты списка идут одним ритмом шага 8, пункты без маркера (в макете их нет), строка не длиннее 70 знаков (отход от макета ради читаемости). */
+:where(.hb) .agp-standards article > .hb-prose { max-width: 70ch; font-size: var(--hb-fs-ui); line-height: 1.5; }
+:where(.hb) .agp-standards article > .hb-prose > * + * { margin-top: var(--hb-sp-2); }
+:where(.hb) .agp-standards article > .hb-prose :is(ul, ol):where(:not(.list)) { gap: var(--hb-sp-2); }
+:where(.hb) .agp-standards article > .hb-prose ul:where(:not(.list)) li { padding-left: 0; text-indent: 0; }
+:where(.hb) .agp-standards article > .hb-prose ul:where(:not(.list)) li::before { content: none; }

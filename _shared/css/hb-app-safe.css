@@ -1,0 +1,18 @@
+/* БЕЗОПАСНЫЕ ЗОНЫ ОДНИМ НАБОРОМ (запрос М2а: приложение из магазина; вынесено из hb-app.css запросом М10а, чтобы тот же набор
+   получил экран входа, не загружая весь каркас). Оболочка Android ставит на страницу переменные
+   --safe-area-inset-top/right/bottom/left, на iOS их нет и работает env(). Свой набор --hb-safe-* стоит на корне кита
+   страницы с каркасом (окна и шторки каркаса лежат рядом с .kab--app, а не внутри) и читается всеми стилями приложения и
+   кита вместо прямого env(). Читатели пишут его с прежним env() запасным значением: на странице без каркаса и в браузере
+   получается ровно прежнее. Переменная Telegram --tg-safe-area-inset-bottom читается там же и так же, как раньше: в том же
+   max() рядом с набором, поэтому в Telegram (там переменных оболочки нет, и набор равен env()) значение не меняется. Итог:
+   зона Telegram, где она читалась, затем зона оболочки, затем env().
+   Кто грузит: каркас кабинета (HbAppFrame.tsx) и экран входа (sign-in/layout.tsx). На входе набор стоит только при
+   data-shell="native" (атрибут ставит SignInScreen в приложении из магазина), читает его .auth в hb-kab.css; в браузере и в
+   Telegram атрибута нет, и набор не определён. */
+.hb:has(.kab--app),
+.hb:has(.auth[data-shell="native"]) {
+  --hb-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --hb-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --hb-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --hb-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+}

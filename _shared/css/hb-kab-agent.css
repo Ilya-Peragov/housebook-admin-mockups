@@ -1,0 +1,375 @@
+/* Волна 0 переноса кабинета агента: стили новых общих компонентов кита (HbQr, HbDataRow, HbTile) и необязательных
+   модификаторов существующих (HbModal, HbStatStrip, HbTimeline, HbSeg, HbDisclose, HbTabs). Только токены --hb-*,
+   каждое правило под корнем .hb, как у остальных файлов кита. Стили экранов агента живут в своих hb-kab-ag-<экран>.css. */
+
+/* 1. HbQr с кнопкой «Скачать»: код и кнопка под ним, по левому краю. */
+:where(.hb) .hbqr { display: grid; gap: 8px; justify-items: start; }
+/* Крупный код окна «QR-код крупно»: по центру, на всю ширину окна до 360, «Скачать» и подпись под ним по центру. */
+:where(.hb) .hbqr--c { justify-items: center; width: 100%; }
+/* QR под центрированной подписью (Мой сайт: .linkhero__qr, .sy-rdy__q): кнопка «Скачать QR» встаёт туда же, куда код; на телефоне, где колонка по левому краю, остаётся слева. */
+:where(.hb) :is(.linkhero__qr, .sy-rdy__q) .hbqr:not(.hbqr--c) { justify-items: inherit; }
+:where(.hb) .qr--big { width: min(100%, 360px); }
+:where(.hb) .hbqr-modal { justify-items: center; text-align: center; }
+:where(.hb) .hbqr-modal .note { margin: 0; text-align: center; }
+/* Код как кнопка: рамка и размер у самого кода, у кнопки своих нет; фокус виден кольцом кита. */
+:where(.hb) .qrbtn { display: block; padding: 0; border: 0; background: none; border-radius: var(--hb-r-m); cursor: pointer; font: inherit; color: inherit; }
+:where(.hb) .qrbtn:focus-visible { outline: var(--hb-ring); outline-offset: var(--hb-ring-off); }
+
+/* 2. HbDataRow: строка данных. Слева lead, основная часть (нажимаемая), справа actions вне нажимаемой части. */
+:where(.hb) .drows { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .drow { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; padding: 8px 16px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-paper); color: var(--hb-ink); }
+:where(.hb) .drow__lead { flex: none; display: inline-flex; align-items: center; }
+:where(.hb) .drow__plan { display: block; width: 96px; height: 72px; object-fit: contain; border-radius: var(--hb-r-s); } /* план в lead: 96 + 12 + основной блок 240 не влезают в строку телефона, ниже уменьшается */
+:where(.hb) .drow__main { flex: 1 1 240px; display: flex; align-items: center; gap: 12px; min-width: 0; min-height: var(--hb-h-touch); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: start; text-decoration: none; }
+:where(.hb) :is(a, button).drow__main { cursor: pointer; }
+:where(.hb) .drow__main:focus-visible { outline: none; }
+:where(.hb) .drow:has(> .drow__main:focus-visible) { outline: var(--hb-ring); outline-offset: var(--hb-ring-off); }
+@media (hover: hover) { :where(.hb) .drow:has(> :is(a, button).drow__main:hover) { border-color: var(--hb-control); } }
+:where(.hb) .drow:has(> .drow__main[aria-current="true"]) { border-color: var(--hb-sel-bd); background: var(--hb-sel-bg); }
+:where(.hb) .drow__b { display: grid; flex: 1 1 auto; gap: 4px; min-width: 0; }
+:where(.hb) .drow__t { font: 600 var(--hb-fs-text)/24px var(--font-ui); color: var(--hb-ink); overflow-wrap: anywhere; }
+:where(.hb) .drow__s { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); overflow-wrap: anywhere; }
+:where(.hb) .drow__x { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 12px; }
+:where(.hb) .drow__m { font: 600 var(--hb-fs-text)/24px var(--font-ui); font-variant-numeric: tabular-nums; color: var(--hb-ink); white-space: nowrap; }
+:where(.hb) .drow__main > .ic { flex: none; color: var(--hb-ink-3); }
+:where(.hb) .drow__acts { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 8px; }
+:where(.hb) .drow--warn { border-inline-start: 3px solid var(--hb-warn); }
+:where(.hb) .drow--err { border-inline-start: 3px solid var(--hb-err); }
+:where(.hb) .drow--ok { border-inline-start: 3px solid var(--hb-ok); }
+@media (max-width: 539px) {
+  :where(.hb) .drow__plan { width: 64px; height: 48px; }
+  :where(.hb) .drow__main { flex-wrap: wrap; }
+  :where(.hb) .drow__x { flex-basis: 100%; justify-content: flex-start; }
+  :where(.hb) .drow__acts { flex-basis: 100%; }
+}
+
+/* 3. HbTile: плитка. Вся плитка нажимается растянутой областью заголовка (::after), actions лежат поверх. */
+:where(.hb) .tile { padding: 0; gap: 0; overflow: hidden; }
+:where(.hb) .tile__media { display: grid; place-items: center; min-height: 132px; background: var(--hb-sunken); color: var(--hb-ink-2); }
+:where(.hb) .tile__body { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 20px; }
+:where(.hb) .tile__badge { display: flex; flex-wrap: wrap; gap: 8px; }
+:where(.hb) .tile__t { margin: 0; font: 600 var(--hb-fs-card)/20px var(--font-display); color: var(--hb-ink); overflow-wrap: anywhere; }
+:where(.hb) .tile__a { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: start; text-decoration: none; cursor: pointer; }
+:where(.hb) .tile__a::after { content: ""; position: absolute; inset: 0; }
+:where(.hb) .tile__a:focus-visible { outline: none; }
+:where(.hb) .tile:is(:has(.tile__a:focus-visible), [role="button"]:focus-visible) { outline: var(--hb-ring); outline-offset: var(--hb-ring-off); }
+:where(.hb) .tile[role="button"] { cursor: pointer; }
+:where(.hb) .tile__x { margin: 0; font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .tile__m { margin: 0; font-size: var(--hb-fs-cap); line-height: 18px; color: var(--hb-ink-3); }
+:where(.hb) .tile__acts { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 20px; }
+:where(.hb) .tile > .tile__go { position: absolute; top: 16px; inset-inline-end: 16px; width: var(--hb-ic-m); height: var(--hb-ic-m); color: var(--hb-ink-3); }
+:where(.hb) .tile:has(> .tile__go) .tile__t { padding-inline-end: calc(var(--hb-ic-m) + 8px); } /* заголовок не подходит к стрелке вплотную (приёмка 08.12.2026: «Реклама медиапартнёров») */
+@media (prefers-reduced-motion: reduce) { :where(.hb) .tile { transition: none; } }
+
+/* 4. HbModal: size, stickyFoot, fullOnPhone. Ширину `m` и `w` задаёт --hb-modal-w из пропа, умолчание не трогается. */
+:where(.hb) .modal--sticky .modal__foot { position: sticky; bottom: 0; z-index: 1; margin: 0 -20px -20px; padding: 12px 20px; border-top: 1px solid var(--hb-line); background: var(--hb-paper); } /* 22 px - поле .modal__in */
+/* П93 (D7): подвал любого окна кабинета закреплён у нижнего края, тело прокручивается под ним, как в макете окна (без линии). Раскладка без прокрутки та же: отрицательные поля гасят добавленные отступы. Не трогает .modal--sticky (своя линия), окно договора, листы приложения (.kab--app держит свой столбец) и мастера. */
+.hb:not(:has(.kab--app)) .modal:not(.modal--sticky, .hb-docgate, .sy-wiz, .sy-cat, .sy-note) .modal__in > .modal__foot { position: sticky; bottom: 0; z-index: 1; margin: -12px 0 -20px; padding: 12px 0 20px; background: var(--hb-paper); } /* 22 px - поле .modal__in */
+@media (max-width: 539px) {
+  :where(.hb) .modal.modal--full { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+}
+
+/* 5. HbStatStrip: cols 2 и 3, size lg, вторая подпись small, число-ссылка, выбранное. */
+:where(.hb) .sstrip--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:where(.hb) .sstrip--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:where(.hb) .sstrip > a { min-width: 0; padding: 8px 12px; border-left: 1px solid var(--hb-line); color: inherit; text-decoration: none; }
+:where(.hb) .sstrip > a:first-child { border-left: 0; }
+/* Две колонки: ячейка в начале каждого ряда (3-я, 5-я...) тоже без левой черты. Иначе её черта ложилась вплотную к рамке полосы
+   и давала у карточки «Мои клиенты» на «Главной» слева частичную двойную тёмную полосу с третьей ячейки вниз (запрос М10а). */
+:where(.hb) .sstrip--2 > :is(div, a):nth-child(2n+1) { border-left: 0; }
+@media (hover: hover) { :where(.hb) .sstrip > a:hover { background: var(--hb-sunken); } }
+:where(.hb) .sstrip > a:focus-visible { outline: var(--hb-ring); outline-offset: -2px; }
+:where(.hb) .sstrip > .is-cur { background: var(--hb-sel-bg); }
+:where(.hb) .sstrip small { display: block; font-size: var(--hb-fs-cap); line-height: 18px; color: var(--hb-ink-3); }
+:where(.hb) .sstrip--lg > :is(div, a) { padding: 16px 20px; }
+:where(.hb) .sstrip--lg b { font: 600 var(--hb-fs-num-m)/40px var(--font-ui); }
+@media (max-width: 899px) {
+  :where(.hb) .sstrip:not(.sstrip--lg) > a { padding: 8px; } /* как у .sstrip > div в hb-kab-lead.css */
+}
+:where(.hb) .sstrip--lg span { font-size: var(--hb-fs-small); line-height: 20px; }
+@media (max-width: 539px) {
+  :where(.hb) .sstrip--lg.sstrip--3 { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb) .sstrip--lg.sstrip--3 > :is(div, a) { border-left: 0; }
+  :where(.hb) .sstrip--lg.sstrip--3 > :is(div, a) + :is(div, a) { border-top: 1px solid var(--hb-line); }
+  /* Четыре числа на телефоне сеткой 2x2 (правило F2), а не в один ряд: подписи и суммы не упираются в край плитки. */
+  :where(.hb) .sstrip--lg:not(.sstrip--2, .sstrip--3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where(.hb) .sstrip--lg:not(.sstrip--2, .sstrip--3) > :is(div, a):nth-child(2n+1) { border-left: 0; }
+  :where(.hb) .sstrip--lg:not(.sstrip--2, .sstrip--3) > :is(div, a):nth-child(n+3) { border-top: 1px solid var(--hb-line); }
+}
+
+/* 6. HbTimeline size lg и ссылка в заголовке события. */
+:where(.hb) .tline--lg .tev__h b { font-size: var(--hb-fs-text); line-height: 24px; }
+:where(.hb) .tline--lg .tev__txt { font-size: var(--hb-fs-text); line-height: 25px; }
+:where(.hb) .tline--lg .tev__c { padding: 12px 16px; }
+:where(.hb) .tev__h b > a { color: inherit; text-decoration: none; }
+@media (hover: hover) { :where(.hb) .tev__h b > a:hover { text-decoration: underline; } }
+
+/* 7. HbSeg fill: 2-3 значения делят строку поровну, не переносятся. От 4 значений HbSeg рисует чипы (.chips--seg в hb.css), двухрядной сетки сегмента больше нет. */
+:where(.hb) .seg--fill { display: flex; flex-wrap: nowrap; width: 100%; }
+:where(.hb) .seg--fill > button { flex: 1 1 0; justify-content: center; min-width: 0; padding: 0 8px; white-space: nowrap; }
+
+/* 8. HbDisclose row: шапка-строка из нескольких элементов в рамке, нажимается вся шапка. */
+:where(.hb) .disclose--row { border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-paper); }
+:where(.hb) .disclose--row > summary { display: flex; width: 100%; gap: 12px; padding: 8px 16px; border-radius: var(--hb-r-m); color: var(--hb-ink); font-weight: 500; }
+@media (hover: hover) { :where(.hb) .disclose--row > summary:hover { background: var(--hb-sunken); color: var(--hb-ink); } }
+:where(.hb) .disclose--row > summary > .ic:last-child { flex: none; margin-inline-start: auto; color: var(--hb-ink-3); }
+:where(.hb) .disclose--row[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+:where(.hb) .disclose--row > :not(summary) { padding: 12px 16px 16px; border-top: 1px solid var(--hb-line); }
+
+/* 9. HbTabs count: серая метка с числом после подписи вкладки. */
+:where(.hb) .tabs__list [role="tab"] > .badge--n { margin-inline-start: 8px; }
+/* Вкладки-ссылки раздела (nav.tabs__list > a, п.18a 20.11.2026; лежат здесь, а не в генерируемом hb-kab.css): число не сжимается и не обрезается, даже когда ряд прокручивается; три вкладки «Моих клиентов» на 390 с числом 1568: уже отступы; не помещаются - ряд прокручивается, активная вкладка подводится в видимую часть. Перебивают hb-kab.css порядком подключения (тот же вес, файл идёт позже). */
+:where(.hb) .tabs__list > a > .badge--n { flex: none; }
+@media (max-width: 639px) { :where(.hb) .tabs__list[data-section="clients"] { gap: 0; max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; } :where(.hb) .tabs__list[data-section="clients"] > a { gap: 4px; padding: 0 8px; font-size: var(--hb-fs-cap); } } /* 390: три вкладки с числом 1568 помещаются целиком (кегль 13, отступ 6, зазор 4); ряд всегда сам прокручивается вбок в границах колонки, хвост не обрезается */
+/* П97 (01.12.2026): полоса вкладок кита на узком экране ужата (отступ 10, кегль 14, число ближе к подписи), чтобы три-четыре вкладки («Потерянные», «Как считается») помещались целиком, а не уходили за край; не поместились - ряд листается, край показывает маска (hb-otklik.css), активная вкладка подводится в видимую часть (HbTabs). Свои правила рядов (data-section, .agm, профиль, API) ниже по специфичности не затронуты. */
+@media (max-width: 639px) { :where(.hb) .tabs__list { gap: 0; } :where(.hb) .tabs__list [role="tab"] { padding-inline: 8px; font-size: var(--hb-fs-small); } :where(.hb) .tabs__list [role="tab"] > .badge--n { margin-inline-start: 4px; } }
+@media (max-width: 379px) { :where(.hb) .tabs__list[data-section="clients"] > a { gap: 4px; padding: 0 4px; } :where(.hb) .tabs__list[data-section="clients"] > a > .badge--n { padding: 0 4px; } } /* 360: отступ вкладки 6 -> 3, отступ числа 6 -> 3, зазор 4 -> 3: минус 18 + 18 + 3 = 39 px, число 1568 видно целиком */
+@media (max-width: 639px) { :where(.hb) .tabs__list[data-section="documents"] { gap: 0; max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; } :where(.hb) .tabs__list[data-section="documents"] > a { padding: 0 4px; } } /* HBR-453, М3: «Документы» на сайте на 360: те же отступ 5 и зазор 0, что у телефонного каркаса (hb-app-docs.css, там правила только под .kab--app); ряд сам прокручивается вбок в границах колонки, хвост не обрезается */
+
+/* 10. Блоки макета кабинета агента, общие для многих экранов (kit-novoe.css макета, правила перенесены как есть, цвета на
+   токенах): метка «Новое», заголовок раздела, ряд чипов-фильтров, строка кода, ряд кнопок и список
+   справки в окне. Первый экран - «Контент» (/partner/stories), запись в context/kit.md «Новые компоненты». */
+:where(.hb) .sechead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+:where(.hb) .sechead > :is(h2, h3) { margin: 0; }
+:where(.hb) .fpills { display: flex; flex-wrap: wrap; gap: 8px; }
+:where(.hb) .fpills .pill b { font-weight: 600; }
+:where(.hb) .codeline { display: block; margin: 0; padding: 16px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-sunken); font-family: var(--font-ui); font-size: var(--hb-fs-num-s); line-height: 26px; font-weight: 600; letter-spacing: -.01em; color: var(--hb-ink-2); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+@media (max-width: 899px) { :where(.hb) .codeline { padding: 12px 16px; font-size: var(--hb-fs-card); line-height: var(--hb-lh-card); } }
+:where(.hb) .pgx-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+:where(.hb) .pgx-row .codeline { flex: 1 1 240px; min-width: 0; }
+@media (max-width: 639px) {
+  :where(.hb) .modal .pgx-row { flex-direction: column; align-items: stretch; }
+  :where(.hb) .modal .pgx-row > .btn { width: 100%; justify-content: center; }
+}
+:where(.hb) .pgx-help { display: grid; gap: 8px; }
+/* «API» (корень .pgx-api): адрес, ключ и примеры кода выглядят как .codeline доски, кнопки копирования 32 px (btn--s доски),
+   у блока кода кнопка стоит под ним. */
+:where(.hb) .pgx-api .copy { gap: 12px; align-items: center; }
+:where(.hb) .pgx-api .copy .btn { min-height: var(--hb-h-s); padding: 0 16px; font-size: var(--hb-fs-small); border-radius: var(--hb-r-s); }
+:where(.hb) .pgx-api .copy :is(pre, .input) { margin: 0; padding: 16px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-sunken); font: 600 var(--hb-fs-num-s)/26px var(--font-ui); letter-spacing: -.01em; color: var(--hb-ink-2); white-space: pre-wrap; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; max-height: none; overflow: visible; }
+:where(.hb) .pgx-api .disclose--row > summary { min-height: 0; padding: 16px; align-items: flex-start; font-size: var(--hb-fs-text); line-height: 24px; font-weight: 600; color: var(--hb-ink); }
+:where(.hb) .pgx-api .disclose--row > summary > .ic { width: 16px; height: 16px; margin-top: 4px; color: var(--hb-ink); }
+:where(.hb) .pgx-api .disclose--row { border-radius: var(--hb-r-m); }
+@media (max-width: 539px) {
+  :where(.hb) .pgx-api .copy :is(pre, .input) { padding: 12px 16px; font-size: var(--hb-fs-text); line-height: 20px; }
+}
+:where(.hb) .pgx-api .copy pre code { font: inherit; }
+:where(.hb) .pgx-api .stack > .copy { flex-direction: column; align-items: flex-start; }
+:where(.hb) .pgx-api .stack > .copy > pre { width: 100%; box-sizing: border-box; font-weight: 400; white-space: pre; overflow-wrap: normal; overflow: auto; max-height: none; flex: 0 0 auto; }
+
+/* 11. Всплывашка колокола .nv-pop (оболочка, доска Nav макета, kit-novoe.css K7 и поправки QA 14 / 07.11):
+   шапка .nv-pop__h с действиями .nv-pop__a, лента .nv-pop__l, новая строка li.is-new. Рисует PartnerNotificationPop
+   внутри .kab__head (меню) или .kab__top (телефон). */
+:where(.hb) .nv-pop { position: absolute; z-index: var(--hb-z-pop); top: calc(100% + 4px); left: 8px; width: min(360px, calc(100vw - 16px)); background: var(--hb-paper); border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); box-shadow: var(--hb-e-pop); padding: 8px; text-align: start; max-height: calc(var(--hb-kab-vh, 100dvh) - var(--hb-top-h) - 16px); overflow-y: auto; overscroll-behavior: contain; }
+/* max-height и прокрутка - сверх доски: шапка меню и шапка телефона липкие, лента из 50 строк без них уходила под край окна недосягаемой. */
+/* В макете .kab__head не позиционирован, и всплывашка отсчитывалась от высоты всей колонки .kab__side: уезжала под край окна.
+   Поправка владельца 12.11.2026 («открываться справа на странице, прижато к правому краю страницы»): на компьютере
+   всплывашка прижата к правому краю окна с отступом --hb-sp-2 (8 px, как right: 8px доски у .kab__top), верх - на
+   уровне колокольчика с тем же отступом, в развёрнутом и свёрнутом меню. Шапка меню стоит у левого края окна
+   (колонка липкая, left 0), поэтому правый край считается от ширины контейнера .kab (100cqw = окно без полосы
+   прокрутки): right = ширина шапки - 100cqw + отступ. */
+:where(.hb) .kab__head:has(> .nv-pop) { position: relative; }
+:where(.hb) .kab__head > .nv-pop { top: var(--hb-sp-2); left: auto; right: calc(100% - 100cqw + var(--hb-sp-2)); max-height: calc(var(--hb-kab-vh, 100dvh) - 2 * var(--hb-sp-2)); }
+/* Колонка меню и шапка телефона липкие и со своим слоем: всплывашка поднимается только вместе с ним. Пока она открыта,
+   слой родителя выше липких полос страницы (.fbar 20, .pbar--kab и нижняя панель .kab__bar 29): --hb-z-pop по шкале кита. */
+:where(.hb) .kab__side:has(> .kab__head > .nv-pop), :where(.hb) .kab__top:has(> .nv-pop) { z-index: var(--hb-z-pop); }
+/* Телефон: под верхней строкой во всю ширину с отступами; низ над нижней панелью (--hb-kab-bar-h, как у .pbar--kab). */
+:where(.hb) .kab__top .nv-pop { left: auto; right: 8px; width: min(380px, calc(100vw - 16px)); max-height: calc(var(--hb-kab-vh, 100dvh) - var(--hb-top-h) - var(--hb-kab-bar-h, 61px) - 2 * var(--hb-sp-2)); }
+:where(.hb) .nv-pop__h { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 4px 8px; }
+:where(.hb) .nv-pop__h .btn { white-space: nowrap; }
+:where(.hb) .nv-pop__a { display: inline-flex; align-items: center; gap: 4px; }
+:where(.hb) .nv-pop__l { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+/* Строка без перехода (личное сообщение коллеги) - кнопка с тем же видом, что ссылка доски. */
+/* Цвет ссылки - inherit: в макете правило `.nv-pop a { color: inherit }` (поправки 07.11) стоит позже и перебивает --hb-ink. */
+:where(.hb) .nv-pop__l :is(a, button) { display: grid; gap: 4px; width: 100%; font: inherit; line-height: 1.35; padding: 12px; border: 0; border-radius: var(--hb-r-s); background: none; text-align: start; text-decoration: none; color: inherit; cursor: pointer; }
+@media (hover: hover) { :where(.hb) .nv-pop__l :is(a, button):hover { background: var(--hb-sunken); } }
+@media (hover: hover) { :where(.hb) .nv-pop__l :is(a, button):hover b { text-decoration: underline; text-underline-offset: 3px; } }
+:where(.hb) .nv-pop__l span { color: var(--hb-ink-2); font-size: var(--hb-fs-small); }
+:where(.hb) .nv-pop__l small { color: var(--hb-ink-2); font-size: var(--hb-fs-cap); }
+:where(.hb) .nv-pop__l li.is-new :is(a, button) { background: var(--hb-tint); }
+:where(.hb) .nv-pop__l .ntf__act { padding: 0 12px 12px; } /* кнопка действия под строкой: не на всю ширину, как сама строка */
+:where(.hb) .nv-pop__l .ntf__act a { display: inline-flex; width: auto; padding: 8px 12px; }
+/* Сверка с общепринятыми правилами (12.11.2026): новое отмечено фоном строки (точки нет, как в прототипе 12.11.2026; подпись для
+   диктора - скрытый текст); длинные слова и адреса переносятся внутри окна; на сенсорном экране кнопки шапки не меньше 44. */
+:where(.hb) .nv-pop__l :is(a, button) { overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  :where(.hb) .nv-pop__h .btn { min-height: var(--hb-h-touch); min-width: var(--hb-h-touch); }
+}
+
+/* 12. Блоки «Денег» агента из макета dengi (kit-novoe.css макета, правила перенесены как есть, цвета уже на токенах --hb-*):
+   .dlist со строками .dpath (путь денег по сделке: клиент, сумма, четыре шага, вся строка нажимается растянутой кнопкой .dpath__go),
+   .agrp (группа сделок с заголовком и числом), .dgtbl (таблица долей), .w2empty (пустое состояние денег), .pgx-ok (галочка успеха
+   в окне), .arow__s (строка-пояснение выплаты). Первый экран - «Деньги» (/partner/money), запись в context/kit.md «Новые компоненты». */
+:where(.hb) .arow > .arow__s { color: var(--hb-ink); }
+:where(.hb) .arow > .badge { margin-top: 8px; }
+:where(.hb) .agrp { display: grid; gap: 8px; }
+:where(.hb) .agrp h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
+/* Счётчик у заголовка блока: серая пилюля (B7), а не голая цифра. */
+:where(.hb) .agrp__n { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 8px; border-radius: var(--hb-r-pill); background: var(--hb-sunken); font-size: var(--hb-fs-min); line-height: 16px; font-weight: 600; font-family: var(--font-ui); color: var(--hb-ink-2); }
+:where(.hb) .dlist { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .dpath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 16px 32px; align-items: center; padding: 20px 20px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+:where(.hb) .dpath__who { display: grid; gap: 4px; justify-items: start; min-width: 0; }
+:where(.hb) .dpath__h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; }
+:where(.hb) .dpath__h b { font-size: var(--hb-fs-text); line-height: var(--hb-lh-row); font-weight: 600; color: var(--hb-ink); }
+:where(.hb) .dpath__a { font-family: var(--font-ui); white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(.hb) .dpath__who > span:not(.badge) { font-size: var(--hb-fs-text); line-height: var(--hb-lh-row); color: var(--hb-ink-2); }
+:where(.hb) .dpath__who > .dpath__note { color: var(--hb-ink); }
+:where(.hb) .dpath__who > .badge { margin-top: 8px; }
+:where(.hb) .dpath__s { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+:where(.hb) .dpath__s > li { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; min-height: 40px; }
+:where(.hb) .dpath__s > li::before { content: ""; position: absolute; top: 16px; left: calc(-50% + 20px); right: calc(50% + 20px); height: 4px; background: var(--hb-line); }
+:where(.hb) .dpath__s > li:first-child::before { display: none; }
+:where(.hb) .dpath__s > li.is-done::before, :where(.hb) .dpath__s > li.is-cur::before { background: var(--hb-accent); }
+:where(.hb) .dpath__m { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; box-sizing: border-box; border: 2px solid var(--hb-control); border-radius: 50%; background: var(--hb-paper); color: var(--hb-ink-2); font-size: var(--hb-fs-small); line-height: 1; font-weight: 600; }
+:where(.hb) .dpath__m .ic { width: 16px; height: 16px; stroke-width: 2.5; }
+:where(.hb) .is-done > .dpath__m { border-color: var(--hb-accent); background: var(--hb-accent); color: var(--hb-on-accent); }
+:where(.hb) .is-cur > .dpath__m { border-color: var(--hb-accent); background: var(--hb-tint); color: var(--hb-accent-text); box-shadow: 0 0 0 3px var(--hb-tint); }
+:where(.hb) .dpath__s b { font-size: var(--hb-fs-small); line-height: var(--hb-lh-small); font-weight: 600; color: var(--hb-ink-2); }
+:where(.hb) .dpath__s .is-cur b { color: var(--hb-accent-text); }
+:where(.hb) .dpath__s .is-done b { color: var(--hb-ink); }
+:where(.hb) .dpath__s small { font-size: var(--hb-fs-cap); line-height: var(--hb-lh-cap); color: var(--hb-ink-2); }
+:where(.hb) .dpath.dpath--c { --dp-py: 16px; --dp-px: 20px; position: relative; grid-template-columns: minmax(0,1fr); gap: 8px; padding: var(--dp-py) var(--dp-px); align-items: center; } /* карточка: тело (.dpath__body) и под ним полоса «Спросить менеджера»; нажимаемое тело и кнопка не пересекаются */
+:where(.hb) .dpath__body { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.7fr); gap: 12px 32px; align-items: center; min-width: 0; }
+:where(.hb) .dpath__body>.dpath__h { grid-column: 1/-1; }
+:where(.hb) .dpath__body>:not(.dpath__go) { pointer-events: none; }
+:where(.hb) .dpath.dpath--m { --dp-py: 14px; --dp-px: 20px; position: relative; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: var(--dp-py) var(--dp-px); align-items: center; } /* П235: компактная строка покупки партнёра, тонкая шкала шагов; сумма в одной колонке справа */
+:where(.hb) .dpath--m .dpath__body { grid-template-columns: minmax(0, 1fr) minmax(0, 280px) minmax(96px, 150px); gap: 4px 24px; }
+:where(.hb) .dpath--m .dpath__t { display: grid; grid-column: 1; grid-row: 1; min-width: 0; }
+:where(.hb) .dpath--m .dpath__t > b { font-size: var(--hb-fs-text); line-height: 24px; font-weight: 600; color: var(--hb-ink); overflow-wrap: anywhere; }
+:where(.hb) .dpath--m .dpath__t > span { font-size: var(--hb-fs-small); line-height: 20px; color: var(--hb-ink-2); overflow-wrap: anywhere; }
+:where(.hb) .dpath--m .dpath__a { grid-column: 3; grid-row: 1; display: grid; justify-items: end; text-align: right; font-size: var(--hb-fs-text); line-height: 24px; font-weight: 600; color: var(--hb-ink); }
+:where(.hb) .dpath--m .dpath__st { display: grid; grid-column: 2; grid-row: 1; gap: 4px; min-width: 0; }
+:where(.hb) .dpath--m .dpath__st > span { font-size: var(--hb-fs-cap); line-height: 18px; font-weight: 600; color: var(--hb-accent-text); }
+:where(.hb) .dpath__mt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+:where(.hb) .dpath__mt > i { display: block; height: 6px; border-radius: var(--hb-r-pill); background: var(--hb-line); }
+:where(.hb) .dpath__mt > i.is-done { background: var(--hb-accent); }
+:where(.hb) .dpath__mt > i.is-cur { background: var(--hb-tint); box-shadow: inset 0 0 0 1px var(--hb-accent); }
+@media (max-width: 899px) {
+  :where(.hb) .dpath.dpath--m { --dp-py: 14px; --dp-px: 16px; padding: var(--dp-py) var(--dp-px); }
+  :where(.hb) .dpath--m .dpath__body { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
+  :where(.hb) .dpath--m .dpath__a { grid-column: 2; }
+  :where(.hb) .dpath--m .dpath__st { grid-column: 1 / -1; grid-row: 2; }
+}
+:where(.hb) .dpath__go { position: absolute; inset: calc(-1 * var(--dp-py)) calc(-1 * var(--dp-px)) -8px; z-index: 1; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; } /* накрывает тело и поля карточки до полосы «Спросить», саму полосу не трогает */
+:where(.hb) .dpath__body .dpath__lnk { position: relative; z-index: 2; pointer-events: auto; color: inherit; text-decoration: underline; text-underline-offset: 2px; } /* З-40: номер заявки в строке денег - ссылка поверх растянутой кнопки .dpath__go */
+/* HBR-471 B6: номер заявки в строке денег, зона нажатия 18 px -> 40 (невидимое поле по 11 px), вид не меняется. */
+@media (max-width: 767px) { :where(.hb) .dpath__body .dpath__lnk::after { content: ""; position: absolute; inset: -11px 0; } }
+:where(.hb) .dpath__body:last-child > .dpath__go { bottom: calc(-1 * var(--dp-py)); }
+:where(.hb) .dpath__go:focus { outline: none; }
+@media (hover: hover) { :where(.hb) .dpath--c:has(.dpath__go:hover) { background: var(--hb-sunken); border-color: var(--hb-control); } }
+:where(.hb) .dpath--c:has(.dpath__go:focus-visible) { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
+:where(.hb) .dgtbl .num b { font-weight: 600; }
+:where(.hb) .dgtbl td, :where(.hb) .dgtbl th[scope="row"] { vertical-align: top; }
+:where(.hb) .w2empty { margin: 0; padding: 24px; border-radius: var(--hb-r-l); background: var(--hb-sunken); color: var(--hb-ink); }
+:where(.hb) .pgx-ok { display: grid; gap: 12px; justify-items: start; }
+:where(.hb) .pgx-ok .pgx-okic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; background: var(--hb-ok-bg,#E3F4EA); color: var(--hb-ok); }
+:where(.hb) .pgx-ok .pgx-okic .ic { width: 24px; height: 24px; }
+@media (max-width: 1099px) {
+  :where(.hb) .dpath { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  :where(.hb) .dpath__s { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb) .dpath__s > li { grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto; justify-items: start; text-align: start; column-gap: 12px; row-gap: 0; padding-bottom: 16px; min-height: 40px; }
+  :where(.hb) .dpath__s > li:last-child { padding-bottom: 0; }
+  :where(.hb) .dpath__s .dpath__m { grid-row: 1 / 3; }
+  :where(.hb) .dpath__s > li::before { top: -16px; left: 16px; right: auto; width: 2px; height: 16px; }
+  :where(.hb) .dpath.dpath--c { --dp-py: 16px; --dp-px: 16px; grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  :where(.hb) .dpath__body { grid-template-columns: minmax(0, 1fr); }
+  :where(.hb) .dpath--c .dpath__s > li { padding-bottom: 8px; min-height: 32px; }
+  :where(.hb) .dpath--c .dpath__s > li:last-child { padding-bottom: 0; }
+  :where(.hb) .dpath--c .dpath__s > li::before { top: -8px; height: 8px; }
+}
+
+/* ---------- Список строк-карточек xlist/xrow, раскрывашка dl-btn/dl-det, сетка полей fgrid (макеты profil, dokumenty; шаги из kit-novoe.css) ---------- */
+:where(.hb) .xlist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hb-sp-3); }
+:where(.hb) .xrow { background: var(--hb-paper); border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); padding: var(--hb-sp-4); display: grid; gap: var(--hb-sp-2); }
+:where(.hb) .xrow__h { display: flex; flex-wrap: wrap; gap: var(--hb-sp-1) var(--hb-sp-3); justify-content: space-between; align-items: baseline; }
+:where(.hb) .xrow__h > b { flex: 1 1 auto; font-weight: 600; color: var(--hb-ink); min-width: 0; overflow-wrap: anywhere; }
+:where(.hb) .xrow__h > .ic { flex: none; margin-top: var(--hb-sp-1); transition: transform var(--hb-dur-1); }
+:where(.hb) .xrow > p, :where(.hb) .xrow li { overflow-wrap: anywhere; }
+:where(.hb) .xrow .btn { white-space: nowrap; }
+:where(.hb) .xrow > .btn { justify-self: start; }
+:where(.hb) .xrow ul { list-style: disc; padding-left: 20px; }
+:where(.hb) .xrow--warn { border-color: var(--hb-warn); }
+:where(.hb) .xrow:has(> .dl-btn) { padding: 0; gap: 0; }
+:where(.hb) .dl-btn { all: unset; box-sizing: border-box; display: grid; gap: var(--hb-sp-1); width: 100%; cursor: pointer; text-align: left; color: var(--hb-ink); }
+:where(.hb) .dl-btn:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px; border-radius: var(--hb-r-s, 8px); }
+:where(.hb) .dl-btn[aria-expanded="true"] .xrow__h > .ic { transform: rotate(180deg); }
+:where(.hb) .xrow > .dl-btn { padding: var(--hb-sp-4); border-radius: var(--hb-r-m); }
+@media (hover: hover) { :where(.hb) .xrow > .dl-btn:hover { background: var(--hb-sunken); } }
+:where(.hb) .xrow > .dl-btn[aria-expanded="true"] { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+:where(.hb) .xrow > .dl-det { margin: 0; padding: var(--hb-sp-3) var(--hb-sp-4) var(--hb-sp-4); border-top: 1px solid var(--hb-line); }
+:where(.hb) .dl-det ol { list-style: decimal; padding-left: 24px; }
+:where(.hb) .fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hb-sp-4) 20px; align-items: start; }
+:where(.hb) .fgrid > .field { margin: 0; }
+:where(.hb) .fgrid > .field:last-child:nth-child(odd), :where(.hb) .fgrid > .fgrid__wide { grid-column: 1 / -1; }
+@media (max-width: 899px) { :where(.hb) .fgrid { grid-template-columns: minmax(0, 1fr); } :where(.hb) button.dl-btn { min-height: 44px; } }
+
+/* Значок с подписью в одну строку: значок по центру строки текста, без сдвига по базовой линии. Заголовок или подпись поля с .ic первым ребёнком. */
+:where(.hb) .ictxt { display: inline-flex; align-items: center; gap: var(--hb-sp-2); }
+:where(.hb) label.ictxt > .ic { width: var(--hb-ic-s); height: var(--hb-ic-s); }
+
+/* 13. Оболочка кабинета агента по доске Nav (Nav.dc.html + kit-novoe.css макета). Все правила под `.kab--agent`, который
+   ставит `HbFrame agent`: меню администратора, застройщика и брокера остаются на размерах кита. */
+/* Пункт меню 36 (в кит-раскладке он брал высоту малой кнопки, 32, и колонка получалась плотнее доски); заголовок группы 13. */
+:where(.hb) .kab--agent .knav a { min-height: var(--hb-h-m); }
+:where(.hb) .kab--agent .knav__t { font-size: 13px; }
+:where(.hb) .kab--agent :is(.knav__t, .tline__d) { text-transform: none; letter-spacing: 0; } /* финальный робот 29.11, п.12: без капса в заголовках меню и датах ленты агента */
+/* П57, п.15-16: метки на фото и в карточках каталога («Строится», «Готов»; их исключает правило v2 по `.card__badges .badge`) и точка «не прочитано» остались вне правила «без капса» (оно их исключает); текст без прописных. */
+:where(.hb) .kab--agent :is(.ocard__tag, .badge--dot, .card__badges .badge, .ocard__pic .badge, .pt-cl__pic .badge) { text-transform: none; letter-spacing: 0; }
+/* П57, п.19: в кабинете действие пустого списка - кнопка кита (32+), а не голая ссылка высотой 20 (кит рисует её ссылкой только на сайте). */
+:where(.hb) .kab--agent .empty.empty--compact .empty__tx > .btn { min-height: var(--hb-h-s); padding: 0 16px; border: 1px solid var(--hb-line); background: var(--hb-paper); box-shadow: var(--hb-e1); color: var(--hb-ink); text-decoration: none; }
+/* Хвост без заголовка отделён чертой (доска: .knav__end). */
+:where(.hb) .kab--agent .knav__end { padding-top: 8px; border-top: 1px solid var(--hb-line); }
+/* Финальный проход П57, п.10: на окне 1440x900 «Помощь» и «Профиль» уходили под подвал. Ниже 960 по высоте меню плотнее (зазоры групп 8, пункт 32, подвал плотнее), общий для кабинетов агента и партнёра. */
+@media (min-width: 900px) and (max-height: 960px) {
+  :where(.hb) .kab--agent .knav { gap: 8px; padding-block: 8px; }
+  :where(.hb) .kab--agent .knav a { min-height: var(--hb-h-s); }
+  :where(.hb) .kab--agent .kab__foot { gap: 4px; padding-block: 8px; }
+  :where(.hb) .kab--agent .knav--pin { padding: 0; }
+}
+/* Язык в подвале меню: слово без рамки и фона, как .top__lang доски (в ките .top__lang - кнопка с рамкой для верхней шапки). */
+:where(.hb) .kab--agent .kab__foot .top__lang { border: 0; background: transparent; color: var(--hb-ink); font-weight: 600; }
+/* Вход «Спутника»: круг 40 с искрами в углу окна (доска: .sputnik), подпись только для диктора - её несёт aria-label. */
+:where(.hb) .kab--agent .sputnik { position: fixed; z-index: var(--hb-z-fab); right: 20px; bottom: 20px; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; min-height: 40px; padding: 0; border: 1px solid var(--hb-line); border-radius: var(--hb-r-pill); background: var(--hb-paper); color: var(--hb-ink-2); box-shadow: var(--hb-e-pop); cursor: pointer; }
+@media (hover: hover) { :where(.hb) .kab--agent .sputnik:hover { background: var(--hb-sunken); color: var(--hb-ink); } }
+:where(.hb) .kab--agent .sputnik .ic { width: 24px; height: 24px; color: var(--hb-ink-3); }
+/* Круг уезжает за правый край, пока страницу листают вниз (SputnikEntry, data-away), и возвращается при прокрутке вверх, у верха и у конца страницы; «меньше движения» - без анимации. */
+:where(.hb) .kab--agent .sputnik { transition: transform .2s ease, opacity .2s ease; }
+:where(.hb) .kab--agent .sputnik[data-away] { transform: translateX(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+/* П176, D1: под кругом кнопка или поле - круг уходит за правый край, оставляя язычок 14 (SputnikEntry, data-dodge); касание язычка открывает помощника. */
+:where(.hb) .kab--agent .sputnik[data-dodge] { transform: translateX(calc(100% + var(--sputnik-right, 20px) - 14px)); opacity: .9; pointer-events: auto; }
+:where(.hb) .kab--agent .sputnik[data-dodge]:not([data-calm]):is(:hover, :focus-visible) { transform: none; }
+/* П188: сразу после закрытия окна курсор и фокус остаются на круге; такой показ не в счёт, круг уходит от кнопки (data-calm снимается движением мыши, нажатием, уходом фокуса). */
+@media (prefers-reduced-motion: reduce) { :where(.hb) .kab--agent .sputnik { transition: none; } }
+/* Поле справа 76 под круг убрано (18.11.2026, макет maket-2): круг плавает поверх, последний блок докручивается из-под него нижним полем (hb-kab-ag-v2.css, п. 11). */
+/* Телефон: круг над нижней панелью, справа 12. */
+@media (max-width: 899px) { :where(.hb) .kab--agent .sputnik { --sputnik-right: 12px; right: 12px; bottom: calc(var(--hb-kab-bar-h, 61px) + 15px + var(--hb-safe-bottom, env(safe-area-inset-bottom, 0px))); } }
+/* Общее для всех экранов кабинета агента (W96, 14.11.2026): круг стоит над нижней панелью (15 + 48 от её верха), поэтому у конца страницы на телефоне остаётся запас 88 (экран сообщений `.agm` со своим низом 12 исключён селектором, порядок импортов не важен):
+   последняя строка и последняя кнопка прокручиваются выше круга и не оказываются под ним. */
+@media (max-width: 899px) { :where(.hb) .kab--agent > .kab__main:not(:has(> .agm)) { padding-bottom: 88px; } }
+/* Текст кнопки не переносится (макет: .hb.kab--agent .btn { white-space: nowrap }). */
+/* BAGI-1 (15.11.2026, FLOAT-OVER прохода 3): круг не стоит поверх окон, полей ввода и экрана сообщений.
+   1) Открытое окно (dialog[open], в том числе не модальное) и фокус в текстовом поле (не флажок и не переключатель) прячут круг: он не перекрывает кнопки окна («Выключить сайт?», «Выбрать проект») и клавиатуру.
+   2) Экран сообщений `.agm` на телефоне получает тот же запас снизу, что остальные экраны: список контактов и «Поддержка в WhatsApp» не оказываются под кругом.
+   3) До 480 px круг компактнее (44 px, ниже порог касания не опускаем) и ближе к панели, запас снизу меньше (72). */
+:where(.hb) .kab--agent:has(dialog[open], input:not([type="checkbox"], [type="radio"]):focus, textarea:focus, select:focus) .sputnik { visibility: hidden; pointer-events: none; }
+/* 20.11.2026: то же правило на уровне страницы, а не только под `.kab--agent`: окно выбора объектов мастера подборки на телефоне перекрывалось плавающей кнопкой («Выбрать» на первой карточке под кругом). Открытое окно (dialog[open]) прячет любую плавающую кнопку помощника, где бы она ни стояла в дереве. */
+html:has(dialog[open]) .hb :is(.sputnik, .aid-fab) { visibility: hidden; pointer-events: none; }
+@media (max-width: 899px) { .hb .kab--agent > .kab__main:has(> .agm) { padding-bottom: 88px; } }
+@media (max-width: 480px) {
+  .hb .kab--agent .sputnik { width: 36px; height: 36px; min-height: 36px; --sputnik-right: 10px; right: 10px; bottom: calc(var(--hb-kab-bar-h, 61px) + 10px + var(--hb-safe-bottom, env(safe-area-inset-bottom, 0px))); }
+  .hb .kab--agent .sputnik .ic { width: 20px; height: 20px; }
+  /* Видимый круг 36, зона касания 44 (HBR-471, Н28): прозрачное расширение на 5 px со всех сторон (inset считается от внутреннего края рамки 1 px: 34 + 10 = 44). */
+  .hb .kab--agent .sputnik::before { content: ""; position: absolute; inset: -5px; border-radius: inherit; }
+  /* 390: круг плавает поверх текста и кнопок справа; полупрозрачный в покое, полный при касании и фокусе, так строка под ним читается. */
+  .hb .kab--agent .sputnik:not(:hover, :focus-visible, :active) { opacity: .6; }
+  :where(.hb) .kab--agent > .kab__main:not(:has(> .agm)) { padding-bottom: 72px; }
+  .hb .kab--agent > .kab__main:has(> .agm) { padding-bottom: 72px; }
+}
+:where(.hb) .kab--agent .btn { white-space: nowrap; }
+/* В окнах длинная подпись кнопки на всю ширину переносится, а не раздвигает окно (узкий экран). */
+:where(.hb) .kab--agent .modal .btn { white-space: normal; text-align: center; }
+
+/* П176, D2: подпись нижнего ряда телефона без многоточия во всех языках («Сообщения», «Повідомлення», «Nachrichten»): мельче на ступень, чуть уже по буквам, при нужде перенос на 2 строки по слогам; имя пункта одно в колонке и в ряду (П168, Б3-93). */
+@media (max-width: 899px) {
+  :where(.hb) .kab--agent .kab__bar > :is(a, button) span:not(.badge) { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; hyphens: auto; text-align: center; font-size: 11px; line-height: 12px; letter-spacing: -.02em; }
+}

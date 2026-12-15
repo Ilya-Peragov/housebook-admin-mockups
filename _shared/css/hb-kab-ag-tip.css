@@ -1,0 +1,59 @@
+/* Главная агента: «Факт дня» (HomeTip). Правила перенесены из прототипа sovet-klik.html (.sd-*, .sdc, .sdstrip, .sd-fact),
+   значения те же, цвета на токенах кита. Факт-плитка варианта A: белая, зелёная полоса слева 4px, цифра 28px зелёная,
+   тонкая линия, справа подпись и источник; на телефоне цифра над подписью, без линии. */
+
+:where(.hb) .kab--agent .sdcard .hcard__h { min-height: 0; padding: 8px 16px; flex-wrap: nowrap; }
+:where(.hb) .kab--agent .sdcard .hcard__b { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 8px 16px 12px; }
+/* Колонка тела карточки не шире карточки, ряд «Скопировать и отправить» с оценками переносится: на 375 дорожка сетки по
+   умолчанию (auto) росла до 355 при ширине 309, и «Факт дня» вылезал за карточку на 29 px (замер на стенде 02.12.2026,
+   запрос М14 п.4; дефект во всех средах). */
+:where(.hb) .kab--agent .sdcard .sd-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+:where(.hb) .kab--agent .sdcard { width: 100%; max-width: none; min-width: 0; container-type: inline-size; }
+:where(.hb) .kab--agent .sdcard .hcard__h > * { min-width: 0; }
+:where(.hb) .kab--agent .sdcard .hcard__h > h2 { flex: none; white-space: nowrap; }
+:where(.hb) .kab--agent .sdcard .sd-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-inline-start: 12px; }
+:where(.hb) .kab--agent .sdcard .sd-meta .note { margin: 0; }
+:where(.hb) .kab--agent .sdcard .sd-nav { display: inline-flex; flex: none; gap: 4px; margin-inline-start: auto; }
+
+:where(.hb) .kab--agent .sd-h { margin: 0; font: 600 16px/22px var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.hb) .kab--agent .sd-p { margin: 0; font-size: 14px; line-height: 20px; color: var(--hb-ink-2); }
+:where(.hb) .kab--agent .sd-p.is-clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+:where(.hb) .kab--agent .sd-more { justify-self: start; margin-top: -8px; min-height: 28px; padding-inline: 0; }
+
+:where(.hb) .kab--agent .sd-fact { display: flex; align-items: center; gap: 16px; padding: 8px 16px 8px 20px; border-radius: var(--hb-r-m); border: 1px solid var(--hb-line); background: var(--hb-paper); box-shadow: inset 4px 0 0 var(--hb-accent); }
+:where(.hb) .kab--agent .sd-fact > b { flex: 0 0 auto; padding-inline-end: 16px; border-inline-end: 1px solid var(--hb-line); font: 600 28px/32px var(--font-display, var(--font-ui)); letter-spacing: -0.02em; color: var(--hb-accent-text); white-space: nowrap; }
+:where(.hb) .kab--agent .sd-fact__t { flex: 1 1 auto; display: grid; gap: 0; min-width: 0; }
+:where(.hb) .kab--agent .sd-fact__t > span { font-size: 13px; line-height: 18px; color: var(--hb-ink); }
+:where(.hb) .kab--agent .sd-fact__t > small { font-size: 13px; line-height: 18px; color: var(--hb-ink-3); }
+
+:where(.hb) .kab--agent .sdstrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+:where(.hb) .kab--agent .sdc { position: relative; border: 1px solid var(--hb-line); border-radius: var(--hb-r-m); background: var(--hb-paper); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 56px auto; }
+@media (hover: hover) { :where(.hb) .kab--agent .sdc:hover { border-color: var(--hb-ink-3); } }
+:where(.hb) .kab--agent .sdc__pic { position: relative; display: block; background: var(--hb-sunken); }
+:where(.hb) .kab--agent .sdc__pic img { display: block; width: 100%; height: 56px; object-fit: cover; }
+:where(.hb) .kab--agent .sdc__b { padding: 8px 8px 8px; min-width: 0; }
+:where(.hb) .kab--agent .sdc__b h4 { margin: 0; font: 600 13px/18px var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.hb) .kab--agent .sdc__b h4 a { color: inherit; text-decoration: none; }
+:where(.hb) .kab--agent .sdc__p { margin: 0; font-size: 13px; line-height: 18px; color: var(--hb-ink-2); overflow-wrap: anywhere; }
+:where(.hb) .kab--agent .sdc__flag { position: absolute; z-index: 2; top: 4px; right: 4px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 1px solid var(--hb-line); border-radius: 6px; background: var(--hb-paper); color: transparent; cursor: pointer; }
+:where(.hb) .kab--agent .sdc__flag .ic { width: 14px; height: 14px; }
+:where(.hb) .kab--agent .sdc__flag[aria-pressed="true"] { background: var(--hb-accent); border-color: var(--hb-accent); color: #fff; }
+:where(.hb) .kab--agent .sdc.is-off .sdc__pic img { opacity: 0.55; }
+
+:where(.hb) .kab--agent .sd-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+:where(.hb) .kab--agent .sd-fb { display: flex; gap: 4px; margin-inline-start: auto; }
+
+/* Узкая карточка (телефон, левая колонка на ширине около 1100): первая строка «Факт дня» и стрелки, вторая - дата, страна, тема. */
+@container (max-width: 520px) {
+  :where(.hb) .kab--agent .sdcard .hcard__h { flex-wrap: wrap; row-gap: 4px; }
+  :where(.hb) .kab--agent .sdcard .sd-meta { order: 3; flex: 1 0 100%; margin-inline-start: 0; }
+}
+
+@media (max-width: 640px) {
+  :where(.hb) .kab--agent .sdstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where(.hb) .kab--agent .sd-fact { flex-direction: column; align-items: flex-start; gap: 4px; padding-inline-end: 56px; } /* П76: справа круг Спутника, текст строки не идёт под него */
+  :where(.hb) .kab--agent .sd-fact > b { font-size: 22px; line-height: 28px; padding-inline-end: 0; border-inline-end: 0; }
+  :where(.hb) .kab--agent .sd-h { white-space: normal; }
+  :where(.hb) .kab--agent .sd-acts .btn--acc { flex: 1 1 auto; min-width: 0; padding-inline: 12px; }
+  :where(.hb) .kab--agent .sd-fb { margin-inline-start: 0; }
+}

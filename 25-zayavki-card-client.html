@@ -1,0 +1,362 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявки · Карточка «Клиент» - макет</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="zayavki" data-tab="card-client" data-page-roles="admin rpo mpo mi">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<div class="row--gap">
+  <button type="button" class="btn" data-roles="admin rpo mpo mi" data-act="toast:Список клиентов обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
+  <a class="btn" href="#card" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>К карточке</a>
+</div>
+
+<!-- ============ Список клиентов (бывшее «Досье клиента») ============ -->
+<hb-sec-head title="Клиенты по телефону"></hb-sec-head>
+<hb-list-screen label="Список клиентов">
+  <hb-stat-filters slot="stats" label="Клиенты">
+    <hb-option value="all" count="5" note="один человек - одна строка, склейка по телефону по всей базе" selected data-l-filter="client-list|" data-cnt="lnk.merge=1 & lnk.linked=0">Клиентов</hb-option>
+    <hb-option value="dup" count="2" note="заявки от двух и более агентов" tone="warn" data-l-filter="client-list|client,lnk.dup=1">Дубли</hb-option>
+    <hb-option value="apps" count="21" note="без Request со странами" tip="Считаются Подбор страны, Project и Request без страны." data-l-filter="client-list|" data-cnt="lnk.linked=1">Заявок</hb-option>
+  </hb-stat-filters>
+
+  <hb-notice slot="notice" tone="warn" icon="info" title="Чего в списке нет">Заявки без разобранного телефона.<hb-info-tip text="Подошло клиентов 5, показано 5. У заявок без разобранного телефона нет ключа склейки."></hb-info-tip></hb-notice>
+
+  <hb-list-filter-bar slot="filters" search="Телефон, имя или номер HB" for="client-list" label="Поиск клиента"></hb-list-filter-bar>
+
+  <hb-col-table id="client-list" label="Клиенты" min-width="980px">
+    <hb-col key="client" label="Клиент" primary width="minmax(200px, 1.3fr)"></hb-col>
+    <hb-col key="phone" label="Телефон" width="150px"></hb-col>
+    <hb-col key="nums" label="Заявки" width="minmax(200px, 1.2fr)"></hb-col>
+    <hb-col key="count" label="Обращений" numeric width="110px"></hb-col>
+    <hb-col key="agents" label="Агентов" numeric width="90px"></hb-col>
+    <hb-col key="last" label="Активность" width="170px"></hb-col>
+    <hb-row key="morozov" data-ent="client:morozov">
+      <hb-cell sort="Клиент А. Морозов"><a class="hbct__l1" href="#card" data-roles="admin rpo mpo mi" data-f="$.name" data-f-as="text">Клиент А. Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi" data-f="$.name" data-f-as="text">Клиент А. Морозов</span><span class="hbct__l2">ОАЭ и ещё 4 страны</span></hb-cell>
+      <hb-cell><span class="hbct__l1">+971 50 *** ** 01</span></hb-cell>
+      <hb-cell><span class="hbct__l1">HB-30141</span><span class="hbct__l2">и ещё 5</span></hb-cell>
+      <hb-cell sort="14"><span class="hbct__l1">14</span></hb-cell>
+      <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
+      <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 16:20</span></hb-cell>
+    </hb-row>
+    <hb-row key="lebedev" data-ent="client:lebedev">
+      <hb-cell sort="Клиент В. Лебедев"><a class="hbct__l1" href="#card" data-roles="admin rpo mpo mi" data-f="$.name" data-f-as="text">Клиент В. Лебедев</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi" data-f="$.name" data-f-as="text">Клиент В. Лебедев</span><span class="hbct__l2">Таиланд</span></hb-cell>
+      <hb-cell><span class="hbct__l1">+7 701 *** ** 03</span></hb-cell>
+      <hb-cell><span class="hbct__l1">HB-30161</span><span class="hbct__l2">rq_k2m91, 58311</span></hb-cell>
+      <hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell>
+      <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
+      <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 11:05</span></hb-cell>
+    </hb-row>
+    <hb-row key="sidorov" data-ent="client:sidorov">
+      <hb-cell sort="Клиент Д. Сидоров"><a class="hbct__l1" href="#card" data-roles="admin rpo mpo mi" data-f="$.name" data-f-as="text">Клиент Д. Сидоров</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi" data-f="$.name" data-f-as="text">Клиент Д. Сидоров</span><span class="hbct__l2">Португалия</span></hb-cell>
+      <hb-cell><span class="hbct__l1">+34 600 *** ***</span></hb-cell>
+      <hb-cell><span class="hbct__l1">HB-30160, HB-30196</span></hb-cell>
+      <hb-cell sort="9"><span class="hbct__l1">9</span></hb-cell>
+      <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
+      <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 09:48</span></hb-cell>
+    </hb-row>
+    <hb-row key="kovaleva" data-ent="client:kovaleva">
+      <hb-cell sort="Клиент Г. Ковалёва"><a class="hbct__l1" href="#card" data-roles="admin rpo mpo mi" data-f="$.name" data-f-as="text">Клиент Г. Ковалёва</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi" data-f="$.name" data-f-as="text">Клиент Г. Ковалёва</span><span class="hbct__l2">Таиланд</span></hb-cell>
+      <hb-cell><span class="hbct__l1">+7 702 *** ** 04</span></hb-cell>
+      <hb-cell><span class="hbct__l1">HB-30152</span><span class="hbct__l2">58260</span></hb-cell>
+      <hb-cell sort="4"><span class="hbct__l1">4</span></hb-cell>
+      <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+      <hb-cell sort="2026-12-05"><span class="hbct__l1">05.12.2026 18:30</span></hb-cell>
+    </hb-row>
+    <hb-row key="noname" data-ent="lnk:rq_p4t77" data-hide-if="$.linked=1">
+      <hb-cell sort="имя не записано"><a class="hbct__l1" href="#card" data-roles="admin rpo mpo mi">имя не записано</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">имя не записано</span><span class="hbct__l2">страна интереса не названа</span></hb-cell>
+      <hb-cell><span class="hbct__l1">+66 80 *** ** 11</span></hb-cell>
+      <hb-cell><span class="hbct__l1">rq_p4t77</span></hb-cell>
+      <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+      <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+      <hb-cell sort="2026-09-14"><span class="hbct__l1">14.09.2026 12:02</span></hb-cell>
+    </hb-row>
+  </hb-col-table>
+  <hb-list-foot slot="foot" cursor text="Показано 5 из 5" page="1" page-size="50"></hb-list-foot>
+</hb-list-screen>
+
+<!-- ============ Откуда открывается карточка: имя клиента - ссылка (BIT-145 V2 п.17) ============ -->
+<hb-panel title="Откуда открывается" id="entries">
+  <div class="stack">
+    <p class="note">Имя клиента везде ведёт сюда.<hb-info-tip text="Ссылка в иерархии «B2B агентов», в списке, в карточке заявки, в «Клиентах B2B агентов». Дополнительно: «досье клиента» в «Переписках без хозяина» и «Открыть клиента» в конфликтах распределения."></hb-info-tip></p>
+    <hb-app-tree>
+      <hb-node title="Запрос" kind="request" number="58210" po="PO-10482" status="in-work" name="Клиент А. Морозов" client-href="#card" client-roles="admin rpo mpo mi" phone="+971 50 *** ** 01" date="9 декабря" sourcer="Ирина Соколова" sourcer-href="37-agenty-list.html" sourcer-company="Prime Realty" sourcer-roles="admin rpo mpo mi" meta="Источник: кабинет агента" data-card="req:58210"></hb-node>
+    </hb-app-tree>
+    <div class="row--gap">
+      <a class="btn btn--s" href="12-zayavki-b2b.html" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-network"/></svg>Иерархия B2B</a>
+      <a class="btn btn--s" href="14-zayavki-b2b-clients.html" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Клиенты B2B</a>
+      <a class="btn btn--s" href="29-perepiski-orphan.html" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Без хозяина</a>
+      <a class="btn btn--s" href="17-zayavki-routing.html" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-git-compare-arrows"/></svg>Конфликты распределения</a>
+    </div>
+  </div>
+</hb-panel>
+
+<!-- ============ Карточка клиента ============ -->
+<hb-sec-head title="Карточка клиента" id="card"></hb-sec-head>
+<div class="stack" data-ent="client:morozov" data-card-tpl="client">
+
+  <hb-card-head data-card-head eyebrow="Клиент" title="Клиент А. Морозов" data-f-title="$.name">
+    <hb-badge slot="badges" tone="warn" icon="users" data-show-if="$.dup=1">Дубль от разных агентов</hb-badge>
+    <hb-menu slot="actions" icon-only label="Ещё" aria-label="Действия карточки клиента" data-roles="admin rpo mpo mi">
+      <hb-item icon="refresh" data-act="toast:Карточка клиента обновлена">Обновить карточку</hb-item>
+      <hb-item icon="network" href="12-zayavki-b2b.html">Панель агентской заявки</hb-item>
+      <hb-item icon="message-circle" href="26-perepiski-all.html">Переписка с агентом</hb-item>
+      <hb-item icon="user" href="37-agenty-list.html">Участник (агент)</hb-item>
+    </hb-menu>
+    <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">+971 50 *** ** 01</span></hb-fact>
+    <hb-fact label="Страна номера" data-show-if="$.dossier=full">ОАЭ</hb-fact>
+    <hb-fact label="Страны интереса" data-show-if="$.interests; $.interests!=-"><span data-f="$.interests" data-f-as="text">ОАЭ, Таиланд, Испания, Португалия, Турция</span></hb-fact>
+    <hb-fact label="Чаты WhatsApp" data-show-if="$.dossier=full">wa_971500000001 (основной), wa_971500000001-add (линия 28)</hb-fact>
+    <hb-fact label="Telegram" data-show-if="$.tg; $.tg!=-"><span data-f="$.tg" data-f-as="text">@a_morozov</span></hb-fact>
+    <hb-fact label="Ключ клиента" data-show-if="$.keyNote; $.keyNote!=-"><span data-f="$.keyNote" data-f-as="text">971500000001</span></hb-fact>
+    <hb-fact label="Активность" data-show-if="$.dossier=full">12.12.2026 16:20</hb-fact>
+  </hb-card-head>
+
+  <div class="row--gap" data-live-only data-roles="admin rpo mpo mi">
+    <button type="button" class="btn" data-open="cl-edit-live"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить данные</button>
+    <hb-menu label="Связать заявку" icon="link" aria-label="Связать заявку с клиентом">
+      <hb-item icon="link" data-show-if="lnk:rq_p4t77.linked=0" data-act="lnk:rq_p4t77.linked=1; log:$|link|link|in|Заявка связана по телефону|rq_p4t77 (имя не записано) присоединена к клиенту; toast:Заявка rq_p4t77 связана с клиентом">rq_p4t77, имя не записано</hb-item>
+      <hb-item icon="link" data-show-if="lnk:rq_m4c18.linked=0" data-act="lnk:rq_m4c18.linked=1; log:$|link|link|in|Заявка связана|rq_m4c18 (медиапартнёр) присоединена к клиенту; toast:Заявка rq_m4c18 связана с клиентом">rq_m4c18, медиапартнёр</hb-item>
+      <hb-item icon="x" data-show-if="lnk:rq_p4t77.linked=1" data-act="lnk:rq_p4t77.linked=0; log:$|link|x|in|Заявка отвязана|rq_p4t77 больше не связана с клиентом; toast:Заявка rq_p4t77 отвязана">Отвязать rq_p4t77</hb-item>
+      <hb-item icon="x" data-show-if="lnk:rq_m4c18.linked=1" data-act="lnk:rq_m4c18.linked=0; log:$|link|x|in|Заявка отвязана|rq_m4c18 больше не связана с клиентом; toast:Заявка rq_m4c18 отвязана">Отвязать rq_m4c18</hb-item>
+    </hb-menu>
+  </div>
+
+  <hb-notice data-show-if="$.dossier=full" tone="warn" icon="triangle-alert" title="Чего в досье нет">Реплик Открытой линии до 01.10.2026.<hb-info-tip text="Реплики до этой даты не загружены. Время двух событий в ленте неизвестно."></hb-info-tip></hb-notice>
+
+  <hb-kpi-grid data-show-if="$.dossier=full" cols="4">
+    <hb-kpi label="Заявок" value="6" data-cnt="lnk.linked=1" note="без Request со странами" tip="Считаются Подбор страны, Project и Request без страны."></hb-kpi>
+    <hb-kpi label="Request" value="3" data-cnt="lnk.linked=1" note="заявки Request в Bitrix"></hb-kpi>
+    <hb-kpi label="Агентов" value="2" tone="warn" note="Ирина Соколова, Марат Алиев"></hb-kpi>
+    <hb-kpi label="Обращений" value="14" note="за всё время"></hb-kpi>
+  </hb-kpi-grid>
+
+  <hb-panel data-show-if="$.dossier=full" title="Заявки" id="sec-apps" tip="Склейка по телефону: собраны все заявки этого номера по всей базе. Заявки сайта, карточки Открытой линии и передачи всех агентов, а не только заявки текущей страницы списка. Метки «на странице» нет: число заявок и агентов - итог по клиенту. Старые заявки дописаны ключом телефона.">
+    <hb-app-tree>
+      <hb-node title="Запрос" kind="request" number="58210" po="PO-10482" status="in-work" name="Клиент А. Морозов" date="9 декабря" sourcer="Ирина Соколова" sourcer-href="37-agenty-list.html" sourcer-company="Prime Realty" sourcer-roles="admin rpo mpo mi" meta="Источник: кабинет агента" data-card="req:58210">
+        <a slot="actions" class="btn btn--s" href="22-zayavki-card-request.html" data-card="req:58210" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть Request</span></a>
+        <hb-node title="Подбор страны" kind="country" number="HB-30141" po="PO-10483" status="selection" subtitle="ОАЭ · Дубай" partner="Ахмед Рашид (Emirates Homes LLC)" date="9 декабря" partner-roles="admin rpo mpo mi" data-card="app:HB-30141">
+          <a slot="actions" class="btn btn--s" href="23-zayavki-card-cs.html" data-card="app:HB-30141" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть</span></a>
+          <hb-node title="Проект" kind="project" number="58301" po="PO-10486" status="showing" subtitle="Dubai Hills Estate · Park Ridge" partner="Ахмед Рашид (Emirates Homes LLC)" date="11 декабря" partner-roles="admin rpo mpo mi" data-card="prj:58301">
+            <a slot="actions" class="btn btn--s" href="23-zayavki-card-cs.html" data-card="prj:58301" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть</span></a>
+          </hb-node>
+        </hb-node>
+        <hb-node title="Подбор страны" kind="country" number="HB-30142" po="PO-10484" status="qualification" subtitle="Таиланд · Пхукет" partner="Сомчай Вонг (Siam Estate Co.)" date="9 декабря" partner-roles="admin rpo mpo mi" data-card="app:HB-30142">
+          <a slot="actions" class="btn btn--s" href="23-zayavki-card-cs.html" data-card="app:HB-30142" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть</span></a>
+        </hb-node>
+        <hb-node title="Подбор страны" kind="country" number="HB-30143" po="PO-10485" status="new" subtitle="Испания · Марбелья" date="10 декабря" data-card="app:HB-30143">
+          <a slot="actions" class="btn btn--s" href="23-zayavki-card-cs.html" data-card="app:HB-30143" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть</span></a>
+        </hb-node>
+      </hb-node>
+      <hb-node title="Запрос" kind="request" number="58277" po="PO-10495" status="qualification" name="Клиент А. Морозов" date="12 декабря" sourcer="Ирина Соколова" sourcer-href="37-agenty-list.html" sourcer-company="Prime Realty" sourcer-roles="admin rpo mpo mi" meta="Источник: кабинет агента" data-card="req:58277">
+        <a slot="actions" class="btn btn--s" href="22-zayavki-card-request.html" data-card="req:58277" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть Request</span></a>
+        <hb-node title="Подбор страны" kind="country" number="HB-30150" po="PO-10496" status="qualification" subtitle="Португалия · Лиссабон" partner="Жуан Силва (Lisboa Homes)" date="12 декабря" partner-roles="admin rpo mpo mi" data-card="app:HB-30150">
+          <a slot="actions" class="btn btn--s" href="23-zayavki-card-cs.html" data-card="app:HB-30150" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть</span></a>
+        </hb-node>
+        <hb-node title="Подбор страны" kind="country" foreign="58210" foreign-card="req:58210" subtitle="ОАЭ · Дубай" date="12 декабря"></hb-node>
+      </hb-node>
+      <hb-node title="Запрос" kind="request" number="58481" po="PO-10497" status="new" name="Клиент А. Морозов" date="12 декабря" sourcer="Марат Алиев" sourcer-href="37-agenty-list.html" sourcer-company="Alma Invest" sourcer-roles="admin rpo mpo mi" meta="Источник: Telegram-бот" data-card="req:58481">
+        <a slot="actions" class="btn btn--s" href="22-zayavki-card-request.html" data-card="req:58481" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть Request</span></a>
+        <hb-node title="Подбор страны" kind="country" number="HB-30195" po="PO-10617" status="new" subtitle="Турция · Анталья" date="12 декабря" data-card="app:HB-30195">
+          <a slot="actions" class="btn btn--s" href="23-zayavki-card-cs.html" data-card="app:HB-30195" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть</span></a>
+        </hb-node>
+        <hb-node title="Подбор страны" kind="country" foreign="58210" foreign-card="req:58210" subtitle="ОАЭ · Дубай" date="12 декабря"></hb-node>
+      </hb-node>
+          <hb-node title="Запрос" data-live-only data-show-if="lnk:rq_p4t77.linked=1" kind="request" number="rq_p4t77" po="-" status="new" name="имя не записано" date="14 сентября" meta="Связана по телефону, +66 80 *** ** 11" data-card="req:rq_p4t77">
+        <a slot="actions" class="btn btn--s" href="22-zayavki-card-request.html" data-card="req:rq_p4t77" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть Request</span></a>
+      </hb-node>
+      <hb-node title="Запрос" data-live-only data-show-if="lnk:rq_m4c18.linked=1" kind="request" number="rq_m4c18" po="PO-10608" status="new" name="Клиент А. Морозов" date="12 декабря" meta="Связана вручную, Медиапартнёр" data-card="req:rq_m4c18">
+        <a slot="actions" class="btn btn--s" href="22-zayavki-card-request.html" data-card="req:rq_m4c18" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть Request</span></a>
+      </hb-node>
+    </hb-app-tree>
+  </hb-panel>
+
+  <hb-panel title="Заявки" data-show-if="$.dossier!=full" tip="Склейка по телефону: собраны все заявки этого номера по всей базе.">
+    <hb-app-tree>
+      <template data-repeat="req|client={$}">
+        <hb-node title="Запрос" kind="request" data-ent="$" data-f="$.status" number="{$.number}" po="{$.po}" status="{$.status}" name="{$.client.name}" date="{$.dateText}" sourcer="{$.sourcer.name}" sourcer-href="37-agenty-list.html" sourcer-company="{$.sourcer.company}" sourcer-roles="admin rpo mpo mi" data-card="$">
+          <template data-repeat="app|parent={$}">
+            <hb-node title="Подбор страны" kind="country" data-ent="$" data-f="$.status" number="{$.number}" po="{$.po}" status="{$.status}" subtitle="{$.head}" partner="{$.partnerFull}" date="{$.dateText}" partner-roles="admin rpo mpo mi" data-card="$">
+              <template data-repeat="prj|parent={$}">
+                <hb-node title="Проект" kind="project" data-ent="$" data-f="$.status" number="{$.number}" po="{$.po}" status="{$.status}" subtitle="{$.head}" partner="{$.partnerFull}" date="{$.dateText}" partner-roles="admin rpo mpo mi" data-card="$"></hb-node>
+              </template>
+            </hb-node>
+          </template>
+        </hb-node>
+      </template>
+    </hb-app-tree>
+  </hb-panel>
+
+
+  <hb-panel data-show-if="$.dossier=full" title="Холодные контакты агентов" id="sec-cold">
+    <a slot="actions" class="btn btn--s" href="13-zayavki-b2b-cold.html" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Холодная база</a>
+    <hb-col-table id="cold-list" label="Холодные контакты" min-width="720px">
+      <hb-col key="who" label="Кто передал" primary width="minmax(160px, 1fr)"></hb-col>
+      <hb-col key="st" label="Статус" width="150px"></hb-col>
+      <hb-col key="cm" label="Комментарий" width="minmax(200px, 1.4fr)"></hb-col>
+      <hb-col key="dt" label="Дата" width="110px"></hb-col>
+      <hb-row key="c1">
+        <hb-cell><span class="hbct__l1">Ольга Ким</span><span class="hbct__l2">Kim Estate</span></hb-cell>
+        <hb-cell><hb-badge status="in-work">В работе</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">Клиент ответил на второе касание</span></hb-cell>
+        <hb-cell sort="2026-11-20"><span class="hbct__l1">20.11.2026</span></hb-cell>
+      </hb-row>
+      <hb-row key="c2">
+        <hb-cell><span class="hbct__l1">Денис Орлов</span><span class="hbct__l2">Orlov Estate</span></hb-cell>
+        <hb-cell><hb-badge status="paused">Пауза</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">Просил вернуться в январе</span></hb-cell>
+        <hb-cell sort="2026-10-03"><span class="hbct__l1">03.10.2026</span></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-panel>
+
+  <hb-panel data-show-if="$.dossier=full" title="Подборки и реакции" id="sec-collections">
+    <hb-col-table id="coll-list" label="Подборки клиента" min-width="760px">
+      <hb-col key="n" label="Подборка" primary width="minmax(200px, 1.4fr)"></hb-col>
+      <hb-col key="s" label="Статус" width="130px"></hb-col>
+      <hb-col key="o" label="Открытия" numeric width="100px"></hb-col>
+      <hb-col key="l" label="Реакции" width="170px"></hb-col>
+      <hb-col key="u" label="Ссылка" width="160px"></hb-col>
+      <hb-row key="k1">
+        <hb-cell><a class="hbct__l1" href="43-agenty-collections.html" data-roles="admin rpo mpo mi">Виллы Дубай, до 1,2 млн (+971 50 *** ** 01)</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi">Виллы Дубай, до 1,2 млн</span></hb-cell>
+        <hb-cell><hb-badge status="in-work">Отправлена</hb-badge></hb-cell>
+        <hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell>
+        <hb-cell><span class="hbct__l1">3 / 1</span></hb-cell>
+        <hb-cell><a class="hbct__l1" href="43-agenty-collections.html" data-roles="admin rpo mpo mi">Открыть ссылку</a></hb-cell>
+      </hb-row>
+      <hb-row key="k2">
+        <hb-cell><span class="hbct__l1">Пхукет, апартаменты</span></hb-cell>
+        <hb-cell><hb-badge status="new">Не открыта</hb-badge></hb-cell>
+        <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
+        <hb-cell><span class="hbct__l1">0 / 0</span></hb-cell>
+        <hb-cell><a class="hbct__l1" href="43-agenty-collections.html" data-roles="admin rpo mpo mi">Открыть ссылку</a></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-panel>
+
+  <hb-panel data-show-if="$.dossier=full" title="Кто вёл чат" id="sec-owners">
+    <hb-col-table id="owners-list" label="Промежутки владения чатом" min-width="760px">
+      <hb-col key="w" label="Кто вёл" primary width="minmax(180px, 1.2fr)"></hb-col>
+      <hb-col key="r" label="Роль" width="140px"></hb-col>
+      <hb-col key="f" label="С" width="130px"></hb-col>
+      <hb-col key="t" label="По" width="130px"></hb-col>
+      <hb-col key="m" label="Заявка" width="140px"></hb-col>
+      <hb-row key="o1">
+        <hb-cell><a class="hbct__l1" href="30-partnery-list.html" data-roles="admin rpo mpo mi">Ахмед Рашид</a><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Closer, ОАЭ</span></hb-cell>
+        <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12.2026 18:40</span></hb-cell>
+        <hb-cell><span class="hbct__l1">идёт сейчас</span></hb-cell>
+        <hb-cell><span class="hbct__l1">HB-30141</span></hb-cell>
+      </hb-row>
+      <hb-row key="o2">
+        <hb-cell><a class="hbct__l1" href="30-partnery-list.html" data-roles="admin rpo mpo mi">Сомчай Вонг</a><span class="hbct__l2">Siam Estate Co.</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Closer, Таиланд</span></hb-cell>
+        <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12.2026 19:10</span></hb-cell>
+        <hb-cell><span class="hbct__l1">идёт сейчас</span></hb-cell>
+        <hb-cell><span class="hbct__l1">HB-30142</span></hb-cell>
+      </hb-row>
+      <hb-row key="o3" tone="warn">
+        <hb-cell><a class="hbct__l1" href="30-partnery-list.html" data-roles="admin rpo mpo mi">Жуан Силва</a><span class="hbct__l2">Lisboa Homes (чужой промежуток)</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Closer, Португалия</span></hb-cell>
+        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 10:15</span></hb-cell>
+        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 14:00</span></hb-cell>
+        <hb-cell><span class="hbct__l1">HB-30150</span></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-panel>
+
+  <hb-panel data-show-if="$.dossier=full" title="Уведомления" id="sec-notices">
+    <hb-col-table id="notices-list" label="Уведомления клиенту и о клиенте" min-width="860px">
+      <hb-col key="t" label="Когда" width="140px"></hb-col>
+      <hb-col key="k" label="Тип" primary width="minmax(180px, 1.2fr)"></hb-col>
+      <hb-col key="r" label="Получатель" width="minmax(160px, 1fr)"></hb-col>
+      <hb-col key="d" label="Доставка" width="140px"></hb-col>
+      <hb-col key="c" label="Причина" width="minmax(180px, 1fr)"></hb-col>
+      <hb-row key="n1">
+        <hb-cell sort="2026-12-12T16:21"><span class="hbct__l1">12.12 16:21</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Новая заявка партнёру</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Ахмед Рашид</span></hb-cell>
+        <hb-cell><hb-badge status="in-work">Доставлено</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      </hb-row>
+      <hb-row key="n2" tone="err">
+        <hb-cell sort="2026-12-10T10:02"><span class="hbct__l1">10.12 10:02</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Просьба обновить статус</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Сомчай Вонг</span></hb-cell>
+        <hb-cell><hb-badge status="lost">НЕ доставлено</hb-badge></hb-cell>
+        <hb-cell><span class="hbct__l1">Нет Telegram</span></hb-cell>
+      </hb-row>
+    </hb-col-table>
+  </hb-panel>
+
+  <hb-panel title="Подборки и реакции" data-show-if="$.dossier!=full"><p class="note">Подборок этому клиенту не отправляли.</p></hb-panel>
+  <hb-panel title="Кто вёл чат" data-show-if="$.dossier!=full"><p class="note">Промежутков владения по этому клиенту нет.</p></hb-panel>
+  <hb-panel title="Уведомления" data-show-if="$.dossier!=full"><p class="note">Уведомлений о клиенте не отправлялось.</p></hb-panel>
+  <hb-panel title="Лента событий" data-show-if="$.dossier!=full">
+    <hb-day-timeline label="Лента событий клиента" lg data-events="$"></hb-day-timeline>
+    <p class="note">Событий по этому клиенту не нашлось ни в одном источнике.</p>
+  </hb-panel>
+
+
+  <hb-panel data-show-if="$.dossier=full" title="Лента событий" id="sec-events">
+    <hb-day-timeline label="Лента событий клиента" lg data-events="$">
+      <hb-option value="all" selected>Все каналы</hb-option><hb-option value="wa">WhatsApp</hb-option><hb-option value="tg">Telegram</hb-option><hb-option value="sys">Платформа</hb-option>
+      <hb-day label="12 декабря">
+        <hb-event type="wa" tone="wa" icon="message-circle" title="Клиент написал" meta="WhatsApp · клиент" time="16:20">Добрый день, можно показ в январе? Мой второй номер +971 50 000 00 02.</hb-event>
+        <hb-event type="wa" tone="ai" icon="sparkles" title="Ответил помощник" meta="WhatsApp · помощник" time="16:20">Уточнил даты поездки и бюджет, передал Ахмеду Рашиду.</hb-event>
+        <hb-event type="sys" tone="sys" icon="file-text" title="Создана заявка Подбор страны HB-30150" meta="Платформа · платформа" time="12:03" href="23-zayavki-card-cs.html" data-card="app:HB-30150"></hb-event>
+      </hb-day>
+      <hb-day label="10 декабря">
+        <hb-event type="tg" tone="in" icon="send" title="Сообщение клиенту" meta="Telegram · сотрудник" time="неизвестно">Отправили подборку по Дубаю.</hb-event>
+        <hb-event type="sys" tone="bad" icon="triangle-alert" title="Уведомление не доставлено" meta="Платформа · платформа" time="10:02">Сомчай Вонг: Telegram партнёра не подключён.</hb-event>
+      </hb-day>
+      <hb-day label="9 декабря">
+        <hb-event type="sys" tone="sys" icon="users" title="Передача клиента агентом" meta="Платформа · Ирина Соколова" time="18:05" href="22-zayavki-card-request.html" data-card="req:58210">Запрос 58210, три страны.</hb-event>
+      </hb-day>
+    </hb-day-timeline>
+  </hb-panel>
+</div>
+
+<!-- ============ Состояния макета ============ -->
+<div data-mock-only>
+<hb-sec-head title="Состояния макета"></hb-sec-head>
+<div class="stack">
+  <hb-loading shape="detail"></hb-loading>
+  <hb-empty kind="genuine" icon="users" title="Клиентов пока нет">Клиенты появятся, когда придут заявки с телефоном.</hb-empty>
+  <hb-empty kind="filtered" icon="search" title="По запросу не нашлось">Проверьте телефон, имя или номер HB.</hb-empty>
+  <hb-notice tone="err" icon="triangle-alert" title="Источники не читаются (503)">Список не загружен, это не пустота: повторите через минуту.</hb-notice>
+  <hb-empty kind="error" icon="triangle-alert" title="Ключ клиента не разобран (400)">Откройте клиента из списка или из заявки.</hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Нет доступа">Карточка доступна партнёрскому отделу и интеграциям.</hb-empty>
+</div>
+</div>
+<hb-modal id="cl-edit-live" title="Данные клиента" size="m" stack data-live-only data-act="need:#cle-name; $.name=#cle-name; $.phone=#cle-phone; $.tg=#cle-tg; $.interests=#cle-int; $.email=#cle-email; log:$|client|pencil|in|Данные клиента изменены|Имя: {#cle-name}. Телефон: {#cle-phone}. Страны интереса: {#cle-int}; toast:Данные клиента сохранены">
+  <hb-text-field id="cle-name" label="Имя" required value="Клиент А. Морозов" data-f="$.name"></hb-text-field>
+  <hb-phone-field id="cle-phone" label="Телефон" country="AE" value="50 000 00 01" data-f="$.phone"></hb-phone-field>
+  <hb-text-field id="cle-email" label="Email" value="a.morozov@example.com" data-f="$.email"></hb-text-field>
+  <hb-text-field id="cle-tg" label="Telegram" value="@a_morozov" data-f="$.tg"></hb-text-field>
+  <hb-text-field id="cle-int" label="Страны интереса" value="ОАЭ, Таиланд, Испания, Португалия, Турция" data-f="$.interests"></hb-text-field>
+  <p class="note">Телефон ключ склейки: другие заявки этого номера привяжутся к новому. <hb-info-tip text="Меняет только администратор; здесь это демо, правка сохраняется только в этом браузере."></hb-info-tip></p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
+
+<section class="mock-notes">
+<h2>Что на макете</h2>
+<ul>
+<li>Строка «Смотреть список, искать (телефон, имя, HB-номер), «Обновить»»: блок «Клиенты по телефону» (плитки, поиск «Телефон, имя или номер HB», таблица, подвал), кнопка «Обновить» вверху; роли admin rpo mpo mi, остальным страница закрыта (состояние «Нет доступа»).</li>
+<li>Строка «Открыть карточку клиента, смотреть секции и ленту событий (только чтение)»: блок «Карточка клиента»: шапка (телефон маской, страна номера, страны интереса, чаты WhatsApp, Telegram), секции «Заявки», «Холодные контакты агентов», «Подборки и реакции», «Кто вёл чат», «Уведомления», «Лента событий» с фильтром по каналу; ни одной кнопки записи.</li>
+<li>Строка «Перейти по ссылкам из карточки (панель агентской заявки, переписка, участник)»: меню «Перейти» в шапке карточки, кнопки «Открыть Request» и «Открыть» в дереве, ссылки на агента, партнёра, подборку и заявку в ленте.</li>
+<li>Из текущей страницы сохранено: блок «Чего в списке нет» и «Чего в досье нет», пустое состояние двух видов, красная плашка отказа чтения (503), ответ 400 при неразобранном ключе, «имя не записано» в строке, пометка «НЕ доставлено» у уведомлений, время события «неизвестно», «К списку».</li>
+<li>BIT-145 V2 п.17 (имя клиента ведёт сюда, нужно «нет», нарисовано сделанным): панель «Откуда открывается» с образцом узла Request, где имя клиента ссылка; в списке имя клиента тоже ссылка; на страницах 12, 14 и 22 имя ведёт сюда.</li>
+<li>Решение 7 (склейка по телефону по всей базе): плашка «Склейка по телефону», плитки «Клиентов» и «Дубли» без пометки «на странице», число заявок и агентов в карточке считается по всей базе; дозапись старых заявок на проде - по «да» владельца.</li>
+<li>Счёт заявок: плитка «Заявок» в списке и в карточке клиента считает Country Selection, Project и Request без страны (6 заявок у Клиента А. Морозова); серые строки «Уже в работе по Request 58210» в счёт не входят; номер Request - номер сделки Bitrix, у rq_... без сделки виден ID.</li>
+<li>Права и контакты: телефон только маской; в тексте реплики номер показан как есть (так сейчас). Маркетингу страница закрыта (data-page-roles без rm, mar, smm).</li>
+<li>Состояния макета: загрузка, нет заявок, нет совпадений, отказ чтения 503, ключ не разобран 400, нет доступа.</li>
+<li>Вид (проход 13.12.2026): сводка карточки клиента стала плитками; плашка «Склейка по телефону» уехала в «i» панели «Заявки». Список клиентов (плитки-фильтры) не менялся.</li>
+<li>Данные приведены к канону 14.12.2026: номера и партнёры как на странице 14: HB-30141 в статусе «Подбор», HB-30158 в HB-30195 (PO-10498 в PO-10617), Сделка 58281 в 58481, HB-30171 в HB-30196, Orlov Group заменено на Orlov Estate. Счётчики карточки не менялись: набор заявок клиентов тот же.</li>
+</ul>
+</section>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<!-- CHECK: строк прав 3/3, пунктов BIT-145 2/2 (п.17 и решение 7), самописного: 0, исправлено: ничего не потребовалось; нужны компоненты: нет; не исправить: нет -->
+</body></html>
