@@ -673,14 +673,14 @@
     "agent:usr_e55b19": {"tg": "@n_ershova"},
     "agent:usr_w4b2n9": {"tg": "@artem_belov"},
     "req:58210": {"lastNote": "ОАЭ: клиент подтвердил показ в субботу, после показа обсудить бронь.", "lastNoteMeta": "Анна Петрова, 12.12.2026 16:45", "cn": "1", "calls": "1"},
-    "app:HB-30141": {"lastNote": "Клиент подтвердил показ в субботу, после показа обсудить бронь.", "lastNoteMeta": "Анна Петрова, 12.12.2026 16:45", "cn": "1", "cnStep": "Показ", "cnContact": "10.12.2026 09:25, дозвонился с первого раза", "calls": "1"},
-    "prj:58301": {"lastNote": "Договор на проверке у клиента, ответ ждём к понедельнику.", "lastNoteMeta": "Анна Петрова, 12.12.2026 17:10", "cn": "1", "cnStep": "Показ", "cnContact": "10.12.2026 09:25, дозвонился с первого раза", "calls": "1"},
-    "app:HB-30142": {"lastNote": "Партнёр не дозвонился клиенту, проверить до конца дня.", "lastNoteMeta": "Илья Волков, 12.12.2026 10:05", "cn": "1", "cnStep": "Установление контакта", "cnContact": "дозвона ещё нет, первая попытка 11.12.2026 17:00", "calls": "1"},
+    "app:HB-30141": {"lastNote": "Клиент подтвердил показ в субботу, после показа обсудить бронь.", "lastNoteMeta": "Анна Петрова, 12.12.2026 16:45", "cn": "1", "cnContact": "10.12.2026 09:25, дозвонился с первого раза", "calls": "1"},
+    "prj:58301": {"lastNote": "Договор на проверке у клиента, ответ ждём к понедельнику.", "lastNoteMeta": "Анна Петрова, 12.12.2026 17:10", "cn": "1", "cnContact": "10.12.2026 09:25, дозвонился с первого раза", "calls": "1"},
+    "app:HB-30142": {"lastNote": "Партнёр не дозвонился клиенту, проверить до конца дня.", "lastNoteMeta": "Илья Волков, 12.12.2026 10:05", "cn": "1", "cnContact": "дозвона ещё нет, первая попытка 11.12.2026 17:00", "calls": "1"},
     "req:58277": {"lastNote": "Клиент просит рассрочку, ждём ответ партнёра по Португалии.", "lastNoteMeta": "Анна Петрова, 12.12.2026 12:30", "calls": "1"},
     "app:HB-30150": {"lastNote": "Партнёр ещё не принял заявку, напомнить утром.", "lastNoteMeta": "Анна Петрова, 12.12.2026 18:00"},
     "cnote:1": {"app": "app:HB-30141", "req": "req:58210", "country": "ОАЭ · Дубай", "head": "Заметка о клиенте (партнёр)", "who": "Ахмед Рашид, Emirates Homes LLC", "at": "10.12.2026 09:40", "text": "Семья с двумя детьми, смотрят виллы. Удобнее звонить после 18:00 по времени клиента."},
     "cnote:2": {"app": "app:HB-30141", "req": "req:58210", "country": "ОАЭ · Дубай", "head": "Заметка партнёра, этап «Подбор»", "who": "Ахмед Рашид, Emirates Homes LLC", "at": "10.12.2026 15:10", "text": "Отправил три виллы в Dubai Hills. Клиенту важна рассрочка до сдачи."},
-    "cnote:3": {"app": "app:HB-30141", "req": "req:58210", "country": "ОАЭ · Дубай", "head": "Заметка партнёра, этап «Показ»", "who": "Ахмед Рашид, Emirates Homes LLC", "at": "12.12.2026 12:05", "text": "Показ подтверждён на 19.12.2026, 12:00, Park Ridge. Встречаю у офиса продаж."},
+    "cnote:3": {"app": "app:HB-30141", "req": "req:58210", "country": "ОАЭ · Дубай", "head": "Заметка партнёра по проекту, показ", "who": "Ахмед Рашид, Emirates Homes LLC", "at": "12.12.2026 12:05", "text": "Показ подтверждён на 19.12.2026, 12:00, Park Ridge. Встречаю у офиса продаж."},
     "cnote:4": {"app": "app:HB-30142", "req": "req:58210", "country": "Таиланд · Пхукет", "head": "Заметка партнёра, этап «Установление контакта»", "who": "Сомчай Вонг, Siam Estate Co.", "at": "11.12.2026 17:20", "text": "Два звонка без ответа, написал в WhatsApp."}
   } });
   var all = window.HBLIVE_DATA.seed;
@@ -689,6 +689,16 @@
     if (/^client:/.test(k) && !e.wa && e.phone && e.phone !== "-") e.wa = e.phone;
     /* поля окна «Стадия и заметка страны»: пустые, чтобы окно каждый раз открывалось чистым */
     if (/^app:/.test(k)) { e.cnPick = ""; e.cnDraft = ""; }
+  });
+  /* первый контакт партнёра: есть у каждой заявки, где партнёр уже отметил шаг; у проекта он тот же, что у страны.
+     Сам этап отдельно не хранится: карточка показывает $.stage, поэтому со стадией он не расходится */
+  Object.keys(all).forEach(function (k) {
+    var e = all[k], a = /^prj:/.test(k) && all[e.parent] || e;
+    if (!/^(app|prj):/.test(k) || e.cnContact || !e.stage || e.stage === "-") return;
+    var m = /^(\d\d\.\d\d\.\d{4})(?: (\d\d):(\d\d))?/.exec(a.acceptedAt || a.created || "");
+    if (a.cnContact) e.cnContact = a.cnContact;
+    else if (e.stage === "trying") e.cnContact = "дозвона ещё нет";
+    else if (m) { var min = (m[2] || 12) * 60 + +(m[3] || 0) + 20; e.cnContact = m[1] + " " + ("0" + Math.floor(min / 60) % 24).slice(-2) + ":" + ("0" + min % 60).slice(-2) + ", дозвонился"; }
   });
 })();
 
@@ -748,11 +758,22 @@
   var STEP_OF = { unclassified: 0, "new": 0, qualification: 1, contact: 1, "in-work": 2, selection: 2, showing: 3, booking: 4, deal: 5, spa: 5, won: 6 };
   var NEED = [[], ["phone"], ["budget", "criteria", "rooms"], ["partner", "budget"], ["partner", "goal"], ["partner", "email"], ["email"]];
   var NEED_RU = { phone: "телефон клиента", budget: "бюджет", criteria: "критерии", rooms: "комнаты", partner: "партнёр", goal: "цель покупки", email: "email клиента" };
-  var EDIT = { budget: 1, rooms: 1, goal: 1, criteria: 1, email: 1, wa: 1, tg: 1, utm: 1, platform: 1, campaign: 1 };
+  var CAT = { Platform: "Платформа", "Landing Pages": "Лендинги", Messengers: "Мессенджеры", "Social Media": "Соцсети" };
+  var EDIT = { budget: 1, rooms: 1, goal: 1, criteria: 1, email: 1, wa: 1, tg: 1, utm: 1, platform: 1, campaign: 1, provider: 1, mpId: 1, source: 1, form: 1, closerNote: 1,
+    typeSource: ["B2C", "B2B"], cat: ["Platform", "Landing Pages", "Messengers", "Social Media"], owner: ["Анна Петрова", "Илья Волков", "Сергей Ким"] };
+  /* чего рукой не заполнить: вместо плюсика говорим, откуда возьмётся значение */
+  var AUTO = { po: "присвоит система", leadNo: "присвоит система", bitrix: "придёт из Bitrix24", created: "присвоит система", closer: "появится с партнёром",
+    phone: "меняет администратор", company: "из профиля агента" };
   var filter = "all", full = false;
 
   function role() { try { return localStorage.getItem("hbmock-role") || "admin"; } catch (e) { return "admin"; } }
   function sees() { var r = role(); return r === "okk" || /^(admin|fin|rpo|mpo|mi)$/.test(r); }
+  /* имя клиента правится на месте, телефон - ключ защиты: только админ и через окно с предупреждением */
+  function pencil(path, key) {
+    if (!acts() || path.indexOf("$.") !== 0) return "";
+    if (path === "$.client.phone") return role() === "admin" ? 'data-open="m-phone"' : "";
+    return EDIT[key] || path === "$.client.name" ? 'data-hb-card-edit="' + esc(path) + '"' : "";
+  }
   function acts() { return /^(admin|rpo|mpo|mi)$/.test(role()); }
   function H() { return window.HB; }
   function esc(s) { return window.HB.esc(String(s == null ? "" : s)); }
@@ -826,7 +847,7 @@
   function warnings(e) {
     var root = rootOf(e), c = client(e), out = [], src = get(root, "sourcer");
     var others = ents("req").filter(function (o) { return o !== root && open(o) && ((c.id && get(o, "client") === c.id) || (has(c.phone) && client(o).phone === c.phone && client(o).name === c.name)); });
-    var link = function (o) { return '<a href="22-zayavki-card-request.html?card=' + esc(o) + '" data-card="' + esc(o) + '">' + esc((get(o, "country") || "Страна не выбрана") + " · " + num(o)) + "</a>"; };
+    var link = function (o) { return '<a href="22-zayavki-card-request.html?card=' + esc(o) + '" data-card="' + esc(o) + '">' + esc((has(get(o, "country")) ? get(o, "country") : "страна не выбрана") + " · " + (has(num(o)) ? num(o) : get(o, "po") || o.slice(4))) + "</a>"; };
     var dups = others.filter(function (o) { var s = get(o, "sourcer"); return has(s) && has(src) && s !== src; });
     if (dups.length) out.push("<b>Возможный дубль:</b> того же клиента передал другой агент (" + dups.map(function (o) { return esc(get(get(o, "sourcer"), "name")) + ", " + link(o); }).join("; ") + ").");
     var busy = others.filter(function (o) { return dups.indexOf(o) < 0; });
@@ -917,11 +938,12 @@
   }
 
   function put(el, html) { if (el.__html !== html) { el.__html = html; el.innerHTML = html; } }
-  /* пустые поля не показываются рядами прочерков: одна строка и «Заполнить»; у заполняемых - правка на месте */
+  /* пустые поля не стоят рядами прочерков: они собраны в раскрывашку «Не заполнено», у каждого свой плюсик;
+     заполненное сразу встаёт в общий список выше, уже с карандашом */
   function fields(card) {
     card.querySelectorAll("[data-card-group] dl.kv").forEach(function (dl) {
-      if (dl.closest('[data-card-group="manage"]')) return;
-      var miss = [], fill = "";
+      if (dl.closest('[data-card-group="manage"],[data-card-miss]')) return;
+      var miss = [], live = !dl.closest(".is-live-off,[data-live-hide]");
       Array.prototype.forEach.call(dl.children, function (row) {
         var dt = row.querySelector("dt"), dd = row.querySelector("dd");
         if (!dt || !dd || row.querySelector(".cardedit")) return;
@@ -929,31 +951,41 @@
         /* значение бывает и простым текстом рядом с карандашом: считаем все узлы, кроме кнопок и скрытых */
         var text = Array.prototype.map.call(dd.childNodes, function (x) { return x.nodeType === 1 && (x.closest(".is-live-off") || x.matches("button")) ? "" : x.textContent; }).join("").trim();
         /* строка скрыта своим условием «поле заполнено»: заполняемое поле всё равно называем в «Не заполнено» */
-        var off = row.classList.contains("is-live-off"), own = off && EDIT[key] && !has(get(card.getAttribute("data-ent"), key));
+        var off = row.classList.contains("is-live-off"), own = off && EDIT[key] && (row.getAttribute("data-show-if") || "").indexOf(path) === 0 && !has(get(card.getAttribute("data-ent"), key));
         var empty = own || (!off && (text === "" || text === "-" || text === "не указан"));
         row.hidden = empty;
-        var can = acts() && EDIT[key] && path.indexOf("$.") === 0;
-        if (empty) { miss.push(dt.textContent.trim()); if (can && !fill) fill = path; }
-        var b = dd.querySelector("[data-hb-card-edit]");
-        if (can && !b && !empty) dd.insertAdjacentHTML("beforeend", ' <button type="button" class="btn btn--s btn--quiet" data-hb-card-edit="' + esc(path) + '" aria-label="Изменить: ' + esc(dt.textContent.trim()) + '"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>');
+        var can = pencil(path, key), label = dt.textContent.trim();
+        if (empty) miss.push({ label: label, can: can, auto: can ? "" : AUTO[key] || "" });
+        var b = dd.querySelector("[data-hb-card-edit],[data-open]");
+        if (can && !b && !empty) dd.insertAdjacentHTML("beforeend", " " + small(can, "Изменить: " + label, "pencil"));
       });
       var p = dl.parentNode.querySelector("[data-card-miss]");
       if (!p) { p = document.createElement("div"); p.setAttribute("data-card-miss", ""); dl.parentNode.insertBefore(p, dl.nextSibling); }
-      if (!p.querySelector(".cardedit")) put(p, miss.length ? '<p class="note cardmiss"><span>Не заполнено: ' + esc(miss.join(", ")) + "</span>" + (fill ? ' <button type="button" class="btn btn--s" data-hb-card-edit="' + esc(fill) + '">Заполнить</button>' : "") + "</p>" : "");
+      if (p.querySelector(".cardedit")) return;
+      var d = p.querySelector("details"), was = d && d.open;
+      miss.sort(function (a, b) { return (a.can ? 0 : 1) - (b.can ? 0 : 1); });
+      put(p, miss.length && live ? '<details class="disclose cardmiss"><summary>Не заполнено: ' + miss.length + '<svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><dl class="kv">' + miss.map(function (m) {
+        return "<div><dt>" + esc(m.label) + "</dt><dd>" + (m.can ? small(m.can, "Добавить: " + m.label, "plus") : '<span class="note">' + esc(m.auto || "нет данных") + "</span>") + "</dd></div>";
+      }).join("") + "</dl></details>" : "");
+      if (was && (d = p.querySelector("details"))) d.open = true;
     });
+  }
+  function small(act, label, icon) {
+    return '<button type="button" class="btn btn--s btn--quiet" ' + act + ' aria-label="' + esc(label) + '"><svg class="ic" aria-hidden="true"><use href="#i-' + icon + '"/></svg></button>';
   }
   function edit(b) {
     var path = b.getAttribute("data-hb-card-edit"), card = b.closest("[data-card-tpl]"), e = card.getAttribute("data-ent");
-    var span = card.querySelector('[data-card-group] [data-f="' + path + '"]'), label = span.closest("dl.kv > div").querySelector("dt").textContent.trim();
+    var span = card.querySelector('[data-card-group] [data-f="' + path + '"]'), label = (b.closest("dl.kv > div") || span.closest("dl.kv > div")).querySelector("dt").textContent.trim();
     var ref = path.slice(2).split("."), ent = ref.length > 1 ? get(e, ref[0]) : e, cur = get(ent, ref[ref.length - 1]);
-    var host = b.closest("[data-card-miss]") || b.parentNode;
+    var host = b.parentNode, opts = Array.isArray(EDIT[ref[ref.length - 1]]) ? EDIT[ref[ref.length - 1]] : null;
     card.querySelectorAll(".cardedit").forEach(function (x) { x.remove(); });
     var box = document.createElement("div");
     box.className = "cardedit row--gap";
-    box.innerHTML = '<input class="input" id="card-edit-v" aria-label="' + esc(label) + '" value="' + esc(cur === "-" ? "" : cur) + '"><button type="button" class="btn btn--s btn--acc" data-hb-card-save>Сохранить</button><button type="button" class="btn btn--s" data-hb-card-cancel>Отмена</button>';
-    box.__act = path + "=#card-edit-v; log:$|client|pencil|in|Изменено: " + label + "|{#card-edit-v}; toast:Сохранено: " + label + "; undo";
+    box.innerHTML = (opts ? '<hb-select id="card-edit-v" aria-label="' + esc(label) + '" placeholder="Выберите" search="off">' + opts.map(function (o) { return '<hb-option value="' + esc(o) + '"' + (o === cur ? " selected" : "") + ">" + esc(CAT[o] || o) + "</hb-option>"; }).join("") + "</hb-select>"
+      : '<input class="input" id="card-edit-v" aria-label="' + esc(label) + '" value="' + esc(cur === "-" ? "" : cur) + '">') + '<button type="button" class="btn btn--s btn--acc" data-hb-card-save>Сохранить</button><button type="button" class="btn btn--s" data-hb-card-cancel>Отмена</button>';
+    box.__act = (path === "$.client.name" || !has(cur) || opts ? "need:#card-edit-v; " : "") + path + "=#card-edit-v; " + (path === "$.email" && has(get(e, "client")) ? "$.client.email=#card-edit-v; " : "") + "log:$|client|pencil|in|Изменено: " + label + "|{#card-edit-v}; toast:Сохранено: " + label + "; undo";
     host.appendChild(box);
-    box.querySelector("input").focus();
+    var fo = box.querySelector("input,button"); if (fo) fo.focus();
   }
   /* имя вместо «Клиент», «Sourcer», «Closer» в шапке чатов */
   function chats(card, e, pf) {
@@ -1039,9 +1071,9 @@
     });
   }
 
-  var NOTE_HINT = { "Внутренний": "Видят только сотрудники Housebook.", "Команде": "Видят только сотрудники Housebook.",
+  var NOTE_HINT = { "Внутренняя": "Видят только сотрудники Housebook.", "Команде": "Видят только сотрудники Housebook.",
     "Агенту": "Увидит агент, передавший заявку. Клиент и партнёр не видят.", "Партнёру": "Увидит локальный партнёр страны в своём кабинете. Клиент и агент не видят." };
-  var NOTE_LABEL = { "Внутренний": "Внутренний комментарий", "Команде": "Сообщение команде", "Агенту": "Комментарий для агента", "Партнёру": "Комментарий для партнёра" };
+  var NOTE_LABEL = { "Внутренняя": "Внутренний комментарий", "Команде": "Сообщение команде", "Агенту": "Комментарий для агента", "Партнёру": "Комментарий для партнёра" };
   document.addEventListener("hb-change", function (ev) {
     var seg = ev.target.closest ? ev.target.closest('[id$="-note-who"]') : null;
     if (!seg) return;

@@ -35,7 +35,7 @@
         </hb-tabs>
         <div id="rq-feed"><div data-roles="admin fin rpo mpo mi"><div class="stack">
           <div class="stack stack--s" data-roles="admin rpo mpo mi" data-view="fin">
-            <hb-seg id="rq-note-who" label="Что пишем"><hb-option selected>Внутренний</hb-option><hb-option>Команде</hb-option><hb-option>Агенту</hb-option><hb-option>Партнёру</hb-option></hb-seg>
+            <hb-field label="Кому заметка"><hb-seg id="rq-note-who" label="Кому заметка"><hb-option selected>Внутренняя</hb-option><hb-option>Команде</hb-option><hb-option>Агенту</hb-option><hb-option>Партнёру</hb-option></hb-seg></hb-field>
             <hb-textarea id="rq-note" label="Внутренний комментарий" rows="3" placeholder="Внутренний комментарий" hint="Видят только сотрудники Housebook. До 2000 знаков, уходит в Bitrix24."></hb-textarea>
             <div class="row--gap"><button type="button" class="btn" data-roles="admin rpo mpo mi" data-view="fin" data-act="need:#rq-note; if:#rq-note-who=Партнёру|$.closerNote=#rq-note; log:$|note|message-circle|in|Заметка ({#rq-note-who})|{#rq-note}; $.lastNote=#rq-note; $.lastNoteMeta={#rq-note-who}, Вы, только что; toast:Заметка записана в историю; clear:#rq-note">Добавить</button></div>
           </div>
@@ -93,7 +93,7 @@
             <button slot="action" type="button" class="btn btn--s" data-roles="admin" data-act="$.ownerBitrix=written; log:$|status|check|in|Ответственный записан в Bitrix24|Запись повторена; toast:Запись в Bitrix24 повторена">Повторить</button>
           </hb-notice>
           <hb-notice tone="ok" icon="check" data-roles="admin rpo mpo mi" data-show-if="$.ownerBitrix=written">Ответственный: Записано в Bitrix</hb-notice>
-          <hb-seg id="rq-mode" label="Кто ведёт диалог" data-roles="admin rpo mpo mi" data-view="fin" data-f="$.mode"><hb-option value="text-ai">Текст AI</hb-option><hb-option value="voice-ai">Голос AI</hb-option><hb-option value="staff" selected>Сотрудник</hb-option></hb-seg>
+          <hb-field label="Кто ведёт диалог" data-roles="admin rpo mpo mi" data-view="fin"><hb-seg id="rq-mode" label="Кто ведёт диалог" data-roles="admin rpo mpo mi" data-view="fin" data-f="$.mode"><hb-option value="text-ai">Текст AI</hb-option><hb-option value="voice-ai">Голос AI</hb-option><hb-option value="staff" selected>Сотрудник</hb-option></hb-seg></hb-field>
           <hb-select id="rq-owner" label="Ответственный" placeholder="Выберите сотрудника" hint="Сотрудник Housebook, который ведёт заявку. Только у заявки клиента без страны." data-show-if="$.country=не выбрана,без страны" data-roles="admin rpo mpo mi" data-view="fin" data-f="$.owner">
             <hb-option value="Анна Петрова" mark="АП">Анна Петрова</hb-option><hb-option value="Илья Волков" mark="ИВ">Илья Волков</hb-option><hb-option value="Сергей Ким" mark="СК">Сергей Ким</hb-option>
           </hb-select>
@@ -147,7 +147,6 @@
           </div>
       </div></hb-disclose></section>
       <section class="panel" data-card-group="client"><hb-disclose summary="Клиент и запрос"><div class="stack stack--s">
-        <button slot="actions" type="button" class="btn btn--s" data-open="m-client" data-roles="admin rpo mpo mi" data-view="fin"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button>
         <div class="stack stack--s">
           <hb-kv>
           <hb-fact label="Клиент"><a href="25-zayavki-card-client.html" data-card="$.client" data-roles="admin fin rpo mpo mi" data-f="$.client.name" data-f-as="text">-</a><span data-hb-except="admin fin rpo mpo mi" data-f="$.client.name" data-f-as="text">-</span></hb-fact>
@@ -167,7 +166,7 @@
           <hb-fact label="Квиз: объект" data-show-if="$.quizObject; $.quizObject!=-" data-f="$.quizObject">-</hb-fact>
           <hb-fact label="Квиз: срок" data-show-if="$.quizTerm; $.quizTerm!=-" data-f="$.quizTerm">-</hb-fact>
           </hb-kv>
-          <hb-seg id="rq-cw" label="С кем связь у партнёра" hint="С кем партнёр держит связь по заявке: с клиентом (Client) или с агентом (Agent). Раньше называлось Contact With. Это другое поле, чем «Кто ведёт диалог»: тот говорит, кто пишет клиенту, ИИ или сотрудник." data-roles="admin rpo mpo mi" data-view="fin" data-f="$.contactWith" data-act-change="$.contactWith=@value; log:$|partner|users|in|С кем связь у партнёра: @label|Партнёр держит связь: @label; toast:Связь держим: @label"><hb-option value="client">Клиент</hb-option><hb-option value="agent">Агент</hb-option></hb-seg>
+          <hb-field label="С кем партнёру держать связь" hint="Раньше поле называлось Contact With" data-roles="admin rpo mpo mi" data-view="fin"><hb-seg id="rq-cw" label="С кем партнёру держать связь" data-roles="admin rpo mpo mi" data-view="fin" data-f="$.contactWith" data-act-change="$.contactWith=@value; log:$|partner|users|in|С кем партнёру держать связь: @label|Раньше поле называлось Contact With; toast:Партнёр держит связь: @label"><hb-option value="client">Напрямую с клиентом</hb-option><hb-option value="agent">Через агента</hb-option></hb-seg></hb-field>
           <div class="stack stack--s" data-roles="admin fin rpo mpo mi" data-show-if="$.addAt; $.addAt!=-">
           <p class="eyebrow">Дополнение от агента <hb-info-tip text="Агент дополнил уже переданную заявку: данные сохранены в ней и переданы тем, кто её ведёт. У заявки клиента со странами это партнёры стран. Если Local Manager нет, а Live Manager есть, дополнение идёт ответственному сотруднику Housebook, как у заявки клиента без страны."></hb-info-tip></p>
           <hb-kv>
@@ -299,14 +298,6 @@
   <p class="note">Создастся 2 заявки Подбор страны. <hb-info-tip text="Каждая со своим ID, номером HB-XXXXX, статусом и историей. Без партнёра заявка встаёт в очередь коридора. На каждую страну в Bitrix создаётся заявка «Подбор страны», дочерняя к заявке клиента."></hb-info-tip></p>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="submit" class="btn btn--acc">Создать 2 заявки</button>
-</hb-modal>
-
-<hb-modal id="m-client" title="Имя и email клиента" size="m" stack data-act="need:#mc-name; $.client.name=#mc-name; $.client.email=#mc-email; $.email=#mc-email; log:$.client|client|pencil|in|Данные клиента изменены|Имя: {#mc-name}. Email: {#mc-email}; toast:Данные клиента сохранены">
-  <hb-text-field id="mc-name" label="Имя клиента" value="" required data-f="$.client.name"></hb-text-field>
-  <hb-email-field id="mc-email" label="Email" value="" data-f="$.client.email"></hb-email-field>
-  <p class="note">Телефон меняет только администратор. <hb-info-tip text="Телефон - ключ защиты клиента за агентом, его меняет только полный администратор."></hb-info-tip></p>
-  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
 </hb-modal>
 
 <hb-modal id="m-phone" title="Телефон клиента" size="m" stack data-act="need:#mp-phone; $.client.phone=#mp-phone; log:$.client|client|phone|in|Телефон клиента изменён|Ключ защиты клиента перенесён на новый номер; toast:Телефон клиента сохранён">

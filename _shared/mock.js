@@ -312,7 +312,7 @@
     var dd = box.closest && box.closest("dialog.drawer");
     if (dd) { foldActs(box); preHead(dd, id); }
     var f = document.createElement("iframe");
-    f.className = "cardframe__f"; f.title = "Карточка " + id; f.src = url;
+    f.className = "cardframe__f"; f.setAttribute("aria-label", "Карточка заявки"); /* не title: Safari показывает его подсказкой поверх карточки */ f.src = url;
     f.addEventListener("load", function () { syncHead(f); setTimeout(function () { syncHead(f); }, 700); });
     box.appendChild(f);
   }
@@ -457,7 +457,7 @@
     if (ebe) { if (o.eb == null) { ebe.remove(); head.classList.remove("drawer__head--eb"); } else ebe.textContent = o.eb; }
     if (st) { if (o.st == null) st.remove(); else st.innerHTML = o.st; }
   }
-  function unmountFrame(box) { box.__cfUrl = ""; box.textContent = ""; resetHead(box.closest && box.closest("dialog")); }
+  function unmountFrame(box) { box.__cfUrl = ""; box.textContent = ""; if (box.closest && box.closest("dialog")) box.closest("dialog").classList.remove("is-card-modal"); resetHead(box.closest && box.closest("dialog")); }
   /* собственные кнопки шторки списка над карточкой (строка .row--gap, кнопки «Что дальше») не рисуются отдельной строкой:
      они становятся пунктами меню «...» в шапке шторки (клик нажимает исходную кнопку, действие и данные те же). Текст «Что дальше» остаётся. */
   function foldActs(box) {
@@ -579,13 +579,13 @@
     list.forEach(function (m) {
       var d = m.target;
       if (d.localName !== "dialog") return;
+      if (EMBED) lock();
       if (!d.hasAttribute("open")) { /* закрыта кнопкой кита без события close: iframe снимаем, чтобы не держать лишнюю загрузку */
         var cl = d.querySelectorAll(".cardframe[data-card-gen], .cardframe");
         if (cl.length && Array.prototype.some.call(cl, function (b) { return b.firstChild; })) { cl.forEach(unmountFrame); if (window.HBLive && window.HBLive.reload) window.HBLive.reload(); }
         return;
       }
       if (d.querySelector(".cardframe")) mountIn(d);
-      if (EMBED) slice(d);
     });
   }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"] });
   document.addEventListener("close", function (e) {
@@ -599,27 +599,52 @@
   /* фрейм подгоняет высоту под содержимое (тот же origin) и держит окна и toast в видимой части шторки родителя */
   function reportHeight() {
     var fe = window.frameElement;
-    if (!EMBED || !fe) return;
+    if (!EMBED || !fe || document.querySelector("dialog[open]")) return; /* под открытым окном высота не меняется: иначе карточка сдвинется */
     var h = Math.ceil(document.body.getBoundingClientRect().height);
     if (h > 0) fe.style.setProperty("--cf-h", h + "px");
+    slice();
   }
-  function slice(el) {
+  /* видимая часть фрейма (--cf-top, --cf-bot, --cf-vh на html) пересчитывается при прокрутке и смене размера шторки:
+     окно с самого открытия стоит по центру видимой части, и браузеру незачем прокручивать к нему карточку */
+  function slice() {
     var fe = window.frameElement;
-    if (!EMBED || !fe || !el) return;
+    if (!EMBED || !fe) return;
     try {
-      var r = fe.getBoundingClientRect(), pw = fe.ownerDocument.defaultView, vt = 0, vb = pw.innerHeight, sc = fe.closest(".drawer__body");
+      var r = fe.getBoundingClientRect(), pw = fe.ownerDocument.defaultView, vt = 0, vb = pw.innerHeight, sc = fe.closest(".drawer__body"), root = document.documentElement;
       if (sc) { var sr = sc.getBoundingClientRect(); vt = Math.max(vt, sr.top); vb = Math.min(vb, sr.bottom); }
       var top = Math.max(0, vt - r.top), bot = Math.min(r.height, vb - r.top);
-      el.style.setProperty("--cf-top", Math.round(top) + "px");
-      el.style.setProperty("--cf-bot", Math.round(r.height - bot) + "px");
-      el.style.setProperty("--cf-vh", Math.round(Math.max(120, bot - top)) + "px");
-      el.setAttribute("data-card-slice", "");
+      root.style.setProperty("--cf-top", Math.round(top) + "px");
+      root.style.setProperty("--cf-bot", Math.round(Math.max(0, r.height - bot)) + "px");
+      root.style.setProperty("--cf-vh", Math.round(Math.max(120, bot - top)) + "px");
     } catch (err) { /* родитель недоступен: окна остаются как есть */ }
+  }
+  /* пока во фрейме открыто окно: шторка вокруг затемнена вместе с карточкой (класс is-card-modal) и не прокручивается */
+  var lockTop = null, lastTop = 0;
+  function drawerBody() { var fe = window.frameElement; try { return fe && fe.closest(".drawer__body"); } catch (err) { return null; } }
+  function lock() {
+    var sc = EMBED && drawerBody(), on = !!document.querySelector("dialog[open]");
+    if (!sc) return;
+    if (on && lockTop === null) { lockTop = lastTop; sc.scrollTop = lockTop; }
+    if (!on) { lockTop = null; reportHeight(); }
+    sc.closest("dialog").classList.toggle("is-card-modal", on);
+    slice();
+  }
+  function watchDrawer() {
+    var sc = EMBED && drawerBody();
+    if (!sc) return;
+    lastTop = sc.scrollTop;
+    var pw = sc.ownerDocument.defaultView;
+    var onScroll = function () { if (lockTop !== null && sc.scrollTop !== lockTop) sc.scrollTop = lockTop; slice(); };
+    sc.addEventListener("scroll", onScroll, { passive: true });
+    pw.addEventListener("resize", slice);
+    window.addEventListener("pagehide", function () { sc.removeEventListener("scroll", onScroll); pw.removeEventListener("resize", slice); sc.closest("dialog").classList.remove("is-card-modal"); });
+    ["pointerdown", "click", "keydown"].forEach(function (n) { window.addEventListener(n, function () { if (lockTop === null) lastTop = sc.scrollTop; slice(); }, true); });
+    slice();
   }
   if (EMBED) {
     document.addEventListener("DOMContentLoaded", function () {
       if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.body);
-      reportHeight();
+      reportHeight(); watchDrawer();
     });
     window.addEventListener("load", reportHeight);
   }

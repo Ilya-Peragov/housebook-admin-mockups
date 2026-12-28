@@ -47,9 +47,9 @@
 <hb-panel title="Режим" tip="«Все на одного»: все новые регистрации уходят одному сотруднику, для больничных и отпусков разом. «По графику»: периоды с датами, внутри периода круг идёт только по названным сотрудникам. Оба варианта показаны ниже в «Состояниях макета»" data-roles="admin rpo mpo rm mar mi">
   <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: режим"><hb-item open="dist-revert" data-roles="admin rpo">Вернуть сохранённое</hb-item></hb-menu>
   <button slot="actions" type="button" class="btn btn--acc" data-open="dist-save" data-roles="admin rpo">Сохранить</button>
-  <hb-seg label="Режим" data-ent="queue:main" data-f="$.mode" data-act-change="$.mode=@value; log:$|mode|settings|in|Режим выбран, не сохранён|{@value}; toast:Режим выбран, нажмите «Сохранить», чтобы он вступил в силу" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">
+  <hb-field label="Режим распределения" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"><hb-seg label="Режим распределения" data-ent="queue:main" data-f="$.mode" data-act-change="$.mode=@value; log:$|mode|settings|in|Режим выбран, не сохранён|{@value}; toast:Режим выбран, нажмите «Сохранить», чтобы он вступил в силу" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">
     <hb-option value="rotation" selected>По очереди</hb-option><hb-option value="single">Все на одного</hb-option><hb-option value="schedule">По графику</hb-option>
-  </hb-seg>
+  </hb-seg></hb-field>
   <p class="note">Регистрации идут менеджерам по кругу, это режим по умолчанию.</p>
   <hb-fresh label="Последняя правка" time="2026-12-10T10:42" age="10.12.2026 10:42, Дарья Осокина"></hb-fresh>
 </hb-panel>
@@ -82,14 +82,14 @@
 <h2 class="h3">Состояния макета</h2>
 <div class="stack">
   <p class="note">Режим «Все на одного».</p>
-  <hb-seg label="Режим" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"><hb-option>По очереди</hb-option><hb-option selected>Все на одного</hb-option><hb-option>По графику</hb-option></hb-seg>
+  <hb-field label="Режим распределения" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"><hb-seg label="Режим распределения" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"><hb-option>По очереди</hb-option><hb-option selected>Все на одного</hb-option><hb-option>По графику</hb-option></hb-seg></hb-field>
   <hb-select label="Получатель" placeholder="Выберите сотрудника" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">
     <hb-option value="Илья Волков" mark="ИВ" selected>Илья Волков</hb-option><hb-option value="Сергей Ким" mark="СК">Сергей Ким</hb-option><hb-option value="Анна Петрова" mark="АП">Анна Петрова</hb-option>
   </hb-select>
   <hb-notice tone="warn" icon="triangle-alert" title="Сотрудник снят с очереди">Верните галочку или выберите другого. <hb-info-tip text="Иначе регистрации пошли бы по кругу, а не ему"></hb-info-tip></hb-notice>
 
   <p class="note">Режим «По графику»: периоды.</p>
-  <hb-seg label="Режим" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"><hb-option>По очереди</hb-option><hb-option>Все на одного</hb-option><hb-option selected>По графику</hb-option></hb-seg>
+  <hb-field label="Режим распределения" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"><hb-seg label="Режим распределения" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"><hb-option>По очереди</hb-option><hb-option>Все на одного</hb-option><hb-option selected>По графику</hb-option></hb-seg></hb-field>
   <hb-date-range label="Период (включительно)" preset="custom" from="2026-12-21" to="2027-01-10" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"></hb-date-range>
   <hb-multi-select label="Состав периода" placeholder="Выберите сотрудников" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">
     <hb-option selected>Анна Петрова</hb-option><hb-option selected>Сергей Ким</hb-option><hb-option>Илья Волков</hb-option><hb-option>Дарья Осокина</hb-option>

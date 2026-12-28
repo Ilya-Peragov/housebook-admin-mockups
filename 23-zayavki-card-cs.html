@@ -34,7 +34,7 @@
         </hb-tabs>
         <div id="cs-feed"><div data-roles="admin fin rpo mpo mi"><div class="stack">
           <div class="stack stack--s" data-roles="admin rpo mpo mi" data-view="fin">
-            <hb-seg id="cs-note-who" label="Что пишем"><hb-option selected>Внутренний</hb-option><hb-option>Команде</hb-option><hb-option>Агенту</hb-option><hb-option>Партнёру</hb-option></hb-seg>
+            <hb-field label="Кому заметка"><hb-seg id="cs-note-who" label="Кому заметка"><hb-option selected>Внутренняя</hb-option><hb-option>Команде</hb-option><hb-option>Агенту</hb-option><hb-option>Партнёру</hb-option></hb-seg></hb-field>
             <hb-textarea id="cs-note" label="Внутренний комментарий" rows="3" placeholder="Внутренний комментарий" hint="Видят только сотрудники Housebook. До 2000 знаков, уходит в Bitrix24."></hb-textarea>
             <div class="row--gap"><button type="button" class="btn" data-roles="admin rpo mpo mi" data-view="fin" data-act="need:#cs-note; if:#cs-note-who=Партнёру|$.closerNote=#cs-note; log:$|note|message-circle|in|Заметка ({#cs-note-who})|{#cs-note}; $.lastNote=#cs-note; $.lastNoteMeta={#cs-note-who}, Вы, только что; toast:Заметка записана в историю; clear:#cs-note">Добавить</button></div>
           </div>
@@ -83,7 +83,7 @@
       <div class="stack">
       <section class="panel" data-roles="admin rpo mpo mi" data-view="fin" data-card-group="manage"><hb-disclose summary="Стадия и режим ведения диалога"><div class="stack stack--s">
         <div class="stack">
-          <hb-seg id="cs-mode" label="Кто ведёт диалог" data-roles="admin rpo mpo mi" data-view="fin" data-f="$.mode"><hb-option value="text-ai">Текст AI</hb-option><hb-option value="voice-ai">Голос AI</hb-option><hb-option value="staff" selected>Сотрудник</hb-option></hb-seg>
+          <hb-field label="Кто ведёт диалог" data-roles="admin rpo mpo mi" data-view="fin"><hb-seg id="cs-mode" label="Кто ведёт диалог" data-roles="admin rpo mpo mi" data-view="fin" data-f="$.mode"><hb-option value="text-ai">Текст AI</hb-option><hb-option value="voice-ai">Голос AI</hb-option><hb-option value="staff" selected>Сотрудник</hb-option></hb-seg></hb-field>
           <div class="stack stack--s">
           <p class="eyebrow">Статус <hb-info-tip text="Статус страны и проекта ведёт Housebook и партнёр: выберите новый статус из списка и нажмите «Сохранить». Каждый шаг пишет событие в историю и в ленту заявки Bitrix24. Паузу ставят с датой возврата, отказ с причиной."></hb-info-tip></p>
           <hb-kv>
@@ -136,10 +136,10 @@
             <hb-fact label="Срок принятия" data-show-if="$.accept=accepted; $.acceptSla; $.acceptSla!=-"><span data-f="$.acceptSla" data-f-as="text">-</span> <hb-info-tip text="Срок принятия 15 минут."></hb-info-tip></hb-fact>
           </hb-kv>
           <div class="row--gap" data-show-if="$.accept=waiting" data-roles="admin rpo mpo mi" data-view="fin">
-            <hb-menu label="Ответ партнёра" icon="user-check" aria-label="Ответ партнёра">
-              <hb-item icon="user-check" data-act="$.accept=accepted; $.acceptedAt=14.12.2026 12:05; log:$|partner|user-check|in|Партнёр принял заявку|Принял за 6 минут, заявка закреплена за ним; toast:Партнёр принял заявку">партнёр принял</hb-item>
-              <hb-item icon="user-x" data-act="$.accept=refused; $.partner=-; log:$|partner|user-x|bad|Партнёр отказался|Причина: Отказ. Заявка вернулась на распределение; toast:Партнёр отказался">партнёр отказался</hb-item>
-              <hb-item icon="timer" data-act="$.accept=timeout; $.partner=-; log:$|partner|timer|bad|Партнёр не принял за 15 минут|Заявка уходит на переназначение; toast:Партнёр не принял за срок">не принял за срок</hb-item>
+            <hb-menu label="Записать ответ партнёра" icon="user-check" aria-label="Записать ответ партнёра">
+              <hb-item icon="user-check" data-act="$.accept=accepted; $.acceptedAt=14.12.2026 12:05; log:$|partner|user-check|in|Партнёр принял заявку|Принял за 6 минут, заявка закреплена за ним; toast:Партнёр принял заявку">Партнёр принял</hb-item>
+              <hb-item icon="user-x" data-act="$.accept=refused; $.partner=-; log:$|partner|user-x|bad|Партнёр отказался|Причина: Отказ. Заявка вернулась на распределение; toast:Партнёр отказался">Партнёр отказался</hb-item>
+              <hb-item icon="timer" data-act="$.accept=timeout; $.partner=-; log:$|partner|timer|bad|Партнёр не принял за 15 минут|Заявка уходит на переназначение; toast:Партнёр не принял за срок">Не ответил за 15 минут</hb-item>
             </hb-menu>
           </div>
           <div class="row--gap" data-roles="admin rpo mpo" data-view="fin">
@@ -158,22 +158,11 @@
           </div>
         </div>
           <div class="stack stack--s" data-roles="admin rpo mpo mi">
-          <p class="eyebrow">Подсостояния и теги <hb-info-tip text="Подсостояния шага ведёт партнёр, у сотрудника только просмотр. Trying to Reach the Client и Client Reached живут в шаге «Установление контакта»; Preparing Selection и Waiting for Client в «Подборе»; Viewings в «Показе»."></hb-info-tip></p>
+          <p class="eyebrow">Ход у партнёра</p>
           <hb-kv>
             <hb-fact label="Сейчас"><hb-badge tone="neutral" data-f="$.stage"></hb-badge></hb-fact>
-            <hb-fact label="Contract" data-show-if="$.stage=draft,spa,spa-pay"><span>Draft, SPA, SPA Payment: ведёт партнёр</span></hb-fact>
           </hb-kv>
-          <div class="row--gap" data-view="fin" data-show-if="$.stage=trying,preparing,agreed-booking,booking-signed,booking-paid,draft,spa">
-            <hb-menu label="Отметка партнёра" icon="check" aria-label="Отметка партнёра">
-              <hb-item icon="check" data-show-if="$.stage=trying" data-act="$.stage=reached; log:$|status|check|ai|Партнёр отметил: Client Reached|Подсостояние шага «Установление контакта»; toast:Подсостояние: Client Reached">партнёр отметил Client Reached</hb-item>
-              <hb-item icon="check" data-show-if="$.stage=preparing" data-act="$.stage=waiting; log:$|status|check|ai|Партнёр отметил: Waiting for Client|Подсостояние шага «Подбор»; toast:Подсостояние: Waiting for Client">партнёр отметил Waiting for Client</hb-item>
-              <hb-item icon="check" data-show-if="$.stage=agreed-booking" data-act="$.stage=booking-signed; log:$|status|check|ai|Партнёр отметил: Booking Agreement Signed|Подсостояние шага «Бронь»; toast:Подсостояние: Booking Agreement Signed">партнёр отметил Booking Agreement Signed</hb-item>
-              <hb-item icon="check" data-show-if="$.stage=booking-signed" data-act="$.stage=booking-paid; log:$|status|check|ai|Партнёр отметил: Booking Payment Completed|Подсостояние шага «Бронь»; toast:Подсостояние: Booking Payment Completed">партнёр отметил Booking Payment Completed</hb-item>
-              <hb-item icon="check" data-show-if="$.stage=booking-paid" data-act="$.stage=booking-reg; log:$|status|check|ai|Партнёр отметил: Booking Registration|Подсостояние шага «Бронь»; toast:Подсостояние: Booking Registration">партнёр отметил Booking Registration</hb-item>
-              <hb-item icon="check" data-show-if="$.stage=draft" data-act="$.stage=spa; log:$|status|check|ai|Партнёр отметил: SPA (Main Agreement)|Подсостояние шага «Договор покупки (SPA)»; toast:Подсостояние: SPA (Main Agreement)">партнёр отметил SPA (Main Agreement)</hb-item>
-              <hb-item icon="check" data-show-if="$.stage=spa" data-act="$.stage=spa-pay; log:$|status|check|ai|Партнёр отметил: SPA Payment|Подсостояние шага «Договор покупки (SPA)»; toast:Подсостояние: SPA Payment">партнёр отметил SPA Payment</hb-item>
-            </hb-menu>
-          </div>
+          <p class="note">Шаги отмечает партнёр в своём кабинете, здесь их только видно.</p>
         </div>
           <div class="stack stack--s" data-roles="admin fin rpo mpo mi" data-show-if="$.kind=project">
           <p class="eyebrow">Показ и бронь</p>
@@ -187,9 +176,8 @@
       </div></hb-disclose></section>
       <section class="panel" data-card-group="client"><hb-disclose summary="Клиент и запрос"><div class="stack stack--s">
         <hb-menu slot="actions" icon-only label="Ещё" aria-label="Действия блока Клиент и запрос" data-roles="admin rpo mpo mi" data-show-if="$.addAt; $.addAt!=-">
-          <hb-item icon="user-plus" data-roles="admin rpo mpo mi" data-open="cs-add-live">Агент дополнил заявку</hb-item>
+          <hb-item icon="user-plus" data-roles="admin rpo mpo mi" data-open="cs-add-live">Записать дополнение от агента</hb-item>
         </hb-menu>
-        <button slot="actions" type="button" class="btn btn--s" data-open="cs-edit-client" data-roles="admin rpo mpo mi" data-view="fin"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button>
         <div class="stack stack--s">
           <hb-kv>
           <hb-fact label="Клиент"><a href="25-zayavki-card-client.html" data-card="$.client" data-roles="admin fin rpo mpo mi" data-f="$.client.name" data-f-as="text">-</a><span data-hb-except="admin fin rpo mpo mi" data-f="$.client.name" data-f-as="text">-</span></hb-fact>
@@ -209,7 +197,7 @@
           <hb-fact label="Квиз: объект" data-show-if="$.quizObject; $.quizObject!=-" data-f="$.quizObject">-</hb-fact>
           <hb-fact label="Квиз: срок" data-show-if="$.quizTerm; $.quizTerm!=-" data-f="$.quizTerm">-</hb-fact>
           </hb-kv>
-          <hb-seg id="cs-cw" label="С кем связь у партнёра" hint="С кем партнёр держит связь по заявке: с клиентом (Client) или с агентом (Agent). Раньше называлось Contact With. Это другое поле, чем «Кто ведёт диалог»: тот говорит, кто пишет клиенту, ИИ или сотрудник." data-roles="admin rpo mpo mi" data-view="fin" data-f="$.contactWith" data-act-change="$.contactWith=@value; log:$|partner|users|in|С кем связь у партнёра: @label|Партнёр держит связь: @label; toast:Связь держим: @label"><hb-option value="client">Клиент</hb-option><hb-option value="agent">Агент</hb-option></hb-seg>
+          <hb-field label="С кем партнёру держать связь" hint="Раньше поле называлось Contact With" data-roles="admin rpo mpo mi" data-view="fin"><hb-seg id="cs-cw" label="С кем партнёру держать связь" data-roles="admin rpo mpo mi" data-view="fin" data-f="$.contactWith" data-act-change="$.contactWith=@value; log:$|partner|users|in|С кем партнёру держать связь: @label|Раньше поле называлось Contact With; toast:Партнёр держит связь: @label"><hb-option value="client">Напрямую с клиентом</hb-option><hb-option value="agent">Через агента</hb-option></hb-seg></hb-field>
           <div class="stack stack--s" data-roles="admin fin rpo mpo mi" data-show-if="$.addAt; $.addAt!=-">
           <p class="eyebrow">Дополнение от агента <hb-info-tip text="Агент дополнил уже переданную заявку: данные сохранены в ней и переданы тем, кто её ведёт. У заявки клиента со странами это партнёры стран. Если Local Manager нет, а Live Manager есть, дополнение идёт ответственному сотруднику Housebook, как у заявки клиента без страны."></hb-info-tip></p>
           <hb-kv>
@@ -261,10 +249,12 @@
       <section class="panel" data-roles="admin fin rpo mpo mi" data-show-if="$.partner; $.partner!=-" data-card-group="closer"><hb-disclose summary="Локальный партнёр: о клиенте и по этапам"><div class="stack stack--s">
         <div class="stack stack--s">
           <hb-kv data-show-if="$.closerNote; $.closerNote!=-"><hb-fact label="Комментарий для партнёра"><span data-f="$.closerNote" data-f-as="text">-</span></hb-fact></hb-kv>
-          <hb-kv data-show-if="$.cnStep">
-            <hb-fact label="Этап у партнёра"><span data-f="$.cnStep" data-f-as="text">-</span></hb-fact>
-            <hb-fact label="Первый контакт"><span data-f="$.cnContact" data-f-as="text">-</span></hb-fact>
+          <hb-kv data-show-if="$.accept!=waiting">
+            <hb-fact label="Этап у партнёра" data-show-if="$.stage; $.stage!=-"><span data-f="$.stage" data-f-as="label">-</span></hb-fact>
+            <hb-fact label="Первый контакт" data-show-if="$.cnContact"><span data-f="$.cnContact" data-f-as="text">-</span></hb-fact>
           </hb-kv>
+          <p class="note" data-show-if="$.accept=waiting">Партнёр ещё не принял заявку, шагов пока нет.</p>
+          <p class="note" data-show-if="$.accept=accepted; $.stage=-; $.status=new,qualification">Партнёр принял заявку, но шагов ещё не отметил.</p>
           <div class="stack stack--s" data-show-if="$.kind=country"><template data-repeat="cnote|app={$}"><div class="stack stack--s"><p class="eyebrow">{$.head}</p><p>{$.text}</p><p class="note">{$.who} · {$.at}</p></div></template></div>
           <div class="stack stack--s" data-show-if="$.kind=project"><template data-repeat="cnote|app={$.parent}"><div class="stack stack--s"><p class="eyebrow">{$.head}</p><p>{$.text}</p><p class="note">{$.who} · {$.at}</p></div></template></div>
           <p class="note" data-show-if="$.cn!=1">Партнёр заметок ещё не оставлял.</p>
@@ -404,13 +394,11 @@
   <button slot="foot" type="button" class="btn btn--acc" data-show-if="$.cc=Кипр" data-act="need:#cs-pick-p-cy; $.partner=#cs-pick-p-cy; $.accept=waiting; $.due=14.12.2026 12:15; log:$|partner|user-plus|in|Назначен партнёр|Срок принятия: 15 минут; toast:Партнёр назначен, ждём принятия">Назначить</button>
 </hb-modal>
 
-<hb-modal id="cs-edit-client" title="Данные клиента" size="m" stack data-act="need:#ce-name; $.client.name=#ce-name; $.client.phone=#ce-phone; $.client.email=#ce-email; $.email=#ce-email; log:$.client|client|pencil|in|Данные клиента изменены|Имя: {#ce-name}. Email: {#ce-email}; toast:Данные клиента сохранены">
-  <hb-text-field id="ce-name" label="Имя" value="" data-f="$.client.name"></hb-text-field>
-  <hb-email-field id="ce-email" label="Email" value="" data-f="$.client.email"></hb-email-field>
-  <hb-phone-field id="ce-phone" label="Телефон" country="AE" data-f="$.client.phone" data-roles="admin"></hb-phone-field>
-  <p class="note" data-roles="admin">Телефон меняет только Админ.<hb-info-tip text="Телефон - ключ защиты клиента за агентом."></hb-info-tip></p>
+<hb-modal id="m-phone" title="Телефон клиента" size="m" stack data-act="need:#mp-phone; $.client.phone=#mp-phone; log:$.client|client|phone|in|Телефон клиента изменён|Ключ защиты клиента перенесён на новый номер; toast:Телефон клиента сохранён">
+  <hb-notice tone="warn" icon="triangle-alert" title="Меняется ключ защиты">Другие заявки этого клиента привяжутся к новому номеру.</hb-notice>
+  <hb-phone-field id="mp-phone" label="Телефон" country="AE" data-f="$.client.phone"></hb-phone-field>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сменить телефон</button>
 </hb-modal>
 
 <hb-modal id="cs-fix-share" title="Поправить долю" size="m" stack data-act="need:#cs-fs-r; $.share=#cs-fs-v; log:$|money|pencil|in|Ступень доли изменена|Новая доля {#cs-fs-v}%. Причина: {#cs-fs-r}; toast:Доля поправлена, запись ушла в денежный журнал">

@@ -213,8 +213,11 @@ html[data-card-embed], html[data-card-embed] body.hb { background: var(--hb-pape
 html[data-card-embed] .kab { display: block; min-height: 0; background: var(--hb-paper); }
 html[data-card-embed] .kab__main { max-width: none; padding: 0; }
 /* окна и toast внутри фрейма встают в видимую часть шторки родителя (границы считает mock.js: --cf-top, --cf-bot, --cf-vh) */
-html[data-card-embed] dialog.drawer[data-card-slice] { top: var(--cf-top); bottom: auto; height: var(--cf-vh); max-height: var(--cf-vh); }
-html[data-card-embed] dialog:not(.drawer)[data-card-slice] { top: var(--cf-top); bottom: var(--cf-bot); max-height: var(--cf-vh); }
+html[data-card-embed] dialog.drawer { top: var(--cf-top); bottom: auto; height: var(--cf-vh); max-height: var(--cf-vh); }
+html[data-card-embed] dialog:not(.drawer) { top: var(--cf-top); bottom: var(--cf-bot); max-height: var(--cf-vh); }
+/* пока в карточке открыто окно, затемнена вся шторка: тень фрейма закрывает поля и соседей, шапка и подвал приглушены */
+dialog.drawer.is-card-modal .cardframe__f { position: relative; z-index: 1; box-shadow: 0 0 0 100vmax var(--hb-scrim); }
+dialog.drawer.is-card-modal > :is(.drawer__head, .drawer__foot) { background: var(--hb-paper); filter: brightness(.67); } /* тот же серый, что даёт --hb-scrim на белом */
 html[data-card-embed] .toasts.hbl-toasts { inset: auto 16px calc(var(--cf-bot, 0px) + 20px) auto; }
 
 /* ДОБАВКА В КИТ: живой режим макета, узел дерева самой карточки (live.js ставит data-live-self на узел с data-ent = id открытой карточки):
@@ -391,10 +394,11 @@ html .hb .kv > div { display: flex; flex-wrap: wrap; column-gap: 12px; }
 html .hb .kv > div > dd { flex: 0 1 auto; min-width: 0; max-width: 100%; margin-inline-start: auto; text-align: right; }
 html .hb .kv > div[data-stack] > dd { flex: 1 0 100%; margin-inline-start: 0; text-align: left; }
 /* карандаш у значения не увеличивает строку пары */
-html .hb .kv dd > [data-hb-card-edit] { min-height: 24px; height: 24px; padding: 0 4px; margin-inline-end: -4px; vertical-align: middle; }
-/* «Не заполнено: ...» и кнопка: текст слева, кнопка справа, без разрыва строки посередине */
-.hb .cardmiss { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.hb .cardmiss > .btn { flex: none; }
+html .hb .kv dd > .btn--quiet:is([data-hb-card-edit], [data-open="m-phone"]) { min-height: 24px; height: 24px; padding: 0 4px; margin-inline-end: -4px; vertical-align: middle; }
+/* раскрывашка «Не заполнено: N»: те же строки, что в списке выше, с плюсиком вместо карандаша */
+.hb .cardmiss > summary { min-height: 40px; }
+.hb .cardmiss > .kv { margin-top: 0; }
+.hb .cardmiss dd > .note { font-weight: 400; }
 /* верх карточки заявки (.kv-over): один вид всех пар - подпись над значением, три колонки, влево, ряды одной высоты */
 html .hb .kv-over .kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; column-gap: 24px; }
 html .hb .kv-over .kv > div, html .hb .kv-over .kv > div[data-stack] { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 4px; }
@@ -587,6 +591,9 @@ html[data-head-moved][data-card-embed] body.hb .zk-page:has(> [data-card-head]) 
 
 /* карточка заявки: действие раздела по ширине подписи, а не на всю карточку */
 .hb .panel[data-card-group] > .disclose > .stack > [slot="actions"] { justify-self: start; align-self: flex-start; }
+/* меню «...» раздела стоит в строке его заголовка, слева от стрелки, а не отдельной пустой строкой */
+.hb .panel[data-card-group] > .disclose { position: relative; }
+.hb .panel[data-card-group] > .disclose > .stack > [slot="actions"]:is(.hbmenu, :has(> .hbmenu)):not(:has(.btn:not(.btn--icon))) { position: absolute; top: 2px; right: 32px; margin: 0; }
 /* правка на месте: пока открыто поле, прежнее значение и карандаш не дублируются рядом */
 .hb .kv dd:has(> .cardedit) { flex: 1 0 100%; font-size: 0; line-height: 0; }
 .hb .kv dd:has(> .cardedit) > :not(.cardedit) { display: none; }
