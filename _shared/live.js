@@ -1858,6 +1858,8 @@
     return "";
   }
   function isMute(btn) {
+    /* кнопки со своим обработчиком на странице: действие есть, «В демо» не нужно */
+    if (btn.matches("[data-wa-first],[data-num],[data-client],[data-next-pub],[data-take],[data-take-al],[data-take-fb]")) return false;
     if (btn.matches("[data-act],[data-act-change],[data-l-filter],[data-open],[data-close],[data-hb-close],[popovertarget],[aria-haspopup],[aria-controls],[aria-expanded]")) return false;
     if (btn.matches("a") && btn.getAttribute("href") && btn.getAttribute("href") !== "#") return false;
     if (btn.matches("[type=submit],[type=reset]")) return false;

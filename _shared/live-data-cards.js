@@ -926,7 +926,8 @@
         var dt = row.querySelector("dt"), dd = row.querySelector("dd");
         if (!dt || !dd || row.querySelector(".cardedit")) return;
         var f = row.hasAttribute("data-f") ? row : dd.querySelector("[data-f]"), path = f ? f.getAttribute("data-f") : "", key = path.split(".").pop();
-        var text = Array.prototype.map.call(dd.children.length ? dd.children : [dd], function (x) { return x.closest(".is-live-off") || x.matches("button") ? "" : x.textContent; }).join("").trim();
+        /* значение бывает и простым текстом рядом с карандашом: считаем все узлы, кроме кнопок и скрытых */
+        var text = Array.prototype.map.call(dd.childNodes, function (x) { return x.nodeType === 1 && (x.closest(".is-live-off") || x.matches("button")) ? "" : x.textContent; }).join("").trim();
         /* строка скрыта своим условием «поле заполнено»: заполняемое поле всё равно называем в «Не заполнено» */
         var off = row.classList.contains("is-live-off"), own = off && EDIT[key] && !has(get(card.getAttribute("data-ent"), key));
         var empty = own || (!off && (text === "" || text === "-" || text === "не указан"));
@@ -938,7 +939,7 @@
       });
       var p = dl.parentNode.querySelector("[data-card-miss]");
       if (!p) { p = document.createElement("div"); p.setAttribute("data-card-miss", ""); dl.parentNode.insertBefore(p, dl.nextSibling); }
-      if (!p.querySelector(".cardedit")) put(p, miss.length ? '<p class="note">Не заполнено: ' + esc(miss.join(", ")) + (fill ? ' <button type="button" class="btn btn--s" data-hb-card-edit="' + esc(fill) + '">Заполнить</button>' : "") + "</p>" : "");
+      if (!p.querySelector(".cardedit")) put(p, miss.length ? '<p class="note cardmiss"><span>Не заполнено: ' + esc(miss.join(", ")) + "</span>" + (fill ? ' <button type="button" class="btn btn--s" data-hb-card-edit="' + esc(fill) + '">Заполнить</button>' : "") + "</p>" : "");
     });
   }
   function edit(b) {
@@ -1069,6 +1070,13 @@
       if (area) area.value = has(nx) ? nx : "";
     } else if (t.closest("[data-mock-role-btn]")) setTimeout(function () { render(); }, 0);
   });
+  /* правка на месте с клавиатуры: Enter сохраняет, Escape отменяет и не закрывает шторку */
+  document.addEventListener("keydown", function (ev) {
+    var box = ev.target.closest && ev.target.closest(".cardedit");
+    if (!box || ev.target.localName !== "input" || (ev.key !== "Enter" && ev.key !== "Escape")) return;
+    ev.preventDefault(); ev.stopPropagation();
+    box.querySelector(ev.key === "Enter" ? "[data-hb-card-save]" : "[data-hb-card-cancel]").click();
+  }, true);
   document.addEventListener("hb-live-applied", render);
   document.addEventListener("hb-live-ready", render);
 })();

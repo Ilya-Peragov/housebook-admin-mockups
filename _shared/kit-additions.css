@@ -182,8 +182,11 @@ html:not([data-mock-mode="live"]) [data-live-only] { display: none !important; }
 :where(.hb) .field[data-live-need] .field__err { display: flex; }
 :where(.hb) .check[data-live-need], :where(.hb) .radio[data-live-need], :where(.hb) .switch[data-live-need] { color: var(--hb-err); }
 :where(.hb) .field[data-live-need] .cs__btn[aria-invalid="true"] { border-color: var(--hb-err); }
-/* toast: тот же .toast кита, но не по центру, а внизу справа, и поверх окон (контейнер popover=manual встаёт в верхний слой) */
-.hb .toasts.hbl-toasts { position: fixed; inset: auto 16px 20px auto; left: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; transform: none; width: min(380px, calc(100vw - 32px)); max-width: none; color: inherit; justify-items: stretch; }
+/* toast: тот же .toast кита, но не по центру, а внизу справа, и поверх окон (контейнер popover=manual встаёт в верхний слой).
+   Флекс-колонка и height: auto обязательны: сетку кита с высотой по содержимому Safari растягивает на весь экран или уводит за край */
+.hb .toasts.hbl-toasts { position: fixed; inset: auto 16px 20px auto; left: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; transform: none; width: min(380px, calc(100vw - 32px)); display: flex; flex-direction: column; height: auto; max-width: none; color: inherit; justify-items: stretch; }
+/* сетка смайликов и реакций: та же особенность Safari, без height: auto панель растягивается на весь экран */
+.hb .hbmenu__l.hbmenu__l--grid { height: auto; }
 .hb .toasts.hbl-toasts:not(:popover-open):empty { display: none; }
 @media (max-width: 899px) { .hb .toasts.hbl-toasts { inset: auto 16px calc(84px + env(safe-area-inset-bottom)) auto; } }
 
@@ -387,6 +390,11 @@ html:has(#ob-s1:not([hidden], :empty)) .hb [data-ob-orig] { display: none; }
 html .hb .kv > div { display: flex; flex-wrap: wrap; column-gap: 12px; }
 html .hb .kv > div > dd { flex: 0 1 auto; min-width: 0; max-width: 100%; margin-inline-start: auto; text-align: right; }
 html .hb .kv > div[data-stack] > dd { flex: 1 0 100%; margin-inline-start: 0; text-align: left; }
+/* карандаш у значения не увеличивает строку пары */
+html .hb .kv dd > [data-hb-card-edit] { min-height: 24px; height: 24px; padding: 0 4px; margin-inline-end: -4px; vertical-align: middle; }
+/* «Не заполнено: ...» и кнопка: текст слева, кнопка справа, без разрыва строки посередине */
+.hb .cardmiss { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.hb .cardmiss > .btn { flex: none; }
 /* верх карточки заявки (.kv-over): один вид всех пар - подпись над значением, три колонки, влево, ряды одной высоты */
 html .hb .kv-over .kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; column-gap: 24px; }
 html .hb .kv-over .kv > div, html .hb .kv-over .kv > div[data-stack] { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 4px; }
@@ -576,3 +584,10 @@ html[data-head-moved][data-card-embed] body.hb .zk-page:has(> [data-card-head]) 
 .hb .field.is-readonly:has(.cs):not(:has(.cs__opt[aria-selected="true"]:not([data-value=""]))) { display: none; }
 .hb .is-readonly .hbval--badge > .badge::after { content: none; }
 @media (min-width: 768px) and (max-width: 1399px) { .hb #sorting-list .hbct__row .btn > .ic { display: none; } } /* без значка: имя клиента одной строкой и без прокрутки вбок */
+
+/* карточка заявки: действие раздела по ширине подписи, а не на всю карточку */
+.hb .panel[data-card-group] > .disclose > .stack > [slot="actions"] { justify-self: start; align-self: flex-start; }
+/* правка на месте: пока открыто поле, прежнее значение и карандаш не дублируются рядом */
+.hb .kv dd:has(> .cardedit) { flex: 1 0 100%; font-size: 0; line-height: 0; }
+.hb .kv dd:has(> .cardedit) > :not(.cardedit) { display: none; }
+.hb .kv dd > .cardedit { font-size: var(--hb-fs-small); line-height: 20px; justify-content: flex-start; text-align: start; }
