@@ -18,12 +18,14 @@
 <hb-kpi-grid cols="5" data-roles="admin rk mk rm mar smm mi">
   <hb-kpi label="Проверено" value="1 084" note="адресов за 14 дней"></hb-kpi>
   <hb-kpi label="Успешно" value="984" note="из 1 084" ring="91" tip="Успешные проверки из 1 084 адресов за 14 дней."></hb-kpi>
-  <hb-kpi label="Нейтрально" value="70" tone="warn" note="за 14 дней"></hb-kpi>
-  <hb-kpi label="Ошибки" value="22" tone="warn" note="за 14 дней" spark="2,1,1,2,1,1,2,2,1,2,1,2,2,2"></hb-kpi>
-  <hb-kpi label="Канонический" value="8" note="другой, за 14 дней"></hb-kpi>
+  <hb-kpi label="Не в индексе" value="70" tone="warn" href="#gsc-bad" note="за 14 дней, норма 0"></hb-kpi>
+  <hb-kpi label="Ошибки" value="22" tone="warn" href="#gsc-bad" note="за 14 дней, норма 0" spark="2,1,1,2,1,1,2,2,1,2,1,2,2,2"></hb-kpi>
+  <hb-kpi label="Заменён адрес" value="8" href="#gsc-bad" note="Google выбрал другой, за 14 дней"></hb-kpi>
 </hb-kpi-grid>
 
-<div class="ov-grid">
+<div class="row--gap"><a class="btn btn--acc" href="#gsc-bad">Показать проблемные адреса</a></div>
+
+<div class="stack">
 <hb-panel title="Проверки по дням" tip="Успешно, нейтрально и ошибки по дням периода." data-roles="admin rk mk rm mar smm mi">
   <div class="stack">
     <hb-line-chart label="Успешно по дням" name="Успешно" values="70,70,70,70,70,70,70,70,70,70,70,70,70,70" labels="29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
@@ -40,7 +42,7 @@
 </hb-panel>
 </div>
 
-<hb-panel title="Проблемные адреса" tip="Адреса последней проверки. Показано до 100 адресов, сначала ошибки." data-roles="admin rk mk rm mar smm mi">
+<hb-panel id="gsc-bad" title="Проблемные адреса" tip="Адреса последней проверки. Показано до 100 адресов, сначала ошибки." data-roles="admin rk mk rm mar smm mi">
   <hb-fresh label="Прогон от" time="2026-12-12T03:00" age="12.12.2026, 03:00" data-roles="admin rk mk rm mar smm mi"></hb-fresh>
 <hb-chips label="Фильтр" data-roles="admin rk mk rm mar smm mi"><hb-option selected count="8" data-l-filter="gsc-problems|">Все</hb-option><hb-option count="3" data-l-filter="gsc-problems|gsc.verdict=err">Ошибки</hb-option><hb-option count="4" data-l-filter="gsc-problems|gsc.verdict=neutral">Нейтральные</hb-option><hb-option count="1" data-l-filter="gsc-problems|gsc.verdict=partial">Частичные</hb-option><hb-option count="2" data-l-filter="gsc-problems|gsc.canon=1">Другой канонический</hb-option></hb-chips>
 

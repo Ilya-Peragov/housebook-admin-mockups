@@ -11,12 +11,12 @@
   <hb-kpi label="Источников" value="7" note="без архивных" data-cnt="ssrc.status=active,paused"></hb-kpi>
   <hb-kpi label="Активных" value="6" note="работают по расписанию" ring="86" data-cnt="ssrc.status=active"></hb-kpi>
   <hb-kpi label="Опубликовано" value="1 618" note="всего по всем источникам" data-cnt-sum="ssrc.pub"></hb-kpi>
-  <hb-kpi label="Диспетчер" value="15 мин" note="интервал запуска"></hb-kpi>
+  <hb-kpi label="Проверка расписаний" value="15 мин" note="как часто запускаются источники"></hb-kpi>
 </hb-kpi-grid>
 
 <hb-notice tone="warn" icon="clock">Phuket Property Show: выполняется, 45 с.<hb-info-tip text="Запущенную работу отменить нельзя, она дойдёт до конца; экран опрашивает состояние раз в 5 секунд до 10 минут."></hb-info-tip></hb-notice>
 <hb-notice tone="ok" icon="circle-check">Новости Пхукета: опубликовано 3 статьи.</hb-notice>
-<hb-notice tone="err" icon="circle-alert">Dubai Market Talks: не хватило суточной доли.<hb-info-tip text="Ошибка запуска: не хватило суточной доли направления. Источник дождётся следующих суток UTC."></hb-info-tip></hb-notice>
+<hb-notice tone="err" icon="circle-alert">Dubai Market Talks не вышел: на сегодня кончилась доля его направления. Источник запустится сам завтра после 07:00 по Бангкоку, делать ничего не нужно.<hb-info-tip text="Ошибка запуска: не хватило суточной доли направления. Источник дождётся следующих суток UTC."></hb-info-tip></hb-notice>
 
 <hb-notice tone="ok" icon="circle-check" data-live-only data-show-if="ssrc:yt1.ran=1">Phuket Property Show: запуск выполнен, опубликована 1 статья.</hb-notice>
 <hb-notice tone="ok" icon="circle-check" data-live-only data-show-if="ssrc:yt2.ran=1">Dubai Market Talks: запуск выполнен, опубликована 1 статья.</hb-notice>
@@ -27,7 +27,7 @@
 <hb-notice tone="ok" icon="circle-check" data-live-only data-show-if="ssrc:tb1.ran=1">Банк тем контент-стратегии: запуск выполнен, опубликована 1 статья.</hb-notice>
 <hb-notice tone="warn" icon="lock" data-live-only data-show-if="scfg:seo-auto.on=0">Автопубликация выключена: запуск источников заблокирован, пока выключатель не включён.</hb-notice>
 
-<div class="ov-grid">
+<div class="stack">
 <hb-panel title="Автопубликация SEO" tip="Главный выключатель действует сразу на все источники, включая «Запустить сейчас». Пока он выключен, не публикуется ничего; источники включаются и ставятся на паузу по отдельности в таблице ниже.">
   <div class="row--gap">
     <hb-switch label="Автопубликация SEO" checked data-roles="admin rk rm mi" data-open="cf-master" data-show-if="scfg:seo-auto.on=1"></hb-switch>
@@ -52,10 +52,10 @@
 <hb-panel title="Источники материалов" tip="Сортировка по дате создания, старые сверху. Режим: «Сразу», «Каждые N ч» или cron-строка в UTC. Источник на паузе диспетчер не запускает.">
   <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: источники"><hb-item icon="refresh" data-roles="admin rk mk rm mar smm mi" data-act="toast:Список источников обновлён">Обновить</hb-item></hb-menu>
   <button slot="actions" type="button" class="btn btn--acc" data-open="m-new" data-roles="admin rk mk rm mar mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить источник</button>
-<hb-col-table id="seo-sources-list" label="Источники материалов" sortable min-width="1120px">
+<hb-col-table data-cols id="seo-sources-list" label="Источники материалов" sortable min-width="1120px">
   <hb-col key="name" label="Название" primary width="minmax(200px, 1.4fr)"></hb-col>
   <hb-col key="type" label="Тип" width="minmax(150px, 1fr)"></hb-col>
-  <hb-col key="ref" label="Реф." width="minmax(160px, 1fr)"></hb-col>
+  <hb-col key="ref" label="Реф." width="minmax(160px, 1fr)" data-narrow-off></hb-col>
   <hb-col key="mode" label="Режим" width="150px"></hb-col>
   <hb-col key="status" label="Статус" width="110px"></hb-col>
   <hb-col key="pub" label="Опубликовано" numeric width="130px"></hb-col>
@@ -211,8 +211,9 @@
 </hb-panel>
 
 <div data-live-only>
-<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
-  <hb-day-timeline label="Журнал действий" data-events="page:sayt-seo-sources">
+<hb-panel title="Мои действия на этой странице">
+  <p class="note">Что вы сами нажимали и меняли на этой странице. Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
+  <hb-day-timeline label="Мои действия на этой странице" data-events="page:sayt-seo-sources">
     <hb-day label="Вчера">
       <hb-event type="status" tone="sys" icon="check" title="Источник добавлен" meta="Анна Петрова" time="10:12">Банк тем контент-стратегии.</hb-event>
     </hb-day>
@@ -280,7 +281,7 @@
 
 <hb-modal id="m-freq" title="Изменить частоту публикаций" size="s" stack data-roles="admin rk mk rm mar mi" data-act="need:#f-mode; $.mode=#f-mode; log:page:sayt-seo-sources|config|clock|in|Частота изменена|{$.name}: {#f-mode}; toast:Частота сохранена: {#f-mode}">
   <hb-text-field id="f-mode" label="Частота" value="24h" hint="24h, cron по UTC или immediate" required></hb-text-field>
-  <hb-notice tone="warn" icon="clock">Расписание cron считается по UTC.<hb-info-tip text="24h - каждые N часов (минимум 1); пять полей cron, например 0 9 * * *; immediate - сразу. Неверный формат окно покажет красной фразой, без изменения запись не уходит."></hb-info-tip></hb-notice>
+  <hb-notice tone="warn" icon="clock">Расписание считается по всемирному времени (UTC).<hb-info-tip text="24h - каждые N часов (минимум 1); пять полей cron, например 0 9 * * *; immediate - сразу. Неверный формат окно покажет красной фразой, без изменения запись не уходит."></hb-info-tip></hb-notice>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
 </hb-modal>

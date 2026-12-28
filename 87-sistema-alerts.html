@@ -6,11 +6,12 @@
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap">
+  <button type="button" class="btn btn--acc" data-take-al data-roles="admin">Взять следующую тревогу</button>
   <button type="button" class="btn" data-roles="admin" data-act="toast:Тревоги обновлены: новых нет"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
 </div>
 
 <p class="note">Тревоги сторожей: что сломалось и кто разбирает.<hb-info-tip text="Журнал тревог от сторожей и автоматических задач. Вернуть тревогу в «открыта» вручную нельзя: она откроется сама, если проблема повторится."></hb-info-tip></p>
-<hb-notice tone="warn" title="Показаны первые 1000" data-roles="admin">Разберите часть, чтобы увидеть остальные.</hb-notice>
+<hb-notice data-mock-only tone="warn" title="Показаны первые 1000" data-roles="admin">Разберите часть, чтобы увидеть остальные.</hb-notice>
 
 <hb-list-screen label="Технические тревоги">
   <hb-option count="5" selected data-l-filter="alerts-list|alert.st=open,taken" data-cnt="alert.st=open,taken">Требуют внимания</hb-option>
@@ -36,7 +37,7 @@
   </hb-list-filter-bar>
 
   <hb-view key="list" label="Список" icon="list" selected>
-    <hb-col-table id="alerts-list" label="Тревоги" sortable min-width="1240px">
+    <hb-col-table id="alerts-list" label="Тревоги" sortable data-pin min-width="1240px">
       <hb-col key="alert" label="Тревога" primary width="minmax(320px, 2fr)"></hb-col>
       <hb-col key="source" label="Источник" width="minmax(160px, 1fr)"></hb-col>
       <hb-col key="state" label="Состояние" width="130px"></hb-col>
@@ -46,7 +47,7 @@
       <hb-col key="esc" label="Эскалация" width="minmax(170px, 1fr)"></hb-col>
 
       <hb-row key="a1" data-ent="alert:a1" open="al-card" tone="warn">
-        <hb-cell sort="Срочная"><span class="hbct__l1"><hb-badge tone="warn">срочная</hb-badge> Расход рекламы выше лимита</span><span class="hbct__l2">Meta №4471: выше на 12%, пауза не прошла.</span></hb-cell>
+        <hb-cell sort="Срочная"><span class="hbct__l1"><hb-badge tone="warn">срочная</hb-badge> Расход рекламы выше лимита</span><span class="note">Реклама тратит деньги сверх лимита (на 12%). Что делать: остановить кампанию №4471 в кабинете Meta.</span></hb-cell>
         <hb-cell><span class="hbct__l1">Автоматизация рекламы</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="warn">Открыта</hb-badge></hb-cell>
         <hb-cell sort="7"><span class="hbct__l1">7</span></hb-cell>
@@ -62,7 +63,7 @@
         </hb-menu>
       </hb-row>
       <hb-row key="a2" data-ent="alert:a2" open="al-card">
-        <hb-cell sort="Обычная"><span class="hbct__l1">Очередь Bitrix24 не разбирается</span><span class="hbct__l2">В очереди 38 событий старше часа.</span></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Очередь Bitrix24 не разбирается</span><span class="note">Заявки и статусы доходят в CRM с опозданием больше часа. Что делать: проверить подключение Bitrix24 в «Интеграциях».</span></hb-cell>
         <hb-cell><span class="hbct__l1">Очередь Bitrix24</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="warn">Открыта</hb-badge></hb-cell>
         <hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell>
@@ -76,7 +77,7 @@
         </hb-menu>
       </hb-row>
       <hb-row key="a3" data-ent="alert:a3" open="al-card">
-        <hb-cell sort="Обычная"><span class="hbct__l1">Каталог из Core: проекты отсечены</span><span class="hbct__l2">Отсечено 14 проектов без цены.</span></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Каталог из Core: проекты отсечены</span><span class="note">14 проектов без цены не видны агентам и клиентам. Что делать: добавить цены в карточках каталога.</span></hb-cell>
         <hb-cell><span class="hbct__l1">Загрузка каталога из Core</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge></hb-cell>
         <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
@@ -90,7 +91,7 @@
         </hb-menu>
       </hb-row>
       <hb-row key="a4" data-ent="alert:a4" open="al-card">
-        <hb-cell sort="Срочная"><span class="hbct__l1"><hb-badge tone="warn">срочная</hb-badge> Платёж партнёру завис</span><span class="hbct__l2">Выплата «в обработке» более 48 часов.</span></hb-cell>
+        <hb-cell sort="Срочная"><span class="hbct__l1"><hb-badge tone="warn">срочная</hb-badge> Платёж партнёру завис</span><span class="note">Партнёр не получил деньги 2 дня. Что делать: финансисту проверить платёж в банке и ответить партнёру.</span></hb-cell>
         <hb-cell><span class="hbct__l1">Сторож выплат</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge></hb-cell>
         <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
@@ -104,7 +105,7 @@
         </hb-menu>
       </hb-row>
       <hb-row key="a5" data-ent="alert:a5" open="al-card">
-        <hb-cell sort="Обычная"><span class="hbct__l1">Проглоченная ошибка записи</span><span class="hbct__l2">Новое нарушение в коде сверх базы сторожа.</span></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Проглоченная ошибка записи</span><span class="note">Если запись не сохранится, сотрудник об этом не узнает. Что делать: передать разработчикам.</span></hb-cell>
         <hb-cell><span class="hbct__l1">Сторож проглоченных ошибок</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge></hb-cell>
         <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
@@ -118,7 +119,7 @@
         </hb-menu>
       </hb-row>
       <hb-row key="a6" data-ent="alert:a6" open="al-card" tone="muted">
-        <hb-cell sort="Обычная"><span class="hbct__l1">Письмо агентам не ушло</span><span class="hbct__l2">Сбой провайдера, повтор прошёл.</span></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Письмо агентам не ушло</span><span class="note">Письмо агентам задержалось, повтором ушло. Что делать: ничего.</span></hb-cell>
         <hb-cell><span class="hbct__l1">Рассылки</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="ok">Разобрана</hb-badge></hb-cell>
         <hb-cell sort="4"><span class="hbct__l1">4</span></hb-cell>
@@ -129,12 +130,13 @@
     </hb-col-table>
   </hb-view>
 
-  <hb-list-foot slot="foot" from="1" to="6" total="6" page="1" pages="1" page-size="30"></hb-list-foot>
+  <hb-list-foot data-foot-auto="alerts-list" slot="foot" from="1" to="6" total="6" page="1" pages="1" page-size="30"></hb-list-foot>
 </hb-list-screen>
 
 <div data-live-only>
-<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
-  <hb-day-timeline label="Журнал действий" data-events="page:sistema-alerts"></hb-day-timeline>
+<hb-panel title="Мои действия на этой странице">
+  <p class="note">Что вы сами нажимали и меняли на этой странице. Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
+  <hb-day-timeline label="Мои действия на этой странице" data-events="page:sistema-alerts"></hb-day-timeline>
 </hb-panel>
 </div>
 <div data-mock-only>
@@ -150,7 +152,7 @@
 
 </div>
 
-<hb-drawer id="al-card" data-f-title="Тревога: {$.alert}" data-f-sub="$.src" title="Тревога: расход рекламы превысил лимит" eyebrow="Срочная, открыта" data-act="toast:Тревога просмотрена">
+<hb-drawer id="al-card" data-f-title="Тревога: {$.alert}" data-f-sub="$.src" title="Тревога: расход рекламы превысил лимит" eyebrow="Срочная, открыта">
   <hb-kv two-cols>
     <hb-fact label="Источник"><span data-f="$.src" data-f-as="text">Автоматизация рекламы</span></hb-fact>
     <hb-fact label="Состояние"><span data-f="$.st" data-f-as="label">Открыта</span></hb-fact>
@@ -186,5 +188,14 @@
 </ul></section>
 
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: иконка hand (нет в спрайте) заменена на user-check в 5 пунктах меню ; нужны компоненты: нет ; не исправить: нет -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+/* берёт верхнюю открытую тревогу: сначала срочные, порядок как в списке */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("[data-take-al]"); if (!b) return;
+  var free = ["a1", "a4", "a2", "a3", "a5", "a6"].map(function (x) { return "alert:" + x; }).filter(function (id) { return HBLive.get(id, "st") === "open"; })[0];
+  if (!free) return HBLive.toast("Открытых тревог без разбирающего нет", "ok");
+  HBLive.run(free + ".st=taken; " + free + ".human=1; " + free + ".by={me}; toast:Вы разбираете: " + HBLive.get(free, "alert") + "; undo", b);
+});
+</script><!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: иконка hand (нет в спрайте) заменена на user-check в 5 пунктах меню ; нужны компоненты: нет ; не исправить: нет -->
 </body></html>

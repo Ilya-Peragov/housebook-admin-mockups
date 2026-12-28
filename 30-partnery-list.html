@@ -11,14 +11,21 @@
   <button type="button" class="btn" data-roles="admin rpo mi" data-act="log:page:partnery-list|export|download|sys|Выгрузка партнёров|CSV на 3 партнёра; toast:Файл CSV сформирован: 3 партнёра"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Экспорт CSV (3)</button>
 </div>
 
-<hb-kpi-grid cols="4">
-  <hb-kpi label="Партнёры" value="3" note="учётные записи роли «партнёр»" data-cnt="puser.kind=partner"></hb-kpi>
-  <hb-kpi label="Доступ открыт" value="2" note="из 3 могут входить" ring="67" data-cnt="puser.access=open & puser.kind=partner" data-cnt-note="puser.kind=partner"></hb-kpi>
-  <hb-kpi label="Вход закрыт" value="1" tone="warn" note="доступ приостановлен" data-cnt="puser.access=closed & puser.kind=partner"></hb-kpi>
-  <hb-kpi label="Страны запущены" value="4 из 8" note="ещё 4 страны ждут" ring="50" tip="ОАЭ, Таиланд, Испания и Турция запущены, Кипр, Черногория, Греция и Панама ждут локального партнёра. Решение о запуске страны принимает владелец по реестру."></hb-kpi>
-</hb-kpi-grid>
 
-<div class="ov-grid">
+
+<hb-panel title="Требует внимания" tip="Страны без партнёра и условия, которые истекают или расторгнуты.">
+  <hb-col-table id="p-attn" label="Страны, где нужно действие" min-width="560px">
+    <hb-col key="c0" label="Страна" width="minmax(160px, 1fr)" primary></hb-col>
+    <hb-col key="c1" label="Что случилось" width="minmax(220px, 1.6fr)"></hb-col>
+    <hb-col key="c2" label="" width="190px"></hb-col>
+    <hb-row key="tr" tone="err" data-ent="terms:tr" data-show-if="terms:tr.contract=terminated"><hb-cell><span class="hbct__l1">Турция</span><span class="hbct__l2">партнёра нет</span></hb-cell><hb-cell><span class="hbct__l1">Договор расторгнут, партнёр вышел</span><span class="hbct__l2">срок был до 28.02.2026</span></hb-cell><hb-cell><a class="btn btn--s" href="31-partnery-waitlist.html" data-roles="admin rpo mpo">Найти кандидата</a></hb-cell></hb-row>
+    <hb-row key="pa" tone="err" data-ent="terms:pa"><hb-cell><span class="hbct__l1">Панама</span><span class="hbct__l2">партнёра нет</span></hb-cell><hb-cell><span class="hbct__l1">Условия истекли 13.10.2026</span><span class="hbct__l2">поиск запрещён</span></hb-cell><hb-cell><a class="btn btn--s" href="34-partnery-terms.html" data-roles="admin fin rpo mpo">Открыть условия</a></hb-cell></hb-row>
+    <hb-row key="cy" tone="warn"><hb-cell><span class="hbct__l1">Кипр</span><span class="hbct__l2">партнёра нет</span></hb-cell><hb-cell><span class="hbct__l1">Страна ждёт партнёра</span><span class="hbct__l2">условия не заведены</span></hb-cell><hb-cell><a class="btn btn--s" href="31-partnery-waitlist.html" data-roles="admin rpo mpo">Найти кандидата</a></hb-cell></hb-row>
+    <hb-row key="me" tone="warn"><hb-cell><span class="hbct__l1">Черногория</span><span class="hbct__l2">партнёра нет</span></hb-cell><hb-cell><span class="hbct__l1">Страна ждёт партнёра</span><span class="hbct__l2">условия не заведены</span></hb-cell><hb-cell><a class="btn btn--s" href="31-partnery-waitlist.html" data-roles="admin rpo mpo">Найти кандидата</a></hb-cell></hb-row>
+    <hb-row key="gr" tone="warn"><hb-cell><span class="hbct__l1">Греция</span><span class="hbct__l2">партнёра нет</span></hb-cell><hb-cell><span class="hbct__l1">Страна ждёт партнёра</span><span class="hbct__l2">условия не заведены</span></hb-cell><hb-cell><a class="btn btn--s" href="31-partnery-waitlist.html" data-roles="admin rpo mpo">Найти кандидата</a></hb-cell></hb-row>
+    <hb-row key="th" tone="warn" data-ent="terms:th" data-show-if="terms:th.contract=resign,terminated"><hb-cell><span class="hbct__l1">Таиланд</span><span class="hbct__l2">Сергей Ким</span></hb-cell><hb-cell><span class="hbct__l1">Договор заканчивается 31.12.2026</span><span class="hbct__l2">осталось 17 дней, переподписать</span></hb-cell><hb-cell><a class="btn btn--s" href="34-partnery-terms.html" data-roles="admin fin rpo mpo">Открыть условия</a></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
 <hb-panel title="Обращения партнёров" tip="Вопрос из Telegram-бота партнёра приходит сюда, ответ уходит в тот же чат. Блок исчезает, когда очередь пуста">
   <hb-col-table id="p-inbox" label="Обращения партнёров">
     <hb-col key="from" label="Партнёр" primary width="minmax(150px, 1fr)"></hb-col>
@@ -42,19 +49,22 @@
     </hb-row>
   </hb-col-table>
 </hb-panel>
-
-<hb-panel title="Покрытие по странам" tip="Партнёр страны и основание допуска.">
-  <hb-col-table id="p-cover" label="Покрытие по странам">
-    <hb-col key="country" label="Страна и партнёр" primary width="minmax(180px, 1fr)"></hb-col>
-    <hb-col key="state" label="Состояние" width="120px"></hb-col>
-    <hb-row key="ae" data-ent="puser:usr_8f21c4" data-show-if="$.kind=partner"><hb-cell><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">Анна Петрова, 02.09.2026</span></hb-cell><hb-cell><hb-badge tone="ok">Занято</hb-badge></hb-cell></hb-row>
-    <hb-row key="ae-vac" tone="warn" data-ent="puser:usr_8f21c4" data-live-only data-show-if="$.kind!=partner"><hb-cell><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">Партнёра нет</span></hb-cell><hb-cell><hb-badge tone="warn">Вакантно</hb-badge></hb-cell></hb-row>
-    <hb-row key="th"><hb-cell><span class="hbct__l1">Таиланд</span><span class="hbct__l2">Сергей Ким, 14.09.2026</span></hb-cell><hb-cell><hb-badge tone="ok">Занято</hb-badge></hb-cell></hb-row>
-    <hb-row key="es"><hb-cell><span class="hbct__l1">Испания</span><span class="hbct__l2">Ольга Ким, 21.10.2026</span></hb-cell><hb-cell><hb-badge tone="ok">Занято</hb-badge></hb-cell></hb-row>
-    <hb-row key="cy" tone="warn"><hb-cell><span class="hbct__l1">Кипр</span><span class="hbct__l2">Партнёра нет</span></hb-cell><hb-cell><hb-badge tone="warn">Вакантно</hb-badge></hb-cell></hb-row>
+<hb-panel title="Работа партнёров" tip="За последние 30 дней. Принято в срок - доля заявок, принятых до конца таймера.">
+  <hb-col-table id="p-work" label="Работа партнёров" min-width="1080px">
+    <hb-col key="c0" label="Партнёр" width="minmax(150px, 1fr)" primary></hb-col>
+    <hb-col key="c1" label="Принято в срок" width="150px"></hb-col>
+    <hb-col key="c2" label="Время принятия" width="160px"></hb-col>
+    <hb-col key="c3" label="Загрузка" width="110px"></hb-col>
+    <hb-col key="c4" label="Конверсия" width="130px"></hb-col>
+    <hb-col key="c5" label="Последняя активность" width="170px"></hb-col>
+    <hb-col key="c6" label="" width="112px"></hb-col>
+    <hb-row key="usr_8f21c4" data-ent="puser:usr_8f21c4" data-show-if="$.kind=partner"><hb-cell><button type="button" class="btn btn--s btn--link" data-open="p-card-1">Анна Петрова</button><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">91%</span><span class="hbct__l2">норма от 90%</span></hb-cell><hb-cell><span class="hbct__l1">18 мин</span><span class="hbct__l2">норма 30 мин</span></hb-cell><hb-cell><button type="button" class="btn btn--s btn--link" data-load="partner:emirates-homes" data-open="p-load">0</button><span class="hbct__l2">открытых заявок</span></hb-cell><hb-cell><span class="hbct__l1">11%</span><span class="hbct__l2">покупок из принятых</span></hb-cell><hb-cell><span class="hbct__l1">12.12.2026 08:55</span><span class="hbct__l2">сегодня</span></hb-cell><hb-cell><button type="button" class="btn btn--s" data-open="p-write" data-roles="admin rpo mpo">Написать</button></hb-cell></hb-row>
+    <hb-row key="usr_3a97d0" data-ent="puser:usr_3a97d0" data-show-if="$.kind=partner"><hb-cell><button type="button" class="btn btn--s btn--link" data-open="p-card-2">Сергей Ким</button><span class="hbct__l2">Таиланд</span></hb-cell><hb-cell><span class="hbct__l1">74%</span><span class="hbct__l2">ниже нормы 90%</span></hb-cell><hb-cell><span class="hbct__l1">1 ч 12 мин</span><span class="hbct__l2">дольше нормы 30 мин</span></hb-cell><hb-cell><button type="button" class="btn btn--s btn--link" data-load="partner:siam-estate" data-open="p-load">0</button><span class="hbct__l2">открытых заявок</span></hb-cell><hb-cell><span class="hbct__l1">6%</span><span class="hbct__l2">покупок из принятых</span></hb-cell><hb-cell><span class="hbct__l1">09.12.2026 17:40</span><span class="hbct__l2">вход закрыт</span></hb-cell><hb-cell><button type="button" class="btn btn--s" data-open="p-write" data-roles="admin rpo mpo">Написать</button></hb-cell></hb-row>
+    <hb-row key="usr_52b6e8" data-ent="puser:usr_52b6e8" data-show-if="$.kind=partner"><hb-cell><button type="button" class="btn btn--s btn--link" data-open="p-card-3">Ольга Ким</button><span class="hbct__l2">Испания</span></hb-cell><hb-cell><span class="hbct__l1">88%</span><span class="hbct__l2">ниже нормы 90%</span></hb-cell><hb-cell><span class="hbct__l1">26 мин</span><span class="hbct__l2">норма 30 мин</span></hb-cell><hb-cell><button type="button" class="btn btn--s btn--link" data-load="partner:costa-sol" data-open="p-load">0</button><span class="hbct__l2">открытых заявок</span></hb-cell><hb-cell><span class="hbct__l1">8%</span><span class="hbct__l2">покупок из принятых</span></hb-cell><hb-cell><span class="hbct__l1">11.12.2026 19:02</span><span class="hbct__l2">3 дня назад</span></hb-cell><hb-cell><button type="button" class="btn btn--s" data-open="p-write" data-roles="admin rpo mpo">Написать</button></hb-cell></hb-row>
   </hb-col-table>
 </hb-panel>
-</div>
+
+
 
 <hb-tabs label="Локальные партнёры">
   <hb-tab panel="p-tab-list" count="3" selected data-cnt="puser.kind=partner">Локальные партнёры</hb-tab>
@@ -70,13 +80,13 @@
     <hb-date-range slot="trail" compact label="Заведён" preset="all"></hb-date-range>
   </hb-list-filter-bar>
 
-  <hb-col-table id="p-list" label="Локальные партнёры" sortable min-width="1380px">
+  <hb-col-table data-cols data-pin id="p-list" label="Локальные партнёры" sortable min-width="1000px">
     <hb-col key="name" label="Партнёр" primary width="minmax(220px, 1.4fr)"></hb-col>
-    <hb-col key="id" label="User ID" width="136px"></hb-col>
+    <hb-col key="id" label="User ID" width="136px" data-off></hb-col>
     <hb-col key="access" label="Доступ" width="150px"></hb-col>
-    <hb-col key="show" label="Витрина" width="170px"></hb-col>
+    <hb-col key="show" label="Витрина" width="170px" data-off></hb-col>
     <hb-col key="countries" label="Страны" width="minmax(130px, 1fr)"></hb-col>
-    <hb-col key="brands" label="Бренды" width="minmax(150px, 1fr)"></hb-col>
+    <hb-col key="brands" label="Бренды" width="minmax(150px, 1fr)" data-off></hb-col>
     <hb-col key="login" label="Последний вход" width="140px"></hb-col>
     <hb-col key="act" label="Активность" width="minmax(150px, 1fr)"></hb-col>
     <hb-row key="p1" open="p-card-1" data-ent="puser:usr_8f21c4" data-show-if="$.kind=partner">
@@ -89,6 +99,7 @@
       <hb-cell sort="2026-12-12 08:55"><span class="hbct__l1">12.12.2026 08:55</span></hb-cell>
       <hb-cell><span class="hbct__l1">Подборки 31, видео 4</span><span class="hbct__l2">сегодня</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия партнёра Анна Петрова">
+        <hb-item icon="message-circle" open="p-write" data-roles="admin rpo mpo">Написать</hb-item>
         <hb-item icon="pencil" open="p-edit" data-roles="admin rpo mpo mi">Изменить витрину</hb-item>
         <hb-item icon="globe" open="p-countries" data-roles="admin rpo mpo">Назначить страны</hb-item>
         <hb-item icon="lock" open="p-close" data-roles="admin rpo mpo mi" data-show-if="$.access=open">Закрыть вход</hb-item>
@@ -107,6 +118,7 @@
       <hb-cell sort="2026-11-28 14:10"><span class="hbct__l1">28.11.2026 14:10</span></hb-cell>
       <hb-cell><span class="hbct__l1">Подборки 12, видео 0</span><span class="hbct__l2">3 дня назад</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия партнёра Сергей Ким">
+        <hb-item icon="message-circle" open="p-write" data-roles="admin rpo mpo">Написать</hb-item>
         <hb-item icon="pencil" open="p-edit" data-roles="admin rpo mpo mi">Изменить витрину</hb-item>
         <hb-item icon="globe" open="p-countries" data-roles="admin rpo mpo">Назначить страны</hb-item>
         <hb-item icon="lock-open" open="p-reopen" data-roles="admin rpo mpo mi" data-show-if="$.access=closed">Вернуть вход</hb-item>
@@ -124,6 +136,7 @@
       <hb-cell sort="2026-12-10 19:02"><span class="hbct__l1">10.12.2026 19:02</span></hb-cell>
       <hb-cell><span class="hbct__l1">Подборки 17, видео 2</span><span class="hbct__l2">2 дня назад</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия партнёра Ольга Ким">
+        <hb-item icon="message-circle" open="p-write" data-roles="admin rpo mpo">Написать</hb-item>
         <hb-item icon="pencil" open="p-edit" data-roles="admin rpo mpo mi">Изменить витрину</hb-item>
         <hb-item icon="globe" open="p-countries" data-roles="admin rpo mpo">Назначить страны</hb-item>
         <hb-item icon="lock" open="p-close" data-roles="admin rpo mpo mi" data-show-if="$.access=open">Закрыть вход</hb-item>
@@ -205,6 +218,7 @@
       <hb-cell sort="2026-12-14 00:00"><span class="hbct__l1">Не входил</span></hb-cell>
       <hb-cell><span class="hbct__l1">Подборки 0, видео 0</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия нового партнёра">
+        <hb-item icon="message-circle" open="p-write" data-roles="admin rpo mpo">Написать</hb-item>
         <hb-item icon="pencil" open="p-edit" data-roles="admin rpo mpo mi">Изменить витрину</hb-item>
         <hb-item icon="globe" open="p-countries" data-roles="admin rpo mpo">Назначить страны</hb-item>
         <hb-item icon="lock" open="p-close" data-roles="admin rpo mpo mi" data-show-if="$.access=open">Закрыть вход</hb-item>
@@ -228,6 +242,17 @@
   </hb-col-table>
 </div>
 
+<hb-panel title="Покрытие по странам" tip="Партнёр страны и основание допуска.">
+  <hb-col-table id="p-cover" label="Покрытие по странам">
+    <hb-col key="country" label="Страна и партнёр" primary width="minmax(180px, 1fr)"></hb-col>
+    <hb-col key="state" label="Состояние" width="120px"></hb-col>
+    <hb-row key="ae" data-ent="puser:usr_8f21c4" data-show-if="$.kind=partner"><hb-cell><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">Анна Петрова, 02.09.2026</span></hb-cell><hb-cell><hb-badge tone="ok">Занято</hb-badge></hb-cell></hb-row>
+    <hb-row key="ae-vac" tone="warn" data-ent="puser:usr_8f21c4" data-live-only data-show-if="$.kind!=partner"><hb-cell><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">Партнёра нет</span></hb-cell><hb-cell><hb-badge tone="warn">Вакантно</hb-badge></hb-cell></hb-row>
+    <hb-row key="th"><hb-cell><span class="hbct__l1">Таиланд</span><span class="hbct__l2">Сергей Ким, 14.09.2026</span></hb-cell><hb-cell><hb-badge tone="ok">Занято</hb-badge></hb-cell></hb-row>
+    <hb-row key="es"><hb-cell><span class="hbct__l1">Испания</span><span class="hbct__l2">Ольга Ким, 21.10.2026</span></hb-cell><hb-cell><hb-badge tone="ok">Занято</hb-badge></hb-cell></hb-row>
+    <hb-row key="cy" tone="warn"><hb-cell><span class="hbct__l1">Кипр</span><span class="hbct__l2">Партнёра нет</span></hb-cell><hb-cell><hb-badge tone="warn">Вакантно</hb-badge></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
 <hb-panel title="Создано партнёрами" tip="Колонки «Сегодня», «Неделя», «Месяц» - подборки; сторителлинги и видео - за месяц. Время московское. Сторителлинги считаются с 11.06.2026">
   <hb-col-table id="p-made" label="Создано локальными партнёрами" sortable>
     <hb-col key="name" label="Партнёр" primary width="minmax(170px, 1.2fr)"></hb-col>
@@ -271,10 +296,10 @@
         <hb-col key="id" label="Заявка" width="168px"></hb-col>
         <hb-col key="client" label="Клиент" primary width="minmax(160px, 1fr)"></hb-col>
         <hb-col key="st" label="Статус" width="140px"></hb-col>
-        <hb-row key="e1" data-ent="app:HB-30141" data-show-if="$.partner=partner:emirates-homes"><hb-cell><span class="hbct__l1">HB-30141</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Клиент А. Морозов</span></hb-cell><hb-cell><hb-badge status="selection" data-f="$.status"></hb-badge></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки HB-30141"><hb-item icon="arrow-right" data-act="go:23-zayavki-card-cs.html">Открыть заявку</hb-item><hb-item icon="arrow-left-right" open="p-transfer" data-roles="admin rpo mpo">Передать заявку</hb-item></hb-menu></hb-row>
-        <hb-row key="e2" data-ent="prj:58301" data-show-if="$.partner=partner:emirates-homes"><hb-cell><span class="hbct__l1">58301</span><span class="hbct__l2">ОАЭ, Dubai Hills</span></hb-cell><hb-cell><span class="hbct__l1">Клиент А. Морозов</span></hb-cell><hb-cell><hb-badge status="showing" data-f="$.status"></hb-badge></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки 58301"><hb-item icon="arrow-right" data-act="go:23-zayavki-card-cs.html">Открыть заявку</hb-item><hb-item icon="arrow-left-right" open="p-transfer" data-roles="admin rpo mpo">Передать заявку</hb-item></hb-menu></hb-row>
+        <hb-row key="e1" data-ent="app:HB-30141" data-show-if="$.partner=partner:emirates-homes"><hb-cell><span class="hbct__l1">HB-30141</span><span class="hbct__l2">ОАЭ</span></hb-cell><hb-cell><span class="hbct__l1">Андрей Морозов</span></hb-cell><hb-cell><hb-badge status="selection" data-f="$.status"></hb-badge></hb-cell>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки HB-30141"><hb-item icon="arrow-right" data-act="go:23-zayavki-card-cs.html">Открыть заявку</hb-item><hb-item icon="arrow-left-right" open="cs-swap" data-roles="admin rpo mpo">Передать заявку</hb-item></hb-menu></hb-row>
+        <hb-row key="e2" data-ent="prj:58301" data-show-if="$.partner=partner:emirates-homes"><hb-cell><span class="hbct__l1">58301</span><span class="hbct__l2">ОАЭ, Dubai Hills</span></hb-cell><hb-cell><span class="hbct__l1">Андрей Морозов</span></hb-cell><hb-cell><hb-badge status="showing" data-f="$.status"></hb-badge></hb-cell>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки 58301"><hb-item icon="arrow-right" data-act="go:23-zayavki-card-cs.html">Открыть заявку</hb-item><hb-item icon="arrow-left-right" open="cs-swap" data-roles="admin rpo mpo">Передать заявку</hb-item></hb-menu></hb-row>
       </hb-col-table>
     </hb-panel>
     <hb-panel title="Оценки партнёра" data-roles="admin rpo mpo rm mar mi">
@@ -320,11 +345,20 @@
   <button slot="foot" type="button" class="btn btn--acc" data-open="p-edit" data-roles="admin rpo mpo mi">Изменить витрину</button>
 </hb-drawer>
 
+<hb-modal id="p-write" title="Написать партнёру" data-f-title="Написать: {$.name}" size="s" stack data-roles="admin rpo mpo">
+  <hb-select id="pw-ch" label="Канал"><hb-option selected>Telegram</hb-option><hb-option>WhatsApp</hb-option><hb-option>Email</hb-option></hb-select>
+  <hb-textarea id="pw-text" label="Сообщение" rows="4" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#pw-text; log:$|write|message-circle|wa|Сообщение партнёру|{#pw-text}; clear:#pw-text; toast:Сообщение отправлено, оно в истории партнёра">Отправить сообщение</button>
+</hb-modal>
+
+<hb-drawer id="p-load" title="Открытые заявки партнёра" width="560"><div id="p-load-box"></div></hb-drawer>
+
 <hb-modal id="p-bcast" title="Рассылка в Telegram" size="s" stack data-roles="admin rpo mi">
-  <hb-notice tone="warn" icon="send" title="11 получателей">Всем партнёрам с Telegram, отменить нельзя.</hb-notice>
+  <hb-notice tone="warn" icon="send" title="Получатели: все действующие партнёры с Telegram">Отменить рассылку нельзя.</hb-notice>
   <hb-textarea id="pb-text" label="Текст" rows="5" required></hb-textarea>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#pb-text; log:page:partnery-list|bcast|send|in|Рассылка в Telegram|{#pb-text}; toast:Рассылка отправлена 11 партнёрам">Отправить всем</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#pb-text; log:page:partnery-list|bcast|send|in|Рассылка в Telegram|{#pb-text}; toast:Рассылка отправлена партнёрам с Telegram">Отправить всем</button>
 </hb-modal>
 
 <hb-modal id="p-add" title="Добавить партнёра" size="m" stack data-roles="admin">
@@ -347,7 +381,7 @@
   <button slot="foot" type="button" class="btn btn--acc" data-act="need:#pa-first,#pa-last,#pa-email,#pa-phone; if:#pa-phone=+971 50 000 00 55|open:p-link-existing; ifnot:#pa-phone=+971 50 000 00 55|puser:new30.exists=1\; puser:new30.name={#pa-first} {#pa-last}\; puser:new30.first=#pa-first\; puser:new30.last=#pa-last\; puser:new30.phone=#pa-phone\; puser:new30.email=#pa-email\; puser:new30.brands=#pa-brands\; log:puser:new30|create|plus|in|Партнёр добавлен|Письмо для установки пароля ушло на {#pa-email}\; toast:Партнёр {#pa-first} {#pa-last} добавлен">Создать</button>
 </hb-modal>
 
-<hb-confirm id="p-link-existing" title="Телефон уже занят" confirm="Привязать" data-roles="admin" data-act="puser:new30.exists=1; puser:new30.name={#pa-first} {#pa-last}; puser:new30.first=#pa-first; puser:new30.last=#pa-last; puser:new30.phone=#pa-phone; puser:new30.email=#pa-email; puser:new30.brands=#pa-brands; puser:new30.linked=1; close:p-add; log:puser:new30|create|plus|in|Партнёр добавлен|Письмо для установки пароля ушло на {#pa-email}; log:puser:new30|link|link|in|Привязан к участнику|Клиент Н. Ершов; toast:Партнёр {#pa-first} {#pa-last} добавлен и привязан к участнику Клиент Н. Ершов">Найден участник без учётной записи: Клиент Н. Ершов. Привязать к нему партнёра?</hb-confirm>
+<hb-confirm id="p-link-existing" title="Телефон уже занят" confirm="Привязать" data-roles="admin" data-act="puser:new30.exists=1; puser:new30.name={#pa-first} {#pa-last}; puser:new30.first=#pa-first; puser:new30.last=#pa-last; puser:new30.phone=#pa-phone; puser:new30.email=#pa-email; puser:new30.brands=#pa-brands; puser:new30.linked=1; close:p-add; log:puser:new30|create|plus|in|Партнёр добавлен|Письмо для установки пароля ушло на {#pa-email}; log:puser:new30|link|link|in|Привязан к участнику|Николай Ершов; toast:Партнёр {#pa-first} {#pa-last} добавлен и привязан к участнику Николай Ершов">Найден участник без учётной записи: Николай Ершов. Привязать к нему партнёра?</hb-confirm>
 
 <hb-modal id="p-edit" title="Изменить витрину" data-f-title="Витрина: {$.name}" size="m" stack data-roles="admin rpo mpo mi">
   <div class="hb-grid hb-grid--2">
@@ -404,12 +438,6 @@
   <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#pn-country; $.countries=#pn-country; log:$|countries|globe|in|Заведён в список страны|{#pn-country}, основание: решение владельца от 02.09.2026; toast:Партнёр заведён в список страны {#pn-country}">Завести</button>
 </hb-modal>
 
-<hb-modal id="p-transfer" title="Передать заявку" size="xs" stack data-roles="admin rpo mpo">
-  <hb-select id="pt-to" label="Новый исполнитель" required><hb-option value="partner:siam-estate">Сергей Ким</hb-option><hb-option value="partner:costa-sol">Ольга Ким</hb-option></hb-select>
-  <hb-textarea id="pt-reason" label="Причина" rows="2" required></hb-textarea>
-  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#pt-to,#pt-reason; $.partner=#pt-to; log:$|partner|arrow-left-right|in|Заявка передана|Новый исполнитель: {#pt-to}. Причина: {#pt-reason}; toast:Заявка передана, у прежнего партнёра её больше нет">Передать</button>
-</hb-modal>
 
 <hb-modal id="p-reply" title="Обращение партнёра" size="s" stack>
   <hb-thread label="Переписка с партнёром">
@@ -476,6 +504,33 @@
 
 </div></main></div>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+/* «Загрузка»: число и список в шторке берутся из одних и тех же заявок */
+(function () {
+  function open_(partner) {
+    var L = window.HBLive;
+    return Object.keys(window.HBLIVE_DATA.seed).filter(function (e) {
+      return /^(app|prj):/.test(e) && L.get(e, "partner") === partner && L.get(e, "exists") !== "0" && !/^(lost|spam|deal|won)$/.test(L.get(e, "status"));
+    });
+  }
+  function render() {
+    document.querySelectorAll("[data-load]").forEach(function (b) { var n = String(open_(b.getAttribute("data-load")).length); if (b.textContent !== n) b.textContent = n; });
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-load]");
+    if (!b) return;
+    var esc = window.HB.esc, L = window.HBLive;
+    document.getElementById("p-load-box").innerHTML = '<hb-col-table id="p-load-tbl" label="Открытые заявки" min-width="420px"><hb-col key="n" label="Заявка" primary width="140px"></hb-col><hb-col key="c" label="Страна или проект" width="minmax(180px, 1fr)"></hb-col><hb-col key="d" label="Срок" width="170px"></hb-col>' +
+      open_(b.getAttribute("data-load")).map(function (e) {
+        var w = window.HBWork.get(e, "due");
+        return '<hb-row key="' + e + '"><hb-cell><a class="hbct__l1" href="23-zayavki-card-cs.html?card=' + e + '" data-card="' + e + '">' + esc(e.slice(e.indexOf(":") + 1)) + '</a></hb-cell><hb-cell><span class="hbct__l1">' + esc(L.get(e, "country") || "-") + "</span></hb-cell><hb-cell>" + window.HBWork.html("due", w) + "</hb-cell></hb-row>";
+      }).join("") + "</hb-col-table>";
+  }, true);
+  document.addEventListener("hb-live-ready", render);
+  document.addEventListener("hb-live-applied", render);
+})();
+</script>
+
 <!-- CHECK: строк прав 17/17, пунктов BIT-145 0/0 (отдельных нет), самописного: 0, исправлено: класс grid заменён на grid grid--2 (в ките только grid--N) в двух окнах; четыре значка, которых нет в спрайте (flag, archive, user-round, repeat), заменены на map-pin, inbox, user-cog, arrow-left-right ; нужны компоненты: раскрывашка (HbDisclose) для «Покрытие по странам» ; не исправить: нет -->
 </body>
 </html>

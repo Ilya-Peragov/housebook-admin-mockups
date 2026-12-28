@@ -68,6 +68,7 @@ HBLiveDefine({
     "ovr:payouts": { name: "Выплаты на одобрение", read: "0" },
     "ovr:mats": { name: "Материалы на согласовании", read: "0" },
     "ovr:fbk": { name: "Обращения сотрудников", read: "0" },
+    "ovr:dlg": { name: "Переписки, ждут ответа", read: "0" },
     "ovr:pq": { name: "Обращения партнёров", read: "0" },
 
     /* ===== 01: личный Telegram-бот (admin), на странице сейчас «не подключён» ===== */
@@ -82,12 +83,12 @@ HBLiveDefine({
     "ovp:convo": { period: "Месяц" },
 
     /* ===== 04: клиенты прогрева (канон 14.12.2026: Морозов 58210 на 04 заменён на А. Иванова, Сделка 58485, как на странице 19) ===== */
-    "wcl:ivanov": { phone: "+971 50 000 00 31", name: "А. Иванов", deal: "Заявка 58485", phase: "cold", act: "active", stuck: "1", changed: "0" },
-    "wcl:ahmetova": { phone: "+7 700 000 00 02", name: "Б. Ахметова", deal: "Заявка 58177", phase: "warm", act: "active", stuck: "0", changed: "0" },
-    "wcl:lim": { phone: "+66 80 000 00 03", name: "В. Лим", deal: "Заявка 58102", phase: "hot", act: "active", stuck: "0", changed: "0" },
-    "wcl:orlova": { phone: "+34 600 00 00 04", name: "Г. Орлова", deal: "Заявка 57990", phase: "cold", act: "noconsent", stuck: "1", changed: "0" },
-    "wcl:han": { phone: "+971 50 000 00 05", name: "Д. Хан", deal: "Заявка 57884", phase: "react", act: "active", stuck: "0", changed: "0" },
-    "wcl:novak": { phone: "+971 50 000 00 06", name: "Е. Новак", deal: "Заявка 57712", phase: "cold", act: "paused", stuck: "0", changed: "0" },
+    "wcl:ivanov": { phone: "+971 50 000 00 31", name: "Алексей Иванов", deal: "Заявка 58485", phase: "cold", act: "active", stuck: "1", changed: "0" },
+    "wcl:ahmetova": { phone: "+7 700 000 00 02", name: "Ботагоз Ахметова", deal: "Заявка 58177", phase: "warm", act: "active", stuck: "0", changed: "0" },
+    "wcl:lim": { phone: "+66 80 000 00 03", name: "Виктория Лим", deal: "Заявка 58102", phase: "hot", act: "active", stuck: "0", changed: "0" },
+    "wcl:orlova": { phone: "+34 600 00 00 04", name: "Галия Орлова", deal: "Заявка 57990", phase: "cold", act: "noconsent", stuck: "1", changed: "0" },
+    "wcl:han": { phone: "+971 50 000 00 05", name: "Дина Хан", deal: "Заявка 57884", phase: "react", act: "active", stuck: "0", changed: "0" },
+    "wcl:novak": { phone: "+971 50 000 00 06", name: "Ева Новак", deal: "Заявка 57712", phase: "cold", act: "paused", stuck: "0", changed: "0" },
 
     /* ===== 06: разборы диалогов (лента) ===== */
     "cvd:d58104": { deal: "58104", partner: "Phuket Homes Ltd", verdict: "problem", sent: "neg", step: "no", rerun: "0" },
@@ -106,3 +107,17 @@ HBLiveDefine({
     "page:obzor-convo": { name: "Журнал страницы 06" }
   }
 });
+
+/* 01 «Моя работа сегодня»: у руководителя и менеджера партнёрского отдела свои следующие шаги (остальные поля заявок задают разделы) */
+(function () {
+  var seed = {};
+  [["app:HB-30150", "Елена Ким", "Напомнить партнёру принять заявку", "14.12.2026 13:00", "-"],
+    ["app:HB-30192", "Елена Ким", "Проверить, принял ли партнёр заявку", "14.12.2026 10:00", "-"],
+    ["app:HB-30142", "Елена Ким", "Ответить партнёру по клиенту", "13.12.2026 18:00", "13.12.2026 15:20"],
+    ["app:HB-30169", "Дмитрий Орлов", "Передать другому партнёру: время принятия вышло", "12.12.2026 18:00", "-"],
+    ["app:HB-30141", "Дмитрий Орлов", "Проверить подборку партнёра", "14.12.2026 16:00", "-"]
+  ].forEach(function (r) { seed[r[0]] = { nextOwner: r[1], nextText: r[2], nextAt: r[3], due: r[3], waitFrom: r[4] }; });
+  HBLiveDefine({ seed: seed });
+})();
+/* 01 «Команда»: медиана первого ответа за месяц, минуты (вымышленные) */
+window.HB_TEAM_RESP = { "Анна Петрова": 18, "Илья Волков": 42, "Сергей Ким": 26 };

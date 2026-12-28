@@ -5,71 +5,93 @@
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
-<p class="note">Реестр карточек каталога. <hb-info-tip text="Найти карточку, увидеть её состояние (опубликована ли, нет ли замка, есть ли коридор, комиссия, источник цены, остаток юнитов) и быстро включить, скрыть или отметить избранной."></hb-info-tip></p>
-
 <div class="row--gap">
   <button type="button" class="btn btn--acc" data-open="pj-card-new" data-roles="admin rk mk mi" data-view="rpo mpo" data-ctx="cat:new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Новый проект</button>
   <button type="button" class="btn" data-open="pj-notpub" data-roles="admin rk mk"><svg class="ic" aria-hidden="true"><use href="#i-circle-alert"/></svg>Не попали на сайт</button>
-  <button type="button" class="btn" data-open="pj-imports" data-roles="admin rk mk"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Импорты</button>
-  <button type="button" class="btn" data-open="pj-drive" data-roles="admin rk mk"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Из Drive</button>
-  <button type="button" class="btn" data-open="pj-comm-import" data-roles="admin rpo rk mi"><svg class="ic" aria-hidden="true"><use href="#i-percent"/></svg>Загрузить комиссии</button>
-  <hb-select label="Страна выгрузки" small data-roles="admin rk mi">
-    <hb-option selected>Все страны</hb-option><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option>
-  </hb-select>
-  <button type="button" class="btn" data-roles="admin rk mi" data-act="toast:Выгрузка проектов сформирована: файл готов"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить</button>
+  <hb-menu label="Ещё" data-roles="admin rpo rk mk mi">
+    <hb-item icon="history" open="pj-imports" data-roles="admin rk mk">Импорты</hb-item>
+    <hb-item icon="folder" open="pj-drive" data-roles="admin rk mk">Из Drive</hb-item>
+    <hb-item icon="percent" open="pj-comm-import" data-roles="admin rpo rk mi">Загрузить комиссии</hb-item>
+    <hb-item icon="download" open="pj-export" data-roles="admin rk mi">Выгрузить</hb-item>
+  </hb-menu><span class="note">Реестр карточек каталога. <hb-info-tip text="Найти карточку, увидеть её состояние (опубликована ли, нет ли замка, есть ли коридор, комиссия, источник цены, остаток юнитов) и быстро включить, скрыть или отметить избранной."></hb-info-tip></span>
 </div>
 
-<hb-notice tone="warn" title="Возможно распродан: 2 проекта" icon="circle-alert" data-roles="admin rk mk mi" data-show-if="cat:p3.pub=1">
-  Решает человек: «Скрыть» в строке.<hb-info-tip text="Активные карточки, которых нет в выгрузке поставщика два обновления подряд. Автоскрытия нет."></hb-info-tip>
-</hb-notice>
-<hb-notice tone="warn" title="Возможно распродан: 1 проект" icon="circle-alert" data-roles="admin rk mk mi" data-live-only data-show-if="cat:p3.pub=0">
-  Решает человек: «Скрыть» в строке.<hb-info-tip text="Активные карточки, которых нет в выгрузке поставщика два обновления подряд. Автоскрытия нет."></hb-info-tip>
+<hb-notice tone="warn" title="Возможно распроданные" icon="circle-alert" data-roles="admin rk mk mi" data-show-if="cat:p3.maybe=1">
+  Активных проектов нет в выгрузке поставщика два обновления подряд: <b data-cnt="cat.maybe=1">1</b>. Решает человек.<hb-info-tip text="Автоскрытия нет: «Скрыть» в строке."></hb-info-tip>
+  <button slot="action" type="button" class="btn btn--s" data-l-filter="pj-list|cat.maybe=1">Показать</button>
 </hb-notice>
 
 <hb-list-screen label="Проекты каталога">
-  <hb-option count="1284" selected data-cnt="cat.exists=1">Все проекты</hb-option>
-
+  
   <hb-kpi-grid slot="stats" cols="3">
     <hb-kpi label="Всего" value="1284" data-cnt="cat.exists=1" note="карточек в каталоге"></hb-kpi>
-    <hb-kpi label="Опубликованы" value="1071" data-cnt="cat.pub=1 & cat.exists=1" note="из 1284 видны на сайте" ring="83"></hb-kpi>
-    <hb-kpi label="Скрыты" value="213" data-cnt="cat.pub=0 & cat.exists=1" note="не видны на сайте"></hb-kpi>
-    <hb-kpi label="Без комиссии" value="96" data-cnt="cat.comm=none & cat.exists=1" note="комиссия не заведена" tone="warn"></hb-kpi>
-    <hb-kpi label="Без коридора" value="14" data-cnt="cat.corridor=none & cat.exists=1" note="прайс не принимается" tone="warn"></hb-kpi>
-    <hb-kpi label="Без источника" value="58" data-cnt="cat.src=none & cat.exists=1" note="цену никто не ведёт" tone="warn"></hb-kpi>
+    <hb-kpi data-l-filter="pj-list|cat.pub=1" label="Опубликованы" value="1071" data-cnt="cat.pub=1 & cat.exists=1" note="из 1284 видны на сайте" ring="83"></hb-kpi>
+    <hb-kpi data-l-filter="pj-list|cat.pub=0" label="Скрыты" value="213" data-cnt="cat.pub=0 & cat.exists=1" note="не видны на сайте"></hb-kpi>
+    <hb-kpi data-l-filter="pj-list|cat.comm=none" label="Без комиссии" value="96" data-cnt="cat.comm=none & cat.exists=1" note="комиссия не заведена" tone="warn"></hb-kpi>
+    <hb-kpi data-l-filter="pj-list|cat.corridor=none" label="Без коридора" value="14" data-cnt="cat.corridor=none & cat.exists=1" note="прайс не принимается" tone="warn"></hb-kpi>
+    <hb-kpi data-l-filter="pj-list|cat.src=none" label="Без источника" value="58" data-cnt="cat.src=none & cat.exists=1" note="цену никто не ведёт" tone="warn"></hb-kpi>
   </hb-kpi-grid>
 
-  <hb-list-filter-bar slot="filters" search="Название или застройщик" for="pj-list" label="Фильтры проектов">
-    <hb-filter label="Избранные" all="Все">
-      <hb-option>Избранные</hb-option><hb-option>Не избранные</hb-option>
+  <hb-list-filter-bar slot="filters" search="Название или застройщик" for="pj-list" data-l-search="name,dev" label="Фильтры проектов">
+    <hb-filter label="Возможно распроданные" all="Все по остатку" data-l-field="maybe">
+      <hb-option value="1">Возможно распроданные</hb-option>
     </hb-filter>
-    <hb-filter label="Бренд" all="Все бренды">
-      <hb-option>Housebook</hb-option><hb-option>Housebook Invest</hb-option><hb-option>Housebook Asia</hb-option>
+    <hb-filter label="Избранные" all="Все" data-l-field="fav">
+      <hb-option value="1">Избранные</hb-option><hb-option value="0">Не избранные</hb-option>
     </hb-filter>
-    <hb-filter label="Публикация" all="Все статусы">
-      <hb-option>Опубликованные</hb-option><hb-option>Скрытые</hb-option>
+    <hb-filter label="Бренд" all="Все бренды" data-l-field="brand">
+      <hb-option value="Housebook||Housebook, Housebook Invest||Housebook,Housebook Invest||Housebook, Housebook Asia||Housebook,Housebook Asia||Housebook, Housebook Invest, Housebook Asia||Housebook,Housebook Invest,Housebook Asia">Housebook</hb-option><hb-option value="Housebook Invest||Housebook, Housebook Invest||Housebook,Housebook Invest||Housebook Invest, Housebook Asia||Housebook Invest,Housebook Asia||Housebook, Housebook Invest, Housebook Asia||Housebook,Housebook Invest,Housebook Asia">Housebook Invest</hb-option><hb-option value="Housebook Asia||Housebook, Housebook Asia||Housebook,Housebook Asia||Housebook Invest, Housebook Asia||Housebook Invest,Housebook Asia||Housebook, Housebook Invest, Housebook Asia||Housebook,Housebook Invest,Housebook Asia">Housebook Asia</hb-option>
     </hb-filter>
-    <hb-filter label="Источник цены" all="Все цены">
-      <hb-option count="58">Без источника цены</hb-option>
+    <hb-filter label="Публикация" all="Все статусы" data-l-field="pub">
+      <hb-option value="1">Опубликованные</hb-option><hb-option value="0">Скрытые</hb-option>
     </hb-filter>
-    <hb-filter label="Коридор" all="Все коридоры">
-      <hb-option count="14">Без коридора</hb-option>
+    <hb-filter label="Источник цены" all="Все цены" data-l-field="src">
+      <hb-option value="none" count="58">Без источника цены</hb-option>
     </hb-filter>
-    <hb-filter label="Комиссия" all="Все комиссии">
-      <hb-option count="96">Без комиссии</hb-option><hb-option count="22">Комиссии нет</hb-option>
+    <hb-filter label="Коридор" all="Все коридоры" data-l-field="corridor">
+      <hb-option value="none" count="14">Без коридора</hb-option>
     </hb-filter>
-    <hb-filter label="Страна" all="Все страны">
-      <hb-option count="370">ОАЭ</hb-option><hb-option count="214">Таиланд</hb-option><hb-option count="147">Испания</hb-option><hb-option count="271">Турция</hb-option>
+    <hb-filter label="Комиссия" all="Все комиссии" data-l-field="commState">
+      <hb-option value="Не выяснили" count="96">Без комиссии</hb-option><hb-option value="Комиссии нет" count="22">Комиссии нет</hb-option>
     </hb-filter>
-    <hb-filter label="Город" all="Все города">
-      <hb-option>Дубай</hb-option><hb-option>Абу-Даби</hb-option><hb-option>Пхукет</hb-option><hb-option>Марбелья</hb-option>
+    <hb-filter label="Страна" all="Все страны" data-l-field="country">
+      <hb-option value="ОАЭ" count="370">ОАЭ</hb-option><hb-option value="Таиланд" count="214">Таиланд</hb-option><hb-option value="Испания" count="147">Испания</hb-option><hb-option value="Турция" count="271">Турция</hb-option>
     </hb-filter>
-    <hb-filter label="Застройщик" all="Все застройщики">
-      <hb-option>Emirates Homes</hb-option><hb-option>Siam Estate</hb-option><hb-option>Costa Sol Group</hb-option><hb-option>Bay Developments</hb-option>
+    <hb-filter label="Город" all="Все города" data-l-field="city">
+      <hb-option value="Дубай">Дубай</hb-option><hb-option value="Абу-Даби">Абу-Даби</hb-option><hb-option value="Пхукет">Пхукет</hb-option><hb-option value="Марбелья">Марбелья</hb-option><hb-option value="Анталья">Анталья</hb-option><hb-option value="Бодрум">Бодрум</hb-option>
     </hb-filter>
-    <hb-filter label="Сортировка" all="Новые">
-      <hb-option>Старые</hb-option><hb-option>А-Я</hb-option><hb-option>Больше юнитов</hb-option><hb-option>Опубликованные</hb-option><hb-option>Скрытые</hb-option>
+    <hb-filter label="Застройщик" all="Все застройщики" data-l-field="dev">
+      <hb-option value="Emirates Homes">Emirates Homes</hb-option><hb-option value="Siam Estate">Siam Estate</hb-option><hb-option value="Costa Sol Group">Costa Sol Group</hb-option><hb-option value="Bay Developments">Bay Developments</hb-option><hb-option value="Нет в справочнике">Нет в справочнике</hb-option><hb-option value="Не указан">Не указан</hb-option>
+    </hb-filter>
+    <hb-filter label="Создан" all="Создан: всё время" data-l-period="created">
+      <hb-option value="7">Создан за 7 дней</hb-option><hb-option value="30">Создан за 30 дней</hb-option><hb-option value="90">Создан за 90 дней</hb-option>
+    </hb-filter>
+    <hb-filter label="Обновлён" all="Обновлён: всё время" data-l-period="updated">
+      <hb-option value="7">Обновлён за 7 дней</hb-option><hb-option value="30">Обновлён за 30 дней</hb-option><hb-option value="90">Обновлён за 90 дней</hb-option>
+    </hb-filter>
+    <hb-filter label="Сортировка" all="Новые" id="pj-sort">
+      <hb-option value="old">Старые</hb-option><hb-option value="updNew">Недавно обновлённые</hb-option><hb-option value="updOld">Давно не обновлялись</hb-option><hb-option value="az">А-Я</hb-option><hb-option value="za">Я-А</hb-option><hb-option value="unitsMore">Больше юнитов</hb-option><hb-option value="unitsLess">Меньше юнитов</hb-option><hb-option value="pubOn">Сначала опубликованные</hb-option><hb-option value="pubOff">Сначала скрытые</hb-option>
+    </hb-filter>
+    <hb-filter label="Фото" all="Любые" data-l-field="photos">
+      <hb-option value="0">Без фото</hb-option>
+    </hb-filter>
+    <hb-filter label="Качество" all="Любое качество" data-l-field="qbad">
+      <hb-option value="1">Неполные карточки</hb-option><hb-option value="0">Полные</hb-option>
+    </hb-filter>
+    <hb-filter label="Ответственный" all="Все ответственные" data-l-field="owner">
+      <hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option><hb-option value="Павел Зимин">Павел Зимин</hb-option><hb-option value="-">Не назначен</hb-option>
     </hb-filter>
   </hb-list-filter-bar>
+  <div slot="filters" data-views="kat-projects" data-views-for="pj-list">
+    <span hidden data-view-name="Неполные карточки" data-view-filters="qbad=1"></span>
+    <span hidden data-view-name="Скрытые" data-view-filters="pub=0"></span>
+  </div>
+  <hb-bulk-bar slot="bulk" for="pj-list" data-roles="admin rk mk mi">
+    <button type="button" class="btn btn--s" data-hb-proxy data-bulk="pub">Опубликовать</button>
+    <button type="button" class="btn btn--s" data-hb-proxy data-bulk="hide">Скрыть</button>
+    <hb-select id="pj-bulk-owner" label="Ответственный" small><hb-option selected>Анна Петрова</hb-option><hb-option>Сергей Ким</hb-option><hb-option>Павел Зимин</hb-option></hb-select>
+    <button type="button" class="btn btn--s" data-hb-proxy data-bulk="owner">Назначить ответственного</button>
+  </hb-bulk-bar>
 
   <hb-view key="list" label="Список" icon="list" selected>
     <div class="row--gap">
@@ -80,25 +102,31 @@
       <hb-badge tone="err" icon="circle-alert">нет источника</hb-badge>
       <hb-info-tip text="Прайс свежий: прайс застройщика. Авто-источник: с застройщиком не сверено. Ручная правка: вторичка или правка человеком. Нет источника: цену никто не ведёт."></hb-info-tip>
     </div>
-    <hb-col-table id="pj-list" label="Проекты каталога" sortable min-width="1340px" data-cnt-foot="cat.exists=1">
-      <hb-col key="name" label="Название" primary width="minmax(280px, 1.6fr)"></hb-col>
-      <hb-col key="dev" label="Застройщик" width="minmax(150px, 1fr)"></hb-col>
-      <hb-col key="country" label="Страна" width="110px"></hb-col>
-      <hb-col key="type" label="Тип" width="120px"></hb-col>
-      <hb-col key="price" label="Цена от" numeric width="130px"></hb-col>
-      <hb-col key="units" label="Юнитов" numeric width="100px"></hb-col>
-      <hb-col key="dates" label="Создан" width="180px"></hb-col>
-      <hb-col key="status" label="Статус" width="minmax(240px, 1.2fr)"></hb-col>
+    <hb-col-table id="pj-list" label="Проекты каталога" sortable selectable pick-roles="admin rk mk mi" data-pin data-cols min-width="1280px" data-cnt-foot="cat.exists=1">
+      <hb-col key="name" label="Название" primary width="minmax(230px, 1.4fr)"></hb-col>
+      <hb-col key="fill" label="Качество карточки" width="minmax(230px, 1.3fr)"></hb-col>
+      <hb-col key="status" label="Статус" width="minmax(230px, 1.2fr)"></hb-col>
+      <hb-col key="price" label="Цена" numeric width="220px"></hb-col>
+      <hb-col key="dev" label="Застройщик" width="minmax(140px, 1fr)"></hb-col>
+      <hb-col key="country" label="Страна" width="110px" data-narrow-off></hb-col>
+      <hb-col key="owner" label="Ответственный" width="150px"></hb-col>
+      <hb-col key="type" label="Тип" width="120px" data-off></hb-col>
+      <hb-col key="units" label="Доступно" numeric width="100px" data-off></hb-col>
+      <hb-col key="dates" label="Создан" width="180px" data-off></hb-col>
+      <hb-col key="upd" label="Обновлён" width="120px" data-off></hb-col>
 
       <hb-row key="p1" open="pj-card" data-ent="cat:p1">
-        <hb-cell sort="Park Ridge Residences"><span class="hbct__l1">Park Ridge Residences</span><span class="hbct__l2"><hb-badge tone="ok" icon="check">прайс свежий</hb-badge> <hb-badge tone="neutral" icon="star">Избранный</hb-badge></span></hb-cell>
+        <hb-cell sort="Park Ridge Residences"><span class="hbct__l1">Park Ridge Residences</span><span class="hbct__l2"><hb-badge tone="ok" icon="check">прайс свежий</hb-badge> <hb-badge tone="neutral" icon="star" data-show-if="$.fav=1">Избранный</hb-badge> <hb-badge tone="warn" data-show-if="$.corridor=none">без коридора</hb-badge></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell><hb-switch data-f="$.pub" data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Активен" checked data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch></hb-cell>
+        <hb-cell sort="420000"><span class="hbct__l1">420 000 USD</span></hb-cell>
         <hb-cell><span class="hbct__l1">Emirates Homes</span><span class="hbct__l2">Housebook</span></hb-cell>
         <hb-cell><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">Дубай</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
         <hb-cell><span class="hbct__l1">Апартаменты</span></hb-cell>
-        <hb-cell sort="420000"><span class="hbct__l1">420 000 USD</span></hb-cell>
         <hb-cell sort="34"><span class="hbct__l1">34</span></hb-cell>
         <hb-cell sort="2026-12-02"><span class="hbct__l1">02.12.2026</span><span class="hbct__l2">планировки 05.12.2026</span></hb-cell>
-        <hb-cell><hb-switch data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Активен" checked data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия проекта Park Ridge Residences">
           <hb-item data-mock-only icon="star" data-roles="admin rk mk mi" data-view="rpo mpo">Из избранных</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=1" data-act="$.fav=0; toast:Убрано из избранных">Из избранных</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=0" data-act="$.fav=1; toast:Добавлено в избранные">В избранные</hb-item>
           <hb-item icon="percent" open="pj-comm">Комиссия</hb-item>
@@ -107,14 +135,17 @@
         </hb-menu>
       </hb-row>
       <hb-row key="p2" tone="warn" open="pj-card" data-ent="cat:p2">
-        <hb-cell sort="Sunset Villas Phuket"><span class="hbct__l1">Sunset Villas Phuket</span><span class="hbct__l2"><hb-badge tone="warn" icon="database">авто</hb-badge> <hb-badge tone="warn">без коридора</hb-badge> <hb-badge tone="warn">без комиссии</hb-badge></span></hb-cell>
+        <hb-cell sort="Sunset Villas Phuket"><span class="hbct__l1">Sunset Villas Phuket</span><span class="hbct__l2"><hb-badge tone="warn" icon="database">авто</hb-badge> <hb-badge tone="warn" data-show-if="$.corridor=none">без коридора</hb-badge> <hb-badge tone="warn" data-show-if="$.comm=none">без комиссии</hb-badge></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell><hb-switch label="Скрыт" disabled reason="Ждёт нашего описания: нужен текст от 40 слов" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note">Ждёт описания <hb-info-tip text="Напишите текст от 40 слов во вкладках RU и EN карточки. Коридор не выведен на витрину."></hb-info-tip></span></hb-cell>
+        <hb-cell sort="310000"><span class="hbct__l1">310 000 USD</span></hb-cell>
         <hb-cell><span class="hbct__l1">Siam Estate</span><span class="hbct__l2">Housebook Asia</span></hb-cell>
         <hb-cell><span class="hbct__l1">Таиланд</span><span class="hbct__l2">Пхукет</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
         <hb-cell><span class="hbct__l1">Вилла</span></hb-cell>
-        <hb-cell sort="310000"><span class="hbct__l1">310 000 USD</span></hb-cell>
         <hb-cell sort="12"><span class="hbct__l1">12</span></hb-cell>
         <hb-cell sort="2026-12-08"><span class="hbct__l1">08.12.2026</span><span class="hbct__l2">планировок нет</span></hb-cell>
-        <hb-cell><hb-switch label="Скрыт" disabled reason="Ждёт нашего описания: нужен текст от 40 слов" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note">Ждёт описания <hb-info-tip text="Напишите текст от 40 слов во вкладках RU и EN карточки. Коридор не выведен на витрину."></hb-info-tip></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия проекта Sunset Villas Phuket">
           <hb-item data-mock-only icon="star" data-roles="admin rk mk mi" data-view="rpo mpo">В избранные</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=1" data-act="$.fav=0; toast:Убрано из избранных">Из избранных</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=0" data-act="$.fav=1; toast:Добавлено в избранные">В избранные</hb-item>
           <hb-item icon="percent" open="pj-comm">Комиссия</hb-item>
@@ -124,13 +155,16 @@
       </hb-row>
       <hb-row key="p3" tone="warn" open="pj-card" data-ent="cat:p3">
         <hb-cell sort="Marbella Hills"><span class="hbct__l1">Marbella Hills</span><span class="hbct__l2"><hb-badge tone="muted" icon="pencil">ручная правка</hb-badge></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell><hb-switch data-f="$.pub" data-show-if="$.pub=1" data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Активен" checked data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note" data-show-if="$.pub=1">Возможно распродан <hb-info-tip text="Нет в выгрузке два обновления подряд."></hb-info-tip></span><button type="button" class="btn btn--s" data-open="pj-hide" data-roles="admin rk mk mi" data-show-if="$.pub=1">Скрыть</button><hb-switch data-live-only data-f="$.pub" data-show-if="$.pub=0" data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Скрыт" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note" data-live-only data-show-if="$.pub=0">Скрыт как возможно распроданный</span></hb-cell>
+        <hb-cell sort="395000"><span class="hbct__l1">395 000 EUR</span></hb-cell>
         <hb-cell><span class="hbct__l1">Costa Sol Group</span><span class="hbct__l2">Housebook</span></hb-cell>
         <hb-cell><span class="hbct__l1">Испания</span><span class="hbct__l2">Марбелья</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
         <hb-cell><span class="hbct__l1">Таунхаус</span></hb-cell>
-        <hb-cell sort="395000"><span class="hbct__l1">395 000 EUR</span></hb-cell>
         <hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell>
         <hb-cell sort="2026-11-21"><span class="hbct__l1">21.11.2026</span><span class="hbct__l2">планировки 28.11.2026</span></hb-cell>
-        <hb-cell><hb-switch data-f="$.pub" data-show-if="$.pub=1" data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Активен" checked data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note" data-show-if="$.pub=1">Возможно распродан <hb-info-tip text="Нет в выгрузке два обновления подряд."></hb-info-tip></span><button type="button" class="btn btn--s" data-open="pj-hide" data-roles="admin rk mk mi" data-show-if="$.pub=1">Скрыть</button><hb-switch data-live-only data-f="$.pub" data-show-if="$.pub=0" data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Скрыт" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note" data-live-only data-show-if="$.pub=0">Скрыт как возможно распроданный</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия проекта Marbella Hills">
           <hb-item data-mock-only icon="star" data-roles="admin rk mk mi" data-view="rpo mpo">В избранные</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=1" data-act="$.fav=0; toast:Убрано из избранных">Из избранных</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=0" data-act="$.fav=1; toast:Добавлено в избранные">В избранные</hb-item>
           <hb-item icon="percent" open="pj-comm">Комиссия</hb-item>
@@ -139,14 +173,17 @@
         </hb-menu>
       </hb-row>
       <hb-row key="p4" open="pj-card" data-ent="cat:p4">
-        <hb-cell sort="Antalya Bay Towers"><span class="hbct__l1">Antalya Bay Towers</span><span class="hbct__l2"><hb-badge tone="neutral">черновик</hb-badge> <hb-badge tone="err" icon="circle-alert">нет источника</hb-badge></span></hb-cell>
+        <hb-cell sort="Antalya Bay Towers"><span class="hbct__l1">Antalya Bay Towers</span><span class="hbct__l2"><hb-badge tone="neutral">черновик</hb-badge> <hb-badge tone="err" icon="circle-alert" data-show-if="$.src=none">нет источника</hb-badge> <hb-badge tone="warn" data-show-if="$.comm=none">без комиссии</hb-badge></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell><hb-switch label="Скрыт" disabled reason="Цена на разборе: примите или отклоните цену в карточке" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note">Цена на разборе <hb-info-tip text="Откройте вкладку «Цены» карточки."></hb-info-tip></span></hb-cell>
+        <hb-cell sort="145000"><span class="hbct__l1">145 000 USD</span></hb-cell>
         <hb-cell><span class="hbct__l1">Нет в справочнике</span><span class="hbct__l2">Housebook</span></hb-cell>
         <hb-cell><span class="hbct__l1">Турция</span><span class="hbct__l2">Анталья</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
         <hb-cell><span class="hbct__l1">Апартаменты</span></hb-cell>
-        <hb-cell sort="145000"><span class="hbct__l1">145 000 USD</span></hb-cell>
         <hb-cell sort="-1"><span class="hbct__l1">-</span><span class="hbct__l2">нет данных</span></hb-cell>
         <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span><span class="hbct__l2">планировок нет</span></hb-cell>
-        <hb-cell><hb-switch label="Скрыт" disabled reason="Цена на разборе: примите или отклоните цену в карточке" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note">Цена на разборе <hb-info-tip text="Откройте вкладку «Цены» карточки."></hb-info-tip></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия проекта Antalya Bay Towers">
           <hb-item data-mock-only icon="star" data-roles="admin rk mk mi" data-view="rpo mpo">В избранные</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=1" data-act="$.fav=0; toast:Убрано из избранных">Из избранных</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=0" data-act="$.fav=1; toast:Добавлено в избранные">В избранные</hb-item>
           <hb-item icon="percent" open="pj-comm">Комиссия</hb-item>
@@ -156,13 +193,16 @@
       </hb-row>
       <hb-row key="p5" open="pj-card" data-ent="cat:p5">
         <hb-cell sort="Palm Gardens"><span class="hbct__l1">Palm Gardens</span><span class="hbct__l2"><hb-badge tone="ok" icon="check">прайс свежий</hb-badge></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell><hb-switch data-f="$.pub" data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Скрыт" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note">Распродано <hb-info-tip text="Скрыто с сайта. Вернуть: указать остаток в поле «Доступно юнитов» карточки."></hb-info-tip></span></hb-cell>
+        <hb-cell sort="780000"><span class="hbct__l1">780 000 USD</span></hb-cell>
         <hb-cell><span class="hbct__l1">Bay Developments</span><span class="hbct__l2">Housebook Invest</span></hb-cell>
         <hb-cell><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">Абу-Даби</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
         <hb-cell><span class="hbct__l1">Пентхаус</span></hb-cell>
-        <hb-cell sort="780000"><span class="hbct__l1">780 000 USD</span></hb-cell>
         <hb-cell sort="0"><span class="hbct__l1">0</span><span class="hbct__l2">распродано</span></hb-cell>
         <hb-cell sort="2026-10-14"><span class="hbct__l1">14.10.2026</span><span class="hbct__l2">планировки 30.10.2026</span></hb-cell>
-        <hb-cell><hb-switch data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Скрыт" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch><span class="note">Распродано <hb-info-tip text="Скрыто с сайта. Вернуть: указать остаток в поле «Доступно юнитов» карточки."></hb-info-tip></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия проекта Palm Gardens">
           <hb-item data-mock-only icon="star" data-roles="admin rk mk mi" data-view="rpo mpo">В избранные</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=1" data-act="$.fav=0; toast:Убрано из избранных">Из избранных</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=0" data-act="$.fav=1; toast:Добавлено в избранные">В избранные</hb-item>
           <hb-item icon="percent" open="pj-comm">Комиссия</hb-item>
@@ -172,13 +212,16 @@
       </hb-row>
       <hb-row key="p6" open="pj-card" data-ent="cat:p6">
         <hb-cell sort="Blue Coast Lofts"><span class="hbct__l1">Blue Coast Lofts</span><span class="hbct__l2"><hb-badge tone="muted">Комиссии нет</hb-badge></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell><hb-switch data-f="$.pub" data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Активен" checked data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch></hb-cell>
+        <hb-cell sort="98000"><span class="hbct__l1">98 000 USD</span></hb-cell>
         <hb-cell><span class="hbct__l1">Не указан</span><span class="hbct__l2">Housebook</span></hb-cell>
         <hb-cell><span class="hbct__l1">Турция</span><span class="hbct__l2">Бодрум</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
         <hb-cell><span class="hbct__l1">Апарт-отель</span></hb-cell>
-        <hb-cell sort="98000"><span class="hbct__l1">98 000 USD</span></hb-cell>
         <hb-cell sort="21"><span class="hbct__l1">21</span></hb-cell>
         <hb-cell sort="2026-09-03"><span class="hbct__l1">03.09.2026</span><span class="hbct__l2">планировки 11.09.2026</span></hb-cell>
-        <hb-cell><hb-switch data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена" label="Активен" checked data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия проекта Blue Coast Lofts">
           <hb-item data-mock-only icon="star" data-roles="admin rk mk mi" data-view="rpo mpo">В избранные</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=1" data-act="$.fav=0; toast:Убрано из избранных">Из избранных</hb-item><hb-item icon="star" data-roles="admin rk mk mi" data-view="rpo mpo" data-live-only data-show-if="$.fav=0" data-act="$.fav=1; toast:Добавлено в избранные">В избранные</hb-item>
           <hb-item icon="percent" open="pj-comm">Комиссия</hb-item>
@@ -187,14 +230,17 @@
         </hb-menu>
       </hb-row>
           <hb-row key="pnew" open="pj-card" data-live-only data-ent="cat:new" data-show-if="cat:new.exists=1">
-        <hb-cell sort="new"><span class="hbct__l1" data-f="$.name" data-f-as="text">-</span><span class="hbct__l2"><hb-badge tone="err" icon="circle-alert">нет источника</hb-badge></span></hb-cell>
-        <hb-cell><span class="hbct__l1">-</span></hb-cell>
-        <hb-cell><span class="hbct__l1">-</span></hb-cell>
-        <hb-cell><span class="hbct__l1">-</span></hb-cell>
-        <hb-cell sort="0"><span class="hbct__l1">-</span></hb-cell>
-        <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
-        <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12.2026</span></hb-cell>
+        <hb-cell sort="new"><span class="hbct__l1">-</span><span class="hbct__l2"><hb-badge tone="err" icon="circle-alert" data-show-if="$.src=none">нет источника</hb-badge></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
         <hb-cell><hb-switch label="Скрыт" data-act-change="$.pub=@value; toast:Публикация проекта изменена" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-switch></hb-cell>
+        <hb-cell sort="0"><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell sort="0"><span class="hbct__l1">0</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12.2026</span><span class="hbct__l2"></span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span><span class="hbct__l2"></span></hb-cell>
       </hb-row>
 </hb-col-table>
   </hb-view>
@@ -206,11 +252,12 @@
 <hb-drawer id="pj-card" title="Park Ridge Residences" eyebrow="Проект · ID prj_8f31c2" width="960" data-f-title="$.name" data-f-sub="Проект · ID {$.prjId}">
   <div class="stack">
     <hb-notice tone="neutral" title="Открыта карточка" data-live-only><span data-f="$.name" data-f-as="text">-</span>, застройщик <span data-f="$.dev" data-f-as="text">-</span>, <span data-f="$.country" data-f-as="text">-</span>, цена от <span data-f="$.price" data-f-as="text">-</span></hb-notice>
+    <p class="note" id="pj-fill"></p>
     <hb-notice tone="warn" title="Только просмотр" data-roles="rpo mpo">Вам открыта вкладка «Комиссия».</hb-notice>
     <hb-notice tone="warn" title="Коридор не задан" data-roles="admin" data-show-if="$.corridor=none">
       Задаётся один раз.<hb-info-tip text="Без коридора карточка не принимает прайс застройщика. Потом коридор менять нельзя."></hb-info-tip>
       <hb-select id="pc-cor" label="Коридор" small><hb-option selected>ОАЭ: Дубай, новостройки</hb-option><hb-option>ОАЭ: Абу-Даби</hb-option><hb-option>Общий коридор</hb-option></hb-select>
-      <button slot="action" type="button" class="btn btn--s" data-open="pj-corridor" data-act="need:#pc-cor">Задать</button>
+      <button slot="action" type="button" class="btn btn--s" data-open="pj-corridor" data-act="need:#pc-cor" data-roles="admin">Задать</button>
     </hb-notice>
     <hb-notice tone="neutral" title="Карточку ведёт синк Core" icon="database">Поля перезаписываются при каждой синхронизации.<hb-info-tip text="Название, застройщик, тип, координаты перезаписываются при каждой синхронизации. Кроме цен (их ввёл человек), типа объекта и полей со значком «вручную»."></hb-info-tip></hb-notice>
     <div class="row--gap">
@@ -237,18 +284,20 @@
         <hb-option selected note="По файлам и ссылке">Полный</hb-option>
         <hb-option note="Остальное не трогаем">Только цены</hb-option>
       </hb-radio-group>
-      <hb-file-pick hint="PDF, XLSX до 20 МБ" multiple accept=".pdf,.xlsx"></hb-file-pick>
+      <hb-textarea id="pc-brief" label="Описание свободным текстом" rows="4" hint="Что знаете о проекте: ИИ разберёт это вместе с файлами" data-f="$.brief"></hb-textarea>
+      <hb-file-pick hint="PDF, Word, Excel, PowerPoint, TXT, CSV, картинки: до 5 файлов, 100 МБ на файл, 150 МБ на комплект" multiple accept=".pdf,.docx,.doc,.xlsx,.xls,.pptx,.ppt,.txt,.csv,.jpg,.jpeg,.png,.gif,.webp"></hb-file-pick>
       <hb-link-field label="Или ссылка" hint="Материалы застройщика" placeholder="https://"></hb-link-field>
       <div class="row--gap">
-        <button type="button" class="btn" data-act="imp:i4.exists=1; imp:i4.url={$.name}; toast:Импорт запущен: он в истории импортов, платный разбор, потолок 10 USD"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Запустить импорт</button>
-        <button type="button" class="btn" data-act="$.adapted=1; toast:Текст адаптирован ИИ"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Адаптировать</button>
+        <button type="button" class="btn" data-act="$.brief=#pc-brief; imp:i4.exists=1; imp:i4.url={$.name}; toast:Импорт запущен: он в истории импортов, платный разбор, потолок 10 USD"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Запустить импорт</button>
+        <button type="button" class="btn" id="pj-adapt" data-act="$.adapted=1; toast:Текст адаптирован ИИ"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Адаптировать</button>
         <hb-badge tone="ok" data-live-only data-show-if="$.adapted=1">Текст адаптирован</hb-badge>
+        <span class="note" id="pj-adapt-left" aria-live="polite"></span>
       </div>
     </div></div>
 
     <div id="pjt-basic"><div class="stack">
-      <hb-text-field label="Название" value="Park Ridge Residences" data-f="$.name" required data-roles="admin rk mk mi" data-view="rpo mpo"></hb-text-field>
-      <hb-select label="Тип" data-f="$.type" data-roles="admin rk mk mi" data-view="rpo mpo"><hb-option selected>Апартаменты</hb-option><hb-option>Вилла</hb-option><hb-option>Таунхаус</hb-option><hb-option>Пентхаус</hb-option><hb-option>Апарт-отель</hb-option><hb-option>Земельный участок</hb-option></hb-select>
+      <hb-text-field id="pc-name" label="Название" value="Park Ridge Residences" data-f="$.name" required data-roles="admin rk mk mi" data-view="rpo mpo"></hb-text-field>
+      <hb-select id="pc-type" label="Тип" data-f="$.type" data-roles="admin rk mk mi" data-view="rpo mpo"><hb-option selected>Апартаменты</hb-option><hb-option>Вилла</hb-option><hb-option>Таунхаус</hb-option><hb-option>Пентхаус</hb-option><hb-option>Апарт-отель</hb-option><hb-option>Земельный участок</hb-option></hb-select>
       <hb-text-field label="Адрес RU" value="park-ridge-residences" data-f="$.slug" hint="Опубликован: адрес закрыт, перенаправления нет" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-text-field>
       <hb-text-field id="pj-slug-en" label="Адрес EN" value="park-ridge-residences" data-f="$.slug" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-text-field>
       <div class="row--gap">
@@ -257,9 +306,10 @@
       </div>
       <hb-text-field label="Подзаголовок RU" value="Квартиры у парка Dubai Hills" data-f="$.subRu" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-text-field>
       <hb-text-field label="Подзаголовок EN" value="Apartments by Dubai Hills Park" data-f="$.subEn" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-text-field>
-      <hb-select label="Страна" data-f="$.country" data-roles="admin rk mk mi" data-view="rpo mpo"><hb-option selected>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option></hb-select>
-      <hb-select label="Город" data-f="$.city" data-roles="admin rk mk mi" data-view="rpo mpo"><hb-option selected>Дубай</hb-option><hb-option>Абу-Даби</hb-option><hb-option data-live-only>Пхукет</hb-option><hb-option data-live-only>Марбелья</hb-option><hb-option data-live-only>Анталья</hb-option><hb-option data-live-only>Бодрум</hb-option></hb-select>
-      <hb-remote-select label="Застройщик" source="/api/admin/developers/names" data-f="$.dev" data-roles="admin rk mk mi" data-view="rpo mpo"><hb-option selected>Emirates Homes</hb-option><hb-option>Siam Estate</hb-option><hb-option>Costa Sol Group</hb-option><hb-option data-live-only>Bay Developments</hb-option><hb-option data-live-only>Нет в справочнике</hb-option><hb-option data-live-only>Не указан</hb-option></hb-remote-select>
+      <hb-select id="pc-country" label="Страна" data-f="$.country" data-roles="admin rk mk mi" data-view="rpo mpo"><hb-option selected>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option></hb-select>
+      <hb-text-field id="pc-region" label="Регион" data-f="$.region" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-text-field>
+      <hb-select id="pc-city" label="Город" data-f="$.city" data-roles="admin rk mk mi" data-view="rpo mpo"><hb-option selected>Дубай</hb-option><hb-option>Абу-Даби</hb-option><hb-option data-live-only>Пхукет</hb-option><hb-option data-live-only>Марбелья</hb-option><hb-option data-live-only>Анталья</hb-option><hb-option data-live-only>Бодрум</hb-option></hb-select>
+      <hb-remote-select id="pc-dev" label="Застройщик" source="/api/admin/developers/names" data-f="$.dev" data-roles="admin rk mk mi" data-view="rpo mpo"><hb-option selected>Emirates Homes</hb-option><hb-option>Siam Estate</hb-option><hb-option>Costa Sol Group</hb-option><hb-option data-live-only>Bay Developments</hb-option><hb-option data-live-only>Нет в справочнике</hb-option><hb-option data-live-only>Не указан</hb-option></hb-remote-select>
       <div class="row--gap">
         <button type="button" class="btn btn--s" data-open="pj-dev-new" data-roles="admin rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить застройщика</button>
         <hb-badge tone="neutral" data-show-if="$.manA!=0">вручную</hb-badge>
@@ -269,12 +319,15 @@
 
     <div id="pjt-price" hidden><div class="stack">
       <hb-notice tone="warn" title="Цена на разборе" data-roles="admin rk mk mi" data-show-if="$.priceReview=1">Прайс: <span data-f="$.priceNew" data-f-as="text">418 000 USD</span> вместо <span data-f="$.price" data-f-as="text">420 000 USD</span>.
-        <button slot="action" type="button" class="btn btn--s" data-act="$.priceReview=0; log:$|cat|tag|in|Цена принята|Цена из прайса применена к карточке; toast:Цена принята: карточка обновлена">Принять</button></hb-notice>
-      <hb-select label="Валюта" data-f="$.cur" data-roles="admin rk mk mi" data-view="rpo mpo"><hb-option selected>USD</hb-option><hb-option>EUR</hb-option><hb-option>AED</hb-option><hb-option>THB</hb-option></hb-select>
-      <hb-money-field label="Цена от" value="420000" data-f="$.priceFrom" currency="USD" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-money-field>
-      <hb-money-field label="Цена до" value="1150000" data-f="$.priceTo" currency="USD" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-money-field>
-      <hb-number-field label="Доступно юнитов" value="34" data-f="$.units" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-number-field>
-      <hb-number-field label="Всего юнитов" value="210" data-f="$.unitsAll" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-number-field>
+        <button slot="action" type="button" class="btn btn--s" data-roles="admin rk mk mi" data-view="rpo mpo" data-act="$.priceReview=0; log:$|cat|tag|in|Цена принята|Цена из прайса применена к карточке; toast:Цена принята: карточка обновлена">Принять</button></hb-notice>
+      <hb-select id="pc-cur" label="Валюта" data-f="$.cur" data-roles="admin rk mk mi" data-view="rpo mpo"><hb-option selected>USD</hb-option><hb-option>EUR</hb-option><hb-option>AED</hb-option><hb-option>THB</hb-option></hb-select>
+      <hb-money-field id="pc-pf" label="Цена от" value="420000" data-f="$.priceFrom" currency="USD" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-money-field>
+      <hb-money-field id="pc-pt" label="Цена до" value="1150000" data-f="$.priceTo" currency="USD" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-money-field>
+      <hb-number-field id="pc-af" label="Площадь от, м2" data-f="$.areaFrom" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-number-field>
+      <hb-number-field id="pc-at" label="Площадь до, м2" data-f="$.areaTo" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-number-field>
+      <p class="note" id="pj-ppm"></p>
+      <hb-number-field id="pc-units" label="Доступно юнитов" value="34" data-f="$.units" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-number-field>
+      <hb-number-field id="pc-unitsall" label="Всего юнитов" value="210" data-f="$.unitsAll" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-number-field>
       <hb-switch label="Снят навсегда" hint="Синк больше не вернёт проект на витрину" data-f="$.locked" data-roles="admin rk mk mi" data-view="rpo mpo" data-act-change="$.locked=@value; toast:Признак «Снят навсегда» изменён"></hb-switch>
       <div class="row--gap">
         <button type="button" class="btn btn--s" data-roles="admin rk mk mi" data-show-if="$.manB!=0" data-act="$.manB=0; toast:Ручная правка сброшена: поле снова ведёт синк">Сбросить правку</button>
@@ -282,19 +335,19 @@
     </div></div>
 
     <div id="pjt-det" hidden><div class="stack">
-      <hb-date-pick label="Сдача дома" value="2027-09-30" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-date-pick>
+      <hb-date-pick id="pc-hand" label="Сдача дома" value="2027-09-30" data-f="$.handover" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-date-pick>
       <hb-number-field label="Этажей" value="24" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-number-field>
       <hb-chips label="Удобства" multiple data-roles="admin rk mk mi" data-view="rpo mpo"><hb-option selected>Бассейн</hb-option><hb-option selected>Спортзал</hb-option><hb-option>Парковка</hb-option><hb-option>Детская площадка</hb-option></hb-chips>
     </div></div>
 
     <div id="pjt-ru" hidden><div class="stack">
       <hb-text-field label="Название RU" value="Парк Ридж Резиденс" data-f="$.nameRu" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-text-field>
-      <hb-textarea label="Описание RU" rows="6" hint="Для публикации от 40 слов" data-roles="admin rk mk mi" data-view="rpo mpo">Жилой комплекс у парка в Dubai Hills Estate: квартиры с видом на гольф-поле, школа и торговый центр рядом.</hb-textarea>
+      <hb-textarea id="pc-dru" label="Описание RU" data-f="$.descRu" rows="6" hint="Для публикации от 40 слов" data-roles="admin rk mk mi" data-view="rpo mpo">Жилой комплекс у парка в Dubai Hills Estate: квартиры с видом на гольф-поле, школа и торговый центр рядом.</hb-textarea>
     </div></div>
 
     <div id="pjt-en" hidden><div class="stack">
       <hb-text-field label="Название EN" value="Park Ridge Residences" data-f="$.name" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-text-field>
-      <hb-textarea label="Описание EN" rows="6" data-roles="admin rk mk mi" data-view="rpo mpo">Residential complex by the park in Dubai Hills Estate with golf course views.</hb-textarea>
+      <hb-textarea id="pc-den" label="Описание EN" data-f="$.descEn" rows="6" data-roles="admin rk mk mi" data-view="rpo mpo">Residential complex by the park in Dubai Hills Estate with golf course views.</hb-textarea>
     </div></div>
 
     <div id="pjt-media" hidden data-roles="admin rk mk mi"><div class="stack">
@@ -306,23 +359,32 @@
     </div></div>
 
     <div id="pjt-loc" hidden><div class="stack">
-      <hb-text-field label="Адрес" value="Dubai Hills Estate, Дубай" data-f="$.addr" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-text-field>
-      <hb-number-field label="Широта" value="25.1138" data-f="$.lat" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-number-field>
-      <hb-number-field label="Долгота" value="55.2442" data-f="$.lon" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-number-field>
+      <hb-text-field id="pc-addr" label="Адрес" value="Dubai Hills Estate, Дубай" data-f="$.addr" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-text-field>
+      <hb-number-field id="pc-lat" label="Широта" value="25.1138" data-f="$.lat" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-number-field>
+      <hb-number-field id="pc-lon" label="Долгота" value="55.2442" data-f="$.lon" data-roles="admin rk mk mi" data-view="rpo mpo"></hb-number-field>
       <div class="row--gap" data-roles="admin rk mk mi">
-        <button type="button" class="btn" data-act="$.areaDesc=1; toast:Описание района сформировано"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Описать район</button>
+        <button type="button" class="btn" data-roles="admin rk mk mi" data-view="rpo mpo" data-act="$.areaDesc=1; toast:Описание района сформировано"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Описать район</button>
         <hb-badge tone="ok" data-live-only data-show-if="$.areaDesc=1">Описание района сформировано</hb-badge>
         <span class="note">Платно</span>
       </div>
     </div></div>
 
     <div id="pjt-lay" hidden data-roles="admin rk mk mi"><div class="stack">
-      <hb-col-table id="pj-layouts" label="Планировки" min-width="640px">
+      <hb-col-table id="pj-layouts" label="Планировки" min-width="720px">
+        <hb-col key="i" label="Изображение" width="110px"></hb-col>
         <hb-col key="n" label="Планировка" primary width="minmax(180px, 1fr)"></hb-col>
         <hb-col key="a" label="Площадь" numeric width="110px"></hb-col>
         <hb-col key="p" label="Цена" numeric width="130px"></hb-col>
-        <hb-row key="l1" data-ent="lay:l1"><hb-cell><span class="hbct__l1">1 спальня, тип A</span><hb-badge tone="info" data-live-only data-show-if="$.edit=1">правится</hb-badge></hb-cell><hb-cell sort="62"><span class="hbct__l1">62 м2</span></hb-cell><hb-cell sort="420000"><span class="hbct__l1">420 000 USD</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия планировки"><hb-item icon="pencil" data-act="$.edit=1; toast:Планировка открыта для правки: она помечена «правится»">Править</hb-item><hb-item icon="trash-2" tone="danger" data-act="$.exists=0; toast:Планировка убрана из списка">Убрать</hb-item></hb-menu></hb-row>
-        <hb-row key="l2" data-ent="lay:l2"><hb-cell><span class="hbct__l1">2 спальни, тип B</span><hb-badge tone="info" data-live-only data-show-if="$.edit=1">правится</hb-badge></hb-cell><hb-cell sort="94"><span class="hbct__l1">94 м2</span></hb-cell><hb-cell sort="690000"><span class="hbct__l1">690 000 USD</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия планировки"><hb-item icon="pencil" data-act="$.edit=1; toast:Планировка открыта для правки: она помечена «правится»">Править</hb-item><hb-item icon="trash-2" tone="danger" data-act="$.exists=0; toast:Планировка убрана из списка">Убрать</hb-item></hb-menu></hb-row>
+        <hb-row key="l1" data-ent="lay:l1"><hb-cell><button type="button" class="thumb" data-open="pj-img" data-img="a" data-cap="1 спальня, тип A" aria-label="Открыть изображение: 1 спальня, тип A"></button></hb-cell><hb-cell><span class="hbct__l1">1 спальня, тип A</span><hb-badge tone="info" data-live-only data-show-if="$.edit=1">правится</hb-badge></hb-cell><hb-cell sort="62"><span class="hbct__l1">62 м2</span></hb-cell><hb-cell sort="420000"><span class="hbct__l1">420 000 USD</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия планировки"><hb-item icon="pencil" data-act="$.edit=1; toast:Планировка открыта для правки: она помечена «правится»">Править</hb-item><hb-item icon="trash-2" tone="danger" data-act="$.exists=0; toast:Планировка убрана из списка">Убрать</hb-item></hb-menu></hb-row>
+        <hb-row key="l2" data-ent="lay:l2"><hb-cell><button type="button" class="thumb" data-open="pj-img" data-img="b" data-cap="2 спальни, тип B" aria-label="Открыть изображение: 2 спальни, тип B"></button></hb-cell><hb-cell><span class="hbct__l1">2 спальни, тип B</span><hb-badge tone="info" data-live-only data-show-if="$.edit=1">правится</hb-badge></hb-cell><hb-cell sort="94"><span class="hbct__l1">94 м2</span></hb-cell><hb-cell sort="690000"><span class="hbct__l1">690 000 USD</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия планировки"><hb-item icon="pencil" data-act="$.edit=1; toast:Планировка открыта для правки: она помечена «правится»">Править</hb-item><hb-item icon="trash-2" tone="danger" data-act="$.exists=0; toast:Планировка убрана из списка">Убрать</hb-item></hb-menu></hb-row>
+      </hb-col-table>
+      <hb-col-table id="pj-lots" label="Лоты" min-width="720px">
+        <hb-col key="i" label="Изображение" width="110px"></hb-col>
+        <hb-col key="n" label="Лот" primary width="minmax(180px, 1fr)"></hb-col>
+        <hb-col key="a" label="Площадь" numeric width="110px"></hb-col>
+        <hb-col key="p" label="Цена" numeric width="130px"></hb-col>
+        <hb-row key="u1"><hb-cell><button type="button" class="thumb" data-open="pj-img" data-img="u1" data-cap="Юнит 1204" aria-label="Открыть изображение: Юнит 1204"></button></hb-cell><hb-cell><span class="hbct__l1">Юнит 1204, 1 спальня</span></hb-cell><hb-cell><span class="hbct__l1">62 м2</span></hb-cell><hb-cell><span class="hbct__l1">428 000 USD</span></hb-cell></hb-row>
+        <hb-row key="u2"><hb-cell><button type="button" class="thumb" data-open="pj-img" data-img="u2" data-cap="Юнит 1807" aria-label="Открыть изображение: Юнит 1807"></button></hb-cell><hb-cell><span class="hbct__l1">Юнит 1807, 2 спальни</span></hb-cell><hb-cell><span class="hbct__l1">94 м2</span></hb-cell><hb-cell><span class="hbct__l1">702 000 USD</span></hb-cell></hb-row>
       </hb-col-table>
       <hb-file-pick hint="JPG, PNG, PDF" accept=".jpg,.png,.pdf"></hb-file-pick>
     </div></div>
@@ -342,12 +404,12 @@
       <hb-switch label="На сайте" hint="При включении уйдёт рассылка в Telegram" checked data-f="$.pub" data-roles="admin rk mk mi" data-act-change="$.pub=@value; log:$|cat|eye|in|Публикация изменена|На сайте: @value; toast:Публикация проекта изменена"></hb-switch>
       <hb-switch label="Рекомендуемый" data-f="$.fav" data-roles="admin rk mk mi" data-act-change="$.fav=@value; toast:Признак «Рекомендуемый» изменён"></hb-switch>
       <hb-switch label="Топ-листинг" data-f="$.top" data-roles="admin rk mk mi" data-act-change="$.top=@value; toast:Топ-листинг изменён"></hb-switch>
-      <hb-multi-select label="Бренды" data-roles="admin rk mk mi"><hb-option selected>Housebook</hb-option><hb-option>Housebook Invest</hb-option><hb-option>Housebook Asia</hb-option></hb-multi-select>
+      <hb-multi-select id="pc-brand" label="Бренды" data-f="$.brand" data-roles="admin rk mk mi"><hb-option selected>Housebook</hb-option><hb-option>Housebook Invest</hb-option><hb-option>Housebook Asia</hb-option></hb-multi-select>
       <p class="note" data-roles="rpo mpo">Публикация и бренды правятся только контентом.</p>
     </div></div>
   </div>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rk mk mi" data-act="log:$|cat|pencil|in|Карточка проекта сохранена|Поля формы записаны; toast:Карточка проекта сохранена">Сохранить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rk mk mi" data-act="need:#pc-name; $.name=#pc-name; $.type=#pc-type; $.country=#pc-country; $.region=#pc-region; $.city=#pc-city; $.dev=#pc-dev; $.cur=#pc-cur; $.priceFrom=#pc-pf; $.priceTo=#pc-pt; $.areaFrom=#pc-af; $.areaTo=#pc-at; $.units=#pc-units; $.unitsAll=#pc-unitsall; $.handover=#pc-hand; $.descRu=#pc-dru; $.descEn=#pc-den; $.brief=#pc-brief; $.addr=#pc-addr; $.lat=#pc-lat; $.lon=#pc-lon; $.brand=#pc-brand; $.price={#pc-pf} {#pc-cur}; $.updated=2026-12-14; log:$|cat|pencil|in|Карточка проекта сохранена|Поля формы записаны; toast:Карточка проекта сохранена">Сохранить</button>
 </hb-drawer>
 
 <hb-drawer id="pj-card-new" title="Новый проект" eyebrow="Каталог" width="760">
@@ -359,17 +421,20 @@
     <div id="pjn-manual"><div class="stack">
       <hb-text-field id="pn-name" label="Название" placeholder="The Peaks Residences" required></hb-text-field>
       <hb-text-field label="Адрес RU" hint="Соберётся из названия"></hb-text-field>
-      <hb-select label="Тип"><hb-option>Апартаменты</hb-option><hb-option>Вилла</hb-option><hb-option>Таунхаус</hb-option></hb-select>
-      <hb-select label="Страна"><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option></hb-select>
-      <hb-remote-select label="Застройщик" source="/api/admin/developers/names"><hb-option>Emirates Homes</hb-option><hb-option>Siam Estate</hb-option></hb-remote-select>
+      <hb-select id="pn-type" label="Тип"><hb-option>Апартаменты</hb-option><hb-option>Вилла</hb-option><hb-option>Таунхаус</hb-option></hb-select>
+      <hb-select id="pn-country" label="Страна"><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option></hb-select>
+      <hb-text-field id="pn-region" label="Регион"></hb-text-field>
+      <hb-remote-select id="pn-dev" label="Застройщик" source="/api/admin/developers/names"><hb-option>Emirates Homes</hb-option><hb-option>Siam Estate</hb-option></hb-remote-select>
+      <hb-textarea id="pn-brief" label="Описание свободным текстом" rows="4" hint="Что знаете о проекте, в любой форме"></hb-textarea>
     </div></div>
     <div id="pjn-drive" hidden data-roles="admin rk mk"><div class="stack">
       <hb-link-field label="Папка Drive" hint="Папка застройщика" placeholder="https://drive.google.com/..."></hb-link-field>
+      <hb-notice tone="neutral" title="Как называть файлы" icon="info">Тип файла определяется по словам в имени файла или папки: прайс (price, прайс, цены), брошюра (brochure, presentation, брошюра, презентация), условия оплаты (payment, terms, оплата, рассрочка), планировки (floor plan, layout, unit types, планировки), генплан (master plan, генплан).<hb-info-tip text="Русские, английские, тайские и китайские названия. Таблица без пометок считается прайсом, картинка - фото. Документ без пометок разбирает ИИ. Архивы и исходники пропускаются."></hb-info-tip></hb-notice>
       <hb-notice tone="warn" title="Платный разбор" icon="sparkles">Потолок 10 USD на запуск.<hb-info-tip text="Новый черновик по папке: разбор файлов и текст расходуют ИИ."></hb-info-tip></hb-notice>
     </div></div>
   </div>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rk mk mi" data-act="need:#pn-name; cat:new.exists=1; cat:new.name=#pn-name; cat:new.pub=0; log:cat:new|cat|plus|in|Проект создан|{#pn-name}, статус: скрыт; toast:Проект создан скрытым: он в списке, заполните карточку">Создать</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rk mk mi" data-act="need:#pn-name; cat:new.exists=1; cat:new.name=#pn-name; cat:new.pub=0; cat:new.type=#pn-type; cat:new.country=#pn-country; cat:new.region=#pn-region; cat:new.city=; cat:new.dev=#pn-dev; cat:new.brief=#pn-brief; cat:new.created=2026-12-14; cat:new.updated=2026-12-14; log:cat:new|cat|plus|in|Проект создан|{#pn-name}, статус: скрыт; toast:Проект создан скрытым: он в списке, заполните карточку">Создать</button>
 </hb-drawer>
 
 <hb-modal id="pj-corridor" title="Задать коридор" size="xs">
@@ -427,7 +492,7 @@
   <button slot="foot" type="button" class="btn btn--acc" data-open="pj-comm-high" data-roles="admin rpo mpo rk mk mi" data-act="log:$|cat|percent|in|Условия комиссии отправлены|Ставка на подтверждении">Сохранить</button>
 </hb-drawer>
 
-<hb-confirm id="pj-comm-high" title="Ставка выше обычной" confirm="Ставка верная" data-act="$.comm=set; log:$|cat|percent|in|Комиссия сохранена|Условия комиссии записаны; toast:Условия комиссии сохранены">Вы ввели 12%, обычно по стране 4,5%.</hb-confirm>
+<hb-confirm id="pj-comm-high" title="Ставка выше обычной" confirm="Ставка верная" data-act="$.comm=set; $.commState=Договорились; $.commStateText=Есть договорённость; log:$|cat|percent|in|Комиссия сохранена|Условия комиссии записаны; toast:Условия комиссии сохранены">Вы ввели 12%, обычно по стране 4,5%.</hb-confirm>
 
 <!-- Загрузить таблицу с комиссиями -->
 <hb-modal id="pj-comm-import" title="Загрузить комиссии" size="w" stack>
@@ -532,13 +597,50 @@
 
 <hb-modal id="pj-drive" title="Из Google Drive" size="m" stack>
   <hb-link-field id="pdr-url" label="Папка застройщика" placeholder="https://drive.google.com/..."></hb-link-field>
+  <hb-notice tone="neutral" title="Как называть файлы" icon="info">Тип файла определяется по словам в имени файла или папки: прайс (price, прайс, цены), брошюра (brochure, presentation, брошюра, презентация), условия оплаты (payment, terms, оплата, рассрочка), планировки (floor plan, layout, unit types, планировки), генплан (master plan, генплан).<hb-info-tip text="Русские, английские, тайские и китайские названия. Таблица без пометок считается прайсом, картинка - фото. Документ без пометок разбирает ИИ. Архивы и исходники пропускаются."></hb-info-tip></hb-notice>
   <hb-notice tone="warn" title="Платный разбор" icon="sparkles">Потолок ИИ 10 USD на запуск.</hb-notice>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rk mk" data-act="need:#pdr-url; imp:i3.exists=1; imp:i3.url=#pdr-url; toast:Импорт из Drive запущен: он в истории импортов">Запустить</button>
 </hb-modal>
 
-<hb-confirm id="pj-hide" title="Скрыть проект Marbella Hills?" data-f-title="Скрыть проект {$.name}?" confirm="Скрыть" data-act="$.pub=0; log:$|cat|eye-off|wa|Проект скрыт|Скрыт как возможно распроданный; toast:Проект скрыт с витрины">Уйдёт с витрины, вернуть можно переключателем.</hb-confirm>
+<hb-confirm id="pj-hide" title="Скрыть проект Marbella Hills?" data-f-title="Скрыть проект {$.name}?" confirm="Скрыть" data-act="$.pub=0; $.maybe=0; log:$|cat|eye-off|wa|Проект скрыт|Скрыт как возможно распроданный; toast:Проект скрыт с витрины">Уйдёт с витрины, вернуть можно переключателем.</hb-confirm>
 <hb-confirm id="pj-del" title="Удалить проект Park Ridge Residences?" data-f-title="Удалить проект {$.name}?" tone="danger" confirm="Скрыть с витрины" data-act="$.pub=0; log:$|cat|trash|wa|Проект скрыт с витрины|Карточка осталась со статусом «Скрыт»; toast:Проект скрыт с витрины: карточка осталась в каталоге">Карточка не сотрётся: строка останется со статусом «Скрыт».</hb-confirm>
+
+<hb-modal id="pj-img" title="Изображение" size="m">
+  <img id="pj-img-view" alt="" width="480" height="360">
+  <button slot="foot" type="button" class="btn" data-hb-close>Закрыть</button>
+</hb-modal>
+
+<hb-modal id="pj-export" title="Выгрузка проектов" size="w" stack>
+  <hb-select id="pex-country" label="Страна выгрузки" small><hb-option value="all" selected>Все страны</hb-option><hb-option value="ОАЭ">ОАЭ</hb-option><hb-option value="Таиланд">Таиланд</hb-option><hb-option value="Испания">Испания</hb-option><hb-option value="Турция">Турция</hb-option></hb-select>
+  <div id="pex-maybe"><hb-check label="Только возможно распроданные"></hb-check></div>
+  <p aria-live="polite">Строк в файле: <b id="pex-rows">1 284</b>, колонок: <b>18</b>.</p>
+  <hb-col-table id="pex-cols" label="Состав колонок" min-width="420px">
+    <hb-col key="n" label="Колонка" primary width="minmax(180px, 1fr)"></hb-col>
+    <hb-col key="e" label="Пример" width="minmax(200px, 1fr)"></hb-col>
+    <hb-row key="x0"><hb-cell><span class="hbct__l1">ID проекта</span></hb-cell><hb-cell><span class="hbct__l1">prj_8f31c2</span></hb-cell></hb-row>
+    <hb-row key="x1"><hb-cell><span class="hbct__l1">Название</span></hb-cell><hb-cell><span class="hbct__l1">Park Ridge Residences</span></hb-cell></hb-row>
+    <hb-row key="x2"><hb-cell><span class="hbct__l1">Застройщик</span></hb-cell><hb-cell><span class="hbct__l1">Emirates Homes</span></hb-cell></hb-row>
+    <hb-row key="x3"><hb-cell><span class="hbct__l1">Бренд</span></hb-cell><hb-cell><span class="hbct__l1">Housebook</span></hb-cell></hb-row>
+    <hb-row key="x4"><hb-cell><span class="hbct__l1">Страна</span></hb-cell><hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell></hb-row>
+    <hb-row key="x5"><hb-cell><span class="hbct__l1">Регион</span></hb-cell><hb-cell><span class="hbct__l1">Дубай</span></hb-cell></hb-row>
+    <hb-row key="x6"><hb-cell><span class="hbct__l1">Город</span></hb-cell><hb-cell><span class="hbct__l1">Дубай</span></hb-cell></hb-row>
+    <hb-row key="x7"><hb-cell><span class="hbct__l1">Тип</span></hb-cell><hb-cell><span class="hbct__l1">Апартаменты</span></hb-cell></hb-row>
+    <hb-row key="x8"><hb-cell><span class="hbct__l1">Цена от</span></hb-cell><hb-cell><span class="hbct__l1">420000</span></hb-cell></hb-row>
+    <hb-row key="x9"><hb-cell><span class="hbct__l1">Цена до</span></hb-cell><hb-cell><span class="hbct__l1">1150000</span></hb-cell></hb-row>
+    <hb-row key="x10"><hb-cell><span class="hbct__l1">Валюта</span></hb-cell><hb-cell><span class="hbct__l1">USD</span></hb-cell></hb-row>
+    <hb-row key="x11"><hb-cell><span class="hbct__l1">Цена за м2 от</span></hb-cell><hb-cell><span class="hbct__l1">6774</span></hb-cell></hb-row>
+    <hb-row key="x12"><hb-cell><span class="hbct__l1">Доступно юнитов</span></hb-cell><hb-cell><span class="hbct__l1">34</span></hb-cell></hb-row>
+    <hb-row key="x13"><hb-cell><span class="hbct__l1">Всего юнитов</span></hb-cell><hb-cell><span class="hbct__l1">210</span></hb-cell></hb-row>
+    <hb-row key="x14"><hb-cell><span class="hbct__l1">Признак распроданности</span></hb-cell><hb-cell><span class="hbct__l1">нет, возможно распродан или распродан</span></hb-cell></hb-row>
+    <hb-row key="x15"><hb-cell><span class="hbct__l1">Видимость на сайте</span></hb-cell><hb-cell><span class="hbct__l1">опубликован или скрыт</span></hb-cell></hb-row>
+    <hb-row key="x16"><hb-cell><span class="hbct__l1">Дата создания</span></hb-cell><hb-cell><span class="hbct__l1">02.12.2026</span></hb-cell></hb-row>
+    <hb-row key="x17"><hb-cell><span class="hbct__l1">Дата обновления</span></hb-cell><hb-cell><span class="hbct__l1">12.12.2026</span></hb-cell></hb-row>
+  </hb-col-table>
+  <hb-notice tone="ok" title="Файл сформирован" data-live-only data-show-if="cfg:export.done=1">Демо: файл не скачивается.</hb-notice>
+  <button slot="foot" type="button" class="btn" data-hb-close>Закрыть</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-keep data-roles="admin rk mi" data-act="cfg:export.done=1; toast:Выгрузка проектов сформирована: файл готов">Сформировать файл</button>
+</hb-modal>
 
 <hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
 <div data-mock-only class="stack">
@@ -580,4 +682,177 @@
 
 </div></main></div>
 <!-- CHECK: строк прав 18/18, пунктов BIT-145 0/0 (отдельных нет, сверено со справочником), самописного: 0, исправлено: первой открытой вкладкой карточки стала «Основное» (раньше «AI Импорт», скрытая от РПО и МПО, оставляла им пустую панель); нужны компоненты: подпись источника цены с иконкой в ячейке названия; не исправить: нет -->
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script></body></html>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+/* Каталог: строки списка из данных карточек, сортировка, полнота, цена за м2, лимит адаптаций, выгрузка, просмотр изображений */
+(function () {
+  var IDS = ["p1", "p2", "p3", "p4", "p5", "p6", "new"].map(function (x) { return "cat:" + x; });
+  var LIMIT = 20; /* суточный предел нажатий «Адаптировать» на сотрудника */
+  var FILL = { name: "название", type: "тип", dev: "застройщик", country: "страна", region: "регион", city: "город", priceFrom: "цена от", priceTo: "цена до", units: "доступно юнитов", unitsAll: "всего юнитов", areaFrom: "площадь от", areaTo: "площадь до", addr: "адрес", lat: "широта", lon: "долгота", handover: "сдача дома", descRu: "описание RU", descEn: "описание EN" };
+  var g = function (e, f) { var v = HBLive.get(e, f); return v === "-" ? "" : v; };
+  var num = function (v) { return Number(String(v).replace(/[^\d.]/g, "")) || 0; };
+  var money = function (v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); };
+  var date = function (v) { return v ? v.split("-").reverse().join(".") : "-"; };
+  var range = function (a, b) { return a && b ? money(a) + " - " + money(b) : a ? "от " + money(a) : b ? "до " + money(b) : ""; };
+  var put = function (n, t) { if (n && n.textContent !== t) n.textContent = t; };
+  function missing(e) {
+    return Object.keys(FILL).filter(function (f) { var v = g(e, f); return !v || v === "0" && (f === "lat" || f === "lon") || v === "Нет в справочнике" || v === "Не указан"; });
+  }
+  function fill(e) { return Math.round(100 * (1 - missing(e).length / Object.keys(FILL).length)); }
+  function ppm(e) {
+    var a = num(g(e, "priceFrom")) / num(g(e, "areaFrom")), b = num(g(e, "priceTo")) / num(g(e, "areaTo"));
+    var v = [a, b].filter(function (x) { return isFinite(x) && x > 0; }).sort(function (x, y) { return x - y; });
+    var r = v.length > 1 ? range(v[0], v[1]) : v.length ? money(v[0]) : "";
+    return r ? r + " " + g(e, "cur") + " за м2" : "цена за м2 не посчитана";
+  }
+  /* качество карточки: пять обязательных частей, у каждой вкладка и поле, где это заполняется */
+  var QUAL = [
+    ["фото", "pjt-media", "", function (e) { return num(g(e, "photos")) > 0; }],
+    ["описание", "pjt-ru", "pc-dru", function (e) { return !!(g(e, "descRu") && g(e, "descEn")); }],
+    ["цена", "pjt-price", "pc-pf", function (e) { return num(g(e, "priceFrom")) > 0 && g(e, "src") !== "none"; }],
+    ["планировки", "pjt-lay", "", function (e) { return num(g(e, "layouts")) > 0; }],
+    ["координаты", "pjt-loc", "pc-lat", function (e) { return num(g(e, "lat")) !== 0 && num(g(e, "lon")) !== 0; }]
+  ];
+  function lacks(e) { return QUAL.filter(function (q) { return !q[3](e); }); }
+  function lackHtml(e, l) {
+    return l.length ? "нет: " + l.map(function (q) { return '<button type="button" class="btn btn--link btn--t" data-open="pj-card" data-ctx="' + e + '" data-qtab="' + q[1] + '" data-qfield="' + q[2] + '">' + q[0] + "</button>"; }).join(", ") : "всё заполнено";
+  }
+  function row(r) {
+    var e = r.getAttribute("data-ent");
+    var cell = function (label, l1, l2, sort) {
+      var c = r.querySelector('[data-label="' + label + '"]'); if (!c) return;
+      if (l1 != null) put(c.querySelector(".hbct__l1"), l1);
+      if (l2 != null) put(c.querySelector(".hbct__l2"), l2);
+      if (sort != null) c.setAttribute("data-sort", sort);
+    };
+    var units = g(e, "units"), price = range(num(g(e, "priceFrom")), num(g(e, "priceTo"))), miss = missing(e);
+    cell("Название", g(e, "name") || "-", null, g(e, "name"));
+    cell("Застройщик", g(e, "dev") || "-", g(e, "brand"));
+    cell("Страна", g(e, "country") || "-", g(e, "city"));
+    cell("Тип", g(e, "type") || "-");
+    cell("Цена", price ? price + " " + g(e, "cur") : "-", price ? ppm(e) : null, num(g(e, "priceFrom")));
+    cell("Доступно", units === "" ? "-" : units, units === "" ? "нет данных" : units === "0" ? "распродано" : "из " + (g(e, "unitsAll") || "-"), units === "" ? -1 : num(units));
+    var lk = lacks(e), ok = QUAL.length - lk.length, qc = r.querySelector('[data-label="Качество карточки"]');
+    cell("Качество карточки", ok + " из " + QUAL.length, null, ok);
+    if (qc && qc.getAttribute("data-q") !== lk.map(function (q) { return q[0]; }).join()) {
+      qc.setAttribute("data-q", lk.map(function (q) { return q[0]; }).join());
+      var l2q = qc.querySelector(".hbct__l2"); if (l2q) l2q.innerHTML = lackHtml(e, lk);
+    }
+    var bad = lk.length ? "1" : "0"; if (String(HBLive.get(e, "qbad")) !== bad) HBLive.set(e, "qbad", bad);
+    cell("Ответственный", g(e, "owner") || "не назначен");
+    cell("Создан", date(g(e, "created")), null, g(e, "created"));
+    cell("Обновлён", date(g(e, "updated")), null, g(e, "updated"));
+    cell("Статус", null, null, g(e, "pub"));
+  }
+  var SORTS = { "": ["created", -1], old: ["created", 1], updNew: ["updated", -1], updOld: ["updated", 1], az: ["name", 1], za: ["name", -1], unitsMore: ["units", -1], unitsLess: ["units", 1], pubOn: ["pub", -1], pubOff: ["pub", 1] };
+  var lastSort = "";
+  function sort(t) {
+    var b = document.getElementById("pj-sort"), o = b && b.closest(".cs").querySelector('.cs__opt[aria-selected="true"]');
+    var mode = o ? o.getAttribute("data-value") : "", s = SORTS[mode] || SORTS[""], f = s[0];
+    var rows = Array.prototype.slice.call(t.querySelectorAll(":scope > .hbct__row"));
+    var key = function (r) { var v = g(r.getAttribute("data-ent"), f); return f === "units" ? (v === "" ? null : num(v)) : v; };
+    var sig = mode + "|" + IDS.map(function (e) { return g(e, f); }).join("|");
+    if (sig === lastSort) return;
+    lastSort = sig;
+    rows.sort(function (a, c) {
+      var x = key(a), y = key(c);
+      if (x === null || y === null) return (x === null) - (y === null); /* без данных всегда в конце */
+      return (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "ru", { numeric: true })) * s[1];
+    }).forEach(function (r) { t.appendChild(r); });
+    t.querySelectorAll(".hbct__head [aria-sort]").forEach(function (h) { h.removeAttribute("aria-sort"); h.querySelector(".sort use").setAttribute("href", "#i-arrow-up-down"); });
+  }
+  function drawer() {
+    var d = document.getElementById("pj-card"), e = d && d.getAttribute("data-live-ctx");
+    if (!e) return;
+    var miss = missing(e);
+    var lk = lacks(e), sig = e + "|" + lk.map(function (q) { return q[0]; }).join() + "|" + miss.join(), box = document.getElementById("pj-fill");
+    if (box && box.getAttribute("data-sig") !== sig) {
+      box.setAttribute("data-sig", sig);
+      box.innerHTML = "Качество карточки: " + (QUAL.length - lk.length) + " из " + QUAL.length + ", " + lackHtml(e, lk) + ". Создан " + date(g(e, "created")) + ", обновлён " + date(g(e, "updated")) + "." + (miss.length ? " Не заполнены поля: " + miss.map(function (f) { return FILL[f]; }).join(", ") + "." : "");
+    }
+    put(document.getElementById("pj-ppm"), "Цена за м2: " + ppm(e));
+  }
+  function adapt() {
+    var left = Math.max(0, LIMIT - num(HBLive.get("cfg:adapt", "used"))), b = document.getElementById("pj-adapt");
+    put(document.getElementById("pj-adapt-left"), "Осталось " + left + " из " + LIMIT + " на сегодня");
+    if (b) b.disabled = !left;
+  }
+  function exportRows() {
+    var c = document.getElementById("pex-country"), o = c && c.closest(".cs").querySelector('.cs__opt[aria-selected="true"]');
+    var country = o ? o.getAttribute("data-value") : "all", only = document.querySelector("#pex-maybe input");
+    var total = { all: 1284, "ОАЭ": 370, "Таиланд": 214, "Испания": 147, "Турция": 271 }[country];
+    if (only && only.checked) total = IDS.filter(function (e) { return HBLive.get(e, "exists") !== "0" && g(e, "maybe") === "1" && (country === "all" || g(e, "country") === country); }).length;
+    put(document.getElementById("pex-rows"), money(total));
+  }
+  function render() {
+    var t = document.getElementById("pj-list");
+    if (!t || !window.HBLive) return;
+    restore();
+    t.querySelectorAll(":scope > .hbct__row").forEach(row);
+    sort(t); drawer(); adapt(); exportRows();
+  }
+  /* набранное в карточке, но ещё не сохранённое: любое действие внутри шторки перечитывает поля из данных, поэтому черновик возвращается на место */
+  var drafts = new Map(), draftOf = "";
+  function restore() {
+    var d = document.getElementById("pj-card"), e = d && d.open ? d.getAttribute("data-live-ctx") : "";
+    if (e !== draftOf) { drafts.clear(); draftOf = e; return; }
+    drafts.forEach(function (v, el) { if (el.matches(".cs")) window.HB.selectSet(el, v); else if (el.value !== v) el.value = v; });
+  }
+  ["input", "hb-change"].forEach(function (n) {
+    document.addEventListener(n, function (ev) {
+      var el = ev.target, d = el.closest && el.closest("#pj-card");
+      if (!d) return;
+      draftOf = d.getAttribute("data-live-ctx");
+      if (n === "hb-change") drafts.set(el, window.HB.selectValue(el));
+      else if (el.matches("input.input, textarea")) drafts.set(el, el.value);
+    });
+  });
+  /* переход к недостающему: вкладка карточки и фокус на поле */
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-qtab]");
+    if (b) setTimeout(function () {
+      var t = document.querySelector('#pj-card [aria-controls="' + b.getAttribute("data-qtab") + '"]'); if (t) t.click();
+      var f = b.getAttribute("data-qfield"), n = f && document.getElementById(f);
+      if (n) { n.scrollIntoView({ block: "center" }); n.focus(); } else if (t) t.focus();
+    }, 120);
+  });
+  /* массовые действия по отмеченным строкам, с отменой; заблокированные к публикации пропускаются */
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-bulk]"); if (!b) return;
+      if (["admin", "rk", "mk", "mi"].indexOf(localStorage.getItem("hbmock-role") || "admin") < 0) return HBLive.toast("Каталог вам доступен только на просмотр", "info");
+    var rows = Array.prototype.filter.call(document.querySelectorAll("#pj-list > .hbct__row"), function (r) { var c = r.querySelector("[data-hb-pick]"); return c && c.checked && !r.hidden; });
+    if (!rows.length) return HBLive.toast("Отметьте проекты в списке", "warn");
+    var kind = b.getAttribute("data-bulk"), ids = rows.map(function (r) { return r.getAttribute("data-ent"); }), skip = [];
+    if (kind === "pub") ids = ids.filter(function (e) { var no = e === "cat:p2" && !(g(e, "descRu").split(/\s+/).length >= 40) || g(e, "priceReview") === "1" || g(e, "units") === "0"; if (no) skip.push(g(e, "name")); return !no; });
+    if (!ids.length) return HBLive.toast("Нельзя опубликовать: " + skip.join(", ") + ". Причина в колонке «Статус»", "warn");
+    var owner = window.HB.selectValue(document.getElementById("pj-bulk-owner").closest(".cs"));
+    var ops = ids.map(function (e) { return e + (kind === "owner" ? ".owner=" + owner : ".pub=" + (kind === "pub" ? 1 : 0)); });
+    var text = (kind === "owner" ? "Ответственный " + owner + ": проектов " : kind === "pub" ? "Опубликовано проектов: " : "Скрыто проектов: ") + ids.length + (skip.length ? ". Пропущены: " + skip.join(", ") : "");
+    HBLive.run(ops.join("; ") + "; toast:" + text + "; undo", b);
+    rows.forEach(function (r) { r.querySelector("[data-hb-pick]").click(); });
+  });
+  var later = function () { setTimeout(render, 30); };
+  /* эскиз планировки вместо файла: демо-картинка строится на месте */
+  function plan(cap) {
+    return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360"><rect width="480" height="360" fill="#fff"/><g fill="none" stroke="#333" stroke-width="6"><rect x="30" y="30" width="420" height="270"/><path d="M250 30v170M30 200h300M370 200h80M330 200v100"/></g><g font-family="sans-serif" font-size="18" fill="#333"><text x="60" y="120">Гостиная</text><text x="290" y="120">Спальня</text><text x="60" y="260">Кухня</text><text x="350" y="260">Ванная</text><text x="30" y="340">' + cap + "</text></g></svg>");
+  }
+  function thumbs() {
+    document.querySelectorAll("button[data-img]").forEach(function (b) {
+      if (!b.firstChild) { var i = document.createElement("img"); i.alt = ""; i.src = plan(b.getAttribute("data-cap")); b.appendChild(i); }
+    });
+  }
+  window.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button[data-img]"), v = document.getElementById("pj-img-view");
+    if (b && v) { v.src = plan(b.getAttribute("data-cap")); v.alt = "Изображение: " + b.getAttribute("data-cap"); v.style.maxWidth = "100%"; v.style.height = "auto"; }
+  }, true);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#pj-adapt");
+    if (b && !b.disabled) HBLive.set("cfg:adapt", "used", num(HBLive.get("cfg:adapt", "used")) + 1);
+    if (e.target.closest && e.target.closest("#pj-card .drawer__foot .btn--acc")) drafts.clear(); /* сохранено: черновика больше нет */
+    later();
+  });
+  ["change", "hb-change", "input"].forEach(function (n) { document.addEventListener(n, later); });
+  window.addEventListener("storage", later);
+  document.addEventListener("hb-live-ready", function () { thumbs(); render(); });
+})();
+</script></body></html>

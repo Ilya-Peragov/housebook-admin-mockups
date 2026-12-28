@@ -23,18 +23,13 @@
 
 <!-- ============ ПОДКЛЮЧЕНИЕ ============ -->
 <div id="bx-p-conn" class="stack">
-  <hb-kpi-grid cols="3">
-    <hb-kpi label="Статус" value="Подключено" note="обмен включён" data-show-if="bx:main.on=1"></hb-kpi>
-    <hb-kpi label="Статус" value="Отключено" note="обмен стоит" tone="warn" data-live-only data-show-if="bx:main.on=0"></hb-kpi>
-    <hb-kpi label="Проверка" value="09:14" note="12.12.2026"></hb-kpi>
-    <hb-kpi label="Ошибки" value="0" note="за 7 дней"></hb-kpi>
-  </hb-kpi-grid>
+  <p class="note">Последняя проверка: 12.12.2026 09:14. Ошибок за 7 дней: 0.</p>
 
   <div class="ov-grid">
   <div class="stack">
   <hb-panel title="Подключение">
     <div class="stack">
-      <hb-switch label="Интеграция" hint="Выключена: обмен стоит" checked data-act-change="bx:main.on=@value; log:page:sistema-bx|bx|plug|sys|Переключатель интеграции|Bitrix24: {bx:main.on}; toast:Интеграция Bitrix24: {bx:main.on}" data-roles="admin mi"></hb-switch>
+      <hb-switch label="Интеграция" hint="Если выключить, обмен остановится" checked data-act-change="bx:main.on=@value; log:page:sistema-bx|bx|plug|sys|Переключатель интеграции|Bitrix24: {bx:main.on}; toast:Интеграция Bitrix24: {bx:main.on}" data-roles="admin mi"></hb-switch>
       <hb-seg label="Режим" data-roles="admin mi">
         <hb-option selected>Вебхук</hb-option><hb-option>OAuth-приложение</hb-option>
       </hb-seg>
@@ -81,8 +76,9 @@
 </div>
 
 <div data-live-only>
-<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
-  <hb-day-timeline label="Журнал действий" data-events="page:sistema-bx"></hb-day-timeline>
+<hb-panel title="Мои действия на этой странице">
+  <p class="note">Что вы сами нажимали и меняли на этой странице. Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
+  <hb-day-timeline label="Мои действия на этой странице" data-events="page:sistema-bx"></hb-day-timeline>
 </hb-panel>
 </div>
 <!-- ============ ПОЛЯ ============ -->
@@ -436,7 +432,7 @@
   <button slot="foot" type="submit" class="btn btn--acc">Добавить</button>
 </hb-modal>
 
-<hb-drawer id="bx-log-card" title="Запись журнала" eyebrow="Заявка 58196" data-roles="admin mi" data-act="toast:Запись журнала просмотрена">
+<hb-drawer id="bx-log-card" title="Запись журнала" eyebrow="Заявка 58196" data-roles="admin mi">
   <hb-kv two-cols>
     <hb-fact label="Время">12.12.2026 08:55:27</hb-fact>
     <hb-fact label="Тип">Статус, вход</hb-fact>

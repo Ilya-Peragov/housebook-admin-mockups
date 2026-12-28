@@ -65,6 +65,7 @@
     return i < 0 ? null : { ent: s.slice(0, i).trim(), field: s.slice(i + 1).trim() };
   }
   function seedOf(ent, field) {
+    if (DERIVED[field] && !seedHas(ent, field)) return derive(ent, field, seedOf);
     var s = data().seed[ent];
     var v = s && Object.prototype.hasOwnProperty.call(s, field) ? s[field] : undefined;
     if (v === undefined && field === "exists") return "1";
@@ -74,6 +75,7 @@
   function changed(ent, field) { return !!(store.fields[ent] && Object.prototype.hasOwnProperty.call(store.fields[ent], field)); }
   function get(ent, field) {
     if (changed(ent, field)) return str(store.fields[ent][field]);
+    if (DERIVED[field] && !seedHas(ent, field)) return derive(ent, field, get);
     return seedOf(ent, field);
   }
   function exists(ent) { return get(ent, "exists") !== "0"; }
@@ -100,8 +102,120 @@
   }
   function setField(ent, field, value) {
     if (!ent || !field) return;
+    if (journal) journal.f.push({ ent: ent, field: field, had: changed(ent, field), prev: changed(ent, field) ? store.fields[ent][field] : "" });
     if (!store.fields[ent]) store.fields[ent] = {};
     store.fields[ent][field] = str(value);
+  }
+
+  /* ---------- рабочие данные заявки: «Ждёт», «Срок», «Последнее касание», «Следующий шаг» ----------
+     Поля сущности req, app, prj: waitFrom (с какого времени ждут нашего ответа, «-» не ждут), due (срок), nextText, nextAt, nextOwner,
+     lastAt, lastBy, lastChannel. Даты «ДД.ММ.ГГГГ ЧЧ:ММ» (или ГГГГ-ММ-ДД). Производные поля (только чтение, годятся для фильтров и счётчиков):
+     waitState none|ok|warn|err, dueState none|ok|soon|overdue, hasNext 1|0|- (у закрытой заявки «-»). Расчёт от демо-«сейчас». */
+  var NOW = new Date(2026, 11, 14, 12, 0);
+  var CLOSED = /^(lost|spam|deal|won)$/;
+  var DERIVED = { waitState: 1, dueState: 1, hasNext: 1 };
+  function parseAt(v) {
+    v = str(v); var m = /(\d{4})-(\d{2})-(\d{2})(?:[ T,]+(\d{1,2}):(\d{2}))?/.exec(v);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3], m[4] ? +m[4] : 18, m[5] ? +m[5] : 0);
+    m = /(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?(?:,?\s+(\d{1,2}):(\d{2}))?/.exec(v);
+    return m ? new Date(m[3] ? +m[3] : NOW.getFullYear(), +m[2] - 1, +m[1], m[4] ? +m[4] : 18, m[5] ? +m[5] : 0) : null;
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtAt(d) { return pad2(d.getDate()) + "." + pad2(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+  function shortAt(d) {
+    var days = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate())) / 86400000);
+    var day = days === 0 ? "сегодня" : days === 1 ? "завтра" : days === -1 ? "вчера" : pad2(d.getDate()) + "." + pad2(d.getMonth() + 1);
+    return day + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function span(min) {
+    min = Math.max(0, Math.round(Math.abs(min)));
+    if (min < 60) return min + " мин";
+    if (min < 1440) return Math.floor(min / 60) + " ч";
+    return Math.floor(min / 1440) + " дн" + (Math.floor(min % 1440 / 60) ? " " + Math.floor(min % 1440 / 60) + " ч" : "");
+  }
+  function filled(v) { return v !== "" && v !== "-"; }
+  function derive(ent, field, read) {
+    var closed = CLOSED.test(read(ent, "status"));
+    if (field === "hasNext") return closed ? "-" : filled(read(ent, "nextText")) ? "1" : "0";
+    var d = closed ? null : parseAt(read(ent, field === "waitState" ? "waitFrom" : "due"));
+    if (!d) return "none";
+    var min = (d - NOW) / 60000;
+    if (field === "dueState") return min < 0 ? "overdue" : min <= 1440 ? "soon" : "ok";
+    return -min >= 1440 ? "err" : -min >= 240 ? "warn" : "ok";
+  }
+  /* то же для страницы и других скриптов: kind = wait|due|touch|next -> { text, sub, tone, sort } */
+  function work(ent, kind) {
+    var closed = CLOSED.test(get(ent, "status")), d, min;
+    if (kind === "wait") {
+      d = closed ? null : parseAt(get(ent, "waitFrom"));
+      return d ? { text: span((NOW - d) / 60000), sub: "", tone: { ok: "neutral", warn: "warn", err: "err" }[get(ent, "waitState")] || "neutral", sort: 1e9 - d.getTime() / 60000 }
+        : { text: "Не ждёт", sub: "", tone: "", sort: 0 };
+    }
+    if (kind === "due") {
+      d = closed ? null : parseAt(get(ent, "due"));
+      if (!d) return { text: "Без срока", sub: "", tone: "", sort: 9e9 };
+      min = (d - NOW) / 60000;
+      var st = get(ent, "dueState");
+      return { text: st === "overdue" ? "Просрочено на " + span(min) : st === "soon" ? "Скоро" : "В срок", sub: (st === "overdue" ? "был " : "до ") + shortAt(d),
+        tone: st === "overdue" ? "err" : st === "soon" ? "warn" : "ok", sort: d.getTime() / 60000 };
+    }
+    if (kind === "touch") {
+      d = parseAt(get(ent, "lastAt"));
+      if (!d) return { text: "Не было", sub: "", tone: "", sort: 0 };
+      return { text: shortAt(d), sub: [get(ent, "lastBy"), get(ent, "lastChannel")].filter(filled).join(" · "), tone: "", sort: d.getTime() / 60000 };
+    }
+    d = parseAt(get(ent, "nextAt"));
+    if (!filled(get(ent, "nextText"))) return { text: closed ? "-" : "Без следующего шага", sub: "", tone: closed ? "" : "warn", sort: closed ? 9e9 : 0 };
+    var who = String(get(ent, "nextOwner")).replace(/ /g, "\u00a0");
+    return { text: get(ent, "nextText"), sub: [d ? shortAt(d) : "", who].filter(filled).join(" · "), who: filled(who) ? who : "", tone: "", sort: d ? d.getTime() / 60000 : 8e9 };
+  }
+  function workHtml(kind, w) {
+    var HB = window.HB;
+    var head = w.tone && w.tone !== "neutral" ? HB.badgeHtml(w.text, w.tone) : '<span class="hbct__l1' + (kind === "next" ? " hbct__l1--w" : "") + '" title="' + HB.esc(w.text) + '">' + HB.esc(w.text) + "</span>";
+    var sub = HB.esc(w.sub);
+    if (w.who) sub = sub.slice(0, sub.length - HB.esc(w.who).length) + '<span class="hbstep__who">' + HB.esc(w.who) + "</span>";
+    return head + (w.sub ? '<span class="hbct__l2" title="' + HB.esc(w.sub) + '">' + sub + "</span>" : "");
+  }
+  function applyWork() {
+    doc.querySelectorAll("[data-work]").forEach(function (el) {
+      var kind = el.getAttribute("data-work"), ent = resolveEnt(el.getAttribute("data-work-ent") || "$", el);
+      if (!ent) return;
+      var w = work(ent, kind), html = workHtml(kind, w);
+      if (el.__work === html) return;
+      el.__work = html; el.innerHTML = html;
+      el.setAttribute("data-work-tone", w.tone);
+      var cell = el.closest('[role="cell"]');
+      if (cell) cell.setAttribute("data-sort", String(Math.round(w.sort)));
+    });
+  }
+  /* мои просроченные: заявки клиентов (req), где owner = имя */
+  function mine(name) {
+    return entitiesOf("req").filter(function (e) { return exists(e) && get(e, "owner") === name && get(e, "dueState") === "overdue"; });
+  }
+  /* демо-значения рабочих полей для заявок, у которых их нет в данных: постоянные, выводятся из id */
+  var NEXT_TEXT = { unclassified: "Разобрать обращение", new: "Связаться с клиентом", qualification: "Уточнить бюджет и сроки", selection: "Отправить подборку",
+    showing: "Подтвердить показ", booking: "Проверить договор брони", "in-work": "Узнать решение клиента", paused: "Вернуться к клиенту", deferred: "Вернуться к клиенту", overdue: "Позвонить клиенту" };
+  function seedWork() {
+    var seed = data().seed, ch = ["WhatsApp", "Telegram", "Звонок", "Email"];
+    Object.keys(seed).forEach(function (ent) {
+      var r = seed[ent];
+      if (!/^(req|app|prj):/.test(ent) || r.exists === "0" || CLOSED.test(str(r.status))) return;
+      var h = 0, i;
+      for (i = 0; i < ent.length; i++) h = (h * 31 + ent.charCodeAt(i)) % 9973;
+      var p = seed[r.partner] || {}, who = filled(str(r.owner)) ? r.owner : str(p.closer) || "Анна Петрова";
+      var made = parseAt(r.created), last = new Date(NOW.getTime() - (2 + h % 70) * 3600000);
+      if (made && last < made) last = new Date(Math.min(NOW.getTime(), made.getTime() + 3600000));
+      var waits = h % 3 === 0, next = h % 4 !== 1;
+      var put = function (k, v) { if (r[k] === undefined) r[k] = v; };
+      put("waitFrom", waits ? fmtAt(last) : "-");
+      put("lastAt", fmtAt(last));
+      put("lastBy", waits ? (str(r.clientName) || str((seed[r.client] || {}).name) || "Клиент") : who);
+      put("lastChannel", ch[h % ch.length]);
+      put("nextText", next ? NEXT_TEXT[r.status] || "Связаться с клиентом" : "-");
+      put("nextAt", next ? fmtAt(new Date(NOW.getTime() + ((h % 96) - 30) * 3600000)) : "-");
+      put("nextOwner", next ? who : "-");
+      put("due", r.nextAt !== "-" ? r.nextAt : waits ? fmtAt(new Date(last.getTime() + 24 * 3600000)) : "-");
+    });
   }
 
   /* ---------- разбор условий ---------- */
@@ -117,9 +231,9 @@
     return { ent: ref.ent, field: ref.field, op: m ? m[0] : "?", vals: vals, sub: !!(vals && vals.some(hasSub)) };
   }
   /* значение условия с {$} или {$.поле}: подставляется id сущности контекста элемента (data-show-if, data-cnt, data-repeat) */
-  function hasSub(v) { return String(v).indexOf("{$") >= 0; }
+  function hasSub(v) { return /\{(\$|me\})/.test(String(v)); }
   function subVals(vals, el) {
-    return vals.map(function (v) { return String(v).replace(/\{(\$[^{}]*)\}/g, function (m, x) { return resolveEnt(x, el); }); });
+    return vals.map(function (v) { return String(v).replace(/\{(\$[^{}]*)\}/g, function (m, x) { return resolveEnt(x, el); }).replace(/\{me\}/g, author); });
   }
   function parseConds(s, sep, el, attr) {
     var out = [];
@@ -238,6 +352,8 @@
       var raw = /:raw$/.test(expr);
       if (raw) expr = expr.replace(/:raw$/, "");
       if (expr === "@value") return env && env.value != null ? str(env.value) : "";
+      if (expr === "now") return fmtAt(NOW);
+      if (expr === "me") return author();
       if (expr.charAt(0) === "#") return /:label$/.test(expr) ? labelVal(expr.slice(1).replace(/:label$/, "")) : readVal(expr.slice(1));
       if (expr === "$") return resolveEnt("$", env && env.el);
       var ref = splitRef(expr);
@@ -258,9 +374,10 @@
     out.push(cur);
     return out.map(function (x) { return x.replace(/\\;/g, ";").trim(); }).filter(Boolean);
   }
-  var KW = ["need", "toast", "log", "open", "go", "each", "tab", "close", "clear"];
+  var KW = ["need", "toast", "log", "open", "go", "each", "tab", "close", "clear", "who", "deny"];
   function parseOp(op) {
     if (op === "close") return { k: "close" };
+    if (op === "undo") return { k: "undo" };
     var i = op.indexOf(":");
     var head = i > 0 ? op.slice(0, i) : "";
     if (KW.indexOf(head) >= 0) return { k: head, arg: op.slice(i + 1).trim() };
@@ -287,6 +404,78 @@
   function closeDlg(d) {
     if (!d) return;
     if (window.HB && window.HB.close) window.HB.close(d); else { d.classList.remove("is-open"); d.hidden = true; }
+  }
+
+  /* ---------- права на окно и запреты самой операции ---------- */
+  function roleNow() { try { return localStorage.getItem(ROLE_KEY) || "admin"; } catch (e) { return "admin"; } }
+  function inList(el, attr, role) { return String(el.getAttribute(attr) || "").split(/[\s,]+/).indexOf(role) >= 0; }
+  function pageOpen(role) { var a = doc.body.getAttribute("data-page-roles"); return !a || inList(doc.body, "data-page-roles", role); }
+  /* кто открывает окно: кнопки с data-open и операции open: / go:эта-страница#id (авторские «состояния макета» не в счёт) */
+  function openersOf(id) {
+    var here = location.pathname.split("/").pop(), re = new RegExp("(^|;)\\s*(open:\\s*#?|go:\\s*(" + here.replace(/\./g, "\\.") + ")?#)" + id + "\\s*(;|\\\\|$)");
+    return Array.prototype.filter.call(doc.querySelectorAll('[data-open],[aria-controls],[data-act],[data-act-change],[data-opt-act]'), function (x) {
+      return !x.closest("[data-mock-only]") && (x.getAttribute("data-open") === id || x.getAttribute("aria-controls") === id && x.getAttribute("aria-haspopup") === "dialog" || ["data-act", "data-act-change", "data-opt-act"].some(function (a) { return re.test(x.getAttribute(a) || ""); }));
+    });
+  }
+  /* элемент в правах роли: ни он, ни предки не закрыты data-roles, data-view, data-hb-except */
+  function roleShut(p, role) {
+    if (p.hasAttribute("data-roles") && !inList(p, "data-roles", role)) return true;
+    if (!p.hasAttribute("data-roles") && p.hasAttribute("data-view") && inList(p, "data-view", role)) return true;
+    return p.hasAttribute("data-hb-except") && inList(p, "data-hb-except", role);
+  }
+  /* окно доступно роли, если его не закрывают права на самом окне и хотя бы одна открывающая его кнопка ей доступна;
+     state=true (адрес с #id) учитывает и условия показа кнопки, а окно без кнопок и без своих прав не открывает никому */
+  function mayOpen(d, state, seen) {
+    var role = roleNow() === "okk" ? "mpo" : roleNow();
+    if (!pageOpen(role)) return false;
+    var own = false;
+    for (var q = d; q && q !== doc.body; q = q.parentElement) { if (roleShut(q, role)) return false; if (q.hasAttribute("data-roles")) own = true; }
+    if (roleNow() === "okk" && d.matches(".modal")) return false; /* ОКК только смотрит: окна действий ему не открываются, шторки читает */
+    var list = openersOf(d.id);
+    /* финансист в заявках только смотрит: окно с действием ему открывает только кнопка, где он назван */
+    if (d.matches(".modal") && roleNow() === "fin" && doc.body.getAttribute("data-section") === "zayavki" && (d.hasAttribute("data-act") || d.querySelector("input,textarea,.cs,[data-act],.btn--acc,.btn--danger")) &&
+        !list.some(function (x) { return x.hasAttribute("data-roles") && inList(x, "data-roles", "fin"); })) return false;
+    if (!list.length) return own || !state;
+    seen = seen || {}; seen[d.id] = 1;
+    return list.some(function (x) {
+      if (x.hasAttribute("data-blocked")) return false;
+      for (var p = x; p && p !== doc.body; p = p.parentElement) {
+        if (roleShut(p, role)) return false;
+        if (state && p.classList.contains("is-live-off")) return false;
+        /* кнопка массовой панели доступна только тому, кому доступны флажки её таблицы */
+        if (p.classList.contains("hbbulk")) {
+          var pick = doc.getElementById(p.getAttribute("data-for"));
+          for (var t = pick && pick.querySelector("[data-hb-all]"); t && t !== doc.body; t = t.parentElement) if (roleShut(t, role)) return false;
+        }
+        if (p.localName === "dialog" && p !== d) return !!seen[p.id] || mayOpen(p, state, seen);
+      }
+      return true;
+    });
+  }
+  /* партнёра отказной, купленной и закрытой заявки не меняют ни из какого окна */
+  var SHUT = { lost: "отказ", won: "покупка закрыта", spam: "спам" };
+  function shutWhy(ent) {
+    for (var e = ent, i = 0; e && e !== "-" && i < 2; e = get(e, "parent"), i++) {
+      var w = SHUT[get(e, "status")] || SHUT[get(e, "step")];
+      if (w) return w;
+    }
+    return "";
+  }
+  /* отказ до первого присваивания: права на окно, who:роли|причина, deny:условие|причина, смена партнёра закрытой заявки */
+  function refusal(ops, ctxEl) {
+    var d = dlgOf(ctxEl);
+    if (d && !mayOpen(d, false)) return "Действие недоступно для вашей роли";
+    for (var i = 0; i < ops.length; i++) {
+      var o = parseOp(ops[i]);
+      if (o.k === "who" || o.k === "deny") {
+        var cut = o.arg.indexOf("|"), head = o.arg.slice(0, cut), why = o.arg.slice(cut + 1);
+        if (o.k === "who" ? head.split(",").indexOf(roleNow()) < 0 : condsHold(parseConds(head, ";", ctxEl, "deny:"), ctxEl)) return why;
+      } else if (o.k === "set" && o.field === "partner" && o.value !== "-") {
+        var t = resolveEnt(o.ent, ctxEl);
+        if (t && /^(req|app|prj):/.test(t) && shutWhy(t)) return "Партнёра не меняют: заявка " + t.slice(t.indexOf(":") + 1) + " закрыта (" + shutWhy(t) + "). Сначала нажмите «Вернуть в работу»";
+      }
+    }
+    return "";
   }
 
   /* ---------- ошибка поля для need: ---------- */
@@ -376,12 +565,47 @@
     });
     return out;
   }
+  function viewOnly() { return document.documentElement.getAttribute("data-mock-role") === "okk"; }
+  /* журнал отмены: пишется, пока выполняется data-act с операцией undo (и его вложенные each:) */
+  var journal = null;
   function run(acts, ctxEl, extra) {
+    var own = !journal && splitOps(acts).indexOf("undo") >= 0;
+    if (own) journal = { f: [], e: [], v: [] };
+    try { return run0(acts, ctxEl, extra); } finally { if (own) journal = null; }
+  }
+  /* вернуть всё, что сделала операция: прежние значения полей, без добавленных записей журнала, текст очищенных полей */
+  function undo(j) {
+    store = load();
+    j.f.slice().reverse().forEach(function (c) {
+      if (!store.fields[c.ent]) return;
+      if (c.had) store.fields[c.ent][c.field] = c.prev; else delete store.fields[c.ent][c.field];
+      if (!Object.keys(store.fields[c.ent]).length) delete store.fields[c.ent];
+    });
+    j.e.forEach(function (x) {
+      var list = store.events[x.ent] || [];
+      for (var i = 0; i < list.length; i++) if (list[i].ts === x.ts && list[i].title === x.title) { list.splice(i, 1); break; }
+    });
+    save(); apply();
+    j.v.forEach(function (x) {
+      var f = doc.getElementById(x.id);
+      if (f && !f.matches("textarea,input")) f = f.querySelector("textarea,input:not([type=hidden])");
+      if (f) { f.value = x.value; f.dispatchEvent(new Event("input", { bubbles: true })); }
+    });
+    toast("Отменено", "info");
+  }
+  function run0(acts, ctxEl, extra) {
     var res = { ok: true, changed: false, opened: false, nav: false, closed: false, toast: null };
     var env = { el: ctxEl, value: extra && extra.value, label: extra && extra.label };
     var ops = expandOpt(splitOps(acts), ctxEl);
+    /* ОКК смотрит без действий: из операторов остаются окна, переходы и выбор вкладки */
+    if (viewOnly()) {
+      var kept = ops.filter(function (o) { var p = parseOp(o); return p.k === "open" || p.k === "close" || p.k === "go" || p.k === "tab" || (p.k === "set" && p.field === "tab"); });
+      if (kept.length !== ops.length) { toast("Только просмотр", "info"); ops = kept; res.ok = false; }
+    }
     /* подстановка @value и {...} уже в разобранные части (значение с | или { не ломает разбор) */
     var sub = function (t) { var x = fmt(t, env); if (env.label != null) x = x.split("@label").join(str(env.label)); return env.value != null ? x.split("@value").join(str(env.value)) : x; };
+    var no = refusal(ops, ctxEl);
+    if (no) { toast(no, "info"); res.ok = false; return res; }
     /* сначала все need: (до любых присваиваний); отказ ничего не меняет */
     var needBad = [], needOk = [];
     ops.forEach(function (o) {
@@ -402,7 +626,7 @@
       var op = parseOp(raw);
       var ent = ctxEnt(ctxEl);
       if (op.k === "bad") { warn("не разобрано действие «" + op.src + "»", ctxEl); continue; }
-      if (op.k === "need") continue;
+      if (op.k === "need" || op.k === "undo" || op.k === "who" || op.k === "deny") continue;
       if (op.k === "set") {
         var target = resolveEnt(op.ent, ctxEl);
         if (!target) { warn("в «" + raw + "» нет сущности ($ без контекста)", ctxEl); continue; }
@@ -422,6 +646,7 @@
         if (!title) { warn("у log: нет заголовка: «" + raw + "»", ctxEl); continue; }
         var evs = store.events[le] = store.events[le] || [];
         evs.unshift({ type: (parts[1] || "").trim() || "status", icon: (parts[2] || "").trim() || "check", tone: (parts[3] || "").trim() || "sys", title: title, note: sub(parts.slice(5).join("|")), meta: author(), time: nowTime(), ts: Date.now() });
+        if (journal) journal.e.push({ ent: le, ts: evs[0].ts, title: title });
         res.changed = true;
         continue;
       }
@@ -432,6 +657,7 @@
           var ce = doc.getElementById(cid.trim().replace(/^#/, ""));
           if (!ce) { warn("clear: нет поля с id «" + cid.trim() + "»", ctxEl); return; }
           var cf = ce.matches("textarea,input") ? ce : ce.querySelector("textarea,input:not([type=hidden])");
+          if (cf && journal) journal.v.push({ id: cid.trim().replace(/^#/, ""), value: cf.value });
           if (cf) { cf.value = ""; cf.dispatchEvent(new Event("input", { bubbles: true })); }
         });
         continue;
@@ -450,7 +676,7 @@
         var tb = doc.getElementById(tid);
         if (!tb) { warn("each: нет таблицы с id «" + tid + "»", ctxEl); continue; }
         var picked = Array.prototype.filter.call(tb.querySelectorAll(":scope > .hbct__row"), function (r) {
-          var pk = r.querySelector("[data-hb-pick]"); return !r.hidden && pk && pk.checked && r.getAttribute("data-ent");
+          var pk = r.querySelector("[data-hb-pick]"); return !r.matches("[hidden],.is-live-off,.is-live-flt,.is-live-qf,[data-live-hide]") && pk && pk.checked && r.getAttribute("data-ent");
         });
         if (!picked.length) { toast("Сначала отметьте строки таблицы", "info"); res.ok = false; return res; }
         picked.forEach(function (r) { var r2 = run(sub2, r, { nested: true }); if (r2.changed) res.changed = true; });
@@ -470,6 +696,7 @@
         else {
           store.ctx.go = { id: hash, ent: ent };
           if (res.toast) store.ctx.toast = res.toast;
+          if (journal && res.toast) store.ctx.undo = journal;
           save();
           res.nav = true;
           (window.HBMock && window.HBMock.embed && window.top ? window.top : window).location.href = file + (hash ? "#" + hash : ""); /* во фрейме шторки страница открывается во внешнем окне */
@@ -480,23 +707,101 @@
     if (res.nav || (extra && extra.nested)) return res;
     save();
     apply();
-    if (res.toast) toast(res.toast, "ok");
+    var back = journal && (journal.f.length || journal.e.length) ? journal : null;
+    if (back && !res.toast) res.toast = "Изменено";
+    if (res.toast) toast(quietDemo(res.toast, ops, ctxEl), "ok", back);
     return res;
   }
 
+  /* действие только с сообщением ничего не меняет в демо: так и сказано (отказы и подсказки идут как есть) */
+  function quietDemo(text, ops, el) {
+    var quiet = ops.every(function (o) { var k = typeof o === "string" ? o.split(":")[0].trim() : o.k; return /^(toast|close|need|clear)$/.test(k); });
+    if (!quiet || (el && el.closest && (el.closest("[data-hb-save],[data-hb-reset],[data-hb-field]") || el.matches("[data-open]")))) return text;
+    if (/демо|скопирован|^(Недоступно|Нужен|Проверка не|Публикация закрыта|Нет|Больше|Предыдущей|Материал уже|Автопубликация выключена|Номер без|Чеклист|Сторис|Изменения не)/i.test(text)) return text;
+    return "В демо: " + text.charAt(0).toLowerCase() + text.slice(1);
+  }
+  /* «скопировано»: действительно кладём в буфер: значение из сообщения или первую строку записи */
+  doc.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest('[data-act*="скопирован"]');
+    if (!b || !navigator.clipboard) return;
+    var m = /toast:(?:Скопировано: ([^;]+)|[^;]*скопирован)/.exec(b.getAttribute("data-act"));
+    if (!m) return;
+    var row = b.closest(".hbct__row,.hb-field,.field,.panel,dialog"), src = row && (row.querySelector("input,textarea") || row.querySelector(".hbct__l1"));
+    var v = m[1] && !/\{/.test(m[1]) ? m[1] : src ? src.value || src.textContent : "";
+    if (v) navigator.clipboard.writeText(v.trim()).catch(function (er) { warn("буфер обмена недоступен", er); });
+  }, true);
+  /* data-hb-save="ключ" (кнопка или обёртка): значения полей переживают перезагрузку. data-hb-save-in="селектор" задаёт, чьи поля.
+     data-hb-reset вернуть поля к исходным; data-hb-field="remove|add" убрать или добавить строку формы */
+  var FORM_KEY = "hbmock-form";
+  function formScope(el) { var sel = el.getAttribute("data-hb-save-in"); return sel ? doc.querySelector(sel) : el.hasAttribute("data-hb-save-dlg") ? el : el.hasAttribute("data-hb-save-change") ? el.parentNode : el.closest("dialog,.panel,.stack") || el; }
+  function formFields(sc) { return Array.prototype.filter.call(sc.querySelectorAll("input,textarea"), function (i) { return !/^(search|file|password)$/.test(i.type); }); }
+  function isOn(o) { return o.getAttribute("aria-selected") === "true" || o.getAttribute("aria-pressed") === "true"; }
+  function formSaved() { try { return JSON.parse(localStorage.getItem(FORM_KEY)) || {}; } catch (e) { return {}; } }
+  function formStore(el) {
+    var sc = formScope(el), all = formSaved();
+    if (!sc) return;
+    all[el.getAttribute("data-hb-save")] = formFields(sc).map(function (i) { return /^(checkbox|radio)$/.test(i.type) ? i.checked : i.value; })
+      .concat([Array.prototype.map.call(sc.querySelectorAll(".cs__opt,.pill"), isOn)]);
+    try { localStorage.setItem(FORM_KEY, JSON.stringify(all)); } catch (e) { warn("не удалось сохранить поля формы", e); }
+  }
+  function formRestore() {
+    var all = formSaved();
+    doc.querySelectorAll("[data-hb-save]").forEach(function (el) {
+      var v = all[el.getAttribute("data-hb-save")], sc = v && formScope(el);
+      if (!sc) return;
+      var f = formFields(sc);
+      v.slice(0, -1).forEach(function (x, i) { if (!f[i]) return; if (/^(checkbox|radio)$/.test(f[i].type)) f[i].checked = x; else f[i].value = x; });
+      var opts = sc.querySelectorAll(".cs__opt,.pill"), on = v[v.length - 1];
+      opts.forEach(function (o, i) { if (on[i] !== isOn(o) && (on[i] || o.closest("[aria-multiselectable=true],[data-multiple]"))) o.click(); });
+    });
+  }
+  doc.addEventListener("hb-live-ready", function () { setTimeout(formRestore, 60); });
+  doc.addEventListener("click", function (e) {
+    var pill = e.target.closest && e.target.closest(".pill"), own = pill && pill.parentNode.parentNode.querySelector(":scope > [data-hb-save-change]");
+    if (own) setTimeout(function () { formStore(own); }, 0);
+    var d = e.target.closest && e.target.closest("dialog .modal__foot .btn--acc, dialog .modal__foot .btn--danger, dialog [data-act]") && e.target.closest("dialog");
+    if (d && d.id) doc.querySelectorAll('[data-hb-save-dlg="' + d.id + '"]').forEach(formStore);
+    var t = e.target.closest && e.target.closest("[data-hb-save]:not([data-hb-save-change]):not([data-hb-save-dlg]),[data-hb-reset],[data-hb-field]");
+    if (!t) return;
+    if (t.hasAttribute("data-hb-reset")) { formFields(formScope(t)).forEach(function (i) { i.value = i.defaultValue; i.checked = i.defaultChecked; i.dispatchEvent(new Event("input", { bubbles: true })); }); return; }
+    var kind = t.getAttribute("data-hb-field");
+    if (kind === "remove") { var row = t.closest(".row--gap"); if (row) row.hidden = true; return; }
+    if (kind === "add") {
+      var sc = t.closest("dialog"), gone = sc && sc.querySelector(".row--gap[hidden]");
+      if (gone) { gone.hidden = false; return; }
+      var last = sc && sc.querySelector('[data-hb-field="remove"]');
+      if (!last) return;
+      var copy = last.closest(".row--gap").cloneNode(true);
+      copy.querySelectorAll("input").forEach(function (i) { i.value = ""; i.removeAttribute("id"); });
+      t.closest(".row--gap").before(copy); return;
+    }
+    if (t.hasAttribute("data-hb-save")) setTimeout(function () { formStore(t); }, 0);
+  }, true);
+
   /* ---------- toast ---------- */
-  function toast(text, kind) {
+  function toast(text, kind, back) {
     if (!doc || !doc.body || !text || text === "-") return; /* «toast:-» гасит и сообщение по умолчанию */
     /* карточка во фрейме шторки удалена действием и шторка закрывается: сообщение показывает родитель (фрейм сейчас уберут) */
     try {
-      if (CARD && window.frameElement && window.parent !== window && !exists(CARD) && window.parent.HBLive && window.parent.HBLive.toast) { window.parent.HBLive.toast(text, kind); return; }
+      if (CARD && window.frameElement && window.parent !== window && !exists(CARD) && window.parent.HBLive && window.parent.HBLive.toast) { window.parent.HBLive.toast(text, kind, back && JSON.parse(JSON.stringify(back))); return; }
     } catch (e) { /* silent-ok: родитель недоступен, сообщение остаётся во фрейме */ }
+    /* сообщение с «Отменить» ставится после закрытия окна, из которого пришло действие: иначе кнопка окажется в закрытом или под модальным окном */
+    if (back) setTimeout(function () { show(text, kind, back); }, 0); else show(text, kind);
+  }
+  function show(text, kind, back) {
     var box = doc.getElementById("hbl-toasts");
     if (!box) {
       box = doc.createElement("div");
       box.id = "hbl-toasts"; box.className = "toasts hbl-toasts"; box.setAttribute("role", "status"); box.setAttribute("aria-live", "polite");
       box.setAttribute("popover", "manual");
       doc.body.appendChild(box);
+    }
+    /* внутри открытого модального окна всё снаружи неактивно: сообщения переезжают в верхнее окно и обратно при его закрытии */
+    var modals = Array.prototype.filter.call(doc.querySelectorAll("dialog[open]"), function (d) { return d.matches(":modal"); });
+    var host = modals[modals.length - 1] || doc.body;
+    if (box.parentNode !== host) {
+      host.appendChild(box);
+      if (host !== doc.body) host.addEventListener("close", function () { doc.body.appendChild(box); try { if (box.children.length) box.showPopover(); } catch (e) { /* без popover остаётся fixed */ } }, { once: true });
     }
     var t = doc.createElement("div");
     t.className = "toast toast--" + (kind || "ok");
@@ -507,10 +812,23 @@
     while (box.children.length >= 4) box.removeChild(box.firstChild);
     box.appendChild(t);
     try { if (box.showPopover && !box.matches(":popover-open")) box.showPopover(); } catch (e) { /* без popover остаётся fixed */ }
-    setTimeout(function () {
+    var timer = 0;
+    var drop = function () {
+      clearTimeout(timer);
       if (t.parentNode) t.parentNode.removeChild(t);
       if (!box.children.length) { try { if (box.hidePopover && box.matches(":popover-open")) box.hidePopover(); } catch (e) { /* уже закрыт */ } }
-    }, 4000);
+    };
+    if (back) {
+      /* 8 секунд; пока курсор или фокус на сообщении, оно не исчезает, после ухода отсчёт идёт заново */
+      var b = doc.createElement("button");
+      b.type = "button"; b.className = "btn btn--s"; b.setAttribute("data-hb-undo", ""); b.textContent = "Отменить";
+      b.addEventListener("click", function () { drop(); if (typeof back === "function") back(); else undo(back); });
+      t.appendChild(b);
+      var hold = function () { clearTimeout(timer); }, go = function () { clearTimeout(timer); timer = setTimeout(drop, 8000); };
+      t.addEventListener("mouseenter", hold); t.addEventListener("focusin", hold);
+      t.addEventListener("mouseleave", go); t.addEventListener("focusout", go);
+      go();
+    } else timer = setTimeout(drop, 4000);
   }
 
   /* ---------- привязки: data-ent / show-if / hide-if ---------- */
@@ -559,7 +877,7 @@
          (хранилище или seed), а не подпись STATUS из hb.js; только если у типа есть словарь поля и значение в нём есть */
       var badgeLoad = !chg && !!valueDef(ent, ref.field, get(ent, ref.field)) &&
         (el.matches(".zk-hi,.zk-tree,article.panel--s") || el.getAttribute("data-f-as") === "badge" || (el.matches(".badge") && !el.getAttribute("data-f-as")));
-      if (!chg && !badgeLoad) return;
+      if (!chg && !badgeLoad) { if (el.__orig !== undefined && el.textContent !== el.__orig) el.textContent = el.__orig; return; }
       var val = get(ent, ref.field), d = valueDef(ent, ref.field, val);
       /* hb-fact: data-f стоит и на dt, и на обёртке/dd; значение меняем только в dd, подпись не трогаем */
       if (el.matches("dt")) { var nx = el.nextElementSibling; if (nx && nx.matches("dd")) return; }
@@ -594,7 +912,10 @@
         el.replaceWith(nb);
       } else if (as === "label") el.textContent = d && d.label ? d.label : val;
       else if (as === "value" && "value" in el) el.value = val;
-      else el.textContent = val;
+      else {
+        if (el.__orig === undefined && !el.children.length) el.__orig = el.textContent;
+        el.textContent = val === "-" && el.hasAttribute("data-f-empty") ? el.getAttribute("data-f-empty") : val;
+      }
     });
   }
 
@@ -739,7 +1060,14 @@
       var txt = grouped ? String(Math.round(n * 100) / 100).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : String(Math.round(n * 100) / 100);
       st.node.nodeValue = st.orig.replace(m, txt);
   }
+  /* data-cnt-now="req,app.dueState=overdue": число = сколько сущностей подходит сейчас (а не поправка к числу из разметки) */
   function applyCounters() {
+    doc.querySelectorAll("[data-cnt-now]").forEach(function (el) {
+      var conds = parseConds(el.getAttribute("data-cnt-now"), "&", el, "data-cnt-now"), type = conds[0] && conds[0].ent;
+      if (!type) return;
+      var n = String(entitiesOf(type).filter(function (e) { return entMatches(e, conds, false, el); }).length), t = cntTarget(el);
+      if (t.textContent !== n) t.textContent = n;
+    });
     doc.querySelectorAll("[data-cnt],[data-cnt-sum]").forEach(function (el) {
       if (el.matches(".clfoot") && !el.hasAttribute("data-cnt-sum")) return; /* подвал списка: applyFootCounters */
       countOne(el, el.hasAttribute("data-cnt-sum") ? "data-cnt-sum" : "data-cnt", "__liveCnt", cntTarget);
@@ -756,6 +1084,14 @@
       });
       txt = fmt(txt, { el: el });
       if (n.textContent !== txt) n.textContent = txt;
+    });
+  }
+
+  /* data-cnt-of="id id": сумма счётчиков вкладок с data-tab-badge=id (счётчик группы вкладок в оболочке) */
+  function applySums() {
+    doc.querySelectorAll("[data-cnt-of]").forEach(function (el) {
+      var n = el.getAttribute("data-cnt-of").split(" ").reduce(function (sum, id) { var b = doc.querySelector('[data-tab-badge="' + id + '"]'); return sum + (b ? numOf(b.textContent) : 0); }, 0);
+      if (el.textContent !== String(n)) el.textContent = String(n);
     });
   }
 
@@ -1238,6 +1574,9 @@
     });
   }
   function qFootText(orig, x) {
+    /* «из 1 284»: всего больше, чем строк на странице, и отбор его не меняет */
+    var big = /(\d+)(\s+из\s+\d{1,3}(?:[ \u00a0]\d{3})+)/.exec(orig);
+    if (big) return orig.slice(0, big.index) + x + big[2] + orig.slice(big.index + big[0].length);
     var r = FOOT_A.exec(orig);
     if (r) return r[1] + (x ? 1 : 0) + r[3] + x + r[5] + x + r[7];
     r = FOOT_B.exec(orig);
@@ -1482,7 +1821,7 @@
   /* ---------- общий проход ---------- */
   function apply() {
     if (!doc || !isLive()) return;
-    [applyRepeats, applyPanels, applyFields, applyManagers, applyTitles, applyControls, applyVisibility, applyCounters, applyFootCounters, applyEvents, applyFilters, applyForm, applyAutoFoot, markSelfNode].forEach(function (step) {
+    [applyRepeats, applyPanels, applyFields, applyWork, applyManagers, applyTitles, applyControls, applyVisibility, applyCounters, applySums, applyFootCounters, applyEvents, applyFilters, applyForm, applyAutoFoot, markSelfNode].forEach(function (step) {
       try { step(); } catch (e) { warn("ошибка применения привязок (" + step.name + "): " + (e && e.message)); }
     });
     /* элементы, нарисованные шаблонами data-repeat уже после загрузки, получают права роли (data-roles, data-view) как остальные */
@@ -1491,6 +1830,7 @@
     try { if (window.frameElement && window.parent !== window && window.parent.HBMock && window.parent.HBMock.syncHead) window.parent.HBMock.syncHead(window.frameElement); } catch (e) { /* silent-ok: чужой origin, шапка остаётся прежней */ }
     /* заявка удалена (exists=0) из шторки: шторка закрывается, строка уходит из списков (удаление, спам: карточка не остаётся пустой) */
     try { if (CARD && /^(req|app|prj):/.test(CARD) && !exists(CARD) && window.frameElement && window.parent !== window && window.parent.HBMock && window.parent.HBMock.closeCardOf) window.parent.HBMock.closeCardOf(window.frameElement); } catch (e) { /* silent-ok: чужой origin, шторка остаётся открытой */ }
+    doc.dispatchEvent(new CustomEvent("hb-live-applied"));
   }
   function isLive() { return doc && doc.documentElement.getAttribute("data-mock-mode") === "live"; }
 
@@ -1574,7 +1914,7 @@
       if (btn && !blocked(btn) && isMute(btn)) {
         if (btn.matches("a")) e.preventDefault();
         var lb = label(btn), ex = exportToast(lb);
-        if (ex) toast(ex, "ok"); else toast("В демо: " + (lb || "действие"), "info");
+        if (ex) toast("В демо: " + ex.charAt(0).toLowerCase() + ex.slice(1), "info"); else toast("В демо: " + (lb || "действие"), "info");
       }
     }
     /* 4. плитка-фильтр */
@@ -1627,6 +1967,7 @@
     clearErr(t);
   }
   function onSend(e) {
+    if (viewOnly()) return;
     if (!isLive()) return;
     var box = e.target.closest ? e.target.closest("[data-events]") : null;
     if (!box || !e.detail || !e.detail.text) return;
@@ -1649,6 +1990,7 @@
     if (!d || !(d.localName === "dialog" || d.classList.contains("modal") || d.classList.contains("drawer"))) return;
     var go = store.ctx.go, ent = go && go.id === h ? go.ent : "";
     if (go) { delete store.ctx.go; save(); }
+    if (!mayOpen(d, true)) { if (pageOpen(roleNow())) toast("Это окно вам сейчас недоступно", "info"); return; }
     openDlg(h, ent);
   }
 
@@ -1689,6 +2031,7 @@
   function init() {
     if (!isLive()) return;
     data();
+    seedWork();
     hideMockStates();
     setupCard();
     window.addEventListener("click", onClientLink, true);
@@ -1711,7 +2054,7 @@
     apply();
     doc.documentElement.removeAttribute("data-card-pending");
     try { doc.dispatchEvent(new CustomEvent("hb-live-ready")); } catch (e) { /* без события */ }
-    if (store.ctx.toast) { var tx = store.ctx.toast; delete store.ctx.toast; save(); toast(tx, "ok"); }
+    if (store.ctx.toast) { var tx = store.ctx.toast, back = store.ctx.undo; delete store.ctx.toast; delete store.ctx.undo; save(); toast(tx, "ok", back); }
     openFromHash();
   }
 
@@ -1726,9 +2069,16 @@
     reset: reset,
     run: function (acts, ctxEl) { return run(acts, ctxEl || (doc && doc.body)); },
     toast: toast,
+    /* открыть окно с id на странице file (или здесь же) с сущностью ent в контексте */
+    go: function (file, id, ent) {
+      if (file === (location.pathname.split("/").pop() || "")) return openDlg(id, ent);
+      store.ctx.go = { id: id, ent: ent }; save(); location.href = file + "#" + id;
+    },
     /* для проверок разбора без браузера */
     _t: { splitOps: splitOps, parseOp: parseOp, parseCond: parseCond, condHolds: condHolds, deepMerge: deepMerge, splitRef: splitRef, fmt: fmt, numRe: NUM_RE, store: function () { return store; } }
   };
+
+  window.HBWork = { now: NOW, get: work, html: workHtml, parse: parseAt, format: fmtAt, mine: mine };
 
   ensureData();
   if (doc) {

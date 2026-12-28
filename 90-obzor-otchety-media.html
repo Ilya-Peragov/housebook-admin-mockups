@@ -1,0 +1,138 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обзор · Медиапартнёры</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="obzor" data-tab="otchety-media" data-page-roles="admin fin rm mar">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Расход Meta и заявки по медиапартнёрам. <hb-info-tip text="Лиды считаются по дате прихода: период отбирает тех, кто пришёл в эти дни, и показывает, до какого этапа они дошли. Расход связан с лидом по ID лида Meta и берётся за тот же период. Стоимость этапа - расход, делённый на количество; если количество ноль, стоит прочерк."></hb-info-tip></p>
+<div class="row--gap" id="mr-filters">
+  <hb-date-range label="Период" compact preset="custom" from="2026-12-01" to="2026-12-12"></hb-date-range>
+  <span id="mr-partner"></span>
+  <span id="mr-camp-box"></span>
+  <button type="button" class="btn" data-hb-export data-roles="admin rm mar" data-view="fin"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить</button>
+</div>
+<div id="mr-body" class="stack"></div>
+
+<hb-drawer id="mr-list" title="Лиды" eyebrow="Отчёт по медиапартнёрам" width="960">
+  <div class="stack" id="mr-list-body"></div>
+</hb-drawer>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+(function () {
+  "use strict";
+  var from = "2026-12-01", to = "2026-12-12", partner = "", camp = "", open = {};
+  var STAGES = [["all", "Всего лидов", function () { return true; }], ["uniq", "Уникальные", function (l) { return l.uniq; }], ["qual", "Квалифицированные", function (l) { return l.qual; }],
+    ["hot", "Горячие", function (l) { return l.hot; }], ["work", "Взяты в работу", function (l) { return l.work; }], ["win", "Успешные сделки", function (l) { return l.win; }]];
+  function M() { return window.HB_MEDIA; }
+  function num(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function money(n) { return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))(?=\d*\.)/g, " ").replace(".", ",") + " $"; }
+  function campOf(id) { return M().camps.filter(function (c) { return c.id === id; })[0]; }
+  function inRange(d) { return (!from || d >= from) && (!to || d <= to); }
+  /* кампании среза: партнёр и кампания из фильтров, дальше строка отчёта (партнёр или кампания) */
+  function camps(scope) {
+    return M().camps.filter(function (c) {
+      return (!partner || c.partner === partner) && (!camp || c.id === camp) && (scope === "*" || c.id === scope || c.partner === scope);
+    }).map(function (c) { return c.id; });
+  }
+  function leadsOf(scope, stage) {
+    var ids = camps(scope), f = STAGES.filter(function (s) { return s[0] === stage; })[0][2];
+    return M().leads.filter(function (l) { return ids.indexOf(l.camp) >= 0 && inRange(l.date) && f(l); });
+  }
+  function spendOf(scope) {
+    var ids = camps(scope);
+    return M().spend.reduce(function (s, x) { return s + (ids.indexOf(x.camp) >= 0 && inRange(x.date) ? x.usd : 0); }, 0);
+  }
+  function row(scope, title, sub, toggle) {
+    var sp = spendOf(scope);
+    var h = '<hb-row key="' + scope + '" data-mr-row="' + scope + '"><hb-cell sort="' + title + '">' +
+      (toggle ? '<button type="button" class="btn btn--s btn--quiet" data-hb-toggle="' + scope + '" aria-expanded="' + !!open[scope] + '"><svg class="ic ic--16" aria-hidden="true"><use href="#i-chevron-down"/></svg>' + title + "</button>" : '<span class="hbct__l1">' + title + "</span>") +
+      (sub ? '<span class="hbct__l2">' + sub + "</span>" : "") + '</hb-cell><hb-cell sort="' + sp + '"><span class="hbct__l1">' + num(sp) + " $</span></hb-cell>";
+    STAGES.forEach(function (s) {
+      var n = leadsOf(scope, s[0]).length;
+      h += '<hb-cell sort="' + n + '"><button type="button" class="btn btn--s" data-open="mr-list" data-hb-n="' + scope + "|" + s[0] + '" aria-label="' + title + ", " + s[1] + ": " + n + '">' + n + '</button><span class="hbct__l2">' + (n ? money(sp / n) : "-") + "</span></hb-cell>";
+    });
+    return h + "</hb-row>";
+  }
+  function render() {
+    var list = M().partners.filter(function (p) { return camps(p[0]).length; });
+    var h = '<hb-panel title="По партнёрам" tip="Под количеством стоит стоимость этапа. Число открывает список этих лидов."><hb-col-table data-cols data-pin id="mr-table" label="Медиапартнёры" min-width="1000px">' +
+      '<hb-col key="n" label="Партнёр и кампания" primary width="minmax(220px, 1.4fr)"></hb-col><hb-col key="s" label="Расход Meta" numeric width="120px"></hb-col>' +
+      STAGES.map(function (s) { return '<hb-col key="' + s[0] + '" label="' + s[1] + '" width="minmax(176px, 1fr)"></hb-col>'; }).join("");
+    list.forEach(function (p) {
+      var ids = camps(p[0]);
+      h += row(p[0], p[0], "кампаний: " + ids.length, true);
+      if (open[p[0]]) ids.forEach(function (id) { h += row(id, campOf(id).name, "кампания, " + p[0]); });
+    });
+    h += row("*", "Итого", "");
+    document.getElementById("mr-body").innerHTML = h + "</hb-col-table></hb-panel>";
+    window.HBMock.applyRoleEls();
+  }
+  function campSelect() {
+    var box = document.getElementById("mr-camp-box");
+    box.innerHTML = '<hb-select aria-label="Кампания"><hb-option value=""' + (camp ? "" : " selected") + ">Все кампании</hb-option>" +
+      M().camps.filter(function (c) { return !partner || c.partner === partner; }).map(function (c) {
+        return '<hb-option value="' + c.id + '"' + (c.id === camp ? " selected" : "") + ">" + c.name + " - " + c.partner + "</hb-option>";
+      }).join("") + "</hb-select>";
+  }
+  function showList(scope, stage) {
+    var ls = leadsOf(scope, stage).sort(function (a, b) { return b.date.localeCompare(a.date); });
+    var who = scope === "*" ? "все партнёры" : campOf(scope) ? campOf(scope).name : scope;
+    var title = STAGES.filter(function (s) { return s[0] === stage; })[0][1] + ": " + ls.length;
+    var dlg = document.getElementById("mr-list"), h2 = dlg.querySelector("h2");
+    if (h2) h2.textContent = title;
+    var h = '<p class="note">' + who + ", лиды за период отчёта</p>";
+    if (!ls.length) h += '<hb-empty kind="filtered" icon="search-x" title="Лидов нет" compact></hb-empty>';
+    else {
+      h += '<hb-col-table id="mr-leads" label="Лиды" min-width="820px"><hb-col key="c" label="Клиент и заявка" primary width="minmax(190px, 1.3fr)"></hb-col><hb-col key="m" label="ID лида Meta" width="180px" data-off></hb-col><hb-col key="d" label="Пришёл" width="100px"></hb-col><hb-col key="k" label="Кампания" width="minmax(150px, 1fr)" data-off></hb-col><hb-col key="q" label="Качество" width="minmax(190px, 1fr)"></hb-col>';
+      ls.forEach(function (l) {
+        var badges = (!l.uniq ? '<hb-badge tone="muted">дубль</hb-badge>' : l.qual ? '<hb-badge tone="ok">квалифицирован</hb-badge>' : '<hb-badge tone="muted">не квалифицирован</hb-badge>') +
+          (l.hot ? '<hb-badge tone="warn">горячий</hb-badge>' : "") + (l.win ? '<hb-badge tone="done">сделка</hb-badge>' : l.work ? '<hb-badge tone="info">в работе</hb-badge>' : "");
+        h += '<hb-row key="' + l.id + '" data-hb-lead="app:' + l.id + '"><hb-cell><span class="hbct__l1">' + l.name + '</span><span class="hbct__l2"><a href="23-zayavki-card-cs.html?card=app:' + l.id + '" data-hb-card="app:' + l.id + '">' + l.id + "</a></span></hb-cell>" +
+          '<hb-cell><span class="hbct__l1">' + l.meta + '</span></hb-cell><hb-cell><span class="hbct__l1">' + l.date.split("-").reverse().join(".") + '</span></hb-cell><hb-cell><span class="hbct__l1">' + campOf(l.camp).name + '</span></hb-cell><hb-cell><span class="row--gap">' + badges + "</span></hb-cell></hb-row>";
+      });
+      h += "</hb-col-table>";
+    }
+    document.getElementById("mr-list-body").innerHTML = h;
+  }
+  /* захват: действие нужно до того, как mock.js откроет шторку */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t.closest || !window.HBLive) return;
+    var n = t.closest("[data-hb-n]"), tg = t.closest("[data-hb-toggle]"), lead = t.closest("[data-hb-lead]");
+    if (n) { var p = n.getAttribute("data-hb-n").split("|"); showList(p[0], p[1]); }
+    else if (tg) { var k = tg.getAttribute("data-hb-toggle"); open[k] = !open[k]; render(); }
+    else if (lead) { e.preventDefault(); e.stopPropagation(); window.HBMock.openCard(lead.getAttribute("data-hb-lead"), lead); }
+    else if (t.closest("[data-hb-export]") && !t.closest(".is-readonly,[disabled]")) window.HBLive.toast("Файл CSV сформирован: лидов " + leadsOf("*", "all").length + ", расход " + num(spendOf("*")) + " $", "ok");
+  }, true);
+  document.getElementById("mr-filters").addEventListener("hb-change", function (e) {
+    var d = e.detail || {};
+    if (e.target.closest("#mr-camp-box")) camp = d.value || "";
+    else if (d.from !== undefined) { from = d.from; to = d.to; }
+    else if (e.target.closest("[data-mr-partner]")) { partner = d.value || ""; camp = ""; campSelect(); }
+    else return;
+    render();
+  });
+  /* даты, набранные руками: календарь шлёт hb-change, поле ввода только change */
+  document.getElementById("mr-filters").addEventListener("change", function (e) {
+    if (!e.target.closest(".dpick")) return;
+    var v = [].map.call(document.querySelectorAll("#mr-filters .dpick .inwrap > input"), function (i) {
+      var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(i.value.trim());
+      return m ? m[3] + "-" + m[2] + "-" + m[1] : "";
+    });
+    from = v[0]; to = v[1];
+    render();
+  });
+  (function start() {
+    if (!window.HBLive || !window.HB_MEDIA) { setTimeout(start, 50); return; }
+    var p = document.getElementById("mr-partner"), box = document.createElement("span");
+    box.setAttribute("data-mr-partner", "");
+    box.innerHTML = '<hb-select aria-label="Медиапартнёр"><hb-option value="" selected>Все партнёры</hb-option>' + M().partners.map(function (x) { return '<hb-option value="' + x[0] + '">' + x[0] + "</hb-option>"; }).join("") + "</hb-select>";
+    p.replaceWith(box);
+    campSelect(); render();
+  })();
+})();
+</script>
+</body></html>

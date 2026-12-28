@@ -20,7 +20,9 @@
 
 <div id="se-agents">
 <div class="stack" data-roles="admin">
+<div class="row--gap"><button type="button" class="btn btn--acc" data-act="tab:se-routing">Настроить, кому идут заявки</button></div>
 <hb-panel title="Агенты" tip="Список пользователей с ролью агента. Роль меняют только внутри внешних ролей">
+<p class="note" data-se-info="p0">Влияет на: кто входит в кабинет агента и видит заявки агента. Менял последним: <span data-ent="xcfg:who" data-f="$.p0" data-f-as="text">Анна Петрова, 09.12</span></p>
 <hb-col-table id="se-agents-list" label="Агенты" sortable min-width="760px">
 <hb-col key="name" label="Агент" primary width="minmax(220px, 1.4fr)"></hb-col>
 <hb-col key="role" label="Роль" width="170px"></hb-col>
@@ -41,6 +43,7 @@
 <div id="se-closers">
 <div class="stack" data-roles="admin rpo">
 <hb-panel title="Локальные партнёры" tip="Список пользователей с ролью локального партнёра">
+<p class="note" data-se-info="p1">Влияет на: кто получает кабинет партнёра и заявки клиентов. Менял последним: <span data-ent="xcfg:who" data-f="$.p1" data-f-as="text">Илья Волков, 08.12</span></p>
 <hb-col-table id="se-closers-list" label="Локальные партнёры" sortable min-width="760px">
 <hb-col key="name" label="Партнёр" primary width="minmax(220px, 1.4fr)"></hb-col>
 <hb-col key="role" label="Роль" width="190px"></hb-col>
@@ -56,6 +59,7 @@
 <p class="note" data-roles="rpo">Сделать агентом можно, другие роли менять нельзя.</p>
 
 <hb-panel title="Кабинет локального партнёра" tip="Какие локальные партнёры видят новый кабинет" data-roles="admin">
+<p class="note" data-se-info="p2">Влияет на: какие партнёры увидят новый кабинет вместо старого. Менял последним: <span data-ent="xcfg:who" data-f="$.p2" data-f-as="text">Анна Петрова, 12.12</span></p>
 <div class="ov-grid">
 <div class="stack">
 <hb-radio-group label="Новый кабинет" data-act-change="xcfg:cc.mode=@value; log:page:sistema-settings|set|settings|sys|Положение кабинета|Новый кабинет локального партнёра: {xcfg:cc.mode}; toast:Новый кабинет локального партнёра: {xcfg:cc.mode}">
@@ -95,6 +99,7 @@
 <div id="se-site">
 <div class="stack" data-roles="admin">
 <hb-panel title="Сайт" tip="Управление функциями публичного сайта">
+<p class="note" data-se-info="p3">Влияет на: что посетитель увидит без регистрации: часть контента закрывается формой контактов. Менял последним: <span data-ent="xcfg:who" data-f="$.p3" data-f-as="text">Анна Петрова, 02.12</span></p>
 <div class="stack">
 <div class="row--gap"><hb-switch label="Премиум-шлюз" hint="Контент за контактами" checked data-act-change="xcfg:site.gate=@value; log:page:sistema-settings|set|settings|sys|Премиум-шлюз|Значение переключателя: {xcfg:site.gate}; toast:Премиум-шлюз {xcfg:site.gate}"></hb-switch><hb-info-tip text="Шлюз включён: посетители без клиентской ссылки должны оставить контакты для доступа к контенту. Выключен: весь контент доступен без ограничений."></hb-info-tip></div>
 <div data-mock-only><hb-notice tone="err" icon="circle-alert" title="Настройка не сохранилась">Значение возвращено прежним.<button slot="action" type="button" class="btn btn--s" data-act="toast:Значение записано повторно">Повторить</button></hb-notice></div>
@@ -106,6 +111,7 @@
 <div id="se-linkedin">
 <div class="stack" data-roles="admin">
 <hb-panel title="LinkedIn" tip="Публикация статей блога на страницу компании" data-show-if="xcfg:li.on=1">
+<p class="note" data-se-info="p4">Влияет на: выходят ли статьи блога на странице компании. Менял последним: <span data-ent="xcfg:who" data-f="$.p4" data-f-as="text">Мария Седова, 28.11</span></p>
 <div class="stack">
 <hb-kpi-grid cols="2">
 <hb-kpi label="Статус" value="Подключено" note="страница компании Housebook"></hb-kpi>
@@ -130,8 +136,27 @@
 </div>
 
 <div id="se-routing">
+<hb-panel title="Telegram: неразобранные обращения" tip="Кому приходит сообщение в Telegram, когда обращение не распознано и попало в неразобранные" data-roles="admin">
+<p class="note" data-se-info="p5">Влияет на: кто из сотрудников узнает о заявке без источника. Менял последним: <span data-ent="xcfg:who" data-f="$.p5" data-f-as="text">Анна Петрова, 05.12</span></p>
+<hb-kpi-grid cols="3"><hb-kpi label="Получают уведомления" value="3" data-cnt="tgr.on=1" note="сотрудников"></hb-kpi></hb-kpi-grid>
+<hb-col-table id="se-tgr" label="Получатели уведомлений о неразобранных" sortable min-width="560px">
+<hb-col key="name" label="Сотрудник" primary width="minmax(200px, 1.4fr)"></hb-col>
+<hb-col key="dept" label="Отдел" width="minmax(160px, 1fr)"></hb-col>
+<hb-col key="on" label="Уведомления" width="150px"></hb-col>
+<hb-row key="anna" data-ent="tgr:anna"><hb-cell sort="Анна Петрова"><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><span class="hbct__l1">Руководство</span></hb-cell><hb-cell><hb-check data-act-change="$.on=@value; log:page:sistema-settings|set|send|sys|Уведомления о неразобранных|Анна Петрова: @value (1 получает, 0 нет); toast:Список получателей изменён: Анна Петрова" label="Получает" checked></hb-check></hb-cell></hb-row>
+<hb-row key="ilya" data-ent="tgr:ilya"><hb-cell sort="Илья Волков"><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><span class="hbct__l1">Партнёрский отдел</span></hb-cell><hb-cell><hb-check data-act-change="$.on=@value; log:page:sistema-settings|set|send|sys|Уведомления о неразобранных|Илья Волков: @value (1 получает, 0 нет); toast:Список получателей изменён: Илья Волков" label="Получает" checked></hb-check></hb-cell></hb-row>
+<hb-row key="sergey" data-ent="tgr:sergey"><hb-cell sort="Сергей Ким"><span class="hbct__l1">Сергей Ким</span></hb-cell><hb-cell><span class="hbct__l1">Партнёрский отдел</span></hb-cell><hb-cell><hb-check data-act-change="$.on=@value; log:page:sistema-settings|set|send|sys|Уведомления о неразобранных|Сергей Ким: @value (1 получает, 0 нет); toast:Список получателей изменён: Сергей Ким" label="Получает" checked></hb-check></hb-cell></hb-row>
+<hb-row key="daria" data-ent="tgr:daria"><hb-cell sort="Дарья Лебедева"><span class="hbct__l1">Дарья Лебедева</span></hb-cell><hb-cell><span class="hbct__l1">Финансы</span></hb-cell><hb-cell><hb-check data-act-change="$.on=@value; log:page:sistema-settings|set|send|sys|Уведомления о неразобранных|Дарья Лебедева: @value (1 получает, 0 нет); toast:Список получателей изменён: Дарья Лебедева" label="Получает"></hb-check></hb-cell></hb-row>
+<hb-row key="elena" data-ent="tgr:elena"><hb-cell sort="Елена Орлова"><span class="hbct__l1">Елена Орлова</span></hb-cell><hb-cell><span class="hbct__l1">Маркетинг</span></hb-cell><hb-cell><hb-check data-act-change="$.on=@value; log:page:sistema-settings|set|send|sys|Уведомления о неразобранных|Елена Орлова: @value (1 получает, 0 нет); toast:Список получателей изменён: Елена Орлова" label="Получает"></hb-check></hb-cell></hb-row>
+<hb-row key="roman" data-ent="tgr:roman"><hb-cell sort="Роман Исаев"><span class="hbct__l1">Роман Исаев</span></hb-cell><hb-cell><span class="hbct__l1">Интеграции</span></hb-cell><hb-cell><hb-check data-act-change="$.on=@value; log:page:sistema-settings|set|send|sys|Уведомления о неразобранных|Роман Исаев: @value (1 получает, 0 нет); toast:Список получателей изменён: Роман Исаев" label="Получает"></hb-check></hb-cell></hb-row>
+<hb-row key="kirill" data-ent="tgr:kirill"><hb-cell sort="Кирилл Назаров"><span class="hbct__l1">Кирилл Назаров</span></hb-cell><hb-cell><span class="hbct__l1">Руководство</span></hb-cell><hb-cell><hb-check data-act-change="$.on=@value; log:page:sistema-settings|set|send|sys|Уведомления о неразобранных|Кирилл Назаров: @value (1 получает, 0 нет); toast:Список получателей изменён: Кирилл Назаров" label="Получает"></hb-check></hb-cell></hb-row>
+</hb-col-table>
+<p class="note">Если не отмечен никто, сообщения о неразобранных не уходят.</p>
+</hb-panel>
+
 <div class="stack" data-roles="admin rpo mi">
 <hb-panel title="Карусель заявок" tip="Заявки каталога раздаются локальным партнёрам по кругу" data-roles="admin rpo">
+<p class="note" data-se-info="p6">Влияет на: кому из партнёров достанется следующая заявка из каталога. Менял последним: <span data-ent="xcfg:who" data-f="$.p6" data-f-as="text">Илья Волков, 11.12</span></p>
 <div class="stack">
 <hb-switch label="Карусель" checked data-act-change="xcfg:carousel.on=@value; log:page:sistema-settings|set|settings|sys|Карусель заявок|Переключатель: {xcfg:carousel.on}; toast:Карусель заявок: {xcfg:carousel.on}"></hb-switch>
 <hb-select id="ca-partner" label="Партнёр" placeholder="Локальный партнёр">
@@ -154,6 +179,7 @@
 
 <div class="ov-grid">
 <hb-panel title="Рекламные заявки" tip="Рекламные заявки по метке кампании уходят менеджерам Bitrix" data-roles="admin mi">
+<p class="note" data-se-info="p7">Влияет на: к какому менеджеру попадёт заявка по рекламной кампании. Менял последним: <span data-ent="xcfg:who" data-f="$.p7" data-f-as="text">Роман Исаев, 10.12</span></p>
 <div class="stack">
 <div data-mock-only><hb-notice tone="warn" icon="triangle-alert" title="Bitrix недоступен">Новые назначения не добавить.<hb-info-tip text="Список менеджеров пуст. Убрать назначения можно."></hb-info-tip></hb-notice></div>
 <div class="hb-grid hb-grid--2">
@@ -172,6 +198,7 @@
 </hb-panel>
 
 <hb-panel title="Номера WhatsApp" tip="Номер Wazzup на коридор клиента" data-roles="admin mi">
+<p class="note" data-se-info="p8">Влияет на: с какого номера клиенту напишут по его стране. Менял последним: <span data-ent="xcfg:who" data-f="$.p8" data-f-as="text">Роман Исаев, 04.12</span></p>
 <div class="stack">
 <div class="stack">
 <hb-select id="wa-ae" data-act-change="xcfg:wa.ae=@value" label="ОАЭ"><hb-option value="" >Номера нет</hb-option><hb-option selected>+971 50 000 00 10</hb-option><hb-option>+971 50 000 00 11</hb-option></hb-select>
@@ -190,6 +217,7 @@
 <div class="stack" data-roles="admin">
 <div class="ov-grid">
 <hb-panel title="Режимы функций" tip="Кто из агентов видит новые функции. Включать «Всем» только по слову владельца">
+<p class="note" data-se-info="p9">Влияет на: сколько агентов увидят новые экраны приложения. Менял последним: <span data-ent="xcfg:who" data-f="$.p9" data-f-as="text">Анна Петрова, 14.12</span></p>
 <div class="stack">
 <hb-radio-group id="ap-mode" data-f="xcfg:app.mode" label="Новые экраны" data-roles="admin"><hb-option value="off" note="Новых экранов не видит никто: у всех агентов прежний кабинет.">Выключено</hb-option><hb-option value="list" selected note="Новые экраны на телефоне видят только люди из списка ниже.">По списку</hb-option><hb-option value="all" note="Новые экраны на телефоне видят все агенты.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-tg" data-f="xcfg:app.tg" label="Вход через Telegram" data-roles="admin"><hb-option value="off" note="Входа без пароля нет ни у кого: вход по почте и паролю.">Выключено</hb-option><hb-option value="list" selected note="Без пароля входят только люди из списка, у кого Telegram подключён в личном чате.">По списку</hb-option><hb-option value="all" note="Без пароля входят все агенты с Telegram, подключённым в личном чате.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-sp" data-f="xcfg:app.sp" label="Спутник текстом" data-roles="admin"><hb-option value="off" note="Окно «Спутника» работает как раньше.">Выключено</hb-option><hb-option value="list" selected note="Спутник отвечает карточками только людям из списка.">По списку</hb-option><hb-option value="all" note="Спутник отвечает карточками всем агентам.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-vo" data-f="xcfg:app.vo" label="Голос Спутника" data-roles="admin"><hb-option value="off" selected note="Голоса нет ни у кого: значка микрофона нет.">Выключено</hb-option><hb-option value="list" note="Голос только у людей из списка при включённых Спутнике текстом и новых экранах.">По списку</hb-option><hb-option value="all" note="Голос у всех, у кого включены Спутник текстом и новые экраны.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-st" data-f="xcfg:app.st" label="Экраны в приложении из магазинов" data-roles="admin"><hb-option value="off" selected note="В приложении из магазинов прежний кабинет, как в браузере.">Выключено</hb-option><hb-option value="list" note="Новые экраны в приложении видят только люди из списка.">По списку</hb-option><hb-option value="all" note="Новые экраны в приложении видят все агенты.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-cd" data-f="xcfg:app.cd" label="Вход по коду из письма" data-roles="admin"><hb-option value="off" selected note="Входа по коду из письма нет ни у кого.">Выключено</hb-option><hb-option value="list" note="Письмо с кодом получают только люди из списка.">По списку</hb-option><hb-option value="all" note="Вход по коду из письма у всех.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-pu" data-f="xcfg:app.pu" label="Пуш-уведомления" data-roles="admin"><hb-option value="off" selected note="Пушей нет ни у кого: о событиях пишет бот.">Выключено</hb-option><hb-option value="list" note="Пуши только у людей из списка.">По списку</hb-option><hb-option value="all" note="Пуши у всех агентов с приложением.">Всем</hb-option></hb-radio-group>
 <hb-number-field id="ap-build" data-f="xcfg:app.build" label="Минимальная сборка" value="412" hint="Ниже просит обновиться, 0-9999"></hb-number-field>
@@ -198,6 +226,7 @@
 </div>
 </hb-panel>
 <hb-panel title="Бот Telegram" tip="Кнопка «Кабинет» в меню бота и вход через Telegram">
+<p class="note" data-se-info="p10">Влияет на: как агент входит в кабинет через Telegram. Менял последним: <span data-ent="xcfg:who" data-f="$.p10" data-f-as="text">Анна Петрова, 30.11</span></p>
 <div class="stack">
 <div class="row--gap">
 <button type="button" class="btn" data-open="se-bot-on">Поставить кнопку</button>
@@ -211,6 +240,7 @@
 </div>
 
 <hb-panel title="Лимиты голоса" tip="Семь лимитов: время, деньги и число ответов. Лимиты в сутки считаются на одного агента.">
+<p class="note" data-se-info="p11">Влияет на: сколько тратится на голосовые ответы и когда они отключатся. Менял последним: <span data-ent="xcfg:who" data-f="$.p11" data-f-as="text">Анна Петрова, 01.12</span></p>
 <div class="stack">
 <div class="hb-grid hb-grid--3">
 <hb-number-field id="vl-sec" data-f="xcfg:voice.sec" label="Секунд в сутки" value="600" unit="с" hint="От 60 до 3600"></hb-number-field>
@@ -230,6 +260,7 @@
 </hb-panel>
 
 <hb-panel title="Список допущенных" tip="Люди, которым включены функции в режиме «По списку»">
+<p class="note" data-se-info="p12">Влияет на: кому доступны функции в режиме «По списку». Менял последним: <span data-ent="xcfg:who" data-f="$.p12" data-f-as="text">Анна Петрова, 13.12</span></p>
 <div class="stack">
 <hb-col-table id="se-app-list" label="Список допущенных" min-width="960px">
 <hb-col key="who" label="Человек" primary width="minmax(220px, 1.2fr)"></hb-col>
@@ -254,6 +285,7 @@
 
 <div class="ov-grid">
 <hb-panel title="Расход голоса" tip="Сколько потрачено из кошелька голоса за месяц">
+<p class="note" data-se-info="p13">Влияет на: только просмотр: на работу не влияет. Менял последним: <span data-ent="xcfg:who" data-f="$.p13" data-f-as="text">Анна Петрова, 01.12</span></p>
 <div class="stack">
 <hb-kpi-grid cols="4">
 <hb-kpi label="Потрачено" value="31 $" note="из 75 $"></hb-kpi>
@@ -289,17 +321,20 @@
 <div class="stack" data-roles="admin">
 <div class="ov-grid ov-grid--even">
 <hb-panel title="Партнёры в аналитике" tip="Чьи данные попадают в отчёты и сводки">
+<p class="note" data-se-info="p14">Влияет на: чьи цифры попадут в отчёты и сводки. Менял последним: <span data-ent="xcfg:who" data-f="$.p14" data-f-as="text">Дарья Лебедева, 07.12</span></p>
 <hb-multi-select label="Партнёры" placeholder="Партнёры">
 <hb-option selected>Emirates Homes LLC</hb-option><hb-option selected>Siam Estate Co.</hb-option><hb-option>Costa Nova (неактивен)</hb-option><hb-option>Antalya Prime (нет Bitrix24 user id)</hb-option>
 </hb-multi-select>
 </hb-panel>
 <hb-panel title="Источники рекламы" tip="Какие источники включены в раздел «Реклама» и формы бюджета">
+<p class="note" data-se-info="p15">Влияет на: какие расходы видны в «Рекламе» и в бюджете. Менял последним: <span data-ent="xcfg:who" data-f="$.p15" data-f-as="text">Елена Орлова, 03.12</span></p>
 <hb-multi-select label="Источники" placeholder="Источники">
 <hb-option selected>Meta</hb-option><hb-option selected>Google Ads</hb-option><hb-option>TikTok</hb-option><hb-option>Yandex Direct</hb-option>
 </hb-multi-select>
 </hb-panel>
 </div>
 <hb-panel title="Стадии сделок" tip="Стадия по умолчанию в отчётах">
+<p class="note" data-se-info="p16">Влияет на: какая стадия подставляется в отчётах по умолчанию. Менял последним: <span data-ent="xcfg:who" data-f="$.p16" data-f-as="text">Илья Волков, 27.11</span></p>
 <hb-select id="an-stage" data-f="xcfg:an.stage" label="По умолчанию">
 <hb-option value="all" selected>Все стадии</hb-option><hb-option value="invoice">Выставлен счёт и дальше</hb-option><hb-option value="deal">Только покупка</hb-option>
 </hb-select>
@@ -398,5 +433,23 @@
 </ul></section>
 
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 12/12, пунктов BIT-145 0/0, самописного: 0, исправлено: панели вкладок обёрнуты (mock.js сбрасывал hidden у панелей с data-roles, показывались все вкладки сразу); лимиты голоса приведены к семи реальным; список допущенных получил роль, организацию, бот, новые экраны и предпросмотр при добавлении; добавлены панель «Расход голоса» и кнопка «Сохранить сборку»; кнопка «Сохранить» у карусели; пустая карусель - hb-empty; убран дубль плашки LinkedIn ; нужны компоненты: нет ; не исправить: у РПО и МИ первая вкладка «Агенты» выбрана, но закрыта ролью (выбор вкладки по роли в макете не задаётся) -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+/* «Менял последним»: запоминаем панель, где начали изменение, и отмечаем её после действия */
+(function () {
+  var last = "";
+  function mark(el) { if (last && window.HBLive) setTimeout(function () { HBLive.run("xcfg:who." + last + "={me}, сегодня", el); }, 60); }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var panels = Array.prototype.filter.call(document.querySelectorAll("[data-se-info]"), function (n) { return (n.closest("section, .panel, [class*=panel]") || n.parentNode).contains(t); });
+    if (panels.length) last = panels[panels.length - 1].getAttribute("data-se-info");
+    var b = t.closest("button[data-act]"); if (b && !b.closest("[data-se-info]")) mark(b);
+  }, true);
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    var n = Array.prototype.filter.call(document.querySelectorAll("[data-se-info]"), function (x) { return (x.closest("section, .panel, [class*=panel]") || x.parentNode).contains(t); }).pop();
+    if (n) { last = n.getAttribute("data-se-info"); mark(t); }
+  });
+})();
+</script><!-- CHECK: строк прав 12/12, пунктов BIT-145 0/0, самописного: 0, исправлено: панели вкладок обёрнуты (mock.js сбрасывал hidden у панелей с data-roles, показывались все вкладки сразу); лимиты голоса приведены к семи реальным; список допущенных получил роль, организацию, бот, новые экраны и предпросмотр при добавлении; добавлены панель «Расход голоса» и кнопка «Сохранить сборку»; кнопка «Сохранить» у карусели; пустая карусель - hb-empty; убран дубль плашки LinkedIn ; нужны компоненты: нет ; не исправить: у РПО и МИ первая вкладка «Агенты» выбрана, но закрыта ролью (выбор вкладки по роли в макете не задаётся) -->
 </body></html>

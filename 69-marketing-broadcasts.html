@@ -22,15 +22,15 @@
     <button slot="actions" type="button" class="btn btn--acc" data-open="bc-new" data-live-only data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Создать рассылку</button>
   
   <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: кампании"><hb-item icon="download" data-roles="admin rm" data-act="toast:Выгрузка кампаний в CSV собрана">Выгрузить CSV</hb-item><hb-item icon="refresh" data-roles="admin rm" data-act="toast:Список кампаний обновлён">Обновить</hb-item></hb-menu>
-  <hb-col-table id="bc-list" label="Кампании рассылок" sortable search="Поиск по метке, источнику, каналу" min-width="1200px">
+  <hb-col-table data-cols data-pin id="bc-list" label="Кампании рассылок" sortable search="Поиск по метке, источнику, каналу" min-width="1000px">
     <hb-col key="campaign" label="Кампания" primary width="minmax(180px, 1.2fr)"></hb-col>
     <hb-col key="src" label="Источник" width="minmax(130px, 1fr)"></hb-col>
     <hb-col key="sent" label="Отправлено" width="120px" numeric></hb-col>
     <hb-col key="resp" label="Откликов" width="132px" numeric></hb-col>
     <hb-col key="conv" label="Конверсия" width="120px" numeric></hb-col>
-    <hb-col key="period" label="Период" width="150px"></hb-col>
-    <hb-col key="days" label="По дням" width="120px"></hb-col>
-    <hb-col key="note" label="Примечание" width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="period" label="Период" width="150px" data-off></hb-col>
+    <hb-col key="days" label="По дням" width="120px" data-off></hb-col>
+    <hb-col key="note" label="Примечание" width="minmax(180px, 1.2fr)" data-off></hb-col>
     <hb-col key="act" label="Отправка" width="130px" nosort></hb-col>
     <hb-row key="winter-sale" open="bc-resp" data-ent="bc:winter-sale">
       <hb-cell sort="winter-sale"><span class="hbct__l1">winter-sale-2026</span></hb-cell>
@@ -121,14 +121,14 @@
     <hb-col key="state" label="Состояние" width="130px"></hb-col>
     <hb-row key="r1" data-ent="bcresp:r1">
       <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026, 09:14</span></hb-cell>
-      <hb-cell><span class="hbct__l1">Клиент А.</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Андрей Морозов</span></hb-cell>
       <hb-cell><span class="hbct__l1">+971 50 000 00 01</span><span class="hbct__l2">a.morozov@example.com</span></hb-cell>
       <hb-cell><span class="hbct__l1">Лист ожидания</span></hb-cell>
       <hb-cell><hb-badge tone="warn">Новая</hb-badge></hb-cell>
     </hb-row>
     <hb-row key="r2" data-ent="bcresp:r2">
       <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026, 18:40</span></hb-cell>
-      <hb-cell><span class="hbct__l1">Клиент Б.</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Ботагоз Ахметова</span></hb-cell>
       <hb-cell><span class="hbct__l1">+7 700 000 00 02</span></hb-cell>
       <hb-cell><span class="hbct__l1">Заявка</span></hb-cell>
       <hb-cell><hb-badge status="in-work"></hb-badge></hb-cell>
@@ -150,6 +150,8 @@
   <hb-empty kind="genuine" icon="inbox" title="Откликов пока нет" compact>Отправку отметили вручную, откликов с меткой ещё не было.</hb-empty>
 </hb-drawer>
 
+<hb-confirm id="bc-new-go" title="Создать рассылку?" confirm="Создать рассылку" data-act="bc:new.exists=1; bc:new.utm=#bn-utm; bc:new.sent=#bn-sent; bc:new.note=#bn-note; bc:new.state=#bn-state; log:bc:new|bc|plus|sys|Рассылка создана|Метка {#bn-utm}, тираж {#bn-sent}; toast:Рассылка создана"><span id="bc-new-sum">Проверьте число получателей.</span></hb-confirm>
+
 <hb-drawer id="bc-send" title="Отметить отправку" width="520" data-roles="admin rm">
   <div class="stack">
     <p>Число писем знает только сервис рассылки.<hb-info-tip text="Поэтому число вписывается руками. Пока оно не вписано, клетка остаётся пустой, а конверсия по кампании не считается. Пустое поле «Отправлено» снимает отметку и возвращает кампанию в это состояние."></hb-info-tip></p>
@@ -166,13 +168,13 @@
   <div class="stack">
     <p>Число писем знает только сервис рассылки.<hb-info-tip text="Поэтому число вписывается руками. Пока оно не вписано, клетка остаётся пустой, а конверсия по кампании не считается. Пустое поле «Отправлено» снимает отметку и возвращает кампанию в это состояние."></hb-info-tip></p>
     <hb-text-field id="bn-utm" label="Метка utm_campaign" placeholder="например, spring-2027" hint="Латиница и дефис" required></hb-text-field>
-    <hb-number-field id="bn-sent" label="Тираж" placeholder="например, 420" hint="Число писем по плану или факту"></hb-number-field>
+    <hb-number-field id="bn-sent" label="Получателей" placeholder="например, 420" hint="Число писем по плану или факту" required></hb-number-field>
     <hb-date-pick id="bn-date" label="Дата отправки"></hb-date-pick>
     <hb-textarea id="bn-note" label="Примечание" placeholder="какой список и каким сервисом"></hb-textarea>
     <hb-select id="bn-state" label="Состояние рассылки"><hb-option value="planned" selected>Запланирована</hb-option><hb-option value="sent">Отправлена</hb-option></hb-select>
   </div>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#bn-utm; bc:new.exists=1; bc:new.utm=#bn-utm; bc:new.sent=#bn-sent; bc:new.note=#bn-note; bc:new.state=#bn-state; log:bc:new|bc|plus|sys|Рассылка создана|Метка {#bn-utm}, тираж {#bn-sent}; toast:Рассылка создана">Создать</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="bc-new-go" data-act="need:#bn-utm,#bn-sent">Создать рассылку</button>
 </hb-drawer>
 
 <hb-confirm id="bc-discard" title="Закрыть без сохранения?" tone="discard" confirm="Не сохранять" data-act="toast:Изменения не сохранены">В форме есть несохранённые изменения.</hb-confirm>
@@ -201,5 +203,16 @@
 </section>
 
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: итог «Отправлено» 10 000 и конверсия 1,8% сведены с таблицей (раньше 9 400 и 1,6% не сходились: 175 откликов по 4 кампаниям), у promo-december число отправки 600 вместо 0 (при 0 конверсия не считается), добавлено перелистывание соседних кампаний в шторке откликов ; нужны компоненты: мини-линия динамики внутри ячейки таблицы (.stat__spark, сейчас текстом) ; не исправить: нет -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+/* число получателей называется до подтверждения */
+document.addEventListener("click", function (e) {
+  var d = document.getElementById("bc-new");
+  if (d && d.open && e.target.closest && e.target.closest("#bc-new-go .btn--acc, #bc-new-go .btn--danger")) setTimeout(function () { d.close(); }, 50);
+});
+document.addEventListener("click", function () {
+  var n = document.getElementById("bn-sent"), u = document.getElementById("bn-utm"), t = document.getElementById("bc-new-sum");
+  if (n && u && t && n.value) t.textContent = "Рассылка «" + u.value + "», получателей: " + n.value + ". Письма отправляет внешний сервис, здесь заводится запись для подсчёта откликов.";
+}, true);
+</script><!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: итог «Отправлено» 10 000 и конверсия 1,8% сведены с таблицей (раньше 9 400 и 1,6% не сходились: 175 откликов по 4 кампаниям), у promo-december число отправки 600 вместо 0 (при 0 конверсия не считается), добавлено перелистывание соседних кампаний в шторке откликов ; нужны компоненты: мини-линия динамики внутри ячейки таблицы (.stat__spark, сейчас текстом) ; не исправить: нет -->
 </body></html>

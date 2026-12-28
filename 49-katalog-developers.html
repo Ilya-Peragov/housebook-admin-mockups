@@ -22,14 +22,14 @@
 
   <hb-kpi-grid slot="stats" cols="4">
     <hb-kpi label="Организаций" value="8" data-cnt="dev.exists=1" note="в справочнике застройщиков"></hb-kpi>
-    <hb-kpi label="С допуском" value="5" data-cnt="dev.adm=yes & dev.exists=1" note="из 8 принимают прайс" ring="63" data-cnt-note="dev.exists=1"></hb-kpi>
-    <hb-kpi label="Без допуска" value="3" data-cnt="dev.adm=no,wait & dev.exists=1" note="проекты вне каталога" tone="warn"></hb-kpi>
-    <hb-kpi label="Кабинет активен" value="3" data-cnt="dev.tok=active" note="из 8 вошли в кабинет" ring="38" data-cnt-note="dev.exists=1"></hb-kpi>
+    <hb-kpi data-l-filter="dev-list|dev.adm=yes" label="С допуском" value="5" data-cnt="dev.adm=yes & dev.exists=1" note="из 8 принимают прайс" ring="63" data-cnt-note="dev.exists=1"></hb-kpi>
+    <hb-kpi data-l-filter="dev-list|dev.adm=no,wait" label="Без допуска" value="3" data-cnt="dev.adm=no,wait & dev.exists=1" note="проекты вне каталога" tone="warn"></hb-kpi>
+    <hb-kpi data-l-filter="dev-list|dev.tok=active" label="Кабинет активен" value="3" data-cnt="dev.tok=active" note="из 8 вошли в кабинет" ring="38" data-cnt-note="dev.exists=1"></hb-kpi>
   </hb-kpi-grid>
 
-  <hb-list-filter-bar slot="filters" search="Название организации" for="dev-list" label="Фильтры организаций">
-    <hb-filter label="Допуск" all="Все организации">
-      <hb-option>Без допуска (3)</hb-option>
+  <hb-list-filter-bar data-l-search="name,dvId" slot="filters" search="Название организации" for="dev-list" label="Фильтры организаций">
+    <hb-filter data-l-field="adm" label="Допуск" all="Все организации">
+      <hb-option value="no">Без допуска (3)</hb-option>
     </hb-filter>
   </hb-list-filter-bar>
 
@@ -278,7 +278,7 @@
     <hb-option selected>Письмо компании</hb-option>
   </hb-radio-group>
   <hb-textarea id="da2-why" label="Основание" hint="Не короче 10 знаков" required></hb-textarea>
-  <hb-notice tone="err" icon="circle-alert" title="Найден дубль">Уже есть «Blue Lagoon Estates Co.». <button slot="action" type="button" class="btn btn--s" data-act="toast:Выбрана существующая организация Blue Lagoon Estates Co.">Выбрать её</button></hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Найден дубль">Уже есть «Blue Lagoon Estates Co.». <button slot="action" type="button" class="btn btn--s" data-hb-proxy data-act="close; toast:Выбрана существующая организация Blue Lagoon Estates Co.">Выбрать её</button></hb-notice>
   <button slot="foot" type="button" class="btn btn--danger" data-open="dev-reject" data-roles="admin rpo mpo mi compl" data-act="need:#da2-why">Отклонить</button>
   <button slot="foot" type="button" class="btn btn--acc" disabled data-roles="admin rpo mpo mi compl">Допустить</button>
 </hb-modal>
@@ -380,9 +380,9 @@
         <hb-col key="r" label="Ставка, %" numeric width="130px"></hb-col>
         <hb-col key="m" label="Модель" width="170px"></hb-col>
         <hb-col key="e" label="Правка" nosort width="90px"></hb-col>
-        <hb-row key="p1"><hb-cell><span class="hbct__l1">Sunrise Bay Residences</span></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell><hb-cell><span class="hbct__l1">Бронирование</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Bay Residences" data-roles="admin rpo mpo rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
-        <hb-row key="p2"><hb-cell><span class="hbct__l1">Sunrise Creek Towers</span></hb-cell><hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell><hb-cell><span class="hbct__l1">Подбор</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Creek Towers" data-roles="admin rpo mpo rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
-        <hb-row key="p3" tone="warn"><hb-cell><span class="hbct__l1">Sunrise Hills Villas</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">не заполнено</span></hb-cell><hb-cell><span class="hbct__l1">Бронирование</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Hills Villas" data-roles="admin rpo mpo rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
+        <hb-row key="p1"><hb-cell><span class="hbct__l1">Sunrise Bay Residences</span></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell><hb-cell><span class="hbct__l1">Бронирование</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Bay Residences" data-roles="admin rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
+        <hb-row key="p2"><hb-cell><span class="hbct__l1">Sunrise Creek Towers</span></hb-cell><hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell><hb-cell><span class="hbct__l1">Подбор</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Creek Towers" data-roles="admin rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
+        <hb-row key="p3" tone="warn"><hb-cell><span class="hbct__l1">Sunrise Hills Villas</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">не заполнено</span></hb-cell><hb-cell><span class="hbct__l1">Бронирование</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Hills Villas" data-roles="admin rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
       </hb-col-table>
 
     </hb-panel>

@@ -31,16 +31,16 @@
   <hb-col key="sum" label="Сумма" numeric width="minmax(140px, 1fr)"></hb-col>
   <hb-col key="date" label="Подана" width="150px"></hb-col>
   <hb-col key="state" label="Статус" width="140px"></hb-col>
-  <hb-col key="hint" label="Выплата" width="minmax(150px, 1fr)"></hb-col>
+  <hb-col key="hint" label="Где сейчас и что нужно" width="minmax(230px, 1.3fr)"></hb-col>
   <hb-row key="r1" open="pr-new" data-ent="preq:r1">
     <hb-cell sort="ирина с."><span class="hbct__l1">Ирина С.</span><span class="hbct__l2">код 4F7A-0201</span></hb-cell>
     <hb-cell sort="7400"><span class="hbct__l1">7 400,00 USD</span></hb-cell>
     <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">09:42</span></hb-cell>
     <hb-cell sort="1"><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new,work; sdisp:sd1.status=open"><hb-badge tone="err">заблокирована</hb-badge><span class="hbct__l2">открыт спор о доле 43,75%</span><a class="btn btn--s" href="56-dengi-payouts-disputes.html" data-roles="admin fin compl">Открыть спор</a></span><span data-show-if="$.status=new; sdisp:sd1.status!=open">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work; sdisp:sd1.status!=open">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
     <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Ирины С.">
       <hb-item icon="check" open="pr-take" data-roles="admin fin compl" data-show-if="$.status=new">В работу</hb-item>
-      <hb-item icon="check" open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</hb-item>
+      <hb-item icon="check" open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work; sdisp:sd1.status!=open">Обработана</hb-item>
       <hb-item icon="x" tone="danger" open="pr-reject" data-roles="admin fin compl" data-show-if="$.status=new,work,approved">Отклонить</hb-item>
       <hb-item icon="arrow-right" data-roles="admin fin compl" data-live-only data-show-if="$.status=work" data-act="go:57-dengi-payouts-approval.html">К одобрению</hb-item>
       <hb-item icon="layers" data-roles="admin fin compl" data-live-only data-show-if="$.status=approved,inbatch,paid" data-act="go:54-dengi-payouts-batches.html">К партии</hb-item>
@@ -51,7 +51,7 @@
     <hb-cell sort="5200"><span class="hbct__l1">5 200,00 USD</span></hb-cell>
     <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026</span><span class="hbct__l2">17:05</span></hb-cell>
     <hb-cell sort="1"><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
     <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Марата А.">
       <hb-item icon="check" open="pr-take" data-roles="admin fin compl" data-show-if="$.status=new">В работу</hb-item>
       <hb-item icon="check" open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</hb-item>
@@ -65,7 +65,7 @@
     <hb-cell sort="148000"><span class="hbct__l1">148 000,00 THB</span></hb-cell>
     <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span><span class="hbct__l2">11:20</span></hb-cell>
     <hb-cell sort="1"><hb-badge status="new" data-f="$.status">Новая</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
     <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Ольги К.">
       <hb-item icon="check" open="pr-take" data-roles="admin fin compl" data-show-if="$.status=new">В работу</hb-item>
       <hb-item icon="check" open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</hb-item>
@@ -79,7 +79,7 @@
     <hb-cell sort="3850"><span class="hbct__l1">3 850,00 USD</span></hb-cell>
     <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12.2026</span><span class="hbct__l2">14:12</span></hb-cell>
     <hb-cell sort="2"><hb-badge status="in-work" data-f="$.status">В работе</hb-badge></hb-cell>
-    <hb-cell sort="1"><hb-badge tone="ok">от 11.12.2026</hb-badge></hb-cell>
+    <hb-cell sort="1"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
     <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Дениса О.">
       <hb-item icon="check" open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</hb-item>
       <hb-item icon="x" tone="danger" open="pr-reject" data-roles="admin fin compl" data-show-if="$.status=new,work,approved">Отклонить</hb-item>
@@ -92,7 +92,7 @@
     <hb-cell sort="1500"><span class="hbct__l1">1 500,00 USD</span></hb-cell>
     <hb-cell sort="2026-12-08"><span class="hbct__l1">08.12.2026</span><span class="hbct__l2">10:31</span></hb-cell>
     <hb-cell sort="2"><hb-badge status="in-work" data-f="$.status">В работе</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
     <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия заявки Сергея К.">
       <hb-item icon="check" open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</hb-item>
       <hb-item icon="x" tone="danger" open="pr-reject" data-roles="admin fin compl" data-show-if="$.status=new,work,approved">Отклонить</hb-item>
@@ -105,112 +105,112 @@
     <hb-cell sort="2100"><span class="hbct__l1">2 100,00 EUR</span></hb-cell>
     <hb-cell sort="2026-12-05"><span class="hbct__l1">05.12.2026</span><span class="hbct__l2">12:00</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="1"><hb-badge tone="ok">от 08.12.2026</hb-badge></hb-cell>
+    <hb-cell sort="1"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r7" open="pr-rejected" data-ent="preq:r7">
     <hb-cell sort="илья в."><span class="hbct__l1">Илья В.</span><span class="hbct__l2">код 4F7A-0117</span></hb-cell>
     <hb-cell sort="900"><span class="hbct__l1">900,00 USD</span></hb-cell>
     <hb-cell sort="2026-12-03"><span class="hbct__l1">03.12.2026</span><span class="hbct__l2">16:48</span></hb-cell>
     <hb-cell sort="4"><hb-badge status="lost" data-f="$.status">Отклонена</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r8" open="pr-closed-anon" data-ent="preq:r8">
     <hb-cell sort="партнёр без имени"><span class="hbct__l1">Партнёр без имени</span><span class="hbct__l2">код 4F7A-0098</span></hb-cell>
     <hb-cell sort="600"><span class="hbct__l1">600,00 AED</span></hb-cell>
     <hb-cell sort="2026-11-28"><span class="hbct__l1">28.11.2026</span><span class="hbct__l2">09:15</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r9" open="pr-closed" data-live-only data-ent="preq:r9">
     <hb-cell sort="алексей р."><span class="hbct__l1">Алексей Р.</span><span class="hbct__l2">код 4F7A-0090</span></hb-cell>
     <hb-cell sort="1200"><span class="hbct__l1">1 200,00 USD</span></hb-cell>
     <hb-cell sort="2026-11-26"><span class="hbct__l1">26.11.2026</span><span class="hbct__l2">10:05</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r10" open="pr-closed" data-live-only data-ent="preq:r10">
     <hb-cell sort="мария т."><span class="hbct__l1">Мария Т.</span><span class="hbct__l2">код 4F7A-0086</span></hb-cell>
     <hb-cell sort="2450"><span class="hbct__l1">2 450,00 USD</span></hb-cell>
     <hb-cell sort="2026-11-25"><span class="hbct__l1">25.11.2026</span><span class="hbct__l2">15:40</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r11" open="pr-closed" data-live-only data-ent="preq:r11">
     <hb-cell sort="игорь н."><span class="hbct__l1">Игорь Н.</span><span class="hbct__l2">код 4F7A-0081</span></hb-cell>
     <hb-cell sort="31000"><span class="hbct__l1">31 000,00 THB</span></hb-cell>
     <hb-cell sort="2026-11-24"><span class="hbct__l1">24.11.2026</span><span class="hbct__l2">09:12</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r12" open="pr-closed" data-live-only data-ent="preq:r12">
     <hb-cell sort="светлана д."><span class="hbct__l1">Светлана Д.</span><span class="hbct__l2">код 4F7A-0077</span></hb-cell>
     <hb-cell sort="1750"><span class="hbct__l1">1 750,00 EUR</span></hb-cell>
     <hb-cell sort="2026-11-22"><span class="hbct__l1">22.11.2026</span><span class="hbct__l2">13:25</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r13" open="pr-closed" data-live-only data-ent="preq:r13">
     <hb-cell sort="павел г."><span class="hbct__l1">Павел Г.</span><span class="hbct__l2">код 4F7A-0072</span></hb-cell>
     <hb-cell sort="4100"><span class="hbct__l1">4 100,00 USD</span></hb-cell>
     <hb-cell sort="2026-11-21"><span class="hbct__l1">21.11.2026</span><span class="hbct__l2">11:08</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r14" open="pr-closed" data-live-only data-ent="preq:r14">
     <hb-cell sort="екатерина л."><span class="hbct__l1">Екатерина Л.</span><span class="hbct__l2">код 4F7A-0068</span></hb-cell>
     <hb-cell sort="700"><span class="hbct__l1">700,00 USD</span></hb-cell>
     <hb-cell sort="2026-11-19"><span class="hbct__l1">19.11.2026</span><span class="hbct__l2">17:30</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r15" open="pr-closed" data-live-only data-ent="preq:r15">
     <hb-cell sort="тимур б."><span class="hbct__l1">Тимур Б.</span><span class="hbct__l2">код 4F7A-0063</span></hb-cell>
     <hb-cell sort="2900"><span class="hbct__l1">2 900,00 AED</span></hb-cell>
     <hb-cell sort="2026-11-18"><span class="hbct__l1">18.11.2026</span><span class="hbct__l2">12:02</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r16" open="pr-closed" data-live-only data-ent="preq:r16">
     <hb-cell sort="наталья ш."><span class="hbct__l1">Наталья Ш.</span><span class="hbct__l2">код 4F7A-0059</span></hb-cell>
     <hb-cell sort="1050"><span class="hbct__l1">1 050,00 USD</span></hb-cell>
     <hb-cell sort="2026-11-15"><span class="hbct__l1">15.11.2026</span><span class="hbct__l2">10:44</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r17" open="pr-closed" data-live-only data-ent="preq:r17">
     <hb-cell sort="георгий м."><span class="hbct__l1">Георгий М.</span><span class="hbct__l2">код 4F7A-0054</span></hb-cell>
     <hb-cell sort="3300"><span class="hbct__l1">3 300,00 USD</span></hb-cell>
     <hb-cell sort="2026-11-13"><span class="hbct__l1">13.11.2026</span><span class="hbct__l2">16:15</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r18" open="pr-closed" data-live-only data-ent="preq:r18">
     <hb-cell sort="дарья ф."><span class="hbct__l1">Дарья Ф.</span><span class="hbct__l2">код 4F7A-0049</span></hb-cell>
     <hb-cell sort="950"><span class="hbct__l1">950,00 EUR</span></hb-cell>
     <hb-cell sort="2026-11-11"><span class="hbct__l1">11.11.2026</span><span class="hbct__l2">09:58</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r19" open="pr-closed" data-live-only data-ent="preq:r19">
     <hb-cell sort="руслан к."><span class="hbct__l1">Руслан К.</span><span class="hbct__l2">код 4F7A-0044</span></hb-cell>
     <hb-cell sort="5600"><span class="hbct__l1">5 600,00 USD</span></hb-cell>
     <hb-cell sort="2026-11-09"><span class="hbct__l1">09.11.2026</span><span class="hbct__l2">14:20</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r20" open="pr-closed" data-live-only data-ent="preq:r20">
     <hb-cell sort="оксана в."><span class="hbct__l1">Оксана В.</span><span class="hbct__l2">код 4F7A-0040</span></hb-cell>
     <hb-cell sort="1300"><span class="hbct__l1">1 300,00 USD</span></hb-cell>
     <hb-cell sort="2026-11-06"><span class="hbct__l1">06.11.2026</span><span class="hbct__l2">11:30</span></hb-cell>
     <hb-cell sort="3"><hb-badge status="won" data-f="$.status">Обработана</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
   <hb-row key="r21" open="pr-rejected" data-live-only data-ent="preq:r21">
     <hb-cell sort="виктор с."><span class="hbct__l1">Виктор С.</span><span class="hbct__l2">код 4F7A-0036</span></hb-cell>
     <hb-cell sort="800"><span class="hbct__l1">800,00 USD</span></hb-cell>
     <hb-cell sort="2026-11-04"><span class="hbct__l1">04.11.2026</span><span class="hbct__l2">15:05</span></hb-cell>
     <hb-cell sort="4"><hb-badge status="lost" data-f="$.status">Отклонена</hb-badge></hb-cell>
-    <hb-cell sort="0"><span class="hbct__l1" data-f="$.payout" data-f-as="text">-</span></hb-cell>
+    <hb-cell sort="0"><span data-show-if="$.status=new">Проверка: финансист берёт в работу</span><span data-show-if="$.status=work">Проверка: финансист, дальше одобрение</span><span data-show-if="$.status=approved">Партия: финансист собирает</span><span data-show-if="$.status=inbatch">Утверждение: ждёт утверждающего</span><span data-show-if="$.status=done,paid">Оплачено или закрыто <span data-f="$.decided" data-f-as="text">ранее</span></span><span data-show-if="$.status=rejected">Отклонена: <span data-f="$.reason" data-f-as="text">см. карточку</span></span></hb-cell>
   </hb-row>
 </hb-col-table>
 <hb-list-foot data-mock-only cursor text="Показано 8 из 21" page="1" has-next page-size="200" data-roles="admin fin compl"></hb-list-foot>
@@ -218,6 +218,14 @@
 </hb-panel>
 
 <hb-drawer id="pr-new" title="Заявка на выплату" eyebrow="Ирина С." width="520" data-f-title="Заявка на выплату {$.code}" data-f-sub="$.partner">
+  <hb-notice tone="err" icon="circle-alert" title="Выплата заблокирована: спор о доле 43,75%" data-show-if="$.code=4F7A-0201; sdisp:sd1.status=open">Остановка по спору держит выплату партнёра, пока спор не разобран. <a slot="action" class="btn btn--s" href="56-dengi-payouts-disputes.html" data-roles="admin fin compl">Открыть спор</a></hb-notice>
+  <hb-panel title="Путь выплаты"><div class="stack" data-show-if="$.status=new"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Проверка</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: взять заявку в работу и проверить получателя и сумму.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=work"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Проверка</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: завершить проверку и отправить на одобрение.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=approved"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Партия</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: собрать партию по коридору.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=inbatch"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step is-done"><h3>Партия</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Утверждение</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: утверждающем">Нужно: утвердить партию. Кто собрал партию, тот не утверждает.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=done,paid"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step is-done"><h3>Партия</h3><small>готово</small></li><li class="step is-done"><h3>Утверждение</h3><small>готово</small></li><li class="step is-done"><h3>Оплачено</h3><small>готово</small></li></ol><hb-next-step icon="clock" label="Оплачено или закрыто">Действий не требуется.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=rejected"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-err" aria-current="step"><h3>Проверка</h3><small>остановлено</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step tone="warn" icon="triangle-alert" label="Заблокирована">Причина: <span data-f="$.reason" data-f-as="text">см. заявку</span> Нужно: партнёр исправляет данные и подаёт заявку заново.</hb-next-step></div>
+</hb-panel>
   <div class="stack">
     <hb-panel title="Заявка">
       <hb-kv two-cols>
@@ -239,7 +247,7 @@
       <div class="stack">
         <div class="row--gap">
           <button type="button" class="btn btn--acc" data-open="pr-take" data-roles="admin fin compl" data-show-if="$.status=new">В работу</button>
-          <button type="button" class="btn" data-open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work">Обработана</button>
+          <button type="button" class="btn" data-open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work; $.code!=4F7A-0201">Обработана</button>          <button type="button" class="btn" data-open="pr-done-ask" data-roles="admin fin compl" data-show-if="$.status=new,work; $.code=4F7A-0201; sdisp:sd1.status!=open">Обработана</button>
           <button type="button" class="btn btn--danger" data-open="pr-reject" data-roles="admin fin compl" data-show-if="$.status=new,work,approved">Отклонить</button>
           <button type="button" class="btn btn--acc" data-roles="admin fin compl" data-live-only data-show-if="$.status=work" data-act="go:57-dengi-payouts-approval.html">К одобрению</button>
           <button type="button" class="btn" data-roles="admin fin compl" data-live-only data-show-if="$.status=approved,inbatch,paid" data-act="go:54-dengi-payouts-batches.html">К партии</button>
@@ -250,6 +258,13 @@
 </hb-drawer>
 
 <hb-drawer id="pr-work" title="Заявка на выплату" eyebrow="Денис О." width="520" data-f-title="Заявка на выплату {$.code}" data-f-sub="$.partner">
+  <hb-panel title="Путь выплаты"><div class="stack" data-show-if="$.status=new"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Проверка</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: взять заявку в работу и проверить получателя и сумму.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=work"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Проверка</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: завершить проверку и отправить на одобрение.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=approved"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Партия</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: собрать партию по коридору.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=inbatch"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step is-done"><h3>Партия</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Утверждение</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: утверждающем">Нужно: утвердить партию. Кто собрал партию, тот не утверждает.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=done,paid"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step is-done"><h3>Партия</h3><small>готово</small></li><li class="step is-done"><h3>Утверждение</h3><small>готово</small></li><li class="step is-done"><h3>Оплачено</h3><small>готово</small></li></ol><hb-next-step icon="clock" label="Оплачено или закрыто">Действий не требуется.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=rejected"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-err" aria-current="step"><h3>Проверка</h3><small>остановлено</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step tone="warn" icon="triangle-alert" label="Заблокирована">Причина: <span data-f="$.reason" data-f-as="text">см. заявку</span> Нужно: партнёр исправляет данные и подаёт заявку заново.</hb-next-step></div>
+</hb-panel>
   <div class="stack">
     <hb-panel title="Заявка">
       <hb-kv two-cols>
@@ -283,6 +298,13 @@
 </hb-drawer>
 
 <hb-drawer id="pr-closed" title="Заявка на выплату" eyebrow="Анна П." width="520" data-f-title="Заявка на выплату {$.code}" data-f-sub="$.partner">
+  <hb-panel title="Путь выплаты"><div class="stack" data-show-if="$.status=new"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Проверка</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: взять заявку в работу и проверить получателя и сумму.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=work"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Проверка</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: завершить проверку и отправить на одобрение.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=approved"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Партия</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: собрать партию по коридору.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=inbatch"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step is-done"><h3>Партия</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Утверждение</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: утверждающем">Нужно: утвердить партию. Кто собрал партию, тот не утверждает.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=done,paid"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step is-done"><h3>Партия</h3><small>готово</small></li><li class="step is-done"><h3>Утверждение</h3><small>готово</small></li><li class="step is-done"><h3>Оплачено</h3><small>готово</small></li></ol><hb-next-step icon="clock" label="Оплачено или закрыто">Действий не требуется.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=rejected"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-err" aria-current="step"><h3>Проверка</h3><small>остановлено</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step tone="warn" icon="triangle-alert" label="Заблокирована">Причина: <span data-f="$.reason" data-f-as="text">см. заявку</span> Нужно: партнёр исправляет данные и подаёт заявку заново.</hb-next-step></div>
+</hb-panel>
   <div class="stack">
     <hb-panel title="Заявка">
       <hb-kv two-cols>
@@ -309,6 +331,13 @@
 </hb-drawer>
 
 <hb-drawer id="pr-closed-anon" title="Заявка на выплату" eyebrow="Партнёр без имени" width="520" data-f-title="Заявка на выплату {$.code}" data-f-sub="$.partner">
+  <hb-panel title="Путь выплаты"><div class="stack" data-show-if="$.status=new"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Проверка</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: взять заявку в работу и проверить получателя и сумму.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=work"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Проверка</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: завершить проверку и отправить на одобрение.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=approved"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Партия</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: собрать партию по коридору.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=inbatch"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step is-done"><h3>Партия</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Утверждение</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: утверждающем">Нужно: утвердить партию. Кто собрал партию, тот не утверждает.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=done,paid"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step is-done"><h3>Партия</h3><small>готово</small></li><li class="step is-done"><h3>Утверждение</h3><small>готово</small></li><li class="step is-done"><h3>Оплачено</h3><small>готово</small></li></ol><hb-next-step icon="clock" label="Оплачено или закрыто">Действий не требуется.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=rejected"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-err" aria-current="step"><h3>Проверка</h3><small>остановлено</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step tone="warn" icon="triangle-alert" label="Заблокирована">Причина: <span data-f="$.reason" data-f-as="text">см. заявку</span> Нужно: партнёр исправляет данные и подаёт заявку заново.</hb-next-step></div>
+</hb-panel>
   <div class="stack">
     <hb-panel title="Заявка">
       <hb-kv two-cols>
@@ -334,6 +363,13 @@
 </hb-drawer>
 
 <hb-drawer id="pr-rejected" title="Заявка на выплату" eyebrow="Илья В." width="520" data-f-title="Заявка на выплату {$.code}" data-f-sub="$.partner">
+  <hb-panel title="Путь выплаты"><div class="stack" data-show-if="$.status=new"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Проверка</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: взять заявку в работу и проверить получателя и сумму.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=work"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Проверка</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: завершить проверку и отправить на одобрение.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=approved"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Партия</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: финансисте">Нужно: собрать партию по коридору.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=inbatch"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step is-done"><h3>Партия</h3><small>готово</small></li><li class="step" aria-current="step"><h3>Утверждение</h3><small>сейчас здесь</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step icon="clock" label="Сейчас на: утверждающем">Нужно: утвердить партию. Кто собрал партию, тот не утверждает.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=done,paid"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-done"><h3>Проверка</h3><small>готово</small></li><li class="step is-done"><h3>Партия</h3><small>готово</small></li><li class="step is-done"><h3>Утверждение</h3><small>готово</small></li><li class="step is-done"><h3>Оплачено</h3><small>готово</small></li></ol><hb-next-step icon="clock" label="Оплачено или закрыто">Действий не требуется.</hb-next-step></div>
+<div class="stack" data-show-if="$.status=rejected"><ol class="steps steps--chain steps--path" aria-label="Путь выплаты"><li class="step is-done"><h3>Заявка</h3><small>готово</small></li><li class="step is-err" aria-current="step"><h3>Проверка</h3><small>остановлено</small></li><li class="step is-todo"><h3>Партия</h3><small>впереди</small></li><li class="step is-todo"><h3>Утверждение</h3><small>впереди</small></li><li class="step is-todo"><h3>Оплачено</h3><small>впереди</small></li></ol><hb-next-step tone="warn" icon="triangle-alert" label="Заблокирована">Причина: <span data-f="$.reason" data-f-as="text">см. заявку</span> Нужно: партнёр исправляет данные и подаёт заявку заново.</hb-next-step></div>
+</hb-panel>
   <div class="stack">
     <hb-panel title="Заявка">
       <hb-kv two-cols>
@@ -357,7 +393,7 @@
 </hb-drawer>
 
 <hb-confirm id="pr-take" title="Взять заявку в работу?" data-f-title="Взять заявку {$.code} в работу?" tone="neutral" confirm="В работу" data-act="$.status=work; log:$|preq|check|in|Новая → В работе|Заявка взята в работу; toast:Заявка в работе, партнёр уведомлён">Партнёр получит уведомление.</hb-confirm>
-<hb-confirm id="pr-done-ask" title="Отметить заявку обработанной?" data-f-title="Отметить заявку {$.code} обработанной?" tone="neutral" confirm="Обработана" data-act="$.status=done; $.decided=Сегодня; log:$|preq|check|in|Заявка обработана|Закрыта кнопкой, выплата не создавалась; toast:Заявка обработана: назад пути нет">Назад пути нет, выплату кнопка не создаёт.</hb-confirm>
+<hb-confirm id="pr-done-ask" title="Отметить заявку обработанной?" data-f-title="Отметить заявку {$.code} обработанной?" tone="neutral" confirm="Обработана" data-act="$.status=done; $.decided=Сегодня; log:$|preq|check|in|Заявка обработана|Закрыта кнопкой, выплата не создавалась; toast:Заявка обработана: назад пути нет"><p>Сумма: <b data-f="$.amount" data-f-as="text">0</b>. Получатель: <b data-f="$.partner" data-f-as="text">партнёр</b>. Счёт: <span data-f="$.account" data-f-as="text">из подтверждённых реквизитов</span>.</p><p>Последствие: заявка закроется, назад пути нет; выплату кнопка не создаёт, перевод делается вне партии.</p></hb-confirm>
 
 <hb-modal id="pr-reject" title="Отклонить заявку" size="m" stack data-f-title="Отклонить заявку {$.code}">
   <p class="note">Партнёр увидит причину и сможет подать заявку заново.</p>

@@ -37,7 +37,8 @@
   /* файлы данных разделов: mock.js грузит их по порядку после этого файла (нет файла - пропускает) */
   window.HBLIVE_FILES = ["live-data-obzor.js", "live-data-zayavki.js", "live-data-perepiski.js", "live-data-cards.js", "live-data-partnery.js", "live-data-agenty.js",
     "live-data-katalog.js", "live-data-dengi.js", "live-data-marketing.js", "live-data-sayt.js", "live-data-sistema.js",
-    "live-data-prod-a.js", "live-data-prod-b.js", "live-data-prod-c.js"];
+    "live-data-prod-a.js", "live-data-prod-b.js", "live-data-prod-c.js",
+    "live-data-budget.js", "live-data-media-report.js", "live-data-calendar.js", "live-data-orchestrator.js"];
 
   window.HBLiveDefine = function (x) { deepMerge(window.HBLIVE_DATA, x); };
 

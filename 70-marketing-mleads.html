@@ -1,21 +1,15 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Маркетинг · Маркетинговые заявки</title>
 <link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
-<body class="hb" data-section="marketing" data-tab="mleads" data-page-roles="admin rpo mpo rm">
+<body class="hb" data-section="marketing" data-tab="mleads" data-page-roles="admin rm">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap">
+  <button type="button" class="btn btn--acc" data-take data-roles="admin rpo mpo rm">Взять следующую заявку</button>
   <button type="button" class="btn btn--quiet" data-roles="admin rpo mpo rm" data-act="toast:Список заявок обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
   <button type="button" class="btn" data-roles="admin rpo rm" data-act="toast:Выгрузка заявок в CSV собрана"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить CSV</button>
 </div>
-
-<hb-kpi-grid cols="4" data-roles="admin rpo mpo rm">
-  <hb-kpi label="Заявки" value="62" data-cnt="mlead.exists=1" note="по выбранному источнику"></hb-kpi>
-  <hb-kpi label="Сегодня" value="3" note="по Бангкоку"></hb-kpi>
-  <hb-kpi label="Новые" value="11" data-cnt="mlead.status=new" tone="warn" note="за 7 дней, статус «Новая»"></hb-kpi>
-  <hb-kpi label="Согласие" value="48" ring="77" note="из 62 на рассылку"></hb-kpi>
-</hb-kpi-grid>
 
 <hb-panel title="Требуют действия: 2" data-mock-only tip="Просроченные по сроку, затем новые без ответственного; самые ранние сверху." data-roles="admin rpo mpo rm">
   <hb-col-table id="mleads-todo" label="Заявки, требующие действия" min-width="760px">
@@ -58,6 +52,14 @@
   </hb-col-table>
 </hb-panel>
 
+<hb-kpi-grid cols="4" data-roles="admin rpo mpo rm">
+  <hb-kpi label="Заявки" value="62" data-cnt="mlead.exists=1" note="по выбранному источнику"></hb-kpi>
+  <hb-kpi label="Сегодня" value="3" note="по Бангкоку"></hb-kpi>
+  <hb-kpi label="Новые" value="11" data-cnt="mlead.status=new" tone="warn" note="за 7 дней, статус «Новая»"></hb-kpi>
+  <hb-kpi label="Согласие" value="48" ring="77" note="из 62 на рассылку"></hb-kpi>
+</hb-kpi-grid>
+
+
 <hb-list-screen label="Маркетинговые заявки" sub-label="Источник заявок">
   <hb-option count="62" selected data-cnt="mlead.exists=1" data-l-filter="mleads-list|">Все источники</hb-option>
   <hb-option count="24" data-roles="admin rpo mpo rm" data-cnt="mlead.src=dev" data-l-filter="mleads-list|mlead.src=dev">Партнёрство застройщика</hb-option>
@@ -67,15 +69,15 @@
   <hb-list-filter-bar slot="filters" search="Имя, компания, почта или телефон" for="mleads-list" label="Поиск по заявкам"></hb-list-filter-bar>
 
   <hb-view key="list" label="Список" icon="list" selected>
-  <hb-col-table id="mleads-list" label="Маркетинговые заявки" sortable min-width="1260px">
+  <hb-col-table data-cols data-pin id="mleads-list" label="Маркетинговые заявки" sortable min-width="1000px">
     <hb-col key="name" label="Имя" primary width="minmax(180px, 1.2fr)"></hb-col>
     <hb-col key="sub" label="Подана" width="170px"></hb-col>
     <hb-col key="status" label="Статус" width="160px"></hb-col>
     <hb-col key="phone" label="Телефон" width="150px"></hb-col>
-    <hb-col key="mail" label="Почта" width="minmax(170px, 1fr)"></hb-col>
+    <hb-col key="mail" label="Почта" width="minmax(170px, 1fr)" data-off></hb-col>
     <hb-col key="cons" label="Рассылка" width="110px"></hb-col>
     <hb-col key="src" label="Источник" width="minmax(240px, 1.2fr)"></hb-col>
-    <hb-col key="camp" label="Кампания" width="120px"></hb-col>
+    <hb-col key="camp" label="Кампания" width="120px" data-off></hb-col>
     <hb-row key="r1" tone="err" open="lead-free" data-ent="mlead:r1">
       <hb-cell sort="Тимур Касымов"><span class="hbct__l1">Тимур Касымов</span><span class="hbct__l2">Skyline Development</span></hb-cell>
       <hb-cell sort="2026-12-12T08:41"><span class="hbct__l1">12.12.2026 08:41</span><span class="hbct__l2">заходов: 2</span><hb-badge data-f="$.status" tone="err" icon="clock">срок вышел</hb-badge></hb-cell>
@@ -127,7 +129,7 @@
       <hb-cell><span class="hbct__l1">dev-pro-nov</span></hb-cell>
     </hb-row>
     <hb-row key="r6" data-roles="admin rm" data-ent="mlead:r6">
-      <hb-cell sort="Клиент Ж."><span class="hbct__l1">Клиент Ж.</span><span class="hbct__l2">Вебинар</span></hb-cell>
+      <hb-cell sort="Жанна Тихонова"><span class="hbct__l1">Жанна Тихонова</span><span class="hbct__l2">Вебинар</span></hb-cell>
       <hb-cell sort="2026-12-09T20:14"><span class="hbct__l1">09.12.2026 20:14</span><span class="hbct__l2">заходов: 1</span></hb-cell>
       <hb-cell><hb-badge tone="muted">не ведётся</hb-badge><span class="hbct__l2">нет работы</span></hb-cell>
       <hb-cell><span class="hbct__l1">+971 50 000 06 66</span></hb-cell>
@@ -137,7 +139,7 @@
       <hb-cell><span class="hbct__l1">ai-gift-dec</span></hb-cell>
     </hb-row>
     <hb-row key="r7" data-roles="admin rm" data-ent="mlead:r7">
-      <hb-cell sort="Клиент З."><span class="hbct__l1">Клиент З.</span><span class="hbct__l2">Вебинар</span></hb-cell>
+      <hb-cell sort="Зоя Рябова"><span class="hbct__l1">Зоя Рябова</span><span class="hbct__l2">Вебинар</span></hb-cell>
       <hb-cell sort="2026-12-08T11:02"><span class="hbct__l1">08.12.2026 11:02</span><span class="hbct__l2">заходов: 1</span></hb-cell>
       <hb-cell><hb-badge tone="muted">не ведётся</hb-badge><span class="hbct__l2">нет работы</span></hb-cell>
       <hb-cell><span class="hbct__l1">+971 50 000 07 77</span></hb-cell>
@@ -501,5 +503,15 @@
 </section>
 
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 5/5, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (расхождений не найдено; grep на select/table/date/checkbox/style и длинные тире пуст, все классы есть в ките) ; нужны компоненты: права и счётчики по роли на подразделах hb-list-screen; раскрывающийся блок для «Откуда пришла заявка» и «Согласие»; выбор времени ЧЧ:ММ рядом с hb-date-pick ; не исправить: нет -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+/* берёт верхнюю строку из «Требуют действия», у которой ещё нет ответственного */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("[data-take]"); if (!b) return;
+  var row = Array.prototype.filter.call(document.querySelectorAll("#mleads-todo-live .hbct__row"), function (r) { return r.offsetParent && HBLive.get(r.getAttribute("data-ent"), "owner") === "никто не взял"; })[0];
+  if (!row) return HBLive.toast("Все заявки уже с ответственным", "ok");
+  var id = row.getAttribute("data-ent");
+  HBLive.run(id + ".owner={me}; toast:Заявка взята: " + row.querySelector(".hbct__l1").textContent + "; undo", b);
+});
+</script><!-- CHECK: строк прав 5/5, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (расхождений не найдено; grep на select/table/date/checkbox/style и длинные тире пуст, все классы есть в ките) ; нужны компоненты: права и счётчики по роли на подразделах hb-list-screen; раскрывающийся блок для «Откуда пришла заявка» и «Согласие»; выбор времени ЧЧ:ММ рядом с hb-date-pick ; не исправить: нет -->
 </body></html>

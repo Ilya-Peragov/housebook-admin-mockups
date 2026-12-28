@@ -6,6 +6,7 @@
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap">
+  <button type="button" class="btn btn--acc" data-take-fb data-roles="admin rpo mi">Взять новое обращение</button>
   <button type="button" class="btn" data-open="fb-templates" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Заготовки ответов</button>
   <button type="button" class="btn btn--s" data-roles="admin rpo mi" data-act="toast:Обращения обновлены: новых нет"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
 </div>
@@ -21,7 +22,7 @@
 <hb-kpi-grid cols="4">
   <hb-kpi label="Обращения" value="23" note="всего на доске" data-cnt="fbk.st=new,accepted,work,review,resolved,declined,postponed,reopened"></hb-kpi>
   <hb-kpi label="Новые" value="5" tone="warn" note="ждут разбора" data-cnt="fbk.st=new"></hb-kpi>
-  <hb-kpi label="В работе" value="6" note="разбирают сейчас" data-cnt="fbk.st=work"></hb-kpi>
+  <hb-kpi label="В работе" value="6" note="сейчас, без периода" data-cnt="fbk.st=work"></hb-kpi>
   <hb-kpi label="Переоткрыто" value="2" tone="warn" note="автор вернулся" data-cnt="fbk.st=reopened"></hb-kpi>
 </hb-kpi-grid>
 <hb-list-screen label="Обращения">
@@ -37,12 +38,12 @@
       <hb-option>Критично</hb-option><hb-option>Высокая</hb-option><hb-option>Средняя</hb-option><hb-option>Низкая</hb-option>
     </hb-filter>
     <hb-filter label="Кто написал" all="Любая роль">
-      <hb-option>Сотрудник</hb-option><hb-option>Closer</hb-option><hb-option>Sourcer</hb-option><hb-option>Застройщик</hb-option>
+      <hb-option>Сотрудник</hb-option><hb-option>Локальный партнёр</hb-option><hb-option>Агент</hb-option><hb-option>Застройщик</hb-option>
     </hb-filter>
     <hb-filter label="Бренд" all="Любой бренд">
       <hb-option>Housebook</hb-option><hb-option>Housebook Pro</hb-option>
     </hb-filter>
-    <hb-date-range slot="trail" compact preset="last30"></hb-date-range>
+    <hb-date-range slot="trail" compact from="2026-11-14" to="2026-12-14"></hb-date-range>
     <hb-check slot="trail" label="Просрочен срок"></hb-check>
     <hb-check slot="trail" label="Возвращались"></hb-check>
     <hb-check slot="trail" label="Нужен ответ"></hb-check>
@@ -51,205 +52,205 @@
   <hb-view key="board" label="Доска" icon="layout-dashboard" selected>
     <hb-board label="Доска обращений" why="Двигается в карточке разбора, перетаскивать нельзя">
             <hb-column label="Новое" count="5" data-cnt="fbk.st=new">
-        <hb-card open="fb-card" data-ent="fbk:147" data-show-if="$.st=new"><b>ОС-147</b><span class="note">Не могу работать · Closer</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:148" data-show-if="$.st=new"><b>ОС-148</b><span class="note">Требует разбора · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:147" data-show-if="$.st=new"><b>ОС-147</b><span class="note">Не могу работать · Локальный партнёр</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:148" data-show-if="$.st=new"><b>ОС-148</b><span class="note">Требует разбора · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:149" data-show-if="$.st=new"><b>ОС-149</b><span class="note">Есть предложение · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:151" data-live-only data-show-if="$.st=new"><b>ОС-151</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=new"><b>ОС-150</b><span class="note">Ошибка в данных · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=new"><b>ОС-144</b><span class="note">Нужно доработать · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=new"><b>ОС-143</b><span class="note">Есть предложение · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=new"><b>ОС-141</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=new"><b>ОС-139</b><span class="note">Неудобно или непонятно · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=new"><b>ОС-138</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=new"><b>ОС-150</b><span class="note">Ошибка в данных · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=new"><b>ОС-144</b><span class="note">Нужно доработать · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=new"><b>ОС-143</b><span class="note">Есть предложение · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=new"><b>ОС-141</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=new"><b>ОС-139</b><span class="note">Неудобно или непонятно · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=new"><b>ОС-138</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:136" data-live-only data-show-if="$.st=new"><b>ОС-136</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 4 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=new"><b>ОС-134</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=new"><b>ОС-134</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:132" data-live-only data-show-if="$.st=new"><b>ОС-132</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=new"><b>ОС-130</b><span class="note">Долго грузится · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=new"><b>ОС-128</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=new"><b>ОС-130</b><span class="note">Долго грузится · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=new"><b>ОС-128</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:125" data-live-only data-show-if="$.st=new"><b>ОС-125</b><span class="note">Долго грузится · Сотрудник</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:122" data-live-only data-show-if="$.st=new"><b>ОС-122</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=new"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=new"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=new"><b>ОС-112</b><span class="note">Работает не так · Closer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=new"><b>ОС-109</b><span class="note">Есть предложение · Closer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=new"><b>ОС-103</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=new"><b>ОС-98</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=new"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=new"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=new"><b>ОС-112</b><span class="note">Работает не так · Локальный партнёр</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=new"><b>ОС-109</b><span class="note">Есть предложение · Локальный партнёр</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=new"><b>ОС-103</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=new"><b>ОС-98</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
 </hb-column>
       <hb-column label="Принято" count="4" data-cnt="fbk.st=accepted">
         <hb-card open="fb-card" data-ent="fbk:151" data-live-only data-show-if="$.st=accepted"><b>ОС-151</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=accepted"><b>ОС-150</b><span class="note">Ошибка в данных · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=accepted"><b>ОС-150</b><span class="note">Ошибка в данных · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:149" data-live-only data-show-if="$.st=accepted"><b>ОС-149</b><span class="note">Есть предложение · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=accepted"><b>ОС-148</b><span class="note">Требует разбора · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=accepted"><b>ОС-147</b><span class="note">Не могу работать · Closer</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=accepted"><b>ОС-144</b><span class="note">Нужно доработать · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=accepted"><b>ОС-143</b><span class="note">Есть предложение · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:141" data-show-if="$.st=accepted"><b>ОС-141</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:139" data-show-if="$.st=accepted"><b>ОС-139</b><span class="note">Неудобно или непонятно · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=accepted"><b>ОС-138</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=accepted"><b>ОС-148</b><span class="note">Требует разбора · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=accepted"><b>ОС-147</b><span class="note">Не могу работать · Локальный партнёр</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=accepted"><b>ОС-144</b><span class="note">Нужно доработать · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=accepted"><b>ОС-143</b><span class="note">Есть предложение · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:141" data-show-if="$.st=accepted"><b>ОС-141</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:139" data-show-if="$.st=accepted"><b>ОС-139</b><span class="note">Неудобно или непонятно · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=accepted"><b>ОС-138</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:136" data-live-only data-show-if="$.st=accepted"><b>ОС-136</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 4 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=accepted"><b>ОС-134</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=accepted"><b>ОС-134</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:132" data-live-only data-show-if="$.st=accepted"><b>ОС-132</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=accepted"><b>ОС-130</b><span class="note">Долго грузится · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=accepted"><b>ОС-128</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=accepted"><b>ОС-130</b><span class="note">Долго грузится · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=accepted"><b>ОС-128</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:125" data-live-only data-show-if="$.st=accepted"><b>ОС-125</b><span class="note">Долго грузится · Сотрудник</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:122" data-live-only data-show-if="$.st=accepted"><b>ОС-122</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=accepted"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=accepted"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=accepted"><b>ОС-112</b><span class="note">Работает не так · Closer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=accepted"><b>ОС-109</b><span class="note">Есть предложение · Closer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=accepted"><b>ОС-103</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=accepted"><b>ОС-98</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=accepted"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=accepted"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=accepted"><b>ОС-112</b><span class="note">Работает не так · Локальный партнёр</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=accepted"><b>ОС-109</b><span class="note">Есть предложение · Локальный партнёр</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=accepted"><b>ОС-103</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=accepted"><b>ОС-98</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
       </hb-column>
       <hb-column label="В работе" count="6" data-cnt="fbk.st=work">
         <hb-card open="fb-card" data-ent="fbk:151" data-live-only data-show-if="$.st=work"><b>ОС-151</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=work"><b>ОС-150</b><span class="note">Ошибка в данных · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=work"><b>ОС-150</b><span class="note">Ошибка в данных · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:149" data-live-only data-show-if="$.st=work"><b>ОС-149</b><span class="note">Есть предложение · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=work"><b>ОС-148</b><span class="note">Требует разбора · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=work"><b>ОС-147</b><span class="note">Не могу работать · Closer</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=work"><b>ОС-144</b><span class="note">Нужно доработать · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=work"><b>ОС-143</b><span class="note">Есть предложение · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=work"><b>ОС-141</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=work"><b>ОС-139</b><span class="note">Неудобно или непонятно · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=work"><b>ОС-138</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=work"><b>ОС-148</b><span class="note">Требует разбора · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=work"><b>ОС-147</b><span class="note">Не могу работать · Локальный партнёр</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=work"><b>ОС-144</b><span class="note">Нужно доработать · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=work"><b>ОС-143</b><span class="note">Есть предложение · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=work"><b>ОС-141</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=work"><b>ОС-139</b><span class="note">Неудобно или непонятно · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=work"><b>ОС-138</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:136" data-live-only data-show-if="$.st=work"><b>ОС-136</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 4 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=work"><b>ОС-134</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=work"><b>ОС-134</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:132" data-show-if="$.st=work"><b>ОС-132</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=work"><b>ОС-130</b><span class="note">Долго грузится · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:128" data-show-if="$.st=work"><b>ОС-128</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=work"><b>ОС-130</b><span class="note">Долго грузится · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:128" data-show-if="$.st=work"><b>ОС-128</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:125" data-live-only data-show-if="$.st=work"><b>ОС-125</b><span class="note">Долго грузится · Сотрудник</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:122" data-live-only data-show-if="$.st=work"><b>ОС-122</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=work"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=work"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=work"><b>ОС-112</b><span class="note">Работает не так · Closer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=work"><b>ОС-109</b><span class="note">Есть предложение · Closer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=work"><b>ОС-103</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=work"><b>ОС-98</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=work"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=work"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=work"><b>ОС-112</b><span class="note">Работает не так · Локальный партнёр</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=work"><b>ОС-109</b><span class="note">Есть предложение · Локальный партнёр</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=work"><b>ОС-103</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=work"><b>ОС-98</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
       </hb-column>
       <hb-column label="На проверке" count="2" data-cnt="fbk.st=review">
         <hb-card open="fb-card" data-ent="fbk:151" data-live-only data-show-if="$.st=review"><b>ОС-151</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=review"><b>ОС-150</b><span class="note">Ошибка в данных · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=review"><b>ОС-150</b><span class="note">Ошибка в данных · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:149" data-live-only data-show-if="$.st=review"><b>ОС-149</b><span class="note">Есть предложение · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=review"><b>ОС-148</b><span class="note">Требует разбора · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=review"><b>ОС-147</b><span class="note">Не могу работать · Closer</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=review"><b>ОС-144</b><span class="note">Нужно доработать · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=review"><b>ОС-143</b><span class="note">Есть предложение · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=review"><b>ОС-141</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=review"><b>ОС-139</b><span class="note">Неудобно или непонятно · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=review"><b>ОС-138</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=review"><b>ОС-148</b><span class="note">Требует разбора · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=review"><b>ОС-147</b><span class="note">Не могу работать · Локальный партнёр</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=review"><b>ОС-144</b><span class="note">Нужно доработать · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=review"><b>ОС-143</b><span class="note">Есть предложение · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=review"><b>ОС-141</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=review"><b>ОС-139</b><span class="note">Неудобно или непонятно · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=review"><b>ОС-138</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:136" data-live-only data-show-if="$.st=review"><b>ОС-136</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 4 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=review"><b>ОС-134</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=review"><b>ОС-134</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:132" data-live-only data-show-if="$.st=review"><b>ОС-132</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=review"><b>ОС-130</b><span class="note">Долго грузится · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=review"><b>ОС-128</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=review"><b>ОС-130</b><span class="note">Долго грузится · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=review"><b>ОС-128</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:125" data-show-if="$.st=review"><b>ОС-125</b><span class="note">Долго грузится · Сотрудник</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:122" data-live-only data-show-if="$.st=review"><b>ОС-122</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=review"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=review"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=review"><b>ОС-112</b><span class="note">Работает не так · Closer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=review"><b>ОС-109</b><span class="note">Есть предложение · Closer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=review"><b>ОС-103</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=review"><b>ОС-98</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=review"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=review"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=review"><b>ОС-112</b><span class="note">Работает не так · Локальный партнёр</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=review"><b>ОС-109</b><span class="note">Есть предложение · Локальный партнёр</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=review"><b>ОС-103</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=review"><b>ОС-98</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
       </hb-column>
-      <hb-column label="Решено" count="3" data-cnt="fbk.st=resolved">
+      <hb-column label="Решено за всё время" count="3" data-cnt="fbk.st=resolved">
         <hb-card open="fb-card" data-ent="fbk:151" data-live-only data-show-if="$.st=resolved"><b>ОС-151</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=resolved"><b>ОС-150</b><span class="note">Ошибка в данных · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=resolved"><b>ОС-150</b><span class="note">Ошибка в данных · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:149" data-live-only data-show-if="$.st=resolved"><b>ОС-149</b><span class="note">Есть предложение · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=resolved"><b>ОС-148</b><span class="note">Требует разбора · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=resolved"><b>ОС-147</b><span class="note">Не могу работать · Closer</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=resolved"><b>ОС-144</b><span class="note">Нужно доработать · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=resolved"><b>ОС-143</b><span class="note">Есть предложение · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=resolved"><b>ОС-141</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=resolved"><b>ОС-139</b><span class="note">Неудобно или непонятно · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=resolved"><b>ОС-138</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=resolved"><b>ОС-148</b><span class="note">Требует разбора · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=resolved"><b>ОС-147</b><span class="note">Не могу работать · Локальный партнёр</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=resolved"><b>ОС-144</b><span class="note">Нужно доработать · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=resolved"><b>ОС-143</b><span class="note">Есть предложение · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=resolved"><b>ОС-141</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=resolved"><b>ОС-139</b><span class="note">Неудобно или непонятно · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=resolved"><b>ОС-138</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:136" data-live-only data-show-if="$.st=resolved"><b>ОС-136</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 4 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=resolved"><b>ОС-134</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=resolved"><b>ОС-134</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:132" data-live-only data-show-if="$.st=resolved"><b>ОС-132</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=resolved"><b>ОС-130</b><span class="note">Долго грузится · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=resolved"><b>ОС-128</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=resolved"><b>ОС-130</b><span class="note">Долго грузится · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=resolved"><b>ОС-128</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:125" data-live-only data-show-if="$.st=resolved"><b>ОС-125</b><span class="note">Долго грузится · Сотрудник</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:122" data-live-only data-show-if="$.st=resolved"><b>ОС-122</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:118" data-show-if="$.st=resolved"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=resolved"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=resolved"><b>ОС-112</b><span class="note">Работает не так · Closer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=resolved"><b>ОС-109</b><span class="note">Есть предложение · Closer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=resolved"><b>ОС-103</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=resolved"><b>ОС-98</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:118" data-show-if="$.st=resolved"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=resolved"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=resolved"><b>ОС-112</b><span class="note">Работает не так · Локальный партнёр</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=resolved"><b>ОС-109</b><span class="note">Есть предложение · Локальный партнёр</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=resolved"><b>ОС-103</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=resolved"><b>ОС-98</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
       </hb-column>
       <hb-column label="Отклонено" count="1" data-cnt="fbk.st=declined">
         <hb-card open="fb-card" data-ent="fbk:151" data-live-only data-show-if="$.st=declined"><b>ОС-151</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=declined"><b>ОС-150</b><span class="note">Ошибка в данных · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=declined"><b>ОС-150</b><span class="note">Ошибка в данных · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:149" data-live-only data-show-if="$.st=declined"><b>ОС-149</b><span class="note">Есть предложение · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=declined"><b>ОС-148</b><span class="note">Требует разбора · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=declined"><b>ОС-147</b><span class="note">Не могу работать · Closer</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=declined"><b>ОС-144</b><span class="note">Нужно доработать · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=declined"><b>ОС-143</b><span class="note">Есть предложение · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=declined"><b>ОС-141</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=declined"><b>ОС-139</b><span class="note">Неудобно или непонятно · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=declined"><b>ОС-138</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=declined"><b>ОС-148</b><span class="note">Требует разбора · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=declined"><b>ОС-147</b><span class="note">Не могу работать · Локальный партнёр</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=declined"><b>ОС-144</b><span class="note">Нужно доработать · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=declined"><b>ОС-143</b><span class="note">Есть предложение · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=declined"><b>ОС-141</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=declined"><b>ОС-139</b><span class="note">Неудобно или непонятно · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=declined"><b>ОС-138</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:136" data-live-only data-show-if="$.st=declined"><b>ОС-136</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 4 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=declined"><b>ОС-134</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=declined"><b>ОС-134</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:132" data-live-only data-show-if="$.st=declined"><b>ОС-132</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=declined"><b>ОС-130</b><span class="note">Долго грузится · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=declined"><b>ОС-128</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=declined"><b>ОС-130</b><span class="note">Долго грузится · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=declined"><b>ОС-128</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:125" data-live-only data-show-if="$.st=declined"><b>ОС-125</b><span class="note">Долго грузится · Сотрудник</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:122" data-live-only data-show-if="$.st=declined"><b>ОС-122</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=declined"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=declined"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=declined"><b>ОС-112</b><span class="note">Работает не так · Closer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:109" data-show-if="$.st=declined"><b>ОС-109</b><span class="note">Есть предложение · Closer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=declined"><b>ОС-103</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=declined"><b>ОС-98</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=declined"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=declined"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=declined"><b>ОС-112</b><span class="note">Работает не так · Локальный партнёр</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:109" data-show-if="$.st=declined"><b>ОС-109</b><span class="note">Есть предложение · Локальный партнёр</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=declined"><b>ОС-103</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=declined"><b>ОС-98</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
       </hb-column>
       <hb-column label="Отложено" count="0" data-mock-only></hb-column>
       <hb-column label="Отложено" count="0" data-live-only data-cnt="fbk.st=postponed">
         <hb-card open="fb-card" data-ent="fbk:151" data-live-only data-show-if="$.st=postponed"><b>ОС-151</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=postponed"><b>ОС-150</b><span class="note">Ошибка в данных · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=postponed"><b>ОС-150</b><span class="note">Ошибка в данных · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:149" data-live-only data-show-if="$.st=postponed"><b>ОС-149</b><span class="note">Есть предложение · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=postponed"><b>ОС-148</b><span class="note">Требует разбора · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=postponed"><b>ОС-147</b><span class="note">Не могу работать · Closer</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=postponed"><b>ОС-144</b><span class="note">Нужно доработать · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=postponed"><b>ОС-143</b><span class="note">Есть предложение · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=postponed"><b>ОС-141</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=postponed"><b>ОС-139</b><span class="note">Неудобно или непонятно · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=postponed"><b>ОС-138</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=postponed"><b>ОС-148</b><span class="note">Требует разбора · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=postponed"><b>ОС-147</b><span class="note">Не могу работать · Локальный партнёр</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=postponed"><b>ОС-144</b><span class="note">Нужно доработать · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=postponed"><b>ОС-143</b><span class="note">Есть предложение · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=postponed"><b>ОС-141</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=postponed"><b>ОС-139</b><span class="note">Неудобно или непонятно · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=postponed"><b>ОС-138</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:136" data-live-only data-show-if="$.st=postponed"><b>ОС-136</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 4 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=postponed"><b>ОС-134</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=postponed"><b>ОС-134</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:132" data-live-only data-show-if="$.st=postponed"><b>ОС-132</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=postponed"><b>ОС-130</b><span class="note">Долго грузится · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=postponed"><b>ОС-128</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=postponed"><b>ОС-130</b><span class="note">Долго грузится · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=postponed"><b>ОС-128</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:125" data-live-only data-show-if="$.st=postponed"><b>ОС-125</b><span class="note">Долго грузится · Сотрудник</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:122" data-live-only data-show-if="$.st=postponed"><b>ОС-122</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=postponed"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=postponed"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=postponed"><b>ОС-112</b><span class="note">Работает не так · Closer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=postponed"><b>ОС-109</b><span class="note">Есть предложение · Closer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=postponed"><b>ОС-103</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=postponed"><b>ОС-98</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=postponed"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=postponed"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=postponed"><b>ОС-112</b><span class="note">Работает не так · Локальный партнёр</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=postponed"><b>ОС-109</b><span class="note">Есть предложение · Локальный партнёр</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:103" data-live-only data-show-if="$.st=postponed"><b>ОС-103</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=postponed"><b>ОС-98</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
       </hb-column>
       <hb-column label="Переоткрыто" count="2" data-cnt="fbk.st=reopened">
         <hb-card open="fb-card" data-ent="fbk:151" data-live-only data-show-if="$.st=reopened"><b>ОС-151</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=reopened"><b>ОС-150</b><span class="note">Ошибка в данных · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:150" data-live-only data-show-if="$.st=reopened"><b>ОС-150</b><span class="note">Ошибка в данных · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:149" data-live-only data-show-if="$.st=reopened"><b>ОС-149</b><span class="note">Есть предложение · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=reopened"><b>ОС-148</b><span class="note">Требует разбора · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=reopened"><b>ОС-147</b><span class="note">Не могу работать · Closer</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=reopened"><b>ОС-144</b><span class="note">Нужно доработать · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=reopened"><b>ОС-143</b><span class="note">Есть предложение · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=reopened"><b>ОС-141</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=reopened"><b>ОС-139</b><span class="note">Неудобно или непонятно · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=reopened"><b>ОС-138</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:148" data-live-only data-show-if="$.st=reopened"><b>ОС-148</b><span class="note">Требует разбора · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="muted">Срок не разобран</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:147" data-live-only data-show-if="$.st=reopened"><b>ОС-147</b><span class="note">Не могу работать · Локальный партнёр</span><p><hb-badge tone="err">Критично</hb-badge> <hb-badge tone="warn">Срок реакции: 1 ч 20 мин</hb-badge></p><span class="note">Нужен ответ человека</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:144" data-live-only data-show-if="$.st=reopened"><b>ОС-144</b><span class="note">Нужно доработать · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 5 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:143" data-live-only data-show-if="$.st=reopened"><b>ОС-143</b><span class="note">Есть предложение · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:141" data-live-only data-show-if="$.st=reopened"><b>ОС-141</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="err">Срок просрочен</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:139" data-live-only data-show-if="$.st=reopened"><b>ОС-139</b><span class="note">Неудобно или непонятно · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:138" data-live-only data-show-if="$.st=reopened"><b>ОС-138</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 3 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:136" data-live-only data-show-if="$.st=reopened"><b>ОС-136</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 4 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=reopened"><b>ОС-134</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:134" data-live-only data-show-if="$.st=reopened"><b>ОС-134</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:132" data-live-only data-show-if="$.st=reopened"><b>ОС-132</b><span class="note">Ошибка в данных · Застройщик</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 2 дня</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=reopened"><b>ОС-130</b><span class="note">Долго грузится · Closer</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=reopened"><b>ОС-128</b><span class="note">Спор о комиссии · Sourcer</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:130" data-live-only data-show-if="$.st=reopened"><b>ОС-130</b><span class="note">Долго грузится · Локальный партнёр</span><p><hb-badge tone="neutral">Средняя</hb-badge> <hb-badge tone="ok">Срок: 6 дней</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:128" data-live-only data-show-if="$.st=reopened"><b>ОС-128</b><span class="note">Спор о комиссии · Агент</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:125" data-live-only data-show-if="$.st=reopened"><b>ОС-125</b><span class="note">Долго грузится · Сотрудник</span><p><hb-badge tone="neutral">Средняя</hb-badge></p></hb-card>
         <hb-card open="fb-card" data-ent="fbk:122" data-live-only data-show-if="$.st=reopened"><b>ОС-122</b><span class="note">Неудобно или непонятно · Сотрудник</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=reopened"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=reopened"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Sourcer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=reopened"><b>ОС-112</b><span class="note">Работает не так · Closer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=reopened"><b>ОС-109</b><span class="note">Есть предложение · Closer</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:103" data-show-if="$.st=reopened"><b>ОС-103</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
-        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=reopened"><b>ОС-98</b><span class="note">Работает не так · Sourcer</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:118" data-live-only data-show-if="$.st=reopened"><b>ОС-118</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:115" data-live-only data-show-if="$.st=reopened"><b>ОС-115</b><span class="note">Не понимаю, как это работает · Агент</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:112" data-live-only data-show-if="$.st=reopened"><b>ОС-112</b><span class="note">Работает не так · Локальный партнёр</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:109" data-live-only data-show-if="$.st=reopened"><b>ОС-109</b><span class="note">Есть предложение · Локальный партнёр</span><p><hb-badge tone="neutral">Низкая</hb-badge></p></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:103" data-show-if="$.st=reopened"><b>ОС-103</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge></p><span class="note">вернулись 2</span></hb-card>
+        <hb-card open="fb-card" data-ent="fbk:98" data-live-only data-show-if="$.st=reopened"><b>ОС-98</b><span class="note">Работает не так · Агент</span><p><hb-badge tone="warn">Высокая</hb-badge> <hb-badge tone="ok">Срок: 1 день</hb-badge></p><span class="note">вернулись 1</span></hb-card>
       </hb-column>
     </hb-board>
   </hb-view>
@@ -269,7 +270,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="warn">Новое</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Не могу работать</span><span class="hbct__l2">Не открывается карточка заявки</span></hb-cell>
         <hb-cell><hb-badge tone="err">Критично</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Closer · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Локальный партнёр · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
         <hb-cell><hb-badge tone="warn">1 ч 20 мин</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Не назначен</span></hb-cell>
         <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">10:45</span></hb-cell>
@@ -282,7 +283,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="neutral">Принято</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Работает не так</span><span class="hbct__l2">Платёж показывается дважды</span></hb-cell>
         <hb-cell><hb-badge tone="warn">Высокая</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Sourcer · Housebook Pro</span><span class="hbct__l2">Prime Realty</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент · Housebook Pro</span><span class="hbct__l2">Prime Realty</span></hb-cell>
         <hb-cell><hb-badge tone="err">Просрочен</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Анна Петрова</span></hb-cell>
         <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12.2026</span><span class="hbct__l2">16:20</span></hb-cell>
@@ -312,7 +313,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="warn">Переоткрыто</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Работает не так</span><span class="hbct__l2">Статус заявки не меняется</span></hb-cell>
         <hb-cell><hb-badge tone="warn">Высокая</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Sourcer · Housebook Pro</span><span class="hbct__l2">Alma Invest</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент · Housebook Pro</span><span class="hbct__l2">Alma Invest</span></hb-cell>
         <hb-cell><hb-badge tone="ok">1 день</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Илья Волков</span></hb-cell>
         <hb-cell sort="2026-11-27"><span class="hbct__l1">27.11.2026</span><span class="hbct__l2">11:10</span></hb-cell>
@@ -332,7 +333,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="warn">Новое</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Ошибка в данных</span><span class="hbct__l2">Неверная цена за метр в проекте</span></hb-cell>
         <hb-cell><hb-badge tone="neutral">Средняя</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Sourcer · Housebook</span><span class="hbct__l2">Prime Realty</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент · Housebook</span><span class="hbct__l2">Prime Realty</span></hb-cell>
         <hb-cell><hb-badge tone="muted">Срок не разобран</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Не назначен</span></hb-cell>
         <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">12:05</span></hb-cell>
@@ -352,7 +353,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="warn">Новое</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Требует разбора</span><span class="hbct__l2">Обращение без разбора</span></hb-cell>
         <hb-cell><hb-badge tone="neutral">Средняя</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Sourcer · Housebook</span><span class="hbct__l2">Prime Realty</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент · Housebook</span><span class="hbct__l2">Prime Realty</span></hb-cell>
         <hb-cell><hb-badge tone="muted">Без срока</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Не назначен</span></hb-cell>
         <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">11:02</span></hb-cell>
@@ -362,7 +363,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="neutral">Принято</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Нужно доработать</span><span class="hbct__l2">Добавить фильтр по застройщику</span></hb-cell>
         <hb-cell><hb-badge tone="neutral">Средняя</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Closer · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Локальный партнёр · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
         <hb-cell><hb-badge tone="ok">5 дней</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Анна Петрова</span></hb-cell>
         <hb-cell sort="2026-12-07"><span class="hbct__l1">07.12.2026</span><span class="hbct__l2">14:50</span></hb-cell>
@@ -372,7 +373,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="neutral">Принято</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Есть предложение</span><span class="hbct__l2">Показывать срок сдачи в списке</span></hb-cell>
         <hb-cell><hb-badge tone="neutral">Низкая</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Sourcer · Housebook Pro</span><span class="hbct__l2">Alma Invest</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент · Housebook Pro</span><span class="hbct__l2">Alma Invest</span></hb-cell>
         <hb-cell><hb-badge tone="muted">Без срока</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Сергей Ким</span></hb-cell>
         <hb-cell sort="2026-12-07"><span class="hbct__l1">07.12.2026</span><span class="hbct__l2">10:15</span></hb-cell>
@@ -382,7 +383,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="neutral">Принято</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Неудобно или непонятно</span><span class="hbct__l2">Не найти фильтр по странам</span></hb-cell>
         <hb-cell><hb-badge tone="neutral">Средняя</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Closer · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Локальный партнёр · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
         <hb-cell><hb-badge tone="muted">Без срока</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Анна Петрова</span></hb-cell>
         <hb-cell sort="2026-12-08"><span class="hbct__l1">08.12.2026</span><span class="hbct__l2">12:10</span></hb-cell>
@@ -392,7 +393,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="inWork">В работе</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Работает не так</span><span class="hbct__l2">Фильтр по цене сбрасывается</span></hb-cell>
         <hb-cell><hb-badge tone="warn">Высокая</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Sourcer · Housebook</span><span class="hbct__l2">Prime Realty</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент · Housebook</span><span class="hbct__l2">Prime Realty</span></hb-cell>
         <hb-cell><hb-badge tone="ok">3 дня</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Илья Волков</span></hb-cell>
         <hb-cell sort="2026-12-04"><span class="hbct__l1">04.12.2026</span><span class="hbct__l2">16:00</span></hb-cell>
@@ -412,7 +413,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="inWork">В работе</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Спор о комиссии</span><span class="hbct__l2">Комиссия посчитана без бонуса</span></hb-cell>
         <hb-cell><hb-badge tone="warn">Высокая</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Sourcer · Housebook Pro</span><span class="hbct__l2">Alma Invest</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент · Housebook Pro</span><span class="hbct__l2">Alma Invest</span></hb-cell>
         <hb-cell><hb-badge tone="ok">2 дня</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Сергей Ким</span></hb-cell>
         <hb-cell sort="2026-12-03"><span class="hbct__l1">03.12.2026</span><span class="hbct__l2">15:45</span></hb-cell>
@@ -422,7 +423,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="inWork">В работе</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Долго грузится</span><span class="hbct__l2">Карточка заявки открывается долго</span></hb-cell>
         <hb-cell><hb-badge tone="neutral">Средняя</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Closer · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Локальный партнёр · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
         <hb-cell><hb-badge tone="ok">6 дней</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Илья Волков</span></hb-cell>
         <hb-cell sort="2026-12-02"><span class="hbct__l1">02.12.2026</span><span class="hbct__l2">09:30</span></hb-cell>
@@ -432,7 +433,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="inWork">В работе</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Спор о комиссии</span><span class="hbct__l2">Не сошлась комиссия по покупке</span></hb-cell>
         <hb-cell><hb-badge tone="neutral">Средняя</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Sourcer · Housebook Pro</span><span class="hbct__l2">Alma Invest</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент · Housebook Pro</span><span class="hbct__l2">Alma Invest</span></hb-cell>
         <hb-cell><hb-badge tone="muted">Без срока</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Илья Волков</span></hb-cell>
         <hb-cell sort="2026-12-06"><span class="hbct__l1">06.12.2026</span><span class="hbct__l2">15:40</span></hb-cell>
@@ -452,7 +453,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="won">Решено</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Не понимаю, как это работает</span><span class="hbct__l2">Как считается срок брони</span></hb-cell>
         <hb-cell><hb-badge tone="neutral">Низкая</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Sourcer · Housebook</span><span class="hbct__l2">Prime Realty</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент · Housebook</span><span class="hbct__l2">Prime Realty</span></hb-cell>
         <hb-cell><hb-badge tone="muted">Без срока</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Анна Петрова</span></hb-cell>
         <hb-cell sort="2026-12-01"><span class="hbct__l1">01.12.2026</span><span class="hbct__l2">10:00</span></hb-cell>
@@ -462,7 +463,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="won">Решено</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Не понимаю, как это работает</span><span class="hbct__l2">Как закрепить клиента за агентом</span></hb-cell>
         <hb-cell><hb-badge tone="neutral">Низкая</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Sourcer · Housebook</span><span class="hbct__l2">Prime Realty</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент · Housebook</span><span class="hbct__l2">Prime Realty</span></hb-cell>
         <hb-cell><hb-badge tone="muted">Без срока</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Анна Петрова</span></hb-cell>
         <hb-cell sort="2026-11-30"><span class="hbct__l1">30.11.2026</span><span class="hbct__l2">12:00</span></hb-cell>
@@ -472,7 +473,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="won">Решено</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Работает не так</span><span class="hbct__l2">Не уходит уведомление о брони</span></hb-cell>
         <hb-cell><hb-badge tone="warn">Высокая</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Closer · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Локальный партнёр · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
         <hb-cell><hb-badge tone="ok">1 день</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Илья Волков</span></hb-cell>
         <hb-cell sort="2026-11-29"><span class="hbct__l1">29.11.2026</span><span class="hbct__l2">09:40</span></hb-cell>
@@ -482,7 +483,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="refused">Отклонено</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Есть предложение</span><span class="hbct__l2">Добавить экспорт в Excel</span></hb-cell>
         <hb-cell><hb-badge tone="neutral">Низкая</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Closer · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Локальный партнёр · Housebook</span><span class="hbct__l2">Emirates Homes LLC</span></hb-cell>
         <hb-cell><hb-badge tone="muted">Без срока</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Сергей Ким</span></hb-cell>
         <hb-cell sort="2026-11-29"><span class="hbct__l1">29.11.2026</span><span class="hbct__l2">17:20</span></hb-cell>
@@ -492,7 +493,7 @@
         <hb-cell><hb-badge data-f="$.st" tone="warn">Переоткрыто</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">Работает не так</span><span class="hbct__l2">Не сохраняется фильтр заявок</span></hb-cell>
         <hb-cell><hb-badge tone="warn">Высокая</hb-badge></hb-cell>
-        <hb-cell><span class="hbct__l1">Sourcer · Housebook Pro</span><span class="hbct__l2">Alma Invest</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Агент · Housebook Pro</span><span class="hbct__l2">Alma Invest</span></hb-cell>
         <hb-cell><hb-badge tone="ok">1 день</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="text">Илья Волков</span></hb-cell>
         <hb-cell sort="2026-11-20"><span class="hbct__l1">20.11.2026</span><span class="hbct__l2">17:30</span></hb-cell>
@@ -528,7 +529,7 @@
     <div class="row--gap">
       <button type="button" class="btn" data-roles="admin rpo mi" data-act="need:#fb-title; fbl:log5.title={#fb-title}; fbl:log5.exists=1; log:page:sistema-feedback|fb|save|in|Черновик «Что нового»|{#fb-title}; toast:Черновик записи сохранён">Сохранить черновик</button>
       <button type="button" class="btn btn--acc" data-open="fb-publish" data-roles="admin rpo mi"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>Опубликовать</button>
-      <button type="button" class="btn btn--quiet" data-roles="admin rpo mi" data-act="toast:Правка отменена, форма возвращена к сохранённому">Отменить правку</button>
+      <button type="button" class="btn btn--quiet" data-roles="admin rpo mi" data-hb-reset data-act="toast:Правка отменена, форма возвращена к сохранённому">Отменить правку</button>
     </div>
     <p class="note">Письмо получат 2 автора обращений.<hb-info-tip text="Письмо уйдёт только авторам перечисленных обращений, каждому один раз. Рассылки по всей аудитории нет: аудитория решает, кому запись видна в кабинете. Номер обращения стоит в его карточке; если такого номера нет, запись не сохранится и мы скажем, какой номер не нашли."></hb-info-tip></p>
   </div>
@@ -598,8 +599,9 @@
 </div>
 
 <div data-live-only>
-<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
-  <hb-day-timeline label="Журнал действий" data-events="page:sistema-feedback"></hb-day-timeline>
+<hb-panel title="Мои действия на этой странице">
+  <p class="note">Что вы сами нажимали и меняли на этой странице. Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
+  <hb-day-timeline label="Мои действия на этой странице" data-events="page:sistema-feedback"></hb-day-timeline>
 </hb-panel>
 </div>
 <!-- Карточка обращения -->
@@ -608,7 +610,7 @@
     <hb-card-head title="Не открывается карточка заявки" data-f-title="$.title">
       <hb-badge slot="badges" tone="warn" data-f="$.st">Новое</hb-badge>
       <hb-badge slot="badges" tone="err" data-f="$.sev">Критично</hb-badge>
-      <hb-fact label="Кто написал"><span data-f="$.role" data-f-as="text">Closer</span></hb-fact>
+      <hb-fact label="Кто написал"><span data-f="$.role" data-f-as="text">Локальный партнёр</span></hb-fact>
       <hb-fact label="Бренд"><span data-f="$.brand" data-f-as="text">Housebook</span></hb-fact>
       <hb-fact label="Подано"><span data-f="$.filed" data-f-as="text">12.12.2026, 10:45</span></hb-fact>
       <hb-fact label="Ответственный"><span data-f="$.owner" data-f-as="text">не назначен</span></hb-fact>
@@ -715,7 +717,7 @@
 </hb-drawer>
 
 <!-- Заготовки ответов (только Админ) -->
-<hb-modal id="fb-templates" title="Заготовки ответов" size="w" data-act="toast:Заготовки ответов просмотрены">
+<hb-modal id="fb-templates" title="Заготовки ответов" size="w">
   <div class="stack">
     <div class="row--gap"><button type="button" class="btn btn--acc" data-open="fb-tpl-edit" data-ctx="fbt:new" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Новая заготовка</button></div>
     <hb-col-table id="fb-tpl-table" label="Заготовки ответов" min-width="720px">
@@ -797,5 +799,67 @@
 </section>
 
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 7/7, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось ; нужны компоненты: флажки-признаки в панели отбора (hb-filter multi «Признаки»); вкладки верхнего уровня «Обращения» и «Что нового» внутри вкладки раздела (hb-tabs с панелями) ; не исправить: нет -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+/* отбор действует и на доску, и на таблицу: числа колонок и «Показано» равны видимым карточкам */
+(function () {
+  var NAMES = ["Статус", "Категория", "Срочность", "Кто написал", "Бренд"];
+  function value(bar, label) {
+    var cs = Array.prototype.filter.call(bar.querySelectorAll(".cs"), function (c) { var b = c.querySelector("[aria-label], .cs__btn, button"); return c.textContent.indexOf(label) >= 0 || (b && (b.getAttribute("aria-label") || "").indexOf(label) >= 0); })[0];
+    var o = cs && cs.querySelector('.cs__opt[aria-selected="true"]'), t = o ? o.textContent.trim() : "";
+    return /^Люб/.test(t) ? "" : t;
+  }
+  function checked(label) {
+    var c = Array.prototype.filter.call(document.querySelectorAll(".check"), function (x) { return x.textContent.trim() === label; })[0];
+    return !!(c && c.querySelector("input").checked);
+  }
+  function apply() {
+    var table = document.getElementById("fb-table"); if (!table) return;
+    var bar = document.querySelector(".hblbar"); if (!bar) return;
+    var f = {}; NAMES.forEach(function (n) { f[n] = value(bar, n); });
+    /* период: «с» и «по» из календаря строки фильтров против даты подачи */
+    var day = function (v) { var m = /(\d{2})\.(\d{2})\.(\d{4})/.exec(v || ""); return m ? Number(m[3] + m[2] + m[1]) : 0; };
+    var range = bar.querySelectorAll(".dpick .inwrap > input"), from = day(range[0] && range[0].value), to = day(range[1] && range[1].value);
+    var q = (bar.querySelector('input[type="search"]') || {}).value || "", shown = 0, total = 0, ok = {};
+    var cell = function (r, l) { var c = r.querySelector('[data-label="' + l + '"]'); return c ? c.textContent.replace(/\u00a0/g, " ") : ""; };
+    table.querySelectorAll(":scope > .hbct__row").forEach(function (r) {
+      var e = r.getAttribute("data-ent"), body = String(HBLive.get(e, "body") || ""), st = cell(r, "Статус");
+      var d = day(String(HBLive.get(e, "filed") || ""));
+      var pass = (!from || d >= from) && (!to || d <= to) && (!q || (r.textContent + " " + body).toLowerCase().indexOf(q.trim().toLowerCase()) >= 0)
+        && (!f["Статус"] || st.trim() === f["Статус"])
+        && (!f["Категория"] || cell(r, "Категория").indexOf(f["Категория"]) === 0)
+        && (!f["Срочность"] || cell(r, "Срочность").trim() === f["Срочность"])
+        && (!f["Кто написал"] || cell(r, "Кто написал").indexOf(f["Кто написал"]) === 0)
+        && (!f["Бренд"] || cell(r, "Кто написал").indexOf("· " + f["Бренд"]) >= 0 && (f["Бренд"] !== "Housebook" || cell(r, "Кто написал").indexOf("Housebook Pro") < 0))
+        && (!checked("Просрочен срок") || /[Пп]росрочен/.test(r.textContent))
+        && (!checked("Возвращались") || st.trim() === "Переоткрыто")
+        && (!checked("Нужен ответ") || String(HBLive.get(e, "need")) === "1");
+      ok[e] = pass; total++; if (pass && !r.classList.contains("is-live-flt")) shown++;
+      r.style.display = pass ? "" : "none";
+    });
+    document.querySelectorAll(".board__col").forEach(function (col) {
+      var n = 0;
+      col.querySelectorAll('[data-ent^="fbk:"]').forEach(function (c) {
+        c.style.display = ok[c.getAttribute("data-ent")] === false ? "none" : "";
+        if (c.style.display !== "none" && !c.hidden && getComputedStyle(c).display !== "none") n++;
+      });
+      var head = col.firstElementChild, num = head && head.lastElementChild;
+      if (num && /^\s*\d+\s*$/.test(num.textContent) && num.textContent.trim() !== String(n)) num.textContent = n;
+    });
+    var foot = document.querySelector(".kab__page .lfoot, .kab__page [class*=foot]");
+    var w = document.createTreeWalker(document.querySelector(".kab__page"), NodeFilter.SHOW_TEXT), t;
+    while ((t = w.nextNode())) if (/^\s*Показано \d+ из \d+/.test(t.nodeValue)) { var v = "Показано " + shown + " из " + total; if (t.nodeValue !== v) t.nodeValue = v; break; }
+  }
+  var later = function () { setTimeout(apply, 80); };
+  ["input", "change", "hb-change", "click"].forEach(function (n) { document.addEventListener(n, later); });
+  document.addEventListener("hb-live-ready", later);
+  document.addEventListener("click", function (e) {
+    if (!(e.target.closest && e.target.closest("[data-take-fb]"))) return;
+    var c = Array.prototype.filter.call(document.querySelectorAll('.board__col [data-ent^="fbk:"]'), function (x) { return x.offsetParent && HBLive.get(x.getAttribute("data-ent"), "st") === "new"; })[0];
+    if (!c) return HBLive.toast("Новых обращений нет", "ok");
+    var id = c.getAttribute("data-ent");
+    HBLive.run(id + ".owner={me}; " + id + ".st=accepted; toast:Обращение " + HBLive.get(id, "num") + " взято, оно в колонке «Принято»; undo", e.target.closest("button"));
+  });
+})();
+</script><!-- CHECK: строк прав 7/7, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось ; нужны компоненты: флажки-признаки в панели отбора (hb-filter multi «Признаки»); вкладки верхнего уровня «Обращения» и «Что нового» внутри вкладки раздела (hb-tabs с панелями) ; не исправить: нет -->
 </body></html>

@@ -9,28 +9,22 @@
 
 <hb-notice tone="warn" title="Есть записи приёмочной проверки" icon="flask-conical">Это не деньги клиентов. <hb-info-tip text="Записи заведены приёмочной проверкой (окно 07.08.2026), признак виден по идентификатору записи."></hb-info-tip></hb-notice>
 
-<hb-kpi-grid cols="4">
-  <hb-kpi label="В очереди" value="3" data-cnt="payee.review=pending" note="версий ждут проверки"></hb-kpi>
-  <hb-kpi label="Сверка личности" value="2" data-cnt="payee.flagId=1 & payee.review=pending" ring="67" tone="warn" note="из 3, имя, банк или страна"></hb-kpi>
-  <hb-kpi label="Счёт совпал" value="1" data-cnt="payee.flagDup=1 & payee.review=pending" ring="33" tone="warn" note="из 3, у других участников"></hb-kpi>
-  <hb-kpi label="Остановлены" value="1" data-cnt="payee.record=held & payee.review=pending" ring="33" tone="err" note="из 3, выплат нет"></hb-kpi>
-</hb-kpi-grid>
-
 <hb-panel title="Очередь проверки" tip="Версии реквизитов партнёров и агентов, которые ждут ручной проверки перед выплатой.">
-  <button slot="actions" type="button" class="btn btn--s" data-act="toast:Очередь проверки реквизитов обновлена"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
-  <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: очередь проверки"><hb-item icon="download" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: очередь проверки реквизитов">Скачать CSV</hb-item></hb-menu>
-  <hb-chips label="Фильтры очереди" multiple><hb-option count="2" data-l-filter="pa-table|payee.flagId=1" data-cnt="payee.flagId=1 & payee.review=pending">Сверка личности</hb-option><hb-option count="1" data-l-filter="pa-table|payee.flagDup=1" data-cnt="payee.flagDup=1 & payee.review=pending">Счёт совпал</hb-option><hb-option count="1" data-l-filter="pa-table|payee.record=held" data-cnt="payee.record=held & payee.review=pending">Остановлена</hb-option></hb-chips>
-  <hb-col-table id="pa-table" label="Очередь проверки реквизитов" sortable search="Участник, коридор, банк" min-width="1240px" data-cnt-foot="payee.review=pending">
+    <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: очередь проверки"><hb-item icon="refresh" data-act="toast:Очередь проверки реквизитов обновлена">Обновить</hb-item><hb-item icon="download" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: очередь проверки реквизитов">Скачать CSV</hb-item></hb-menu>
+  <hb-chips label="Фильтры очереди" multiple><hb-option count="3" data-l-filter="pa-table|payee.review=pending" data-cnt="payee.review=pending">В очереди</hb-option><hb-option count="2" data-l-filter="pa-table|payee.flagId=1" data-cnt="payee.flagId=1 & payee.review=pending">Сверка личности</hb-option><hb-option count="1" data-l-filter="pa-table|payee.flagDup=1" data-cnt="payee.flagDup=1 & payee.review=pending">Счёт совпал</hb-option><hb-option count="1" data-l-filter="pa-table|payee.record=held" data-cnt="payee.record=held & payee.review=pending">Остановлена</hb-option></hb-chips>
+  <hb-col-table data-cols data-pin id="pa-table" label="Очередь проверки реквизитов" sortable search="Участник, коридор, банк" min-width="1000px" data-cnt-foot="payee.review=pending">
     <hb-col key="party" label="Участник" primary width="minmax(180px, 1.2fr)"></hb-col>
+    <hb-col key="do" label="Действие" width="190px"></hb-col>
     <hb-col key="cor" label="Коридор" width="140px"></hb-col>
-    <hb-col key="holder" label="Владелец счёта" width="minmax(170px, 1fr)"></hb-col>
+    <hb-col key="holder" label="Владелец счёта" width="minmax(170px, 1fr)" data-off></hb-col>
     <hb-col key="bank" label="Банк" width="minmax(200px, 1fr)"></hb-col>
     <hb-col key="chg" label="Изменения" width="minmax(200px, 1.2fr)"></hb-col>
-    <hb-col key="ver" label="Версия" width="140px"></hb-col>
+    <hb-col key="ver" label="Версия" width="140px" data-off></hb-col>
     <hb-col key="acc" label="Запись" width="120px"></hb-col>
-    <hb-col key="at" label="Заведена" width="120px"></hb-col>
+    <hb-col key="at" label="Заведена" width="120px" data-off></hb-col>
     <hb-row key="PT-1042" open="pa-view" data-ent="payee:PT-1042" data-show-if="payee:PT-1042.review=pending">
       <hb-cell sort="Emirates Homes LLC"><span class="hbct__l1">Emirates Homes LLC</span><span class="hbct__l2">PT-1042</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="pa-view" data-roles="admin fin compl">Проверить реквизиты</button></hb-cell>
       <hb-cell sort="ОАЭ"><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">через брокера</span></hb-cell>
       <hb-cell sort="Emirates Homes LLC"><span class="hbct__l1">Emirates Homes LLC</span></hb-cell>
       <hb-cell sort="Emirates Example Bank"><span class="hbct__l1">Emirates Example Bank</span><span class="hbct__l2">AE</span></hb-cell>
@@ -45,6 +39,7 @@
     </hb-row>
     <hb-row key="AG-2210" open="pa-acc" data-ent="payee:AG-2210" data-show-if="payee:AG-2210.review=pending">
       <hb-cell sort="Ирина Соколова"><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">AG-2210</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="pa-acc" data-roles="admin fin compl">Проверить реквизиты</button></hb-cell>
       <hb-cell sort="Казахстан"><span class="hbct__l1">Казахстан</span><span class="hbct__l2">прямая выплата</span></hb-cell>
       <hb-cell sort="Irina Sokolova"><span class="hbct__l1">Irina Sokolova</span></hb-cell>
       <hb-cell sort="Example Bank Kazakhstan"><span class="hbct__l1">Example Bank Kazakhstan</span><span class="hbct__l2">KZ</span></hb-cell>
@@ -59,6 +54,7 @@
     </hb-row>
     <hb-row key="PT-1077" open="pa-hold" data-ent="payee:PT-1077" data-show-if="payee:PT-1077.review=pending">
       <hb-cell sort="Siam Estate Co."><span class="hbct__l1">Siam Estate Co.</span><span class="hbct__l2">PT-1077</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="pa-hold" data-roles="admin fin compl">Проверить реквизиты</button></hb-cell>
       <hb-cell sort="Таиланд"><span class="hbct__l1">Таиланд</span><span class="hbct__l2">через шлюз</span></hb-cell>
       <hb-cell sort="Siam Estate Co. Ltd"><span class="hbct__l1">Siam Estate Co. Ltd</span></hb-cell>
       <hb-cell sort="Example Bank Thailand"><span class="hbct__l1">Example Bank Thailand</span><span class="hbct__l2">TH</span></hb-cell>
@@ -232,10 +228,10 @@
   <button slot="foot" type="button" class="btn" data-open="pa-hold" data-act="toast:Следующая запись очереди открыта">Следующая</button>
 </hb-drawer>
 
-<hb-confirm id="pa-ask-verify" title="Подтвердить реквизиты?" data-f-title="Подтвердить реквизиты: {$.name}?" confirm="Подтвердить" data-act="$.review=verified; log:$|payee|shield|in|Реквизиты подтверждены|Основание: {$.basis}; toast:Реквизиты подтверждены: по ним можно формировать выплату">Реквизиты пойдут в выплату, запишется строка аудита. <hb-info-tip text="Подтверждать не может сам владелец записи и тот, кто её завёл."></hb-info-tip></hb-confirm>
-<hb-confirm id="pa-ask-reject" title="Отклонить версию?" data-f-title="Отклонить версию реквизитов: {$.name}?" tone="danger" confirm="Отклонить" data-act="$.review=rejected; log:$|payee|x|bad|Версия реквизитов отклонена|Основание: {$.basis}; toast:Версия отклонена: участнику нужна новая">Участнику понадобится новая версия, а не повтор той же.</hb-confirm>
-<hb-confirm id="pa-ask-hold" title="Остановить запись?" data-f-title="Остановить запись: {$.name}?" tone="danger" confirm="Остановить" data-act="$.record=held; log:$|payee|lock|bad|Запись остановлена|Основание: {$.basis}; toast:Запись остановлена: инструкции по ней не формируются">Инструкции по записи перестанут формироваться.</hb-confirm>
-<hb-confirm id="pa-ask-unhold" title="Снять остановку?" data-f-title="Снять остановку: {$.name}?" confirm="Снять" data-act="$.record=active; log:$|payee|lock|in|Остановка снята|Основание: {$.basis}; toast:Остановка снята: запись снова участвует в выплатах">Запись снова будет участвовать в выплатах.</hb-confirm>
+<hb-confirm id="pa-ask-verify" title="Подтвердить реквизиты?" data-f-title="Подтвердить реквизиты: {$.name}?" confirm="Подтвердить" data-act="$.review=verified; log:$|payee|shield|in|Реквизиты подтверждены|Основание: {$.basis}; toast:Реквизиты подтверждены: по ним можно формировать выплату"><p>Получатель: <b data-f="$.holder" data-f-as="text">получатель</b>. Счёт: <b data-f="$.acct" data-f-as="text">счёт</b>, <span data-f="$.bank" data-f-as="text">банк</span>, валюта <span data-f="$.cur" data-f-as="text">USD</span>.</p><p>Последствие: по этим реквизитам можно будет платить (суммы берутся из начислений), запишется строка аудита.</p><hb-info-tip text="Подтверждать не может сам владелец записи и тот, кто её завёл."></hb-info-tip></hb-confirm>
+<hb-confirm id="pa-ask-reject" title="Отклонить версию?" data-f-title="Отклонить версию реквизитов: {$.name}?" tone="danger" confirm="Отклонить" data-act="$.review=rejected; log:$|payee|x|bad|Версия реквизитов отклонена|Основание: {$.basis}; toast:Версия отклонена: участнику нужна новая"><p>Получатель: <b data-f="$.holder" data-f-as="text">получатель</b>. Счёт: <b data-f="$.acct" data-f-as="text">счёт</b>, <span data-f="$.bank" data-f-as="text">банк</span>, валюта <span data-f="$.cur" data-f-as="text">USD</span>.</p><p>Последствие: по этой версии выплат не будет, участнику понадобится новая.</p></hb-confirm>
+<hb-confirm id="pa-ask-hold" title="Остановить запись?" data-f-title="Остановить запись: {$.name}?" tone="danger" confirm="Остановить" data-act="$.record=held; log:$|payee|lock|bad|Запись остановлена|Основание: {$.basis}; toast:Запись остановлена: инструкции по ней не формируются"><p>Получатель: <b data-f="$.holder" data-f-as="text">получатель</b>. Счёт: <b data-f="$.acct" data-f-as="text">счёт</b>, <span data-f="$.bank" data-f-as="text">банк</span>, валюта <span data-f="$.cur" data-f-as="text">USD</span>.</p><p>Последствие: инструкции на выплату по записи перестанут формироваться.</p></hb-confirm>
+<hb-confirm id="pa-ask-unhold" title="Снять остановку?" data-f-title="Снять остановку: {$.name}?" confirm="Снять" data-act="$.record=active; log:$|payee|lock|in|Остановка снята|Основание: {$.basis}; toast:Остановка снята: запись снова участвует в выплатах"><p>Получатель: <b data-f="$.holder" data-f-as="text">получатель</b>. Счёт: <b data-f="$.acct" data-f-as="text">счёт</b>, <span data-f="$.bank" data-f-as="text">банк</span>, валюта <span data-f="$.cur" data-f-as="text">USD</span>.</p><p>Последствие: запись снова будет участвовать в выплатах.</p></hb-confirm>
 
 <hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
 <div data-mock-only class="stack">

@@ -8,12 +8,14 @@
 <p class="note">Связи, отправленные проверкой на разбор. <hb-info-tip text="Причины: совпадение идентичности, самореферал или цикл приглашений. Замороженная и аннулированная связь денег не платит. Действий над кейсом нет: решение о разморозке сюда не входит, только видимость."></hb-info-tip></p>
 
 <hb-kpi-grid cols="4">
-  <hb-kpi label="Открыто" value="6" note="ждут разбора" tip="Все связи, которые проверка отправила на ручной разбор." data-cnt="case.state=frozen,voided,unchecked,taken"></hb-kpi>
-  <hb-kpi label="Заморожено" value="4" tone="warn" note="из 6 кейсов" ring="67" tip="Замороженная связь денег не платит, пока её не разберут." data-cnt="case.state=frozen"></hb-kpi>
-  <hb-kpi label="Аннулировано" value="1" tone="err" note="цикл приглашений" data-cnt="case.state=voided"></hb-kpi>
-  <hb-kpi label="Не проверено" value="1" tone="warn" note="связь не записана" tip="Гейты проверки упали исключением, связь не записана, ссылка на агента остаётся." data-cnt="case.state=unchecked"></hb-kpi>
+  <hb-kpi href="#cases-list" label="Открыто" value="6" note="норма: разобрать за 3 дня" tip="Все связи, которые проверка отправила на ручной разбор." data-cnt="case.state=frozen,voided,unchecked,taken"></hb-kpi>
+  <hb-kpi href="#cases-list" label="Заморожено" value="4" tone="warn" note="из 6 кейсов, деньги по ним не идут" ring="67" tip="Замороженная связь денег не платит, пока её не разберут." data-cnt="case.state=frozen"></hb-kpi>
+  <hb-kpi href="#cases-list" label="Аннулировано" value="1" tone="err" note="цикл приглашений" data-cnt="case.state=voided"></hb-kpi>
+  <hb-kpi href="#cases-list" label="Не проверено" value="1" tone="warn" note="связь не записана" tip="Проверки упали с ошибкой, связь не записана, ссылка на агента остаётся." data-cnt="case.state=unchecked"></hb-kpi>
 </hb-kpi-grid>
 
+<hb-disclose summary="Диаграммы: причины и признаки">
+<div class="stack">
 <div class="ov-grid ov-grid--even">
   <hb-panel title="Причины" tip="Почему связь попала на разбор. Считается по таблице ниже.">
     <button slot="actions" type="button" class="btn" data-roles="admin rpo mpo rm mi" data-act="toast:Кейсы обновлены"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
@@ -23,7 +25,7 @@
         <hb-option value="3" tone="warn">Совпадение идентичности</hb-option>
         <hb-option value="1" tone="2">Самореферал</hb-option>
         <hb-option value="1" tone="err">Цикл приглашений</hb-option>
-        <hb-option value="1" tone="muted">Гейты упали</hb-option>
+        <hb-option value="1" tone="muted">Проверки упали</hb-option>
       </hb-share-bar>
       <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
     </div>
@@ -37,6 +39,8 @@
     </hb-bar-list>
   </hb-panel>
 </div>
+</div>
+</hb-disclose>
 
 <hb-list-screen label="Кейсы разбора рефералки">
   <hb-option count="6" selected data-cnt="case.state=frozen,voided,unchecked,taken">Открытые кейсы</hb-option>
@@ -101,7 +105,7 @@
       <hb-row key="c5" data-ent="case:c5" data-show-if="$.state!=resolved">
         <hb-cell><span class="hbct__l1">Сергей Н.</span><span class="hbct__l2">sergei.n@example.com</span></hb-cell>
         <hb-cell><span class="hbct__l1">Нет связи</span></hb-cell>
-        <hb-cell><hb-badge tone="warn" icon="triangle-alert" data-f="$.state">Не проверено</hb-badge><span class="hbct__l2">Связь не записана: гейты упали исключением</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" icon="triangle-alert" data-f="$.state">Не проверено</hb-badge><span class="hbct__l2">Связь не записана: проверки упали с ошибкой</span></hb-cell>
         <hb-cell sort="2026-12-05"><span class="hbct__l1">05.12.2026 16:33</span></hb-cell>
         <hb-cell><a class="btn btn--link btn--t" href="37-agenty-list.html" data-roles="admin rpo mpo rm mi">Карточка</a></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кейса Сергей Н." data-roles="admin rpo mpo rm mi">

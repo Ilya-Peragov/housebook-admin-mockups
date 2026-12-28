@@ -20,9 +20,11 @@
   var staff = {
     "-": { label: "Не назначен", tone: "neutral" },
     "Анна Петрова": { label: "Анна Петрова", tone: "neutral" },
+    "Дмитрий Орлов": { label: "Дмитрий Орлов", tone: "neutral" },
+    "Елена Ким": { label: "Елена Ким", tone: "neutral" },
     "Илья Волков": { label: "Илья Волков", tone: "neutral" },
     "Сергей Ким": { label: "Сергей Ким", tone: "neutral" },
-    "Дарья Осипова": { label: "Дарья Осипова", tone: "neutral" },
+    "Дарья Осокина": { label: "Дарья Осокина", tone: "neutral" },
     "Мария Орлова": { label: "Мария Орлова", tone: "neutral" },
     "Мария Соколова": { label: "Мария Соколова", tone: "neutral" }
   };
@@ -42,9 +44,9 @@
   };
   var appFields = {
     kind: { values: {
-      request: { label: "Request", tone: "info" },
+      request: { label: "Заявка клиента", tone: "info" },
       country: { label: "Подбор страны", tone: "info" },
-      project: { label: "Project", tone: "info" },
+      project: { label: "Проект", tone: "info" },
       lead: { label: "Заявка (до разбора)", tone: "neutral" }
     } },
     /* STATUS из hb.js; на этапах карточки 23: new Новая, qualification Установление контакта, selection Подбор, showing Показ,
@@ -67,21 +69,21 @@
     } },
     stage: { values: {
       "-": { label: "-", tone: "neutral" },
-      trying: { label: "Trying to Reach the Client", tone: "neutral" },
-      reached: { label: "Client Reached", tone: "neutral" },
-      preparing: { label: "Preparing Selection", tone: "neutral" },
-      waiting: { label: "Waiting for Client", tone: "neutral" },
-      viewings: { label: "Viewings", tone: "neutral" },
-      "viewing-confirmed": { label: "Viewing Confirmed", tone: "ok" },
-      "viewing-done": { label: "Viewing Completed", tone: "ok" },
-      "viewing-cancel": { label: "Viewing Cancelled", tone: "warn" },
-      "agreed-booking": { label: "Agreed to Paid Booking", tone: "ok" },
-      "booking-signed": { label: "Booking Agreement Signed", tone: "ok" },
-      "booking-paid": { label: "Booking Payment Completed", tone: "ok" },
-      "booking-reg": { label: "Booking Registration", tone: "info" },
-      spa: { label: "SPA (Main Agreement)", tone: "ok" },
-      "spa-pay": { label: "SPA Payment", tone: "ok" },
-      draft: { label: "Draft", tone: "neutral" }
+      trying: { label: "Пытается связаться", tone: "neutral" },
+      reached: { label: "Связался с клиентом", tone: "neutral" },
+      preparing: { label: "Готовит подборку", tone: "neutral" },
+      waiting: { label: "Ждёт клиента", tone: "neutral" },
+      viewings: { label: "Показы", tone: "neutral" },
+      "viewing-confirmed": { label: "Показ назначен", tone: "ok" },
+      "viewing-done": { label: "Показ прошёл", tone: "ok" },
+      "viewing-cancel": { label: "Показ отменён", tone: "warn" },
+      "agreed-booking": { label: "Согласен на платную бронь", tone: "ok" },
+      "booking-signed": { label: "Бронь подписана", tone: "ok" },
+      "booking-paid": { label: "Бронь оплачена", tone: "ok" },
+      "booking-reg": { label: "Регистрация брони", tone: "info" },
+      spa: { label: "Договор покупки (SPA)", tone: "ok" },
+      "spa-pay": { label: "Оплата по SPA", tone: "ok" },
+      draft: { label: "Черновик", tone: "neutral" }
     } },
     accept: { values: {
       "-": { label: "-", tone: "neutral" },
@@ -105,8 +107,8 @@
       staff: { label: "Сотрудник", tone: "ok" }
     } },
     chan: { values: {
-      b2b: { label: "B2B (агент)", tone: "neutral" },
-      b2c: { label: "B2C (сайт, Чарли)", tone: "neutral" },
+      b2b: { label: "От агентов", tone: "neutral" },
+      b2c: { label: "С сайта и рекламы", tone: "neutral" },
       media: { label: "Медиапартнёр", tone: "neutral" },
       site: { label: "Сайт, реклама", tone: "neutral" }
     } },
@@ -197,7 +199,7 @@
           "-": { label: "-", tone: "neutral" }, messengers: { label: "Messengers", tone: "neutral" }, social: { label: "Social Media", tone: "neutral" },
           platform: { label: "Platform", tone: "neutral" }, landing: { label: "Landing Pages", tone: "neutral" }
         } },
-        apptype: { values: { "-": { label: "-", tone: "neutral" }, request: { label: "Request", tone: "info" }, country: { label: "Подбор страны", tone: "info" }, project: { label: "Project", tone: "info" } } }
+        apptype: { values: { "-": { label: "-", tone: "neutral" }, request: { label: "Заявка клиента", tone: "info" }, country: { label: "Подбор страны", tone: "info" }, project: { label: "Проект", tone: "info" } } }
       } },
       /* Беседа «нужен человек», страница 09 */
       chat: { fields: {
@@ -263,31 +265,31 @@
 
     seed: S = {
       /* ===== Клиенты ===== */
-      "client:morozov": { name: "Клиент А. Морозов", phone: "+971 50 000 00 01", heat: "warm" },
-      "client:lebedev": { name: "Клиент В. Лебедев", phone: "+7 700 000 00 03" },
-      "client:lebedev-e": { name: "Клиент Е. Лебедев", phone: "+971 50 000 00 04", heat: "cold" },
-      "client:kovaleva": { name: "Клиент Г. Ковалёва", phone: "+7 702 000 00 04", heat: "hot" },
-      "client:sidorov": { name: "Клиент Д. Сидоров", phone: "+34 600 000 000", heat: "warm" },
-      "client:tarasova": { name: "Клиент Е. Тарасова", phone: "+971 55 000 00 06", heat: "hot" },
-      "client:frolov": { name: "Клиент Л. Фролов", phone: "+971 50 000 00 31" },
-      "client:andreeva": { name: "Клиент М. Андреева", phone: "+7 701 000 00 32" },
-      "client:sokolova": { name: "Клиент Н. Соколова", phone: "+971 55 000 00 33" },
-      "client:timofeev": { name: "Клиент О. Тимофеев", phone: "+90 500 000 00 34" },
-      "client:voronin": { name: "Клиент П. Воронин", phone: "+7 702 000 00 35" },
-      "client:ahmetova": { name: "Клиент Б. Ахметова", phone: "+7 700 000 00 02" },
-      "client:zaharov": { name: "Клиент Р. Захаров", phone: "+971 50 000 00 41" },
-      "client:belova": { name: "Клиент Т. Белова", phone: "+7 701 000 00 42" },
-      "client:krylov": { name: "Клиент Д. Крылов", phone: "+90 500 000 00 43" },
-      "client:martynova": { name: "Клиент Е. Мартынова", phone: "+34 600 000 000" },
-      "client:isaeva": { name: "Клиент Н. Исаева", phone: "+351 910 000 000" },
-      "client:zaharova": { name: "Клиент Ж. Захарова", phone: "+971 50 000 00 11" },
-      "client:ilin": { name: "Клиент З. Ильин", phone: "+7 701 000 00 12" },
-      "client:romanova": { name: "Клиент И. Романова", phone: "+7 702 000 00 13" },
-      "client:nurlanov": { name: "Клиент К. Нурланов", phone: "+7 705 000 00 14" },
-      "client:fedorov": { name: "Клиент Л. Фёдоров", phone: "+7 777 000 00 15" },
-      "client:sokolov-m": { name: "Клиент М. Соколов", phone: "+971 55 000 00 16" },
-      "client:belov-n": { name: "Клиент Н. Белов", phone: "+7 903 000 00 17" },
-      "client:zaitsev": { name: "Клиент Л. Зайцев", phone: "+971 50 000 00 45" },
+      "client:morozov": { name: "Андрей Морозов", phone: "+971 50 000 00 01", heat: "warm" },
+      "client:lebedev": { name: "Владимир Лебедев", phone: "+7 700 000 00 03" },
+      "client:lebedev-e": { name: "Евгений Лебедев", phone: "+971 50 000 00 04", heat: "cold" },
+      "client:kovaleva": { name: "Галина Ковалёва", phone: "+7 702 000 00 04", heat: "hot" },
+      "client:sidorov": { name: "Дамир Сидоров", phone: "+34 600 000 000", heat: "warm" },
+      "client:tarasova": { name: "Елизавета Тарасова", phone: "+971 55 000 00 06", heat: "hot" },
+      "client:frolov": { name: "Лев Фролов", phone: "+971 50 000 00 31" },
+      "client:andreeva": { name: "Мария Андреева", phone: "+7 701 000 00 32" },
+      "client:sokolova": { name: "Нина Соколова", phone: "+971 55 000 00 33" },
+      "client:timofeev": { name: "Остап Тимофеев", phone: "+90 500 000 00 34" },
+      "client:voronin": { name: "Пётр Воронин", phone: "+7 702 000 00 35" },
+      "client:ahmetova": { name: "Ботагоз Ахметова", phone: "+7 700 000 00 02" },
+      "client:zaharov": { name: "Роман Захаров", phone: "+971 50 000 00 41" },
+      "client:belova": { name: "Татьяна Белова", phone: "+7 701 000 00 42" },
+      "client:krylov": { name: "Денис Крылов", phone: "+90 500 000 00 43" },
+      "client:martynova": { name: "Екатерина Мартынова", phone: "+34 600 000 000" },
+      "client:isaeva": { name: "Наталья Исаева", phone: "+351 910 000 000" },
+      "client:zaharova": { name: "Жанна Захарова", phone: "+971 50 000 00 11" },
+      "client:ilin": { name: "Захар Ильин", phone: "+7 701 000 00 12" },
+      "client:romanova": { name: "Инна Романова", phone: "+7 702 000 00 13" },
+      "client:nurlanov": { name: "Канат Нурланов", phone: "+7 705 000 00 14" },
+      "client:fedorov": { name: "Лука Фёдоров", phone: "+7 777 000 00 15" },
+      "client:sokolov-m": { name: "Максим Соколов", phone: "+971 55 000 00 16" },
+      "client:belov-n": { name: "Никита Белов", phone: "+7 903 000 00 17" },
+      "client:zaitsev": { name: "Леонид Зайцев", phone: "+971 50 000 00 45" },
 
       /* ===== Агенты (Sourcer) ===== */
       "agent:usr_a1c9f2": { name: "Ирина Соколова", company: "Prime Realty", status: "active", responsible: "-", blacklist: "0", onboarded: "1" },
@@ -315,7 +317,9 @@
       "puser:rashid-khan": { name: "Рашид Хан", company: "partner:gulf-key", country: "ОАЭ", kind: "partner", access: "open", password: "1" },
       "puser:leila-naser": { name: "Лейла Насер", company: "partner:palm-real", country: "ОАЭ", kind: "partner", access: "open", password: "1" },
 
-      /* ===== Клиент А. Морозов: канон карточек 22-24, списков 12 и 14 ===== */
+      /* ===== Андрей Морозов: канон карточек 22-24, списков 12 и 14 ===== */
+      "req:ld_9f001": { kind: "lead", tpl: "1", r07: "1", status: "new", type: "-", sortSt: "-", chan: "site", mode: "text-ai", number: "ld_9f001", hb: "HB-31041", title: "Заявка ld_9f001", clientName: "Алина Ветрова", clientPhone: "+971 50 000 00 61", created: "14.12.2026 09:20", po: "PO-10660", country: "ОАЭ", owner: "-", partner: "-", accept: "-", stage: "-", counted: "1", catL: "Платформа", source: "Homepage", provider: "-", utm: "google / organic", modeL: "Текст AI", path: "Сайт, ждёт разбора", waitFrom: "14.12.2026 09:20", due: "14.12.2026 13:20", lastAt: "14.12.2026 09:20", lastBy: "Алина Ветрова", lastChannel: "WhatsApp", nextText: "-", nextAt: "-", nextOwner: "-" },
+      "req:ld_9f002": { kind: "lead", tpl: "1", r07: "1", status: "new", type: "-", sortSt: "-", chan: "site", mode: "text-ai", number: "ld_9f002", hb: "HB-31042", title: "Заявка ld_9f002", clientName: "Руслан Оспанов", clientPhone: "+7 701 000 00 62", created: "14.12.2026 10:45", po: "PO-10661", country: "не выбрана", owner: "-", partner: "-", accept: "-", stage: "-", counted: "1", catL: "Платформа", source: "Homepage", provider: "-", utm: "google / organic", modeL: "Текст AI", path: "Сайт, ждёт разбора", waitFrom: "14.12.2026 10:45", due: "14.12.2026 14:45", lastAt: "14.12.2026 10:45", lastBy: "Руслан Оспанов", lastChannel: "WhatsApp", nextText: "-", nextAt: "-", nextOwner: "-" },
       "req:58210": { kind: "request", status: "in-work", chan: "b2b", mode: "staff", client: "client:morozov", sourcer: "agent:usr_a1c9f2", po: "PO-10482", owner: "-", counted: "0", country: "ОАЭ, Таиланд, Испания", created: "09.12.2026 18:05" },
       "app:HB-30141": { kind: "country", status: "selection", chan: "b2b", stage: "preparing", partner: "partner:emirates-homes", accept: "accepted", acceptedAt: "10.12.2026 09:19", sla: "ok", parent: "req:58210", client: "client:morozov", sourcer: "agent:usr_a1c9f2", po: "PO-10483", country: "ОАЭ, Дубай", counted: "1", created: "09.12.2026 18:05" },
       "prj:58301": { kind: "project", status: "showing", chan: "b2b", stage: "viewing-confirmed", partner: "partner:emirates-homes", accept: "-", parent: "app:HB-30141", client: "client:morozov", sourcer: "agent:usr_a1c9f2", po: "PO-10486", country: "Dubai Hills Estate · Park Ridge", counted: "1", created: "11.12.2026 14:10" },
@@ -402,7 +406,7 @@
       "srt:58277": { sortSt: "done", type: "b2b", pending: "-", key: "58277" },
       "srt:ld_0a118": { sortSt: "progress", type: "-", pending: "-", client: "client:belov-n", po: "PO-09877", key: "ld_0a118" },
       /* ld_e1f44 после разбора как спам/медиа/B2B/B2C появляется строкой в списках 10, 11, 12, 15 (show-if по srt:ld_e1f44.type) */
-      "spam:ld_e1f44": { exists: "0", name: "Клиент М. Соколов", state: "spam", score: "-", manual: "1", alive: "0" },
+      "spam:ld_e1f44": { exists: "0", name: "Максим Соколов", state: "spam", score: "-", manual: "1", alive: "0" },
 
       "req:58305": { kind: "request", status: "new", chan: "b2c", mode: "voice-ai", client: "client:romanova", po: "PO-10508", counted: "0", country: "Таиланд", created: "12.12.2026 11:22" },
       "app:HB-30191": { kind: "country", status: "new", chan: "b2c", partner: "-", accept: "-", parent: "req:58305", client: "client:romanova", po: "PO-10613", country: "Таиланд", counted: "1", created: "12.12.2026 11:25" },
@@ -415,18 +419,18 @@
       "req:rq_e1f44m": { exists: "0", kind: "request", status: "new", type: "media", chan: "media", mode: "staff", client: "client:sokolov-m", sourcer: "-", partner: "-", accept: "-", stage: "-", po: "-", owner: "-", counted: "1", country: "не выбрана", created: "11.12.2026 09:31", lsrc: "-", scat: "-", form: "-", tsrc: "B2C" },
 
       /* ===== Неразобранные обращения (08) ===== */
-      "unc:PO-20931": { name: "Клиент А. Лебедев", status: "new", owner: "-", category: "-", apptype: "-", created: "12.12.2026 09:41" },
-      "unc:PO-20927": { name: "Клиент Б. Соколова", status: "in-work", owner: "Анна Петрова", category: "-", apptype: "-", created: "12.12.2026 08:15" },
-      "unc:PO-20915": { name: "Клиент В. Орлов", status: "in-work", owner: "Илья Волков", category: "-", apptype: "-", created: "11.12.2026 17:02" },
-      "unc:ld_e1f44": { card: "req:ld_e1f44", name: "Клиент М. Соколов", status: "new", owner: "-", category: "-", apptype: "-", created: "11.12.2026 09:31" },
-      "unc:PO-20898": { name: "Клиент Д. Ахметов", status: "new", owner: "-", category: "-", apptype: "-", created: "10.12.2026 19:48" },
-      "unc:PO-20902": { name: "Клиент Г. Ким", status: "done", owner: "Анна Петрова", category: "-", apptype: "-", created: "11.12.2026 11:30" },
-      "unc:PO-20880": { name: "Клиент Е. Титов", status: "done", owner: "Илья Волков", category: "-", apptype: "-", created: "10.12.2026 10:05", bitrix: "failed" },
+      "unc:PO-20931": { name: "Аркадий Лебедев", status: "new", owner: "-", category: "-", apptype: "-", created: "12.12.2026 09:41" },
+      "unc:PO-20927": { name: "Белла Соколова", status: "in-work", owner: "Анна Петрова", category: "-", apptype: "-", created: "12.12.2026 08:15" },
+      "unc:PO-20915": { name: "Валерий Орлов", status: "in-work", owner: "Илья Волков", category: "-", apptype: "-", created: "11.12.2026 17:02" },
+      "unc:ld_e1f44": { card: "req:ld_e1f44", name: "Максим Соколов", status: "new", owner: "-", category: "-", apptype: "-", created: "11.12.2026 09:31" },
+      "unc:PO-20898": { name: "Даурен Ахметов", status: "new", owner: "-", category: "-", apptype: "-", created: "10.12.2026 19:48" },
+      "unc:PO-20902": { name: "Герман Ким", status: "done", owner: "Анна Петрова", category: "-", apptype: "-", created: "11.12.2026 11:30" },
+      "unc:PO-20880": { name: "Елисей Титов", status: "done", owner: "Илья Волков", category: "-", apptype: "-", created: "10.12.2026 10:05", bitrix: "failed" },
 
       /* ===== Спам (10) ===== */
-      "spam:1": { name: "Клиент А. Орлов", state: "spam", score: "31", manual: "1", alive: "1" }, "spam:2": { name: "Клиент Б. Сидоров", state: "spam", score: "92", manual: "0", alive: "0" },
-      "spam:3": { name: "Клиент В. Кузнецов", state: "spam", score: "78", manual: "0", alive: "0" }, "spam:4": { name: "Клиент Г. Ахметова", state: "spam", score: "44", manual: "0", alive: "1" },
-      "spam:5": { name: "Клиент Д. Волков", state: "spam", score: "27", manual: "1", alive: "1" },
+      "spam:1": { name: "Артур Орлов", state: "spam", score: "31", manual: "1", alive: "1" }, "spam:2": { name: "Богдан Сидоров", state: "spam", score: "92", manual: "0", alive: "0" },
+      "spam:3": { name: "Вадим Кузнецов", state: "spam", score: "78", manual: "0", alive: "0" }, "spam:4": { name: "Гульнара Ахметова", state: "spam", score: "44", manual: "0", alive: "1" },
+      "spam:5": { name: "Дмитрий Волков", state: "spam", score: "27", manual: "1", alive: "1" },
 
       /* ===== Требуется сотрудник (09): флаг «нужен человек» у бесед ===== */
       "chat:dev-call": { flagged: "1", owner: "-", cause: "ai", late: "1", kind: "noapp" }, "chat:wa-unknown": { flagged: "1", owner: "-", cause: "closer", late: "1", kind: "noapp" },
@@ -436,21 +440,21 @@
       "chat:agent-no-app": { flagged: "1", owner: "-", cause: "sourcer", late: "0", kind: "noapp" }, "chat:HB-30150": { flagged: "1", owner: "-", cause: "ai", late: "0", kind: "app" },
 
       /* ===== Холодная база (13) ===== */
-      "cold:c1": { name: "Клиент А. Лебедев", status: "calling", caller: "Анна Петрова" },
-      "cold:c2": { name: "Клиент Б. Нурпеисов", status: "answered", caller: "-" },
-      "cold:c3": { name: "Клиент В. Сидоров", status: "converted", caller: "Илья Волков" },
-      "cold:c4": { name: "Клиент Г. Ковалёв", status: "nurturing", caller: "-" },
-      "cold:c5": { name: "Клиент Д. Беляев", status: "closed", caller: "Сергей Ким" },
-      "cold:c6": { name: "Клиент Е. Панин", status: "lost", caller: "Анна Петрова" },
-      "cold:c7": { name: "Клиент Ж. Тимофеев", status: "calling", caller: "Сергей Ким" },
-      "cold:c8": { name: "Клиент З. Назаров", status: "none", caller: "-" },
+      "cold:c1": { name: "Аркадий Лебедев", status: "calling", caller: "Анна Петрова" },
+      "cold:c2": { name: "Бауыржан Нурпеисов", status: "answered", caller: "-" },
+      "cold:c3": { name: "Виталий Сидоров", status: "converted", caller: "Илья Волков" },
+      "cold:c4": { name: "Глеб Ковалёв", status: "nurturing", caller: "-" },
+      "cold:c5": { name: "Даниил Беляев", status: "closed", caller: "Сергей Ким" },
+      "cold:c6": { name: "Ефим Панин", status: "lost", caller: "Анна Петрова" },
+      "cold:c7": { name: "Ждан Тимофеев", status: "calling", caller: "Сергей Ким" },
+      "cold:c8": { name: "Зиновий Назаров", status: "none", caller: "-" },
       "app:HB-30197": { kind: "country", status: "selection", chan: "b2b", partner: "-", accept: "-", client: "client:sidorov", po: "PO-10492", country: "ОАЭ", counted: "1", created: "10.12.2026 12:00" },
       "app:HB-30198": { kind: "country", status: "new", chan: "b2b", partner: "-", accept: "-", client: "client:sidorov", po: "PO-10493", country: "Таиланд", counted: "1", created: "10.12.2026 12:00" },
 
       /* ===== Маршрутизация (17): очередь канона страницы 39 и журнал решений ===== */
       "queue:main": { mode: "rotation", onduty: "Анна Петрова", next: "Илья Волков", single: "Анна Петрова", unpinned: "7" },
       "queue:m-anna": { name: "Анна Петрова", inQueue: "1" }, "queue:m-ilya": { name: "Илья Волков", inQueue: "1" },
-      "queue:m-sergey": { name: "Сергей Ким", inQueue: "1" }, "queue:m-darya": { name: "Дарья Осипова", inQueue: "1" },
+      "queue:m-sergey": { name: "Сергей Ким", inQueue: "1" }, "queue:m-darya": { name: "Дарья Осокина", inQueue: "1" },
       "queue:m-maria": { name: "Мария Орлова", inQueue: "0" },
       "route:rd-0877": { state: "none", out: "nobody", by: "auto", cc: "Таиланд", created: "12.12.2026 08:07" }, "route:rd-1544": { state: "timeout", out: "timeout", by: "auto", cc: "ОАЭ", created: "11.12.2026 17:20" },
       "route:rd-1502": { state: "manual", out: "assigned", by: "manual", cc: "Испания", created: "11.12.2026 15:02" },
@@ -474,12 +478,12 @@
       "app:HB-30329": { kind: "country", status: "lost", chan: "b2b", partner: "-", sourcer: "agent:usr_c04d77", po: "PO-10466", country: "Испания, Марбелья", counted: "1" },
 
       /* ===== Разговоры страницы 19 «Отложили покупку» (40 штук: c1-c6 нарисованы в разметке, c7-c40 строит код ниже) ===== */
-      "dconv:c1": { name: "Клиент А. Иванов", phone: "+971 50 000 00 31", status: "waiting", exception: "1", owner: "Анна Петрова", lead: "Чарли (AI-ассистент)", line: "WhatsApp, основная", ready: "R2", noans: "1", today: "1" },
-      "dconv:c2": { name: "Клиент Б. Петров", phone: "+66 80 000 00 32", status: "postponed", exception: "0", owner: "Илья Волков", lead: "Илья Волков", line: "WhatsApp, Таиланд", ready: "R3", noans: "0", today: "0" },
+      "dconv:c1": { name: "Алексей Иванов", phone: "+971 50 000 00 31", status: "waiting", exception: "1", owner: "Анна Петрова", lead: "Чарли (AI-ассистент)", line: "WhatsApp, основная", ready: "R2", noans: "1", today: "1" },
+      "dconv:c2": { name: "Борис Петров", phone: "+66 80 000 00 32", status: "postponed", exception: "0", owner: "Илья Волков", lead: "Илья Волков", line: "WhatsApp, Таиланд", ready: "R3", noans: "0", today: "0" },
       "dconv:c3": { name: "Имя не получено", phone: "-", status: "waiting", exception: "1", owner: "-", lead: "никто", line: "Линия не определена", ready: "Не оценена", noans: "1", today: "0" },
-      "dconv:c4": { name: "Клиент Г. Ахметова", phone: "+7 701 000 00 34", status: "work", exception: "0", owner: "Мария Соколова", lead: "Чарли (AI-ассистент)", line: "WhatsApp, основная", ready: "R1", noans: "0", today: "1" },
-      "dconv:c5": { name: "Клиент Д. Волков", phone: "+971 55 000 00 35", status: "pause", exception: "0", owner: "Анна Петрова", lead: "Анна Петрова", line: "WhatsApp, основная", ready: "R2", noans: "0", today: "0" },
-      "dconv:c6": { name: "Клиент Е. Мартынова", phone: "+34 600 000 000", status: "closed", exception: "0", owner: "Мария Соколова", lead: "никто", line: "WhatsApp, основная", ready: "R0", noans: "0", today: "0" },
+      "dconv:c4": { name: "Гульнара Ахметова", phone: "+7 701 000 00 34", status: "work", exception: "0", owner: "Мария Соколова", lead: "Чарли (AI-ассистент)", line: "WhatsApp, основная", ready: "R1", noans: "0", today: "1" },
+      "dconv:c5": { name: "Дмитрий Волков", phone: "+971 55 000 00 35", status: "pause", exception: "0", owner: "Анна Петрова", lead: "Анна Петрова", line: "WhatsApp, основная", ready: "R2", noans: "0", today: "0" },
+      "dconv:c6": { name: "Екатерина Мартынова", phone: "+34 600 000 000", status: "closed", exception: "0", owner: "Мария Соколова", lead: "никто", line: "WhatsApp, основная", ready: "R0", noans: "0", today: "0" },
       "pause:p1": { state: "due" }, "pause:p2": { state: "set" }, "pause:p3": { state: "set" },
       "req:58485": { kind: "request", status: "new", chan: "b2b", client: "client:morozov", counted: "0", country: "ОАЭ" }
     },
@@ -492,8 +496,8 @@
     var m = /^(app|req|prj|srt):(.+)$/.exec(id), e = S[id];
     if (!m) return;
     var k = m[2], c = e.client && S[e.client] ? S[e.client].name : "", num;
-    if (m[1] === "srt") num = /^ld_/.test(k) ? k : (/^HB-/.test(k) ? k : (/^rq_/.test(k) ? "Request " + k : k));
-    else if (/^HB-/.test(k)) num = k; else if (/^rq_/.test(k)) num = "Request " + k; else num = k;
+    if (m[1] === "srt") num = /^ld_/.test(k) ? k : (/^HB-/.test(k) ? k : (/^rq_/.test(k) ? e.hb || k : k));
+    else if (/^HB-/.test(k)) num = k; else if (/^rq_/.test(k)) num = e.hb || k; else num = k;
     var sub = [e.po && e.po !== "-" ? e.po : "", c, e.country || ""].filter(Boolean).join(" · ");
     extra[id] = { title: num, sub: sub };
   });
@@ -518,8 +522,8 @@
     var cl = e.client && S[e.client] ? S[e.client] : null, sr = e.sourcer && S[e.sourcer] ? S[e.sourcer] : null;
     var pt = e.partner && S[e.partner] ? S[e.partner] : null, par = e.parent && S[e.parent] ? S[e.parent] : null;
     var created = e.created || "", f = extra[id] || (extra[id] = {});
-    f.clientName = cl ? cl.name : "-";
-    f.clientPhone = cl ? cl.phone : "-";
+    f.clientName = cl ? cl.name : e.clientName && e.clientName !== "-" ? e.clientName : "Без имени";
+    f.clientPhone = cl ? cl.phone : e.clientPhone || "-";
     f.sourcerName = sr ? sr.name : "-";
     f.sourcerCo = sr ? sr.company : "-";
     f.sourcerFull = sr ? sr.name + ", " + sr.company : "-";
@@ -532,7 +536,7 @@
     if (par) {
       var pe = extra[e.parent] || {}, pk = e.parent.split(":")[0];
       f.parentRef = pk === "req" ? pe.title + " · " + par.po : pe.title + " · " + String(par.country || "").split(",")[0];
-      f.parentRef2 = pk === "req" ? "Запрос " + e.parent.split(":")[1] + " · " + par.po : f.parentRef;
+      f.parentRef2 = pk === "req" ? (par.country || "Страна не выбрана") + " · " + e.parent.split(":")[1] + " · " + par.po : f.parentRef;
     } else { f.parentRef = "-"; f.parentRef2 = "-"; }
     if (e.chan === "b2b") f.multiAgent = e.client && dupClients[e.client] ? "1" : "0";
     var sf = srcFacts[id];
@@ -544,8 +548,8 @@
     var st = [], ready = [], rep = function (arr, v, n) { for (var i = 0; i < n; i++) arr.push(v); };
     rep(st, "waiting", 5); rep(st, "work", 8); rep(st, "postponed", 8); rep(st, "pause", 2); rep(st, "closed", 10); rep(st, "transferred", 1);
     rep(ready, "R0", 5); rep(ready, "R1", 10); rep(ready, "R2", 7); rep(ready, "R3", 3); rep(ready, "R4", 1); rep(ready, "Не оценена", 8);
-    var sur = ["Громов", "Исаев", "Лаптев", "Макаров", "Никитин", "Овчинников", "Панов", "Рябов", "Савин", "Тихонов", "Ушаков", "Фомин", "Хохлов", "Цветков", "Чернов", "Шубин", "Щербаков", "Яковлев", "Абрамов", "Баранов", "Воронцов", "Гусев", "Дьяков", "Ермолов", "Зуев", "Игнатов", "Калинин", "Лукин", "Мельников", "Носов", "Осипов", "Попов", "Родин", "Сафонов"];
-    var ini = "АБВГДЕЖЗИКЛМНОПРСТУФ".split(""), pre = ["+971 50", "+7 701", "+90 500", "+34 600", "+66 80"];
+    var sur = ["Громов", "Исаев", "Лаптев", "Макаров", "Никитин", "Овчинников", "Панов", "Рябов", "Савин", "Тихонов", "Ушаков", "Фомин", "Хохлов", "Цветков", "Чернов", "Шубин", "Щербаков", "Яковлев", "Абрамов", "Баранов", "Воронцов", "Гусев", "Дьяков", "Ермолов", "Зуев", "Игнатов", "Калинин", "Лукин", "Мельников", "Носов", "Осокин", "Попов", "Родин", "Сафонов"];
+    var first = ["Антон", "Борис", "Вадим", "Глеб", "Денис", "Егор", "Ждан", "Захар", "Игорь", "Кирилл", "Леонид", "Максим", "Никита", "Олег", "Павел", "Роман", "Семён", "Тимур", "Ульян", "Фёдор"], pre = ["+971 50", "+7 701", "+90 500", "+34 600", "+66 80"];
     var leads = ["Чарли (AI-ассистент)", "Анна Петрова", "Илья Волков", "Мария Соколова", "никто"], lines = ["WhatsApp, основная", "WhatsApp, Таиланд", "Линия не определена"];
     var ctry = ["ОАЭ", "Таиланд", "Испания", "Турция"], asks = ["Апартаменты у моря до 400 тыс.", "Вилла для семьи, весной", "Инвестиция с арендой", "Квартира для переезда", "Нужны цены и планировки", "Ипотека или рассрочка", "Участок под строительство", "Дом рядом со школой"];
     var due = ["сегодня", "14.12.2026", "16.12.2026", "18.12.2026", "22.12.2026", "10.01.2027", "15.02.2027"], what = ["Позвонить", "Написать", "Вернуться к разговору"];
@@ -556,7 +560,7 @@
       if (todayLeft && (sx === "waiting" || sx === "work")) { tod = 1; todayLeft--; }
       var own = ld === "никто" ? "Ответственного нет" : "Ответственный: " + (ld.indexOf("Чарли") === 0 ? "Анна Петрова" : ld);
       out["dconv:c" + n] = {
-        gen: "1", name: "Клиент " + ini[i % ini.length] + ". " + sur[i], title: "Клиент " + ini[i % ini.length] + ". " + sur[i], sub: "Разговор WhatsApp", pauseUntil: "-", pauseWhy: "-", phone: pre[i % 5] + " 000 00 " + (50 + i), ask: asks[i % 8], status: sx, exception: "0",
+        gen: "1", name: first[i % first.length] + " " + sur[i], title: first[i % first.length] + " " + sur[i], sub: "Разговор WhatsApp", pauseUntil: "-", pauseWhy: "-", phone: pre[i % 5] + " 000 00 " + (50 + i), ask: asks[i % 8], status: sx, exception: "0",
         owner: ld === "никто" ? "-" : (ld.indexOf("Чарли") === 0 ? "Анна Петрова" : ld), lead: ld, ownerLine: own, line: i % 7 === 0 ? lines[2] : lines[i % 2], country: ctry[i % 4], countryLine: "Страна: " + ctry[i % 4],
         ready: rx, noans: sx === "waiting" ? "1" : "0", today: String(tod), lastIn: "Клиент: " + back[i % 6], lastOut: "Мы: " + (sx === "waiting" ? "не писали" : back[(i + 2) % 6]),
         msgs: "Сообщений " + (3 + (i * 5) % 14), nextDue: sx === "closed" || sx === "transferred" ? "Не назначен" : "Срок: " + due[i % 7], nextWhat: sx === "closed" || sx === "transferred" ? "" : what[i % 3]
@@ -587,12 +591,12 @@
   var none = { budget: "-", goal: "-", criteria: "-", rooms: "-", agentComment: "-" };
   var card = {
     "req:58210": { number: "58210", rid: "rq_p7c20d", bitrix: "58210", provider: "-", platform: "-", typeSource: "B2B", cat: "Platform", source: "Sourcer Portal", form: "Передача клиента",
-      typeLine: "Request, 3 страны", budget: "до 1,2 млн USD", criteria: "Вилла, первая линия, сдача в 2027", rooms: "4", goal: "Для жизни и сдачи в аренду",
+      typeLine: "Заявка клиента, 3 страны", budget: "до 1,2 млн USD", criteria: "Вилла, первая линия, сдача в 2027", rooms: "4", goal: "Для жизни и сдачи в аренду",
       agentComment: "Рассматривает рассрочку, готов приехать на показы в декабре.", addAt: "12.12.2026 08:50", addSet: "Бюджет, срок покупки, комментарий",
       addNotice: "О новых данных 12.12.2026 в 08:51: партнёрам ОАЭ и Таиланда.", dateText: "9 декабря", addCountry: "1", hist: "full",
-      foreign: "58044", foreignCard: "req:58044", foreignPlace: "Турция · Анталья", foreignDate: "12 декабря" },
+      foreign: "Турция · 58044", foreignCard: "req:58044", foreignPlace: "Турция · Анталья", foreignDate: "12 декабря" },
     "req:rq_k2m91": { number: "-", rid: "rq_k2m91", bitrix: "-", provider: "mp-4410", platform: "meta-act-73920", typeSource: "B2B", cat: "Social Media", source: "Instagram",
-      form: "Квиз «Подбор виллы»", typeLine: "Request без страны", ad: "1", contactWith: "client", email: "v.lebedev@example.com", budget: "500-800 тыс. USD",
+      form: "Квиз «Подбор виллы»", typeLine: "Заявка клиента без страны", ad: "1", contactWith: "client", email: "v.lebedev@example.com", budget: "500-800 тыс. USD",
       criteria: "Апартаменты у моря", rooms: "2", goal: "Инвестиция", agentComment: "-", campaign: "mp-4410 · Дубай, виллы, декабрь", quizBudget: "500-800 тыс. USD",
       quizObject: "Апартаменты", quizTerm: "В течение полугода", srcLine: "Instagram, платная реклама", developer: "Emaar Properties", transferCat: "Реклама, с квизом",
       path: "Instagram, объявление mp-4410, переход 11.12.2026 21:10, форма на лендинге 21:14", score: "72", addCountry: "1", dateText: "11 декабря" },
@@ -610,7 +614,7 @@
     "app:HB-30119": mix(srcOwn, { number: "HB-30119", rid: "-", bitrix: "61102", head: "Турция · Анталья", createdLong: "8 декабря 2026, 12:40", sentLong: "8 декабря 2026", dateText: "8 декабря",
       budget: "USD 200 000 - 300 000", goal: "Вторая недвижимость для семьи", criteria: "Квартира у моря, до 3 комнат", rooms: "2-3", agentComment: "-", srcLine: "Sourcer Portal", developer: "нет",
       transferCat: "-", scoreLine: "-", path: "Прямая ссылка агента: Ирина Соколова (Prime Realty)", acceptSla: "9 из 15 мин" }),
-    "req:58277": { foreign: "58210", foreignCard: "req:58210", foreignPlace: "ОАЭ · Дубай", foreignDate: "12 декабря" },
+    "req:58277": { foreign: "ОАЭ, Таиланд, Испания · 58210", foreignCard: "req:58210", foreignPlace: "ОАЭ · Дубай", foreignDate: "12 декабря" },
     "client:lebedev-e": { email: "client.e@example.com" },
     /* заготовки, которые создают кнопки «Добавить страну» и «Добавить проект» (данные узлов дерева) */
     "app:HB-30341": { number: "HB-30341", head: "Португалия", dateText: "14 декабря", budget: "-", goal: "-", criteria: "-", rooms: "-" },
@@ -633,4 +637,100 @@
     }
   });
   HBLiveDefine({ seed: card });
+})();
+
+/* Списки заявок (07-19, 92): порядок по сроку («что делать первым»), вид «Мои» по текущей роли,
+   выпадающие списки прямо в строке (data-q="поле") и подпись ответственного (data-q-text) из состояния. */
+(function () {
+  "use strict";
+  if (window.HBZayavki) return;
+  var SORT = ["sorting-list", "spam-list", "unc-list", "needs-list", "b2c-list", "b2b-list", "media-list", "closer-list", "closer-list-ro", "cold-list", "rr-list", "df-list", "orc-list", "ro-list"];
+  var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function me() {
+    var role = window.HBMock ? window.HBMock.role() : "admin", people = (window.HBLIVE_DATA || {}).people || {};
+    return people[role] || people.admin;
+  }
+  function entOf(el) {
+    var own = el.getAttribute("data-q-ent"), row = el.closest("[data-ent]");
+    return own || (row && row.getAttribute("data-ent"));
+  }
+  function byDue(t) {
+    var btn = all(":scope > .hbct__head > [role=columnheader]", t).filter(function (h) { return h.textContent.trim().indexOf("Срок") === 0; })[0];
+    btn = btn && btn.querySelector(".sort");
+    if (btn && !t.querySelector(":scope > .hbct__head [aria-sort]")) btn.click();
+  }
+  /* список клиентов сгруппирован: переставляются группы целиком, по самой срочной заявке внутри */
+  function byDueGroups(t) {
+    var groups = [], cur = null;
+    Array.prototype.forEach.call(t.children, function (n) {
+      if (n.classList.contains("hbct__grp")) { cur = { nodes: [n], due: 9e9 }; groups.push(cur); return; }
+      if (!cur || !n.classList.contains("hbct__row")) return;
+      cur.nodes.push(n);
+      var cell = n.querySelector('[data-work="due"]'), d = cell && cell.closest('[role="cell"]').getAttribute("data-sort");
+      if (d) cur.due = Math.min(cur.due, Number(d));
+    });
+    var due = function (n) { var c = n.querySelector('[data-work="due"]'), d = c && c.closest('[role="cell"]').getAttribute("data-sort"); return d ? Number(d) : 9e9; };
+    groups.forEach(function (g) { g.nodes = g.nodes.slice(0, 1).concat(g.nodes.slice(1).sort(function (a, b) { return due(a) - due(b); })); });
+    groups.sort(function (a, b) { return a.due - b.due; });
+    groups.forEach(function (g) { g.nodes.forEach(function (n) { t.appendChild(n); }); });
+  }
+  function sync() {
+    var name = me();
+    all('[data-view-name="Мои"]').forEach(function (v) {
+      var f = (v.getAttribute("data-view-mine") || "owner") + "=" + name;
+      if (v.getAttribute("data-view-filters") !== f) v.setAttribute("data-view-filters", f);
+    });
+    all(".cs[data-q], [data-q] .cs").forEach(function (cs) {
+      var box = cs.closest("[data-q]"), ent = entOf(box);
+      if (!ent) return;
+      var v = window.HBLive.get(ent, box.getAttribute("data-q")) || "-";
+      if (window.HB.selectValue(cs) !== v) window.HB.selectSet(cs, v);
+    });
+    /* кнопки без data-act: у роли «только просмотр» выключаются так же, как остальные действия */
+    if (document.documentElement.getAttribute("data-mock-role") === "okk") all("[data-q-lock]:not([data-okk])").forEach(function (b) {
+      b.setAttribute("data-okk", ""); b.classList.add("is-readonly"); b.disabled = true; b.title = "Только просмотр";
+    });
+    all("[data-q] .hbmenu").forEach(function (menu) {
+      var box = menu.closest("[data-q]"), ent = entOf(box);
+      if (!ent) return;
+      var v = window.HBLive.get(ent, box.getAttribute("data-q")) || "-";
+      var item = menu.querySelector('[data-q-val="' + v + '"]'), btn = menu.querySelector("[aria-haspopup]"), label = btn.querySelector(":scope > span");
+      if (!item || !label) return;
+      var text = item.textContent.trim();
+      if (btn.classList.contains("hbval--badge")) {
+        if (btn.__v !== v) { btn.__v = v; btn.innerHTML = window.HB.valueBadgeHtml(text, v); }
+        return;
+      }
+      if (btn.classList.contains("hbval")) btn.classList.toggle("is-none", v === "-");
+      if (label.textContent !== text) label.textContent = text;
+    });
+    all("[data-q-field]").forEach(function (el) {
+      var ent = entOf(el);
+      if (!ent) return;
+      var f = el.getAttribute("data-q-field"), v = window.HBLive.get(ent, f);
+      v = !v || v === "-" ? "" : (f === "backDate" ? "Вернуться " + v : v);
+      if (el.textContent !== v) el.textContent = v;
+    });
+    all("[data-q-text]").forEach(function (el) {
+      var ent = entOf(el);
+      if (!ent) return;
+      var v = window.HBLive.get(ent, el.getAttribute("data-q-text"));
+      v = !v || v === "-" ? "Не назначен" : v;
+      if (el.textContent !== v) el.textContent = v;
+    });
+    all(".hbct").forEach(function (t) {
+      var ready = t.querySelector('[data-work="due"]');
+      if (t.__due || !ready || !ready.firstChild) return;
+      t.__due = 1;
+      if (t.id === "cl-list") byDueGroups(t); else if (SORT.indexOf(t.id) >= 0) byDue(t);
+    });
+  }
+  var timer = 0;
+  function soon() { clearTimeout(timer); timer = setTimeout(sync, 90); }
+  window.HBZayavki = { me: me, sync: soon };
+  document.addEventListener("hb-live-ready", function () {
+    new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
+    soon();
+  });
+  document.addEventListener("click", soon);
 })();

@@ -10,12 +10,18 @@
 </div>
 <p class="note">Договорённости с партнёром по каждой стране. <hb-info-tip text="Состояние договора, роялти, маркетинговый бюджет, бесплатные аккаунты CRM и срок. Метка «Запрещено» означает, что искать в стране новых партнёров нельзя по договору со стратегическим партнёром, а не что мы этого не хотим."></hb-info-tip></p>
 
-<hb-kpi-grid cols="4">
-  <hb-kpi label="Страны открыты" value="4 из 8" note="ещё 4 страны ждут" ring="50" tip="Запущены ОАЭ, Таиланд, Испания и Турция. Кипр, Черногория, Греция и Панама ждут локального партнёра. Решение о запуске страны принимает владелец по реестру." data-roles="admin fin rpo mpo"></hb-kpi>
-  <hb-kpi label="Договор подписан" value="2" note="из 5 стран с условиями" ring="40" data-cnt="terms.contract=signed" data-cnt-note="terms.created=1"></hb-kpi>
-  <hb-kpi label="Нужно действие" value="2" tone="warn" note="расторгнут или переподписать" data-cnt="terms.contract=resign,terminated"></hb-kpi>
-  <hb-kpi label="Не заведены" value="3" note="стран без условий" data-cnt="terms.created=0"></hb-kpi>
-</hb-kpi-grid>
+<hb-panel title="Требует действия">
+  <hb-col-table id="terms-attn" label="Условия, где нужно действие" min-width="600px">
+    <hb-col key="c0" label="Страна" width="minmax(160px, 1fr)" primary></hb-col>
+    <hb-col key="c1" label="Что случилось" width="minmax(240px, 2fr)"></hb-col>
+    <hb-col key="c2" label="" width="220px"></hb-col>
+    <hb-row key="tr" tone="err" data-ent="terms:tr" data-show-if="$.contract=terminated"><hb-cell><span class="hbct__l1">Турция</span></hb-cell><hb-cell><span class="hbct__l1">Договор расторгнут, партнёра нет</span></hb-cell><hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo">Изменить условия</button></hb-cell></hb-row>
+    <hb-row key="pa" tone="err" data-ent="terms:pa" data-show-if="$.contract=signed"><hb-cell><span class="hbct__l1">Панама</span></hb-cell><hb-cell><span class="hbct__l1">Срок вышел 13.10.2026</span></hb-cell><hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo">Продлить договор</button></hb-cell></hb-row>
+    <hb-row key="th" tone="warn" data-ent="terms:th" data-show-if="$.contract=resign"><hb-cell><span class="hbct__l1">Таиланд</span></hb-cell><hb-cell><span class="hbct__l1">Истекает 31.12.2026, осталось 17 дней</span></hb-cell><hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo">Переподписать договор</button></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
+<p class="note">Открыто 4 из 8 стран. Договор подписан: <span data-cnt="terms.contract=signed">2</span> из 5 стран с условиями, не заведены условия у <span data-cnt="terms.created=0">3</span>.</p>
+
 
 <hb-notice tone="warn" icon="triangle-alert" title="Часть условий не показана" data-roles="admin fin rpo mpo">Не прочитаны записи стран ME и GE. <hb-info-tip text="В записи стоит значение, которого панель не знает. Это не значит, что условий нет: прочитать их не удалось. Передайте коды разработчику."></hb-info-tip></hb-notice>
 
@@ -28,7 +34,7 @@
     <hb-col key="marketing" label="Маркетинг" width="minmax(160px, 1fr)"></hb-col>
     <hb-col key="term" label="Срок" width="minmax(150px, 1fr)"></hb-col>
     <hb-col key="policy" label="Поиск партнёров" width="minmax(220px, 1.4fr)"></hb-col>
-    <hb-col key="edit" label="Правка" nosort width="130px" data-roles="admin rpo" data-view="fin mpo"></hb-col>
+    <hb-col key="edit" label="Правка" nosort width="130px" data-roles="admin rpo"></hb-col>
     <hb-row key="tr" data-ent="terms:tr" tone="err">
       <hb-cell sort="1"><span class="hbct__l1">Турция</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Правка 05.12, Анна Петрова</span></hb-cell>
       <hb-cell><hb-badge tone="err" data-f="$.contract">Расторгнут</hb-badge><span class="hbct__l2">Партнёр вышел</span></hb-cell>
@@ -36,7 +42,7 @@
       <hb-cell><span class="note" data-f="$.marketing" data-f-as="text">не назначено</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 0</span></hb-cell>
       <hb-cell sort="2026-10-31"><span class="hbct__l1">31.10.2026</span><span class="hbct__l2">подписан 01.11.2025</span></hb-cell>
       <hb-cell><hb-badge tone="ok" data-f="$.search">Ищем</hb-badge></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo" data-view="fin mpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
     </hb-row>
     <hb-row key="th" data-ent="terms:th" tone="warn">
       <hb-cell sort="2"><span class="hbct__l1">Таиланд</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Правка 28.11, Илья Волков</span></hb-cell>
@@ -45,7 +51,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">1500$</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 3</span></hb-cell>
       <hb-cell sort="2026-12-31"><span class="hbct__l1">31.12.2026</span><span class="hbct__l2">подписан 01.01.2026</span></hb-cell>
       <hb-cell><hb-badge tone="warn" data-f="$.search">Аккуратно</hb-badge><span class="hbct__l2">Согласовать</span></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo" data-view="fin mpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
     </hb-row>
     <hb-row key="ae" data-ent="terms:ae">
       <hb-cell sort="3"><span class="hbct__l1">ОАЭ</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Правка 20.11, Анна Петрова</span></hb-cell>
@@ -54,7 +60,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">3000$</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 5</span></hb-cell>
       <hb-cell sort="2027-09-01"><span class="hbct__l1">01.09.2027</span><span class="hbct__l2">подписан 02.09.2026</span></hb-cell>
       <hb-cell><hb-badge tone="ok" data-f="$.search">Ищем</hb-badge></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo" data-view="fin mpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
     </hb-row>
     <hb-row key="es" data-ent="terms:es">
       <hb-cell sort="4"><span class="hbct__l1">Испания</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Заведено автоматически</span></hb-cell>
@@ -63,7 +69,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">1000$</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 2</span></hb-cell>
       <hb-cell sort="9999"><span class="hbct__l1">срок не назначен</span></hb-cell>
       <hb-cell><hb-badge tone="neutral" data-f="$.search">Не ищем</hb-badge></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo" data-view="fin mpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
     </hb-row>
     <hb-row key="pa" data-ent="terms:pa" tone="err">
       <hb-cell sort="5"><span class="hbct__l1">Панама</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Правка 14.10, Илья Волков</span></hb-cell>
@@ -72,7 +78,7 @@
       <hb-cell><span class="note" data-f="$.marketing" data-f-as="text">не назначено</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 1</span></hb-cell>
       <hb-cell sort="2028-03-15"><span class="hbct__l1">15.03.2028</span><span class="hbct__l2">подписан 15.03.2026</span></hb-cell>
       <hb-cell><hb-badge tone="err" data-f="$.search">Запрещено</hb-badge><span class="hbct__l2">Только через партнёра</span></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo" data-view="fin mpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
     </hb-row>
     <hb-row key="cy" data-ent="terms:cy" data-live-only data-show-if="$.created=1">
       <hb-cell sort="9"><span class="hbct__l1">Кипр</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Заведено сейчас</span></hb-cell>
@@ -81,7 +87,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">-</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 0</span></hb-cell>
       <hb-cell sort="9999"><span class="hbct__l1">срок не назначен</span></hb-cell>
       <hb-cell><hb-badge tone="warn" data-f="$.search">Аккуратно</hb-badge></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo" data-view="fin mpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
     </hb-row>
     <hb-row key="me" data-ent="terms:me" data-live-only data-show-if="$.created=1">
       <hb-cell sort="9"><span class="hbct__l1">Черногория</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Заведено сейчас</span></hb-cell>
@@ -90,7 +96,7 @@
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">-</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 0</span></hb-cell>
       <hb-cell sort="9999"><span class="hbct__l1">срок не назначен</span></hb-cell>
       <hb-cell><hb-badge tone="warn" data-f="$.search">Аккуратно</hb-badge></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo" data-view="fin mpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
     </hb-row>
     <hb-row key="gr" data-ent="terms:gr" data-live-only data-show-if="$.created=1">
       <hb-cell sort="9"><span class="hbct__l1">Греция</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Заведено сейчас</span></hb-cell>
@@ -99,16 +105,16 @@
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">-</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 0</span></hb-cell>
       <hb-cell sort="9999"><span class="hbct__l1">срок не назначен</span></hb-cell>
       <hb-cell><hb-badge tone="warn" data-f="$.search">Аккуратно</hb-badge></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo" data-view="fin mpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-open="terms-edit" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
     </hb-row>
   </hb-col-table>
 </hb-panel>
 
 <hb-panel title="Условия не заведены" tip="Эти страны есть в справочнике коридоров, но условий по ним нет ни одной строки. Пустая строка означает «партнёра там пока нет», а не «работаем без ограничений». Для роли без права правки кнопки выключены.">
   <div class="row--gap">
-    <button type="button" class="btn btn--s" data-open="terms-new" data-roles="admin rpo" data-view="fin mpo" data-ctx="terms:cy" data-show-if="terms:cy.created=0">Кипр</button>
-    <button type="button" class="btn btn--s" data-open="terms-new" data-roles="admin rpo" data-view="fin mpo" data-ctx="terms:me" data-show-if="terms:me.created=0">Черногория</button>
-    <button type="button" class="btn btn--s" data-open="terms-new" data-roles="admin rpo" data-view="fin mpo" data-ctx="terms:gr" data-show-if="terms:gr.created=0">Греция</button>
+    <button type="button" class="btn btn--s" data-open="terms-new" data-roles="admin rpo" data-ctx="terms:cy" data-show-if="terms:cy.created=0">Кипр</button>
+    <button type="button" class="btn btn--s" data-open="terms-new" data-roles="admin rpo" data-ctx="terms:me" data-show-if="terms:me.created=0">Черногория</button>
+    <button type="button" class="btn btn--s" data-open="terms-new" data-roles="admin rpo" data-ctx="terms:gr" data-show-if="terms:gr.created=0">Греция</button>
   </div>
 </hb-panel>
 

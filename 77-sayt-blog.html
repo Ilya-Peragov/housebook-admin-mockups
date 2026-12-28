@@ -13,13 +13,11 @@
 
 <hb-notice tone="warn" icon="lock" data-hb-except="admin">Выпускает только администратор.</hb-notice>
 
-<hb-kpi-grid cols="4" label="Очередь статей" data-roles="admin rk mk rm mar smm mi">
+<hb-kpi-grid cols="2" label="Очередь статей" data-roles="admin rk mk rm mar smm mi">
   <hb-kpi label="Сегодня" value="3" note="из 5, предел в сутки" ring="60" data-cnt="blog.pubToday=1"></hb-kpi>
   <hb-kpi label="В очереди" value="3" note="ждут владельца" data-cnt="blog.status=pending"></hb-kpi>
-  <hb-kpi label="Автопубликация" value="Включена" note="выключатель в «Источниках»" href="72-sayt-seo-sources.html" data-show-if="scfg:seo-auto.on=1"></hb-kpi>
-  <hb-kpi label="Автопубликация" value="Выключена" tone="warn" note="выключатель в «Источниках»" href="72-sayt-seo-sources.html" data-live-only data-show-if="scfg:seo-auto.on=0"></hb-kpi>
-  <hb-kpi label="Автор" value="Мария Л." note="подпись под статьями"></hb-kpi>
 </hb-kpi-grid>
+<p class="note" data-roles="admin rk mk rm mar smm mi">Автопубликация <b data-show-if="scfg:seo-auto.on=1">включена</b><b data-live-only data-show-if="scfg:seo-auto.on=0">выключена</b> (<a href="72-sayt-seo-sources.html">выключатель в «Источниках»</a>). Подпись под статьями: Мария Л.</p>
 
 <hb-list-screen label="Статьи блога">
   <hb-option count="8" selected data-l-filter="blog-list|" data-cnt="blog.exists=1">Все</hb-option><hb-option count="3" data-l-filter="blog-list|blog.status=pending" data-cnt="blog.status=pending">На одобрении</hb-option><hb-option count="2" data-l-filter="blog-list|blog.status=published,1" data-cnt="blog.status=published,1">Опубликованные</hb-option><hb-option count="1" data-l-filter="blog-list|blog.status=rejected" data-cnt="blog.status=rejected">Отклонённые</hb-option>
@@ -137,8 +135,9 @@
 <div class="row--gap"><button type="button" class="btn btn--s" data-act="toast:Больше статей нет: в списке все 8">Показать ещё</button><span class="note">Если статей больше 50</span></div>
 
 <div data-live-only>
-<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
-  <hb-day-timeline label="Журнал действий" data-events="page:sayt-blog">
+<hb-panel title="Мои действия на этой странице">
+  <p class="note">Что вы сами нажимали и меняли на этой странице. Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
+  <hb-day-timeline label="Мои действия на этой странице" data-events="page:sayt-blog">
     <hb-day label="Вчера">
       <hb-event type="status" tone="sys" icon="check" title="Статья опубликована" meta="Анна Петрова" time="09:00">Инвестиции в недвижимость Дубая в 2027 году.</hb-event>
     </hb-day>
@@ -415,7 +414,7 @@ Dubai remains one of the most transparent markets for non-residents. This guide 
 <hb-modal id="blog-warn-table" title="Таблица не в pipe-формате" size="s">
   <p>Таблица может отобразиться неверно, сохранить можно.</p>
   <button slot="foot" type="button" class="btn" data-hb-close>Исправить</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="toast:Статья сохранена">Сохранить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-hb-save="blog-article" data-act="toast:Статья сохранена">Сохранить</button>
 </hb-modal>
 
 <div data-mock-only>

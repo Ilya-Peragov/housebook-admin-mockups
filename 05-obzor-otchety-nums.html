@@ -13,34 +13,108 @@
   <hb-info-tip text="Репутация всех исходящих номеров аккаунта Twilio за выбранный период. Номера на этой странице не меняются и не отключаются: экран только показывает репутацию."></hb-info-tip>
 </div>
 
-<hb-notice tone="err" title="Есть номера под риском блокировки" data-roles="admin fin rpo mpo rk mk rm mar mi">Снизьте обзвон с номера «Таиланд, линия 1». <hb-info-tip text="Операторы начинают помечать его как «Spam Likely»."></hb-info-tip></hb-notice>
 <hb-notice tone="warn" title="Нет отчётов Insights" data-roles="admin fin rpo mpo rk mk rm mar mi">Оценка есть не у всех номеров. <hb-info-tip text="Включите Advanced Features (Voice Insights) в консоли Twilio, чтобы видеть репутацию номеров."></hb-info-tip></hb-notice>
 
+<hb-notice tone="err" title="Вывод" data-show-if="ovp:nums.period=Неделя">Под риском блокировки номер «Таиланд, линия 1»: отвечают 13% при норме от 40%. Снизьте обзвон с него. Коротких звонков по всем номерам 17% при пороге 15%.</hb-notice>
+<hb-notice tone="err" title="Вывод" data-show-if="ovp:nums.period=Месяц,Свои даты">Под риском блокировки номер «Таиланд, линия 1»: отвечают 12% при норме от 40%. Снизьте обзвон с него. Коротких звонков по всем номерам 17% при пороге 15%.</hb-notice>
+<hb-notice tone="err" title="Вывод" data-show-if="ovp:nums.period=Квартал">Под риском блокировки номер «Таиланд, линия 1»: отвечают 10% при норме от 40%. Снизьте обзвон с него. Коротких звонков по всем номерам 17% при пороге 15%.</hb-notice>
+<hb-notice tone="err" title="Вывод" data-show-if="ovp:nums.period=Год">Под риском блокировки номер «Таиланд, линия 1»: отвечают 13% при норме от 40%. Снизьте обзвон с него. Коротких звонков по всем номерам 19% при пороге 15%.</hb-notice>
 <hb-kpi-grid data-show-if="ovp:nums.period=Неделя" cols="4" data-roles="admin fin rpo mpo rk mk rm mar mi">
-  <hb-kpi label="Звонков" value="306" note="6 номеров за период" tip="Сумма звонков всех исходящих номеров, включая номер без отчёта Insights."></hb-kpi>
-  <hb-kpi label="Отвечают" value="47%" note="среднее по звонкам" ring="47" tip="Доля завершённых звонков по пяти номерам с отчётом Insights, взвешенная по числу звонков."></hb-kpi>
-  <hb-kpi label="Короткие" value="17%" tone="warn" note="короче 10 секунд" ring="17" tip="Доля звонков короче 10 секунд по пяти номерам с отчётом, взвешенная по числу звонков. Порог осторожности 15%, красная зона больше 30%."></hb-kpi>
-  <hb-kpi label="Блокировки" value="2" tone="err" note="у 1 номера из 6" tip="Блокировки оператора за период. Больше нуля у номера - красная зона."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Звонков" value="306" note="6 номеров за период" tip="Сумма звонков всех исходящих номеров, включая номер без отчёта Insights."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Отвечают" value="47%" note="норма от 40%" ring="47" tip="Доля завершённых звонков по пяти номерам с отчётом Insights, взвешенная по числу звонков."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Короткие" value="17%" tone="warn" note="короче 10 секунд, порог 15%" ring="17" tip="Доля звонков короче 10 секунд по пяти номерам с отчётом, взвешенная по числу звонков. Порог осторожности 15%, красная зона больше 30%."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Блокировки" value="2" tone="err" note="у 1 номера из 6, норма 0" tip="Блокировки оператора за период. Больше нуля у номера - красная зона."></hb-kpi>
 </hb-kpi-grid>
 <hb-kpi-grid data-show-if="ovp:nums.period=Месяц,Свои даты" cols="4" data-roles="admin fin rpo mpo rk mk rm mar mi">
-  <hb-kpi label="Звонков" value="1 283" note="6 номеров за период" tip="Сумма звонков всех исходящих номеров, включая номер без отчёта Insights."></hb-kpi>
-  <hb-kpi label="Отвечают" value="46%" note="среднее по звонкам" ring="46" tip="Доля завершённых звонков по пяти номерам с отчётом Insights, взвешенная по числу звонков."></hb-kpi>
-  <hb-kpi label="Короткие" value="17%" tone="warn" note="короче 10 секунд" ring="17" tip="Доля звонков короче 10 секунд по пяти номерам с отчётом, взвешенная по числу звонков. Порог осторожности 15%, красная зона больше 30%."></hb-kpi>
-  <hb-kpi label="Блокировки" value="6" tone="err" note="у 1 номера из 6" tip="Блокировки оператора за период. Больше нуля у номера - красная зона."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Звонков" value="1 283" note="6 номеров за период" tip="Сумма звонков всех исходящих номеров, включая номер без отчёта Insights."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Отвечают" value="46%" note="норма от 40%" ring="46" tip="Доля завершённых звонков по пяти номерам с отчётом Insights, взвешенная по числу звонков."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Короткие" value="17%" tone="warn" note="короче 10 секунд, порог 15%" ring="17" tip="Доля звонков короче 10 секунд по пяти номерам с отчётом, взвешенная по числу звонков. Порог осторожности 15%, красная зона больше 30%."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Блокировки" value="6" tone="err" note="у 1 номера из 6, норма 0" tip="Блокировки оператора за период. Больше нуля у номера - красная зона."></hb-kpi>
 </hb-kpi-grid>
 <hb-kpi-grid data-show-if="ovp:nums.period=Квартал" cols="4" data-roles="admin fin rpo mpo rk mk rm mar mi">
-  <hb-kpi label="Звонков" value="3 761" note="6 номеров за период" tip="Сумма звонков всех исходящих номеров, включая номер без отчёта Insights."></hb-kpi>
-  <hb-kpi label="Отвечают" value="46%" note="среднее по звонкам" ring="46" tip="Доля завершённых звонков по пяти номерам с отчётом Insights, взвешенная по числу звонков."></hb-kpi>
-  <hb-kpi label="Короткие" value="17%" tone="warn" note="короче 10 секунд" ring="17" tip="Доля звонков короче 10 секунд по пяти номерам с отчётом, взвешенная по числу звонков. Порог осторожности 15%, красная зона больше 30%."></hb-kpi>
-  <hb-kpi label="Блокировки" value="16" tone="err" note="у 1 номера из 6" tip="Блокировки оператора за период. Больше нуля у номера - красная зона."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Звонков" value="3 761" note="6 номеров за период" tip="Сумма звонков всех исходящих номеров, включая номер без отчёта Insights."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Отвечают" value="46%" note="норма от 40%" ring="46" tip="Доля завершённых звонков по пяти номерам с отчётом Insights, взвешенная по числу звонков."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Короткие" value="17%" tone="warn" note="короче 10 секунд, порог 15%" ring="17" tip="Доля звонков короче 10 секунд по пяти номерам с отчётом, взвешенная по числу звонков. Порог осторожности 15%, красная зона больше 30%."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Блокировки" value="16" tone="err" note="у 1 номера из 6, норма 0" tip="Блокировки оператора за период. Больше нуля у номера - красная зона."></hb-kpi>
 </hb-kpi-grid>
 <hb-kpi-grid data-show-if="ovp:nums.period=Год" cols="4" data-roles="admin fin rpo mpo rk mk rm mar mi">
-  <hb-kpi label="Звонков" value="14 788" note="6 номеров за период" tip="Сумма звонков всех исходящих номеров, включая номер без отчёта Insights."></hb-kpi>
-  <hb-kpi label="Отвечают" value="45%" note="среднее по звонкам" ring="45" tip="Доля завершённых звонков по пяти номерам с отчётом Insights, взвешенная по числу звонков."></hb-kpi>
-  <hb-kpi label="Короткие" value="19%" tone="warn" note="короче 10 секунд" ring="19" tip="Доля звонков короче 10 секунд по пяти номерам с отчётом, взвешенная по числу звонков. Порог осторожности 15%, красная зона больше 30%."></hb-kpi>
-  <hb-kpi label="Блокировки" value="72" tone="err" note="у 1 номера из 6" tip="Блокировки оператора за период. Больше нуля у номера - красная зона."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Звонков" value="14 788" note="6 номеров за период" tip="Сумма звонков всех исходящих номеров, включая номер без отчёта Insights."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Отвечают" value="45%" note="норма от 40%" ring="45" tip="Доля завершённых звонков по пяти номерам с отчётом Insights, взвешенная по числу звонков."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Короткие" value="19%" tone="warn" note="короче 10 секунд, порог 15%" ring="19" tip="Доля звонков короче 10 секунд по пяти номерам с отчётом, взвешенная по числу звонков. Порог осторожности 15%, красная зона больше 30%."></hb-kpi>
+  <hb-kpi href="#nums-state" label="Блокировки" value="72" tone="err" note="у 1 номера из 6, норма 0" tip="Блокировки оператора за период. Больше нуля у номера - красная зона."></hb-kpi>
 </hb-kpi-grid>
-
+<div id="nums-state">
+<hb-panel data-roles="admin fin rpo mpo rk mk rm mar mi">
+  <hb-sec-head title="Состояние номеров" tip="Состояние считается по порогам показателей. У номера без отчёта Insights состояния нет."></hb-sec-head>
+  <p class="note">Число номеров и состояние: на сейчас. Причины в таблице считаются за выбранный период.</p>
+  <div class="ov-grid ov-grid--even">
+    <div class="stack">
+      <h3 class="h5">Состояние</h3>
+      <hb-share-bar label="Состояние номеров" total="6">
+        <hb-option value="2" tone="ok">Норма</hb-option>
+        <hb-option value="2" tone="warn">Осторожно</hb-option>
+        <hb-option value="1" tone="err">Риск блокировки</hb-option>
+        <hb-option value="1" tone="muted">Нет отчёта</hb-option>
+      </hb-share-bar>
+    </div>
+    <div class="stack">
+      <h3 class="h5">STIR/SHAKEN <hb-info-tip text="Подтверждение номера оператором. Всё, кроме A / Full, - осторожно."></hb-info-tip></h3>
+      <hb-share-bar label="STIR/SHAKEN по номерам" total="6">
+        <hb-option value="3" tone="ok">A / Full</hb-option>
+        <hb-option value="1" tone="warn">B / Partial</hb-option>
+        <hb-option value="1" tone="err">C / None</hb-option>
+        <hb-option value="1" tone="muted">Нет отчёта</hb-option>
+      </hb-share-bar>
+    </div>
+  </div>
+  <hb-col-table data-show-if="ovp:nums.period=Неделя" id="nums-tbl-Неделя" label="Номера и причины" sortable min-width="600px">
+      <hb-col key="n" label="Номер" primary width="minmax(180px, 1.2fr)"></hb-col>
+      <hb-col key="st" label="Состояние" width="170px"></hb-col>
+      <hb-col key="why" label="Причины" nosort width="minmax(220px, 1.6fr)"></hb-col>
+      <hb-row key="th1" tone="err"><hb-cell><span class="hbct__l1">Таиланд, линия 1</span><span class="hbct__l2">+66 2 000 01 04</span></hb-cell><hb-cell sort="3"><hb-badge tone="refused">Риск блокировки</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких больше 30%</span><span class="hbct__l2">Есть блокировки оператора · Отвечают меньше 15%</span></hb-cell></hb-row>
+      <hb-row key="ae2" tone="warn"><hb-cell><span class="hbct__l1">ОАЭ, линия 2</span><span class="hbct__l2">+971 4 000 01 03</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 21% при пороге 15%</span><span class="hbct__l2">Похожих на робота 6% при пороге 3% · STIR/SHAKEN не A / Full</span></hb-cell></hb-row>
+      <hb-row key="es1" tone="warn"><hb-cell><span class="hbct__l1">Испания, линия 1</span><span class="hbct__l2">+34 900 000 105</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 17% при пороге 15%</span></hb-cell></hb-row>
+      <hb-row key="main"><hb-cell><span class="hbct__l1">Основной исходящий</span><span class="hbct__l2">+1 555 010 01 01</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
+      <hb-row key="ae1"><hb-cell><span class="hbct__l1">ОАЭ, линия 1</span><span class="hbct__l2">+971 4 000 01 02</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
+      <hb-row key="res"><hb-cell><span class="hbct__l1">Резервный (новый)</span><span class="hbct__l2">+90 212 000 01 06</span></hb-cell><hb-cell sort="0"><span class="hbct__l2">нет отчёта</span></hb-cell><hb-cell><span class="hbct__l1">Отчёта Insights ещё нет</span><span class="hbct__l2">Звонков 1</span></hb-cell></hb-row>
+  </hb-col-table>
+  <hb-col-table data-show-if="ovp:nums.period=Месяц,Свои даты" id="nums-tbl-Месяц" label="Номера и причины" sortable min-width="600px">
+      <hb-col key="n" label="Номер" primary width="minmax(180px, 1.2fr)"></hb-col>
+      <hb-col key="st" label="Состояние" width="170px"></hb-col>
+      <hb-col key="why" label="Причины" nosort width="minmax(220px, 1.6fr)"></hb-col>
+      <hb-row key="th1" tone="err"><hb-cell><span class="hbct__l1">Таиланд, линия 1</span><span class="hbct__l2">+66 2 000 01 04</span></hb-cell><hb-cell sort="3"><hb-badge tone="refused">Риск блокировки</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких больше 30%</span><span class="hbct__l2">Есть блокировки оператора · Отвечают меньше 15%</span></hb-cell></hb-row>
+      <hb-row key="ae2" tone="warn"><hb-cell><span class="hbct__l1">ОАЭ, линия 2</span><span class="hbct__l2">+971 4 000 01 03</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 22% при пороге 15%</span><span class="hbct__l2">Похожих на робота 5% при пороге 3% · STIR/SHAKEN не A / Full</span></hb-cell></hb-row>
+      <hb-row key="es1" tone="warn"><hb-cell><span class="hbct__l1">Испания, линия 1</span><span class="hbct__l2">+34 900 000 105</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 17% при пороге 15%</span></hb-cell></hb-row>
+      <hb-row key="main"><hb-cell><span class="hbct__l1">Основной исходящий</span><span class="hbct__l2">+1 555 010 01 01</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
+      <hb-row key="ae1"><hb-cell><span class="hbct__l1">ОАЭ, линия 1</span><span class="hbct__l2">+971 4 000 01 02</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
+      <hb-row key="res"><hb-cell><span class="hbct__l1">Резервный (новый)</span><span class="hbct__l2">+90 212 000 01 06</span></hb-cell><hb-cell sort="0"><span class="hbct__l2">нет отчёта</span></hb-cell><hb-cell><span class="hbct__l1">Отчёта Insights ещё нет</span><span class="hbct__l2">Звонков 3</span></hb-cell></hb-row>
+  </hb-col-table>
+  <hb-col-table data-show-if="ovp:nums.period=Квартал" id="nums-tbl-Квартал" label="Номера и причины" sortable min-width="600px">
+      <hb-col key="n" label="Номер" primary width="minmax(180px, 1.2fr)"></hb-col>
+      <hb-col key="st" label="Состояние" width="170px"></hb-col>
+      <hb-col key="why" label="Причины" nosort width="minmax(220px, 1.6fr)"></hb-col>
+      <hb-row key="th1" tone="err"><hb-cell><span class="hbct__l1">Таиланд, линия 1</span><span class="hbct__l2">+66 2 000 01 04</span></hb-cell><hb-cell sort="3"><hb-badge tone="refused">Риск блокировки</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких больше 30%</span><span class="hbct__l2">Есть блокировки оператора · Отвечают меньше 15%</span></hb-cell></hb-row>
+      <hb-row key="ae2" tone="warn"><hb-cell><span class="hbct__l1">ОАЭ, линия 2</span><span class="hbct__l2">+971 4 000 01 03</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 19% при пороге 15%</span><span class="hbct__l2">Похожих на робота 6% при пороге 3% · STIR/SHAKEN не A / Full</span></hb-cell></hb-row>
+      <hb-row key="es1" tone="warn"><hb-cell><span class="hbct__l1">Испания, линия 1</span><span class="hbct__l2">+34 900 000 105</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 16% при пороге 15%</span></hb-cell></hb-row>
+      <hb-row key="main"><hb-cell><span class="hbct__l1">Основной исходящий</span><span class="hbct__l2">+1 555 010 01 01</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
+      <hb-row key="ae1"><hb-cell><span class="hbct__l1">ОАЭ, линия 1</span><span class="hbct__l2">+971 4 000 01 02</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
+      <hb-row key="res"><hb-cell><span class="hbct__l1">Резервный (новый)</span><span class="hbct__l2">+90 212 000 01 06</span></hb-cell><hb-cell sort="0"><span class="hbct__l2">нет отчёта</span></hb-cell><hb-cell><span class="hbct__l1">Отчёта Insights ещё нет</span><span class="hbct__l2">Звонков 9</span></hb-cell></hb-row>
+  </hb-col-table>
+  <hb-col-table data-show-if="ovp:nums.period=Год" id="nums-tbl-Год" label="Номера и причины" sortable min-width="600px">
+      <hb-col key="n" label="Номер" primary width="minmax(180px, 1.2fr)"></hb-col>
+      <hb-col key="st" label="Состояние" width="170px"></hb-col>
+      <hb-col key="why" label="Причины" nosort width="minmax(220px, 1.6fr)"></hb-col>
+      <hb-row key="th1" tone="err"><hb-cell><span class="hbct__l1">Таиланд, линия 1</span><span class="hbct__l2">+66 2 000 01 04</span></hb-cell><hb-cell sort="3"><hb-badge tone="refused">Риск блокировки</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких больше 30%</span><span class="hbct__l2">Есть блокировки оператора · Отвечают меньше 15%</span></hb-cell></hb-row>
+      <hb-row key="ae2" tone="warn"><hb-cell><span class="hbct__l1">ОАЭ, линия 2</span><span class="hbct__l2">+971 4 000 01 03</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 23% при пороге 15%</span><span class="hbct__l2">Похожих на робота 4% при пороге 3% · STIR/SHAKEN не A / Full</span></hb-cell></hb-row>
+      <hb-row key="es1" tone="warn"><hb-cell><span class="hbct__l1">Испания, линия 1</span><span class="hbct__l2">+34 900 000 105</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 19% при пороге 15%</span></hb-cell></hb-row>
+      <hb-row key="main"><hb-cell><span class="hbct__l1">Основной исходящий</span><span class="hbct__l2">+1 555 010 01 01</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
+      <hb-row key="ae1"><hb-cell><span class="hbct__l1">ОАЭ, линия 1</span><span class="hbct__l2">+971 4 000 01 02</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
+      <hb-row key="res"><hb-cell><span class="hbct__l1">Резервный (новый)</span><span class="hbct__l2">+90 212 000 01 06</span></hb-cell><hb-cell sort="0"><span class="hbct__l2">нет отчёта</span></hb-cell><hb-cell><span class="hbct__l1">Отчёта Insights ещё нет</span><span class="hbct__l2">Звонков 34</span></hb-cell></hb-row>
+  </hb-col-table>
+</hb-panel>
+</div>
+<hb-disclose summary="Сравнение номеров по показателям">
+<div class="stack">
 <hb-panel data-show-if="ovp:nums.period=Неделя" data-roles="admin fin rpo mpo rk mk rm mar mi">
   <hb-sec-head title="Сравнение номеров" tip="Каждая полоса - один показатель по всем номерам, порядок номеров везде одинаковый. У номера «Резервный» отчёта Insights ещё нет, он есть только в «Звонках»."></hb-sec-head>
   <div class="ov-grid ov-grid--even">
@@ -111,7 +185,6 @@
     </div>
   </div>
 </hb-panel>
-
 <hb-panel data-show-if="ovp:nums.period=Месяц,Свои даты" data-roles="admin fin rpo mpo rk mk rm mar mi">
   <hb-sec-head title="Сравнение номеров" tip="Каждая полоса - один показатель по всем номерам, порядок номеров везде одинаковый. У номера «Резервный» отчёта Insights ещё нет, он есть только в «Звонках»."></hb-sec-head>
   <div class="ov-grid ov-grid--even">
@@ -182,7 +255,6 @@
     </div>
   </div>
 </hb-panel>
-
 <hb-panel data-show-if="ovp:nums.period=Квартал" data-roles="admin fin rpo mpo rk mk rm mar mi">
   <hb-sec-head title="Сравнение номеров" tip="Каждая полоса - один показатель по всем номерам, порядок номеров везде одинаковый. У номера «Резервный» отчёта Insights ещё нет, он есть только в «Звонках»."></hb-sec-head>
   <div class="ov-grid ov-grid--even">
@@ -253,7 +325,6 @@
     </div>
   </div>
 </hb-panel>
-
 <hb-panel data-show-if="ovp:nums.period=Год" data-roles="admin fin rpo mpo rk mk rm mar mi">
   <hb-sec-head title="Сравнение номеров" tip="Каждая полоса - один показатель по всем номерам, порядок номеров везде одинаковый. У номера «Резервный» отчёта Insights ещё нет, он есть только в «Звонках»."></hb-sec-head>
   <div class="ov-grid ov-grid--even">
@@ -324,79 +395,14 @@
     </div>
   </div>
 </hb-panel>
+</div>
+</hb-disclose>
 
-<hb-panel data-roles="admin fin rpo mpo rk mk rm mar mi">
-  <hb-sec-head title="Состояние номеров" tip="Состояние считается по порогам показателей. У номера без отчёта Insights состояния нет."></hb-sec-head>
-  <p class="note">Число номеров и состояние: на сейчас. Причины в таблице считаются за выбранный период.</p>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Состояние</h3>
-      <hb-share-bar label="Состояние номеров" total="6">
-        <hb-option value="2" tone="ok">Норма</hb-option>
-        <hb-option value="2" tone="warn">Осторожно</hb-option>
-        <hb-option value="1" tone="err">Риск блокировки</hb-option>
-        <hb-option value="1" tone="muted">Нет отчёта</hb-option>
-      </hb-share-bar>
-    </div>
-    <div class="stack">
-      <h3 class="h5">STIR/SHAKEN <hb-info-tip text="Подтверждение номера оператором. Всё, кроме A / Full, - осторожно."></hb-info-tip></h3>
-      <hb-share-bar label="STIR/SHAKEN по номерам" total="6">
-        <hb-option value="3" tone="ok">A / Full</hb-option>
-        <hb-option value="1" tone="warn">B / Partial</hb-option>
-        <hb-option value="1" tone="err">C / None</hb-option>
-        <hb-option value="1" tone="muted">Нет отчёта</hb-option>
-      </hb-share-bar>
-    </div>
-  </div>
-  <hb-col-table data-show-if="ovp:nums.period=Неделя" id="nums-tbl-Неделя" label="Номера и причины" sortable min-width="600px">
-      <hb-col key="n" label="Номер" primary width="minmax(180px, 1.2fr)"></hb-col>
-      <hb-col key="st" label="Состояние" width="170px"></hb-col>
-      <hb-col key="why" label="Причины" nosort width="minmax(220px, 1.6fr)"></hb-col>
-      <hb-row key="th1" tone="err"><hb-cell><span class="hbct__l1">Таиланд, линия 1</span><span class="hbct__l2">+66 2 000 01 04</span></hb-cell><hb-cell sort="3"><hb-badge tone="refused">Риск блокировки</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких больше 30%</span><span class="hbct__l2">Есть блокировки оператора · Отвечают меньше 15%</span></hb-cell></hb-row>
-      <hb-row key="ae2" tone="warn"><hb-cell><span class="hbct__l1">ОАЭ, линия 2</span><span class="hbct__l2">+971 4 000 01 03</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 21% при пороге 15%</span><span class="hbct__l2">Похожих на робота 6% при пороге 3% · STIR/SHAKEN не A / Full</span></hb-cell></hb-row>
-      <hb-row key="es1" tone="warn"><hb-cell><span class="hbct__l1">Испания, линия 1</span><span class="hbct__l2">+34 900 000 105</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 17% при пороге 15%</span></hb-cell></hb-row>
-      <hb-row key="main"><hb-cell><span class="hbct__l1">Основной исходящий</span><span class="hbct__l2">+1 555 010 01 01</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
-      <hb-row key="ae1"><hb-cell><span class="hbct__l1">ОАЭ, линия 1</span><span class="hbct__l2">+971 4 000 01 02</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
-      <hb-row key="res"><hb-cell><span class="hbct__l1">Резервный (новый)</span><span class="hbct__l2">+90 212 000 01 06</span></hb-cell><hb-cell sort="0"><span class="hbct__l2">нет отчёта</span></hb-cell><hb-cell><span class="hbct__l1">Отчёта Insights ещё нет</span><span class="hbct__l2">Звонков 1</span></hb-cell></hb-row>
-  </hb-col-table>
-  <hb-col-table data-show-if="ovp:nums.period=Месяц,Свои даты" id="nums-tbl-Месяц" label="Номера и причины" sortable min-width="600px">
-      <hb-col key="n" label="Номер" primary width="minmax(180px, 1.2fr)"></hb-col>
-      <hb-col key="st" label="Состояние" width="170px"></hb-col>
-      <hb-col key="why" label="Причины" nosort width="minmax(220px, 1.6fr)"></hb-col>
-      <hb-row key="th1" tone="err"><hb-cell><span class="hbct__l1">Таиланд, линия 1</span><span class="hbct__l2">+66 2 000 01 04</span></hb-cell><hb-cell sort="3"><hb-badge tone="refused">Риск блокировки</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких больше 30%</span><span class="hbct__l2">Есть блокировки оператора · Отвечают меньше 15%</span></hb-cell></hb-row>
-      <hb-row key="ae2" tone="warn"><hb-cell><span class="hbct__l1">ОАЭ, линия 2</span><span class="hbct__l2">+971 4 000 01 03</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 22% при пороге 15%</span><span class="hbct__l2">Похожих на робота 5% при пороге 3% · STIR/SHAKEN не A / Full</span></hb-cell></hb-row>
-      <hb-row key="es1" tone="warn"><hb-cell><span class="hbct__l1">Испания, линия 1</span><span class="hbct__l2">+34 900 000 105</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 17% при пороге 15%</span></hb-cell></hb-row>
-      <hb-row key="main"><hb-cell><span class="hbct__l1">Основной исходящий</span><span class="hbct__l2">+1 555 010 01 01</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
-      <hb-row key="ae1"><hb-cell><span class="hbct__l1">ОАЭ, линия 1</span><span class="hbct__l2">+971 4 000 01 02</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
-      <hb-row key="res"><hb-cell><span class="hbct__l1">Резервный (новый)</span><span class="hbct__l2">+90 212 000 01 06</span></hb-cell><hb-cell sort="0"><span class="hbct__l2">нет отчёта</span></hb-cell><hb-cell><span class="hbct__l1">Отчёта Insights ещё нет</span><span class="hbct__l2">Звонков 3</span></hb-cell></hb-row>
-  </hb-col-table>
-  <hb-col-table data-show-if="ovp:nums.period=Квартал" id="nums-tbl-Квартал" label="Номера и причины" sortable min-width="600px">
-      <hb-col key="n" label="Номер" primary width="minmax(180px, 1.2fr)"></hb-col>
-      <hb-col key="st" label="Состояние" width="170px"></hb-col>
-      <hb-col key="why" label="Причины" nosort width="minmax(220px, 1.6fr)"></hb-col>
-      <hb-row key="th1" tone="err"><hb-cell><span class="hbct__l1">Таиланд, линия 1</span><span class="hbct__l2">+66 2 000 01 04</span></hb-cell><hb-cell sort="3"><hb-badge tone="refused">Риск блокировки</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких больше 30%</span><span class="hbct__l2">Есть блокировки оператора · Отвечают меньше 15%</span></hb-cell></hb-row>
-      <hb-row key="ae2" tone="warn"><hb-cell><span class="hbct__l1">ОАЭ, линия 2</span><span class="hbct__l2">+971 4 000 01 03</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 19% при пороге 15%</span><span class="hbct__l2">Похожих на робота 6% при пороге 3% · STIR/SHAKEN не A / Full</span></hb-cell></hb-row>
-      <hb-row key="es1" tone="warn"><hb-cell><span class="hbct__l1">Испания, линия 1</span><span class="hbct__l2">+34 900 000 105</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 16% при пороге 15%</span></hb-cell></hb-row>
-      <hb-row key="main"><hb-cell><span class="hbct__l1">Основной исходящий</span><span class="hbct__l2">+1 555 010 01 01</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
-      <hb-row key="ae1"><hb-cell><span class="hbct__l1">ОАЭ, линия 1</span><span class="hbct__l2">+971 4 000 01 02</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
-      <hb-row key="res"><hb-cell><span class="hbct__l1">Резервный (новый)</span><span class="hbct__l2">+90 212 000 01 06</span></hb-cell><hb-cell sort="0"><span class="hbct__l2">нет отчёта</span></hb-cell><hb-cell><span class="hbct__l1">Отчёта Insights ещё нет</span><span class="hbct__l2">Звонков 9</span></hb-cell></hb-row>
-  </hb-col-table>
-  <hb-col-table data-show-if="ovp:nums.period=Год" id="nums-tbl-Год" label="Номера и причины" sortable min-width="600px">
-      <hb-col key="n" label="Номер" primary width="minmax(180px, 1.2fr)"></hb-col>
-      <hb-col key="st" label="Состояние" width="170px"></hb-col>
-      <hb-col key="why" label="Причины" nosort width="minmax(220px, 1.6fr)"></hb-col>
-      <hb-row key="th1" tone="err"><hb-cell><span class="hbct__l1">Таиланд, линия 1</span><span class="hbct__l2">+66 2 000 01 04</span></hb-cell><hb-cell sort="3"><hb-badge tone="refused">Риск блокировки</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких больше 30%</span><span class="hbct__l2">Есть блокировки оператора · Отвечают меньше 15%</span></hb-cell></hb-row>
-      <hb-row key="ae2" tone="warn"><hb-cell><span class="hbct__l1">ОАЭ, линия 2</span><span class="hbct__l2">+971 4 000 01 03</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 23% при пороге 15%</span><span class="hbct__l2">Похожих на робота 4% при пороге 3% · STIR/SHAKEN не A / Full</span></hb-cell></hb-row>
-      <hb-row key="es1" tone="warn"><hb-cell><span class="hbct__l1">Испания, линия 1</span><span class="hbct__l2">+34 900 000 105</span></hb-cell><hb-cell sort="2"><hb-badge tone="warning">Осторожно</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Коротких 19% при пороге 15%</span></hb-cell></hb-row>
-      <hb-row key="main"><hb-cell><span class="hbct__l1">Основной исходящий</span><span class="hbct__l2">+1 555 010 01 01</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
-      <hb-row key="ae1"><hb-cell><span class="hbct__l1">ОАЭ, линия 1</span><span class="hbct__l2">+971 4 000 01 02</span></hb-cell><hb-cell sort="1"><hb-badge tone="inWork">Норма</hb-badge></hb-cell><hb-cell><span class="hbct__l1">Все показатели в норме</span></hb-cell></hb-row>
-      <hb-row key="res"><hb-cell><span class="hbct__l1">Резервный (новый)</span><span class="hbct__l2">+90 212 000 01 06</span></hb-cell><hb-cell sort="0"><span class="hbct__l2">нет отчёта</span></hb-cell><hb-cell><span class="hbct__l1">Отчёта Insights ещё нет</span><span class="hbct__l2">Звонков 34</span></hb-cell></hb-row>
-  </hb-col-table>
-</hb-panel>
 
 <div data-live-only>
-<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
-  <hb-day-timeline label="Журнал действий" data-events="page:obzor-nums"></hb-day-timeline>
+<hb-panel title="Мои действия на этой странице">
+  <p class="note">Что вы сами нажимали и меняли на этой странице. Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
+  <hb-day-timeline label="Мои действия на этой странице" data-events="page:obzor-nums"></hb-day-timeline>
 </hb-panel>
 </div>
 

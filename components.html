@@ -5,7 +5,7 @@
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 <div class="stack">
-<hb-notice title="Как пользоваться">Каждый компонент - тег <code>&lt;hb-*&gt;</code> из <code>_shared/hb.js</code>. Он рисует ту же разметку и те же классы, что компонент кита на origin/dev, поэтому оформляет его настоящий CSS кита. Справка по тегам и запреты - <code>_shared/COMPONENTS.md</code>. Пример страницы целиком - <a href="_test.html">_test.html</a>.</hb-notice>
+<hb-notice title="Как пользоваться">Каждый компонент - тег <code>&lt;hb-*&gt;</code> из <code>_shared/hb.js</code>. Он рисует ту же разметку и те же классы, что компонент кита на origin/dev, поэтому оформляет его настоящий CSS кита. Справка по тегам и запреты - <code>_shared/COMPONENTS.md</code>.</hb-notice>
 <hb-panel title="Все компоненты (56)">
 <hb-search-field placeholder="Название или тег" for="cat-index"></hb-search-field>
 <hb-col-table id="cat-index" label="Каталог компонентов" sortable min-width="760px">
@@ -405,6 +405,8 @@
 <p class="row--gap"><hb-badge tone="won">есть в ките</hb-badge><code>&lt;hb-menu&gt;</code><span class="note">src/components/hb/HbMenu.tsx:83</span></p>
 <p class="row--gap"><hb-menu icon-only label="Действия"><hb-item icon="arrow-right">Подробнее</hb-item><hb-item icon="users">Сменить партнёра</hb-item><hb-item icon="copy">Скопировать PO ID</hb-item><hb-item icon="trash-2" tone="danger" open="cat-confirm">Удалить</hb-item><hb-item disabled>Недоступно</hb-item></hb-menu>
 <hb-menu label="Экспорт" icon="download"><hb-item>CSV</hb-item><hb-item>XLSX</hb-item></hb-menu></p>
+<p class="note">Значение, которое меняют прямо в строке таблицы: <code>&lt;hb-menu value&gt;</code> (обычный текст со стрелкой) и <code>&lt;hb-menu value="badge"&gt;</code> (плашка статуса со стрелкой), для списка выбора <code>&lt;hb-select value&gt;</code>. Шаг с карандашом: <code>button.hbval.hbval--step</code>, нажимается весь текст. Подложка только при наведении и с клавиатуры.</p>
+<p class="row--gap"><hb-menu value label="Сергей Ким" aria-label="Ответственный: изменить"><hb-item>Анна Петрова</hb-item><hb-item>Сергей Ким</hb-item></hb-menu><hb-menu value="badge" label="Новая" aria-label="Статус: изменить"><hb-item>Новая</hb-item><hb-item>В работе</hb-item></hb-menu><button type="button" class="hbval hbval--step" title="Изменить шаг"><span data-work><span class="hbct__l1">Связаться с клиентом</span></span><svg class="ic ic--16" aria-hidden="true"><use href="#i-pencil"></use></svg></button></p>
 </div>
 </hb-panel>
 
@@ -522,12 +524,12 @@
   <hb-option count="auto" selected>Все</hb-option><hb-option count="auto" kind="country">Country Selection</hb-option><hb-option count="12" views="list">Архив</hb-option><hb-option count="3" data-roles="admin">Только Админ</hb-option>
   <hb-stat-filters slot="stats" label="Статусы"><hb-option value="all" count="auto" selected>Всего</hb-option><hb-option value="new" count="auto" match="new" tone="warn">Новые</hb-option><hb-option value="work" count="auto" match="in-work qualification">В работе</hb-option></hb-stat-filters>
   <hb-view key="tree" label="Иерархия" icon="network" selected><hb-app-tree>
-    <hb-node kind="request" number="HB-30170" status="in-work" name="Клиент Е. Титова" date="12 декабря">
+    <hb-node kind="request" number="HB-30170" status="in-work" name="Елена Титова" date="12 декабря">
       <hb-node kind="country" number="HB-30171" status="in-work" subtitle="ОАЭ" partner="Emirates Homes LLC" date="12 декабря"></hb-node>
       <hb-node kind="country" number="HB-30172" status="new" subtitle="Кипр" date="12 декабря"></hb-node>
       <hb-node kind="country" foreign="58210" subtitle="Таиланд" date="12 декабря"></hb-node>
     </hb-node>
-    <hb-node kind="request" title="Request rq_p0x11" status="qualification" name="Клиент Ж. Белов" date="12 декабря"></hb-node>
+    <hb-node kind="request" title="Request rq_p0x11" status="qualification" name="Жан Белов" date="12 декабря"></hb-node>
   </hb-app-tree></hb-view>
   <hb-view key="list" label="Список" icon="list"><hb-empty kind="filtered" icon="search-x" title="Пример вида «Список»" compact>Здесь стоит HbColTable.</hb-empty></hb-view>
   <hb-view key="board" label="Доска" icon="layout-dashboard"><hb-empty icon="layout-dashboard" title="Пример вида «Доска»" compact>Здесь стоит HbBoard.</hb-empty></hb-view>
@@ -553,8 +555,8 @@
 <div class="stack">
 <p class="row--gap"><hb-badge tone="won">есть в ките</hb-badge><code>&lt;hb-client-card&gt;</code><span class="note">src/components/hb/HbClientCard.tsx:64</span></p>
 <div class="stats">
-<hb-client-card name="Клиент А. Морозов" lead="HB-30141" phone="+971 50 000 00 01" heat="hot" place="ОАЭ, Дубай" budget="до 1,2 млн USD" stage="Показ" deadline="Ответить до 15:00" tone="warn" step="Назначить показ"><hb-fact label="Проект">Dubai Hills Estate</hb-fact></hb-client-card>
-<hb-client-card dense name="Клиент Б. Ахметова" lead="HB-30119" heat="cold" place="Турция" stage="Новая"></hb-client-card>
+<hb-client-card name="Андрей Морозов" lead="HB-30141" phone="+971 50 000 00 01" heat="hot" place="ОАЭ, Дубай" budget="до 1,2 млн USD" stage="Показ" deadline="Ответить до 15:00" tone="warn" step="Назначить показ"><hb-fact label="Проект">Dubai Hills Estate</hb-fact></hb-client-card>
+<hb-client-card dense name="Ботагоз Ахметова" lead="HB-30119" heat="cold" place="Турция" stage="Новая"></hb-client-card>
 </div>
 </div>
 </hb-panel>
@@ -582,7 +584,7 @@
 <div class="stack">
 <p class="row--gap"><hb-badge tone="inWork">вынести из кабинета</hb-badge><code>&lt;hb-kv&gt;</code><span class="note">src/components/partner/TransferDetailPage.tsx (Fact)</span></p>
 <hb-kv><hb-fact label="Platform Opportunity ID">PO-10483</hb-fact><hb-fact label="Номер заявки">HB-30141</hb-fact></hb-kv>
-<hb-kv two-cols><hb-fact label="Клиент">Клиент А. Морозов</hb-fact><hb-fact label="Телефон">+971 50 000 00 01</hb-fact><hb-fact label="Партнёр">Emirates Homes LLC</hb-fact><hb-fact label="Страна">ОАЭ</hb-fact><hb-fact label="Комментарий агента" full>Ищет виллу до 1,2 млн USD, сдача в 2027 году.</hb-fact></hb-kv>
+<hb-kv two-cols><hb-fact label="Клиент">Андрей Морозов</hb-fact><hb-fact label="Телефон">+971 50 000 00 01</hb-fact><hb-fact label="Партнёр">Emirates Homes LLC</hb-fact><hb-fact label="Страна">ОАЭ</hb-fact><hb-fact label="Комментарий агента" full>Ищет виллу до 1,2 млн USD, сдача в 2027 году.</hb-fact></hb-kv>
 <p class="note">Строка факта по ролям (<code>data-roles</code> у <code>hb-fact</code>): скрывается целиком, с подписью.</p>
 <hb-kv><hb-fact label="Сделка">58412</hb-fact><hb-fact label="Телефон клиента" data-roles="admin fin rpo mpo mi">+971 50 000 00 41</hb-fact></hb-kv>
 </div>
@@ -594,7 +596,7 @@
 <hb-card-head eyebrow="Country Selection" title="HB-30141 · ОАЭ · Дубай">
   <hb-badge slot="badges" status="in-work"></hb-badge>
   <hb-menu slot="actions" icon-only label="Ещё"><hb-item icon="users">Сменить партнёра</hb-item><hb-item icon="building">Добавить проект</hb-item></hb-menu>
-  <hb-fact label="Platform Opportunity ID">PO-10483</hb-fact><hb-fact label="Родитель">HB-30140 · PO-10482</hb-fact><hb-fact label="Партнёр">Emirates Homes LLC</hb-fact><hb-fact label="Клиент">Клиент А. Морозов</hb-fact>
+  <hb-fact label="Platform Opportunity ID">PO-10483</hb-fact><hb-fact label="Родитель">HB-30140 · PO-10482</hb-fact><hb-fact label="Партнёр">Emirates Homes LLC</hb-fact><hb-fact label="Клиент">Андрей Морозов</hb-fact>
 </hb-card-head>
 </div>
 </hb-panel>
@@ -639,11 +641,11 @@
 <p class="row--gap"><hb-badge tone="inWork">вынести из кабинета</hb-badge><code>&lt;hb-thread&gt;</code><span class="note">src/components/partner/chat/ChatView.tsx:170, ChatAttachments.tsx:176</span></p>
 <p class="note">Лента на разметке чата карточки клоузера (div.cc-chat.agm); картинки во вложениях в коде заданы встроенными стилями.</p>
 <hb-thread label="Переписки заявки">
-  <hb-tab key="client" label="С клиентом" count="1" title="Клиент А. Морозов" subtitle="WhatsApp · +971 50 000 00 01" selected>
-    <hb-msg from="in" who="Клиент А. Морозов" time="10:12" day="Вчера">Добрый день! Интересует вилла в Dubai Hills.</hb-msg>
+  <hb-tab key="client" label="С клиентом" count="1" title="Андрей Морозов" subtitle="WhatsApp · +971 50 000 00 01" selected>
+    <hb-msg from="in" who="Андрей Морозов" time="10:12" day="Вчера">Добрый день! Интересует вилла в Dubai Hills.</hb-msg>
     <hb-msg from="me" time="10:20" day="Вчера">Здравствуйте! Подготовлю подборку до вечера.</hb-msg>
     <hb-msg from="me" time="10:21" day="Вчера">Подборка<hb-attach kind="file" name="Dubai Hills, 5 вилл.pdf"></hb-attach></hb-msg>
-    <hb-msg from="in" who="Клиент А. Морозов" time="09:05" day="Сегодня"><hb-attach kind="voice" duration="0:14" transcript="Посмотрел, вторая и четвёртая подходят, можно показ в субботу?"></hb-attach></hb-msg>
+    <hb-msg from="in" who="Андрей Морозов" time="09:05" day="Сегодня"><hb-attach kind="voice" duration="0:14" transcript="Посмотрел, вторая и четвёртая подходят, можно показ в субботу?"></hb-attach></hb-msg>
   </hb-tab>
   <hb-tab key="partner" label="С партнёром" title="Emirates Homes LLC" subtitle="Closer · Telegram">
     <hb-msg from="staff" who="Анна Петрова" time="11:00" day="Сегодня">Клиент просит показ в субботу, подтвердите.</hb-msg>
@@ -669,7 +671,7 @@
 <p class="note">Request, под ним Country Selection по странам, под страной Project. У каждого узла свой номер, PO ID, статус, партнёр.</p>
 <p class="note">Варианты: <code>sourcer</code> и <code>sourcer-href</code> (подпись «Sourcer» ссылкой на карточку агента), <code>client-roles</code>, <code>sourcer-roles</code>, <code>partner-roles</code> (роли на частях узла: переключите роль «Финансист» в полосе макета), <code>foreign</code> (серая строка «Уже в работе по Request»).</p>
 <hb-app-tree>
-  <hb-node kind="request" number="HB-30140" po="PO-10482" status="in-work" name="Клиент А. Морозов" client-href="#" client-roles="admin rpo mpo mi" phone="+971 50 000 00 01" date="9 декабря" sourcer="Ирина Соколова" sourcer-href="#" sourcer-company="Prime Realty" sourcer-roles="admin rpo mpo mi" meta="Источник: кабинет агента">
+  <hb-node kind="request" number="HB-30140" po="PO-10482" status="in-work" name="Андрей Морозов" client-href="#" client-roles="admin rpo mpo mi" phone="+971 50 000 00 01" date="9 декабря" sourcer="Ирина Соколова" sourcer-href="#" sourcer-company="Prime Realty" sourcer-roles="admin rpo mpo mi" meta="Источник: кабинет агента">
     <hb-node kind="country" number="HB-30141" po="PO-10483" status="in-work" subtitle="ОАЭ · Дубай" partner="Emirates Homes LLC" partner-roles="admin rpo mpo mi" date="9 декабря">
       <hb-node kind="project" number="HB-30144" po="PO-10486" status="showing" subtitle="Dubai Hills Estate" partner="Emirates Homes LLC" partner-roles="admin rpo mpo mi" date="11 декабря"></hb-node>
     </hb-node>
@@ -692,6 +694,57 @@
 </hb-report-dialog>
 </div>
 </hb-panel>
+
+<h2 class="h3">Общие возможности списков и действий</h2>
+<hb-panel title="Рабочие поля заявки (data-work)" id="c-work">
+<p class="note">Расчёт от демо-«сейчас» 14.12.2026 12:00. Поля берутся у сущности строки: waitFrom, due, lastAt, lastBy, lastChannel, nextText, nextAt, nextOwner.</p>
+<p class="row--gap"><button type="button" class="pill" aria-pressed="false" data-l-filter="demo-work|demo.dueState=overdue">Просроченные <b data-cnt-now="demo.dueState=overdue">0</b></button></p>
+<hb-col-table id="demo-work" label="Рабочие поля" sortable min-width="760px">
+  <hb-col key="n" label="Заявка" primary width="120px"></hb-col><hb-col key="w" label="Ждёт" width="130px"></hb-col><hb-col key="d" label="Срок" width="200px"></hb-col><hb-col key="t" label="Последнее касание" width="200px"></hb-col><hb-col key="s" label="Следующий шаг" width="minmax(220px, 1fr)"></hb-col>
+  <hb-row key="w1" data-ent="demo:w1"><hb-cell>HB-31007</hb-cell><hb-cell><span data-work="wait"></span></hb-cell><hb-cell><span data-work="due"></span></hb-cell><hb-cell><span data-work="touch"></span></hb-cell><hb-cell><span data-work="next"></span></hb-cell>
+    <button slot="actions" type="button" class="btn btn--s" data-act="$.waitFrom=-; $.lastAt={now}; $.lastBy={me}; $.lastChannel=Звонок; toast:Касание записано; undo">Отметить звонок</button></hb-row>
+  <hb-row key="w2" data-ent="demo:w2"><hb-cell>HB-31009</hb-cell><hb-cell><span data-work="wait"></span></hb-cell><hb-cell><span data-work="due"></span></hb-cell><hb-cell><span data-work="touch"></span></hb-cell><hb-cell><span data-work="next"></span></hb-cell>
+    <button slot="actions" type="button" class="btn btn--s" data-act="$.nextText=Назначить показ; $.nextAt=15.12.2026 12:00; $.nextOwner={me}; $.due=15.12.2026 12:00; toast:Следующий шаг записан; undo">Назначить шаг</button></hb-row>
+</hb-col-table>
+</hb-panel>
+
+<hb-panel title="Отмена действия (операция undo)" id="c-undo">
+<div class="row--gap" data-ent="demo:u1">
+  <span data-f="$.state" data-f-as="badge"><hb-badge tone="neutral">Новая</hb-badge></span>
+  <input class="input input--s" id="demo-note" type="text" aria-label="Заметка" placeholder="Заметка">
+  <button type="button" class="btn" id="demo-undo" data-act="need:#demo-note; $.state=lost; $.why=#demo-note; log:$|status|x|bad|Заявка отклонена|{#demo-note}; clear:#demo-note; toast:Заявка отклонена; undo">Отклонить заявку</button>
+</div>
+<hb-day-timeline label="Журнал примера" data-events="demo:u1" data-events-plain empty="Действий пока не было"></hb-day-timeline>
+</hb-panel>
+
+<hb-panel title="Список: закреплённые столбцы, колонки, сохранённые виды" id="c-views">
+<hb-list-screen label="Пример списка">
+  <hb-stat-filters slot="stats" label="Статусы">
+    <hb-option value="all" count="3" selected data-l-filter="demo-list|">Все</hb-option>
+    <hb-option value="new" count="2" data-l-filter="demo-list|demo.state=new">Новая</hb-option>
+  </hb-stat-filters>
+  <hb-list-filter-bar slot="filters" search="Имя или телефон" for="demo-list" data-l-search="name,phone" label="Фильтры примера">
+    <hb-filter data-l-field="owner" label="Ответственный" all="Все"><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option></hb-filter>
+  </hb-list-filter-bar>
+  <div slot="filters" data-views="demo" data-views-for="demo-list">
+    <span hidden data-view-name="Мои новые" data-view-filters="owner=Анна Петрова" data-view-tile="Новая" data-view-sort="Клиент:asc"></span>
+  </div>
+  <hb-col-table id="demo-list" label="Пример" sortable selectable data-pin data-cols min-width="1500px">
+    <hb-col key="c" label="Клиент" primary width="180px"></hb-col><hb-col key="p" label="Телефон" width="200px"></hb-col><hb-col key="o" label="Ответственный" width="220px"></hb-col><hb-col key="a" label="Страна" width="220px"></hb-col><hb-col key="b" label="Источник" width="260px"></hb-col><hb-col key="u" label="UTM" width="260px" data-off></hb-col>
+    <hb-row key="1" data-ent="demo:1"><hb-cell><a class="hbct__l1" href="07-zayavki-sorting.html">Жанна Захарова</a></hb-cell><hb-cell>+971 50 000 00 11</hb-cell><hb-cell>Анна Петрова</hb-cell><hb-cell>ОАЭ</hb-cell><hb-cell>Сайт</hb-cell><hb-cell>winter</hb-cell><button slot="actions" type="button" class="btn btn--s" data-act="$.state=in-work; toast:Взята в работу; undo">Взять в работу</button></hb-row>
+    <hb-row key="2" data-ent="demo:2"><hb-cell><a class="hbct__l1" href="07-zayavki-sorting.html">Андрей Морозов</a></hb-cell><hb-cell>+971 50 000 00 01</hb-cell><hb-cell>Анна Петрова</hb-cell><hb-cell>Таиланд</hb-cell><hb-cell>WhatsApp</hb-cell><hb-cell>-</hb-cell><button slot="actions" type="button" class="btn btn--s" data-act="$.state=in-work; toast:Взята в работу; undo">Взять в работу</button></hb-row>
+    <hb-row key="3" data-ent="demo:3"><hb-cell><a class="hbct__l1" href="07-zayavki-sorting.html">Инна Романова</a></hb-cell><hb-cell>+7 702 000 00 13</hb-cell><hb-cell>Илья Волков</hb-cell><hb-cell>Испания</hb-cell><hb-cell>Instagram</hb-cell><hb-cell>-</hb-cell><button slot="actions" type="button" class="btn btn--s" data-act="$.state=in-work; toast:Взята в работу; undo">Взять в работу</button></hb-row>
+  </hb-col-table>
+</hb-list-screen>
+</hb-panel>
+
+<hb-panel title="Показатель с долей" id="c-kpi-ring">
+<hb-kpi-grid cols="4"><hb-kpi label="Принято партнёрами" value="2 из 4" ring="50" note="порог 3 из 4"></hb-kpi></hb-kpi-grid>
+</hb-panel>
 </div>
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script></body></html>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>HBLiveDefine({ types: { demo: { fields: { state: { values: { "new": { label: "Новая", tone: "info" }, "in-work": { label: "В работе", tone: "warn" }, lost: { label: "Отказ", tone: "err" } } } } } },
+  seed: { "demo:u1": { state: "new" }, "demo:1": { state: "new", owner: "Анна Петрова", name: "Жанна Захарова", phone: "+971 50 000 00 11" }, "demo:2": { state: "new", owner: "Анна Петрова", name: "Андрей Морозов", phone: "+971 50 000 00 01" }, "demo:3": { state: "in-work", owner: "Илья Волков", name: "Инна Романова", phone: "+7 702 000 00 13" },
+    "demo:w1": { waitFrom: "13.12.2026 09:00", due: "14.12.2026 09:00", lastAt: "13.12.2026 09:00", lastBy: "Жанна Захарова", lastChannel: "WhatsApp", nextText: "Отправить подборку", nextAt: "14.12.2026 09:00", nextOwner: "Анна Петрова" },
+    "demo:w2": { waitFrom: "-", due: "-", lastAt: "-", nextText: "-", nextAt: "-" } } });</script></body></html>

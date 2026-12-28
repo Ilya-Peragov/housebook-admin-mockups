@@ -7,6 +7,15 @@
 
 <p class="note">Личные сайты агентов и цифры за период. <hb-info-tip text="Обращения, клиенты, нажатия на WhatsApp и Telegram, попадание сайта в список источников в Bitrix. Обращения - заявки с формы сайта и первое касание бота из подбора; тестовые и спам не считаются. Сутки считаются по Москве."></hb-info-tip></p>
 
+<hb-notice tone="warn" title="Не добавлен в Bitrix: 1 сайт">Обращения с него не доходят до отдела, нужно повторить отправку из строки списка.</hb-notice>
+<hb-disclose summary="Цифры и диаграммы за период">
+<div class="stack">
+  <hb-kpi-grid cols="4">
+    <hb-kpi label="Сайтов" value="7" note="по выбранным фильтрам" data-cnt="site.status=published,off,draft,disabled"></hb-kpi>
+    <hb-kpi data-open="sq-allreq" label="Обращений" value="85" delta="+5%" good="up" note="за период, было 81"></hb-kpi>
+    <hb-kpi data-open="sq-allcl" label="Клиентов" value="29" delta="+4%" good="up" note="с сайта, было 28"></hb-kpi>
+    <hb-kpi label="Не в Bitrix" value="1" tone="warn" note="нужно повторить" data-cnt="site.bitrix=none"></hb-kpi>
+  </hb-kpi-grid>
 <div class="ov-grid">
   <hb-panel title="Обращения по сайтам" tip="Обращения за период по сайтам агентов: заявки с формы сайта и первое касание бота из подбора. Считается по строкам таблицы ниже, всего 85.">
     <button slot="actions" type="button" class="btn" data-roles="admin rpo mpo" data-act="toast:Сайты обновлены"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
@@ -39,16 +48,13 @@
     </hb-panel>
   </div>
 </div>
+</div>
+</hb-disclose>
 
 <hb-list-screen label="Сайты агентов">
   <hb-option count="7" selected data-cnt="site.status=published,off,draft,disabled">Все сайты</hb-option>
 
-  <hb-kpi-grid slot="stats" cols="4">
-    <hb-kpi label="Сайтов" value="7" note="по выбранным фильтрам" data-cnt="site.status=published,off,draft,disabled"></hb-kpi>
-    <hb-kpi label="Обращений" value="85" delta="+5%" good="up" note="за период, было 81"></hb-kpi>
-    <hb-kpi label="Клиентов" value="29" delta="+4%" good="up" note="с сайта, было 28"></hb-kpi>
-    <hb-kpi label="Не в Bitrix" value="1" tone="warn" note="нужно повторить" data-cnt="site.bitrix=none"></hb-kpi>
-  </hb-kpi-grid>
+
 
   <hb-list-filter-bar slot="filters" search="Агент или сайт" for="sites-list" label="Фильтры сайтов агентов">
     <hb-filter label="Статус" all="Все статусы">
@@ -61,10 +67,10 @@
   </hb-list-filter-bar>
 
   <hb-view key="list" label="Список" icon="list" selected>
-    <hb-col-table id="sites-list" label="Сайты агентов" sortable min-width="1076px">
+    <hb-col-table data-cols id="sites-list" label="Сайты агентов" sortable min-width="1076px">
       <hb-col key="agent" label="Агент и сайт" primary width="minmax(200px, 1.4fr)"></hb-col>
       <hb-col key="status" label="Статус" width="140px"></hb-col>
-      <hb-col key="bitrix" label="Bitrix" width="minmax(184px, 1fr)"></hb-col>
+      <hb-col key="bitrix" label="Bitrix" width="minmax(184px, 1fr)" data-narrow-off></hb-col>
       <hb-col key="req" label="Обращения" numeric width="112px"></hb-col>
       <hb-col key="cl" label="Клиенты" numeric width="96px"></hb-col>
       <hb-col key="wa" label="WhatsApp" numeric width="104px"></hb-col>
@@ -74,8 +80,8 @@
         <hb-cell><a class="hbct__l1" href="37-agenty-list.html" data-roles="admin rpo mpo">Ирина Соколова</a><a class="hbct__l2" href="#site" data-roles="admin rpo mpo">irina-sokolova.example.com</a></hb-cell>
         <hb-cell><hb-badge tone="ok" data-f="$.status">Опубликован</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="ok">В списке</hb-badge></hb-cell>
-        <hb-cell sort="34"><span class="hbct__l1">34</span><span class="hbct__l2">было 28</span></hb-cell>
-        <hb-cell sort="12"><span class="hbct__l1">12</span><span class="hbct__l2">было 9</span></hb-cell>
+        <hb-cell sort="34"><span class="hbct__l1"><button type="button" class="btn btn--link btn--t" data-open="sq-req" aria-label="Ирина Соколова: обращения, 34">34</button></span><span class="hbct__l2">было 28</span></hb-cell>
+        <hb-cell sort="12"><span class="hbct__l1"><button type="button" class="btn btn--link btn--t" data-open="sq-cl" aria-label="Ирина Соколова: клиенты, 12">12</button></span><span class="hbct__l2">было 9</span></hb-cell>
         <hb-cell sort="21"><span class="hbct__l1">21</span></hb-cell>
         <hb-cell sort="13"><span class="hbct__l1">13</span></hb-cell>
         <hb-cell sort="20261211"><span class="hbct__l1">11.12.2026</span></hb-cell>
@@ -90,8 +96,8 @@
         <hb-cell><a class="hbct__l1" href="37-agenty-list.html" data-roles="admin rpo mpo">Марат Алиев</a><a class="hbct__l2" href="#site" data-roles="admin rpo mpo">marat-aliev.example.com</a></hb-cell>
         <hb-cell><hb-badge tone="ok" data-f="$.status">Опубликован</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="ok">В списке</hb-badge></hb-cell>
-        <hb-cell sort="27"><span class="hbct__l1">27</span><span class="hbct__l2">было 31</span></hb-cell>
-        <hb-cell sort="9"><span class="hbct__l1">9</span><span class="hbct__l2">было 11</span></hb-cell>
+        <hb-cell sort="27"><span class="hbct__l1"><button type="button" class="btn btn--link btn--t" data-open="sq-req" aria-label="Марат Алиев: обращения, 27">27</button></span><span class="hbct__l2">было 31</span></hb-cell>
+        <hb-cell sort="9"><span class="hbct__l1"><button type="button" class="btn btn--link btn--t" data-open="sq-cl" aria-label="Марат Алиев: клиенты, 9">9</button></span><span class="hbct__l2">было 11</span></hb-cell>
         <hb-cell sort="14"><span class="hbct__l1">14</span></hb-cell>
         <hb-cell sort="13"><span class="hbct__l1">13</span></hb-cell>
         <hb-cell sort="20261212"><span class="hbct__l1">12.12.2026</span></hb-cell>
@@ -106,8 +112,8 @@
         <hb-cell><a class="hbct__l1" href="37-agenty-list.html" data-roles="admin rpo mpo">Ольга Ким</a><a class="hbct__l2" href="#site" data-roles="admin rpo mpo">olga-kim.example.com</a></hb-cell>
         <hb-cell><hb-badge tone="muted" data-f="$.status">Отключён</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="err" icon="triangle-alert" data-f="$.bitrix">Не добавлен</hb-badge><span class="hbct__l2" data-show-if="$.bitrix=none">Нет ответа от Bitrix</span><button type="button" class="btn btn--s" data-roles="admin rpo mpo" data-show-if="$.bitrix=none" data-act="$.bitrix=listed; log:$|bitrix|refresh|in|Сайт добавлен в список источников Bitrix|Повтор прошёл; toast:Сайт добавлен в Bitrix, счётчик «Не в Bitrix» уменьшился"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Повторить</button></hb-cell>
-        <hb-cell sort="15"><span class="hbct__l1">15</span><span class="hbct__l2">было 4</span></hb-cell>
-        <hb-cell sort="5"><span class="hbct__l1">5</span><span class="hbct__l2">было 2</span></hb-cell>
+        <hb-cell sort="15"><span class="hbct__l1"><button type="button" class="btn btn--link btn--t" data-open="sq-req" aria-label="Ольга Ким: обращения, 15">15</button></span><span class="hbct__l2">было 4</span></hb-cell>
+        <hb-cell sort="5"><span class="hbct__l1"><button type="button" class="btn btn--link btn--t" data-open="sq-cl" aria-label="Ольга Ким: клиенты, 5">5</button></span><span class="hbct__l2">было 2</span></hb-cell>
         <hb-cell sort="8"><span class="hbct__l1">8</span></hb-cell>
         <hb-cell sort="7"><span class="hbct__l1">7</span></hb-cell>
         <hb-cell sort="20261210"><span class="hbct__l1">10.12.2026</span></hb-cell>
@@ -122,8 +128,8 @@
         <hb-cell><a class="hbct__l1" href="37-agenty-list.html" data-roles="admin rpo mpo">Денис Орлов</a><a class="hbct__l2" href="#site" data-roles="admin rpo mpo">denis-orlov.example.com</a></hb-cell>
         <hb-cell><hb-badge tone="warn" data-f="$.status">Агент выключен</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="ok">В списке</hb-badge></hb-cell>
-        <hb-cell sort="6"><span class="hbct__l1">6</span><span class="hbct__l2">было 6</span></hb-cell>
-        <hb-cell sort="2"><span class="hbct__l1">2</span><span class="hbct__l2">было 3</span></hb-cell>
+        <hb-cell sort="6"><span class="hbct__l1"><button type="button" class="btn btn--link btn--t" data-open="sq-req" aria-label="Денис Орлов: обращения, 6">6</button></span><span class="hbct__l2">было 6</span></hb-cell>
+        <hb-cell sort="2"><span class="hbct__l1"><button type="button" class="btn btn--link btn--t" data-open="sq-cl" aria-label="Денис Орлов: клиенты, 2">2</button></span><span class="hbct__l2">было 3</span></hb-cell>
         <hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell>
         <hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell>
         <hb-cell sort="20261207"><span class="hbct__l1">07.12.2026</span></hb-cell>
@@ -138,8 +144,8 @@
         <hb-cell><a class="hbct__l1" href="37-agenty-list.html" data-roles="admin rpo mpo">Анна Петрова</a><a class="hbct__l2" href="#site" data-roles="admin rpo mpo">anna-petrova.example.com</a></hb-cell>
         <hb-cell><hb-badge tone="warn" data-f="$.status">Агент выключен</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="muted">Не требуется</hb-badge><span class="hbct__l2">Агент выключен</span></hb-cell>
-        <hb-cell sort="3"><span class="hbct__l1">3</span><span class="hbct__l2">было 7</span></hb-cell>
-        <hb-cell sort="1"><span class="hbct__l1">1</span><span class="hbct__l2">было 2</span></hb-cell>
+        <hb-cell sort="3"><span class="hbct__l1"><button type="button" class="btn btn--link btn--t" data-open="sq-req" aria-label="Анна Петрова: обращения, 3">3</button></span><span class="hbct__l2">было 7</span></hb-cell>
+        <hb-cell sort="1"><span class="hbct__l1"><button type="button" class="btn btn--link btn--t" data-open="sq-cl" aria-label="Анна Петрова: клиенты, 1">1</button></span><span class="hbct__l2">было 2</span></hb-cell>
         <hb-cell sort="0"><span class="hbct__l1">0</span></hb-cell>
         <hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell>
         <hb-cell sort="20261205"><span class="hbct__l1">05.12.2026</span></hb-cell>
@@ -187,6 +193,18 @@
 
   <hb-list-foot slot="foot" from="1" to="7" total="7" page="1" pages="1" data-cnt="site.status=published,off,draft,disabled"></hb-list-foot>
 </hb-list-screen>
+<hb-drawer id="sq-req" title="Обращения сайта" width="720">
+<div class="stack"><table class="tbl tbl--stack"><thead><tr><th>Дата</th><th>Имя</th><th>Сайт агента</th><th>Откуда</th><th>Кто</th></tr></thead><tbody><template data-repeat="srq|site={$}"><tr><td data-label="Дата">{$.date}</td><td data-label="Имя">{$.name}</td><td data-label="Сайт агента">{$.who}</td><td data-label="Откуда">{$.src}</td><td data-label="Кто">{$.kind}</td></tr></template></tbody></table></div>
+</hb-drawer>
+<hb-drawer id="sq-cl" title="Клиенты с сайта" width="720">
+<div class="stack"><table class="tbl tbl--stack"><thead><tr><th>Дата</th><th>Имя</th><th>Сайт агента</th><th>Откуда</th><th>Кто</th></tr></thead><tbody><template data-repeat="srq|site={$}&client=1"><tr><td data-label="Дата">{$.date}</td><td data-label="Имя">{$.name}</td><td data-label="Сайт агента">{$.who}</td><td data-label="Откуда">{$.src}</td><td data-label="Кто">{$.kind}</td></tr></template></tbody></table></div>
+</hb-drawer>
+<hb-drawer id="sq-allreq" title="Обращения по всем сайтам" width="720">
+<div class="stack"><table class="tbl tbl--stack"><thead><tr><th>Дата</th><th>Имя</th><th>Сайт агента</th><th>Откуда</th><th>Кто</th></tr></thead><tbody><template data-repeat="srq|exists=1"><tr><td data-label="Дата">{$.date}</td><td data-label="Имя">{$.name}</td><td data-label="Сайт агента">{$.who}</td><td data-label="Откуда">{$.src}</td><td data-label="Кто">{$.kind}</td></tr></template></tbody></table></div>
+</hb-drawer>
+<hb-drawer id="sq-allcl" title="Клиенты по всем сайтам" width="720">
+<div class="stack"><table class="tbl tbl--stack"><thead><tr><th>Дата</th><th>Имя</th><th>Сайт агента</th><th>Откуда</th><th>Кто</th></tr></thead><tbody><template data-repeat="srq|client=1"><tr><td data-label="Дата">{$.date}</td><td data-label="Имя">{$.name}</td><td data-label="Сайт агента">{$.who}</td><td data-label="Откуда">{$.src}</td><td data-label="Кто">{$.kind}</td></tr></template></tbody></table></div>
+</hb-drawer>
 <hb-panel title="Журнал сайтов" data-live-only><hb-day-timeline label="Журнал сайтов" data-events="site:s1,site:s2,site:s3,site:s4,site:s5,site:s6,site:s7"></hb-day-timeline></hb-panel>
 
 <div data-mock-only>

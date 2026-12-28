@@ -14,7 +14,7 @@
   var ROLES = [
     ["admin", "Админ"], ["fin", "Финансист"], ["rpo", "Рук. партнёрского"], ["mpo", "Менеджер партнёрского"],
     ["rk", "Рук. контента"], ["mk", "Менеджер контента"], ["rm", "Рук. маркетинга"], ["mar", "Маркетолог"],
-    ["smm", "SMM"], ["mi", "Интеграции"], ["compl", "Комплаенс"], ["utv", "Утверждение выплат"]
+    ["smm", "SMM"], ["mi", "Интеграции"], ["compl", "Комплаенс"], ["utv", "Утверждение выплат"], ["okk", "ОКК"]
   ];
   var NS = (function () { try { return sessionStorage.getItem("hb-ns") || ""; } catch (e) { return ""; } })(); /* своё пространство ключей для вкладки (параллельные проверки) */
   var KEY = "hbmock-role" + NS;
@@ -55,10 +55,20 @@
     loadScript("live-data.js", function () {
       var files = (window.HBLIVE_FILES || []).slice();
       (function next() {
-        if (!files.length) { loadScript("live.js", function () {}); return; }
+        if (!files.length) { loadScript("live.js", loadExtras); return; }
         loadScript(files.shift(), next);
       })();
     });
+  }
+  /* общий поиск нужен везде; сохранённые виды и колонки - там, где страница их объявила */
+  function loadExtras() {
+    if (!EMBED) loadScript("search.js", function () {});
+    loadScript("typeset.js", function () {});
+    loadScript("req-actions.js", function () {});
+    if (document.querySelector(".hblbar")) loadScript("compact.js", function () {});
+    var cols = !window.HBCols; /* таблицы некоторых страниц (89) строятся позже, поэтому колонки нужны всегда */
+    var views = function () { if (document.querySelector("[data-views]")) loadScript("views.js", function () {}); };
+    if (cols) loadScript("columns.js", views); else views();
   }
   /* Компоненты кита, которые хранят дочерние теги данными (hb-app-tree, hb-col-table ...), отбрасывают <template data-repeat> при отрисовке.
      Пока кит ещё не отрисовал страницу, такой компонент оборачивается в div[data-live-host] с чистой копией: live.js собирает его заново по данным. */
@@ -99,6 +109,10 @@
   /* права роли на элементы страницы; вызывается и из live.js после перерисовки шаблонов data-repeat */
   function applyRoleEls(r) {
     r = r || role();
+    /* ОКК (отдел контроля качества): видит то же, что менеджер партнёрского отдела, но действий у него нет (okkLock ниже) */
+    var okk = r === "okk";
+    document.querySelectorAll("[data-okk]").forEach(function (x) { x.removeAttribute("data-okk"); x.classList.remove("is-readonly"); x.disabled = false; x.removeAttribute("title"); });
+    if (okk) r = "mpo";
     /* data-hb-except: виден всем, кроме перечисленных ролей (имя клиента в узле дерева: ссылка своим, текст остальным) */
     document.querySelectorAll("[data-hb-except]").forEach(function (x) { x.hidden = words(x.getAttribute("data-hb-except")).indexOf(r) >= 0; });
     document.querySelectorAll("[data-roles],[data-view]").forEach(function (el) {
@@ -109,11 +123,95 @@
       /* панель невыбранной вкладки остаётся скрытой, даже если роль её видит */
       var tab = el.id ? document.querySelector('[role="tab"][aria-controls="' + el.id + '"]') : null;
       var offTab = !!tab && tab.getAttribute("aria-selected") !== "true";
-      el.hidden = !maySee || offTab;
+      /* панель массовых действий без отмеченных строк остаётся скрытой, даже если роль её видит */
+      var idle = el.classList.contains("hbbulk") && !document.querySelector("#" + el.getAttribute("data-for") + " [data-hb-pick]:checked");
+      el.hidden = !maySee || offTab || idle;
       var ro = maySee && !mayDo;
       el.classList.toggle("is-readonly", ro);
-      if ("disabled" in el) el.disabled = ro;
+      if ("disabled" in el) el.disabled = ro || el.hasAttribute("data-blocked"); /* data-blocked: действие временно нельзя, причина рядом */
+      /* без права переключатель не показывается (П9): вместо него плашка его состояния */
+      if (el.matches("label.switch")) {
+        var st = el.parentElement.querySelector(":scope > [data-ro-badge]"), txt = el.textContent.trim();
+        if (!ro || !maySee) { if (st) st.remove(); }
+        else {
+          if (!st) { st = document.createElement("span"); st.setAttribute("data-ro-badge", ""); el.after(st); }
+          var html = window.HB.badgeHtml(txt, el.querySelector("input:checked") ? "ok" : "muted");
+          if (st.innerHTML !== html) st.innerHTML = html;
+        }
+      }
       if (ro) el.setAttribute("title", "Только просмотр"); else if (el.getAttribute("title") === "Только просмотр") el.removeAttribute("title");
+    });
+    /* финансист в заявках только смотрит (таблица прав на 80): запирается всё действующее, кроме того, где он назван в data-roles */
+    var finView = r === "fin" && document.body.getAttribute("data-section") === "zayavki";
+    if (okk || finView) okkLock(finView ? "fin" : "");
+    valueMenus(okk);
+    closedLinks(okk ? "okk" : r);
+  }
+
+  /* внутренняя ссылка на страницу, закрытую роли, не показывается ссылкой: текст остаётся текстом, кнопка-ссылка прячется.
+     Права берутся из data-page-roles самой целевой страницы (читается один раз за вкладку). */
+  var PAGE_ROLES = {};
+  function pageRoles(file, done) {
+    var cached = PAGE_ROLES[file];
+    if (cached === undefined) {
+      PAGE_ROLES[file] = null; /* загружается */
+      fetch(file).then(function (x) { return x.ok ? x.text() : ""; }).then(function (h) {
+        var m = /<body[^>]*\sdata-page-roles="([^"]*)"/.exec(h);
+        PAGE_ROLES[file] = m ? words(m[1]) : [];
+        applyRoleEls();
+      }).catch(function () { PAGE_ROLES[file] = []; /* без сервера права страницы не прочитать: ссылка остаётся */ });
+    } else if (cached) done(cached);
+  }
+  function closedLinks(r) {
+    document.querySelectorAll("a[href],a[data-closed-link]").forEach(function (a) {
+      var href = a.getAttribute("data-closed-link") || a.getAttribute("href") || "";
+      var m = /^(\d\d-[\w-]+\.html)([?#]|$)/.exec(href);
+      if (!m) return;
+      pageRoles(m[1], function (roles) {
+        var closed = roles.length > 0 && roles.indexOf(r) < 0, was = a.hasAttribute("data-closed-link");
+        if (closed === was) return;
+        if (closed) {
+          a.setAttribute("data-closed-link", href); a.removeAttribute("href");
+          if (a.hasAttribute("data-card")) { a.setAttribute("data-card-closed", a.getAttribute("data-card")); a.removeAttribute("data-card"); }
+        } else {
+          a.setAttribute("href", href); a.removeAttribute("data-closed-link");
+          if (a.hasAttribute("data-card-closed")) { a.setAttribute("data-card", a.getAttribute("data-card-closed")); a.removeAttribute("data-card-closed"); }
+        }
+      });
+    });
+  }
+
+  /* меню значения в строке (hbval): если роли не доступен ни один пункт, остаётся обычное значение без стрелки */
+  function valueMenus(okk) {
+    document.querySelectorAll(".hbmenu > button.hbval").forEach(function (b) {
+      var shut = okk || !Array.prototype.some.call(b.parentElement.querySelectorAll(".hbmenu__i"), function (i) { return !i.hidden && !i.disabled && !i.classList.contains("is-readonly"); });
+      if (shut === b.hasAttribute("data-ro-val") && (!shut || b.disabled)) return;
+      b.toggleAttribute("data-ro-val", shut);
+      b.classList.toggle("is-readonly", shut);
+      b.disabled = shut;
+      if (shut) b.setAttribute("title", "Только просмотр"); else b.removeAttribute("title");
+    });
+  }
+
+  /* действие меняет данные: запись поля (кроме выбранной вкладки page:*.tab), запись в историю, пакет по отмеченным строкам */
+  function changes(acts) {
+    return String(acts || "").split(";").some(function (op) { return !/^\s*ui:/.test(op) && (/^\s*(log:|each:|ifn?o?t?:)/.test(op) || (/^\s*[^;:=!\s]*(:[\w-]+)?\.\w+=/.test(op) && !/\.tab=/.test(op))); });
+  }
+  function okkLock(named) {
+    document.querySelectorAll("[data-act],[data-opt-act],[data-act-change],[data-open],[data-hb-pick],[data-wa-first],.cc-chat textarea,.cc-chat button,[data-view~=fin]").forEach(function (el) {
+      var tid = el.getAttribute("data-open") || (/(?:^|;)\s*open:\s*#?([\w-]+)/.exec(el.getAttribute("data-act") || "") || [])[1];
+      var target = tid && document.getElementById(tid);
+      /* в переписке слушать голосовые и открывать файлы и фото можно: это чтение (реакции остаются закрыты) */
+      if (el.matches(".voice__btn") || (el.matches(".cc-chat .bub button") && !el.closest(".rx__add,.rx__pills"))) return;
+      if (named && words(el.getAttribute("data-roles")).indexOf(named) >= 0) return;
+      /* data-view="fin": действие, которое финансисту только показано, смотрящему тоже закрыто («Разобрать») */
+      var lock = el.matches("[data-hb-pick],[data-wa-first],.cc-chat textarea,.cc-chat button,[data-view~=fin]") || !!(target && (target.matches(".modal") || target.localName === "hb-modal" || target.localName === "hb-confirm") && (!named || target.querySelector("input,textarea,.cs,[data-act],.btn--acc,.btn--danger") || target.hasAttribute("data-act"))) ||
+        ["data-act", "data-opt-act", "data-act-change"].some(function (a) { return changes(el.getAttribute(a)); });
+      if (!lock) return;
+      el.setAttribute("data-okk", "");
+      el.classList.add("is-readonly");
+      el.disabled = true;
+      el.setAttribute("title", "Только просмотр");
     });
   }
 
@@ -130,7 +228,7 @@
     bar.addEventListener("click", function (e) {
       if (e.target.closest("[data-mock-reset]")) {
         if (!window.confirm("Вернуть все данные демо к началу?")) return;
-        try { localStorage.removeItem(LIVE_KEY); } catch (err) { /* нечего очищать */ }
+        try { localStorage.removeItem(LIVE_KEY); localStorage.removeItem("hbmock-form"); } catch (err) { /* нечего очищать */ }
         location.reload();
         return;
       }
@@ -149,7 +247,7 @@
     if (!document.getElementById("mock-closed")) {
       var c = document.createElement("div");
       c.id = "mock-closed"; c.hidden = true;
-      c.innerHTML = '<p class="empty">Эта страница закрыта выбранной роли: пункта нет в меню, прямая ссылка ведёт на домашнюю страницу роли.</p>';
+      c.innerHTML = '<p class="empty">У вашей роли нет доступа к этой странице. Если она нужна для работы, попросите доступ у администратора: роли сотрудников меняет он.</p>';
       var main = document.querySelector(".kab__main") || document.body;
       main.appendChild(c);
     }

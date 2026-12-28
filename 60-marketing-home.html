@@ -13,6 +13,25 @@
 <hb-notice tone="err" icon="alert-triangle" title="Publora не отвечает с 09:12" data-roles="admin rm mar" data-show-if="mkconn:publora.status=down">Публикации в соцсети ждут восстановления сервиса.<a slot="action" class="btn btn--s" href="71-marketing-ops.html" data-roles="admin rm mar">Подключения</a></hb-notice>
 <hb-notice tone="warn" icon="alert-triangle" title="Израсходовано больше 80% потолка" data-roles="admin rm mar" data-show-if="mkcfg:spend.over=1">Сборки идут до потолка месяца.<a slot="action" class="btn btn--s" href="71-marketing-ops.html" data-roles="admin rm mar">Расходы</a></hb-notice>
 
+<hb-panel title="Что ждёт меня" tip="Строка с нулём не рисуется. 200 и больше показывается как «200+»." data-roles="admin rm mar smm">
+  <hb-col-table id="waiting" label="Что ждёт решения" min-width="320px">
+    <hb-col key="what" label="Что" primary width="minmax(196px, 1.4fr)"></hb-col>
+    <hb-col key="n" label="Сколько" width="100px"></hb-col>
+    <hb-row key="review">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">На согласовании</a><span class="hbct__l2">стадия «Согласование»</span></hb-cell>
+      <hb-cell><hb-badge tone="warn" data-mock-only>4</hb-badge><hb-badge tone="warn" data-live-only data-cnt="mat.stage=approval & mat.archived=0">3</hb-badge></hb-cell>
+    </hb-row>
+    <hb-row key="approved">
+      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Ждёт выхода</a><span class="hbct__l2">стадия «Публикация»</span></hb-cell>
+      <hb-cell><hb-badge tone="muted" data-mock-only>3</hb-badge><hb-badge tone="muted" data-live-only data-cnt="mat.stage=publication & mat.archived=0 & mat.pub=-">2</hb-badge></hb-cell>
+    </hb-row>
+    <hb-row key="errors" tone="err">
+      <hb-cell><a class="hbct__l1" href="71-marketing-ops.html" data-roles="admin rm mar">Задачи с ошибкой</a><span class="hbct__l1" data-hb-except="admin rm mar">Задачи с ошибкой</span><span class="hbct__l2">разбор на странице расходов</span></hb-cell>
+      <hb-cell><hb-badge tone="err">200+</hb-badge></hb-cell>
+    </hb-row>
+  </hb-col-table>
+</hb-panel>
+
 <hb-kpi-grid cols="4" data-roles="admin rm mar smm">
   <hb-kpi label="В сборке" value="3" tone="warn" note="1 стоит дольше 60 секунд" data-cnt="mat.build=building,stuck" data-show-if="mat:phuket-investor-stories.build=stuck"></hb-kpi>
   <hb-kpi label="В сборке" value="3" tone="warn" note="все идут" data-cnt="mat.build=building,stuck" data-live-only data-show-if="mat:phuket-investor-stories.build!=stuck"></hb-kpi>
@@ -95,24 +114,6 @@
 </hb-panel>
 </div>
 <div class="stack">
-<hb-panel title="Что ждёт меня" tip="Строка с нулём не рисуется. 200 и больше показывается как «200+»." data-roles="admin rm mar smm">
-  <hb-col-table id="waiting" label="Что ждёт решения" min-width="320px">
-    <hb-col key="what" label="Что" primary width="minmax(196px, 1.4fr)"></hb-col>
-    <hb-col key="n" label="Сколько" width="100px"></hb-col>
-    <hb-row key="review">
-      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">На согласовании</a><span class="hbct__l2">стадия «Согласование»</span></hb-cell>
-      <hb-cell><hb-badge tone="warn" data-mock-only>4</hb-badge><hb-badge tone="warn" data-live-only data-cnt="mat.stage=approval & mat.archived=0">3</hb-badge></hb-cell>
-    </hb-row>
-    <hb-row key="approved">
-      <hb-cell><a class="hbct__l1" href="61-marketing-content.html">Ждёт выхода</a><span class="hbct__l2">стадия «Публикация»</span></hb-cell>
-      <hb-cell><hb-badge tone="muted" data-mock-only>3</hb-badge><hb-badge tone="muted" data-live-only data-cnt="mat.stage=publication & mat.archived=0 & mat.pub=-">2</hb-badge></hb-cell>
-    </hb-row>
-    <hb-row key="errors" tone="err">
-      <hb-cell><a class="hbct__l1" href="71-marketing-ops.html" data-roles="admin rm mar">Задачи с ошибкой</a><span class="hbct__l1" data-hb-except="admin rm mar">Задачи с ошибкой</span><span class="hbct__l2">ссылка у ролей с расходами</span></hb-cell>
-      <hb-cell><hb-badge tone="err">200+</hb-badge></hb-cell>
-    </hb-row>
-  </hb-col-table>
-</hb-panel>
 
 <hb-panel title="Последние материалы" tip="До шести материалов, не архивных и не собирающихся сейчас." data-roles="admin rm mar smm">
   <hb-col-table id="recent" label="Последние материалы" min-width="360px">

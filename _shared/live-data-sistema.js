@@ -367,6 +367,7 @@ HBLiveDefine({
   seed: {
    "page:sistema-staff": {},
    "staff:anna": {
+    "handover": "настройки панели и 2 утверждения",
     "name": "Анна Петрова",
     "email": "anna.petrova@housebook.example",
     "role": "Администратор",
@@ -378,6 +379,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "staff:ilya": {
+    "handover": "14 открытых заявок, 3 партнёра без замены",
     "name": "Илья Волков",
     "email": "ilya.v@housebook.test",
     "role": "Администратор",
@@ -389,6 +391,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "staff:sergey": {
+    "handover": "9 открытых заявок в ОАЭ",
     "name": "Сергей Ким",
     "email": "sergey.k@housebook.test",
     "role": "Администратор",
@@ -400,6 +403,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "staff:daria": {
+    "handover": "5 поступлений в работе",
     "name": "Дарья Лебедева",
     "email": "daria.l@housebook.test",
     "role": "Администратор",
@@ -411,6 +415,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "staff:oleg": {
+    "handover": "2 проверки получателей",
     "name": "Олег Карпов",
     "email": "oleg.k@housebook.test",
     "role": "Администратор",
@@ -433,6 +438,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "staff:maria": {
+    "handover": "7 карточек проектов на разборе",
     "name": "Мария Седова",
     "email": "maria.s@housebook.test",
     "role": "Администратор",
@@ -444,6 +450,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "staff:pavel": {
+    "handover": "3 статьи в очереди",
     "name": "Павел Зимин",
     "email": "pavel.z@housebook.test",
     "role": "Администратор",
@@ -455,6 +462,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "staff:elena": {
+    "handover": "4 кампании и 2 рассылки",
     "name": "Елена Орлова",
     "email": "elena.o@housebook.test",
     "role": "Администратор",
@@ -466,6 +474,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "staff:timur": {
+    "handover": "6 материалов в производстве",
     "name": "Тимур Беков",
     "email": "timur.b@housebook.test",
     "role": "Администратор",
@@ -477,6 +486,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "staff:alina": {
+    "handover": "3 публикации в очереди",
     "name": "Алина Громова",
     "email": "alina.g@housebook.test",
     "role": "Администратор",
@@ -488,6 +498,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "staff:roman": {
+    "handover": "очередь Bitrix24 и 2 источника фида",
     "name": "Роман Исаев",
     "email": "roman.i@housebook.test",
     "role": "Администратор",
@@ -499,6 +510,7 @@ HBLiveDefine({
     "exists": "1"
    },
    "staff:kirill": {
+    "handover": "ничего",
     "name": "Кирилл Назаров",
     "email": "kirill.n@housebook.test",
     "role": "Разработчик",
@@ -520,6 +532,7 @@ HBLiveDefine({
     "login": "входа не было",
     "exists": "0"
    },
+   "xcfg:who": {"p0": "Анна Петрова, 09.12", "p1": "Илья Волков, 08.12", "p2": "Анна Петрова, 12.12", "p3": "Анна Петрова, 02.12", "p4": "Мария Седова, 28.11", "p5": "Анна Петрова, 05.12", "p6": "Илья Волков, 11.12", "p7": "Роман Исаев, 10.12", "p8": "Роман Исаев, 04.12", "p9": "Анна Петрова, 14.12", "p10": "Анна Петрова, 30.11", "p11": "Анна Петрова, 01.12", "p12": "Анна Петрова, 13.12", "p13": "Анна Петрова, 01.12", "p14": "Дарья Лебедева, 07.12", "p15": "Елена Орлова, 03.12", "p16": "Илья Волков, 27.11"},
    "srule:m1": {
     "group": "msg",
     "name": "WhatsApp ОАЭ: Blue Marina",
@@ -642,7 +655,7 @@ HBLiveDefine({
    },
    "srule:m7": {
     "group": "msg",
-    "name": "WhatsApp Таиланд: реклама, к Closer",
+    "name": "WhatsApp Таиланд: реклама, партнёру",
     "on": "1",
     "edited": "0",
     "exists": "1",
@@ -1429,7 +1442,7 @@ HBLiveDefine({
     "num": "ОС-147",
     "cat": "Не могу работать",
     "title": "Не открывается карточка заявки",
-    "role": "Closer",
+    "role": "Локальный партнёр",
     "filed": "12.12.2026, 10:45",
     "body": "После входа нажимаю на заявку HB-30141, окно открывается и сразу закрывается. Работать с клиентами не могу.",
     "need": "1",
@@ -1452,7 +1465,7 @@ HBLiveDefine({
     "num": "ОС-148",
     "cat": "Требует разбора",
     "title": "Обращение без разбора",
-    "role": "Sourcer",
+    "role": "Агент",
     "filed": "12.12.2026, 11:02",
     "body": "Текст обращения ждёт разбора.",
     "need": "0",
@@ -1498,7 +1511,7 @@ HBLiveDefine({
     "num": "ОС-141",
     "cat": "Работает не так",
     "title": "Платёж показывается дважды",
-    "role": "Sourcer",
+    "role": "Агент",
     "filed": "09.12.2026, 16:20",
     "body": "В карточке заявки один и тот же платёж стоит два раза.",
     "need": "0",
@@ -1521,7 +1534,7 @@ HBLiveDefine({
     "num": "ОС-139",
     "cat": "Неудобно или непонятно",
     "title": "Не найти фильтр по странам",
-    "role": "Closer",
+    "role": "Локальный партнёр",
     "filed": "08.12.2026, 12:10",
     "body": "Фильтр по странам спрятан, искал долго.",
     "need": "0",
@@ -1567,7 +1580,7 @@ HBLiveDefine({
     "num": "ОС-128",
     "cat": "Спор о комиссии",
     "title": "Не сошлась комиссия по покупке",
-    "role": "Sourcer",
+    "role": "Агент",
     "filed": "06.12.2026, 15:40",
     "body": "Комиссия в выплате меньше, чем в договоре.",
     "need": "0",
@@ -1613,7 +1626,7 @@ HBLiveDefine({
     "num": "ОС-118",
     "cat": "Не понимаю, как это работает",
     "title": "Как считается срок брони",
-    "role": "Sourcer",
+    "role": "Агент",
     "filed": "01.12.2026, 10:00",
     "body": "Не понимаю, как считается срок брони.",
     "need": "0",
@@ -1636,7 +1649,7 @@ HBLiveDefine({
     "num": "ОС-109",
     "cat": "Есть предложение",
     "title": "Добавить экспорт в Excel",
-    "role": "Closer",
+    "role": "Локальный партнёр",
     "filed": "29.11.2026, 17:20",
     "body": "Добавьте выгрузку заявок в Excel.",
     "need": "0",
@@ -1659,7 +1672,7 @@ HBLiveDefine({
     "num": "ОС-103",
     "cat": "Работает не так",
     "title": "Статус заявки не меняется",
-    "role": "Sourcer",
+    "role": "Агент",
     "filed": "27.11.2026, 11:10",
     "body": "Статус заявки не меняется после действия.",
     "need": "0",
@@ -1682,7 +1695,7 @@ HBLiveDefine({
     "num": "ОС-98",
     "cat": "Работает не так",
     "title": "Не сохраняется фильтр заявок",
-    "role": "Sourcer",
+    "role": "Агент",
     "filed": "20.11.2026, 17:30",
     "body": "Фильтр заявок снова не сохраняется после выхода.",
     "need": "0",
@@ -1705,7 +1718,7 @@ HBLiveDefine({
     "num": "ОС-112",
     "cat": "Работает не так",
     "title": "Не уходит уведомление о брони",
-    "role": "Closer",
+    "role": "Локальный партнёр",
     "filed": "29.11.2026, 09:40",
     "body": "После брони уведомление клиенту не приходит.",
     "need": "0",
@@ -1728,7 +1741,7 @@ HBLiveDefine({
     "num": "ОС-115",
     "cat": "Не понимаю, как это работает",
     "title": "Как закрепить клиента за агентом",
-    "role": "Sourcer",
+    "role": "Агент",
     "filed": "30.11.2026, 12:00",
     "body": "Не понимаю, как закрепить клиента за агентом.",
     "need": "0",
@@ -1774,7 +1787,7 @@ HBLiveDefine({
     "num": "ОС-130",
     "cat": "Долго грузится",
     "title": "Карточка заявки открывается долго",
-    "role": "Closer",
+    "role": "Локальный партнёр",
     "filed": "02.12.2026, 09:30",
     "body": "Карточка заявки открывается секунд десять.",
     "need": "0",
@@ -1797,7 +1810,7 @@ HBLiveDefine({
     "num": "ОС-134",
     "cat": "Спор о комиссии",
     "title": "Комиссия посчитана без бонуса",
-    "role": "Sourcer",
+    "role": "Агент",
     "filed": "03.12.2026, 15:45",
     "body": "В выплате не учтён бонус по договору с застройщиком.",
     "need": "0",
@@ -1843,7 +1856,7 @@ HBLiveDefine({
     "num": "ОС-138",
     "cat": "Работает не так",
     "title": "Фильтр по цене сбрасывается",
-    "role": "Sourcer",
+    "role": "Агент",
     "filed": "04.12.2026, 16:00",
     "body": "После перехода на другую страницу фильтр по цене сбрасывается.",
     "need": "0",
@@ -1866,7 +1879,7 @@ HBLiveDefine({
     "num": "ОС-143",
     "cat": "Есть предложение",
     "title": "Показывать срок сдачи в списке",
-    "role": "Sourcer",
+    "role": "Агент",
     "filed": "07.12.2026, 10:15",
     "body": "Хочу видеть срок сдачи прямо в списке проектов.",
     "need": "0",
@@ -1889,7 +1902,7 @@ HBLiveDefine({
     "num": "ОС-144",
     "cat": "Нужно доработать",
     "title": "Добавить фильтр по застройщику",
-    "role": "Closer",
+    "role": "Локальный партнёр",
     "filed": "07.12.2026, 14:50",
     "body": "В списке проектов нужен фильтр по застройщику.",
     "need": "0",
@@ -1935,7 +1948,7 @@ HBLiveDefine({
     "num": "ОС-150",
     "cat": "Ошибка в данных",
     "title": "Неверная цена за метр в проекте",
-    "role": "Sourcer",
+    "role": "Агент",
     "filed": "12.12.2026, 12:05",
     "body": "В проекте цена за метр указана на 15% ниже, чем в прайсе застройщика.",
     "need": "0",
@@ -1998,3 +2011,70 @@ HBLiveDefine({
    "page:sistema-feedback": {}
   }
 });
+/* получатели уведомлений (86), страны правил (81, 84), схемы по странам (17), рабочее время (36), обращения с сайтов агентов (42) */
+HBLiveDefine({"seed":{"srule:m1":{"country":"ОАЭ"},"srule:m2":{"country":"Без страны"},"srule:m3":{"country":"Без страны"},"srule:m4":{"country":"Без страны"},"srule:m5":{"country":"Без страны"},"srule:m6":{"country":"Без страны"},"srule:m7":{"country":"Таиланд"},"srule:m8":{"country":"Без страны"},"srule:m9":{"country":"Без страны"},"srule:m10":{"country":"Без страны"},"srule:m11":{"country":"Таиланд"},"srule:m12":{"country":"ОАЭ"},"srule:m13":{"country":"Без страны"},"srule:m14":{"country":"Без страны"},"srule:m15":{"country":"Без страны"},"srule:l1":{"country":"ОАЭ"},"srule:l2":{"country":"Таиланд"},"srule:l3":{"country":"ОАЭ"},"srule:l4":{"country":"Без страны"},"srule:l5":{"country":"Без страны"},"srule:l6":{"country":"Без страны"},"tgr:anna":{"on":"1","name":"Анна Петрова","exists":"1"},"tgr:ilya":{"on":"1","name":"Илья Волков","exists":"1"},"tgr:sergey":{"on":"1","name":"Сергей Ким","exists":"1"},"tgr:daria":{"on":"0","name":"Дарья Лебедева","exists":"1"},"tgr:elena":{"on":"0","name":"Елена Орлова","exists":"1"},"tgr:roman":{"on":"0","name":"Роман Исаев","exists":"1"},"tgr:kirill":{"on":"0","name":"Кирилл Назаров","exists":"1"},"worktime:rule":{"skip":"0","exists":"1"},"rsch:ae":{"s":"4","exists":"1"},"rsch:th":{"s":"4","exists":"1"},"rsch:es":{"s":"4","exists":"1"},"rsch:tr":{"s":"4","exists":"1"},"rsch:pt":{"s":"4","exists":"1"},"srq:s1-1":{"site":"site:s1","date":"11.12.2026","name":"Антон Морозов","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-2":{"site":"site:s1","date":"11.12.2026","name":"Мария Юдина","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-3":{"site":"site:s1","date":"11.12.2026","name":"Игорь Панин","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-4":{"site":"site:s1","date":"11.12.2026","name":"Елена Ковач","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-5":{"site":"site:s1","date":"11.12.2026","name":"Роман Белов","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-6":{"site":"site:s1","date":"10.12.2026","name":"Дарина Левина","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-7":{"site":"site:s1","date":"10.12.2026","name":"Степан Исаев","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-8":{"site":"site:s1","date":"10.12.2026","name":"Полина Носкова","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-9":{"site":"site:s1","date":"10.12.2026","name":"Артём Гусев","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-10":{"site":"site:s1","date":"10.12.2026","name":"Лидия Соболева","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-11":{"site":"site:s1","date":"09.12.2026","name":"Георгий Лыков","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-12":{"site":"site:s1","date":"09.12.2026","name":"Яна Морозова","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-13":{"site":"site:s1","date":"09.12.2026","name":"Виктор Юдин","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-14":{"site":"site:s1","date":"09.12.2026","name":"Антон Панин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-15":{"site":"site:s1","date":"09.12.2026","name":"Мария Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-16":{"site":"site:s1","date":"08.12.2026","name":"Игорь Белов","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-17":{"site":"site:s1","date":"08.12.2026","name":"Елена Левина","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-18":{"site":"site:s1","date":"08.12.2026","name":"Роман Исаев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-19":{"site":"site:s1","date":"08.12.2026","name":"Дарина Носкова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-20":{"site":"site:s1","date":"08.12.2026","name":"Степан Гусев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-21":{"site":"site:s1","date":"07.12.2026","name":"Полина Соболева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-22":{"site":"site:s1","date":"07.12.2026","name":"Артём Лыков","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-23":{"site":"site:s1","date":"07.12.2026","name":"Лидия Морозова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-24":{"site":"site:s1","date":"07.12.2026","name":"Георгий Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-25":{"site":"site:s1","date":"07.12.2026","name":"Яна Панина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-26":{"site":"site:s1","date":"06.12.2026","name":"Виктор Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-27":{"site":"site:s1","date":"06.12.2026","name":"Антон Белов","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-28":{"site":"site:s1","date":"06.12.2026","name":"Мария Левина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-29":{"site":"site:s1","date":"06.12.2026","name":"Игорь Исаев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-30":{"site":"site:s1","date":"06.12.2026","name":"Елена Носкова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-31":{"site":"site:s1","date":"05.12.2026","name":"Роман Гусев","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-32":{"site":"site:s1","date":"05.12.2026","name":"Дарина Соболева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-33":{"site":"site:s1","date":"05.12.2026","name":"Степан Лыков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-34":{"site":"site:s1","date":"05.12.2026","name":"Полина Морозова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s2-1":{"site":"site:s2","date":"12.12.2026","name":"Артём Юдин","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-2":{"site":"site:s2","date":"12.12.2026","name":"Лидия Панина","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-3":{"site":"site:s2","date":"12.12.2026","name":"Георгий Ковач","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-4":{"site":"site:s2","date":"12.12.2026","name":"Яна Белова","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-5":{"site":"site:s2","date":"11.12.2026","name":"Виктор Левин","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-6":{"site":"site:s2","date":"11.12.2026","name":"Антон Исаев","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-7":{"site":"site:s2","date":"11.12.2026","name":"Мария Носкова","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-8":{"site":"site:s2","date":"10.12.2026","name":"Игорь Гусев","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-9":{"site":"site:s2","date":"10.12.2026","name":"Елена Соболева","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-10":{"site":"site:s2","date":"10.12.2026","name":"Роман Лыков","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-11":{"site":"site:s2","date":"10.12.2026","name":"Дарина Морозова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-12":{"site":"site:s2","date":"09.12.2026","name":"Степан Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-13":{"site":"site:s2","date":"09.12.2026","name":"Полина Панина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-14":{"site":"site:s2","date":"09.12.2026","name":"Артём Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-15":{"site":"site:s2","date":"08.12.2026","name":"Лидия Белова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-16":{"site":"site:s2","date":"08.12.2026","name":"Георгий Левин","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-17":{"site":"site:s2","date":"08.12.2026","name":"Яна Исаева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-18":{"site":"site:s2","date":"07.12.2026","name":"Виктор Носков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-19":{"site":"site:s2","date":"07.12.2026","name":"Антон Гусев","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-20":{"site":"site:s2","date":"07.12.2026","name":"Мария Соболева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-21":{"site":"site:s2","date":"07.12.2026","name":"Игорь Лыков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-22":{"site":"site:s2","date":"06.12.2026","name":"Елена Морозова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-23":{"site":"site:s2","date":"06.12.2026","name":"Роман Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-24":{"site":"site:s2","date":"06.12.2026","name":"Дарина Панина","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-25":{"site":"site:s2","date":"05.12.2026","name":"Степан Ковач","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-26":{"site":"site:s2","date":"05.12.2026","name":"Полина Белова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-27":{"site":"site:s2","date":"05.12.2026","name":"Артём Левин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s3-1":{"site":"site:s3","date":"10.12.2026","name":"Лидия Исаева","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-2":{"site":"site:s3","date":"10.12.2026","name":"Георгий Носков","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-3":{"site":"site:s3","date":"10.12.2026","name":"Яна Гусева","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-4":{"site":"site:s3","date":"09.12.2026","name":"Виктор Соболев","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-5":{"site":"site:s3","date":"09.12.2026","name":"Антон Лыков","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-6":{"site":"site:s3","date":"08.12.2026","name":"Мария Морозова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-7":{"site":"site:s3","date":"08.12.2026","name":"Игорь Юдин","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-8":{"site":"site:s3","date":"08.12.2026","name":"Елена Панина","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-9":{"site":"site:s3","date":"07.12.2026","name":"Роман Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-10":{"site":"site:s3","date":"07.12.2026","name":"Дарина Белова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-11":{"site":"site:s3","date":"06.12.2026","name":"Степан Левин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-12":{"site":"site:s3","date":"06.12.2026","name":"Полина Исаева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-13":{"site":"site:s3","date":"06.12.2026","name":"Артём Носков","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-14":{"site":"site:s3","date":"05.12.2026","name":"Лидия Гусева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-15":{"site":"site:s3","date":"05.12.2026","name":"Георгий Соболев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s4-1":{"site":"site:s4","date":"07.12.2026","name":"Яна Лыкова","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Денис Орлов","exists":"1"},"srq:s4-2":{"site":"site:s4","date":"07.12.2026","name":"Виктор Морозов","src":"Форма сайта","client":"1","kind":"Клиент","who":"Денис Орлов","exists":"1"},"srq:s4-3":{"site":"site:s4","date":"06.12.2026","name":"Антон Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s4-4":{"site":"site:s4","date":"06.12.2026","name":"Мария Панина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s4-5":{"site":"site:s4","date":"05.12.2026","name":"Игорь Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s4-6":{"site":"site:s4","date":"05.12.2026","name":"Елена Белова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s5-1":{"site":"site:s5","date":"05.12.2026","name":"Роман Левин","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Анна Петрова","exists":"1"},"srq:s5-2":{"site":"site:s5","date":"05.12.2026","name":"Дарина Исаева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Анна Петрова","exists":"1"},"srq:s5-3":{"site":"site:s5","date":"05.12.2026","name":"Степан Носков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Анна Петрова","exists":"1"}}});
+
+/* Страницы 81-84: «Проверка на образце» считает по правилам из списка сверху вниз и называет сработавшее */
+(function () {
+  if (typeof document === "undefined") return;
+  var LINES = { "16": "@housebook_global", "22": "@housebook_uae", "24": "@housebook_thailand", "20": "Partnership" };
+  var low = function (v) { return String(v || "").trim().toLowerCase(); };
+  function fields(panel) {
+    var f = {};
+    panel.querySelectorAll("input:not([type=hidden]):not([type=checkbox]), textarea").forEach(function (i) {
+      var l = (i.labels && i.labels[0] && i.labels[0].textContent) || i.getAttribute("aria-label") || ""; f[l.replace("*", "").trim()] = i.value;
+    });
+    panel.querySelectorAll(".cs").forEach(function (cs) {
+      var k = cs.querySelector("[id]"); if (k) f[k.id.indexOf("chk-ln") >= 0 ? "line" : "channel"] = window.HB.selectValue(cs);
+    });
+    return f;
+  }
+  function params(url) { try { return new URL(url).searchParams; } catch (e) { return new URLSearchParams(); } }
+  function match(e, f) {
+    var g = function (k) { var v = HBLive.get(e, k); return v === "-" || v == null ? "" : String(v); };
+    if (g("group") === "msg") {
+      if (low(f.channel).indexOf(low(g("channel"))) !== 0) return false;
+      var line = g("line");
+      if (line && line !== "любая линия" && LINES[f.line] !== line) return false;
+      if (g("cond") === "любое") return true; /* остальные условия (реклама, лид-форма) по тексту образца не проверить */
+      if (g("cond") !== "шаблон") return false;
+      var re = g("value").replace(/\.{3}$/, "").split(/\[[^\]]*\]/).map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join(".+");
+      return new RegExp(re, "i").test(f["Первое сообщение"] || "");
+    }
+    if (g("group") === "land") {
+      if (low(f["Хост лендинга"]) !== low(g("host"))) return false;
+      var form = low(f["Форма"]);
+      if (g("form1") && form !== low(g("form1")) && form !== low(g("form2"))) return false;
+      return !g("source") || low(f["Source"]) === low(g("source"));
+    }
+    var v = low(params(f["Адрес с метками"]).get(g("param")));
+    return !!v && g("value").split(/[,\n]/).some(function (x) {
+      x = low(x).trim(); var c = low(g("cond"));
+      return c.indexOf("содерж") === 0 ? v.indexOf(x) >= 0 : c.indexOf("начина") === 0 ? v.indexOf(x) === 0 : v === x;
+    });
+  }
+  function check(panel) {
+    var f = fields(panel), seen = {}, n = 0, hit = null;
+    var group = (location.pathname.match(/8([1-4])-/) || [])[1];
+    document.querySelectorAll('.kab__page [data-ent^="srule:"]').forEach(function (el) {
+      var e = el.getAttribute("data-ent");
+      if (hit || seen[e] || el.closest("dialog") || HBLive.get(e, "group") !== ["", "msg", "prov", "plat", "land"][group] || HBLive.get(e, "exists") === "0") return;
+      seen[e] = 1; n++;
+      if (HBLive.get(e, "on") !== "0" && match(e, f)) hit = { n: n, name: HBLive.get(e, "name"), e: e };
+    });
+    var box = document.getElementById("sr-verdict");
+    if (!box) {
+      box = document.createElement("p"); box.id = "sr-verdict"; box.setAttribute("role", "status");
+      (panel.querySelector(".ov-grid") || panel).appendChild(box);
+    }
+    panel.querySelectorAll(".ov-grid > [data-show-if], .ov-grid > .stack + .stack, .ov-grid > [data-hide-if]").forEach(function (x) { if (x !== box) x.style.display = "none"; });
+    var res = hit && ["prov", "plat"].map(function (k) { var v = HBLive.get(hit.e, k); return v && v !== "-" ? (k === "prov" ? "провайдер " : "площадка ") + v : ""; }).filter(Boolean).join(", ");
+    box.textContent = hit
+      ? "Сработало правило № " + hit.n + " «" + hit.name + "»" + (res ? ": " + res : "") + ". Правила выше не подошли, ниже не проверялись. Ничего не записано."
+      : "Не сработало ни одно правило из " + n + ": заявка попадёт в неразобранные или поле останется пустым. Ничего не записано.";
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("#sr-check-panel button.btn");
+    if (b && /Проверить/.test(b.textContent)) setTimeout(function () { check(document.getElementById("sr-check-panel")); }, 80);
+  });
+})();

@@ -7,16 +7,10 @@
 
 <p class="note">Кому уходят новые регистрации агентов и партнёров. <hb-info-tip text="Кому из партнёрского отдела уходят новые регистрации агентов и локальных партнёров и кто получает уведомление о регистрации"></hb-info-tip></p>
 
-<hb-notice icon="info" title="Экран открыт на просмотр" data-hb-except="admin rpo">Менять настройку может руководитель отдела. <hb-info-tip text="Настройку меняют руководитель партнёрского отдела (Дарья Осипова) и полный администратор. Дежурного ставит сотрудник партнёрского отдела. Вам видно, как раскладываются регистрации, и можно построить план переназначения"></hb-info-tip></hb-notice>
+<hb-notice icon="info" title="Экран открыт на просмотр" data-hb-except="admin rpo">Менять настройку может руководитель отдела. <hb-info-tip text="Настройку меняют руководитель партнёрского отдела (Дарья Осокина) и полный администратор. Дежурного ставит сотрудник партнёрского отдела. Вам видно, как раскладываются регистрации, и можно построить план переназначения"></hb-info-tip></hb-notice>
 
-<hb-kpi-grid cols="4" data-roles="admin rpo mpo rm mar mi">
-  <hb-kpi label="Сегодня" value="14.12.2026" note="дата распределения"></hb-kpi>
-  <hb-kpi label="Получатель" value="Илья Волков" note="следующая регистрация по кругу" tip="Получатель назначается по очереди и может отличаться от дежурного: дежурный отвечает за срочные вопросы." data-show-if="queue:main.mode=rotation"></hb-kpi>
-  <hb-kpi label="Получатель" value="Анна Петрова" note="все регистрации одному" data-live-only data-show-if="queue:main.mode=single"></hb-kpi>
-  <hb-kpi label="Получатель" value="По графику" note="круг по названным в периоде" data-live-only data-show-if="queue:main.mode=schedule"></hb-kpi>
-  <hb-kpi label="В отделе" value="5" note="менеджеров"></hb-kpi>
-  <hb-kpi label="В очереди" value="4" note="из 5 менеджеров" ring="80" data-cnt="queue.inQueue=1"></hb-kpi>
-</hb-kpi-grid>
+<p class="note">14.12.2026. <span data-show-if="queue:main.mode=rotation">Получатель: Илья Волков, следующая регистрация по кругу.</span> <span data-show-if="queue:main.mode=single">Получатель: Анна Петрова, все регистрации одному.</span> <span data-show-if="queue:main.mode=schedule">Получатель: По графику, круг по названным в периоде.</span> В очереди <span data-cnt="queue.inQueue=1">4</span> из 5 менеджеров.</p>
+
 
 <div class="ov-grid">
 <hb-panel title="Состав очереди" tip="Кто участвует в распределении новых регистраций. Снятая галочка выводит сотрудника из очереди во всех режимах, включая график, но не трогает под-роль и доступы: сотрудник по-прежнему менеджер партнёрского отдела и видит свои карточки, просто круг его пропускает. Уже закреплённые за ним люди и организации остаются за ним; снять такое закрепление можно на карточке" data-roles="admin rpo mpo rm mar mi">
@@ -25,28 +19,28 @@
     <hb-check data-f="$.inQueue" data-ent="queue:m-ilya" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" checked data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">Илья Волков, ilya.volkov@housebook.example <hb-badge tone="ok" data-show-if="queue:main.onduty=Илья Волков">Дежурный</hb-badge></hb-check>
     <hb-check data-f="$.inQueue" data-ent="queue:m-sergey" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" checked data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">Сергей Ким, sergey.kim@housebook.example <hb-badge tone="ok" data-show-if="queue:main.onduty=Сергей Ким">Дежурный</hb-badge></hb-check>
     <hb-check data-f="$.inQueue" data-ent="queue:m-maria" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">Мария Орлова, maria.orlova@housebook.example <hb-badge tone="warn">снят с очереди</hb-badge></hb-check>
-    <hb-check data-f="$.inQueue" data-ent="queue:m-darya" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" checked data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">Дарья Осипова, daria.osipova@housebook.example <hb-badge tone="ok" data-show-if="queue:main.onduty=Дарья Осипова">Дежурный</hb-badge></hb-check>
+    <hb-check data-f="$.inQueue" data-ent="queue:m-darya" data-act-change="$.inQueue=@value; log:queue:main|queue|users|in|Состав очереди изменён|{$.name}: {@value}" checked data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">Дарья Осокина, daria.osokina@housebook.example <hb-badge tone="ok" data-show-if="queue:main.onduty=Дарья Осокина">Дежурный</hb-badge></hb-check>
   </div>
   <p class="note" data-hb-except="admin rpo">Состав меняют руководитель отдела и администратор.</p>
   <hb-sec-head title="История состава"></hb-sec-head>
   <hb-day-timeline>
     <hb-day label="10 декабря">
-      <hb-event type="status" icon="users" title="Дарья Осипова снял с очереди: Мария Орлова" meta="Отпуск до 20 декабря" time="10:42"></hb-event>
+      <hb-event type="status" icon="users" title="Дарья Осокина снял с очереди: Мария Орлова" meta="Отпуск до 20 декабря" time="10:42"></hb-event>
     </hb-day>
     <hb-day label="2 декабря">
-      <hb-event type="status" icon="users" title="Дарья Осипова вернул в очередь: Сергей Ким" meta="" time="09:15"></hb-event>
+      <hb-event type="status" icon="users" title="Дарья Осокина вернул в очередь: Сергей Ким" meta="" time="09:15"></hb-event>
     </hb-day>
   </hb-day-timeline>
 </hb-panel>
 <div class="stack">
 <hb-panel title="Дежурный сегодня" tip="Кто сегодня на связи по срочным вопросам. Рядом с его именем на экранах появляется пометка «Дежурный», и утреннее сообщение о зависших заявках называет его по имени. Дежурство ставится на один день и само сменяется в полночь" data-roles="admin rpo mpo rm mar mi">
   <button slot="actions" type="button" class="btn btn--s" data-open="duty-clear" data-roles="admin rpo mpo" data-show-if="queue:main.onduty!=-"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Снять дежурство</button>
-  <p data-ent="queue:main" data-hide-if="$.onduty=-">Дежурит <b data-f="$.onduty" data-f-as="text">Анна Петрова</b> <span class="note">· назначил(а) Дарья Осипова</span></p>
+  <p data-ent="queue:main" data-hide-if="$.onduty=-">Дежурит <b data-f="$.onduty" data-f-as="text">Анна Петрова</b> <span class="note">· назначил(а) Дарья Осокина</span></p>
   <hb-select data-ent="queue:main" data-f="$.onduty" data-act-change="$.onduty=@value; log:$|duty|user-check|in|Дежурный назначен|{@value}; toast:Дежурит {@value}" label="Кто дежурит" placeholder="Выберите сотрудника" data-roles="admin rpo mpo rm mar mi" data-view="rm mar mi">
     <hb-option value="Анна Петрова" mark="АП" selected>Анна Петрова</hb-option>
     <hb-option value="Илья Волков" mark="ИВ">Илья Волков</hb-option>
     <hb-option value="Сергей Ким" mark="СК">Сергей Ким</hb-option>
-    <hb-option value="Дарья Осипова" mark="ДО">Дарья Осипова</hb-option>
+    <hb-option value="Дарья Осокина" mark="ДО">Дарья Осокина</hb-option>
   </hb-select>
   <p class="note" data-hb-except="admin rpo mpo">Дежурного ставит партнёрский отдел.</p>
 </hb-panel>
@@ -57,7 +51,7 @@
     <hb-option value="rotation" selected>По очереди</hb-option><hb-option value="single">Все на одного</hb-option><hb-option value="schedule">По графику</hb-option>
   </hb-seg>
   <p class="note">Регистрации идут менеджерам по кругу, это режим по умолчанию.</p>
-  <hb-fresh label="Последняя правка" time="2026-12-10T10:42" age="10.12.2026 10:42, Дарья Осипова"></hb-fresh>
+  <hb-fresh label="Последняя правка" time="2026-12-10T10:42" age="10.12.2026 10:42, Дарья Осокина"></hb-fresh>
 </hb-panel>
 </div>
 </div>
@@ -70,10 +64,10 @@
     <hb-col key="who" label="Кто" primary width="minmax(200px, 2fr)"></hb-col>
     <hb-col key="kind" label="Вид" width="180px"></hb-col>
     <hb-col key="to" label="Достанется" width="minmax(160px, 1fr)"></hb-col>
-    <hb-row key="p1" data-ent="queue:main" data-show-if="$.unpinned!=0"><hb-cell><span class="hbct__l1">Агент А. Смирнов</span></hb-cell><hb-cell><span class="hbct__l1">агент</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell></hb-row>
-    <hb-row key="p2" data-ent="queue:main" data-show-if="$.unpinned!=0"><hb-cell><span class="hbct__l1">Агент Б. Лебедева</span></hb-cell><hb-cell><span class="hbct__l1">агент</span></hb-cell><hb-cell><span class="hbct__l1">Сергей Ким</span></hb-cell></hb-row>
-    <hb-row key="p3" data-ent="queue:main" data-show-if="$.unpinned!=0"><hb-cell><span class="hbct__l1">Siam Estate Co.</span></hb-cell><hb-cell><span class="hbct__l1">локальный партнёр</span></hb-cell><hb-cell><span class="hbct__l1">Дарья Осипова</span></hb-cell></hb-row>
-    <hb-row key="p4" data-ent="queue:main" data-show-if="$.unpinned!=0"><hb-cell><span class="hbct__l1">Агент В. Орлов</span></hb-cell><hb-cell><span class="hbct__l1">агент</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell></hb-row>
+    <hb-row key="p1" data-ent="queue:main" data-show-if="$.unpinned!=0"><hb-cell><span class="hbct__l1">Агент Александр Смирнов</span></hb-cell><hb-cell><span class="hbct__l1">агент</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell></hb-row>
+    <hb-row key="p2" data-ent="queue:main" data-show-if="$.unpinned!=0"><hb-cell><span class="hbct__l1">Агент Богдана Лебедева</span></hb-cell><hb-cell><span class="hbct__l1">агент</span></hb-cell><hb-cell><span class="hbct__l1">Сергей Ким</span></hb-cell></hb-row>
+    <hb-row key="p3" data-ent="queue:main" data-show-if="$.unpinned!=0"><hb-cell><span class="hbct__l1">Siam Estate Co.</span></hb-cell><hb-cell><span class="hbct__l1">локальный партнёр</span></hb-cell><hb-cell><span class="hbct__l1">Дарья Осокина</span></hb-cell></hb-row>
+    <hb-row key="p4" data-ent="queue:main" data-show-if="$.unpinned!=0"><hb-cell><span class="hbct__l1">Агент Валентин Орлов</span></hb-cell><hb-cell><span class="hbct__l1">агент</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell></hb-row>
   </hb-col-table>
 </hb-panel>
 
@@ -98,7 +92,7 @@
   <hb-seg label="Режим" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"><hb-option>По очереди</hb-option><hb-option>Все на одного</hb-option><hb-option selected>По графику</hb-option></hb-seg>
   <hb-date-range label="Период (включительно)" preset="custom" from="2026-12-21" to="2027-01-10" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"></hb-date-range>
   <hb-multi-select label="Состав периода" placeholder="Выберите сотрудников" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">
-    <hb-option selected>Анна Петрова</hb-option><hb-option selected>Сергей Ким</hb-option><hb-option>Илья Волков</hb-option><hb-option>Дарья Осипова</hb-option>
+    <hb-option selected>Анна Петрова</hb-option><hb-option selected>Сергей Ким</hb-option><hb-option>Илья Волков</hb-option><hb-option>Дарья Осокина</hb-option>
   </hb-multi-select>
   <hb-text-field label="Пометка" value="Отпуск Ильи Волкова" placeholder="Отпуск, больничный, командировка" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"></hb-text-field>
   <div class="row--gap">

@@ -4,6 +4,7 @@
   HBLiveDefine({
     types: {
       agent: { fields: {
+        emailOk: { values: { "0": { label: "Не подтверждена", tone: "warn" }, "1": { label: "Подтверждена", tone: "ok" } } },
         resp: { values: {} },
         stage: { values: { reg: { label: "Зарегистрировался", tone: "neutral" }, signed: { label: "Подписал", tone: "ok" }, invited: { label: "Пригласил", tone: "info" }, lead: { label: "Передал клиента", tone: "ok" } } },
         account: { values: { company: { label: "Компания", tone: "neutral" }, staff: { label: "Сотрудник компании", tone: "neutral" } } },
@@ -42,11 +43,11 @@
       "rev:r1": { state: "new" }, "rev:r2": { state: "new" }, "rev:r3": { state: "new" }, "rev:r4": { state: "new" }, "rev:r5": { state: "new" }, "rev:r6": { state: "new" },
       "site:s1": { status: "published", bitrix: "listed" }, "site:s2": { status: "published", bitrix: "listed" }, "site:s3": { status: "disabled", bitrix: "none" },
       "site:s4": { status: "off", bitrix: "listed" }, "site:s5": { status: "off", bitrix: "listed" }, "site:s6": { status: "draft", bitrix: "listed" }, "site:s7": { status: "disabled", bitrix: "listed" },
-      "coll:c1": { client: "Клиент А.", clientEmail: "client-a@example.com", msg: "Здравствуйте! Подобрали для вас несколько проектов в Дубае рядом со школами.", lang: "ru", cur: "USD", link: "https://housebook.example.com/c/Xk3p9", title: "Дубай для семьи Клиента А.", author: "Ирина Соколова, Prime Realty", state: "pub" },
-      "coll:c2": { client: "Клиент Б.", clientEmail: "client-b@example.com", msg: "Добрый день! Собрали три виллы на Пхукете у моря.", lang: "ru", cur: "THB", link: "https://housebook.example.com/c/Hm4q2", title: "Таиланд: Пхукет, 3 виллы", author: "Марат Алиев, Alma Invest", state: "react" },
-      "coll:c3": { client: "Клиент В.", clientEmail: "client-v@example.com", msg: "", lang: "en", cur: "EUR", link: "https://housebook.example.com/c/Rt7w8", title: "Испания у моря, до 400 тыс. EUR", author: "Ольга Ким, Kim Estate", state: "draft" },
-      "coll:c4": { client: "Клиент Г.", clientEmail: "client-g@example.com", msg: "Подборка проектов с лучшей доходностью в ОАЭ.", lang: "ru", cur: "AED", link: "https://housebook.example.com/c/Lp2z5", title: "Инвестиции в ОАЭ, доходность", author: "Денис Орлов, Orlov Estate", state: "open" },
-      "coll:c5": { client: "Клиент Д.", clientEmail: "client-d@example.com", msg: "Варианты в Анталье с рассрочкой от застройщика.", lang: "ru", cur: "USD", link: "https://housebook.example.com/c/Wn9v1", title: "Турция: Анталья, рассрочка", author: "Анна Петрова, Emirates Homes", state: "sent" },
+      "coll:c1": { client: "Андрей Морозов", clientEmail: "a.morozov@example.com", msg: "Здравствуйте! Подобрали для вас несколько проектов в Дубае рядом со школами.", lang: "ru", cur: "USD", link: "https://housebook.example.com/c/Xk3p9", title: "Дубай для семьи Морозова", author: "Ирина Соколова, Prime Realty", state: "pub" },
+      "coll:c2": { client: "Белла Соколова", clientEmail: "b.sokolova@example.com", msg: "Добрый день! Собрали три виллы на Пхукете у моря.", lang: "ru", cur: "THB", link: "https://housebook.example.com/c/Hm4q2", title: "Таиланд: Пхукет, 3 виллы", author: "Марат Алиев, Alma Invest", state: "react" },
+      "coll:c3": { client: "Валерий Орлов", clientEmail: "v.orlov@example.com", msg: "", lang: "en", cur: "EUR", link: "https://housebook.example.com/c/Rt7w8", title: "Испания у моря, до 400 тыс. EUR", author: "Ольга Ким, Kim Estate", state: "draft" },
+      "coll:c4": { client: "Гульнара Ахметова", clientEmail: "g.ahmetova@example.com", msg: "Подборка проектов с лучшей доходностью в ОАЭ.", lang: "ru", cur: "AED", link: "https://housebook.example.com/c/Lp2z5", title: "Инвестиции в ОАЭ, доходность", author: "Денис Орлов, Orlov Estate", state: "open" },
+      "coll:c5": { client: "Даурен Ахметов", clientEmail: "d.ahmetov@example.com", msg: "Варианты в Анталье с рассрочкой от застройщика.", lang: "ru", cur: "USD", link: "https://housebook.example.com/c/Wn9v1", title: "Турция: Анталья, рассрочка", author: "Анна Петрова, Emirates Homes", state: "sent" },
       "coll:r1": { title: "Греция: Афины, золотая виза", author: "Ирина Соколова, Prime Realty", state: "archived", prev: "draft" },
       "coll:r2": { title: "Грузия: Батуми, апарт-отели", author: "Марат Алиев, Alma Invest", state: "archived", prev: "sent" },
       "cfg:curated": { country: "ОАЭ" },
@@ -56,9 +57,20 @@
       "mail:manual": { status: "draft", sentN: "0" },
       "legal:j1": { sent: "412", fail: "6" }, "legal:j2": { sent: "405", fail: "0" }, "legal:j3": { sent: "366", fail: "5" }, "legal:j4": { sent: "0", fail: "0" },
       "legal:j5": { exists: "0", sent: "0", fail: "0", ver: "-", doc: "offer", type: "worsening", brand: "housebook" },
-      "agent:usr_e55b19": { name: "Клиент Н. Ершова", company: "Без компании", status: "pending", responsible: "-", blacklist: "0", onboarded: "0", resp: "Не назначен", email: "ershova.n@example.com", first: "Клиент Н.", last: "Ершова", phone: "+7 701 000 00 55", account: "company", stage: "reg" },
+      "agent:usr_e55b19": { name: "Надежда Ершова", company: "Без компании", status: "pending", responsible: "-", blacklist: "0", onboarded: "0", resp: "Не назначен", email: "ershova.n@example.com", first: "Надежда", last: "Ершова", phone: "+7 701 000 00 55", account: "company", stage: "reg" },
       "agent:usr_g4m0v8": { name: "Пётр Громов", company: "Prime Realty", status: "active", responsible: "-", blacklist: "0", onboarded: "0", resp: "Анна Мельник", email: "petr.gromov@example.com", first: "Пётр", last: "Громов", phone: "+971 50 000 00 12", account: "staff", stage: "lead" },
       "agent:usr_8f21c4": { exists: "0", name: "Анна Петрова", company: "Emirates Homes LLC", status: "active", responsible: "-", blacklist: "0", onboarded: "0", resp: "Не назначен", email: "anna.petrova@example.com", first: "Анна", last: "Петрова", phone: "+971 50 000 00 31", account: "company", stage: "reg", exempt: "0", keyRevoked: "0" }
+  } });
+  /* касания, отметка «Разобрано», поля фильтров и сортировки списка 37 */
+  HBLiveDefine({ seed: {
+      "agent:usr_a1c9f2": { touch: "2026-12-13T09:12", touchTxt: "13.12.2026 09:12", registered: "2026-09-01", login: "2026-12-13", act: "2026-12-13", onb: "done", country: "ОАЭ", nopwd: "0", emailOk: "1", parsed: "0", podb: "14", story: "0", video: "2", reqs: "3", refs: "2" },
+      "agent:usr_b7e310": { touch: "2026-12-11T16:20", touchTxt: "11.12.2026 16:20", registered: "2026-11-14", login: "2026-12-10", act: "2026-12-11", onb: "noclient", country: "Казахстан", nopwd: "0", emailOk: "0", parsed: "0", podb: "3", story: "1", video: "0", reqs: "0", refs: "0" },
+      "agent:usr_c04d77": { touch: "2026-12-09T12:05", touchTxt: "09.12.2026 12:05", registered: "2026-08-20", login: "2026-12-01", act: "2026-12-09", onb: "nosign", country: "Таиланд", nopwd: "0", emailOk: "0", parsed: "1", podb: "0", story: "0", video: "0", reqs: "0", refs: "1" },
+      "agent:usr_d19a03": { touch: "2026-12-12T11:00", touchTxt: "12.12.2026 11:00", registered: "2026-06-03", login: "2026-12-12", act: "2026-12-12", onb: "out", country: "Испания", nopwd: "0", emailOk: "1", parsed: "1", podb: "5", story: "0", video: "0", reqs: "12", refs: "0" },
+      "agent:usr_e55b19": { touch: "2026-12-10T18:40", touchTxt: "10.12.2026 18:40", registered: "2026-12-10", login: "2026-12-10", act: "2026-12-10", onb: "nosign", country: "Казахстан", nopwd: "1", emailOk: "0", parsed: "1", podb: "0", story: "0", video: "0", reqs: "0", refs: "0" },
+      "agent:usr_8f21c4": { touch: "2026-12-14T08:30", touchTxt: "14.12.2026 08:30", registered: "2026-12-14", login: "2026-12-14", act: "2026-12-14", onb: "out", country: "ОАЭ", nopwd: "0", emailOk: "0", parsed: "0", podb: "0", story: "0", video: "0", reqs: "0", refs: "0" },
+      "agent:usr_g4m0v8": { touch: "2026-12-08T10:15", touchTxt: "08.12.2026 10:15", registered: "2026-10-05", login: "2026-12-05", act: "2026-12-08", onb: "out", country: "ОАЭ", nopwd: "0", emailOk: "1", parsed: "1", podb: "1", story: "0", video: "0", reqs: "1", refs: "0" }
+    
     }
   });
 })();

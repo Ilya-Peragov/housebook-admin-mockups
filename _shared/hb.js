@@ -244,6 +244,12 @@
     return '<span class="badge badge--' + t + ' badge--txt">' + (icon ? ic(icon, "ic--16") : "") + esc(text || (st ? st[0] : "")) + "</span>";
   }
 
+  /* плашка статуса со стрелкой внутри: та же badgeHtml, что в остальных списках */
+  function valueBadgeHtml(text, status) {
+    const html = badgeHtml(text, status || "neutral").replace(/<\/span>$/, ic("chevron-down", "ic--16") + "</span>");
+    return String(text).length > 15 ? html : html.replace("badge--txt", "badge--txt is-nw");
+  }
+
   /* HbAvatar: span.avatar (HbAvatar.tsx:21) */
   const initials = (name) => { const p = String(name || "").trim().split(/\s+/).filter(Boolean); return p.length ? (p[0][0] + (p[1] ? p[1][0] : "")).toUpperCase() : "?"; };
   function avatarHtml(name, size, glyph, photo) {
@@ -257,7 +263,10 @@
   function menuHtml(o) {
     const id = o.id || uid("menu");
     const glyph = o.glyph ? '<span class="hbmenu__g" aria-hidden="true">' + esc(o.glyph) + "</span>" : ic(o.icon || "ellipsis");
-    const trig = o.iconOnly
+    const trig = o.value
+      /* значение, которое меняют прямо в строке таблицы: в покое читается как значение (или плашка), стрелка справа */
+      ? '<button type="button" class="hbval' + (o.value === "badge" ? " hbval--badge" : "") + '" aria-haspopup="menu" aria-label="' + esc(o.aria || o.label) + '" popovertarget="' + id + '">' + (o.value === "badge" ? valueBadgeHtml(o.label) : "<span>" + esc(o.label) + "</span>" + ic("chevron-down", "ic--16")) + "</button>"
+      : o.iconOnly
       ? '<button type="button" class="btn btn--icon btn--quiet" aria-haspopup="menu" aria-label="' + esc(o.aria || o.label) + '" title="' + esc(o.label) + '" popovertarget="' + id + '">' + glyph + "</button>"
       : '<button type="button" class="' + esc(o.triggerClass || "btn") + '" aria-haspopup="menu" aria-label="' + esc(o.aria || o.label) + '" popovertarget="' + id + '">' + glyph + "<span>" + esc(o.label) + "</span></button>";
     const items = (o.items || []).map((x) => {
@@ -340,7 +349,7 @@
 
   window.HB = {
     version: "1.0", esc: esc, ic: ic, uid: uid, has: has, at: at, kids: kids, options: option, def: def, REG: REG,
-    selectHtml: selectHtml, multiHtml: multiHtml, segHtml: segHtml, chipsHtml: chipsHtml, badgeHtml: badgeHtml,
+    selectHtml: selectHtml, multiHtml: multiHtml, segHtml: segHtml, chipsHtml: chipsHtml, badgeHtml: badgeHtml, valueBadgeHtml: valueBadgeHtml,
     avatarHtml: avatarHtml, menuHtml: menuHtml, modalHtml: modalHtml, drawerHtml: drawerHtml, emptyHtml: emptyHtml, fieldHtml: fieldHtml, STATUS: STATUS
   };
 
@@ -350,23 +359,35 @@
   const fire = (el, name, detail) => el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail }));
 
   /* ---------- выпадающие списки HbSelect / HbMultiSelect / HbRemoteSelect ---------- */
+  /* вниз, если помещается; иначе вверх; не помещается никуда - сторона побольше, высота ограничена, прокрутка внутри (scroller) */
+  function fitTop(pop, r, gap, scroller) {
+    scroller.style.maxHeight = "";
+    let h = pop.offsetHeight;
+    const below = window.innerHeight - r.bottom - gap - 8, above = r.top - gap - 8;
+    if (h > below && h > above) {
+      const room = Math.max(96, Math.min(window.innerHeight - 16, Math.max(below, above)));
+      scroller.style.maxHeight = Math.max(48, scroller.offsetHeight - (h - room)) + "px";
+      scroller.style.overflowY = "auto";
+      h = pop.offsetHeight;
+    }
+    const top = h <= below || (h > above && below >= above) ? r.bottom + gap : r.top - h - gap;
+    return Math.max(8, Math.min(top, window.innerHeight - h - 8));
+  }
   function placeFixed(pop, anchor, gap) {
     const r = anchor.getBoundingClientRect();
     pop.style.minWidth = r.width + "px";
     pop.style.left = "0px"; pop.style.top = "0px";
-    const w = pop.offsetWidth, h = pop.offsetHeight;
+    const w = pop.offsetWidth;
     let left = Math.min(r.left, window.innerWidth - w - 8);
-    let top = r.bottom + (gap || 4);
-    if (top + h > window.innerHeight - 8 && r.top - h - (gap || 4) > 8) top = r.top - h - (gap || 4);
     pop.style.left = Math.max(8, left) + "px";
-    pop.style.top = Math.max(8, top) + "px";
+    pop.style.top = fitTop(pop, r, gap || 4, pop.querySelector(".cs__list") || pop) + "px";
   }
   function csClose(cs, focus) {
     if (!cs || !cs.classList.contains("is-open")) return;
     cs.classList.remove("is-open");
     const btn = cs.querySelector(".cs__btn"), pop = cs.querySelector(".cs__pop");
     btn.setAttribute("aria-expanded", "false");
-    if (pop) pop.hidden = true;
+    if (pop) { if (pop.matches("[popover]:popover-open")) pop.hidePopover(); pop.hidden = true; }
     if (focus) btn.focus();
   }
   function csCloseAll(except) { document.querySelectorAll(".cs.is-open").forEach((c) => { if (c !== except) csClose(c); }); }
@@ -377,10 +398,14 @@
     cs.classList.add("is-open");
     btn.setAttribute("aria-expanded", "true");
     pop.hidden = false;
+    /* верхний слой: таблица и оболочка кабинета не обрезают список и не становятся точкой отсчёта для position: fixed */
+    if (pop.showPopover) { pop.setAttribute("popover", "manual"); if (!pop.matches(":popover-open")) pop.showPopover(); }
     const q = pop.querySelector(".cs__q");
     if (q) { q.value = ""; csFilter(cs, ""); }
     placeFixed(pop, btn, 4);
-    const sel = pop.querySelector('.cs__opt[aria-selected="true"]') || pop.querySelector(".cs__opt:not([hidden])");
+    cs.__top = btn.getBoundingClientRect().top;
+    cs.__at = Date.now();
+    const sel = [pop.querySelector('.cs__opt[aria-selected="true"]'), ...pop.querySelectorAll(".cs__opt:not([hidden])")].find((x) => x && x.getClientRects().length);
     csAct(cs, sel);
     (q || pop.querySelector(".cs__list")).focus({ preventScroll: true });
   }
@@ -390,7 +415,9 @@
     li.classList.add("is-act");
     const list = cs.querySelector(".cs__list"), q = cs.querySelector(".cs__q");
     (q || list).setAttribute("aria-activedescendant", li.id);
-    li.scrollIntoView({ block: "nearest" });
+    /* прокручивается только список: scrollIntoView двигал страницу, пока список ещё не поставлен, и тот сразу закрывался */
+    const lr = list.getBoundingClientRect(), ir = li.getBoundingClientRect();
+    if (ir.top < lr.top) list.scrollTop -= lr.top - ir.top; else if (ir.bottom > lr.bottom) list.scrollTop += ir.bottom - lr.bottom;
   }
   function csFilter(cs, text) {
     const t = plain(text).trim();
@@ -464,16 +491,14 @@
     if (e.newState === "open") {
       const btn = l.parentElement.querySelector("[popovertarget]");
       const r = btn.getBoundingClientRect();
-      const w = l.offsetWidth, h = l.offsetHeight;
+      const w = l.offsetWidth;
       let left = r.right - w < 8 ? r.left : r.right - w;
       if (left + w > window.innerWidth - 8) left = window.innerWidth - w - 8;
-      let top = r.bottom + 4;
-      if (top + h > window.innerHeight - 8 && r.top - h - 4 > 8) top = r.top - h - 4;
-      l.style.left = Math.max(8, left) + "px"; l.style.top = Math.max(8, top) + "px";
+      l.style.left = Math.max(8, left) + "px"; l.style.top = fitTop(l, r, 4, l) + "px";
       l.setAttribute("data-placed", "1");
       btn.setAttribute("aria-expanded", "true");
-      const first = l.querySelector(".hbmenu__i:not([disabled])");
-      if (first) first.focus({ preventScroll: true });
+      const first = Array.from(l.querySelectorAll(".hbmenu__i:not([disabled])")).find((x) => x.getClientRects().length); /* пункт, скрытый правами или условием, фокус не принимает */
+      if (first) { l.scrollTop = 0; first.focus({ preventScroll: true }); }
     } else {
       l.removeAttribute("data-placed");
       const btn = l.parentElement.querySelector("[popovertarget]");
@@ -596,7 +621,7 @@
   document.addEventListener("keydown", (e) => {
     const cs = e.target.closest && e.target.closest(".cs.is-open");
     if (cs) {
-      const vis = Array.from(cs.querySelectorAll(".cs__opt:not([hidden])"));
+      const vis = Array.from(cs.querySelectorAll(".cs__opt:not([hidden])")).filter((x) => x.getClientRects().length); /* скрытый условием пункт клавиатурой не выбрать */
       const act = cs.querySelector(".cs__opt.is-act");
       const i = vis.indexOf(act);
       if (e.key === "ArrowDown") { e.preventDefault(); csAct(cs, vis[Math.min(vis.length - 1, i + 1)]); }
@@ -606,6 +631,13 @@
       else if (e.key === "Tab") csClose(cs);
       return;
     }
+    const mi = e.target.closest && e.target.closest(".hbmenu__l .hbmenu__i");
+    if (mi && /^(ArrowDown|ArrowUp|Home|End)$/.test(e.key)) {
+      const all = Array.from(mi.closest(".hbmenu__l").querySelectorAll(".hbmenu__i:not([disabled])")).filter((x) => x.offsetParent !== null || x.getClientRects().length);
+      const i = all.indexOf(mi);
+      e.preventDefault(); all[e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : (i + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length].focus();
+      return;
+    }
     const tb = e.target.closest && e.target.closest('[role="tab"]');
     if (tb && /^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)) {
       const all = Array.from(tb.parentElement.querySelectorAll('[role="tab"]:not([hidden])'));
@@ -613,11 +645,16 @@
       i = e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length;
       e.preventDefault(); all[i].focus(); tabSelect(all[i]);
     }
-    if (e.key === "Escape") { tipHide(); dpCloseAll(); }
+    /* Escape в открытом календаре закрывает только календарь, а не окно под ним */
+    if (e.key === "Escape") { if (document.querySelector(".dpick__pop")) e.preventDefault(); tipHide(); dpCloseAll(); }
     if (e.key === "Enter" && e.target.hasAttribute && e.target.hasAttribute("data-hb-row")) e.target.click();
   });
   window.addEventListener("resize", () => { csCloseAll(); dpCloseAll(); tipHide(); });
-  document.addEventListener("scroll", (e) => { if (e.target.closest && e.target.closest(".cs__pop, .dpick__pop")) return; csCloseAll(); tipHide(); }, true);
+  document.addEventListener("scroll", (e) => { if (e.target.closest && e.target.closest(".cs__pop, .dpick__pop")) return;
+    /* событие прокрутки приходит кадром позже: список, открытый уже после неё, не сдвинулся и остаётся открытым */
+    /* сдвиг в первые полсекунды - это доверстка после открытия (ширины колонок), а не прокрутка человеком: список переставляется следом */
+    document.querySelectorAll(".cs.is-open").forEach((c) => { const b = c.querySelector(".cs__btn"), top = b.getBoundingClientRect().top; if (Math.abs(top - c.__top) <= 1) return; if (Date.now() - c.__at > 500) return csClose(c); placeFixed(c.querySelector(".cs__pop"), b, 4); c.__top = top; });
+    tipHide(); }, true);
 
   /* ---------- вкладки ---------- */
   function tabSelect(tab) {
@@ -820,7 +857,7 @@
       const n = none ? "-" : (o.approx ? "≈ " : "") + fmtNum(Number(o.count.replace(/\s/g, "")) || 0);
       return '<button type="button" class="stat stat--s stat--filter' + (o.tone ? " stat--" + o.tone : "") + '" aria-pressed="' + (o.selected ? "true" : "false") + '" data-value="' + esc(o.value) + '"' + (o.attrs || "") +
         /* ДОБАВКА В КИТ (12.12.2026, меньше текста): пояснение длиннее 26 знаков не пишется под числом, а показывается при наведении */
-        (o.title || (o.note && o.note.length > 26) ? ' title="' + esc(o.title || o.note) + '"' : "") + (none ? ' aria-label="' + esc(o.text + ", нет числа" + (o.note ? ", " + o.note : "")) + '"' : "") + "><span>" + o.html + "</span><b>" + esc(n) + "</b>" + (o.note && o.note.length <= 26 ? "<small>" + esc(o.note) + "</small>" : "") + "</button>";
+        (o.title || o.note ? ' title="' + esc(o.title || o.note) + '"' : "") + (none ? ' aria-label="' + esc(o.text + ", нет числа" + (o.note ? ", " + o.note : "")) + '"' : "") + "><span>" + o.html + "</span><b>" + esc(n) + "</b>" + (o.note && o.note.length <= 26 ? "<small>" + esc(o.note) + "</small>" : "") + "</button>";
     }).join("") + "</div>";
   });
 
@@ -955,7 +992,8 @@
     }, extra || {})));
     return fieldOf(el, id, html, { labelId: lab });
   }
-  def("hb-select", (el, c) => selectFrom(el, c));
+  /* <hb-select value>: статус, который меняют прямо в строке таблицы, в покое выглядит плашкой со стрелкой */
+  def("hb-select", (el, c) => has(el, "value") ? selectFrom(el, c).replace('<div class="cs has-val"', '<div class="cs has-val cs--val"') : selectFrom(el, c));
   document.addEventListener("hb-change", (e) => {
     const cs = e.target, inp = cs.nextElementSibling;
     if (!cs.classList || !cs.classList.contains("cs") || !inp || !inp.hasAttribute("data-hb-new")) return;
@@ -1020,8 +1058,8 @@
     if (q) { e.preventDefault(); q.focus(); }
   });
 
-  /* HbMenu (HbMenu.tsx:83). <hb-menu label="Действия" icon-only icon glyph grid cols trigger-class><hb-item icon tone="danger" disabled href open="id-окна" current radio>Пункт</hb-item></hb-menu> */
-  def("hb-menu", (el) => menuHtml({ label: at(el, "label", "Действия"), aria: at(el, "aria-label"), icon: at(el, "icon"), glyph: at(el, "glyph"), iconOnly: has(el, "icon-only"), grid: has(el, "grid"), cols: at(el, "cols"), triggerClass: at(el, "trigger-class"), items: menuItems(el) }));
+  /* HbMenu (HbMenu.tsx:83). <hb-menu label="Действия" icon-only icon glyph grid cols trigger-class value|value="badge"><hb-item icon tone="danger" disabled href open="id-окна" current radio>Пункт</hb-item></hb-menu> */
+  def("hb-menu", (el) => menuHtml({ label: at(el, "label", "Действия"), aria: at(el, "aria-label"), icon: at(el, "icon"), glyph: at(el, "glyph"), iconOnly: has(el, "icon-only"), grid: has(el, "grid"), cols: at(el, "cols"), triggerClass: at(el, "trigger-class"), value: has(el, "value") ? at(el, "value") || "text" : "", items: menuItems(el) }));
 
   /* =====================================================================================
      КОМПОНЕНТЫ: вкладки
@@ -1115,7 +1153,7 @@
      ===================================================================================== */
 
   /* HbColTable (HbColTable.tsx:24) + доделка: выбор строк, поиск, сортировка.
-     <hb-col-table id label selectable search="Поиск по таблице" min-width="1100px" cols="шаблон сетки" lost>
+     <hb-col-table id label selectable search="Поиск по таблице" min-width="1100px" cols="шаблон сетки" lost data-pin data-cols>
        <hb-col key label numeric primary sortable width="minmax(140px,1fr)"></hb-col> ...
        <hb-group label="В работе · 3"></hb-group>
        <hb-row key="HB-10446" tone="warn|err" open="id-шторки" [foreign="58210" foreign-card="req:58210"]><hb-cell sort="значение для сортировки">разметка</hb-cell> ... <hb-menu slot="actions">...</hb-menu></hb-row>
@@ -1124,11 +1162,13 @@
     c.used.add("id");
     const id = at(el, "id") || uid("tbl");
     const sel = has(el, "selectable");
-    const cols = kids(el, "hb-col").map((x) => ({ key: at(x, "key"), label: at(x, "label", x.textContent.trim()), numeric: has(x, "numeric"), primary: has(x, "primary"), sortable: has(x, "sortable") || (has(el, "sortable") && !has(x, "nosort")), width: at(x, "width", "minmax(120px, 1fr)"), attrs: roleAttrs(x) }));
+    const cols = kids(el, "hb-col").map((x) => ({ key: at(x, "key"), label: at(x, "label", x.textContent.trim()), numeric: has(x, "numeric"), primary: has(x, "primary"), sortable: has(x, "sortable") || (has(el, "sortable") && !has(x, "nosort")), width: at(x, "key") === "due" ? "176px" : at(x, "width", "minmax(120px, 1fr)"), attrs: roleAttrs(x) }));
+    /* pick-roles="роли": флажки строк только им, остальным столбец не рисуется */
+    const pr = at(el, "pick-roles") ? ' data-roles="' + esc(at(el, "pick-roles")) + '"' : "";
     const tpl = at(el, "cols") || [sel ? "44px" : ""].concat(cols.map((x) => x.width)).concat(["minmax(44px, max-content)"]).filter(Boolean).join(" ");
     const minW = at(el, "min-width");
-    const head = '<div class="hbct__head" role="row">' + (sel ? '<div role="columnheader"><label class="check admapp__chk"><input type="checkbox" data-hb-all><span><span class="sr-only">Выбрать все</span></span></label></div>' : "") +
-      cols.map((x, i) => '<div role="columnheader"' + (x.numeric ? ' class="hbct__h--num"' : "") + ' data-hb-w="' + esc(x.width) + '"' + x.attrs + ">" + (x.sortable ? '<button type="button" class="sort" data-col="' + i + '"><span>' + esc(x.label) + "</span>" + ic("arrow-up-down") + "</button>" : esc(x.label)) + "</div>").join("") +
+    const head = '<div class="hbct__head" role="row">' + (sel ? '<div role="columnheader"' + pr + '><label class="check admapp__chk"><input type="checkbox" data-hb-all><span><span class="sr-only">Выбрать все</span></span></label></div>' : "") +
+      cols.map((x, i) => '<div role="columnheader"' + (x.numeric ? ' class="hbct__h--num"' : "") + ' data-hb-w="' + esc(x.width) + '"' + x.attrs + ">" + (x.sortable ? '<button type="button" class="sort" data-col="' + i + '"><span>' + esc(x.label).replace(/\S*$/, (w) => '<span class="sort__last">' + w + ic("arrow-up-down") + "</span>") + "</span></button>" : esc(x.label)) + "</div>").join("") +
       '<div role="columnheader" aria-hidden="true"></div></div>';
     const body = Array.from(el.children).filter((x) => x.localName === "hb-row" || x.localName === "hb-group").map((r) => {
       if (r.localName === "hb-group") return '<div role="row" class="hbct__grp"' + dataRest(r) + '><div role="columnheader">' + esc(at(r, "label", r.textContent.trim())) + "</div></div>";
@@ -1142,14 +1182,17 @@
       const open = foreign ? "" : at(r, "open");
       const fHref = at(r, "foreign-href");
       const fCard = foreign ? at(r, "foreign-card") : ""; /* foreign-card="req:58044": ссылка открывает карточку этой заявки (data-card, обработчик в mock.js) */
-      const fLink = foreign ? '<a class="btn btn--link btn--s hbct__fgn" href="' + esc(fCard ? "22-zayavki-card-request.html?card=" + fCard : fHref || "#") + '"' + (fCard ? ' data-card="' + esc(fCard) + '"' : fHref.charAt(0) === "#" && fHref.length > 1 ? ' data-open="' + esc(fHref.slice(1)) + '"' : "") + ">" + ic("history", "ic--16") + "Уже в работе по Request " + esc(foreign) + "</a>" : "";
+      const fLink = foreign ? '<a class="btn btn--link btn--s hbct__fgn" href="' + esc(fCard ? "22-zayavki-card-request.html?card=" + fCard : fHref || "#") + '"' + (fCard ? ' data-card="' + esc(fCard) + '"' : fHref.charAt(0) === "#" && fHref.length > 1 ? ' data-open="' + esc(fHref.slice(1)) + '"' : "") + ">" + ic("history", "ic--16") + "Уже в работе по " + esc(foreign) + "</a>" : "";
       const fCol = 0; /* ссылка под первой ячейкой (название страны), как у узла дерева */
       return '<div role="row" class="hbct__row' + (tone ? " hbct__row--" + tone : "") + (foreign ? " hbct__row--foreign" : "") + '"' + (foreign ? "" : ' tabindex="0"') + (key ? ' data-key="' + esc(key) + '"' : "") + (open ? ' data-open="' + esc(open) + '" data-hb-row' : "") + roleAttrs(r) + ">" +
-        (sel ? '<div role="cell" class="hbct__c" data-label="">' + (foreign ? "" : '<label class="check admapp__chk"><input type="checkbox" data-hb-pick' + (has(r, "selected") ? " checked" : "") + '><span><span class="sr-only">Выбрать ' + esc(key) + "</span></span></label>") + "</div>" : "") +
+        (sel ? '<div role="cell" class="hbct__c" data-label=""' + pr + '>' + (foreign || has(r, "nopick") ? "" : '<label class="check admapp__chk"><input type="checkbox" data-hb-pick' + (has(r, "selected") ? " checked" : "") + '><span><span class="sr-only">Выбрать ' + (/rq_/.test(key) ? "строку" : esc(String(key).replace(/^(req|app|prj):/, ""))) + "</span></span></label>") + "</div>" : "") +
         cols.map((col, i) => { const cell = cells[i]; return '<div role="cell" class="hbct__c' + (col.primary ? " hbct__c--client" : col.numeric ? " hbct__c--num" : "") + '" data-label="' + esc(col.label) + '"' + (cell && cell.hasAttribute("sort") ? ' data-sort="' + esc(at(cell, "sort")) + '"' : "") + col.attrs + (cell ? dataRest(cell) : "") + ">" + (cell ? c.put(Array.from(cell.childNodes)) : "") + (i === fCol ? fLink : "") + "</div>"; }).join("") +
         '<div role="cell" class="hbct__acts">' + c.put(acts) + "</div></div>";
     }).join("");
-    const table = '<div class="hbct' + (has(el, "lost") ? " hbct--lost" : "") + '" id="' + esc(id) + '" role="table" aria-label="' + esc(at(el, "label", "Таблица")) + '" style="--hbct-cols: ' + esc(tpl) + (minW ? "; --hbct-min: " + esc(minW) : "") + '">' + head + body + "</div>";
+    /* data-pin (закрепить первый столбец и действия) и data-cols (настройка колонок) живут на самой таблице, а не на обёртке */
+    const own = ["data-pin", "data-cols"].filter((n) => el.hasAttribute(n));
+    own.forEach((n) => c.used.add(n));
+    const table = '<div' + own.map((n) => " " + n).join("") + ' class="hbct' + (has(el, "lost") ? " hbct--lost" : "") + '" id="' + esc(id) + '" role="table" aria-label="' + esc(at(el, "label", "Таблица")) + '" style="--hbct-cols: ' + esc(tpl) + (minW ? "; --hbct-min: " + esc(minW) : "") + '">' + head + body + "</div>";
     const empty = '<div data-hb-empty-for="' + esc(id) + '" hidden>' + emptyHtml({ kind: "filtered", icon: "search-x", title: "Ничего не найдено", compact: true, body: '<p class="note">Измените запрос или сбросьте фильтры.</p>' }) + "</div>";
     if (!el.hasAttribute("search")) return '<div class="stack stack--s">' + table + empty + "</div>";
     const q = '<div class="tbar"><div class="search">' + ic("search") + '<input class="input input--s" type="search" aria-label="Поиск" placeholder="' + esc(at(el, "search") || "Поиск") + '" data-hb-filter="' + esc(id) + '"></div></div>';
@@ -1161,7 +1204,7 @@
     if (host.hasAttribute("cols") || !t.querySelector(".hbct__head > [data-roles], .hbct__head > [data-view]")) return;
     const head = t.querySelector(".hbct__head");
     const fit = () => {
-      const w = Array.from(head.children).map((h) => (h.querySelector("[data-hb-all]") ? "44px" : h.hasAttribute("data-hb-w") ? (h.hidden ? "" : h.getAttribute("data-hb-w")) : "minmax(44px, max-content)")).filter(Boolean);
+      const w = Array.from(head.children).map((h) => (h.querySelector("[data-hb-all]") ? (h.hidden ? "" : "44px") : h.hasAttribute("data-hb-w") ? (h.hidden ? "" : h.getAttribute("data-hb-w")) : "minmax(44px, max-content)")).filter(Boolean);
       t.style.setProperty("--hbct-cols", w.join(" "));
     };
     fit();
@@ -1169,9 +1212,12 @@
   });
 
   function tableRows(t) { return Array.from(t.querySelectorAll(":scope > .hbct__row")); }
-  /* число выбранных строк -> HbBulkBar с for="id таблицы" */
+  /* строка видна отбором: плитка, фильтр, поиск, вид и роль прячут их по-разному */
+  const rowShown = (r) => !r.matches("[hidden],.is-live-off,.is-live-flt,.is-live-qf,[data-live-hide]");
+  /* число выбранных строк -> HbBulkBar с for="id таблицы". Со скрытых отборов строк отметка снимается: массовое действие их не трогает. */
   function tableSync(t) {
-    const rows = tableRows(t).filter((r) => !r.hidden);
+    const rows = tableRows(t).filter(rowShown);
+    tableRows(t).forEach((r) => { const p = !rowShown(r) && r.querySelector("[data-hb-pick]"); if (p) p.checked = false; });
     const picks = rows.map((r) => r.querySelector("[data-hb-pick]")).filter(Boolean);
     const n = picks.filter((p) => p.checked).length;
     const all = t.querySelector("[data-hb-all]");
@@ -1182,12 +1228,23 @@
       b.setAttribute("aria-label", lab);
       const nn = b.querySelector(".hbbulk__n"); if (nn) nn.textContent = lab;
     });
+    /* кнопка окна «... (N)», действующая на отмеченное: число то же, что отмечено */
+    document.querySelectorAll('[data-act^="each:' + t.id + '|"]').forEach((b) => {
+      const tx = b.textContent.replace(/\(\d+\)$/, "(" + n + ")");
+      if (tx !== b.textContent) b.textContent = tx;
+    });
   }
   document.addEventListener("change", (e) => {
     const t = e.target;
-    if (t.matches && t.matches("[data-hb-all]")) { const tbl = t.closest(".hbct"); tableRows(tbl).forEach((r) => { if (!r.hidden) { const p = r.querySelector("[data-hb-pick]"); if (p) p.checked = t.checked; } }); tableSync(tbl); }
+    if (t.matches && t.matches("[data-hb-all]")) { const tbl = t.closest(".hbct"); tableRows(tbl).forEach((r) => { if (rowShown(r)) { const p = r.querySelector("[data-hb-pick]"); if (p) p.checked = t.checked; } }); tableSync(tbl); }
     else if (t.matches && t.matches("[data-hb-pick]")) tableSync(t.closest(".hbct"));
   });
+  /* отбор меняет классы строк из разных мест (live.js, поиск, виды): пересчитываем отметки по факту изменения */
+  new MutationObserver((list) => {
+    const tables = new Set();
+    list.forEach((m) => { if (m.target.classList && m.target.classList.contains("hbct__row")) tables.add(m.target.parentElement); });
+    tables.forEach((t) => { if (t && t.querySelector("[data-hb-pick]")) tableSync(t); });
+  }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["class", "hidden", "data-live-hide"] });
   /* поиск по строкам: поле с data-hb-filter="id таблицы" */
   document.addEventListener("input", (e) => {
     const q = e.target;
@@ -1213,7 +1270,9 @@
     s.querySelector("use").setAttribute("href", "#i-arrow-up");
     const idx = Array.prototype.indexOf.call(th.parentElement.children, th);
     const val = (r) => { const cell = r.children[idx]; return cell ? (cell.getAttribute("data-sort") || cell.textContent).trim() : ""; };
-    const rows = tableRows(t).sort((a, b) => val(a).localeCompare(val(b), "ru", { numeric: true }) * (dir === "ascending" ? 1 : -1));
+    /* пустые и «Без имени» идут последними в обе стороны */
+    const none = (v) => (v === "" || v === "-" || v.indexOf("Без имени") === 0 ? 1 : 0);
+    const rows = tableRows(t).sort((a, b) => none(val(a)) - none(val(b)) || val(a).localeCompare(val(b), "ru", { numeric: true }) * (dir === "ascending" ? 1 : -1));
     t.querySelectorAll(":scope > .hbct__grp").forEach((g) => { g.hidden = true; });
     rows.forEach((r) => t.appendChild(r));
   });
@@ -1379,7 +1438,7 @@
   const fromRu = (s) => { const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(s || "").trim()); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; };
   const fromIso = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim()); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
   const anyDate = (s) => fromIso(s) || fromRu(s);
-  const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const today = () => new Date(2026, 11, 14); /* «сегодня» демо */
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const same = (a, b) => a && b && a.getTime() === b.getTime();
 
@@ -1672,7 +1731,7 @@
         (note.length ? (note.length === 1 && note[0].nodeType === 3 ? '<p class="tev__s">' + esc(note[0].textContent.trim()) + "</p>" : c.put(note)) : "") + "</div></li>";
     }).join("") + "</ul></div>").join("");
     const tl = '<section class="tline' + (has(el, "lg") ? " tline--lg" : "") + '" aria-label="' + esc(at(el, "label", "История")) + '">' + (has(el, "titled") ? '<p class="tline__h"><span class="eyebrow">' + esc(at(el, "label", "История")) + "</span></p>" : "") + days +
-      '<div data-hb-tl-empty hidden>' + emptyHtml({ icon: "history", title: at(el, "empty", "Таких событий нет"), compact: true }) + "</div></section>";
+      '<div data-hb-tl-empty hidden><p class="note empty__t">' + esc(at(el, "empty", "Таких событий нет")) + "</p></div></section>"; /* пустой журнал - одна строка */
     return flt.length ? '<div class="stack stack--s">' + segHtml({ options: flt, aria: "Тип событий", fill: flt.length <= 3 }) + tl + "</div>" : tl;
   }, (root) => {
     const ctl = root.querySelector(":scope > .seg, :scope > .chips");
@@ -1858,10 +1917,10 @@
     return { line: line, area: line + "L" + W + " " + H + "L0 " + H + "Z", last: pts[pts.length - 1] };
   };
   /* HbKpiGrid: <hb-kpi-grid cols="4|3|2">hb-kpi...</hb-kpi-grid> */
-  def("hb-kpi-grid", (el, c) => { c.used.add("cols"); return '<div class="kpis kpis--' + esc(at(el, "cols", "4")) + '">' + c.put(rest(el)) + "</div>"; });
+  def("hb-kpi-grid", (el, c) => { c.used.add("cols"); c.used.add("data-compact"); return '<div class="kpis kpis--' + esc(at(el, "cols", "4")) + '"' + (has(el, "data-compact") ? " data-compact" : "") + '>' + c.put(rest(el)) + "</div>"; });
   /* HbKpi: <hb-kpi label value [delta="+8%"] [trend="up|down|flat"] [good="up|down"] [note="к прошлой неделе"] [spark="1,2,3"] [ring="87"]
        [tone="warn|err"] [tip|meaning formula source] [open="id"|href]>
-     delta окрашена по смыслу: рост хорош, если good="up" (по умолчанию); spark - мини-график за период; ring - кольцо процента вместо графика */
+     delta окрашена по смыслу: рост хорош, если good="up" (по умолчанию); spark - мини-график за период; ring - процент полосой вместо графика */
   def("hb-kpi", (el, c) => {
     ["label", "value", "delta", "trend", "good", "note", "spark", "ring", "tone", "tip", "meaning", "formula", "source", "open", "href"].forEach((n) => c.used.add(n));
     const tr = at(el, "trend", /^[-−]/.test(at(el, "delta")) ? "down" : (/^[+]/.test(at(el, "delta")) ? "up" : "flat"));
@@ -1871,13 +1930,13 @@
     const vals = at(el, "spark").split(/[,\s]+/).filter(Boolean).map(Number);
     let art = "";
     if (at(el, "ring")) {
-      const v = Math.max(0, Math.min(100, num(el, "ring", 0))), C = 2 * Math.PI * 22;
-      art = '<svg class="kpi__ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="kpi__rt" cx="28" cy="28" r="22"/><circle class="kpi__rv" cx="28" cy="28" r="22" stroke-dasharray="' + (C * v / 100).toFixed(1) + " " + C.toFixed(1) + '"/></svg>';
+      const v = Math.max(0, Math.min(100, num(el, "ring", 0)));
+      art = '<span class="progress" aria-hidden="true"><i style="--hb-v: ' + v + '%"></i></span>';
     } else if (vals.length > 1) {
       const p = sparkPath(vals, 120, 40, 4);
       art = '<svg class="kpi__spark" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path class="kpi__area" d="' + p.area + '"/><path class="kpi__line" d="' + p.line + '"/></svg>';
     }
-    const tn = at(el, "tone"), cls = "kpi" + (tn ? " kpi--" + tn : "") + (art ? "" : " kpi--bare") + (at(el, "ring") ? " kpi--ring" : "");
+    const tn = at(el, "tone"), cls = "kpi" + (tn ? " kpi--" + tn : "") + (art && !at(el, "ring") ? "" : " kpi--bare");
     const body = '<span class="kpi__l">' + esc(at(el, "label")) + "</span>" + '<span class="kpi__m"><b class="kpi__v">' + esc(at(el, "value")) + "</b>" + d + "</span>" +
       (at(el, "note") ? '<small class="kpi__n">' + esc(at(el, "note")) + "</small>" : "") + art;
     const tipB = tipText ? tipHtml(tipText, "Подробнее: " + at(el, "label")) : "";
@@ -1904,7 +1963,7 @@
       const tn = at(o, "tone") ? " barl__r--" + esc(at(o, "tone")) : "";
       return "<li" + (open ? ' class="barl__r barl__r--go' + tn + '" role="button" tabindex="0" data-open="' + esc(open) + '" data-hb-row' : ' class="barl__r' + tn + '"') + ' title="' + title + '"' + roleAttrs(o) + '><span class="barl__l">' + esc(o.textContent.trim()) + "</span>" + barl + '<b class="barl__v">' + val + "</b>" + (o.hasAttribute("note") ? '<small class="barl__s">' + esc(o.getAttribute("note")) + "</small>" : "") + "</li>";
     }).join("");
-    return '<div class="barl' + (ops.some((o) => o.hasAttribute("note")) ? " barl--share" : "") + (two ? " barl--two" : "") + '">' + leg + '<ul aria-label="' + esc(at(el, "label")) + '">' + rows + "</ul></div>";
+    return '<div class="barl' + (ops.some((o) => o.hasAttribute("note")) ? " barl--share" : "") + (ops.some((o) => at(o, "note").length > 6) ? " barl--long" : "") + (two ? " barl--two" : "") + '">' + leg + '<ul aria-label="' + esc(at(el, "label")) + '">' + rows + "</ul></div>";
   });
   /* HbShareBar: полоса долей с легендой. <hb-share-bar label [total="214"]><hb-option value="97" [tone="1|2|3|4|ok|warn|err|muted"] [note]>От агентов</hb-option></hb-share-bar>
      доля = value / сумма (или total); легенда под полосой: цвет, подпись, число, процент */
@@ -1923,7 +1982,7 @@
 
   /* HbAppTree (вынос AdminAppTree.tsx:96 + TransferTreeView, стили .zk-* из hb-kab-ag-zayavki.css).
      <hb-app-tree label>
-       <hb-node kind="request" number="HB-10482" po="PO-10482" status="in-work" name="Клиент А." client-href="#" phone date meta="Sourcer: ...|Источник: ..." open="id-шторки" collapsed>
+       <hb-node kind="request" number="HB-10482" po="PO-10482" status="in-work" name="Андрей Морозов" client-href="#" phone date meta="Sourcer: ...|Источник: ..." open="id-шторки" collapsed>
          <button slot="actions" class="btn btn--s">...</button>
          <hb-node kind="country" title="Country Selection" number po status subtitle="ОАЭ" partner="Имя партнёра" date open>
            <hb-node kind="project" ...></hb-node>
@@ -1933,7 +1992,7 @@
      kind: request (file-text), country (globe), project (building), cold (snowflake). status - ключ статуса заявки или текст + tone.
      Ещё: sourcer, sourcer-href, sourcer-company (подпись Sourcer у родителя); client-roles, sourcer-roles, partner-roles (роли на частях);
      foreign="58210" foreign-href="#card-req" - серая строка «Уже в работе по Request 58210» без бейджа и партнёра. */
-  const KIND = { request: ["file-text", "Request"], country: ["globe", "Country Selection"], project: ["building", "Project"], cold: ["snowflake", "Холодный контакт"] };
+  const KIND = { request: ["file-text", "Заявка клиента"], country: ["globe", "Country Selection"], project: ["building", "Project"], cold: ["snowflake", "Холодный контакт"] };
   const nodeBadge = (n) => { const s = at(n, "status"); if (!s) return ""; return STATUS[s] ? badgeHtml("", s) : badgeHtml(s, at(n, "tone", "inWork")); };
   const chev = (open, cls) => '<button type="button" class="btn btn--icon btn--quiet btn--s ' + cls + '" aria-expanded="' + (open ? "true" : "false") + '" aria-label="' + (open ? "Свернуть" : "Развернуть") + '">' + ic(open ? "chevron-down" : "chevron-right", "ic--16") + "</button>";
   const more = (n) => (has(n, "no-open") ? "" : '<button type="button" class="btn btn--s"' + (at(n, "open") ? ' data-open="' + esc(at(n, "open")) + '"' : "") + ">" + ic("arrow-right") + "<span>Подробнее</span></button>");
@@ -1961,11 +2020,11 @@
   function foreignRow(n, k, c) {
     const fCard = at(n, "foreign-card"); /* foreign-card="req:58044": ссылка открывает карточку этой заявки (data-card, обработчик в mock.js) */
     const href = fCard ? "22-zayavki-card-request.html?card=" + fCard : at(n, "foreign-href");
-    const ref = "Request " + esc(at(n, "foreign"));
+    const ref = esc(at(n, "foreign"));
     const link = href ? '<a class="zk-lnk" href="' + esc(href) + '"' + (fCard ? ' data-card="' + esc(fCard) + '"' : href.charAt(0) === "#" && href.length > 1 ? ' data-open="' + esc(href.slice(1)) + '"' : "") + ">" + ref + "</a>" : ref;
     return '<div class="zk-hi"' + roleAttrs(n) + '><div class="zk-hr zk-hr--foreign"><div class="zk-hcell"><b class="zk-cn"></b><i class="zk-ar"></i><span class="zk-tile' + (k[0] === "building" ? " zk-tile--b" : "") + '">' + ic(at(n, "icon", k[0])) + "</span><div>" +
       '<div class="zk-hh"><span>' + esc(at(n, "title", k[1])) + "</span></div>" + (at(n, "subtitle") ? '<p class="zk-hn">' + esc(at(n, "subtitle")) + "</p>" : "") +
-      '<p class="zk-hm"><span>' + ic("history", "ic--16") + "<span>Уже в работе по " + link + "</span></span>" + (at(n, "date") ? metaSpan("calendar", esc(at(n, "date"))) : "") + "</p></div></div>" +
+      '<p class="zk-hm"><span>' + ic("history", "ic--16") + "<span>Уже в работе по заявке " + link + "</span></span>" + (at(n, "date") ? metaSpan("calendar", esc(at(n, "date"))) : "") + "</p></div></div>" +
       '<div class="zk-hs"></div><div class="zk-hg"></div><div class="zk-hb">' + c.put(slot(n, "actions")) + "</div></div></div>";
   }
   function branches(nodes, inner, c) {
@@ -2016,8 +2075,8 @@
   /* HbThread (вынос partner/chat/ChatView.tsx:170 + ChatAttachments.tsx:176 на разметке чата карточки клоузера .cc-chat.agm,
      вкладки - HbTabs, строка ввода - HbMessageComposer).
      <hb-thread label="Общение">
-       <hb-tab key="client" label="С клиентом" count="2" title="Клиент А." subtitle="WhatsApp · +971 ..." selected readonly="Почему писать нельзя" voice attach>
-         <hb-msg from="in|me|bot|staff" who="Клиент А." time="10:15" day="Сегодня" [reactions="👍 2 mine|❤ 1"]>Текст <hb-attach kind="image|file|voice" name duration transcript src></hb-attach></hb-msg>
+       <hb-tab key="client" label="С клиентом" count="2" title="Андрей Морозов" subtitle="WhatsApp · +971 ..." selected readonly="Почему писать нельзя" voice attach>
+         <hb-msg from="in|me|bot|staff" who="Андрей Морозов" time="10:15" day="Сегодня" [reactions="👍 2 mine|❤ 1"]>Текст <hb-attach kind="image|file|voice" name duration transcript src></hb-attach></hb-msg>
        </hb-tab>
      </hb-thread>   (без вкладок: hb-msg прямо внутри hb-thread, атрибуты title/subtitle/readonly - у hb-thread) */
   function attachHtml(a) {

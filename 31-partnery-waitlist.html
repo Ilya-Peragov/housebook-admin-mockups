@@ -11,32 +11,29 @@
 </div>
 <p class="note">Кто оставил заявку на сайте. <hb-info-tip text="Если человек пишет повторно с того же телефона, заявка обновляется, а не задваивается: под датой видно, сколько раз он писал. Локального партнёра берите в работу: его заявку разберут два разных администратора. У агентов и застройщиков разбора нет."></hb-info-tip></p>
 
-<hb-kpi-grid cols="4">
-  <hb-kpi label="Заявки" value="7" note="кандидатов в листе ожидания"></hb-kpi>
-  <hb-kpi label="Локальные" value="5" note="из 7 заявок" ring="71"></hb-kpi>
-  <hb-kpi label="Ждут разбора" value="1" data-cnt="wait.state=pending" tone="warn" note="локальные партнёры без разбора"></hb-kpi>
-  <hb-kpi label="В работе" value="4" data-cnt="wait.state=taken" note="уже в заявках на подключение" href="32-partnery-applications.html"></hb-kpi>
-</hb-kpi-grid>
+<hb-notice tone="warn" title="Ждёт разбора: Карим Л., ОАЭ" data-show-if="wait:w6.state=pending">Подал заявку 14.12, её ещё никто не взял. Шаг: партнёрский отдел.</hb-notice>
+<p class="note">Всего в листе <span data-cnt="wait.role">7 заявок</span>, локальных партнёров 5, уже в работе <span data-cnt="wait.state=taken">4</span>.</p>
+
 
 <hb-list-screen label="Лист ожидания">
   <hb-option count="7" selected>Все заявки</hb-option>
 
   <hb-notice slot="notice" tone="warn" icon="triangle-alert" title="Показаны не все заявки" data-roles="admin rpo mpo">Поиск и сортировка - только по загруженным. <hb-info-tip text="Список слишком длинный. Роль и страна уходят на сервер и учитывают весь список; поиск и сортировка работают только по уже загруженной части, а полный список пока выгрузить нечем."></hb-info-tip></hb-notice>
 
-  <hb-list-filter-bar slot="filters" data-roles="admin rpo mpo" search="Имя, почта, телефон, страна" for="wl-list" label="Фильтры листа ожидания">
-    <hb-filter label="Роль" all="Все роли"><hb-option>Локальный партнёр</hb-option><hb-option>Агент</hb-option><hb-option>Застройщик</hb-option></hb-filter>
-    <hb-filter label="Страна" all="Все страны"><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option><hb-option>Казахстан</hb-option></hb-filter>
+  <hb-list-filter-bar slot="filters" data-roles="admin rpo mpo" data-l-search="name,email,phone,country" search="Имя, почта, телефон, страна" for="wl-list" label="Фильтры листа ожидания">
+    <hb-filter data-l-field="role" label="Роль" all="Все роли"><hb-option>Локальный партнёр</hb-option><hb-option>Агент</hb-option><hb-option>Застройщик</hb-option></hb-filter>
+    <hb-filter data-l-field="country" label="Страна" all="Все страны"><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option><hb-option>Казахстан</hb-option></hb-filter>
   </hb-list-filter-bar>
 
   <hb-view key="list" label="Список" icon="list" selected>
-    <hb-col-table id="wl-list" label="Заявки кандидатов" sortable min-width="1500px">
+    <hb-col-table data-cols data-pin id="wl-list" label="Заявки кандидатов" sortable min-width="1000px">
       <hb-col key="created" label="Подана" width="130px"></hb-col>
       <hb-col key="role" label="Роль" width="150px"></hb-col>
       <hb-col key="name" label="Кандидат" primary width="minmax(140px, 1fr)"></hb-col>
       <hb-col key="contacts" label="Контакты" width="minmax(210px, 1.2fr)"></hb-col>
-      <hb-col key="place" label="Где работает" width="minmax(130px, 1fr)"></hb-col>
-      <hb-col key="from" label="Источник" nosort width="minmax(200px, 1.2fr)"></hb-col>
-      <hb-col key="about" label="О себе" nosort width="minmax(240px, 1.3fr)"></hb-col>
+      <hb-col key="place" label="Где работает" width="minmax(130px, 1fr)" data-off></hb-col>
+      <hb-col key="from" label="Источник" nosort width="minmax(200px, 1.2fr)" data-off></hb-col>
+      <hb-col key="about" label="О себе" nosort width="minmax(240px, 1.3fr)" data-off></hb-col>
       <hb-col key="review" label="Разбор" nosort width="170px"></hb-col>
       <hb-row key="w6" data-ent="wait:w6">
         <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12 09:20</span></hb-cell>
@@ -68,7 +65,7 @@
         <hb-cell><span class="hbct__l1">Русскоязычные клиенты, 3 года</span></hb-cell>
         <hb-cell><a class="btn btn--link btn--t" href="32-partnery-applications.html">уже в работе</a></hb-cell>
       </hb-row>
-      <hb-row key="w2">
+      <hb-row key="w2" data-ent="wait:w2">
         <hb-cell sort="2026-11-25"><span class="hbct__l1">25.11 18:22</span></hb-cell>
         <hb-cell><span class="hbct__l1">Агент</span></hb-cell>
         <hb-cell><span class="hbct__l1">Дмитрий К.</span></hb-cell>
@@ -78,7 +75,7 @@
         <hb-cell><span class="hbct__l1">Брокер, 10 клиентов в год</span></hb-cell>
         <hb-cell><span class="hbct__l2">не требуется</span></hb-cell>
       </hb-row>
-      <hb-row key="w3">
+      <hb-row key="w3" data-ent="wait:w3">
         <hb-cell sort="2026-11-25"><span class="hbct__l1">25.11 11:10</span></hb-cell>
         <hb-cell><span class="hbct__l1">Застройщик</span></hb-cell>
         <hb-cell><span class="hbct__l1">Reef Development</span></hb-cell>

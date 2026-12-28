@@ -98,7 +98,7 @@
       "rules:th": { version: "14", verText: "Версия 14 от 05.12.2026 11:20.", lastField: "-", lastNow: "-", lastWhy: "-" },
       "rl:hours": { from: "10", to: "19", tz: "Asia/Bangkok", off: "420", label: "Рабочие часы", value: "10:00-19:00", value2: "Asia/Bangkok, UTC+07:00", done: "0" },
       "rl:lang": { label: "Языки", value: "русский, английский, тайский", done: "0" },
-      "rl:sla": { a1: "15", b1: "30", c1: "20", d1: "60", a2: "30", b2: "60", c2: "45", d2: "120", label: "Сроки ответа", value: "Запрос: 15 / 30 / 20 / 60", value2: "Подбор страны: 30 / 60 / 45 / 120", done: "0" },
+      "rl:sla": { a1: "15", b1: "30", c1: "20", d1: "60", a2: "30", b2: "60", c2: "45", d2: "120", label: "Сроки ответа", value: "Заявка клиента: 15 / 30 / 20 / 60", value2: "Подбор страны: 30 / 60 / 45 / 120", done: "0" },
       "rl:cover": { queueMin: "120", label: "Покрытие и очередь", value: "Несколько партнёров, без соревнования", value2: "Очередь: партнёрский отдел, 120 мин", done: "0" },
       "rl:doc": { label: "Юридическое условие", value: "Документ № TH-2026/14 от 01.01.2026", done: "0" },
       "rl:check": { label: "Проверка застройщика", value: "Выписка о праве на землю", fixed: "0", done: "0" },
@@ -112,3 +112,14 @@
     }
   });
 })();
+
+/* Лист ожидания: поля строк для отбора и поиска. */
+HBLiveDefine({ seed: {
+  "wait:w0": { role: "Локальный партнёр", name: "Тимур Р.", phone: "+971 50 000 00 11", email: "timur.r@example.com", country: "ОАЭ" },
+  "wait:w1": { role: "Локальный партнёр", name: "Ана М.", phone: "+34 600 000 012", email: "ana.m@example.com", country: "Испания" },
+  "wait:w2": { role: "Агент", name: "Дмитрий К.", phone: "+7 700 000 00 13", email: "dmitry.k@example.com", country: "Казахстан", state: "none" },
+  "wait:w3": { role: "Застройщик", name: "Reef Development", phone: "+971 50 000 00 14", email: "info@reef-dev.example", country: "ОАЭ", state: "none" },
+  "wait:w4": { role: "Локальный партнёр", name: "Сомчай П.", phone: "+66 80 000 0015", email: "somchai.p@example.com", country: "Таиланд" },
+  "wait:w5": { role: "Локальный партнёр", name: "Ёлдаш А.", phone: "+90 500 000 00 16", email: "yoldash.a@example.com", country: "Турция" },
+  "wait:w6": { role: "Локальный партнёр", name: "Карим Л.", phone: "+971 50 000 00 21", email: "karim.l@example.com", country: "ОАЭ" }
+} });

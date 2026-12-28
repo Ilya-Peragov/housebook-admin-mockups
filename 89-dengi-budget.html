@@ -1,0 +1,125 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Деньги · Бюджет отделов</title>
+<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<body class="hb" data-section="dengi" data-tab="budget" data-page-roles="admin fin rpo rk rm">
+<div id="sprite"></div>
+<div class="kab"><main class="kab__main"><div class="kab__page">
+
+<p class="note">Бюджет по месяцам, USD. <hb-info-tip text="Отдел заполняет план своих статей и отправляет на утверждение. Финансист видит все отделы и утверждает, он же вносит план отделов продаж и финансов. Факт приходит из учёта расходов. Утверждённый план не меняется, пока финансист не вернёт его на доработку."></hb-info-tip></p>
+<hb-notice tone="neutral" title="Вам открыт только просмотр" icon="lock" data-roles="admin">План заполняют руководители отделов (продажи и финансы вносит финансист), утверждает финансист.</hb-notice>
+<div id="bud-month"></div>
+<div id="bud-body" class="stack"></div>
+
+<hb-modal id="bud-edit" title="Изменить план" size="s" stack>
+  <p class="note" id="bud-edit-what"></p>
+  <hb-money-field id="bud-val" label="План" currency="USD" required></hb-money-field>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-hb-bsave>Сохранить</button>
+</hb-modal>
+
+</div></main></div>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+(function () {
+  "use strict";
+  var month = "2026-12", edit = null;
+  var NOW = "2026-12-14"; /* демо-«сейчас» */
+  /* прогноз к концу месяца: в текущем месяце факт растягивается линейно по дням, в закрытом равен факту */
+  function forecast(f, i) {
+    if (f == null) return null;
+    var m = B().months[i][0], cur = NOW.slice(0, 7);
+    if (m !== cur) return m < cur ? f : null;
+    return Math.round(f / Number(NOW.slice(8)) * new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate());
+  }
+  function pct(f, p) { return p ? (f - p > 0 ? "+" : "") + String(Math.round((f - p) / p * 1000) / 10).replace(".", ",") + "%" : "-"; }
+  function dev(f, p) { return f == null ? "-" : diff(p, f) + " (" + pct(f, p) + ")"; }
+  function over(f, p) { return f != null && f > p ? ' <hb-badge tone="err">превышение</hb-badge>' : ""; }
+  var STATE = { draft: ["muted", "черновик"], sent: ["warn", "на утверждении"], approved: ["ok", "утверждён"] };
+  function num(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function B() { return window.HB_BUDGET; }
+  function mi() { return B().months.map(function (m) { return m[0]; }).indexOf(month); }
+  function plan(l, i) { var v = window.HBLive.get("bline:" + l.id + "-" + B().months[i][0], "plan"); return v === "" ? l.plan[i] : Number(v); }
+  function state(d, m) { return window.HBLive.get("bdept:" + d + "-" + m, "state") || B().state[m]; }
+  function sum(lines, f) { return lines.reduce(function (s, l) { return s + (f(l) || 0); }, 0); }
+  function cell(sort, main, sub) { return '<hb-cell sort="' + sort + '"><span class="hbct__l1">' + main + "</span>" + (sub ? '<span class="hbct__l2">' + sub + "</span>" : "") + "</hb-cell>"; }
+  function diff(p, f) { return f == null ? "-" : (f - p > 0 ? "+" : "") + num(f - p); }
+  function fcCells(fc, p) { return cell(fc == null ? 0 : fc, fc == null ? "-" : num(fc)) + cell(fc == null ? 0 : fc - p, dev(fc, p) + over(fc, p)); }
+  function render() {
+    var role = window.HBMock.role(), all = role === "admin" || role === "fin", i = mi();
+    var depts = B().depts.filter(function (d) { return all || d.role === role; });
+    var lines = B().lines.filter(function (l) { return depts.some(function (d) { return d.id === l.dept; }); });
+    var planM = sum(lines, function (l) { return plan(l, i); }), hasFact = lines.some(function (l) { return l.fact[i] != null; }), factM = sum(lines, function (l) { return l.fact[i]; });
+    var mname = B().months[i][1];
+    var fcs = lines.map(function (l) { return forecast(l.fact[i], i); }), fcM = hasFact ? fcs.reduce(function (x, y) { return x + (y || 0); }, 0) : null;
+    var isCur = B().months[i][0] === NOW.slice(0, 7);
+    var h = '<hb-kpi-grid cols="2"><hb-kpi label="Факт против плана" value="' + (hasFact ? num(factM) + " USD" : "-") + '" note="план ' + num(planM) + " USD, отклонение " + (hasFact ? dev(factM, planM) : "-") + '"' + (hasFact && factM > planM ? ' tone="warn"' : "") + '></hb-kpi>' +
+      '<hb-kpi label="Прогноз к концу месяца" value="' + (fcM == null ? "-" : num(fcM) + " USD") + '" note="' + (fcM == null ? "факта ещё нет" : (fcM > planM ? "превышение плана " : "к плану ") + dev(fcM, planM)) + '"' + (fcM != null && fcM > planM ? ' tone="warn"' : "") + "></hb-kpi></hb-kpi-grid>";
+    h += '<p class="note">' + mname + ": план " + num(planM) + " USD. " + (isCur ? "Прогноз считается линейно: факт на " + NOW.split("-").reverse().join(".") + " делится на прошедшие дни (" + Number(NOW.slice(8)) + ") и умножается на дни месяца. Разовые платежи такой прогноз завышает или занижает." : "Месяц закрыт или не начат: прогноз равен факту или его нет.") + "</p>";
+
+    /* отдел на месяц: план и факт, итоги по строке и по колонке */
+    h += '<hb-panel title="Отделы по месяцам" tip="В каждой ячейке план, под ним факт."><hb-col-table id="bud-matrix" label="Отделы по месяцам" min-width="900px"><hb-col key="d" label="Отдел" primary width="minmax(180px, 1.3fr)"></hb-col>' +
+      B().months.map(function (m) { return '<hb-col key="m' + m[0] + '" label="' + m[1] + '" numeric width="minmax(130px, 1fr)"></hb-col>'; }).join("") + '<hb-col key="t" label="Итого" numeric width="minmax(130px, 1fr)"></hb-col>';
+    function mrow(key, title, ls) {
+      var tp = 0, tf = 0, r = '<hb-row key="' + key + '">' + cell(title, title);
+      B().months.forEach(function (m, k) {
+        var p = sum(ls, function (l) { return plan(l, k); }), none = ls.every(function (l) { return l.fact[k] == null; }), f = sum(ls, function (l) { return l.fact[k]; });
+        tp += p; tf += f;
+        r += cell(p, num(p), "факт " + (none ? "-" : num(f)));
+      });
+      return r + cell(tp, num(tp), "факт " + num(tf)) + "</hb-row>";
+    }
+    depts.forEach(function (d) { h += mrow(d.id, d.name, lines.filter(function (l) { return l.dept === d.id; })); });
+    h += mrow("total", "Итого", lines) + "</hb-col-table></hb-panel>";
+
+    depts.forEach(function (d) {
+      var st = state(d.id, month), own = d.role === role, ls = lines.filter(function (l) { return l.dept === d.id; });
+      var p = sum(ls, function (l) { return plan(l, i); }), f = sum(ls, function (l) { return l.fact[i]; }), none = ls.every(function (l) { return l.fact[i] == null; });
+      h += '<hb-panel title="' + d.name + ", " + mname.toLowerCase() + '">';
+      h += '<hb-badge slot="actions" tone="' + STATE[st][0] + '">' + STATE[st][1] + "</hb-badge>";
+      if (own && st === "draft") h += '<button slot="actions" type="button" class="btn btn--s btn--acc" data-hb-bstate="sent" data-hb-dept="' + d.id + '">Отправить на утверждение</button>';
+      if (role === "fin" && st === "sent") h += '<button slot="actions" type="button" class="btn btn--s btn--acc" data-hb-bstate="approved" data-hb-dept="' + d.id + '">Утвердить</button>';
+      if (role === "fin" && st !== "draft") h += '<button slot="actions" type="button" class="btn btn--s" data-hb-bstate="draft" data-hb-dept="' + d.id + '">Вернуть на доработку</button>';
+      h += '<hb-col-table label="Статьи: ' + d.name + '" min-width="1100px"><hb-col key="n" label="Статья" primary width="minmax(200px, 1.4fr)"></hb-col><hb-col key="p" label="План" numeric width="130px"></hb-col><hb-col key="f" label="Факт" numeric width="120px"></hb-col><hb-col key="x" label="Факт минус план" numeric width="170px"></hb-col><hb-col key="fc" label="Прогноз месяца" numeric width="150px"></hb-col><hb-col key="y" label="Прогноз к плану" width="220px"></hb-col><hb-col key="a" label="" width="160px"></hb-col>';
+      ls.forEach(function (l) {
+        var lp = plan(l, i), lf = l.fact[i];
+        h += '<hb-row key="' + l.id + '">' + cell(l.name, l.name) + cell(lp, num(lp)) + cell(lf == null ? 0 : lf, lf == null ? "-" : num(lf)) + cell(lf == null ? 0 : lf - lp, dev(lf, lp)) + fcCells(forecast(lf, i), lp) +
+          "<hb-cell>" + (own && st === "draft" ? '<button type="button" class="btn btn--s" data-open="bud-edit" data-hb-bline="' + l.id + '">Изменить план</button>' : "") + "</hb-cell></hb-row>";
+      });
+      h += '<hb-row key="sum">' + cell("я", "Всего по отделу") + cell(p, num(p)) + cell(f, none ? "-" : num(f)) + cell(f - p, dev(none ? null : f, p)) + fcCells(none ? null : sum(ls, function (l) { return forecast(l.fact[i], i); }), p) + "<hb-cell></hb-cell></hb-row></hb-col-table></hb-panel>";
+    });
+    document.getElementById("bud-body").innerHTML = h;
+    window.HBMock.applyRoleEls();
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target : null;
+    if (!t || !window.HBLive) return;
+    var line = t.closest("[data-hb-bline]"), st = t.closest("[data-hb-bstate]");
+    if (line) {
+      edit = B().lines.filter(function (l) { return l.id === line.getAttribute("data-hb-bline"); })[0];
+      document.getElementById("bud-edit-what").textContent = edit.name + ", " + B().months[mi()][1].toLowerCase();
+      document.querySelector("#bud-val input, input#bud-val").value = plan(edit, mi());
+    } else if (st) {
+      var d = st.getAttribute("data-hb-dept"), v = st.getAttribute("data-hb-bstate");
+      window.HBLive.set("bdept:" + d + "-" + month, "state", v);
+      render();
+      window.HBLive.toast(v === "approved" ? "План утверждён" : v === "sent" ? "План отправлен на утверждение" : "План возвращён на доработку", "ok");
+    } else if (t.closest("[data-hb-bsave]")) {
+      var raw = document.querySelector("#bud-val input, input#bud-val").value.replace(/\s/g, "");
+      if (!/^\d+$/.test(raw)) { window.HBLive.toast("Введите план целым числом", "err"); return; }
+      window.HBLive.set("bline:" + edit.id + "-" + month, "plan", raw);
+      document.getElementById("bud-edit").close();
+      render();
+      window.HBLive.toast("План сохранён", "ok");
+    } else if (t.closest("[data-mock-role-btn]")) setTimeout(render, 0);
+  });
+  (function start() {
+    if (!window.HBLive || !window.HB_BUDGET) { setTimeout(start, 50); return; }
+    var seg = document.getElementById("bud-month");
+    var box = document.createElement("div");
+    box.innerHTML = '<hb-seg label="Месяц">' + B().months.map(function (m) { return '<hb-option value="' + m[0] + '"' + (m[0] === month ? " selected" : "") + ">" + m[1] + "</hb-option>"; }).join("") + "</hb-seg>";
+    seg.replaceWith(box);
+    box.addEventListener("hb-change", function (e) { month = e.detail.value; render(); });
+    render();
+  })();
+})();
+</script>
+</body></html>

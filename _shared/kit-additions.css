@@ -4,13 +4,13 @@
 
 /* ДОБАВКА В КИТ: HbColTable (сортировка), чего нет в src/styles/hb: кнопка .sort оформлена только внутри th (`th .sort`, hb.css),
    а шапка HbColTable - div[role=columnheader]. Те же правила для шапки .hbct__head. */
-:where(.hb) .hbct__head .sort { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: inherit; }
+:where(.hb) .hbct__head .sort { display: inline-block; vertical-align: middle; min-height: 24px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: inherit; }
 @media (hover: hover) { :where(.hb) .hbct__head .sort:hover { color: var(--hb-ink); } }
-:where(.hb) .hbct__head .sort .ic { width: 14px; height: 14px; opacity: .6; }
+:where(.hb) .hbct__head .sort__last { white-space: nowrap; }
+:where(.hb) .hbct__head .sort .ic { width: 14px; height: 14px; margin-inline-start: 4px; vertical-align: -2px; opacity: .6; }
 :where(.hb) .hbct__head [aria-sort] .sort { color: var(--hb-ink); }
 :where(.hb) .hbct__head [aria-sort] .sort .ic { opacity: 1; color: var(--hb-accent-text); }
 :where(.hb) .hbct__head [aria-sort="descending"] .sort .ic { transform: scaleY(-1); }
-:where(.hb) .hbct__head .hbct__h--num .sort { flex-direction: row-reverse; }
 
 /* ДОБАВКА В КИТ: HbColTable (выбор строк), чего нет в src/styles/hb: флажок «выбрать все» в шапке таблицы
    (в кабинете он стоит над таблицей подписью «Выбрать все»; в шапке - кегль шапки не должен уменьшать сам флажок). */
@@ -270,6 +270,11 @@ dialog.drawer .row--gap:has([data-card-act], [data-card-act-box]):not(:has(> :no
 :where(.hb) .sy-brow__a:has(> .badge) > .badge { flex: none; min-width: 186px; justify-content: center; }
 :where(.hb) .sy-brow__a:has(> .badge) > .badge ~ .badge { min-width: 0; }
 :where(.hb) .sy-brow__a:has(> .badge) > .btn--icon[aria-label^="Изменить"] { margin-left: auto; }
+@media (max-width: 767px) {
+  :where(.hb) .sy-brow:has(> .sy-brow__a > .badge) { flex-wrap: wrap; }
+  :where(.hb) .sy-brow__a:has(> .badge) { width: 100%; flex-wrap: wrap; }
+  :where(.hb) .sy-brow__a:has(> .badge) > .badge { min-width: 0; }
+}
 
 /* меню «...», в котором роль или состояние скрыли все пункты, не рисуется: пустой кнопки «...» нет */
 .hbmenu:not(:has(.hbmenu__i:not([hidden], .is-live-off))) { display: none; }
@@ -288,3 +293,286 @@ body[data-tab="card-request"] .zk-page .zk-hg { padding-left: 32px; }
 /* ДОБАВКА В КИТ: кнопка эмодзи в поле сообщения и чип файла (в сообщении и в поле) стояли 32px; высота нажимаемого 40px (--hb-h-m), на всех страницах с перепиской */
 :is(.agm, .cc-host, .cc-chat) .mcomp__emo .btn { width: var(--hb-h-m); min-width: var(--hb-h-m); height: var(--hb-h-m); min-height: var(--hb-h-m); }
 :is(.agm, .cc-host, .cc-chat) :is(.bub, .mcomp__files) .btn.btn--s:not(.btn--icon):not(.voice__btn) { height: var(--hb-h-m); min-height: var(--hb-h-m); }
+
+/* ДОБАВКА В КИТ (27.12.2026): HbColTable с data-pin - первый столбец (у таблицы с флажками: флажок и следующий) и столбец действий
+   остаются на месте при горизонтальной прокрутке, граница видна всегда. На телефоне строки - карточки, закрепления нет. */
+@media (min-width: 768px) {
+  .hb .hbct[data-pin] :is(.hbct__head, .hbct__row) > :first-child { position: sticky; left: 0; z-index: 2; box-sizing: border-box; align-self: stretch; margin: calc(-1 * var(--hbct-py, 12px)) 0 calc(-1 * var(--hbct-py, 12px)) -16px; padding: var(--hbct-py, 12px) 0 var(--hbct-py, 12px) 16px; width: calc(100% + 16px); background: var(--hb-paper); box-shadow: 1px 0 0 var(--hb-line-2, var(--hb-line)), 8px 0 8px -8px rgba(0, 0, 0, .18); }
+  .hb .hbct[data-pin] :is(.hbct__head, .hbct__row) > :first-child:has([data-hb-all], [data-hb-pick]) { box-shadow: none; padding-right: 12px; width: calc(100% + 28px); margin-right: -12px; }
+  .hb .hbct[data-pin] :is(.hbct__head, .hbct__row) > :first-child:has([data-hb-all], [data-hb-pick]) + * { position: sticky; left: 60px; z-index: 2; box-sizing: border-box; align-self: stretch; margin: calc(-1 * var(--hbct-py, 12px)) 0; padding: var(--hbct-py, 12px) 0; background: var(--hb-paper); box-shadow: 1px 0 0 var(--hb-line), 8px 0 8px -8px rgba(0, 0, 0, .18); }
+  .hb .hbct[data-pin] :is(.hbct__head, .hbct__row) > :last-child { position: sticky; right: 0; z-index: 2; box-sizing: border-box; align-self: stretch; justify-self: end; min-width: calc(100% + 16px); width: max-content; margin: calc(-1 * var(--hbct-py, 12px)) -16px calc(-1 * var(--hbct-py, 12px)) 0; padding: var(--hbct-py, 12px) 16px var(--hbct-py, 12px) 8px; background: var(--hb-paper); box-shadow: -1px 0 0 var(--hb-line), -8px 0 8px -8px rgba(0, 0, 0, .18); }
+  .hb .hbct[data-pin] .hbct__head > * { background: var(--hb-sunken) !important; }
+  /* по обе стороны границы закреплённого столбца обычный отступ ячейки: текст и плашка не прижаты к линии (columns.js добавляет эту ширину) */
+  .hb .hbct[data-pin] :is(.hbct__head, .hbct__row) > :first-child:not(:has([data-hb-all], [data-hb-pick])),
+  .hb .hbct[data-pin] :is(.hbct__head, .hbct__row) > :first-child:has([data-hb-all], [data-hb-pick]) + * { padding-right: 12px; }
+  .hb .hbct[data-pin] :is(.hbct__head, .hbct__row) > .is-after-pin { padding-left: 8px !important; }
+  /* флажки скрыты ролью (pick-roles): закреплён следующий, первый видимый столбец */
+  .hb .hbct[data-pin] :is(.hbct__head, .hbct__row) > :first-child[hidden] + * { position: sticky; left: 0; z-index: 2; box-sizing: border-box; align-self: stretch; margin: calc(-1 * var(--hbct-py, 12px)) 0 calc(-1 * var(--hbct-py, 12px)) -16px; padding: var(--hbct-py, 12px) 12px var(--hbct-py, 12px) 16px; width: calc(100% + 16px); background: var(--hb-paper); box-shadow: 1px 0 0 var(--hb-line), 8px 0 8px -8px rgba(0, 0, 0, .18); }
+}
+@media (min-width: 768px) and (hover: hover) { .hb .hbct[data-pin] .hbct__row:hover > :is(:first-child, :last-child), .hb .hbct[data-pin] .hbct__row:hover > :first-child:has([data-hb-pick]) + * { background: var(--hb-sunken); } }
+
+/* ТОЛЬКО МАКЕТ: кнопка «Отменить» в сообщении */
+.hb .hbl-toasts .toast > .btn { flex: none; margin-inline-start: auto; }
+
+/* ТОЛЬКО МАКЕТ: ссылка на закрытую роли страницу выглядит как текст (кнопка-ссылка прячется) */
+.hb a[data-closed-link]:not(.btn) { color: inherit; text-decoration: none; cursor: default; }
+.hb a.btn[data-closed-link] { display: none !important; }
+
+/* ДОБАВКА В КИТ: общий поиск админки (search.js): строки результатов и выбранная стрелками */
+.hb .hbsearch__list { display: grid; gap: 2px; max-height: min(56vh, 520px); overflow-y: auto; }
+.hb .hbsearch__list > .eyebrow { margin: 8px 0 2px; }
+.hb .hbsearch__list > button { display: block; width: 100%; min-height: 40px; padding: 4px 12px; border: 0; border-radius: var(--hb-r-m); background: none; color: var(--hb-ink); font: inherit; font-size: var(--hb-fs-small); text-align: left; cursor: pointer; }
+.hb .hbsearch__list > button:hover, .hb .hbsearch__list > button[aria-selected="true"] { background: var(--hb-sel-bg); }
+
+/* ТОЛЬКО МАКЕТ: кнопка общего поиска во всю ширину боковой колонки; в свёрнутой колонке остаётся значок */
+.hb .kab__side .kab__row > [data-shell-search] { width: 100%; }
+.hb .kab--rail .kab__side [data-shell-search] > span { display: none; }
+.hb .kab__side .kab__row:has(> [data-shell-search]) { padding-inline: 12px; }
+/* «Мои просроченные» в меню: красный, чтобы не спутать со счётчиком раздела */
+.hb .badge--n[data-my-overdue] { background: var(--hb-err); color: #fff; }
+.hb .badge--n[data-my-overdue][hidden] { display: none; }
+
+/* ДОБАВКА В КИТ: компактный верх списка (compact.js): виды одной строкой, поиск и главные фильтры в одну строку, меньше отступы и плитки */
+.hb .hbviews { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.hb .hbviews > * { flex: none; }
+.hb .hblbar { margin-bottom: 0; }
+.hb .hblbar__row > .is-more { display: none; }
+.hb .hblbar.is-all .hblbar__row > .is-more { display: inline-flex; }
+.hb .hblbar__row > [data-cols-for] { flex: none; flex-wrap: nowrap; }
+.hb .hblbar__row > [data-cols-for] > .cs { width: 148px; }
+.hb .hblbar__row > [data-more-filters] { min-height: 40px; padding-inline: 8px; }
+@media (min-width: 768px) {
+  .hb .hblbar { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+  .hb .hblbar__q { flex: 1 1 208px; max-width: 280px; }
+  .hb .hblbar.is-all .hblbar__q { max-width: none; flex-basis: 100%; }
+  .hb .hblbar__row { flex: 999 1 0; min-width: min-content; }
+}
+.hb section.stack:has(.hblbar) { gap: 12px; }
+.hb section.stack:has(.hblbar) .stat--filter { padding-block: 8px; }
+.hb section.stack:has(.hblbar) .kpi { padding-block: 8px; gap: 4px; }
+.hb section.stack:has(.hblbar) .kpi__v { font-size: var(--hb-fs-h2); line-height: 28px; }
+.hb section.stack:has(.hblbar) .admapp__bar .fpills { gap: 4px; }
+.hb section.stack:has(.hblbar) .admapp__bar .pill { padding-inline: 10px; }
+.hb section.stack:has(.hblbar) .admapp__bar > .seg > button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hb section.stack:has(.hblbar) .admapp__bar > .seg > button .ic { width: 18px; height: 18px; }
+
+/* ДОБАВКА В КИТ: HbColTable, ужатая по ширине (columns.js, fit), и рабочие поля: текст переносится в две строки, плашка не налезает на соседнюю колонку */
+.hb .hbct.is-fit .hbct__c .btn--link { white-space: normal; }
+.hb .hbct__c [data-work] { max-width: 100%; min-width: 0; }
+@media (min-width: 768px) { .hb .hbct__c:has(> [data-work="next"]) { flex-direction: row; align-items: flex-start; } }
+@media (min-width: 768px) { .hb .hbct__c > [data-work="next"] { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 1 0; } }
+.hb section.stack:has(.hblbar) .hbct { --hbct-py: 8px; }
+.hb section.stack:has(.hblbar) .hbct :is(.hbct__head, .hbct__row) { padding-block: var(--hbct-py); }
+/* замена скрытому столбцу (data-alt-for): отдельной строкой под следующим шагом, ширину колонки не раздвигает */
+@media (min-width: 768px) { .hb .hbct__c:has(> [data-alt-for]) { display: grid; grid-template-columns: minmax(min-content, 1fr) auto; align-content: start; align-items: start; } .hb .hbct__c > [data-alt-for] { grid-column: 1 / -1; } }
+.hb .hbct__c > .note:has(+ .btn--icon) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; }
+@media (min-width: 768px) { .hb .hbct__c:has(> .note + .btn--icon) { flex-direction: row; align-items: flex-start; } }
+@media (min-width: 768px) { .hb .hbct__c:has(> .note + .btn--icon) > .note { flex: 1 1 0; min-width: 0; } }
+.hb .hbct.is-fit :is(.hbct__head, .hbct__row) { column-gap: 8px; }
+.hb section.stack:has(.hblbar) .hbct .cs__btn { padding-inline-start: 10px; gap: 4px; }
+.hb section.stack:has(.hblbar) .stat--filter { gap: 0; padding-block: 4px; min-height: 0; }
+.hb section.stack:has(.hblbar) .stat--filter b { line-height: 28px; }
+.hb section.stack:has(.hblbar) .hbct__c > :is([data-work="next"], .note) + .btn--icon { width: 32px; min-width: 32px; height: 32px; min-height: 32px; }
+.hb .hbct__c:has(> [data-work="next"] + .btn--icon) { gap: 0; }
+.hb .hbct.is-fit .hbct__head [role="columnheader"] { white-space: normal; min-width: 0; }
+@media (min-width: 1100px) { .hb .kpis--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.hb .admapp__bar:not(:has(.fpills)):has(+ .hbviews) { width: max-content; margin-inline-start: auto; margin-bottom: -52px; position: relative; z-index: 1; }
+.hb .ob-s1:empty { display: none; }
+.hb .ob-s1 .kpi { padding-block: 8px; }
+html:has(#ob-s1:not([hidden], :empty)) .hb [data-ob-orig] { display: none; }
+:where(.hb) .barl--long .barl__r { grid-template-columns: minmax(96px, 140px) minmax(0, 1fr) 56px 128px; }
+@media (max-width: 599px) { :where(.hb) .barl--long .barl__r { grid-template-columns: minmax(0, 1fr) max-content; row-gap: 4px; } :where(.hb) .barl--long .barl__t { grid-column: 1 / -1; order: 1; } :where(.hb) .barl--long .barl__s { order: 2; grid-column: 1 / -1; justify-self: start; } }
+.hb .is-scope-off { display: none !important; }
+/* пара «подпись - значение»: короткое значение справа, длинное под подписью на всю ширину */
+html .hb .kv > div { display: flex; flex-wrap: wrap; column-gap: 12px; }
+html .hb .kv > div > dd { flex: 0 1 auto; min-width: 0; max-width: 100%; margin-inline-start: auto; text-align: right; }
+html .hb .kv > div[data-stack] > dd { flex: 1 0 100%; margin-inline-start: 0; text-align: left; }
+/* верх карточки заявки (.kv-over): один вид всех пар - подпись над значением, три колонки, влево, ряды одной высоты */
+html .hb .kv-over .kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; column-gap: 24px; }
+html .hb .kv-over .kv > div, html .hb .kv-over .kv > div[data-stack] { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 4px; }
+html .hb .kv-over .kv > div > dd, html .hb .kv-over .kv > div[data-stack] > dd { flex: 0 0 auto; margin: 0; text-align: left; }
+@media (max-width: 767px) { html .hb .kv-over .kv { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* значение-ссылка под подписью: тот же шаг, что у соседних пар (высота касания ссылки не раздвигает пару) */
+html .hb .kv > div[data-stack] > dd > .btn--link.btn--s { min-height: 24px; height: auto; padding-block: 0; }
+html .hb .zk-page .zk-kv2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+html .hb .zk-page .zk-kv2 > div, html .hb .zk-page .zk-kv2 > div:nth-child(n) { flex-wrap: wrap; border-top: 1px solid var(--hb-line); }
+/* близость: подпись к своему полю 4px, между полями 16px */
+.hb .field { gap: 4px; }
+.hb :is(.stack, .modal__body):has(> .field) { gap: 16px; }
+.hb .modal__body > .field + .field { margin-top: 0; }
+/* соседние метки, кнопки и панели не слипаются */
+.hb .badge + .badge { margin-inline-start: 4px; }
+.hb .hbct__c .badge + .btn, .hb .hbct__c span + .badge + .btn { margin-top: 4px; }
+.hb .thread { display: flex; flex-direction: column; gap: 8px; }
+.hb .tev__c > p + p, .hb p.note + p.note { margin-top: 4px; }
+.hb .panel + .panel { margin-top: 12px; }
+.hb :is(.stack, .hb-grid, .ov-grid, .admapp__tiles, .zk-page) > .panel + .panel { margin-top: 0; }
+/* дерево заявки в узкой колонке: узел в одну колонку, а не в полоски по 20px */
+.hb .zk-page .zk-hi { container-type: inline-size; }
+@container (max-width: 640px) { .hb .zk-page .zk-hr { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+/* ужатая колонка: кнопка выбора не наезжает на соседнюю */
+.hb .hbct.is-fit .hbct__c :is(.cs, .cs__btn) { max-width: 100%; min-width: 0; }
+.hb section.stack:has(.hblbar) .hbct.is-fit .cs__btn { padding-inline: 8px; }
+.hb p > .badge + .badge { margin: 2px 0 2px 4px; vertical-align: middle; }
+.hb .disclose > .notice, .hb details.disclose > summary + .notice { margin-top: 8px; }
+.hb :is(.hbct, table) + :is(.btn, .row--gap), .hb div:has(> .hbct) + .btn { margin-top: 12px; }
+.hb :has(> .hbct) + .row--gap, .hb hb-col-table + .row--gap, .hb .tbl + .row--gap, .hb :has(.hbct) + .row--gap { margin-top: 12px; }
+@media (max-width: 767px) {
+  .hb .hbct__c { min-width: 0; }
+  .hb .hbct__c :is(.cs, .cs__btn, .hbmenu, .hbmenu > .btn) { max-width: 100%; min-width: 0; }
+  .hb .hbct__c :is(.cs__btn, .hbmenu > .btn) { white-space: normal; text-align: left; }
+}
+
+/* ---------- вёрстка, 27.12.2026 ---------- */
+/* таблица: слова не рвутся, длинный текст до трёх строк, короткая строка (имя, «2 из 3», «открытых заявок») - в одну */
+.hb .hbct.is-fit :is(.hbct__l1, .hbct__l2) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; white-space: normal; overflow-wrap: normal; }
+.hb .hbct.is-fit :is(.hbct__l1, .hbct__l2).is-nw, .hb .hbct.is-fit [data-work="due"] .hbct__l2 { display: block; white-space: nowrap; }
+.hb .hbct.is-mx .hbct__c .hbct__l1, .hb .hbct.is-mx .hbct__c .hbct__l2 { display: block; white-space: nowrap; }
+.hb .hbct.is-fit .hbct__c .cs__btn .cs__val { white-space: normal; text-align: left; }
+.hb .hbct.is-fit .hbct__c .cs__btn .cs__val.is-nw, .hb .hbct.is-mx .hbct__c .cs__btn .cs__val { white-space: nowrap; }
+.hb .hbct.is-measure .hbct__c > .note { display: block; overflow: visible; }
+.hb .hbct__c > .badge + .badge { margin: 0; }
+.hb .hbct__c > .btn--link.btn--s { min-height: 24px; height: auto; padding: 0; }
+.hb .badge { white-space: nowrap; }
+.hb :is(.tbar__end, .row--gap, .badges) > .badge + .badge { margin-inline-start: 0; }
+.hb .sep[data-br] { display: block; height: 0; overflow: hidden; visibility: hidden; }
+/* не рамка в рамке: карточка внутри блока без своей рамки */
+.hb .panel .zk-page > .panel { border: 0; padding: 0; box-shadow: none; background: none; }
+.hb .zk-page .zk-row > div:first-child:empty + .tbar__end { margin-inline-start: 0; }
+/* имя клиента и факты под ним - один блок */
+.hb .zk-page:has(+ [data-card-top] > .panel) > [data-card-head] { border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: 0; }
+.hb .zk-page:has(> [data-card-head]:not([hidden])) + [data-card-top]:not(:empty) { margin-top: calc(-1 * var(--hb-sp-3)); }
+.hb .zk-page:has(> [data-card-head]) + [data-card-top] > .panel { border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+/* боковые разделы карточки заявки - один список строк с раскрытием; у закрытой строки краткое содержание */
+.hb .stack:has(> .panel[data-card-group]) { gap: 0; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+.hb .stack > .panel[data-card-group] { margin: -1px 0 0; padding: 4px 16px; border: 0; border-top: 1px solid var(--hb-line); border-radius: 0; box-shadow: none; background: none; }
+.hb .panel[data-card-group] > .disclose > summary { display: flex; width: 100%; min-height: 48px; }
+.hb .panel[data-card-group] > .disclose[open] { padding-bottom: 12px; }
+.hb .panel[data-card-group] > .disclose > summary > .ic { order: 3; flex: none; margin-inline-start: auto; }
+.hb .disclose-sum { flex: 1 1 0; width: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; color: var(--hb-ink-3); font-weight: 400; }
+.hb .disclose[open] > summary > .disclose-sum { visibility: hidden; }
+/* стадии: подпись стоит под своим отрезком */
+.hb .stageline { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 4px; margin: 0; padding: 0; list-style: none; font-size: var(--hb-fs-cap); line-height: 16px; color: var(--hb-ink-3); }
+.hb .stageline li { padding-top: 8px; border-top: 6px solid var(--hb-line); }
+.hb .stageline li.is-done { border-top-color: var(--hb-accent); }
+.hb .stageline li[aria-current] { border-top-color: var(--hb-accent); color: var(--hb-ink); font-weight: 600; }
+@media (max-width: 599px) { .hb .stageline { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* лента карточки отделена от формы заметки */
+.hb [data-card-feed]:not(:empty) { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--hb-line); }
+/* семь итогов в один ряд */
+@media (min-width: 1100px) { .hb .stats.admapp__tiles:has(> :nth-child(7)):not(:has(> :nth-child(8))) { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+html[data-head-moved][data-card-embed] body.hb .zk-page:has(> [data-card-head]) + [data-card-top] > .panel { border-top: 1px solid var(--hb-line); border-radius: var(--hb-r-l); }
+.hb .hbct.is-fit .hbct__c .hbmenu > .btn { white-space: normal; text-align: left; height: auto; }
+.hb .hbct.is-fit .hbct__c .hbmenu > .btn > span.is-nw, .hb .hbct.is-mx .hbct__c .hbmenu > .btn { white-space: nowrap; }
+.hb .hbct.is-fit.is-tight :is(.hbct__head, .hbct__row) { column-gap: 4px; }
+.hb .hbct.is-fit.is-tight .hbct__c:last-child .btn { padding-inline: 8px; }
+.hb .hbct.is-fit.is-tight .hbct__acts .btn { padding-inline: 8px; }
+.hb .hbct.is-fit .hbct__c :is(.hbmenu, .hbmenu > .btn) { max-width: 100%; }
+.hb .hbct.is-fit.is-measure .hbct__c :is(.cs, .cs__btn, .hbmenu, .hbmenu > .btn) { max-width: none; }
+.hb .hbct.is-fit .hbct__c .hbmenu > .btn > span { overflow: visible; }
+.hb .hbct__c > .btn.btn--link.hbct__fgn { display: block; text-align: left; white-space: normal; }
+.hb .hbct__fgn > .ic { display: inline; margin-inline-end: 4px; vertical-align: -3px; }
+.hb .period { row-gap: 16px; }
+.hb .field:has(> details.disclose) { margin-top: 12px; }
+.hb .nw-code { white-space: nowrap; }
+.hb .modal__body:has(> .infotip:only-child) { display: block; } /* текст и подсказка в окне подтверждения - одна строка */
+.hb .hbct :is(.hbct__l1, .hbct__l2) > .badge { margin-block: 2px; } /* значки друг под другом не слипаются */
+.hb .panel div:not([class]) > p.note + :is(.stack, .hbct, .tbl) { margin-top: 12px; } /* подпись над таблицей не слипается с ней */
+.hb .row--gap:has(> .note):has(+ :is(.stack, .hbct)) { margin-bottom: 8px; }
+
+/* карточки строк на телефоне: текст и плашки переносятся, а не обрезаются краем (что сделать и кому читается целиком) */
+@media (max-width: 767px) {
+  html .hb .hbct .hbct__row :is(.hbct__l1, .hbct__l2) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }
+  html .hb .hbct .hbct__row .badge { white-space: normal; max-width: 100%; height: auto; }
+  html .hb .hbct .hbct__row .hbct__c > .btn { white-space: normal; max-width: 100%; height: auto; }
+  html .hb .hbct .hbct__row .hbct__c > .note:has(+ .btn--icon) { -webkit-line-clamp: 4; }
+}
+
+/* ---------- значение, которое меняют прямо в строке (hb-menu value, hb-select value, «Следующий шаг» с карандашом) ----------
+   В покое читается как значение или плашка, подложка только при наведении и с клавиатуры; область нажатия 28px и больше. */
+.hb .hbval { display: inline-flex; align-items: center; gap: var(--hb-sp-1); box-sizing: border-box; max-width: 100%; min-width: 0; min-width: min-content; min-height: 28px; margin: 0 -4px; padding: 0 4px; border: 0; border-radius: var(--hb-r-xs); background: none; font: inherit; color: var(--hb-ink); text-align: left; cursor: pointer; }
+.hb .hbval:hover, .hb .hbval:focus-visible { background: var(--hb-line); }
+.hb .hbval:not(.hbval--badge) > span { flex: none; white-space: nowrap; }
+.hb .hbval .ic { flex: none; width: var(--hb-ic-s); height: var(--hb-ic-s); color: var(--hb-ink-3); }
+.hb .hbval.is-none { color: var(--hb-ink-3); }
+.hb .hbct__c :is([data-q], [data-q] > .hbmenu) { min-width: 0; max-width: 100%; }
+.hb .hbct .hbval--badge { margin: 0; padding: 0; }
+.hb .hbval--badge:is(:hover, :focus-visible) > .badge { box-shadow: 0 0 0 3px var(--hb-line); }
+.hb .hbct .hbval--badge > .badge { min-width: 0; max-width: 100%; padding-inline: 8px 6px; }
+.hb .hbct .hbval--badge > .badge { display: inline-flex; align-items: center; gap: 4px; padding-block: 6px; white-space: normal; line-height: 14px; }
+.hb .hbct.is-mx .hbval--badge > .badge { white-space: nowrap; }
+/* вторая строка клиента на широком экране в одну: строка таблицы ниже */
+@media (min-width: 1280px) { .hb .hbct.is-fit .hbct__c .hbct__l2.zk-nw-w { display: block; white-space: nowrap; } }
+.hb .hbval--badge .badge .ic { color: inherit; }
+/* точка, как у плашек статуса в других списках (кит не рисует её у плашки со значком) */
+.hb .hbval--badge > .badge::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* шаг с карандашом: в первой строке текст и карандаш, «время · кто» под ними на всю ширину кнопки */
+.hb .hbval--step { display: grid; width: calc(100% + 8px); max-width: calc(100% + 8px); grid-template-columns: minmax(min-content, 1fr) auto; align-items: start; column-gap: 6px; padding-block: 2px; }
+.hb .hbval--step > [data-work] { display: contents; }
+.hb .hbval--step > [data-work] > * { grid-column: 1; grid-row: 1; justify-self: start; min-width: 0; }
+.hb .hbct__c > .hbval--step > [data-work] > :is(.hbct__l1, .hbct__l2) { white-space: normal; }
+.hb .hbct__c > .hbval--step > [data-work] > .hbct__l2 { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
+.hb .hbval--step > .ic { grid-column: 2; grid-row: 1; margin-top: 2px; }
+@media (min-width: 1400px) { .hb .hbct.is-fit .hbval--step { min-width: 220px; } }
+.hb .hbct.is-fit .hbct__c > .hbct__l2.zk-nw[data-alt-for] { display: block; white-space: nowrap; }
+.hb .hbct.is-fit .hbct__c > .hbct__l2.zk-nw[data-alt-for][hidden] { display: none; }
+.hb .hbct .hbval--badge > .badge.is-nw { white-space: nowrap; }
+.hb .cs.cs--val .cs__btn { width: auto; max-width: 100%; min-height: 28px; height: 28px; padding-inline: 8px 26px; border: 0; border-radius: var(--hb-r-xs); background-color: var(--hb-sunken); color: var(--hb-ink-3); font: 600 var(--hb-fs-min)/1 var(--font-ui); }
+.hb .cs.cs--val:has([data-value="published"][aria-selected="true"], [data-value="ready"][aria-selected="true"]) .cs__btn { background-color: var(--hb-tint); color: var(--hb-accent-text); }
+.hb .cs.cs--val:has([data-value="review"][aria-selected="true"], [data-value="translate"][aria-selected="true"]) .cs__btn { background-color: var(--hb-warn); color: #121517; }
+.hb .cs.cs--val .cs__btn:is(:hover, :focus-visible) { box-shadow: 0 0 0 3px var(--hb-line); }
+
+/* ---------- плотный верх списка: главная кнопка у заголовка, плитки в две строки ---------- */
+.hb .phead__row > .hbtop { margin-inline-start: auto; align-self: center; justify-content: flex-end; }
+.hb .kpis[data-compact] .kpi { padding-block: 8px; gap: 4px; }
+.hb .kpis[data-compact] :is(.kpi__n, .progress, .kpi__spark) { display: none; }
+.hb .kpis[data-compact] .kpi__v { font-size: var(--hb-fs-h2); line-height: 28px; }
+.hb .hbdisc { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.hb .hbdisc > details[open] { flex: 1 1 100%; }
+
+/* экран с мышью: чипы видов, фильтры, поиск, «Колонки», «Ещё фильтры» и кнопки в строках 32px, текст как в таблице; на касании остаётся 40px */
+@media (hover: hover) and (pointer: fine) {
+  .hb .kab__page .pill:not(dialog *) { min-height: 32px; }
+  .hb .kab__page :is(.hblbar, .tbar) :is(.search .input, .input, .cs__btn) { min-height: 32px; height: 32px; font-size: var(--hb-fs-small); border-radius: var(--hb-r-s); }
+  .hb .kab__page .hblbar :is(.hblbar__reset, .hblbar__row > [data-more-filters], .check) { min-height: 32px; font-size: var(--hb-fs-small); }
+  .hb .kab__page :is(.hbviews, .tbar, .hblbar) .btn:not(.btn--acc) { min-height: 32px; }
+  .hb .kab__page .admapp__bar > .seg > button { min-height: 32px; }
+  .hb .kab__page .hbct__row .btn:not(.btn--link), .hb .kab__page .tbl td .btn:not(.btn--link) { min-height: 32px; padding-block: 0; }
+  .hb .kab__page :is(.hbct__row, .tbl td) .btn--icon { width: 32px; }
+  .hb .kab__page .hbct__row .btn--link { min-height: 24px; }
+  /* пояснение под числом плитки есть в подсказке самой плитки */
+  .hb .kab__page .stats.admapp__tiles .stat--filter > small { display: none; }
+  .hb section.stack:has(.hblbar) { gap: 8px; }
+  .hb .kab__page .admapp__bar:not(:has(.fpills)):has(+ .hbviews) { margin-bottom: -44px; height: 40px; align-items: center; } /* переключатель вида стоит в строке видов */
+}
+/* «Колонки»: ширина по содержимому, одинаковая на всех страницах */
+.hb [data-cols-for] { flex: 0 0 auto; }
+.hb .kab__page [data-cols-for] > .cs { width: auto; flex: none; }
+.hb .kab__page [data-cols-for] .cs__btn { width: auto; gap: var(--hb-sp-2); }
+
+/* плашки под названием: ровный левый край у всех строк, в ряд, если помещаются */
+.hb :is(.hbct__l1, .hbct__l2):has(> .badge ~ .badge) { display: flex; flex-wrap: wrap; gap: 4px; }
+.hb .kab__page .hbct :is(.hbct__l1, .hbct__l2):has(> .badge ~ .badge) > .badge { margin: 0; }
+/* перечень недостающего под значением: обычный межстрочный */
+.hb .kab__page .hbct__l2 .btn--link { display: inline; min-height: 0; font: inherit; font-weight: 600; white-space: normal; vertical-align: baseline; }
+
+/* нет права по роли: кнопки и ввод не показываются, значение читается обычным текстом */
+.hb .is-readonly { opacity: 1; cursor: default; }
+.hb :is(button.btn, a.btn, textarea, label.switch, label.check:has([data-hb-pick])).is-readonly, .hb [data-hb-pick].is-readonly { display: none !important; }
+.hb .is-readonly :is(.btn:not(.hbval), textarea, label.switch), .hb .is-readonly .hbmenu:not(:has(.hbval)) { display: none !important; }
+.hb .is-readonly:has(textarea) { display: none !important; }
+.hb .hbval.is-readonly, .hb .is-readonly .hbval { opacity: 1; pointer-events: none; background: none; }
+.hb .hbval.is-readonly .ic, .hb .is-readonly .hbval .ic { display: none; }
+.hb :is(.is-readonly .cs__btn, .is-readonly.cs__btn, .is-readonly .input, .input.is-readonly) { border-color: transparent; background: none; box-shadow: none; padding-inline: 0; color: var(--hb-ink); opacity: 1; }
+.hb .is-readonly .cs__btn::after { display: none; }
+.hb .hbct__c[data-two] .hbstep__who::before { content: "шаг:\00a0"; }
+@media (min-width: 1400px) { .hb .hbct__c:has(> .hbval--step) { padding-inline-end: var(--hb-sp-2); } }
+.hb .tbar:not(.hblbar):has(+ .hbct) { margin-bottom: var(--hb-sp-2); } /* тот же отступ до таблицы, что под панелью фильтров */
+/* значение из переключателя без права: виден только выбранный вариант, отметка читается словом; пустое поле ввода не показывается */
+.hb .is-readonly :is(.seg button:not([aria-pressed="true"]), .radio:not(:has(:checked))), .hb .is-readonly.seg button:not([aria-pressed="true"]) { display: none; }
+.hb .is-readonly :is(.radio, .check) input, .hb .is-readonly:is(.radio, .check) input { display: none; }
+.hb .is-readonly .check::after, .hb .check.is-readonly::after { content: ": нет"; color: var(--hb-ink-3); }
+.hb .is-readonly .check:has(:checked)::after, .hb .check.is-readonly:has(:checked)::after { content: ": да"; }
+.hb .field.is-readonly:has(.cs):not(:has(.cs__opt[aria-selected="true"]:not([data-value=""]))) { display: none; }
+.hb .is-readonly .hbval--badge > .badge::after { content: none; }
+@media (min-width: 768px) and (max-width: 1399px) { .hb #sorting-list .hbct__row .btn > .ic { display: none; } } /* без значка: имя клиента одной строкой и без прокрутки вбок */

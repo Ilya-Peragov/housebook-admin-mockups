@@ -7,17 +7,14 @@
 
 <p class="note">Рабочее время: пн-пт, 10:00-19:00 по Москве. <hb-info-tip text="Праздники из списка ниже нерабочие весь день. В нерабочее время ИИ-помощники не отвечают клиентам, а переносят ответ. Добавленный день действует в течение минуты, без выката."></hb-info-tip></p>
 
-<hb-kpi-grid cols="3">
-  <hb-kpi label="Сейчас" value="Рабочее время" note="Помощники отвечают как обычно." data-roles="admin rpo"></hb-kpi>
-  <hb-kpi label="Праздников" value="5" note="нерабочих дней в списке" data-cnt="holiday.listed=1"></hb-kpi>
-  <hb-kpi label="Ближайший" value="31.12" note="четверг, 2026" data-show-if="holiday:2026-12-31.listed=1"></hb-kpi>
-  <hb-kpi label="Ближайший" value="01.01" note="пятница, 2027" data-live-only data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=1"></hb-kpi>
-  <hb-kpi label="Ближайший" value="07.01" note="четверг, 2027" data-live-only data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=0; holiday:2027-01-07.listed=1"></hb-kpi>
-  <hb-kpi label="Ближайший" value="23.02" note="вторник, 2027" data-live-only data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=0; holiday:2027-01-07.listed=0; holiday:2027-02-23.listed=1"></hb-kpi>
-  <hb-kpi label="Ближайший" value="08.03" note="понедельник, 2027" data-live-only data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=0; holiday:2027-01-07.listed=0; holiday:2027-02-23.listed=0; holiday:2027-03-08.listed=1"></hb-kpi>
-</hb-kpi-grid>
+<p class="note">Сейчас рабочее время, помощники отвечают как обычно. Нерабочих дней в списке: <span data-cnt="holiday.listed=1">5</span>. <span data-show-if="holiday:2026-12-31.listed=1">Ближайший 31.12, четверг, 2026.</span> <span data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=1">Ближайший 01.01, пятница, 2027.</span> <span data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=0; holiday:2027-01-07.listed=1">Ближайший 07.01, четверг, 2027.</span> <span data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=0; holiday:2027-01-07.listed=0; holiday:2027-02-23.listed=1">Ближайший 23.02, вторник, 2027.</span> <span data-show-if="holiday:2026-12-31.listed=0; holiday:2027-01-01.listed=0; holiday:2027-01-07.listed=0; holiday:2027-02-23.listed=0; holiday:2027-03-08.listed=1">Ближайший 08.03, понедельник, 2027.</span></p>
 
-<div class="ov-grid">
+
+<hb-panel title="Распределение в нерабочее время" data-roles="admin rpo">
+  <hb-switch label="Не назначать заявки в нерабочее время" hint="Сотрудники и локальные партнёры исключаются из распределения" data-act-change="worktime:rule.skip=@value; log:page:partnery-hours|holiday|settings|sys|Распределение в нерабочее время|Переключатель: @value (1 исключать, 0 нет); toast:-"></hb-switch>
+</hb-panel>
+
+<div class="stack">
 <hb-panel title="Праздники" tip="Дни из списка считаются нерабочими весь день" data-roles="admin rpo">
   <hb-col-table id="wt-list" label="Праздники" sortable>
     <hb-col key="day" label="День" primary width="minmax(240px, 2fr)"></hb-col>

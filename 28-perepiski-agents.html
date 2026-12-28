@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Переписки · Сообщения агентов</title>
 <link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
-<body class="hb" data-section="perepiski" data-tab="agents" data-page-roles="admin rpo mpo mi">
+<body class="hb" data-section="perepiski" data-tab="agents" data-page-roles="admin rpo mpo mi okk">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
@@ -103,7 +103,7 @@
     </hb-card-head>
     <div class="row--gap">
       <button type="button" class="btn" data-roles="admin rpo mpo mi" data-show-if="$.card" data-card="$.card">Открыть карточку заявки</button>
-      <button type="button" class="btn" data-roles="admin rpo mpo mi" data-show-if="$.state=waiting,answered,toclose,finished" data-act="$.state=work; $.owner=Анна Петрова; $.lastWho=Взял в работу {$.owner}; $.lastWhen=сегодня; log:$|take|user-check|in|Взята в работу|Ведёт Анна Петрова; toast:Переписка взята в работу"><svg class="ic" aria-hidden="true"><use href="#i-user-check"/></svg>Взять в работу</button>
+      <button type="button" class="btn" data-roles="admin rpo mpo mi" data-show-if="$.state=waiting,answered,toclose,finished" data-act="$.state=work; $.owner={me}; $.bot=0; $.lastWho=Взял в работу {$.owner}; $.lastWhen=сегодня; log:$|take|user-check|in|Взята в работу|Ведёт {$.owner}; toast:Переписка взята в работу; undo"><svg class="ic" aria-hidden="true"><use href="#i-user-check"/></svg>Взять в работу</button>
       <button type="button" class="btn" data-roles="admin rpo mpo mi" data-show-if="$.state=work" data-act="$.state=waiting; $.owner=-; $.lastWho=Снята отметка «в работе»; $.lastWhen=сегодня; log:$|state|x|in|Отметка снята|Переписка снова ждёт ответа; toast:Отметка «в работе» снята"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Снять отметку</button>
     </div>
     <div data-mock-only>
@@ -157,7 +157,13 @@
       </hb-tab>
     </hb-thread>
     </div>
-    <hb-select label="Ответить через" data-roles="admin rpo mpo mi">
+    <div class="stack stack--s" data-live-only data-roles="admin rpo mpo mi" data-hb-dlg="ag">
+<div class="row--gap"><hb-badge tone="info" data-show-if="$.owner=-; $.bot=1">Отвечает помощник AI</hb-badge><hb-badge tone="warn" data-show-if="$.owner=-; $.bot=0">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="label">Анна Петрова</b></span><hb-menu label="Шаблон ответа"><hb-item data-hb-tpl="Добрый день! Приняли вопрос, уточняем у партнёра и вернёмся сегодня до 18:00.">Добрый день! Приняли вопрос, уточняем у партнёра и вернёмся сегодня до 18:00.</hb-item><hb-item data-hb-tpl="Добрый день! Пришлите, пожалуйста, документы по заявке.">Добрый день! Пришлите, пожалуйста, документы по заявке.</hb-item><hb-item data-hb-tpl="Показ подтверждён, точное время пришлём отдельным сообщением.">Показ подтверждён, точное время пришлём отдельным сообщением.</hb-item></hb-menu></div>
+<div class="stack stack--s" data-hide-if="$.state=snoozed"><hb-date-pick id="ag-sn-date" label="Отложить до" value="2026-12-16" min="2026-12-15"></hb-date-pick><hb-check id="ag-sn-back" label="Вернуть, если ответит" checked></hb-check><div class="row--gap"><button type="button" class="btn" data-keep data-act="need:#ag-sn-date; $.snoozeFrom={$.state}; $.state=snoozed; $.snoozeTo=#ag-sn-date; $.snoozeBack=#ag-sn-back; log:$|state|clock|in|Отложен|до {#ag-sn-date}; toast:Диалог отложен; undo">Отложить до даты</button></div></div>
+<hb-notice icon="clock" data-show-if="$.state=snoozed">Отложено до <span data-f="$.snoozeTo" data-f-as="text">16.12.2026</span>. <span data-show-if="$.snoozeBack=1">Если ответят раньше, диалог вернётся в очередь.</span><span data-show-if="$.snoozeBack=0">До даты не вернётся, даже если ответят.</span></hb-notice>
+<div class="row--gap" data-show-if="$.state=snoozed"><button type="button" class="btn" data-keep data-act="$.state=waiting; log:$|state|refresh|in|Возвращён в очередь|Отсрочка снята; toast:Диалог снова в очереди; undo">Вернуть сейчас</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=1" data-act="$.state=waiting; $.waitFrom={now}; $.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог вернулся в очередь; toast:Пришёл ответ, диалог вернулся в очередь">Демо: пришёл ответ</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=0" data-act="$.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог остаётся отложенным; toast:Ответ пришёл, диалог остаётся отложенным">Демо: пришёл ответ</button></div>
+</div>
+<hb-select label="Ответить через" data-roles="admin rpo mpo mi">
       <hb-option value="wa" selected meta="окно суток открыто до 14:10">WhatsApp</hb-option>
       <hb-option value="wa2" meta="линия 28, окна нет">WhatsApp Additional</hb-option>
       <hb-option value="web" meta="подпись «отдел партнёров»">Кабинет</hb-option>
@@ -167,7 +173,7 @@
     <hb-message-composer placeholder="Ответ агенту" attach no-voice data-roles="admin rpo mpo mi" data-mock-only></hb-message-composer>
     <div class="stack" data-live-only data-roles="admin rpo mpo mi">
       <hb-textarea id="ag-reply" label="Ответ агенту" rows="2" placeholder="Ответ агенту"></hb-textarea>
-      <div class="row--gap"><button type="button" class="btn btn--acc" data-keep data-act="need:#ag-reply; log:$|msg|message-circle|sys|Ответ агенту|{#ag-reply}; $.state=answered; $.lastWho=Ответил сотрудник; $.lastWhen=сегодня; toast:Ответ ушёл агенту"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Отправить</button></div>
+      <div class="row--gap"><button type="button" class="btn btn--acc" data-keep data-act="need:#ag-reply; log:$|msg|message-circle|sys|Ответ агенту|{#ag-reply}; $.state=answered; $.lastWho=Ответил сотрудник; $.lastWhen=сегодня; $.draft=-; clear:#ag-reply; toast:Ответ ушёл агенту"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Отправить</button></div>
     </div>
     <button type="button" class="btn btn--s" data-open="ag-template" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Шаблон WhatsApp</button>
     <hb-textarea id="ag-comment" label="Комментарий" hint="Виден только сотрудникам" value="Агент ждёт подтверждения показа от партнёра." data-roles="admin rpo mpo mi" data-f="$.comment" data-f-as="value"></hb-textarea>

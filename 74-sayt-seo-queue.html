@@ -13,19 +13,19 @@
   <hb-kpi label="Источников" value="4" note="дали материалы в очередь"></hb-kpi>
 </hb-kpi-grid>
 
-<hb-notice tone="err" icon="circle-alert" data-hide-if="sq:q3.status!=error; sq:q6.status!=error">Упали на ошибке: 2 материала.<hb-info-tip text="«Off-plan payment plans explained» и «ипотека для нерезидентов Пхукет». Причина указана под заголовком, «Повторить» запускает материал заново."></hb-info-tip></hb-notice>
+<hb-notice tone="err" icon="circle-alert" data-hide-if="sq:q3.status!=error; sq:q6.status!=error">Не вышли из-за ошибки: 2 материала. Что сделать: прочитайте причину под заголовком и нажмите «Повторить».<hb-info-tip text="«Off-plan payment plans explained» и «ипотека для нерезидентов Пхукет». Причина указана под заголовком, «Повторить» запускает материал заново."></hb-info-tip></hb-notice>
 
 <hb-panel title="Материалы в работе" tip="Здесь же упавшие на ошибке. Читается до 100 записей, показаны 9.">
   <button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Обновить" data-tip="Обновить" data-roles="admin rk mk rm mar smm mi" data-act="toast:Очередь обновлена"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
   <hb-select label="Источник" small data-roles="admin rk mk rm mar smm mi">
     <hb-option selected>Все источники</hb-option><hb-option>Phuket Property Show</hb-option><hb-option>Dubai Market Talks</hb-option><hb-option>Новости рынка Пхукета</hb-option><hb-option>Пхукет: ипотека и налоги</hb-option>
   </hb-select>
-<hb-col-table id="seo-queue-list" label="Материалы в работе" sortable search="Заголовок или источник" min-width="1040px">
+<hb-col-table data-cols id="seo-queue-list" label="Материалы в работе" sortable search="Заголовок или источник" min-width="1040px">
   <hb-col key="source" label="Источник" width="minmax(170px, 1fr)"></hb-col>
-  <hb-col key="kind" label="Тип" width="minmax(140px, 0.8fr)"></hb-col>
+  <hb-col key="kind" label="Тип" width="minmax(140px, 0.8fr)" data-narrow-off></hb-col>
   <hb-col key="title" label="Заголовок" primary width="minmax(300px, 2.2fr)"></hb-col>
   <hb-col key="status" label="Статус" width="200px"></hb-col>
-  <hb-col key="created" label="Создано" width="120px"></hb-col>
+  <hb-col key="created" label="Создано" width="120px" data-narrow-off></hb-col>
   <hb-col key="act" label="Действие" nosort width="140px" data-roles="admin rk mk rm mar mi"></hb-col>
     <hb-row key="q1" data-ent="sq:q1" data-hide-if="$.status=cancelled,published">
       <hb-cell sort="Phuket Property Show"><span class="hbct__l1">Phuket Property Show</span></hb-cell>
@@ -113,8 +113,9 @@
 </hb-panel>
 
 <div data-live-only>
-<hb-panel title="Журнал действий" tip="Здесь видны действия, которые вы сделали на этой странице в режиме «Обычная админка».">
-  <hb-day-timeline label="Журнал действий" data-events="page:sayt-seo-queue">
+<hb-panel title="Мои действия на этой странице">
+  <p class="note">Что вы сами нажимали и меняли на этой странице. Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
+  <hb-day-timeline label="Мои действия на этой странице" data-events="page:sayt-seo-queue">
     <hb-day label="Вчера">
       <hb-event type="status" tone="sys" icon="check" title="Материал найден" meta="Система" time="07:40">Phuket condo market 2027: what changed.</hb-event>
     </hb-day>

@@ -1,15 +1,15 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Переписки · Клиенты</title>
 <link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
-<body class="hb" data-section="perepiski" data-tab="clients" data-page-roles="admin rpo mpo mi">
+<body class="hb" data-section="perepiski" data-tab="clients" data-page-roles="admin rpo mpo mi okk">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <p class="note" data-roles="admin rpo mpo mi">Клиенты, которые снова написали.<hb-info-tip text="Клиентские сессии WhatsApp по закрытым покупкам. Строка: имя, номер заявки, страна, последний текст, «Ждёт ответа» или исход закрытия. Переписки с агентами живут на вкладке «Все переписки»."></hb-info-tip></p>
 
 <hb-kpi-grid cols="2" data-roles="admin rpo mpo mi">
-  <hb-kpi label="Ждут ответа" value="3" ring="43" tone="warn" note="из 7 сессий, клиент написал по закрытой покупке" data-cnt="cls.state=waiting" data-cnt-note="cls.state=waiting,answered,buy,lost,other"></hb-kpi>
-  <hb-kpi label="Всего сессий" value="7" data-cnt="cls.state=waiting,answered,buy,lost,other" note="клиентские сессии по закрытым покупкам"></hb-kpi>
+  <hb-kpi label="Ждут ответа" value="3" ring="43" tone="warn" note="из 7 сессий, клиент написал по закрытой покупке" data-cnt="cls.state=waiting" data-cnt-note="cls.state=waiting,answered,buy,lost,other,snoozed"></hb-kpi>
+  <hb-kpi label="Всего сессий" value="7" data-cnt="cls.state=waiting,answered,buy,lost,other,snoozed" note="клиентские сессии по закрытым покупкам"></hb-kpi>
 </hb-kpi-grid>
 
 <div class="hb-grid hb-grid--2 hb-grid--top">
@@ -21,70 +21,70 @@
         <hb-col key="state" label="Состояние" width="128px"></hb-col>
         <hb-col key="time" label="Время" width="80px"></hb-col>
         <hb-row key="c1" tone="warn" data-ent="cls:c1">
-          <hb-cell><span class="hbct__l1">Клиент А. Морозов</span><span class="hbct__l2">HB-30141 · ОАЭ · Что с рассрочкой?</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Андрей Морозов</span><span class="hbct__l2">HB-30141 · ОАЭ · Что с рассрочкой?</span></hb-cell>
           <hb-cell><hb-badge tone="warn" data-f="$.state">Ждёт ответа</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">10:31</span><span class="hbct__l2">сегодня</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Клиент А. Морозов" data-live-only>
-            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Клиент А. Морозов: ответ отправлен">Отметить отвеченным</hb-item>
-            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Клиент А. Морозов снова ждёт ответа">Вернуть в ожидание</hb-item>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Андрей Морозов" data-live-only>
+            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Андрей Морозов: ответ отправлен">Отметить отвеченным</hb-item>
+            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Андрей Морозов снова ждёт ответа">Вернуть в ожидание</hb-item>
           </hb-menu>
         </hb-row>
         <hb-row key="c2" tone="warn" data-ent="cls:c2">
-          <hb-cell><span class="hbct__l1">Клиент Е. Лебедев</span><span class="hbct__l2">HB-30119 · Турция · Копия договора?</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Евгений Лебедев</span><span class="hbct__l2">HB-30119 · Турция · Копия договора?</span></hb-cell>
           <hb-cell><hb-badge tone="warn" data-f="$.state">Ждёт ответа</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">09:50</span><span class="hbct__l2">сегодня</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Клиент Е. Лебедев" data-live-only>
-            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Клиент Е. Лебедев: ответ отправлен">Отметить отвеченным</hb-item>
-            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Клиент Е. Лебедев снова ждёт ответа">Вернуть в ожидание</hb-item>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Евгений Лебедев" data-live-only>
+            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Евгений Лебедев: ответ отправлен">Отметить отвеченным</hb-item>
+            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Евгений Лебедев снова ждёт ответа">Вернуть в ожидание</hb-item>
           </hb-menu>
         </hb-row>
         <hb-row key="c3" tone="warn" data-ent="cls:c3">
-          <hb-cell><span class="hbct__l1">Клиент Б. Ахметова</span><span class="hbct__l2">HB-30088 · Таиланд · Снова Пхукет</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Ботагоз Ахметова</span><span class="hbct__l2">HB-30088 · Таиланд · Снова Пхукет</span></hb-cell>
           <hb-cell><hb-badge tone="warn" data-f="$.state">Ждёт ответа</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">вчера</span><span class="hbct__l2">18:12</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Клиент Б. Ахметова" data-live-only>
-            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Клиент Б. Ахметова: ответ отправлен">Отметить отвеченным</hb-item>
-            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Клиент Б. Ахметова снова ждёт ответа">Вернуть в ожидание</hb-item>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Ботагоз Ахметова" data-live-only>
+            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Ботагоз Ахметова: ответ отправлен">Отметить отвеченным</hb-item>
+            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Ботагоз Ахметова снова ждёт ответа">Вернуть в ожидание</hb-item>
           </hb-menu>
         </hb-row>
         <hb-row key="c4" data-ent="cls:c4">
-          <hb-cell><span class="hbct__l1">Клиент В. Исаев</span><span class="hbct__l2">HB-30012 · Испания · Всё получили</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Виктор Исаев</span><span class="hbct__l2">HB-30012 · Испания · Всё получили</span></hb-cell>
           <hb-cell><hb-badge status="deal" data-f="$.state">Покупка</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">9 дек</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Клиент В. Исаев" data-live-only>
-            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Клиент В. Исаев: ответ отправлен">Отметить отвеченным</hb-item>
-            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Клиент В. Исаев снова ждёт ответа">Вернуть в ожидание</hb-item>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Виктор Исаев" data-live-only>
+            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Виктор Исаев: ответ отправлен">Отметить отвеченным</hb-item>
+            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Виктор Исаев снова ждёт ответа">Вернуть в ожидание</hb-item>
           </hb-menu>
         </hb-row>
         <hb-row key="c5" data-ent="cls:c5">
-          <hb-cell><span class="hbct__l1">Клиент Д. Романова</span><span class="hbct__l2">HB-29979 · ОАЭ · Отложили покупку</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Диана Романова</span><span class="hbct__l2">HB-29979 · ОАЭ · Отложили покупку</span></hb-cell>
           <hb-cell><hb-badge status="lost" data-f="$.state">Отказ</hb-badge><hb-info-tip text="Отказ по заявке: диалог закрылся сам, в списке остаётся только для чтения."></hb-info-tip></hb-cell>
           <hb-cell><span class="hbct__l1">8 дек</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Клиент Д. Романова" data-live-only>
-            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Клиент Д. Романова: ответ отправлен">Отметить отвеченным</hb-item>
-            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Клиент Д. Романова снова ждёт ответа">Вернуть в ожидание</hb-item>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Диана Романова" data-live-only>
+            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Диана Романова: ответ отправлен">Отметить отвеченным</hb-item>
+            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Диана Романова снова ждёт ответа">Вернуть в ожидание</hb-item>
           </hb-menu>
         </hb-row>
         <hb-row key="c6" data-ent="cls:c6">
-          <hb-cell><span class="hbct__l1">Клиент Е. Петросян</span><span class="hbct__l2">HB-29931 · Кипр · Текст скрыт</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Елена Петросян</span><span class="hbct__l2">HB-29931 · Кипр · Текст скрыт</span></hb-cell>
           <hb-cell><hb-badge tone="muted" data-f="$.state">Иное</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">6 дек</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Клиент Е. Петросян" data-live-only>
-            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Клиент Е. Петросян: ответ отправлен">Отметить отвеченным</hb-item>
-            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Клиент Е. Петросян снова ждёт ответа">Вернуть в ожидание</hb-item>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Елена Петросян" data-live-only>
+            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Елена Петросян: ответ отправлен">Отметить отвеченным</hb-item>
+            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Елена Петросян снова ждёт ответа">Вернуть в ожидание</hb-item>
           </hb-menu>
         </hb-row>
         <hb-row key="c7" data-ent="cls:c7">
-          <hb-cell><span class="hbct__l1">Клиент Ж. Ким</span><span class="hbct__l2">HB-29902 · Турция · Ок, понял</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Жанар Ким</span><span class="hbct__l2">HB-29902 · Турция · Ок, понял</span></hb-cell>
           <hb-cell><hb-badge status="deal" data-f="$.state">Покупка</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">4 дек</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Клиент Ж. Ким" data-live-only>
-            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Клиент Ж. Ким: ответ отправлен">Отметить отвеченным</hb-item>
-            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Клиент Ж. Ким снова ждёт ответа">Вернуть в ожидание</hb-item>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии Жанар Ким" data-live-only>
+            <hb-item icon="check" data-show-if="$.state=waiting" data-act="$.state=answered; log:$|state|check|in|Ответ отправлен|Сессия отмечена отвеченной; toast:Сессия Жанар Ким: ответ отправлен">Отметить отвеченным</hb-item>
+            <hb-item icon="refresh" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия Жанар Ким снова ждёт ответа">Вернуть в ожидание</hb-item>
           </hb-menu>
         </hb-row>
         <hb-row key="c8" tone="warn" data-live-only data-ent="cls:c8">
-          <hb-cell><span class="hbct__l1" data-f="$.target" data-f-as="text">Клиент А.</span><span class="hbct__l2">OL-5120 · Открытая линия · Что с моей заявкой?</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.target" data-f-as="text">Аркадий Лебедев</span><span class="hbct__l2">OL-5120 · Открытая линия · Что с моей заявкой?</span></hb-cell>
           <hb-cell><hb-badge tone="warn" data-f="$.state">Ждёт ответа</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">09:10</span><span class="hbct__l2">сегодня</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии OL-5120">
@@ -93,7 +93,7 @@
           </hb-menu>
         </hb-row>
         <hb-row key="c9" tone="warn" data-live-only data-ent="cls:c9">
-          <hb-cell><span class="hbct__l1" data-f="$.target" data-f-as="text">Клиент А.</span><span class="hbct__l2">WA-7702 · WhatsApp партнёров · Отправил список объектов</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.target" data-f-as="text">Андрей Морозов</span><span class="hbct__l2">WA-7702 · WhatsApp партнёров · Отправил список объектов</span></hb-cell>
           <hb-cell><hb-badge tone="warn" data-f="$.state">Ждёт ответа</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">15:05</span><span class="hbct__l2">сегодня</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии WA-7702">
@@ -102,7 +102,7 @@
           </hb-menu>
         </hb-row>
         <hb-row key="c10" tone="warn" data-live-only data-ent="cls:c10">
-          <hb-cell><span class="hbct__l1" data-f="$.target" data-f-as="text">Клиент А.</span><span class="hbct__l2">WA-7688 · WhatsApp · Да, давайте на четверг</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.target" data-f-as="text">Белла Соколова</span><span class="hbct__l2">WA-7688 · WhatsApp · Да, давайте на четверг</span></hb-cell>
           <hb-cell><hb-badge tone="warn" data-f="$.state">Ждёт ответа</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">13:40</span><span class="hbct__l2">сегодня</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия сессии WA-7688">
@@ -118,7 +118,7 @@
   <hb-panel id="cl-detail" title="Диалог" data-roles="admin rpo mpo mi" data-ent="cls:c1" data-f-title="$.title">
     <div class="stack">
       <div data-mock-only>
-      <hb-card-head eyebrow="Клиент" title="Клиент А. Морозов">
+      <hb-card-head eyebrow="Клиент" title="Андрей Морозов">
         <hb-badge slot="badges" tone="warn" data-f="$.state">Ждёт ответа</hb-badge>
         <hb-badge slot="badges" tone="ok" data-show-if="$.state=waiting,answered">Покупка</hb-badge>
         <hb-fact label="Исход закрытия">Покупка</hb-fact>
@@ -141,71 +141,77 @@
         <button type="button" class="btn" data-show-if="$.state=answered" data-act="$.state=waiting; log:$|state|refresh|ai|Снова ждёт ответа|Клиент написал ещё раз; toast:Сессия снова ждёт ответа"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Вернуть в ожидание</button>
       </div>
 
-      <div data-mock-only>
+      <div class="stack stack--s" data-live-only data-roles="admin rpo mpo mi" data-hb-dlg="cl">
+<div class="row--gap"><hb-badge tone="info" data-show-if="$.owner=-; $.bot=1">Отвечает помощник AI</hb-badge><hb-badge tone="warn" data-show-if="$.owner=-; $.bot=0">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="label">Анна Петрова</b></span><button type="button" class="btn btn--s" data-keep data-show-if="$.owner=-" data-act="$.owner={me}; $.bot=0; log:$|take|user-check|in|Взят на себя|Помощник AI больше не отвечает; toast:Диалог взят на себя; undo">Взять на себя</button><hb-menu label="Шаблон ответа"><hb-item data-hb-tpl="Добрый день! Передали вопрос партнёру в стране, ответим сегодня.">Добрый день! Передали вопрос партнёру в стране, ответим сегодня.</hb-item><hb-item data-hb-tpl="Подскажите, пожалуйста, удобное время для звонка.">Подскажите, пожалуйста, удобное время для звонка.</hb-item><hb-item data-hb-tpl="Документы отправим после подтверждения партнёра.">Документы отправим после подтверждения партнёра.</hb-item></hb-menu></div>
+<div class="stack stack--s" data-hide-if="$.state=snoozed"><hb-date-pick id="cl-sn-date" label="Отложить до" value="2026-12-16" min="2026-12-15"></hb-date-pick><hb-check id="cl-sn-back" label="Вернуть, если ответит" checked></hb-check><div class="row--gap"><button type="button" class="btn" data-keep data-act="need:#cl-sn-date; $.snoozeFrom={$.state}; $.state=snoozed; $.snoozeTo=#cl-sn-date; $.snoozeBack=#cl-sn-back; log:$|state|clock|in|Отложен|до {#cl-sn-date}; toast:Диалог отложен; undo">Отложить до даты</button></div></div>
+<hb-notice icon="clock" data-show-if="$.state=snoozed">Отложено до <span data-f="$.snoozeTo" data-f-as="text">16.12.2026</span>. <span data-show-if="$.snoozeBack=1">Если ответят раньше, диалог вернётся в очередь.</span><span data-show-if="$.snoozeBack=0">До даты не вернётся, даже если ответят.</span></hb-notice>
+<div class="row--gap" data-show-if="$.state=snoozed"><button type="button" class="btn" data-keep data-act="$.state=waiting; log:$|state|refresh|in|Возвращён в очередь|Отсрочка снята; toast:Диалог снова в очереди; undo">Вернуть сейчас</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=1" data-act="$.state=waiting; $.waitFrom={now}; $.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог вернулся в очередь; toast:Пришёл ответ, диалог вернулся в очередь">Демо: пришёл ответ</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=0" data-act="$.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог остаётся отложенным; toast:Ответ пришёл, диалог остаётся отложенным">Демо: пришёл ответ</button></div>
+</div>
+<div data-mock-only>
       <hb-notice icon="info" data-roles="admin rpo mpo mi">Ответ уйдёт с линии ОАЭ без имени сотрудника. <hb-info-tip text="Ответ уйдёт клиенту в WhatsApp с линии страны клиента (ОАЭ), без имени сотрудника. Отправленное не отозвать; в журнале остаётся, кто и в какую переписку написал, текст не пишется."></hb-info-tip></hb-notice>
       </div>
       <hb-notice data-live-only icon="info" data-roles="admin rpo mpo mi">Ответ уйдёт с линии страны клиента без имени сотрудника. <hb-info-tip text="Ответ уйдёт клиенту в WhatsApp с линии страны клиента, без имени сотрудника. Отправленное не отозвать; в журнале остаётся, кто и в какую переписку написал, текст не пишется."></hb-info-tip></hb-notice>
 
       <div data-mock-only>
       <hb-thread label="Переписка с клиентом" data-roles="admin rpo mpo mi" data-events="$">
-        <hb-tab key="client" label="WhatsApp" count="4" title="Клиент А. Морозов" subtitle="WhatsApp · страновая линия ОАЭ" selected no-attach no-voice placeholder="Ответ клиенту">
-          <hb-msg from="in" who="Клиент" time="09:14" day="Сегодня">Добрый день! Покупка закрыта, но у меня вопрос по второму объекту.</hb-msg>
+        <hb-tab key="client" label="WhatsApp" count="4" title="Андрей Морозов" subtitle="WhatsApp · страновая линия ОАЭ" selected no-attach no-voice placeholder="Ответ клиенту">
+          <hb-msg from="in" who="Андрей Морозов" time="09:14" day="Сегодня">Добрый день! Покупка закрыта, но у меня вопрос по второму объекту.</hb-msg>
           <hb-msg from="staff" who="Мы" time="09:40" day="Сегодня">Здравствуйте! Передали вопрос партнёру, ответим сегодня.</hb-msg>
-          <hb-msg from="in" who="Клиент" time="10:29" day="Сегодня">А что с рассрочкой?<hb-attach kind="file" name="Расчёт рассрочки.pdf"></hb-attach></hb-msg>
+          <hb-msg from="in" who="Андрей Морозов" time="10:29" day="Сегодня">А что с рассрочкой?<hb-attach kind="file" name="Расчёт рассрочки.pdf"></hb-attach></hb-msg>
         </hb-tab>
       </hb-thread>
       </div>
       <div data-live-only data-show-if="$.key=c1">
       <hb-thread label="Переписка с клиентом" data-roles="admin rpo mpo mi" data-events="cls:c1">
-        <hb-tab key="client" label="WhatsApp" count="4" title="Клиент А. Морозов" subtitle="WhatsApp · страновая линия ОАЭ" selected no-attach no-voice placeholder="Ответ клиенту">
-          <hb-msg from="in" who="Клиент" time="09:14" day="Сегодня">Добрый день! Покупка закрыта, но у меня вопрос по второму объекту.</hb-msg>
+        <hb-tab key="client" label="WhatsApp" count="4" title="Андрей Морозов" subtitle="WhatsApp · страновая линия ОАЭ" selected no-attach no-voice placeholder="Ответ клиенту">
+          <hb-msg from="in" who="Андрей Морозов" time="09:14" day="Сегодня">Добрый день! Покупка закрыта, но у меня вопрос по второму объекту.</hb-msg>
           <hb-msg from="staff" who="Мы" time="09:40" day="Сегодня">Здравствуйте! Передали вопрос партнёру, ответим сегодня.</hb-msg>
-          <hb-msg from="in" who="Клиент" time="10:29" day="Сегодня">А что с рассрочкой?<hb-attach kind="file" name="Расчёт рассрочки.pdf"></hb-attach></hb-msg>
+          <hb-msg from="in" who="Андрей Морозов" time="10:29" day="Сегодня">А что с рассрочкой?<hb-attach kind="file" name="Расчёт рассрочки.pdf"></hb-attach></hb-msg>
         </hb-tab>
       </hb-thread>
       </div>
       <div data-live-only data-show-if="$.key=c2">
       <hb-thread label="Переписка с клиентом" data-roles="admin rpo mpo mi" data-events="cls:c2">
-        <hb-tab key="client" label="WhatsApp" count="2" title="Клиент Е. Лебедев" subtitle="WhatsApp · страновая линия Турции" selected no-attach no-voice placeholder="Ответ клиенту">
+        <hb-tab key="client" label="WhatsApp" count="2" title="Евгений Лебедев" subtitle="WhatsApp · страновая линия Турции" selected no-attach no-voice placeholder="Ответ клиенту">
           <hb-msg from="staff" who="Мы" time="WhatsApp · 17:20" day="Вчера">Договор отправим после подписи партнёра.</hb-msg>
-          <hb-msg from="in" who="Клиент" time="WhatsApp · 09:50" day="Сегодня">Копия договора?</hb-msg>
+          <hb-msg from="in" who="Евгений Лебедев" time="WhatsApp · 09:50" day="Сегодня">Копия договора?</hb-msg>
         </hb-tab>
       </hb-thread>
       </div>
       <div data-live-only data-show-if="$.key=c3">
       <hb-thread label="Переписка с клиентом" data-roles="admin rpo mpo mi" data-events="cls:c3">
-        <hb-tab key="client" label="WhatsApp" count="1" title="Клиент Б. Ахметова" subtitle="WhatsApp · страновая линия Таиланда" selected no-attach no-voice placeholder="Ответ клиенту">
-          <hb-msg from="in" who="Клиент" time="WhatsApp · 18:12" day="Вчера">Снова Пхукет, подберёте варианты?</hb-msg>
+        <hb-tab key="client" label="WhatsApp" count="1" title="Ботагоз Ахметова" subtitle="WhatsApp · страновая линия Таиланда" selected no-attach no-voice placeholder="Ответ клиенту">
+          <hb-msg from="in" who="Ботагоз Ахметова" time="WhatsApp · 18:12" day="Вчера">Снова Пхукет, подберёте варианты?</hb-msg>
         </hb-tab>
       </hb-thread>
       </div>
       <div data-live-only data-show-if="$.key=c4">
       <hb-thread label="Переписка с клиентом" data-roles="admin rpo mpo mi" data-events="cls:c4">
-        <hb-tab key="client" label="WhatsApp" count="2" title="Клиент В. Исаев" subtitle="WhatsApp · страновая линия Испании" selected no-attach no-voice placeholder="Ответ клиенту">
-          <hb-msg from="in" who="Клиент" time="WhatsApp · 12:05" day="9 дек">Всё получили, спасибо.</hb-msg>
+        <hb-tab key="client" label="WhatsApp" count="2" title="Виктор Исаев" subtitle="WhatsApp · страновая линия Испании" selected no-attach no-voice placeholder="Ответ клиенту">
+          <hb-msg from="in" who="Виктор Исаев" time="WhatsApp · 12:05" day="9 дек">Всё получили, спасибо.</hb-msg>
           <hb-msg from="staff" who="Мы" time="WhatsApp · 12:20" day="9 дек">Рады, что всё получилось.</hb-msg>
         </hb-tab>
       </hb-thread>
       </div>
       <div data-live-only data-show-if="$.key=c5">
       <hb-thread label="Переписка с клиентом" data-roles="admin rpo mpo mi" data-events="cls:c5">
-        <hb-tab key="client" label="WhatsApp" count="2" title="Клиент Д. Романова" subtitle="WhatsApp · страновая линия ОАЭ" selected no-attach no-voice placeholder="Ответ клиенту">
-          <hb-msg from="in" who="Клиент" time="WhatsApp · 10:00" day="8 дек">Решили отложить покупку.</hb-msg>
+        <hb-tab key="client" label="WhatsApp" count="2" title="Диана Романова" subtitle="WhatsApp · страновая линия ОАЭ" selected no-attach no-voice placeholder="Ответ клиенту">
+          <hb-msg from="in" who="Диана Романова" time="WhatsApp · 10:00" day="8 дек">Решили отложить покупку.</hb-msg>
           <hb-msg from="bot" who="Система" time="WhatsApp · 10:05" day="8 дек">Отказ по заявке: диалог закрыт автоматически.</hb-msg>
         </hb-tab>
       </hb-thread>
       </div>
       <div data-live-only data-show-if="$.key=c6">
       <hb-thread label="Переписка с клиентом" data-roles="admin rpo mpo mi" data-events="cls:c6">
-        <hb-tab key="client" label="WhatsApp" count="1" title="Клиент Е. Петросян" subtitle="WhatsApp · страновая линия Кипра" selected no-attach no-voice placeholder="Ответ клиенту">
+        <hb-tab key="client" label="WhatsApp" count="1" title="Елена Петросян" subtitle="WhatsApp · страновая линия Кипра" selected no-attach no-voice placeholder="Ответ клиенту">
           <hb-msg from="bot" who="Система" time="WhatsApp · 15:00" day="6 дек">Клиент отозвал согласие, текст скрыт.</hb-msg>
         </hb-tab>
       </hb-thread>
       </div>
       <div data-live-only data-show-if="$.key=c7">
       <hb-thread label="Переписка с клиентом" data-roles="admin rpo mpo mi" data-events="cls:c7">
-        <hb-tab key="client" label="WhatsApp" count="1" title="Клиент Ж. Ким" subtitle="WhatsApp · страновая линия Турции" selected no-attach no-voice placeholder="Ответ клиенту">
-          <hb-msg from="in" who="Клиент" time="WhatsApp · 14:00" day="4 дек">Ок, понял.</hb-msg>
+        <hb-tab key="client" label="WhatsApp" count="1" title="Жанар Ким" subtitle="WhatsApp · страновая линия Турции" selected no-attach no-voice placeholder="Ответ клиенту">
+          <hb-msg from="in" who="Жанар Ким" time="WhatsApp · 14:00" day="4 дек">Ок, понял.</hb-msg>
         </hb-tab>
       </hb-thread>
       </div>
@@ -213,7 +219,7 @@
       <div data-live-only data-show-if="$.key=c8">
       <hb-thread label="Переписка с клиентом" data-roles="admin rpo mpo mi" data-events="cls:c8">
         <hb-tab key="client" label="WhatsApp" count="2" title="Переписка OL-5120" subtitle="Открытая линия" selected no-attach no-voice placeholder="Ответ клиенту">
-          <hb-msg from="in" who="Клиент" time="Открытая линия · 09:10" day="8 дек">Подскажите, что с моей заявкой?</hb-msg>
+          <hb-msg from="in" who="Переписка OL-5120" time="Открытая линия · 09:10" day="8 дек">Подскажите, что с моей заявкой?</hb-msg>
           <hb-msg from="staff" who="Мы" time="Открытая линия · 09:45" day="8 дек">Здравствуйте! Уточните, пожалуйста, ваше имя.</hb-msg>
         </hb-tab>
       </hb-thread>
@@ -221,14 +227,14 @@
       <div data-live-only data-show-if="$.key=c9">
       <hb-thread label="Переписка с клиентом" data-roles="admin rpo mpo mi" data-events="cls:c9">
         <hb-tab key="client" label="WhatsApp" count="1" title="Переписка WA-7702" subtitle="WhatsApp партнёров" selected no-attach no-voice placeholder="Ответ клиенту">
-          <hb-msg from="in" who="Клиент" time="WhatsApp · 15:05" day="10 дек">Отправил список объектов</hb-msg>
+          <hb-msg from="in" who="Переписка WA-7702" time="WhatsApp · 15:05" day="10 дек">Отправил список объектов</hb-msg>
         </hb-tab>
       </hb-thread>
       </div>
       <div data-live-only data-show-if="$.key=c10">
       <hb-thread label="Переписка с клиентом" data-roles="admin rpo mpo mi" data-events="cls:c10">
         <hb-tab key="client" label="WhatsApp" count="1" title="Переписка WA-7688" subtitle="WhatsApp" selected no-attach no-voice placeholder="Ответ клиенту">
-          <hb-msg from="in" who="Клиент" time="WhatsApp · 13:40" day="11 дек">Да, давайте на четверг</hb-msg>
+          <hb-msg from="in" who="Переписка WA-7688" time="WhatsApp · 13:40" day="11 дек">Да, давайте на четверг</hb-msg>
         </hb-tab>
       </hb-thread>
       </div>
@@ -259,7 +265,7 @@
   <hb-panel title="Диалог не выбран"><hb-empty kind="genuine" icon="message-circle" title="Выберите клиента" compact>Переписка откроется справа.</hb-empty></hb-panel>
   <hb-panel title="Клиент отозвал согласие">
     <div class="stack">
-      <hb-card-head eyebrow="Клиент" title="Клиент Е. Петросян">
+      <hb-card-head eyebrow="Клиент" title="Елена Петросян">
         <hb-badge slot="badges" tone="muted">Иное</hb-badge>
         <hb-fact label="Исход закрытия">Иное</hb-fact>
         <hb-fact label="Страна">Кипр</hb-fact>
@@ -272,7 +278,7 @@
     <div class="stack">
       <hb-notice icon="lock" tone="warn">У Вас права только на чтение: поле ответа закрыто.</hb-notice>
       <hb-thread label="Переписка только для чтения">
-        <hb-tab key="ro" label="WhatsApp" count="1" title="Клиент В. Исаев" subtitle="WhatsApp · страновая линия Испании" selected readonly="У Вас права только на чтение.">
+        <hb-tab key="ro" label="WhatsApp" count="1" title="Виктор Исаев" subtitle="WhatsApp · страновая линия Испании" selected readonly="У Вас права только на чтение.">
           <hb-msg from="in" who="Клиент" time="12:02" day="9 дек">Спасибо, всё получили.</hb-msg>
         </hb-tab>
       </hb-thread>
@@ -296,7 +302,7 @@
 <li>Лента «Мы» и «Клиент» с вложением: hb-thread, вкладка WhatsApp со страновой линией.</li>
 <li>Нет согласия клиента: состояние «Тексты и контакты скрыты» (телефон и переписка не показываются, ответить нельзя).</li>
 <li>«Ответить клиенту»: поле ответа в ленте с кнопкой отправки, выбор шаблона на русском и английском; окно подтверждения cl-send в макете есть, но кнопка строки ввода hb-thread его пока не открывает (отдельная кнопка «Отправить» под лентой убрана как повтор); подпись «без имени сотрудника», со страновой линии, защита от дубля, лимит частоты на сотрудника, аудит без текста, отправленное не отозвать (заметки под полем).</li>
-<li>НОВОЕ BIT-145 V6 п.242 (13.12.2026, добор «частично»): у закрытого по отказу диалога (Клиент Д. Романова) «i» говорит, что диалог закрылся сам после отказа по сделке и остаётся только для чтения; то же для списка агентов на странице 26 (строка «Закрыт по отказу»).</li>
+<li>НОВОЕ BIT-145 V6 п.242 (13.12.2026, добор «частично»): у закрытого по отказу диалога (Диана Романова) «i» говорит, что диалог закрылся сам после отказа по сделке и остаётся только для чтения; то же для списка агентов на странице 26 (строка «Закрыт по отказу»).</li>
 <li>Отказы ответа: нет согласия, окно закрыто, дев-стенд, лимит частоты, успех: плашки в блоке «Состояния макета».</li>
 <li>Без права правки поле закрыто подсказкой «права только на чтение»: состояние «Только чтение».</li>
 <li>Состояния: загрузка списка и диалога, пусто, диалог не выбран, ошибка с «Повторить», ограниченный доступ.</li>

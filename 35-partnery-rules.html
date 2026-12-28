@@ -10,12 +10,9 @@
 </div>
 <p class="note">Правка поля сразу меняет правила страны. <hb-info-tip text="Номер версии растёт, прежняя версия уходит в архив, изменение записывается в журнал внизу карточки. Деньги здесь только показываются."></hb-info-tip></p>
 
-<hb-kpi-grid cols="4">
-  <hb-kpi label="Страны открыты" value="4 из 8" note="ещё 4 страны ждут" ring="50" tip="Запущены ОАЭ, Таиланд, Испания и Турция. Кипр, Черногория, Греция и Панама ждут локального партнёра." data-roles="admin rpo"></hb-kpi>
-  <hb-kpi label="Версия правил" value="14" note="Таиланд, от 05.12.2026" data-cnt="rules.version=15"></hb-kpi>
-  <hb-kpi label="Не решено" value="2" tone="warn" note="значения Таиланда без решения" data-cnt="rl.decided=0"></hb-kpi>
-  <hb-kpi label="Правок" value="2" note="в журнале Таиланда" data-cnt="rl.done=1"></hb-kpi>
-</hb-kpi-grid>
+<hb-notice tone="warn" title="Не решено значений по Таиланду: 2" data-show-if="rl:u1.decided=0">Пока их нет, правило не действует. Шаг: руководитель партнёрского отдела.</hb-notice>
+<p class="note">Открыто 4 из 8 стран. Таиланд: версия <span data-cnt="rules.version=15">14</span> от 05.12.2026.</p>
+
 
 <div class="split">
   <hb-panel title="Страны" tip="Под каждой страной номер версии пакета правил и дата последнего изменения">
@@ -52,7 +49,7 @@
         </hb-row>
         <hb-row key="sla" data-ent="rl:sla">
           <hb-cell><span class="hbct__l1">Сроки ответа</span></hb-cell>
-          <hb-cell><span class="hbct__l1" data-f="$.value" data-f-as="text">Запрос: 15 / 30 / 20 / 60</span><span class="hbct__l2" data-f="$.value2" data-f-as="text">Подбор страны: 30 / 60 / 45 / 120</span></hb-cell>
+          <hb-cell><span class="hbct__l1" data-f="$.value" data-f-as="text">Заявка клиента: 15 / 30 / 20 / 60</span><span class="hbct__l2" data-f="$.value2" data-f-as="text">Подбор страны: 30 / 60 / 45 / 120</span></hb-cell>
           <hb-cell><button type="button" class="btn btn--s" data-open="rule-sla" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить</button></hb-cell>
         </hb-row>
         <hb-row key="cover" data-ent="rl:cover">
@@ -92,13 +89,11 @@
     </hb-panel>
 
     <hb-panel title="Остальные правила" tip="Только просмотр.">
-      <hb-col-table id="rules-other" label="Остальные правила" min-width="320px">
-        <hb-col key="rule" label="Правило" primary width="minmax(176px, 1fr)"></hb-col>
-        <hb-col key="value" label="Значение" nosort width="minmax(150px, 1.2fr)"></hb-col>
-        <hb-row key="st"><hb-cell><span class="hbct__l1">Статус пакета</span></hb-cell><hb-cell><hb-badge tone="ok">готов, под контролем</hb-badge></hb-cell></hb-row>
-        <hb-row key="eff"><hb-cell><span class="hbct__l1">Действует с</span></hb-cell><hb-cell><span class="hbct__l1">01.01.2026</span></hb-cell></hb-row>
-        <hb-row key="rev"><hb-cell><span class="hbct__l1">Следующая проверка</span></hb-cell><hb-cell><span class="hbct__l1">01.07.2026</span></hb-cell></hb-row>
-      </hb-col-table>
+      <hb-kv>
+        <hb-fact label="Статус пакета"><hb-badge tone="ok">готов, под контролем</hb-badge></hb-fact>
+        <hb-fact label="Действует с">01.01.2026</hb-fact>
+        <hb-fact label="Следующая проверка">01.07.2026</hb-fact>
+      </hb-kv>
     </hb-panel>
     </div>
 
@@ -193,7 +188,7 @@
     <hb-col key="b" label="Ответить, мин" nosort width="120px"></hb-col>
     <hb-col key="c" label="Напомнить, мин" nosort width="120px"></hb-col>
     <hb-col key="d" label="Передать, мин" nosort width="120px"></hb-col>
-    <hb-row key="s1"><hb-cell><span class="hbct__l1">Запрос</span></hb-cell><hb-cell><hb-number-field id="sla-a1" label="Принять, мин" value="15" data-f="$.a1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-b1" label="Ответить, мин" value="30" data-f="$.b1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-c1" label="Напомнить, мин" value="20" data-f="$.c1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-d1" label="Передать, мин" value="60" data-f="$.d1" small></hb-number-field></hb-cell></hb-row>
+    <hb-row key="s1"><hb-cell><span class="hbct__l1">Заявка клиента</span></hb-cell><hb-cell><hb-number-field id="sla-a1" label="Принять, мин" value="15" data-f="$.a1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-b1" label="Ответить, мин" value="30" data-f="$.b1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-c1" label="Напомнить, мин" value="20" data-f="$.c1" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-d1" label="Передать, мин" value="60" data-f="$.d1" small></hb-number-field></hb-cell></hb-row>
     <hb-row key="s2"><hb-cell><span class="hbct__l1">Подбор страны</span></hb-cell><hb-cell><hb-number-field id="sla-a2" label="Принять, мин" value="30" data-f="$.a2" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-b2" label="Ответить, мин" value="60" data-f="$.b2" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-c2" label="Напомнить, мин" value="45" data-f="$.c2" small></hb-number-field></hb-cell><hb-cell><hb-number-field id="sla-d2" label="Передать, мин" value="120" data-f="$.d2" small></hb-number-field></hb-cell></hb-row>
   </hb-col-table>
   <hb-textarea id="sla-why" label="Причина" hint="Попадёт в журнал" required rows="2"></hb-textarea>

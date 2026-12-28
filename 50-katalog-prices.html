@@ -20,17 +20,17 @@
     <hb-kpi label="Без привязки" value="2" data-cnt="unm.status=wait" note="папок без проекта" tone="warn" href="#pr-unm" meaning="Папки библиотеки, которым нет пары в каталоге." formula="Непривязанные и не скрытые папки." source="libraryUnmappedProjects"></hb-kpi>
   </hb-kpi-grid>
   <hb-panel title="Папки без привязки" tip="Индексатор не привязал их к проекту.">
-    <a slot="actions" class="btn btn--s" href="#pr-unm">Разобрать очередь</a>
+    <a slot="actions" class="btn btn--s btn--acc" href="#pr-unm">Разобрать очередь</a>
     <div class="row--gap"><hb-badge tone="warning" data-cnt="unm.status=wait">2 в очереди</hb-badge><span class="note">Папки ждут проекта.</span></div>
   </hb-panel>
   <div class="ov-grid ov-grid--even">
     <hb-panel title="Прайсы из Telegram" tip="Обход прошёл до конца. Обход еженедельный, плюс кнопка «Проверить» на вкладке Telegram.">
       <a slot="actions" class="btn btn--s" href="#pr-tg">Открыть каналы</a>
-      <div class="row--gap"><hb-badge tone="ok">работает</hb-badge><span class="note">Обход 14.12.2026, 07:10: найдено 11 файлов.</span></div>
+      <div class="row--gap"><hb-badge tone="ok">работает</hb-badge><span class="note">Обновлено 5 часов назад, норма 7 дней. Найдено 11 файлов.</span></div>
     </hb-panel>
     <hb-panel title="Цены из папок Google Drive" tip="Автообновление включено. Обход каждый понедельник, 02:00 по Бангкоку (Cloud Scheduler).">
       <a slot="actions" class="btn btn--s" href="#pr-drive">Открыть Drive</a>
-      <div class="row--gap"><hb-badge tone="ok">работает</hb-badge><span class="note">Режим «Полу-авто», обход 14.12.2026.</span></div>
+      <div class="row--gap"><hb-badge tone="ok">работает</hb-badge><span class="note">Обновлено 10 часов назад, норма 7 дней. Режим «Полу-авто».</span></div>
     </hb-panel>
   </div>
 </div>
@@ -89,8 +89,9 @@
   <hb-kpi-grid cols="3">
     <hb-kpi label="Обход папок" value="Работает" note="каждый понедельник, 02:00 по Бангкоку" tip="Папка к дому привязывается на карточке дома: «Проекты», карточка, «Источники цен проекта», «Папка Google Drive»."></hb-kpi>
     <hb-kpi label="Файлов" value="18" note="в последнем обходе"></hb-kpi>
-    <hb-kpi label="Ошибок" value="1" note="в последнем обходе" tone="err"></hb-kpi>
+    <hb-kpi label="Ошибок" value="1" note="в последнем обходе, норма 0" tone="err" href="#pr-drive"></hb-kpi>
   </hb-kpi-grid>
+  <hb-notice tone="warn" title="Один файл не разобран" icon="circle-alert">Что сделать: откройте вкладку «Обработка», проверьте, что файл открывается без пароля, и запустите разбор ещё раз.</hb-notice>
   <hb-tabs label="Цены из папок Drive">
     <hb-tab panel="dr-over" selected>Обзор</hb-tab>
     <hb-tab panel="dr-src">Источники</hb-tab>
@@ -200,7 +201,7 @@
     <hb-panel title="Действующие правила" data-roles="mi">
       <hb-kv two-cols><hb-fact label="Мин. уверенность">80%</hb-fact><hb-fact label="Предел цены">30%</hb-fact><hb-fact label="Предел лотов">50%</hb-fact><hb-fact label="Одобрение выше">20%</hb-fact><hb-fact label="Блокировать неоднозначные">да</hb-fact></hb-kv>
     </hb-panel>
-    <div class="row--gap"><button type="button" class="btn btn--acc" data-roles="admin rk mk" data-act="toast:Правила защиты сохранены">Сохранить</button></div>
+    <div class="row--gap"><button type="button" class="btn btn--acc" data-roles="admin rk mk" data-hb-save="dr-safe" data-hb-save-in="#dr-safe" data-act="toast:Правила защиты сохранены">Сохранить</button></div>
   </div>
 
   <div id="dr-log" class="stack">
@@ -410,5 +411,22 @@
 
 </div></main></div>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+/* свежесть цен канала словами: от демо-«сейчас» 14.12.2026, норма 7 дней */
+(function () {
+  function days(n) { return n + (n % 10 === 1 && n % 100 !== 11 ? " день" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? " дня" : " дней"); }
+  function age() {
+    document.querySelectorAll('#tg-channels [data-f="$.last"]').forEach(function (el) {
+      var m = el.textContent.match(/(\d{2})\.(\d{2})/), n = m ? Math.max(0, Math.round((Date.UTC(2026, 11, 14) - Date.UTC(2026, m[2] - 1, m[1])) / 864e5)) : null;
+      if (/сегодня|только что/i.test(el.textContent)) n = 0;
+      var t = n === null ? "цены ещё не получали" : "обновлено " + (n ? days(n) + " назад" : "сегодня") + ", норма 7" + (n > 7 ? ": просрочено" : "");
+      var s = el.parentNode.querySelector(".hbct__l2");
+      if (!s) { s = document.createElement("span"); s.className = "hbct__l2"; el.parentNode.appendChild(s); }
+      if (s.textContent !== t) s.textContent = t;
+    });
+  }
+  document.addEventListener("hb-live-ready", function () { age(); var t = document.getElementById("tg-channels"); if (t) new MutationObserver(age).observe(t, { subtree: true, childList: true, characterData: true }); });
+})();
+</script>
 <!-- CHECK: строк прав 11/11, пунктов BIT-145 0/0, самописного: 0, исправлено: тона событий журнала канала (ok и warn не существуют в ките, стали in и wa); панель «Действующие правила» для МИ переведена с data-view на data-roles (иначе была видна всем ролям); нужны компоненты: ползунок 0-100 для правил защиты; раскрывашка HbDisclose (Архив Калинки, карточки файлов); кнопка Копировать (HbCopyField); не исправить: нет -->
 </body></html>

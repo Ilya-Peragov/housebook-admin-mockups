@@ -7,6 +7,11 @@
 
 <p class="note">Выпуск утверждённых материалов в соцсети через Publora. <hb-info-tip text="Что ждёт выхода, что отправляется, что вышло. Пока что-то отправляется, экран сам перечитывает списки раз в 5 секунд."></hb-info-tip></p>
 
+<div class="row--gap" data-roles="admin rm smm"><button type="button" class="btn btn--acc" data-next-pub><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать следующий</button></div>
+<hb-notice tone="err" icon="alert-triangle" title="Соцсети не принимают публикации: сервис Publora не отвечает с 09:12" data-roles="admin rm mar smm" data-show-if="mkconn:publora.status=down">Что сделать: проверьте подключение сервиса. Утверждённые материалы остаются в очереди «Ждут выхода».
+  <a slot="action" class="btn btn--s" href="71-marketing-ops.html">Проверить подключение</a>
+</hb-notice>
+
 <hb-kpi-grid cols="3" data-roles="admin rm mar smm">
   <hb-kpi label="Ждут выхода" value="3" note="утверждены, не вышли" data-mock-only></hb-kpi>
   <hb-kpi label="Ждут выхода" value="2" note="утверждены, не вышли" data-live-only data-cnt="mat.stage=publication & mat.archived=0 & mat.pub=-"></hb-kpi>
@@ -164,7 +169,7 @@
     </hb-row>
     <hb-row key="s3" tone="warn" data-ent="mat:pub-s3" data-show-if="$.pub=planned,sending,stuck,passed">
       <hb-cell><span class="hbct__l1">Анталья: пост о районе</span><span class="hbct__l2">Telegram, русский, сейчас</span></hb-cell>
-      <hb-cell><hb-badge data-f="$.pub" tone="warn" icon="alert-triangle">Завис</hb-badge><span class="hbct__l2">дольше 60 секунд</span></hb-cell>
+      <hb-cell><hb-badge data-f="$.pub" tone="warn" icon="alert-triangle">Завис</hb-badge><span class="hbct__l2">сервис не ответил дольше 60 секунд: нажмите «Проверить», повторно не отправляйте</span></hb-cell>
       <hb-cell><span class="hbct__l1">0 из 1</span><hb-progress value="0" label="Ход отправки: 0 из 1"></hb-progress></hb-cell>
       <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rm smm" data-act="$.pub=done; $.label=0; $.changed=Сегодня; log:$|publish|check|in|Публикация вышла|Проверка показала, что пост вышел; toast:Публикация вышла, она в списке «Вышло»"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="cancel-confirm" data-roles="admin rm smm"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
     </hb-row>
@@ -604,5 +609,13 @@
 </section>
 
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (расхождений не найдено) ; нужны компоненты: HbDateTimePick (дата и время вместе); полоса хода отправки слайдов ; не исправить: нет -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+/* главная кнопка открывает первую доступную публикацию из «Ждут выхода» */
+document.addEventListener("click", function (e) {
+  if (!(e.target.closest && e.target.closest("[data-next-pub]"))) return;
+  var b = Array.prototype.filter.call(document.querySelectorAll('#wait-list .hbct__row button[data-open^="release"]'), function (x) { return x.offsetParent && !x.disabled; })[0];
+  if (b) b.click(); else HBLive.toast("Нечего публиковать: статьи и сторис выходят вручную", "warn");
+});
+</script><!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (расхождений не найдено) ; нужны компоненты: HbDateTimePick (дата и время вместе); полоса хода отправки слайдов ; не исправить: нет -->
 </body></html>
