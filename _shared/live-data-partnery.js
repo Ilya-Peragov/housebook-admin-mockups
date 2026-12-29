@@ -88,9 +88,9 @@
 
       /* ===== 34: условия по странам ===== */
       "terms:tr": { crm: "0", signed: "2025-03-01", until: "2026-02-28", note: "", searchNote: "", country: "Турция", contract: "terminated", royalty: "8%", marketing: "не назначено", crmLabel: "аккаунты CRM: 0", search: "yes", editNote: "Правка 05.12, Анна Петрова", created: "1" },
-      "terms:th": { crm: "3", signed: "2026-01-01", until: "2026-12-31", note: "", searchNote: "Сначала согласовать с владельцем", country: "Таиланд", contract: "resign", royalty: "9% или 2000$", marketing: "1500$", crmLabel: "аккаунты CRM: 3", search: "careful", editNote: "Правка 28.11, Илья Волков", created: "1" },
-      "terms:ae": { crm: "5", signed: "2025-06-15", until: "2027-06-14", note: "", searchNote: "", country: "ОАЭ", contract: "signed", royalty: "10%", marketing: "3000$", crmLabel: "аккаунты CRM: 5", search: "yes", editNote: "Правка 20.11, Анна Петрова", created: "1" },
-      "terms:es": { crm: "2", signed: "2026-09-01", until: "2027-08-31", note: "", searchNote: "", country: "Испания", contract: "sent", royalty: "7%", marketing: "1000$", crmLabel: "аккаунты CRM: 2", search: "no", editNote: "Заведено автоматически", created: "1" },
+      "terms:th": { crm: "3", signed: "2026-01-01", until: "2026-12-31", note: "", searchNote: "Сначала согласовать с владельцем", country: "Таиланд", contract: "resign", royalty: "9% или 2000 USD", marketing: "1500 USD", crmLabel: "аккаунты CRM: 3", search: "careful", editNote: "Правка 28.11, Илья Волков", created: "1" },
+      "terms:ae": { crm: "5", signed: "2025-06-15", until: "2027-06-14", note: "", searchNote: "", country: "ОАЭ", contract: "signed", royalty: "10%", marketing: "3000 USD", crmLabel: "аккаунты CRM: 5", search: "yes", editNote: "Правка 20.11, Анна Петрова", created: "1" },
+      "terms:es": { crm: "2", signed: "2026-09-01", until: "2027-08-31", note: "", searchNote: "", country: "Испания", contract: "sent", royalty: "7%", marketing: "1000 USD", crmLabel: "аккаунты CRM: 2", search: "no", editNote: "Заведено автоматически", created: "1" },
       "terms:pa": { crm: "1", signed: "2025-10-14", until: "2026-10-13", note: "", searchNote: "", country: "Панама", contract: "signed", royalty: "6%", marketing: "не назначено", crmLabel: "аккаунты CRM: 1", search: "banned", editNote: "Правка 14.10, Илья Волков", created: "1" },
       "terms:cy": { country: "Кипр", created: "0" }, "terms:me": { country: "Черногория", created: "0" }, "terms:gr": { country: "Греция", created: "0" },
 

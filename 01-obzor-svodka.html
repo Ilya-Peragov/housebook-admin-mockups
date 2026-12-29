@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Обзор · Сводка</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="obzor" data-tab="svodka" data-page-roles="admin fin rpo mpo rk mk rm mar mi">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -1880,7 +1880,7 @@
     </hb-kpi-grid>
   </hb-panel>
 
-<div data-live-only>
+<div data-live-only class="stack">
 <hb-panel title="Мои действия на этой странице">
   <p class="note">Что вы сами нажимали и меняли здесь: период, страна, отметки «прочитано». Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
   <hb-day-timeline label="Мои действия на этой странице" data-events="page:obzor-svodka"></hb-day-timeline>
@@ -1978,7 +1978,7 @@
   function day(s) { return s.slice(0, 5) + " " + s.slice(11); }
   function table(id, label, cols, rows, width) {
     return '<hb-col-table id="' + id + '" label="' + label + '" min-width="' + width + '">' + cols.map(function (c, i) {
-      return '<hb-col key="c' + i + '" label="' + c[0] + '" width="' + c[1] + '"' + (i ? "" : " primary") + "></hb-col>";
+      return '<hb-col key="c' + i + '" label="' + c[0] + '" width="' + c[1] + '"' + (i ? "" : " primary") + (c[2] ? " numeric" : "") + "></hb-col>";
     }).join("") + rows.map(function (r, i) { return '<hb-row key="' + i + '">' + r.map(function (c) { return "<hb-cell>" + c + "</hb-cell>"; }).join("") + "</hb-row>"; }).join("") + "</hb-col-table>";
   }
   function two(a, b) { return '<span class="hbct__l1">' + a + "</span>" + (b ? '<span class="hbct__l2">' + b + "</span>" : ""); }
@@ -2056,7 +2056,7 @@
       var a = '<a class="hbct__l1" href="07-zayavki-sorting.html?f=' + esc(encodeURI("sorting-list|" + q).replace(/&/g, "%26")) + '">' + n + "</a>";
       return tone ? a + window.HB.badgeHtml(tone, "err") : a;
     }
-    return table("ob-team-tbl", "Команда", [["Сотрудник", "minmax(180px, 1fr)"], ["Открытых", "120px"], ["Просрочено", "150px"], ["Без следующего шага", "170px"], ["Первый ответ, норма 30 мин", "minmax(190px, 1fr)"]],
+    return table("ob-team-tbl", "Команда", [["Сотрудник", "minmax(180px, 1fr)"], ["Открытых", "120px", 1], ["Просрочено", "150px", 1], ["Без следующего шага", "170px", 1], ["Первый ответ, норма 30 мин", "minmax(190px, 1fr)"]],
       names.map(function (o) {
         var t = by[o], m = resp[o];
         return [two(o === "-" ? "Не назначен" : esc(o), ""), link(o, t.n), link(o, t.over, "dueState=overdue"), link(o, t.nonext, "hasNext=0"),

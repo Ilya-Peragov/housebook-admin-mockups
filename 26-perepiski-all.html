@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Переписки · Все переписки</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="perepiski" data-tab="all" data-page-roles="admin rpo mpo mi okk">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -373,13 +373,6 @@
       var b = note.querySelector("[data-pp-out]");
       if (b && b.textContent !== String(out)) b.textContent = out;
       note.hidden = !mine || !out;
-    }
-    var foot = document.querySelector("#pp-list ~ .clfoot .clfoot__n") || (document.getElementById("pp-list").closest(".stack, .panel") || document).querySelector(".clfoot__n");
-    if (foot) {
-      var all = document.querySelectorAll("#pp-list > .hbct__row").length, shown = [].filter.call(document.querySelectorAll("#pp-list > .hbct__row"), function (r) { return r.getClientRects().length > 0; }).length;
-      var t = "Показано " + shown + " из " + all;
-      if (mine && foot.textContent !== t) foot.textContent = t;
-      else if (!mine && /^Показано \d+ из /.test(foot.textContent) && foot.textContent !== t) foot.textContent = t;
     }
     var empty = document.getElementById("pp-scope-empty");
     var none = mine && !document.querySelector("#pp-list > .hbct__row:not(.is-scope-off)");

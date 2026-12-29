@@ -154,7 +154,7 @@
     var sec = sectionById(cur.section), tab = sec && pageTab(sec);
     var title = tab ? tab.title : sec ? sec.title : (document.body.getAttribute("data-section-title") || "Оболочка админки");
     box.innerHTML = '<section class="phead phead--kab"><div class="wrap"><div class="phead__row"><div class="phead__main">' +
-      (tab ? '<p class="eyebrow">' + esc(sec.title) + "</p>" : "") + "<h1>" + esc(title) + "</h1></div></div></div></section>";
+      (/-card-/.test(location.pathname) && !window.frameElement ? '<p class="eyebrow"><a href="07-zayavki-sorting.html">Заявки</a></p>' : tab ? '<p class="eyebrow">' + esc(sec.title) + "</p>" : "") + "<h1>" + esc(title) + "</h1></div></div></div></section>";
     if (tab) document.title = tab.title + " · " + sec.title;
     box.setAttribute("data-section-id", cur.section);
   }

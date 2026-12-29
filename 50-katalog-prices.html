@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Каталог · Цены и прайсы</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="katalog" data-tab="prices" data-page-roles="admin rk mk mi">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -249,10 +249,10 @@
 </div>
 
 <div id="pr-unm" class="stack">
-  <div class="row--gap"><button type="button" class="btn btn--s" data-roles="admin rk mk mi" data-act="toast:Список обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button><span class="note">Папки без проекта, до 200 последних.</span><hb-info-tip text="Папки библиотеки, которые индексатор нашёл, но не смог привязать к проекту."></hb-info-tip></div>
+  <div class="row--gap"><span class="note">Папки без проекта, до 200 последних.</span><hb-info-tip text="Папки библиотеки, которые индексатор нашёл, но не смог привязать к проекту."></hb-info-tip></div>
 <hb-panel title="Marina Gold Residences" data-ent="unm:u1" data-show-if="unm:u1.status=wait">
 <div class="row--gap"><hb-badge tone="ok">точность 0,82</hb-badge></div>
-<hb-kv two-cols><hb-fact label="Папка Drive">Marina Gold Residences (1f_marinagold)</hb-fact><hb-fact label="Застройщик">Marina Gold Dev</hb-fact><hb-fact label="Расположение">Дубай, Marina</hb-fact><hb-fact label="Тип">Апартаменты</hb-fact><hb-fact label="Цена">от 310 000 $</hb-fact><hb-fact label="Сдача">Q4 2027</hb-fact><hb-fact label="Планировки">12 планировок</hb-fact></hb-kv>
+<hb-kv two-cols><hb-fact label="Папка Drive">Marina Gold Residences (1f_marinagold)</hb-fact><hb-fact label="Застройщик">Marina Gold Dev</hb-fact><hb-fact label="Расположение">Дубай, Marina</hb-fact><hb-fact label="Тип">Апартаменты</hb-fact><hb-fact label="Цена">от 310 000 USD</hb-fact><hb-fact label="Сдача">Q4 2027</hb-fact><hb-fact label="Планировки">12 планировок</hb-fact></hb-kv>
 <p class="note">ИИ уверенно определил название.</p>
 <div class="row--gap" data-roles="admin rk mk mi"><button type="button" class="btn btn--s" data-open="um-create" data-roles="admin rk mk mi">Создать проект</button><button type="button" class="btn btn--s" data-open="um-link" data-roles="admin rk mk mi">Привязать</button><button type="button" class="btn btn--s btn--quiet" data-open="um-hide" data-roles="admin rk mk mi">Скрыть</button></div>
 </hb-panel>
@@ -290,7 +290,7 @@
 </hb-drawer>
 
 <hb-confirm id="dr-run" title="Запустить обход?" confirm="Запустить" data-act="drrun:n1.exists=1; toast:Обход запущен: он появится в журнале запусков">Обход пойдёт по всем включённым папкам.<hb-info-tip text="Если автообновление выключено или обход уже идёт, запуск откажет."></hb-info-tip></hb-confirm>
-<hb-confirm id="dr-scan" title="Сканировать папки?" confirm="Сканировать" data-act="cfg:dr.scanAt=Сегодня; toast:Сканирование запущено: время скана обновлено, новые файлы появятся на вкладке «Обработка»">Система найдёт новые файлы в папках, ничего не применяя.</hb-confirm>
+<hb-confirm data-quick id="dr-scan" title="Сканировать папки?" confirm="Сканировать" data-act="cfg:dr.scanAt=Сегодня; toast:Сканирование запущено: время скана обновлено, новые файлы появятся на вкладке «Обработка»">Система найдёт новые файлы в папках, ничего не применяя.</hb-confirm>
 <hb-confirm id="dr-proc-now" title="Обработать файлы?" confirm="Обработать" data-act="cfg:dr.procAt=Сегодня; toast:Разбор запущен: время обработки обновлено, ИИ сопоставляет файлы с карточками">ИИ разберёт найденные файлы и сопоставит их с карточками. Это платный разбор.</hb-confirm>
 <hb-confirm id="pf-all" title="Применить все (1)?" confirm="Применить все" data-act="drfile:f1.status=applied; drfile:f1.appliedBy=Сегодня; log:drfile:f1|drfile|check|in|Файл применён|Применить все подходящие; toast:Подходящие файлы применены: цены записаны в карточки">Цены применятся к карточкам домов.<hb-info-tip text="Источник должен быть всё ещё привязан к карточке, иначе файл откатится в «сопоставлено»."></hb-info-tip></hb-confirm>
 <hb-confirm id="pf-apply" title="Применить изменения?" data-f-title="Применить изменения: {$.file}?" confirm="Применить" data-act="$.status=applied; $.appliedBy=Сегодня; log:$|drfile|check|in|Файл применён|Цена и число лотов записаны в карточку; toast:Изменения применены: цена и лоты записаны в карточку">Цена и число лотов запишутся в карточку дома.</hb-confirm>
@@ -306,8 +306,8 @@
 <hb-modal id="src-add" title="Новый источник Drive" size="m" stack>
   <hb-text-field id="sa-name" label="Название" required></hb-text-field>
   <hb-text-field id="sa-id" label="ID папки Drive" required></hb-text-field>
-  <hb-switch label="Включён" checked></hb-switch>
-  <hb-switch label="Вложенные папки" checked></hb-switch>
+  <hb-switch form label="Включён" checked></hb-switch>
+  <hb-switch form label="Вложенные папки" checked></hb-switch>
   <hb-chips label="Типы файлов" multiple><hb-option selected>pdf</hb-option><hb-option selected>xlsx</hb-option><hb-option>csv</hb-option><hb-option>xls</hb-option><hb-option>doc</hb-option><hb-option>docx</hb-option></hb-chips>
   <hb-text-field label="Включать слова"></hb-text-field>
   <hb-text-field label="Исключать слова"></hb-text-field>
@@ -317,8 +317,8 @@
 <hb-modal id="src-edit" title="Источник Google Drive" size="m" stack data-f-title="Источник Google Drive: {$.name}">
   <hb-text-field label="Название" value="Dubai Hills: прайсы" data-f="$.name" required></hb-text-field>
   <hb-text-field label="ID папки Drive" value="1xAq...Hills" data-f="$.folder" required></hb-text-field>
-  <hb-switch label="Включён" checked data-f="$.on"></hb-switch>
-  <hb-switch label="Вложенные папки" checked data-f="$.nested"></hb-switch>
+  <hb-switch form label="Включён" checked data-f="$.on"></hb-switch>
+  <hb-switch form label="Вложенные папки" checked data-f="$.nested"></hb-switch>
   <hb-chips label="Типы файлов" multiple><hb-option selected>pdf</hb-option><hb-option selected>xlsx</hb-option><hb-option>csv</hb-option><hb-option>xls</hb-option><hb-option>doc</hb-option><hb-option>docx</hb-option></hb-chips>
   <hb-text-field label="Включать слова" value="прайс, price" data-f="$.inc"></hb-text-field>
   <hb-text-field label="Исключать слова" value="draft" data-f="$.exc"></hb-text-field>
@@ -382,7 +382,7 @@
   <hb-notice tone="err" title="Адрес аккаунта недоступен">Ключ не найден на сервере (503).</hb-notice>
   <hb-notice tone="warn" title="Автообновление выключено">Запуск обхода откажет, пока переключатель выключен.</hb-notice>
   <hb-loading shape="table" rows="4" label="Загружаем цены и прайсы."></hb-loading>
-  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить страницу">Попробуйте обновить.<button slot="action" type="button" class="btn btn--s" data-act="toast:Список обновлён">Обновить</button></hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить страницу">Попробуйте обновить.</hb-empty>
   <hb-empty kind="restricted" icon="lock" title="Нет доступа к ценам и прайсам">Раздел открыт контенту и интеграциям.<hb-info-tip text="Раздел открыт администратору, руководителю и менеджеру контента и менеджеру интеграций."></hb-info-tip></hb-empty>
 </div>
 

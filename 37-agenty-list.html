@@ -1,16 +1,16 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Агенты · Агенты</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="agenty" data-tab="list" data-page-roles="admin rpo mpo rm mar mi">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap" data-top>
-    <button type="button" class="btn" data-open="a-export" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить</button>
+    <button type="button" class="btn" data-open="a-export" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button>
     <button type="button" class="btn btn--acc" data-open="a-bulk" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Массовая загрузка</button>
     
     
-    <hb-menu icon-only label="Ещё действия" aria-label="Ещё действия: реестр"><hb-item icon="history" open="a-log" data-roles="admin rpo">Журнал загрузок</hb-item><hb-item icon="inbox" open="a-reqs" data-roles="admin rpo">Запросы загрузки</hb-item><hb-item icon="refresh" data-act="toast:Список агентов обновлён">Обновить</hb-item></hb-menu><span class="note">Реестр агентов и сотрудников компаний. <hb-info-tip text="Список, карточка агента, воронка, онбординг, доступ и переписка. Тестовые агенты в список и счётчики не попадают. Числа в панелях считаются по счётчикам фильтров."></hb-info-tip></span><span class="note">Скрыто тестовых записей: 6, в список и счётчики они не попадают.</span>
+    <hb-menu icon-only label="Ещё действия" aria-label="Ещё действия: реестр"><hb-item icon="history" open="a-log" data-roles="admin rpo">Журнал загрузок</hb-item><hb-item icon="inbox" open="a-reqs" data-roles="admin rpo">Запросы загрузки</hb-item></hb-menu><span class="note">Реестр агентов и сотрудников компаний. <hb-info-tip text="Список, карточка агента, воронка, онбординг, доступ и переписка. Тестовые агенты в список и счётчики не попадают. Числа в панелях считаются по счётчикам фильтров."></hb-info-tip></span><span class="note">Скрыто тестовых записей: 6, в список и счётчики они не попадают.</span>
 </div>
 <div class="hbdisc">
 <hb-disclose summary="Затихли: 2 агента не передавали клиентов больше 7 дней">
@@ -287,7 +287,7 @@
       <hb-kv><hb-fact label="Состояние" data-f="$.tgBot" data-f-as="label">Подключён</hb-fact><hb-fact label="Ссылка на подключение" data-f="$.tgLink" data-f-as="label">Нет активной ссылки</hb-fact></hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-tglink" data-roles="admin rpo mpo rm mi" data-show-if="$.tgLink!=issued"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Создать ссылку</button>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-tgrev" data-roles="admin rpo mpo rm mi" data-show-if="$.tgLink=issued"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отозвать ссылку</button>
-      <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: Telegram-бот" data-show-if="$.tgBot!=off"><hb-item icon="unplug" tone="danger" open="a-tgunbind" data-roles="admin rpo mpo rm mi" data-show-if="$.tgBot!=off">Отвязать бота</hb-item></hb-menu>
+      <button slot="actions" type="button" class="btn" data-open="a-tgunbind" data-roles="admin rpo mpo rm mi" data-show-if="$.tgBot!=off"><svg class="ic" aria-hidden="true"><use href="#i-unplug"/></svg>Отвязать бота</button>
     </hb-panel>
     <hb-panel title="Пароль для входа" tip="Письмо со ссылкой на создание пароля уходит на почту учётной записи агента, ссылку сотрудник не видит">
       <hb-kv><hb-fact label="Почта для письма" data-f="$.email">irina.sokolova@example.com</hb-fact></hb-kv>
@@ -295,14 +295,14 @@
     </hb-panel>
     <hb-panel title="Код подписи" tip="Код для подписи договора или дополнения. Запасной ход: показать сотруднику одноразовый код, действует 10 минут. Причина обязательна, показ пишется в журнал, прежний код перестаёт работать">
       <hb-kv><hb-fact label="Срок кода">10 минут, прежний код перестаёт работать</hb-fact></hb-kv>
-      <button slot="actions" type="button" class="btn btn--s" data-open="a-otp" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Код договора</button><hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: код подписи"><hb-item icon="key-round" open="a-otp" data-roles="admin rpo mpo rm mi">Код дополнения</hb-item></hb-menu>
+      <button slot="actions" type="button" class="btn btn--s" data-open="a-otp" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Код договора</button><button slot="actions" type="button" class="btn" data-open="a-otp" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Код дополнения</button>
     </hb-panel>
     <hb-panel title="Доступ API">
       <hb-kv><hb-fact label="Ключи" data-f="$.keyRevoked" data-f-as="label">live и test выданы</hb-fact><hb-fact label="Состояние">работает</hb-fact></hb-kv>
-      <button slot="actions" type="button" class="btn btn--s" data-open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg>Приостановить</button><hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: доступ API"><hb-item icon="key-round" tone="danger" open="a-revoke" data-roles="admin rpo mpo rm mi">Отозвать ключ</hb-item></hb-menu>
+      <button slot="actions" type="button" class="btn btn--s" data-open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg>Приостановить</button><button slot="actions" type="button" class="btn" data-open="a-revoke" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Отозвать ключ</button>
     </hb-panel>
     <hb-panel title="Медиапартнёр" tip="Допуск агента к разделу «Медиапартнёр». Галочку ставит партнёрский отдел" data-roles="admin rpo mpo">
-      <hb-switch label="Допуск к разделу"></hb-switch>
+      <hb-switch form label="Допуск к разделу"></hb-switch>
     </hb-panel>
     <div class="ov-grid ov-grid--even">
     <hb-panel title="Подтверждение активности" tip="Освобождать от подтверждения активности могут только учётки из перечня «network_activity_grantors» (четыре учётки по решению владельца)">
@@ -638,9 +638,9 @@
   <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Скопировано: petr.gromov@example.com"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать почту</button>
 </hb-drawer>
 
-<hb-confirm id="a-block" title="Заблокировать агента?" tone="danger" confirm="Заблокировать" data-roles="admin rpo mpo rm mi" data-act="$.status=blocked; log:$|status|ban|bad|Агент заблокирован|Вход закрыт; toast:Агент {$.name} заблокирован, статус в списке изменился">Агент потеряет вход, вернуть можно кнопкой «Восстановить». <hb-info-tip text="Статус запишется в журнал"></hb-info-tip></hb-confirm>
-<hb-confirm id="a-restore" title="Восстановить агента?" confirm="Восстановить" data-roles="admin rpo mpo rm mi" data-act="$.status=active; log:$|status|lock-open|in|Агент восстановлен|Вход открыт, API работает; toast:Агент {$.name} восстановлен">Агент снова сможет входить в кабинет. Действие пишется в журнал.</hb-confirm>
-<hb-confirm id="a-suspend" title="Приостановить агента?" tone="danger" confirm="Приостановить" data-roles="admin rpo mpo rm mi" data-act="$.status=suspended; log:$|status|pause|bad|Агент приостановлен|Агент и его API приостановлены; toast:Агент {$.name} приостановлен">Агент и его API будут приостановлены. Обратимо кнопкой «Восстановить».</hb-confirm>
+<hb-confirm id="a-block" title="Заблокировать агента?" data-f-title="Заблокировать: {$.name}?" tone="danger" confirm="Заблокировать" data-roles="admin rpo mpo rm mi" data-act="$.status=blocked; log:$|status|ban|bad|Агент заблокирован|Вход закрыт; toast:Агент {$.name} заблокирован, статус в списке изменился">Агент потеряет вход, вернуть можно кнопкой «Восстановить». <hb-info-tip text="Статус запишется в журнал"></hb-info-tip></hb-confirm>
+<hb-confirm id="a-restore" title="Восстановить агента?" data-f-title="Восстановить: {$.name}?" confirm="Восстановить" data-roles="admin rpo mpo rm mi" data-act="$.status=active; log:$|status|lock-open|in|Агент восстановлен|Вход открыт, API работает; toast:Агент {$.name} восстановлен">Агент снова сможет входить в кабинет. Действие пишется в журнал.</hb-confirm>
+<hb-confirm id="a-suspend" title="Приостановить агента?" data-f-title="Приостановить: {$.name}?" tone="danger" confirm="Приостановить" data-roles="admin rpo mpo rm mi" data-act="$.status=suspended; log:$|status|pause|bad|Агент приостановлен|Агент и его API приостановлены; toast:Агент {$.name} приостановлен">Агент и его API будут приостановлены. Обратимо кнопкой «Восстановить».</hb-confirm>
 <hb-confirm id="a-unsuspend" title="Снять приостановку API?" confirm="Снять" data-roles="admin rpo mpo rm mi" data-act="$.status=active; log:$|status|lock-open|in|Приостановка снята|Приём заявок по API возобновлён; toast:Приостановка снята у {$.name}">Приём заявок по API возобновится сразу. <hb-info-tip text="Приостановку поставила система за превышение лимита приёма"></hb-info-tip></hb-confirm>
 <hb-modal id="a-revoke" title="Отозвать ключ API" size="s" stack data-roles="admin rpo mpo rm mi">
   <hb-notice tone="err" icon="triangle-alert" title="Необратимо">Ключ перестанет работать сразу, без замены. <hb-info-tip text="Новый ключ выдаётся только заново. Действие пишется в журнал"></hb-info-tip></hb-notice>
@@ -649,17 +649,13 @@
   <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-act="$.keyRevoked=1; log:$|api|key-round|bad|Ключ API отозван|Ключ не работает, замены нет; toast:Ключ API отозван">Отозвать ключ</button>
 </hb-modal>
 
-<hb-modal id="a-del" title="Удалить агента" size="s" stack data-roles="admin rpo rm mi">
+<hb-confirm id="a-del" title="Удалить агента?" data-f-title="Удалить: {$.name}?" tone="danger" confirm="Удалить агента" word="УДАЛИТЬ" data-roles="admin rpo rm mi" data-act="$.status=off; $.deleted=1; $.exists=0; log:$|status|trash-2|bad|Агент удалён|Каскадное удаление записано в журнал; toast:Агент удалён">
   <hb-notice tone="err" icon="trash-2" title="Необратимо">Агент удаляется вместе со всем связанным. <hb-info-tip text="Каскадом удаляются: карточка агента, его заявки, подборки, документ пользователя, учётная запись входа и карточки брокера; B2B-заявка в воронке закрывается. Штатного сотрудника и организацию кабинета локального партнёра удалить нельзя: это делается в «Система, Сотрудники и роли»"></hb-info-tip></hb-notice>
-  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-act="$.status=off; $.deleted=1; log:$|status|trash-2|bad|Агент удалён|Каскадное удаление записано в журнал; toast:Агент удалён">Удалить</button>
-</hb-modal>
+</hb-confirm>
 
-<hb-modal id="a-bl" title="Чёрный список" size="s" stack data-roles="admin rpo rm mi">
+<hb-confirm id="a-bl" title="Удалить агента и внести в чёрный список?" data-f-title="Удалить и внести в чёрный список: {$.name}?" tone="danger" confirm="Удалить и внести" word="УДАЛИТЬ" data-roles="admin rpo rm mi" data-act="$.status=off; $.blacklist=1; $.deleted=1; $.exists=0; log:$|status|ban|bad|Агент в чёрном списке|Повторная регистрация закрыта; toast:Агент {$.name} внесён в чёрный список">
   <hb-notice tone="err" icon="ban" title="Необратимо">Агент удаляется, повторная регистрация с этими данными закрыта. <hb-info-tip text="То же, что обычное удаление, плюс запись в чёрный список"></hb-info-tip></hb-notice>
-  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-act="$.status=off; $.blacklist=1; $.deleted=1; log:$|status|ban|bad|Агент в чёрном списке|Повторная регистрация закрыта; toast:Агент {$.name} внесён в чёрный список">Удалить</button>
-</hb-modal>
+</hb-confirm>
 
 <hb-modal id="a-contacts" title="Контакты агента" data-f-title="Контакты: {$.name}" size="m" stack data-roles="admin rpo mpo rm mi">
   <div class="hb-grid hb-grid--2">
@@ -699,7 +695,7 @@
 
 <hb-modal id="a-resp" title="Назначить ответственного" size="s" stack data-roles="admin rpo mpo">
   <hb-select id="ar-resp" label="Ответственный" placeholder="Выберите сотрудника" data-f="$.resp"><hb-option mark="АМ" selected>Анна Мельник</hb-option><hb-option mark="МЛ">Марина Ли</hb-option><hb-option mark="ТС">Тимур Сайфуллин</hb-option></hb-select>
-  <hb-switch id="ar-onb" label="Онбординг пройден" data-f="$.onboarded"></hb-switch>
+  <hb-switch form id="ar-onb" label="Онбординг пройден" data-f="$.onboarded"></hb-switch>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#ar-resp; $.resp={#ar-resp}; $.onboarded=#ar-onb; log:$|resp|user-cog|in|Ответственный назначен|{#ar-resp}; toast:Ответственный: {#ar-resp}">Сохранить</button>
 </hb-modal>
@@ -711,7 +707,7 @@
   <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#ae-why; $.exempt=1; log:$|activity|shield-check|in|Агент освобождён от подтверждения активности|Причина: {#ae-why}; toast:Агент освобождён от подтверждения активности">Освободить</button>
 </hb-modal>
 
-<hb-confirm id="a-mailok" title="Подтвердить почту?" confirm="Подтвердить" data-roles="admin rpo mpo rm mi" data-act="$.emailOk=1; log:$|mail|mail|ok|Почта подтверждена|{$.email}; toast:Почта подтверждена: {$.name}">Адрес учётной записи будет отмечен подтверждённым, и на него начнёт приходить код для входа. Убедитесь, что это почта самого агента.</hb-confirm>
+<hb-confirm id="a-mailok" title="Подтвердить почту?" confirm="Подтвердить почту" data-roles="admin rpo mpo rm mi" data-act="$.emailOk=1; log:$|mail|mail|ok|Почта подтверждена|{$.email}; toast:Почта подтверждена: {$.name}">Адрес учётной записи будет отмечен подтверждённым, и на него начнёт приходить код для входа. Убедитесь, что это почта самого агента.</hb-confirm>
 <hb-modal id="a-export" title="Выгрузить список агентов" data-roles="admin rpo">
   <div class="stack">
     <p>Строк в файле: <b id="a-export-n">0</b>, по текущему поиску и фильтрам.</p>

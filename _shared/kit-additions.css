@@ -529,9 +529,9 @@ html[data-head-moved][data-card-embed] body.hb .zk-page:has(> [data-card-head]) 
 .hb .hbct.is-fit .hbct__c > .hbct__l2.zk-nw[data-alt-for] { display: block; white-space: nowrap; }
 .hb .hbct.is-fit .hbct__c > .hbct__l2.zk-nw[data-alt-for][hidden] { display: none; }
 .hb .hbct .hbval--badge > .badge.is-nw { white-space: nowrap; }
-.hb .cs.cs--val .cs__btn { width: auto; max-width: 100%; min-height: 28px; height: 28px; padding-inline: 8px 26px; border: 0; border-radius: var(--hb-r-xs); background-color: var(--hb-sunken); color: var(--hb-ink-3); font: 600 var(--hb-fs-min)/1 var(--font-ui); }
+.hb .cs.cs--val .cs__btn { width: auto; max-width: 100%; min-height: 28px; height: 28px; padding-inline: 10px 26px; border: 0; border-radius: 999px; background-color: var(--hb-sunken); color: var(--hb-ink-3); font: 600 var(--hb-fs-min)/1 var(--font-ui); }
 .hb .cs.cs--val:has([data-value="published"][aria-selected="true"], [data-value="ready"][aria-selected="true"]) .cs__btn { background-color: var(--hb-tint); color: var(--hb-accent-text); }
-.hb .cs.cs--val:has([data-value="review"][aria-selected="true"], [data-value="translate"][aria-selected="true"]) .cs__btn { background-color: var(--hb-warn); color: #121517; }
+.hb .cs.cs--val:has([data-value="review"][aria-selected="true"], [data-value="translate"][aria-selected="true"]) .cs__btn { background-color: color-mix(in srgb, var(--hb-warn) 18%, var(--hb-paper)); color: #121517; }
 .hb .cs.cs--val .cs__btn:is(:hover, :focus-visible) { box-shadow: 0 0 0 3px var(--hb-line); }
 
 /* ---------- плотный верх списка: главная кнопка у заголовка, плитки в две строки ---------- */
@@ -598,3 +598,111 @@ html[data-head-moved][data-card-embed] body.hb .zk-page:has(> [data-card-head]) 
 .hb .kv dd:has(> .cardedit) { flex: 1 0 100%; font-size: 0; line-height: 0; }
 .hb .kv dd:has(> .cardedit) > :not(.cardedit) { display: none; }
 .hb .kv dd > .cardedit { font-size: var(--hb-fs-small); line-height: 20px; justify-content: flex-start; text-align: start; }
+
+/* ---------- 29.12.2026: без повторов ---------- */
+.hb .hbct.has-due .hbstep__at.is-same, .hb .hbct.has-owner .hbstep__who.is-same,
+.hb .hbct.has-due .hbstep__sep.is-same-at, .hb .hbct.has-owner .hbstep__sep.is-same-who { display: none; }
+.hb .hbct.has-due.has-owner .hbct__l2:has(> .hbstep__at.is-same):has(> .hbstep__who.is-same) { display: none; }
+.hb .hbct.has-due .hbct__l2:has(> .hbstep__at.is-same:only-child), .hb .hbct.has-owner .hbct__l2:has(> .hbstep__who.is-same:only-child) { display: none; }
+.hb .is-nolog { display: none; }
+.hb .hblbar.has-chips .hblbar__reset { display: none; }
+/* число прижато вправо, соседний текст влево: между ними 20 px, чтобы значения не слипались */
+@media (min-width: 768px) { .hb .hbct :is(.hbct__h--num + :not(.hbct__h--num), .hbct__c--num + :not(.hbct__c--num)):not(:last-child) { padding-inline-start: 12px; } }
+/* оранжевое число в таблице и на графике: тёмный оттенок, контраст не ниже 4,5:1 */
+.hb .barl__r--warn .barl__v { color: #A8480F; }
+.hb .hbct__grp:has(> .hbct__grpa) { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hb .hbct__grpa .btn { background: var(--hb-paper); }
+/* порядок правил: перетаскивание главное, стрелки (клавиатура) видны при наведении и фокусе строки */
+@media (hover: hover) and (min-width: 768px) {
+  .hb .sy-brow__a > :is([data-hb-up], [data-hb-down]) { opacity: 0; transition: opacity .12s; }
+  .hb .sy-srow:is(:hover, :focus-within) .sy-brow__a > :is([data-hb-up], [data-hb-down]) { opacity: 1; }
+}
+/* сообщение с кнопкой: на широком экране кнопка справа, сообщение не занимает лишнюю строку */
+@media (min-width: 900px) {
+  .hb .kab__page .notice:has(> .notice__act):not(.modal *, .drawer *) { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .hb .kab__page .notice:not(:has(> .ic)):has(> .notice__act) { grid-template-columns: minmax(0, 1fr) auto; }
+  .hb .kab__page .notice > .notice__act { grid-column: -2 / -1; grid-row: 1 / span 2; align-self: center; margin-top: 0; flex-wrap: nowrap; }
+}
+/* поле с подписью в строке фильтров: подпись слева от поля, все элементы на одной линии */
+@media (min-width: 768px) {
+  .hb .hblbar .field:has(> .cs) { display: flex; align-items: center; gap: 8px; width: auto; }
+  .hb .hblbar .field:has(> .cs) > :is(label, .field__label, .field__l) { margin: 0; white-space: nowrap; }
+}
+/* вкладки внутри вкладки: второй уровень спокойнее первого, чтобы был виден порядок */
+.hb [role="tabpanel"] .tabs__list[role="tablist"] { border-bottom: 0; gap: 4px; }
+.hb [role="tabpanel"] .tabs__list[role="tablist"] > [role="tab"] { border-bottom: 0; border-radius: 999px; padding: 6px 12px; min-height: 32px; box-shadow: none; }
+.hb [role="tabpanel"] .tabs__list[role="tablist"] > [role="tab"][aria-selected="true"] { background: var(--hb-tint); color: var(--hb-accent-text); }
+.hb [role="tabpanel"] .tabs__list[role="tablist"] > [role="tab"]::after { display: none; }
+/* мелкие ссылки-числа и слова в ячейке: область нажатия не меньше 24 x 24 */
+.hb .hbct .btn--link.btn--t { min-height: 24px; min-width: 24px; justify-content: flex-start; }
+.hb .hbct__c--num .btn--link.btn--t { justify-content: flex-end; }
+.hb .hbct a.hbct__l2, .hb .hbct a.hbct__l1 { padding-block: 3px; }
+.hb .kab__page .cp, .hb .kab__page [aria-label^="Скопировать"] { min-height: 24px; }
+/* кнопка-строка в первой ячейке: текст вровень с заголовком столбца и с числами справа */
+.hb #fc-months .btn[data-fc-m], .hb [data-hb-toggle].btn--quiet { margin: -6px 0 -4px -10px; }
+/* подпись доли читается целиком */
+.hb .shbar__l { white-space: normal; overflow: visible; text-overflow: clip; }
+.hb .seg--ic > button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 1200px) { .hb .phead__row:has(> .hbtop) { flex-wrap: nowrap; } .hb .phead__row:has(> .hbtop) > .phead__main { flex: 1 1 0; } .hb .phead__row > .hbtop { flex: 0 1 auto; } }
+/* причина паузы читается целиком, в две строки */
+.hb .hbct .hbct__l2[data-q-field="backWhy"] { white-space: normal; overflow: visible; }
+
+/* ДОБАВКА В КИТ (29.12.2026): сверка с правилами UX */
+/* страница одна: листать нечего, выключенные стрелки не показываются */
+.hb .clfoot__pg button:disabled { visibility: hidden; }
+.hb .clfoot__pg:not(:has(button:enabled:not(.is-on))) { display: none; }
+/* ничего не найдено: шапка без строк и подвал «0 из 0» не нужны */
+.hb .is-none > :is(.hbct, .clfoot, .stack > .hbct), .hb .is-none .hbct, .hb .is-none .clfoot { display: none; }
+/* шапка таблицы остаётся на виду (сдвиг ставит polish.js) */
+.hb .hbct__head.is-stuck { position: relative; z-index: 3; box-shadow: 0 1px 0 var(--hb-line); }
+/* стрелка сортировки видна у отсортированной колонки, у остальных при наведении и фокусе */
+@media (hover: hover) {
+  .hb .hbct__head .sort .ic { opacity: 0; }
+  .hb .hbct__head :is([aria-sort] .sort, .sort:hover, .sort:focus-visible) .ic { opacity: 1; }
+}
+/* идёт выбор строк: действия отдельных строк приглушены */
+.hb .hbct__acts[inert] { opacity: .35; }
+/* пустая ячейка: серый дефис вместо пустоты */
+@media (min-width: 768px) { .hb .hbct__row:not(:has(.hbct__fgn)) > .hbct__c:not(:first-child, :last-child):empty::before { content: "-"; color: var(--hb-ink-3); } }
+/* скрытые колонки */
+.hb [data-cols-for] .cs__btn[data-cols-off]::after { content: "· " attr(data-cols-off); color: var(--hb-ink-3); font-weight: 400; white-space: nowrap; }
+/* найденное */
+::highlight(hb-found) { background-color: #ffe58a; color: #1a1a1a; }
+/* строка пояснения не длиннее 80 знаков */
+.hb p.note { max-width: 80ch; }
+/* надзаголовок обычными буквами, без сплошных прописных */
+.hb .eyebrow { text-transform: none; letter-spacing: 0; }
+/* сводка ошибок окна */
+.hb .hb-errsum { padding: 12px 16px; border-radius: var(--hb-r-m, 10px); background: var(--hb-err-bg, #fdecec); color: var(--hb-ink); margin-bottom: 16px; }
+.hb .hb-errsum p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; }
+/* значок опасного действия в заголовке окна */
+.hb .modal:has(.btn--danger[type="submit"]) .modal__head h2 > .ic:first-child { color: var(--hb-err); vertical-align: -3px; margin-inline-end: 4px; }
+.hb .hbl-toasts .toast > [data-hb-toast-x] { margin-inline-start: 0; }
+.hb .hbl-toasts .toast:not([data-undo]) > [data-hb-toast-x] { margin-inline-start: auto; }
+/* сегменты одной ширины */
+@media (min-width: 768px) { .hb .seg:has(> button):not(:has(> :nth-child(4))) { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .hb .seg > button { justify-content: center; } }
+/* панель выбранных строк остаётся на виду над таблицей */
+@media (min-width: 768px) { .hb .hbbulk { position: sticky; top: var(--hb-top, 0px); z-index: 4; box-shadow: 0 1px 0 var(--hb-line); } }
+.hb [data-live-need] > .field__err { display: flex; }
+.hb .dpick[data-live-need] { flex-wrap: wrap; } .hb .dpick[data-live-need] > .field__err { flex: 1 0 100%; margin: 0; }
+.hb .hbmenu__i[data-asks] > span::after { content: "..."; }
+.hb .field__hint.is-over { color: var(--hb-err); }
+.hb .mergerow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding-block: 4px; }
+/* подписи обычными буквами, без сплошных прописных */
+.hb :is(.takeaway__t, .toc__t, .knav__t, .nstep__l) { text-transform: none; letter-spacing: 0; }
+@media (prefers-reduced-motion: no-preference) { .hb .hbct__row.is-touched > * { animation: hb-touched 1.6s ease-out; } @keyframes hb-touched { from { background-color: var(--hb-accent-soft); } } }
+.hb .modal__foot > .btn { white-space: nowrap; }
+.hb .clfoot .cs[hidden] { display: none; }
+@media (min-width: 541px) { .hb .modal__foot--confirm { grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr); } }
+.hb .board__col > .panel { margin-top: 0; }
+.hb .hbct .is-single { display: none; }
+.hb .phead .eyebrow a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+html { scroll-padding-bottom: 88px; }
+@container (max-width: 480px) { .hb .zk-page .zk-hr :is(.zk-hh, .zk-hn, .zk-hm) { min-width: 0; overflow-wrap: anywhere; } .hb .zk-page .zk-hr > :has(> .zk-hh) { min-width: 0; } }
+@media (max-width: 767px) {
+  .hb, .hb .kab__page { overflow-x: clip; }
+  .hb .zk-page :is(.zk-hcell, .zk-hm) > *, .hb .zk-page .zk-hcell { min-width: 0; }
+  .hb .zk-page .zk-hr--foreign .zk-hm, .hb .zk-page .zk-hr--foreign .zk-hm > span { display: block; white-space: normal; }
+  .hb .zk-page .zk-hr--foreign .zk-lnk { display: inline; white-space: normal; }
+  .hb .zk-page .zk-hb { flex-wrap: wrap; max-width: 100%; }
+}

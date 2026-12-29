@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Маркетинг · Реклама</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="marketing" data-tab="ads" data-page-roles="admin rm mar mi">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -19,7 +19,7 @@
 
 <hb-panel title="Запуск кампании" tip="Автозапуск рекламы Meta типа «клик в WhatsApp». Страна аудитории - только гео показа. Рынок - страна, объекты которой рекламируем. Страны, где кампания уже запущена, в списке не показываются." data-roles="admin rm mar mi">
   <div class="stack">
-    <hb-select id="ad-aud" label="Аудитория" placeholder="Страна показа" data-roles="admin rm mar mi">
+    <hb-select id="ad-aud" label="Аудитория" placeholder="Страна показа" data-roles="admin rm mar mi" data-act-change="mkcfg:ads.aud=@value">
       <hb-option value="SG" meta="английский">Сингапур</hb-option>
       <hb-option value="AE" meta="английский">ОАЭ</hb-option>
       <hb-option value="AU" meta="английский">Австралия</hb-option>
@@ -28,14 +28,16 @@
       <hb-option value="IT" meta="итальянский">Италия</hb-option>
       <hb-option value="other">Другая страна...</hb-option>
     </hb-select>
+    <div class="stack" data-show-if="mkcfg:ads.aud=other">
     <div class="hb-grid hb-grid--2">
-      <hb-text-field label="Код ISO" placeholder="Например, NO" hint="Для «Другой страны»" data-roles="admin rm mar mi"></hb-text-field>
-      <hb-select label="Язык" placeholder="Выберите язык" hint="Для «Другой страны»" data-roles="admin rm mar mi">
+      <hb-text-field label="Код ISO" placeholder="Например, NO" data-roles="admin rm mar mi"></hb-text-field>
+      <hb-select label="Язык" placeholder="Выберите язык" data-roles="admin rm mar mi">
         <hb-option value="en">Английский</hb-option><hb-option value="fr">Французский</hb-option><hb-option value="de">Немецкий</hb-option>
         <hb-option value="it">Итальянский</hb-option><hb-option value="ru">Русский</hb-option><hb-option value="zh">Китайский</hb-option>
       </hb-select>
     </div>
-    <hb-text-field label="Название страны" placeholder="Необязательно, например Норвегия" hint="Для «Другой страны»" data-roles="admin rm mar mi"></hb-text-field>
+    <hb-text-field label="Название страны" placeholder="Необязательно, например Норвегия" data-roles="admin rm mar mi"></hb-text-field>
+    </div>
     <hb-select id="ad-market" label="Рынок" required placeholder="Что рекламируем" hint="Страны каталога с активными проектами" data-roles="admin rm mar mi">
       <hb-option value="TH">Таиланд</hb-option><hb-option value="ES">Испания</hb-option><hb-option value="TR">Турция</hb-option>
       <hb-option value="CY">Кипр</hb-option><hb-option value="AE">ОАЭ</hb-option><hb-option value="PT">Португалия</hb-option>
@@ -88,7 +90,7 @@
     <hb-row key="l4" open="ads-launch-card" data-ent="adl:l4">
       <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Великобритания</span><span class="hbct__l2">10.12.2026, 12:48</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.market" data-f-as="label">Испания</span></hb-cell>
-      <hb-cell><hb-badge data-f="$.status" tone="ok">АКТИВНА</hb-badge></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="ok">Активна</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 500 THB/день</span></hb-cell>
       <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress><span class="hbct__l2">с 10.12.2026, 13:02</span></hb-cell>
       <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
@@ -104,7 +106,7 @@
     <hb-row key="l6" open="ads-launch-card" data-ent="adl:l6">
       <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Швейцария</span><span class="hbct__l2">22.08.2026, 11:10</span></hb-cell>
       <hb-cell><span>неизвестен<hb-info-tip text="Запуск до разделения полей аудитории и рынка."></hb-info-tip></span></hb-cell>
-      <hb-cell><hb-badge data-f="$.status" tone="ok">АКТИВНА</hb-badge></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="ok">Активна</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 000 THB/день</span></hb-cell>
       <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress></hb-cell>
       <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
@@ -175,7 +177,7 @@
 <li>Вид (проход 13.12.2026): над формой пять плиток по строкам списка запусков (всего, сборка, на паузе, активны, ошибка; числа сходятся с таблицей), «Бюджет в день» и «Угол подачи» парой; полосы хода в таблице и шторке не тронуты и плитками не дублируются; плашка «Запуск тратит деньги» осталась как предупреждение.</li>
 <li>Шкала стадий сборки - hb-progress steps="8" в колонке «Стадия» и в шторке запуска, рядом текст стадии и факты по шагам.</li>
 <li>НУЖЕН КОМПОНЕНТ: отметка «идёт» на шкале стадий сборки (hb-progress показывает только пройдено и ждёт); на макете стадия, которая идёт, названа текстом.</li>
-<li>НУЖЕН КОМПОНЕНТ: два поля формы, видимые только при выборе «Другая страна...» (условное раскрытие); на макете показаны всегда с пометкой в подсказке.</li>
+<li>Поля «Код ISO», «Язык» и «Название страны» появляются только при выборе «Другая страна...».</li>
 </ul>
 </section>
 

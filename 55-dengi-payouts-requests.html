@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Деньги · Выплаты · Заявки на выплату</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="dengi" data-tab="payouts-requests" data-page-roles="admin fin compl">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -8,16 +8,8 @@
 <p class="note">Заявки партнёров на выплату из кошелька. <hb-info-tip text="Сюда попадают только заявки, принятые отделом. Кнопки закрывают заявку, выплату они не создают: выплату собирает партия."></hb-info-tip></p>
 
 <hb-notice tone="warn" title="Список обрезан" icon="triangle-alert" data-mock-only data-roles="admin fin compl">Показаны последние 1000 заявок. <hb-info-tip text="Старые заявки ищите через поиск после закрытия свежих."></hb-info-tip></hb-notice>
-<hb-kpi-grid cols="4">
-  <hb-kpi label="Новые" value="3" data-cnt="preq.status=new" ring="14" tone="warn" note="из 21, ждут решения" meaning="Заявки, по которым отдел ещё не принял решения." formula="Заявки без поля решения." source="payout_requests"></hb-kpi>
-  <hb-kpi label="В работе" value="2" data-cnt="preq.status=work,approved,inbatch" ring="10" note="из 21, взяты отделом" meaning="Заявки, которые взяты в работу и ещё не закрыты." formula="Заявки в состоянии «в работе»." source="payout_requests"></hb-kpi>
-  <hb-kpi label="Обработаны" value="14" data-cnt="preq.status=done,paid" ring="67" note="из 21, закрыты" meaning="Закрытые заявки: выплата проведена или решена вне заявки." formula="Заявки в состоянии «обработана»." source="payout_requests"></hb-kpi>
-  <hb-kpi label="Отклонены" value="2" data-cnt="preq.status=rejected" ring="10" note="из 21" meaning="Заявки, отклонённые с причиной. Партнёр видит причину отказа." formula="Заявки в состоянии «отклонена»." source="payout_requests"></hb-kpi>
-</hb-kpi-grid>
-
 <hb-panel title="Заявки" tip="Заявки партнёров на выплату из кошелька: статус, сумма и есть ли подходящая выплата.">
-<button slot="actions" type="button" class="btn" data-act="toast:Список заявок обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
-<hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: заявки"><hb-item icon="download" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: заявки на выплату">Скачать CSV</hb-item></hb-menu>
+<button slot="actions" type="button" class="btn" data-roles="admin fin compl" data-act="toast:Файл CSV сформирован: заявки на выплату"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button>
 <hb-chips label="Статус заявки">
   <hb-option count="21" selected data-l-filter="pr-list|" data-cnt="preq.exists=1">Все</hb-option>
   <hb-option count="3" data-l-filter="pr-list|preq.status=new" data-cnt="preq.status=new">Новая</hb-option>

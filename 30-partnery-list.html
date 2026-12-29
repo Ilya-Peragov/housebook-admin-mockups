@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Локальные партнёры · Партнёры</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="partnery" data-tab="list" data-page-roles="admin rpo mpo rk rm mar mi">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -8,7 +8,7 @@
 <div class="row--gap">
   <button type="button" class="btn btn--acc" data-open="p-add" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить партнёра</button>
   <button type="button" class="btn" data-open="p-bcast" data-roles="admin rpo mi"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Рассылка</button>
-  <button type="button" class="btn" data-roles="admin rpo mi" data-act="log:page:partnery-list|export|download|sys|Выгрузка партнёров|CSV на 3 партнёра; toast:Файл CSV сформирован: 3 партнёра"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Экспорт CSV (3)</button>
+  <button type="button" class="btn" data-roles="admin rpo mi" data-act="log:page:partnery-list|export|download|sys|Выгрузка партнёров|CSV на 3 партнёра; toast:Файл CSV сформирован: 3 партнёра"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button>
 </div>
 
 
@@ -71,7 +71,7 @@
   <hb-tab panel="p-tab-legacy" count="2">Архив наследия</hb-tab>
 </hb-tabs>
 
-<div id="p-tab-list">
+<div id="p-tab-list" class="stack">
 <hb-list-screen label="Локальные партнёры">
   <hb-list-filter-bar slot="filters" search="Имя, почта, страна, бренд" for="p-list" label="Фильтры партнёров">
     <hb-select label="Сортировка" small>
@@ -111,7 +111,7 @@
     <hb-row key="p2" tone="warn" open="p-card-2" data-ent="puser:usr_3a97d0" data-show-if="$.kind=partner">
       <hb-cell sort="Сергей Ким"><span class="hbct__l1" data-f="$.name" data-f-as="text">Сергей Ким</span><span class="hbct__l2" data-f="$.email" data-f-as="text">sergey.kim@example.com</span></hb-cell>
       <hb-cell><span class="hbct__l1">usr_3a97d0</span></hb-cell>
-      <hb-cell><hb-badge tone="warn" data-f="$.access">Вход закрыт</hb-badge><span class="hbct__l2" data-f="$.password" data-f-as="label">Пароль не задан</span></hb-cell>
+      <hb-cell><hb-badge tone="err" data-f="$.access">Вход закрыт</hb-badge><span class="hbct__l2" data-f="$.password" data-f-as="label">Пароль не задан</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.showcase" data-f-as="label">Активна</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.countries" data-f-as="text">Таиланд</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.brands" data-f-as="text">Siam Estate Co.</span></hb-cell>
@@ -231,7 +231,7 @@
 </hb-list-screen>
 </div>
 
-<div id="p-tab-legacy" hidden>
+<div id="p-tab-legacy" class="stack" hidden>
   <hb-notice tone="warn" icon="inbox" title="Только чтение">Профили прежней платформы без учётной записи. <hb-info-tip text="Профили витрины прежней платформы, за которыми нет живой учётной записи. Остаток на разбор: завести заново учётной записью или удалить карточку. Действий на этой вкладке нет."></hb-info-tip></hb-notice>
   <hb-col-table id="p-legacy" label="Архив наследия" sortable>
     <hb-col key="name" label="Имя" primary width="minmax(180px, 1fr)"></hb-col>
@@ -313,7 +313,7 @@
 <hb-drawer id="p-card-2" data-ent="puser:usr_3a97d0" data-f-title="$.name" title="Сергей Ким" eyebrow="Локальный партнёр" width="640">
   <div class="stack">
     <hb-card-head bare>
-      <hb-badge slot="badges" tone="warn" data-f="$.access">Вход закрыт</hb-badge>
+      <hb-badge slot="badges" tone="err" data-f="$.access">Вход закрыт</hb-badge>
       <hb-badge slot="badges" tone="neutral" data-f="$.password">Пароль не задан</hb-badge>
       <hb-fact label="User ID">usr_3a97d0</hb-fact>
       <hb-fact label="Почта" data-f="$.email">sergey.kim@example.com</hb-fact>
@@ -376,7 +376,7 @@
   <hb-textarea label="Биография, RU" rows="3"></hb-textarea>
   <hb-textarea label="Биография, EN" rows="3"></hb-textarea>
   <hb-multi-select id="pa-brands" label="Бренды"><hb-option>Emirates Homes LLC</hb-option><hb-option>Siam Estate Co.</hb-option><hb-option>Costa Sol Partners</hb-option></hb-multi-select>
-  <hb-switch label="Витрина активна" checked></hb-switch>
+  <hb-switch form label="Витрина активна" checked></hb-switch>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="button" class="btn btn--acc" data-act="need:#pa-first,#pa-last,#pa-email,#pa-phone; if:#pa-phone=+971 50 000 00 55|open:p-link-existing; ifnot:#pa-phone=+971 50 000 00 55|puser:new30.exists=1\; puser:new30.name={#pa-first} {#pa-last}\; puser:new30.first=#pa-first\; puser:new30.last=#pa-last\; puser:new30.phone=#pa-phone\; puser:new30.email=#pa-email\; puser:new30.brands=#pa-brands\; log:puser:new30|create|plus|in|Партнёр добавлен|Письмо для установки пароля ушло на {#pa-email}\; toast:Партнёр {#pa-first} {#pa-last} добавлен">Создать</button>
 </hb-modal>
@@ -397,7 +397,7 @@
   <hb-textarea id="pe-bio" label="Биография" rows="3" data-f="$.bio"></hb-textarea>
   <hb-multi-select id="pe-brands" label="Бренды" data-f="$.brands"><hb-option selected>Emirates Homes LLC</hb-option><hb-option>Siam Estate Co.</hb-option><hb-option>Costa Sol Partners</hb-option></hb-multi-select>
   <hb-select id="pe-role" label="Роль" data-f="$.role"><hb-option selected>Локальный партнёр</hb-option><hb-option>Руководитель отдела партнёра</hb-option></hb-select>
-  <hb-switch id="pe-show" label="Витрина активна" checked data-f="$.showcase"></hb-switch>
+  <hb-switch form id="pe-show" label="Витрина активна" checked data-f="$.showcase"></hb-switch>
   <hb-panel title="Менеджер">
     <hb-select id="pe-mgr" label="Ответственный" placeholder="Выберите сотрудника" data-f="$.manager"><hb-option mark="АП" selected>Анна Петрова</hb-option><hb-option mark="ИВ">Илья Волков</hb-option></hb-select>
   </hb-panel>

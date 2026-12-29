@@ -1,12 +1,11 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Локальные партнёры · Набор · Подключение</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="partnery" data-tab="admission" data-page-roles="admin rpo mpo mi compl">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap">
-  <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi compl" data-act="toast:Список обновлён: новых одобренных заявок нет"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
   <button type="button" class="btn" data-open="adm-kyb" data-roles="admin rpo mi compl"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Выгрузить проверку</button>
 </div>
 <p class="note">Что осталось до первого клиента. <hb-info-tip text="Заявку одобряют на вкладке «Заявки на подключение», здесь кандидата доводят до допуска: проверка личности, реквизиты компании, документы, обучение, запись в список страны. Список обновляется сам."></hb-info-tip></p>
@@ -115,10 +114,7 @@
 
 <hb-drawer id="adm-1" data-f-title="Досье допуска · {$.name}" title="Досье допуска · Тимур Р." eyebrow="Подключение партнёра" width="960">
   <div class="stack">
-    <div class="row--gap">
-      <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi compl" data-act="toast:Досье обновлено: положение дел не изменилось"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
-    </div>
-    <hb-card-head data-f-title="$.name" eyebrow="Допуск партнёра" title="Тимур Р.">
+        <hb-card-head data-f-title="$.name" eyebrow="Допуск партнёра" title="Тимур Р.">
       <hb-badge slot="badges" tone="warning" data-f="$.receives">Клиентов не получает</hb-badge>
       <hb-fact label="Основание"><span data-f="$.basis" data-f-as="label">проверки не пройдены</span></hb-fact>
       <hb-fact label="Заявка" data-f="$.appId">ap_7c21e4</hb-fact>
@@ -227,10 +223,7 @@
 
 <hb-drawer id="adm-2" data-f-title="Досье допуска · {$.name}" title="Досье допуска · Ана М." eyebrow="Подключение партнёра" width="960">
   <div class="stack">
-    <div class="row--gap">
-      <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi compl" data-act="toast:Досье обновлено: положение дел не изменилось"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
-    </div>
-    <hb-card-head data-f-title="$.name" eyebrow="Допуск партнёра" title="Ана М.">
+        <hb-card-head data-f-title="$.name" eyebrow="Допуск партнёра" title="Ана М.">
       <hb-badge slot="badges" tone="won">Получает клиентов</hb-badge>
       <hb-fact label="Основание">проверки пройдены</hb-fact>
       <hb-fact label="Заявка" data-f="$.appId">ap_5d90a1</hb-fact>
@@ -334,7 +327,7 @@
         <hb-fact label="Страны"><span data-f="$.countries" data-f-as="text">Испания</span></hb-fact>
         <hb-fact label="Очередь и место"><span data-f="$.place" data-f-as="text">T1, основной</span></hb-fact>
         <hb-fact label="Языки"><span data-f="$.langs" data-f-as="text">русский, английский, испанский</span></hb-fact>
-        <hb-fact label="Разрешено">route_lead</hb-fact>
+        <hb-fact label="Разрешено">Получать клиентов</hb-fact>
         <hb-fact label="Берёт клиентов">да</hb-fact>
       </hb-kv>
       <div class="row--gap"><button type="button" class="btn btn--s" data-open="adm-amend" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Править положение</button></div>
@@ -402,10 +395,10 @@
   <hb-select label="Место в стране"><hb-option value="primary" selected>Основной</hb-option><hb-option value="secondary">Вторичный</hb-option><hb-option value="duty">Дежурный</hb-option><hb-option value="overflow">Перелив</hb-option><hb-option value="long_cycle_owner">Владелец длинного цикла</hb-option></hb-select>
   <hb-text-field label="Регионы" hint="Через запятую; пусто - вся страна"></hb-text-field>
   <hb-multi-select id="ae-langs" label="Языки" placeholder="Выберите языки"><hb-option selected>русский</hb-option><hb-option>английский</hb-option><hb-option>арабский</hb-option><hb-option>испанский</hb-option></hb-multi-select>
-  <hb-text-field label="Разрешено" value="route_lead" hint="Без route_lead клиентов не получит"></hb-text-field>
+  <hb-text-field label="Разрешено" value="Получать клиентов" hint="Без этого разрешения партнёр не получит клиентов"></hb-text-field>
   <hb-text-field label="Застройщик" hint="Пусто, если не от застройщика"></hb-text-field>
   <hb-text-field label="Связи" hint="Через запятую; своих клиентов вести не даст"></hb-text-field>
-  <hb-radio-group label="Берёт клиентов" row><hb-option>да</hb-option><hb-option>нет</hb-option></hb-radio-group>
+  <hb-radio-group label="Берёт клиентов" row><hb-option>Да</hb-option><hb-option>Нет</hb-option></hb-radio-group>
   <p class="note">Пустое поле согласием не считается.</p>
   <h3 class="h4">Специализация <hb-info-tip text="Насколько подходит по пяти признакам, каждый от 0 до 1."></hb-info-tip></h3>
   <div class="hb-grid hb-grid--3">
@@ -427,7 +420,7 @@
     <hb-fact label="Страны"><span data-f="$.enrCountries" data-f-as="text">ОАЭ</span></hb-fact>
     <hb-fact label="Регионы">вся страна</hb-fact>
     <hb-fact label="Языки"><span data-f="$.enrLangs" data-f-as="text">русский, английский</span></hb-fact>
-    <hb-fact label="Разрешено">route_lead</hb-fact>
+    <hb-fact label="Разрешено">Получать клиентов</hb-fact>
     <hb-fact label="Очередь"><span data-f="$.enrQueue" data-f-as="text">T1</span></hb-fact>
     <hb-fact label="Место в стране">Основной</hb-fact>
     <hb-fact label="Бюджет">0.5</hb-fact>
@@ -447,8 +440,8 @@
   <hb-select label="Место в стране"><hb-option value="primary" selected>Основной</hb-option><hb-option value="secondary">Вторичный</hb-option><hb-option value="duty">Дежурный</hb-option><hb-option value="overflow">Перелив</hb-option><hb-option value="long_cycle_owner">Владелец длинного цикла</hb-option></hb-select>
   <hb-text-field label="Регионы" hint="Через запятую; пусто - вся страна"></hb-text-field>
   <hb-multi-select label="Языки" placeholder="Выберите языки"><hb-option selected>русский</hb-option><hb-option selected>английский</hb-option><hb-option selected>испанский</hb-option></hb-multi-select>
-  <hb-text-field label="Разрешено" value="route_lead"></hb-text-field>
-  <hb-radio-group label="Берёт клиентов" row><hb-option selected>да</hb-option><hb-option>нет</hb-option></hb-radio-group>
+  <hb-text-field label="Разрешено" value="Получать клиентов"></hb-text-field>
+  <hb-radio-group label="Берёт клиентов" row><hb-option selected>Да</hb-option><hb-option>Нет</hb-option></hb-radio-group>
   <hb-textarea id="am-why" label="Причина правки" required hint="Остаётся в записи аудита" placeholder="Например: опечатка при заведении"></hb-textarea>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="button" class="btn btn--acc" data-open="adm-amend-confirm" data-act="need:#am-why">Проверить</button>
@@ -477,7 +470,7 @@
   <hb-empty kind="genuine" icon="inbox" title="Подключать пока некого"><span>Одобренных заявок нет.</span><a slot="action" class="btn btn--s" href="32-partnery-applications.html" data-roles="admin rpo mpo mi">К заявкам</a></hb-empty>
   <hb-empty kind="filtered" icon="circle-check" title="Незаконченных нет"><span>Все 6 допущены: отметьте «Завершённые».</span></hb-empty>
   <hb-empty kind="filtered" title="Ничего не найдено"></hb-empty>
-  <hb-notice tone="err" icon="circle-alert" title="Список не загрузился">Нажмите «Обновить».</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Список не загрузился">Обновите страницу.</hb-notice>
   <hb-notice tone="err" icon="circle-alert" title="Выгрузка не собрана">Повторите выгрузку.</hb-notice>
   <hb-notice tone="err" icon="circle-alert" title="Карточка не прочитана">Карточку прочитать не удалось. <button slot="action" type="button" class="btn btn--s">Повторить</button></hb-notice>
   <hb-notice tone="ok" icon="check" title="Решение записано">Положение дел в досье изменилось.</hb-notice>

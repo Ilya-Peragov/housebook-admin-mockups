@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Сайт · Блог</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="sayt" data-tab="blog" data-page-roles="admin rk mk rm mar smm mi">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -69,7 +69,7 @@
     </hb-row>
     <hb-row key="a5" data-ent="blog:a5" tone="warn">
       <hb-cell sort="Off-plan или готовое жильё: что выгоднее в ОАЭ"><button type="button" class="btn btn--link btn--t" data-open="blog-edit" data-roles="admin rk mk rm mar mi">Off-plan или готовое жильё: что выгоднее в ОАЭ</button><button type="button" class="btn btn--link btn--t" data-open="blog-view" data-roles="smm">Off-plan или готовое жильё: что выгоднее в ОАЭ</button><span class="hbct__l2">/blog/offplan-ili-gotovoe</span></hb-cell>
-      <hb-cell sort="Отклонена"><hb-badge data-f="$.status" tone="overdue">Отклонена</hb-badge><hb-info-tip text="Причина: цифры по off-plan устарели, перепроверить по прайсу застройщика."></hb-info-tip></hb-cell>
+      <hb-cell sort="Отклонена"><hb-badge data-f="$.status" tone="err">Отклонена</hb-badge><hb-info-tip text="Причина: цифры по off-plan устарели, перепроверить по прайсу застройщика."></hb-info-tip></hb-cell>
       <hb-cell sort="2026-12-10T12:30"><span class="hbct__l1">10.12, 12:30</span></hb-cell>
       <hb-cell sort="0"><span class="row--gap" data-live-only><button type="button" class="btn btn--s" data-roles="admin rk mk rm mar mi" data-show-if="$.status=draft,0,rejected" data-act="$.status=pending; $.updated=Сегодня; log:page:sayt-blog|status|send|in|Статья на проверке|{$.title}; toast:Статья отправлена на проверку владельцу">На проверку</button><button type="button" class="btn btn--s" data-open="blog-publish" data-roles="admin" data-show-if="$.status=archived">Опубликовать снова</button></span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия статьи offplan-ili-gotovoe" data-roles="admin">
@@ -132,9 +132,8 @@
   </hb-view>
   <hb-list-foot slot="foot" text="Показано 8, новые сверху, по 50 строк"></hb-list-foot>
 </hb-list-screen>
-<div class="row--gap"><button type="button" class="btn btn--s" data-act="toast:Больше статей нет: в списке все 8">Показать ещё</button><span class="note">Если статей больше 50</span></div>
 
-<div data-live-only>
+<div data-live-only class="stack">
 <hb-panel title="Мои действия на этой странице">
   <p class="note">Что вы сами нажимали и меняли на этой странице. Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
   <hb-day-timeline label="Мои действия на этой странице" data-events="page:sayt-blog">
@@ -151,7 +150,7 @@
     <hb-panel title="Статья с AI">
       <div class="stack">
         <hb-text-field label="Тема статьи" placeholder="Инвестиции в недвижимость ОАЭ 2027" hint="От 5 до 1000 знаков" data-roles="admin rk mk rm mar mi"></hb-text-field>
-        <div class="row--gap"><button type="button" class="btn" data-roles="admin rk mk rm mar mi" data-act="toast:Статья сгенерирована: тексты, SEO-поля и теги подставлены"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Сгенерировать</button><hb-info-tip text="Готовые тексты, SEO-поля, теги, адрес и запрос обложки подставятся в поля ниже. Обычно 1-2 минуты, страницу закрывать нельзя."></hb-info-tip></div>
+        <div class="row--gap"><button type="button" class="btn" data-roles="admin rk mk rm mar mi" data-act="toast:Статья сгенерирована: тексты, SEO-поля и теги подставлены"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Сгенерировать</button><hb-info-tip text="Готовые тексты, SEO-поля, теги, адрес и запрос обложки подставятся в поля ниже. Обычно 1-2 минуты."></hb-info-tip><span class="note">Пока статья пишется, не закрывайте страницу.</span></div>
       </div>
     </hb-panel>
     
@@ -180,10 +179,10 @@
       <hb-tabs label="Режим текста (RU)">
         <hb-tab panel="bn-ru-ed" selected>Редактор</hb-tab><hb-tab panel="bn-ru-md">Markdown</hb-tab><hb-tab panel="bn-ru-pv">Просмотр</hb-tab>
       </hb-tabs>
-      <div id="bn-ru-ed"><hb-textarea label="Текст (RU)" rows="8" value="Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги." hint="Символов: 1 284"></hb-textarea></div>
-      <div id="bn-ru-md"><hb-textarea label="Markdown (RU)" rows="8" value="## Районы
+      <div id="bn-ru-ed" class="stack"><hb-textarea label="Текст (RU)" rows="8" value="Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги." hint="Символов: 1 284"></hb-textarea></div>
+      <div id="bn-ru-md" class="stack"><hb-textarea label="Markdown (RU)" rows="8" value="## Районы
 Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги." hint="Символов: 1 291"></hb-textarea></div>
-      <div id="bn-ru-pv"><hb-notice icon="eye" title="Просмотр">Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги.</hb-notice></div>
+      <div id="bn-ru-pv" class="stack"><hb-notice icon="eye" title="Просмотр">Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги.</hb-notice></div>
       <hb-text-field label="SEO-заголовок (RU)" value="Инвестиции в недвижимость Дубая в 2027 году: с ч" hint="До 60 знаков: 48 из 60"></hb-text-field>
       <hb-textarea label="SEO-описание (RU)" rows="2" value="Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и на" hint="До 155 знаков: 120 из 155"></hb-textarea>
       <hb-text-field label="Теги (RU)" value="Дубай, инвестиции, ОАЭ" hint="Через запятую"></hb-text-field>
@@ -203,10 +202,10 @@
       <hb-tabs label="Режим текста (EN)">
         <hb-tab panel="bn-en-ed" selected>Редактор</hb-tab><hb-tab panel="bn-en-md">Markdown</hb-tab><hb-tab panel="bn-en-pv">Просмотр</hb-tab>
       </hb-tabs>
-      <div id="bn-en-ed"><hb-textarea label="Текст (EN)" rows="8" value="Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes." hint="Символов: 1 284"></hb-textarea></div>
-      <div id="bn-en-md"><hb-textarea label="Markdown (EN)" rows="8" value="## Districts
+      <div id="bn-en-ed" class="stack"><hb-textarea label="Текст (EN)" rows="8" value="Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes." hint="Символов: 1 284"></hb-textarea></div>
+      <div id="bn-en-md" class="stack"><hb-textarea label="Markdown (EN)" rows="8" value="## Districts
 Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes." hint="Символов: 1 291"></hb-textarea></div>
-      <div id="bn-en-pv"><hb-notice icon="eye" title="Просмотр">Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes.</hb-notice></div>
+      <div id="bn-en-pv" class="stack"><hb-notice icon="eye" title="Просмотр">Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes.</hb-notice></div>
       <hb-text-field label="SEO-заголовок (EN)" value="Dubai property investment in 2027: where to star" hint="До 60 знаков: 48 из 60"></hb-text-field>
       <hb-textarea label="SEO-описание (EN)" rows="2" value="Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes" hint="До 155 знаков: 120 из 155"></hb-textarea>
       <hb-text-field label="Теги (EN)" value="Dubai, investment, UAE" hint="Через запятую"></hb-text-field>
@@ -255,10 +254,10 @@ Dubai remains one of the most transparent markets for non-residents. This guide 
       <hb-tabs label="Режим текста (RU)">
         <hb-tab panel="be-ru-ed" selected>Редактор</hb-tab><hb-tab panel="be-ru-md">Markdown</hb-tab><hb-tab panel="be-ru-pv">Просмотр</hb-tab>
       </hb-tabs>
-      <div id="be-ru-ed"><hb-textarea label="Текст (RU)" rows="8" value="Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги." hint="Символов: 1 284"></hb-textarea></div>
-      <div id="be-ru-md"><hb-textarea label="Markdown (RU)" rows="8" value="## Районы
+      <div id="be-ru-ed" class="stack"><hb-textarea label="Текст (RU)" rows="8" value="Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги." hint="Символов: 1 284"></hb-textarea></div>
+      <div id="be-ru-md" class="stack"><hb-textarea label="Markdown (RU)" rows="8" value="## Районы
 Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги." hint="Символов: 1 291"></hb-textarea></div>
-      <div id="be-ru-pv"><hb-notice icon="eye" title="Просмотр">Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги.</hb-notice></div>
+      <div id="be-ru-pv" class="stack"><hb-notice icon="eye" title="Просмотр">Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги.</hb-notice></div>
       <hb-text-field label="SEO-заголовок (RU)" value="Инвестиции в недвижимость Дубая в 2027 году: с ч" hint="До 60 знаков: 48 из 60"></hb-text-field>
       <hb-textarea label="SEO-описание (RU)" rows="2" value="Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и на" hint="До 155 знаков: 120 из 155"></hb-textarea>
       <hb-text-field label="Теги (RU)" value="Дубай, инвестиции, ОАЭ" hint="Через запятую"></hb-text-field>
@@ -278,10 +277,10 @@ Dubai remains one of the most transparent markets for non-residents. This guide 
       <hb-tabs label="Режим текста (EN)">
         <hb-tab panel="be-en-ed" selected>Редактор</hb-tab><hb-tab panel="be-en-md">Markdown</hb-tab><hb-tab panel="be-en-pv">Просмотр</hb-tab>
       </hb-tabs>
-      <div id="be-en-ed"><hb-textarea label="Текст (EN)" rows="8" value="Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes." hint="Символов: 1 284"></hb-textarea></div>
-      <div id="be-en-md"><hb-textarea label="Markdown (EN)" rows="8" value="## Districts
+      <div id="be-en-ed" class="stack"><hb-textarea label="Текст (EN)" rows="8" value="Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes." hint="Символов: 1 284"></hb-textarea></div>
+      <div id="be-en-md" class="stack"><hb-textarea label="Markdown (EN)" rows="8" value="## Districts
 Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes." hint="Символов: 1 291"></hb-textarea></div>
-      <div id="be-en-pv"><hb-notice icon="eye" title="Просмотр">Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes.</hb-notice></div>
+      <div id="be-en-pv" class="stack"><hb-notice icon="eye" title="Просмотр">Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes.</hb-notice></div>
       <hb-text-field label="SEO-заголовок (EN)" value="Dubai property investment in 2027: where to star" hint="До 60 знаков: 48 из 60"></hb-text-field>
       <hb-textarea label="SEO-описание (EN)" rows="2" value="Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes" hint="До 155 знаков: 120 из 155"></hb-textarea>
       <hb-text-field label="Теги (EN)" value="Dubai, investment, UAE" hint="Через запятую"></hb-text-field>
@@ -329,10 +328,10 @@ Dubai remains one of the most transparent markets for non-residents. This guide 
       <hb-tabs label="Режим текста (RU)">
         <hb-tab panel="bl-ru-ed" selected>Редактор</hb-tab><hb-tab panel="bl-ru-md">Markdown</hb-tab><hb-tab panel="bl-ru-pv">Просмотр</hb-tab>
       </hb-tabs>
-      <div id="bl-ru-ed"><hb-textarea label="Текст (RU)" rows="8" value="Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги." hint="Символов: 1 284"></hb-textarea></div>
-      <div id="bl-ru-md"><hb-textarea label="Markdown (RU)" rows="8" value="## Районы
+      <div id="bl-ru-ed" class="stack"><hb-textarea label="Текст (RU)" rows="8" value="Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги." hint="Символов: 1 284"></hb-textarea></div>
+      <div id="bl-ru-md" class="stack"><hb-textarea label="Markdown (RU)" rows="8" value="## Районы
 Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги." hint="Символов: 1 291"></hb-textarea></div>
-      <div id="bl-ru-pv"><hb-notice icon="eye" title="Просмотр">Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги.</hb-notice></div>
+      <div id="bl-ru-pv" class="stack"><hb-notice icon="eye" title="Просмотр">Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и налоги.</hb-notice></div>
       <hb-text-field label="SEO-заголовок (RU)" value="Инвестиции в недвижимость Дубая в 2027 году: с ч" hint="До 60 знаков: 48 из 60"></hb-text-field>
       <hb-textarea label="SEO-описание (RU)" rows="2" value="Дубай остаётся одним из самых прозрачных рынков для нерезидентов. В этом материале разобраны районы, форматы сделок и на" hint="До 155 знаков: 120 из 155"></hb-textarea>
       <hb-text-field label="Теги (RU)" value="Дубай, инвестиции, ОАЭ" hint="Через запятую"></hb-text-field>
@@ -352,10 +351,10 @@ Dubai remains one of the most transparent markets for non-residents. This guide 
       <hb-tabs label="Режим текста (EN)">
         <hb-tab panel="bl-en-ed" selected>Редактор</hb-tab><hb-tab panel="bl-en-md">Markdown</hb-tab><hb-tab panel="bl-en-pv">Просмотр</hb-tab>
       </hb-tabs>
-      <div id="bl-en-ed"><hb-textarea label="Текст (EN)" rows="8" value="Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes." hint="Символов: 1 284"></hb-textarea></div>
-      <div id="bl-en-md"><hb-textarea label="Markdown (EN)" rows="8" value="## Districts
+      <div id="bl-en-ed" class="stack"><hb-textarea label="Текст (EN)" rows="8" value="Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes." hint="Символов: 1 284"></hb-textarea></div>
+      <div id="bl-en-md" class="stack"><hb-textarea label="Markdown (EN)" rows="8" value="## Districts
 Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes." hint="Символов: 1 291"></hb-textarea></div>
-      <div id="bl-en-pv"><hb-notice icon="eye" title="Просмотр">Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes.</hb-notice></div>
+      <div id="bl-en-pv" class="stack"><hb-notice icon="eye" title="Просмотр">Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes.</hb-notice></div>
       <hb-text-field label="SEO-заголовок (EN)" value="Dubai property investment in 2027: where to star" hint="До 60 знаков: 48 из 60"></hb-text-field>
       <hb-textarea label="SEO-описание (EN)" rows="2" value="Dubai remains one of the most transparent markets for non-residents. This guide covers districts, deal formats and taxes" hint="До 155 знаков: 120 из 155"></hb-textarea>
       <hb-text-field label="Теги (EN)" value="Dubai, investment, UAE" hint="Через запятую"></hb-text-field>
@@ -430,8 +429,8 @@ Dubai remains one of the most transparent markets for non-residents. This guide 
   <hb-notice tone="err" icon="circle-alert" data-roles="admin">Предел выбран: статья выйдет завтра.<hb-info-tip text="Публикация отклонена сервером (ответ 409), статья остаётся в очереди."></hb-info-tip></hb-notice>
   <hb-notice tone="err" icon="circle-alert" data-roles="admin rk mk rm mar mi">Статья не сохранена, форма открыта.</hb-notice>
   <hb-notice tone="err" icon="circle-alert" data-roles="admin rk mk rm mar mi">Обложка не загружена: файл не принят.</hb-notice>
-  <hb-notice tone="warn" icon="circle-alert" data-roles="admin rk mk rm mar mi">AI пишет статью: 42 с.<hb-info-tip text="Обычно 1-2 минуты. Страницу закрывать нельзя."></hb-info-tip></hb-notice>
-  <hb-notice tone="err" icon="circle-alert" data-roles="admin rk mk rm mar mi">Не удалось сгенерировать статью: ключ модели не настроен (503).</hb-notice>
+  <hb-notice tone="warn" icon="circle-alert" data-roles="admin rk mk rm mar mi">AI пишет статью: 42 с. Обычно 1-2 минуты, не закрывайте страницу.</hb-notice>
+  <hb-notice tone="err" icon="circle-alert" data-roles="admin rk mk rm mar mi">Не удалось сгенерировать статью: не настроен ключ модели. Передайте администратору.</hb-notice>
   <hb-notice tone="err" icon="circle-alert" data-roles="admin rk mk rm mar mi">Поиск обложки не удался.<hb-info-tip text="Это сбой, а не пустой результат."></hb-info-tip></hb-notice>
   <hb-notice tone="err" icon="circle-alert" data-roles="admin rk mk rm mar mi">Статья не найдена, возможно удалена.</hb-notice>
   <hb-loading shape="form" label="Загрузка статьи"></hb-loading>

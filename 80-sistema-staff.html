@@ -1,13 +1,12 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Система · Сотрудники и роли</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="sistema" data-tab="staff" data-page-roles="admin">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap">
   <button type="button" class="btn btn--acc" data-open="st-invite" data-ctx="staff:new" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-user-plus"/></svg>Пригласить</button>
-  <hb-menu icon-only label="Ещё действия" aria-label="Ещё действия: сотрудники" data-roles="admin"><hb-item icon="refresh" data-act="toast:Список сотрудников обновлён">Обновить</hb-item></hb-menu>
 </div>
 
 <p class="note">Только сотрудники компании, контрагентов заводят в своих разделах.<hb-info-tip text="Локальных партнёров, агентов и застройщиков в этом списке нет. Приглашение без пароля: пароль задают по ссылке из письма. Полного администратора приглашением не завести: приглашают с под-ролью и затем снимают её отдельным действием. Действия пишутся в журнал с автором, временем и причиной."></hb-info-tip></p>
@@ -19,7 +18,7 @@
 <hb-kpi-grid cols="4">
   <hb-kpi label="Сотрудники" value="13" note="в панели" data-cnt="staff.role!=Брокер,Партнёр"></hb-kpi>
   <hb-kpi label="Активны" value="11" ring="85" note="из 13, вход открыт" data-cnt="staff.status=active & staff.role!=Брокер,Партнёр" data-cnt-note="staff.role!=Брокер,Партнёр"></hb-kpi>
-  <hb-kpi label="Вход закрыт" value="1" tone="warn" note="доступ отозван" data-cnt="staff.status=closed & staff.role!=Брокер,Партнёр"></hb-kpi>
+  <hb-kpi label="Вход закрыт" value="1" tone="err" note="доступ отозван" data-cnt="staff.status=closed & staff.role!=Брокер,Партнёр"></hb-kpi>
   <hb-kpi label="Без пароля" value="1" tone="warn" note="пароль не задан" data-cnt="staff.status=nopass & staff.role!=Брокер,Партнёр"></hb-kpi>
 </hb-kpi-grid>
 
@@ -149,7 +148,7 @@
       <hb-row key="vera" data-ent="staff:vera" data-hide-if="$.role=Брокер,Партнёр" tone="warn">
         <hb-cell sort="Нестерова"><span class="hbct__l1" data-f="$.name" data-f-as="text">Вера Нестерова</span><span class="hbct__l2" data-f="$.email" data-f-as="text">vera.n@housebook.test</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.role" data-f-as="label">Администратор</span><span class="hbct__l2" data-f="$.dept" data-f-as="text">Финансы, служебная</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.status" tone="warn">Вход закрыт</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="err">Вход закрыт</hb-badge></hb-cell>
         <hb-cell sort="2026-11-28"><span class="hbct__l1" data-f="$.login" data-f-as="text">28.11.2026</span></hb-cell>
         <hb-cell><hb-badge data-f="$.subrole" tone="muted">Проверки и комплаенс</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.countries" data-f-as="text">Все страны</span></hb-cell>
@@ -326,7 +325,7 @@
   <hb-list-foot slot="foot" from="1" to="13" total="13" page="1" pages="1" data-cnt-foot="staff.role!=Брокер,Партнёр"></hb-list-foot>
 </hb-list-screen>
 
-<div data-live-only>
+<div data-live-only class="stack">
 <hb-panel title="Мои действия на этой странице">
   <p class="note">Что вы сами нажимали и меняли на этой странице. Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
   <hb-day-timeline label="Мои действия на этой странице" data-events="page:sistema-staff">

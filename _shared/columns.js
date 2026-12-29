@@ -83,6 +83,9 @@
         if (c && c.hasAttribute("data-live-hide") !== hide) c.toggleAttribute("data-live-hide", hide);
       });
     });
+    /* какие столбцы сейчас видны: по этому «Следующий шаг» не повторяет дату и имя (kit-additions.css, .hbstep__*) */
+    var seen = heads.map(colName).filter(function (n) { return off.indexOf(n) < 0; });
+    t.classList.toggle("has-due", seen.indexOf("Срок") >= 0); t.classList.toggle("has-owner", seen.indexOf("Ответственный") >= 0);
     /* data-alt-for="Колонка": вторая строка в другой ячейке, видна, пока сам столбец скрыт */
     all("[data-alt-for]", t).forEach(function (x) {
       var show = off.indexOf(x.getAttribute("data-alt-for")) >= 0, who = "", cell = x.closest(".hbct__c"), row = x.closest("[data-ent]");

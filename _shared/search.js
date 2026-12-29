@@ -93,14 +93,27 @@
     });
   }
 
+  function near(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var i = 0, x = a.length, y = b.length;
+    while (i < x && a[i] === b[i]) i++;
+    while (x > i && y > i && a[x - 1] === b[y - 1]) { x--; y--; }
+    return x - i <= 1 && y - i <= 1;
+  }
   function match(items, q) {
     var n = norm(q), c = alnum(q), d = digits(q), phoneLike = /^[+\d\s()-]+$/.test(q) && d.length >= 3;
-    return items.filter(function (it) {
+    var hits = items.filter(function (it) {
       if (it.keys.indexOf(n) >= 0) return true;
       if (/\d/.test(c) && c.length >= 3 && it.codes.indexOf(c) >= 0) return true;
       /* «8» в начале номера это тот же «+7» */
       return phoneLike && it.phones.some(function (p) { return p.indexOf(d) >= 0 || d.charAt(0) === "8" && d.length > 3 && p.indexOf("7" + d.slice(1)) === 0; });
-    }).sort(function (a, b) { return rank(b) - rank(a); }); /* сначала имя с начала строки и номер, оканчивающийся на эти цифры */
+    });
+    /* опечатка в слове: буква лишняя, пропущена или другая */
+    if (!hits.length && n.length > 3 && !/\d/.test(n)) hits = items.filter(function (it) {
+      var ks = it.keys.split(/[\s|,.]+/);
+      return n.split(/\s+/).every(function (w) { return ks.some(function (k) { return k.indexOf(w) === 0 || w.length > 3 && near(w, k); }); });
+    });
+    return hits.sort(function (a, b) { return rank(b) - rank(a); }); /* сначала имя с начала строки и номер, оканчивающийся на эти цифры */
     function rank(it) { return (it.name.indexOf(n) === 0 ? 2 : 0) + (phoneLike && it.phones.some(function (p) { return p.slice(-d.length) === d; }) ? 1 : 0); }
   }
 
@@ -114,30 +127,42 @@
     o[active].scrollIntoView({ block: "nearest" });
   }
 
+  function recent() { try { return JSON.parse(localStorage.getItem("hb-search-recent") || "[]"); } catch (e) { return []; /* silent-ok: без хранилища недавних нет */ } }
+  function row(list, title, rows, n) {
+    var esc = window.HB.esc, head = document.createElement("p");
+    head.className = "eyebrow"; head.setAttribute("role", "presentation"); head.textContent = title;
+    list.appendChild(head);
+    rows.forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button"; b.id = "hbs-" + n++; b.setAttribute("role", "option"); b.setAttribute("data-hb-proxy", ""); b.setAttribute("data-search-item", "");
+      b.innerHTML = '<span class="hbct__l1">' + esc(it.title) + '</span><span class="hbct__l2">' + esc(it.sub) + "</span>";
+      b.__go = it.go;
+      b.addEventListener("click", function () {
+        var k = it.group + "|" + it.title + "|" + it.sub;
+        try { localStorage.setItem("hb-search-recent", JSON.stringify([k].concat(recent().filter(function (x) { return x !== k; })).slice(0, 6))); } catch (e) { /* silent-ok: без хранилища недавних нет */ }
+      }, true);
+      list.appendChild(b);
+    });
+    return n;
+  }
   function render() {
     var q = box.querySelector("input").value.trim(), list = box.querySelector("[data-search-list]"), note = box.querySelector("[data-search-note]");
     list.textContent = "";
     box.querySelector("input").removeAttribute("aria-activedescendant");
-    if (!q) { note.textContent = HINT; note.hidden = false; return; }
-    if (!index) return;
+    if (!index) { note.textContent = HINT; note.hidden = false; return; }
+    if (!q) { /* до ввода - то, что открывали недавно */
+      var last = recent(), was = last.map(function (k) { return index.filter(function (it) { return it.group + "|" + it.title + "|" + it.sub === k; })[0]; }).filter(Boolean);
+      note.textContent = HINT; note.hidden = was.length > 0;
+      if (was.length) { row(list, "Недавно открывали", was, 0); mark(0); }
+      return;
+    }
     var found = match(index, q), n = 0;
     note.hidden = found.length > 0;
     note.textContent = "Ничего не найдено. " + HINT;
-    var esc = window.HB.esc;
     GROUPS.forEach(function (g) {
       var rows = found.filter(function (it) { return it.group === g; });
       if (!rows.length) return;
-      var head = document.createElement("p");
-      head.className = "eyebrow"; head.setAttribute("role", "presentation");
-      head.textContent = g + (rows.length > LIMIT ? " · первые " + LIMIT + " из " + rows.length : "");
-      list.appendChild(head);
-      rows.slice(0, LIMIT).forEach(function (it) {
-        var b = document.createElement("button");
-        b.type = "button"; b.id = "hbs-" + n++; b.setAttribute("role", "option"); b.setAttribute("data-hb-proxy", ""); b.setAttribute("data-search-item", "");
-        b.innerHTML = '<span class="hbct__l1">' + esc(it.title) + '</span><span class="hbct__l2">' + esc(it.sub) + "</span>";
-        b.__go = it.go;
-        list.appendChild(b);
-      });
+      n = row(list, g + (rows.length > LIMIT ? " · первые " + LIMIT + " из " + rows.length : ""), rows.slice(0, LIMIT), n);
     });
     mark(0);
   }

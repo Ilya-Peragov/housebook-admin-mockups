@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Заявки · Карточка «Подробнее» · Заявка клиента</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="zayavki" data-tab="card-request" data-card-default="req:58210" data-page-roles="admin fin rpo mpo rm mar mi okk" data-card-default="req:58210">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -33,7 +33,7 @@
           <hb-tab panel="rq-sourcer" data-roles="admin rpo mpo mi" data-show-if="$.sourcer; $.sourcer!=-">С агентом</hb-tab>
           <hb-tab panel="rq-closer" data-roles="admin rpo mpo mi" data-show-if="$.hasCloser=1">С партнёром</hb-tab>
         </hb-tabs>
-        <div id="rq-feed"><div data-roles="admin fin rpo mpo mi"><div class="stack">
+        <div id="rq-feed" class="stack"><div data-roles="admin fin rpo mpo mi"><div class="stack">
           <div class="stack stack--s" data-roles="admin rpo mpo mi" data-view="fin">
             <hb-field label="Кому заметка"><hb-seg id="rq-note-who" label="Кому заметка"><hb-option selected>Внутренняя</hb-option><hb-option>Команде</hb-option><hb-option>Агенту</hb-option><hb-option>Партнёру</hb-option></hb-seg></hb-field>
             <hb-textarea id="rq-note" label="Внутренний комментарий" rows="3" placeholder="Внутренний комментарий" hint="Видят только сотрудники Housebook. До 2000 знаков, уходит в Bitrix24."></hb-textarea>
@@ -42,7 +42,7 @@
           <div data-card-feed></div>
         </div></div></div>
         <div data-events="$">
-          <div id="rq-client" data-wa="rq-from"><div data-roles="admin rpo mpo mi"><div class="stack">
+          <div id="rq-client" class="stack" data-wa="rq-from"><div data-roles="admin rpo mpo mi"><div class="stack">
             <hb-select id="rq-from" label="Номер отправителя" search="off" data-roles="admin rpo mpo mi" data-view="fin" data-f="$.waFrom" data-act-change="$.waFrom=@value; toast:Сообщения уйдут с номера: @label"><hb-option value="global" selected>Housebook Global · +44 20 0000 0000</hb-option><hb-option value="ae">ОАЭ · +971 4 000 00 00</hb-option><hb-option value="th">Таиланд · +66 2 000 0000</hb-option><hb-option value="es">Испания · +34 900 000 000</hb-option><hb-option value="tr">Турция · +90 212 000 00 00</hb-option><hb-option value="pt">Португалия · +351 210 000 000</hb-option></hb-select>
             <div class="row--gap" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.hist!=full; $.dialog!=1"><button type="button" class="btn btn--acc btn--s" data-wa-first data-roles="admin rpo mpo mi" data-view="fin"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Написать первым</button><span class="note">Диалога с клиентом ещё нет.</span></div>
             <hb-thread data-show-if="$.hist=full" label="Переписка с клиентом" title="Андрей Морозов" subtitle="WhatsApp">
@@ -64,7 +64,7 @@
             <hb-thread data-show-if="$.hist!=full" label="Переписка с клиентом" title="Клиент" subtitle="WhatsApp" empty="Сообщений от клиента пока нет" voice attach></hb-thread>
             <div class="row--gap"><a class="btn btn--s" href="25-zayavki-card-client.html" data-card="$.client" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Досье клиента</a><span class="note">Вся переписка клиента, в том числе WhatsApp.</span></div>
           </div></div></div>
-          <div id="rq-sourcer"><div data-roles="admin rpo mpo mi"><div class="stack">
+          <div id="rq-sourcer" class="stack"><div data-roles="admin rpo mpo mi"><div class="stack">
             <hb-thread data-show-if="$.hist=full" label="Переписка с агентом" title="Ирина Соколова" subtitle="Привязана к заявке 58210 · PO-10482" voice attach>
               <hb-msg from="in" who="Ирина Соколова" time="16:20" day="11 декабря">Клиент просит добавить Португалию, можно ли это сделать без новой передачи?</hb-msg>
               <hb-msg from="staff" who="Анна Петрова" time="16:42">Добавим отдельной заявкой Подбор страны, номер пришлю в ответ.</hb-msg>
@@ -72,7 +72,7 @@
             <p class="note" data-show-if="$.hist!=full">Агент: <span data-f="$.sourcer.name" data-f-as="text">-</span>, <span data-f="$.sourcer.company" data-f-as="text">-</span></p>
             <hb-thread data-show-if="$.hist!=full" label="Переписка с агентом" title="Агент" subtitle="Привязана к этой заявке" empty="Сообщений от агента пока нет" voice attach></hb-thread>
           </div></div></div>
-          <div id="rq-closer"><div data-roles="admin rpo mpo mi"><div class="stack">
+          <div id="rq-closer" class="stack"><div data-roles="admin rpo mpo mi"><div class="stack">
             <hb-thread data-show-if="$.hist=full" label="Переписка с партнёром" title="Ахмед Рашид" subtitle="Локальный партнёр страны" voice attach>
               <hb-msg from="staff" who="Анна Петрова" time="11:00 · прочитано" day="Сегодня">Заявка 58210: клиент просит показ в субботу, подтвердите.</hb-msg>
               <hb-msg from="in" who="Ахмед Рашид" time="11:12" day="Сегодня">Заявка 58210: подтверждаю, суббота 12:00.</hb-msg>
@@ -293,7 +293,7 @@
   <hb-select label="Партнёр: Греция" placeholder="Стандартное распределение" hint="Только с допуском в коридор">
     <hb-option>Стандартное распределение</hb-option><hb-option mark="AH" meta="допуск есть" selected>Athens Homes</hb-option>
   </hb-select>
-  <hb-switch label="Обход допуска" hint="Причина обязательна и уйдёт в историю." data-roles="admin rpo mpo"></hb-switch>
+  <hb-switch form label="Обход допуска" hint="Причина обязательна и уйдёт в историю." data-roles="admin rpo mpo"></hb-switch>
   <hb-textarea label="Причина обхода" required placeholder="Почему партнёр назначается без допуска" data-roles="admin rpo mpo"></hb-textarea>
   <p class="note">Создастся 2 заявки Подбор страны. <hb-info-tip text="Каждая со своим ID, номером HB-XXXXX, статусом и историей. Без партнёра заявка встаёт в очередь коридора. На каждую страну в Bitrix создаётся заявка «Подбор страны», дочерняя к заявке клиента."></hb-info-tip></p>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
@@ -308,7 +308,7 @@
 </hb-modal>
 
 <hb-modal id="m-cardnote" title="Стадия и заметка страны" size="m" stack data-act="need:#cn-text; opt:#cn-st; log:$|note|scroll-text|in|Заметка по стране: {$.country}|{#cn-text}; $.lastNote=#cn-text; $.lastNoteMeta=Заметка по стране, Вы, только что; $.parent.lastNote={$.country}: {#cn-text}; $.parent.lastNoteMeta=Заметка по стране, Вы, только что; $.cnPick=; $.cnDraft=; toast:Заметка по стране сохранена; clear:#cn-text">
-  <hb-notice icon="info" title="Запись по одной стране">Страна: <b data-f="$.country" data-f-as="text">-</b>, заявка <span data-f="$.number" data-f-as="text">-</span>. Сейчас: <span data-f="$.status" data-f-as="label">-</span>. Заметка появится в «Заметках» и «Истории» этой страны, её видит клоузер.</hb-notice>
+  <hb-notice icon="info" title="Запись по одной стране">Страна: <b data-f="$.country" data-f-as="text">-</b>, заявка <span data-f="$.number" data-f-as="text">-</span>. Сейчас: <span data-f="$.status" data-f-as="label">-</span>. Заметка появится в «Заметках» и «Истории» этой страны, её видит партнёр.</hb-notice>
   <hb-select id="cn-st" label="Новая стадия" placeholder="Не менять" search="off" data-f="$.cnPick" data-show-if="$.step!=won,spam,paused"><hb-option value="new" data-show-if="$.step!=new" data-opt-act="$.step=new; $.status=new; $.stage=-; $.lostReason=-; $.stReason=#cn-text; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Стадия страны изменена: Новая|Причина: {#cn-text}">Новая</hb-option><hb-option value="contact" data-show-if="$.step!=contact" data-opt-act="$.step=contact; $.status=qualification; $.stage=trying; $.lostReason=-; $.stReason=#cn-text; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Стадия страны изменена: Установление контакта|Причина: {#cn-text}">Установление контакта</hb-option><hb-option value="selection" data-show-if="$.step!=selection" data-opt-act="$.step=selection; $.status=selection; $.stage=preparing; $.lostReason=-; $.stReason=#cn-text; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Стадия страны изменена: Подбор|Причина: {#cn-text}">Подбор</hb-option><hb-option value="showing" data-show-if="$.step!=showing" data-opt-act="$.step=showing; $.status=showing; $.stage=viewings; $.lostReason=-; $.stReason=#cn-text; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Стадия страны изменена: Показ|Причина: {#cn-text}">Показ</hb-option><hb-option value="booking" data-show-if="$.step!=booking" data-opt-act="$.step=booking; $.status=booking; $.stage=agreed-booking; $.lostReason=-; $.stReason=#cn-text; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Стадия страны изменена: Бронь|Причина: {#cn-text}">Бронь</hb-option><hb-option value="spa" data-show-if="$.step!=spa" data-opt-act="$.step=spa; $.status=deal; $.stage=draft; $.lostReason=-; $.stReason=#cn-text; $.stComment=0; $.stBy=Вы, только что; log:$|status|check|in|Стадия страны изменена: Договор покупки (SPA)|Причина: {#cn-text}">Договор покупки (SPA)</hb-option></hb-select>
   <hb-textarea id="cn-text" label="Заметка" required placeholder="Что произошло по этой стране" hint="Если меняете стадию, это и есть причина смены." data-f="$.cnDraft"></hb-textarea>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>

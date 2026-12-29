@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Агенты · Рассылка и дайджест</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="agenty" data-tab="mail" data-page-roles="admin rpo mpo rm mar mi">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -9,7 +9,7 @@
 
 <hb-tabs label="Рассылка и дайджест">
   <hb-tab panel="mail-digest" selected>Дайджест</hb-tab>
-  <hb-tab panel="mail-manual" data-roles="admin rpo rm mi">Рассылка</hb-tab>
+  <hb-tab panel="mail-manual" data-roles="admin rpo rm mi">Письмо вручную</hb-tab>
 </hb-tabs>
 
 <div id="mail-digest" class="stack">
@@ -27,12 +27,12 @@
         <hb-panel title="Отправка" tip="Ежедневный запуск отправки: кому и как часто уходит письмо.">
           <button slot="actions" type="button" class="btn btn--acc" data-open="dg-save-ok" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button>
           
-          <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: отправка"><hb-item icon="users-round" open="dg-sync" data-roles="admin rpo rm mi">Синхронизировать</hb-item><hb-item icon="refresh" data-act="toast:Настройки дайджеста обновлены">Обновить</hb-item></hb-menu>
+          <button slot="actions" type="button" class="btn" data-open="dg-sync" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-users-round"/></svg>Синхронизировать</button>
           <div class="stack">
             <div class="stack stack--s">
-              <hb-switch data-ent="cfg:digest" data-act-change="$.auto=@value; log:$|cfg|settings|in|Автоотправка: {@value}|Применится после сохранения" label="Автоотправка" hint="Автоматическая отправка дайджеста" checked data-roles="admin rpo rm mi"></hb-switch>
-              <hb-switch data-ent="cfg:digest" data-act-change="$.weekend=@value; log:$|cfg|settings|in|Отправка в выходные: {@value}|Применится после сохранения" label="В выходные" hint="Отправлять в субботу и воскресенье" data-roles="admin rpo rm mi"></hb-switch>
-              <hb-switch data-ent="cfg:digest" data-act-change="$.ai=@value; log:$|cfg|settings|in|AI-текст: {@value}|Применится после сохранения" label="AI-текст" hint="Сценарий и тема письма через Anthropic" checked data-roles="admin rpo rm mi"></hb-switch>
+              <hb-switch form data-ent="cfg:digest" data-act-change="$.auto=@value; log:$|cfg|settings|in|Автоотправка: {@value}|Применится после сохранения" label="Автоотправка" hint="Автоматическая отправка дайджеста" checked data-roles="admin rpo rm mi"></hb-switch>
+              <hb-switch form data-ent="cfg:digest" data-act-change="$.weekend=@value; log:$|cfg|settings|in|Отправка в выходные: {@value}|Применится после сохранения" label="В выходные" hint="Отправлять в субботу и воскресенье" data-roles="admin rpo rm mi"></hb-switch>
+              <hb-switch form data-ent="cfg:digest" data-act-change="$.ai=@value; log:$|cfg|settings|in|AI-текст: {@value}|Применится после сохранения" label="AI-текст" hint="Сценарий и тема письма через Anthropic" checked data-roles="admin rpo rm mi"></hb-switch>
             </div>
             <div class="hb-grid hb-grid--2">
               <hb-number-field label="Интервал от" value="5" unit="дн." hint="Между отправками"></hb-number-field>
@@ -282,7 +282,7 @@
 <hb-confirm id="dg-save-ok" title="Сохранить настройки дайджеста?" tone="neutral" confirm="Сохранить" data-act="log:cfg:digest|cfg|save|in|Настройки дайджеста сохранены|Новые значения действуют с ближайшего запуска; toast:Настройки дайджеста сохранены">Новые значения повлияют на ближайший ежедневный запуск отправки.</hb-confirm>
 <hb-confirm id="dg-test-ok" title="Отправить тестовое письмо?" tone="neutral" confirm="Отправить" data-act="log:cfg:digest|send|send|in|Тестовое письмо отправлено|Ушло на почту текущего пользователя; toast:Тестовое письмо отправлено">Письмо уйдёт живой почтой платформы на введённый адрес.</hb-confirm>
 <hb-confirm id="mail-ai-ok" title="Составить письмо с AI?" tone="neutral" confirm="Составить" data-act="log:mail:manual|ai|sparkles|ai|Письмо составлено ИИ|Темы по брендам заполнены в блоке Готовое письмо; toast:ИИ составил письмо, проверьте предпросмотр">Внешний ИИ-сервис составит письмо, без отправки.</hb-confirm>
-<hb-confirm id="dg-csv" title="Скачать CSV получателей?" tone="neutral" confirm="Скачать" data-act="log:cfg:digest|csv|download|sys|CSV получателей выгружен|Файл по выбранному периоду; toast:CSV скачан">Файл содержит всех получателей писем за выбранный период.</hb-confirm>
+<hb-confirm data-quick id="dg-csv" title="Скачать CSV получателей?" tone="neutral" confirm="Скачать" data-act="log:cfg:digest|csv|download|sys|CSV получателей выгружен|Файл по выбранному периоду; toast:CSV скачан">Файл содержит всех получателей писем за выбранный период.</hb-confirm>
 
 <div data-mock-only>
 <h2>Состояния макета</h2>
@@ -303,7 +303,7 @@
 <ul>
 <li>Смотреть дайджест, все 5 вкладок: вложенные вкладки «Настройки», «Очередь», «Отправки», «Клики», «Метрики»; страница открыта admin, rpo, mpo, rm, mar, mi.</li>
 <li>Предпросмотр письма дайджеста: блок «Предпросмотр» на «Настройках» и окно «Письмо дайджеста» - видят все роли страницы.</li>
-<li>Ручная рассылка, форма и «Составить с AI»: вкладка «Рассылка» (admin, rpo, rm, mi); у МПО и МАР вкладка не показывается.</li>
+<li>Ручная рассылка, форма и «Составить с AI»: вкладка «Письмо вручную» (admin, rpo, rm, mi); у МПО и МАР вкладка не показывается.</li>
 <li>«Отправить всем» (необратимо): главная кнопка в шапке панели «Готовое письмо» с подтверждением опасного тона, блок «Итог отправки» ниже.</li>
 <li>«Сохранить» и «Синхронизировать»: кнопки в шапке панели «Отправка» на «Настройках», с подтверждением, только admin, rpo, rm, mi; остальным показана плашка «Только просмотр».</li>
 <li>«Отправить тест» на любой адрес: блок «Тестовое письмо» на «Настройках», только admin, rpo, rm, mi.</li>

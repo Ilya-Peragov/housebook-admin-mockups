@@ -1,13 +1,12 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Маркетинг · Главная</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="marketing" data-tab="home" data-page-roles="admin rm mar smm">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap">
   <button type="button" class="btn btn--acc" data-open="new-material" data-roles="admin rm mar smm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Создать материал</button>
-  <a class="btn" href="62-marketing-plan.html" data-roles="admin rm mar smm"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>План</a>
 </div>
 
 <hb-notice tone="err" icon="alert-triangle" title="Publora не отвечает с 09:12" data-roles="admin rm mar" data-show-if="mkconn:publora.status=down">Публикации в соцсети ждут восстановления сервиса.<a slot="action" class="btn btn--s" href="71-marketing-ops.html" data-roles="admin rm mar">Подключения</a></hb-notice>
@@ -32,14 +31,10 @@
   </hb-col-table>
 </hb-panel>
 
-<hb-kpi-grid cols="4" data-roles="admin rm mar smm">
+<hb-kpi-grid cols="2" data-roles="admin rm mar smm">
   <hb-kpi label="В сборке" value="3" tone="warn" note="1 стоит дольше 60 секунд" data-cnt="mat.build=building,stuck" data-show-if="mat:phuket-investor-stories.build=stuck"></hb-kpi>
   <hb-kpi label="В сборке" value="3" tone="warn" note="все идут" data-cnt="mat.build=building,stuck" data-live-only data-show-if="mat:phuket-investor-stories.build!=stuck"></hb-kpi>
   <hb-kpi label="Нужна правка" value="2" tone="err" note="остановился и упал" data-cnt="mat.build=stopped,failed"></hb-kpi>
-  <hb-kpi label="Согласование" value="4" note="ждут решения" href="61-marketing-content.html" data-mock-only></hb-kpi>
-  <hb-kpi label="Согласование" value="3" note="ждут решения" href="61-marketing-content.html" data-live-only data-cnt="mat.stage=approval & mat.archived=0"></hb-kpi>
-  <hb-kpi label="Ждут выхода" value="3" note="стадия «Публикация»" href="63-marketing-publish.html" data-mock-only></hb-kpi>
-  <hb-kpi label="Ждут выхода" value="2" note="стадия «Публикация»" href="63-marketing-publish.html" data-live-only data-cnt="mat.stage=publication & mat.archived=0 & mat.pub=-"></hb-kpi>
 </hb-kpi-grid>
 
 <div class="ov-grid">
@@ -177,12 +172,12 @@
   </div>
 </hb-panel>
 
-<hb-modal id="new-material" title="Создать материал" size="m" stack data-roles="admin rm mar smm" data-act="need:#nm-what; mat:new60.exists=1; mat:new60.stage=idea; mat:new60.build=building; mat:new60.changed=Сегодня; log:mat:new60|create|plus|sys|Материал создан и поставлен на сборку|Из окна «Создать материал» на главной маркетинга; toast:Сборка запущена, расход до 3,40 $">
+<hb-modal id="new-material" title="Создать материал" size="m" stack data-roles="admin rm mar smm" data-act="need:#nm-what; mat:new60.exists=1; mat:new60.stage=idea; mat:new60.build=building; mat:new60.changed=Сегодня; log:mat:new60|create|plus|sys|Материал создан и поставлен на сборку|Из окна «Создать материал» на главной маркетинга; toast:Сборка запущена, расход до 3,40 USD">
   <hb-field label="Из чего"><hb-seg label="Из чего"><hb-option selected>Проект</hb-option><hb-option>Тема</hb-option><hb-option>Ссылка</hb-option></hb-seg></hb-field>
   <hb-remote-select label="Проект" source="/api/admin/marketing/projects" placeholder="Найдите проект" required>
-    <hb-option meta="от 420 000 $">Dubai Hills Estate, Дубай, ОАЭ</hb-option>
-    <hb-option meta="от 180 000 $">Laguna Residence, Пхукет, Таиланд</hb-option>
-    <hb-option meta="от 310 000 $">Costa Verde, Марбелья, Испания</hb-option>
+    <hb-option meta="от 420 000 USD">Dubai Hills Estate, Дубай, ОАЭ</hb-option>
+    <hb-option meta="от 180 000 USD">Laguna Residence, Пхукет, Таиланд</hb-option>
+    <hb-option meta="от 310 000 USD">Costa Verde, Марбелья, Испания</hb-option>
   </hb-remote-select>
   <hb-text-field id="nm-topic" label="Тема" placeholder="От 5 до 280 знаков" hint="Поле для источника «Тема»"></hb-text-field>
   <hb-link-field label="Ссылка" placeholder="https://" hint="Поле для источника «Ссылка», до 1000 знаков"></hb-link-field>
@@ -193,7 +188,7 @@
     <hb-multi-select label="Каналы" placeholder="По умолчанию"><hb-option selected>Telegram</hb-option><hb-option>Блог на сайте</hb-option><hb-option>Instagram</hb-option></hb-multi-select>
     <hb-date-pick label="Плановая дата выхода"></hb-date-pick>
   </hb-disclose>
-  <p class="note" data-roles="admin rm mar">Расход: до 3,40 $</p>
+  <p class="note" data-roles="admin rm mar">Расход: до 3,40 USD</p>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="submit" class="btn btn--acc">Собрать</button>
 </hb-modal>

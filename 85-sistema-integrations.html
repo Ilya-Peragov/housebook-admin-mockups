@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Система · Интеграции</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="sistema" data-tab="integrations" data-page-roles="admin mi">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -31,13 +31,13 @@
     <div class="stack">
       <hb-switch label="Интеграция" hint="Если выключить, обмен остановится" checked data-act-change="bx:main.on=@value; log:page:sistema-bx|bx|plug|sys|Переключатель интеграции|Bitrix24: {bx:main.on}; toast:Интеграция Bitrix24: {bx:main.on}" data-roles="admin mi"></hb-switch>
       <hb-field label="Способ подключения" data-roles="admin mi"><hb-seg label="Способ подключения" data-roles="admin mi">
-        <hb-option selected>Вебхук</hb-option><hb-option>OAuth-приложение</hb-option>
+        <hb-option selected data-act="ui:bx.mode=hook">Вебхук</hb-option><hb-option data-act="ui:bx.mode=oauth">OAuth-приложение</hb-option>
       </hb-seg></hb-field>
       <hb-text-field label="Домен" value="housebook.bitrix24.ru" hint="Без https://" required data-roles="admin mi"></hb-text-field>
     </div>
   </hb-panel>
 
-  <hb-panel title="Режим вебхука">
+  <hb-panel title="Режим вебхука" data-hide-if="ui:bx.mode=oauth">
     <div class="stack">
       <hb-link-field label="URL вебхука" value="https://housebook.bitrix24.ru/rest/" data-roles="admin mi"></hb-link-field>
       <hb-text-field label="ID пользователя" value="1" data-roles="admin mi"></hb-text-field>
@@ -45,7 +45,7 @@
     </div>
   </hb-panel>
 
-  <hb-panel title="Режим OAuth-приложения">
+  <hb-panel title="Режим OAuth-приложения" data-show-if="ui:bx.mode=oauth">
     <div class="stack">
       <hb-text-field label="Client ID" value="local.64f1a2b3c4d5e6.00000000" data-roles="admin mi"></hb-text-field>
       <hb-text-field type="password" label="Client Secret" value="••••••••3c7d" hint="Хранится зашифрованным" data-roles="admin mi"></hb-text-field>
@@ -75,7 +75,7 @@
   </div>
 </div>
 
-<div data-live-only>
+<div data-live-only class="stack">
 <hb-panel title="Мои действия на этой странице">
   <p class="note">Что вы сами нажимали и меняли на этой странице. Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
   <hb-day-timeline label="Мои действия на этой странице" data-events="page:sistema-bx"></hb-day-timeline>

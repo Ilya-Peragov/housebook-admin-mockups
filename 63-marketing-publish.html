@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Маркетинг · Публикации</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="marketing" data-tab="publish" data-page-roles="admin rm mar smm">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -12,22 +12,15 @@
   <a slot="action" class="btn btn--s" href="71-marketing-ops.html">Проверить подключение</a>
 </hb-notice>
 
-<hb-kpi-grid cols="3" data-roles="admin rm mar smm">
-  <hb-kpi label="Ждут выхода" value="3" note="утверждены, не вышли" data-mock-only></hb-kpi>
-  <hb-kpi label="Ждут выхода" value="2" note="утверждены, не вышли" data-live-only data-cnt="mat.stage=publication & mat.archived=0 & mat.pub=-"></hb-kpi>
-  <hb-kpi label="Отправляются" value="4" tone="warn" note="1 завис дольше 60 секунд" data-cnt="mat.pub=planned,sending,stuck,passed" data-show-if="mat:pub-s3.pub=stuck"></hb-kpi>
-  <hb-kpi label="Отправляются" value="4" tone="warn" note="идут без зависаний" data-cnt="mat.pub=planned,sending,stuck,passed" data-live-only data-show-if="mat:pub-s3.pub!=stuck"></hb-kpi>
-  <hb-kpi label="Вышло" value="50" note="последние выходы" data-cnt="mat.pub=done"></hb-kpi>
-</hb-kpi-grid>
 
 <hb-tabs label="Что показать">
-  <hb-tab panel="pub-wait" selected data-mock-only>Ждут выхода</hb-tab>
-  <hb-tab id="pub-wait-live-t" panel="pub-wait" selected data-live-only>Ждут выхода</hb-tab>
-  <hb-tab panel="pub-send">Отправляются</hb-tab>
-  <hb-tab panel="pub-done">Вышло</hb-tab>
+  <hb-tab panel="pub-wait" selected count="3" data-mock-only>Ждут выхода</hb-tab>
+  <hb-tab id="pub-wait-live-t" panel="pub-wait" selected data-live-only count="2" data-cnt="mat.stage=publication & mat.archived=0 & mat.pub=-">Ждут выхода</hb-tab>
+  <hb-tab panel="pub-send" count="4" data-cnt="mat.pub=planned,sending,stuck,passed">Отправляются</hb-tab>
+  <hb-tab panel="pub-done" count="50" data-cnt="mat.pub=done">Вышло</hb-tab>
 </hb-tabs>
 
-<div id="pub-wait">
+<div id="pub-wait" class="stack">
   <hb-panel title="Ждут выхода" tip="До 200 утверждённых материалов на стадии «Публикация», архивные не показываются.">
   <hb-col-table id="wait-list" label="Материалы, которые ждут выхода" min-width="720px">
     <hb-col key="title" label="Материал" primary width="minmax(260px, 1.6fr)"></hb-col>
@@ -148,7 +141,7 @@
   </hb-panel>
 </div>
 
-<div id="pub-send" hidden>
+<div id="pub-send" class="stack" hidden>
   <hb-panel title="Отправляются" tip="До 200 незавершённых задач. В очереди, в работе, на паузе. Кнопки «Перенести» и «Отменить» только у публикации, которая ещё не передана сервису и не на паузе; «Перенести» только у запланированной на будущее.">
   <hb-col-table id="send-list" label="Задачи публикации, которые не завершены" sortable min-width="900px">
     <hb-col key="title" label="Материал" primary width="minmax(260px, 1.5fr)"></hb-col>
@@ -327,7 +320,7 @@
   </hb-panel>
 </div>
 
-<div id="pub-done" hidden>
+<div id="pub-done" class="stack" hidden>
   <hb-panel title="Последние выходы" tip="Последние 50 выходов, без архивных.">
   <hb-col-table id="done-list" label="Последние выходы" sortable min-width="900px">
     <hb-col key="title" label="Материал" primary width="minmax(260px, 1.5fr)"></hb-col>

@@ -105,6 +105,7 @@
     if (journal) journal.f.push({ ent: ent, field: field, had: changed(ent, field), prev: changed(ent, field) ? store.fields[ent][field] : "" });
     if (!store.fields[ent]) store.fields[ent] = {};
     store.fields[ent][field] = str(value);
+    doc.dispatchEvent(new CustomEvent("hb-ent-changed", { detail: ent })); /* строку подсветит polish.js */
   }
 
   /* ---------- рабочие данные заявки: «Ждёт», «Срок», «Последнее касание», «Следующий шаг» ----------
@@ -167,13 +168,17 @@
     d = parseAt(get(ent, "nextAt"));
     if (!filled(get(ent, "nextText"))) return { text: closed ? "-" : "Без следующего шага", sub: "", tone: closed ? "" : "warn", sort: closed ? 9e9 : 0 };
     var who = String(get(ent, "nextOwner")).replace(/ /g, "\u00a0");
-    return { text: get(ent, "nextText"), sub: [d ? shortAt(d) : "", who].filter(filled).join(" · "), who: filled(who) ? who : "", tone: "", sort: d ? d.getTime() / 60000 : 8e9 };
+    return { text: get(ent, "nextText"), sub: [d ? shortAt(d) : "", who].filter(filled).join(" · "), who: filled(who) ? who : "", at: d ? shortAt(d) : "", tone: "", sort: d ? d.getTime() / 60000 : 8e9,
+      sameAt: !!d && !closed && String(parseAt(get(ent, "due"))) === String(d), sameWho: get(ent, "nextOwner") === get(ent, "owner") };
   }
   function workHtml(kind, w) {
     var HB = window.HB;
     var head = w.tone && w.tone !== "neutral" ? HB.badgeHtml(w.text, w.tone) : '<span class="hbct__l1' + (kind === "next" ? " hbct__l1--w" : "") + '" title="' + HB.esc(w.text) + '">' + HB.esc(w.text) + "</span>";
     var sub = HB.esc(w.sub);
-    if (w.who) sub = sub.slice(0, sub.length - HB.esc(w.who).length) + '<span class="hbstep__who">' + HB.esc(w.who) + "</span>";
+    /* дата шага и имя стоят отдельно: в таблице, где рядом есть «Срок» и «Ответственный» с тем же значением, повтор не показывается (kit-additions.css) */
+    if (kind === "next") sub = (w.at ? '<span class="hbstep__at' + (w.sameAt ? " is-same" : "") + '">' + HB.esc(w.at) + "</span>" : "") +
+      (w.at && w.who ? '<span class="hbstep__sep' + (w.sameAt ? " is-same-at" : "") + (w.sameWho ? " is-same-who" : "") + '"> · </span>' : "") +
+      (w.who ? '<span class="hbstep__who' + (w.sameWho ? " is-same" : "") + '">' + HB.esc(w.who) + "</span>" : "");
     return head + (w.sub ? '<span class="hbct__l2" title="' + HB.esc(w.sub) + '">' + sub + "</span>" : "");
   }
   function applyWork() {
@@ -480,6 +485,30 @@
 
   /* ---------- ошибка поля для need: ---------- */
   function fieldBox(el) { return el.closest(".field") || el.closest(".check,.radio,.switch") || el.parentElement; }
+  function esc0(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function errName(box) { var l = box.querySelector("label,legend"); return l ? l.textContent.replace(/\*/g, "").trim() : ""; }
+  /* свой текст у каждого поля: что сделать и как называется поле */
+  function errText(box, el) {
+    var n = errName(box), q = n ? " «" + n + "»" : "";
+    if (box.querySelector(".dpick")) return "Укажите дату" + q + ", например 15.12.2026";
+    if (box.querySelector("[type=radio],.cs") || el.matches(".cs")) return "Выберите вариант" + (n ? " в поле" + q : "");
+    if (box.querySelector("[type=file]")) return "Приложите файл" + q;
+    return "Заполните" + (q || " поле");
+  }
+  /* пустых полей два и больше: сверху окна список со ссылками на них */
+  function errSum(d) {
+    if (!d) return;
+    var bad = d.querySelectorAll(".field[data-live-need]"), s = d.querySelector("[data-live-sum]"), body = d.querySelector(".modal__body,.drawer__body");
+    if (bad.length < 2 || !body) { if (s) s.remove(); return; }
+    if (!s) { s = doc.createElement("div"); s.className = "ban ban--err hb-errsum"; s.setAttribute("role", "alert"); s.setAttribute("data-live-sum", ""); body.insertBefore(s, body.firstChild); }
+    s.innerHTML = "<p>Осталось заполнить: </p>";
+    Array.prototype.forEach.call(bad, function (b, i) {
+      var a = doc.createElement("button");
+      a.type = "button"; a.className = "btn btn--link btn--s"; a.setAttribute("data-hb-proxy", ""); a.textContent = errName(b) || "поле " + (i + 1);
+      a.addEventListener("click", function () { var c = b.querySelector("input:not([type=hidden]),textarea,.cs__btn"); if (c) c.focus(); });
+      s.firstChild.appendChild(a);
+    });
+  }
   function markErr(el) {
     var box = fieldBox(el);
     if (!box) return;
@@ -490,10 +519,13 @@
     if (box.classList.contains("field") && !box.querySelector(".field__err")) {
       var p = doc.createElement("p");
       p.className = "field__err"; p.setAttribute("role", "alert"); p.setAttribute("data-live-err", "");
-      p.innerHTML = (window.HB ? window.HB.ic("circle-alert") : "") + "Заполните поле";
+      p.innerHTML = (window.HB ? window.HB.ic("circle-alert") : "") + esc0(errText(box, el));
       box.appendChild(p);
     }
-    if (ctl && ctl.focus) { try { ctl.focus({ preventScroll: false }); } catch (e) { /* поле не принимает фокус */ } }
+    errSum(box.closest("dialog"));
+    /* курсор в первое незаполненное поле, а не в последнее */
+    var first = (box.closest("dialog") || doc).querySelector("[data-live-need]"), fc = first && first.querySelector("input:not([type=hidden]),textarea,.cs__btn");
+    if (fc) { try { fc.focus({ preventScroll: false }); } catch (e) { /* поле не принимает фокус */ } }
   }
   function clearErr(el) {
     var box = el.closest && el.closest("[data-live-need]");
@@ -502,6 +534,7 @@
     box.removeAttribute("data-live-need");
     box.querySelectorAll("[aria-invalid]").forEach(function (x) { x.removeAttribute("aria-invalid"); });
     var p = box.querySelector("[data-live-err]"); if (p) p.remove();
+    errSum(box.closest("dialog"));
   }
 
   /* ---------- выполнение действий ---------- */
@@ -808,6 +841,8 @@
     var ic = window.HB ? window.HB.ic(kind === "info" ? "info" : "check") : "";
     t.innerHTML = ic + '<p class="toast__t"></p>';
     t.querySelector(".toast__t").textContent = text;
+    /* пришло следующее сообщение: прежнее с «Отменить» больше не нужно */
+    Array.prototype.forEach.call(box.querySelectorAll(".toast[data-undo]"), function (o) { o.remove(); });
     if (window.HBMock && window.HBMock.slice) window.HBMock.slice(box); /* во фрейме карточки: у нижнего края видимой части */
     while (box.children.length >= 4) box.removeChild(box.firstChild);
     box.appendChild(t);
@@ -819,16 +854,22 @@
       if (!box.children.length) { try { if (box.hidePopover && box.matches(":popover-open")) box.hidePopover(); } catch (e) { /* уже закрыт */ } }
     };
     if (back) {
-      /* 8 секунд; пока курсор или фокус на сообщении, оно не исчезает, после ухода отсчёт идёт заново */
+      /* по времени не исчезает: успеть нажать «Отменить» должен каждый. Уходит от крестика, от следующего сообщения и при уходе со страницы */
+      t.setAttribute("data-undo", "");
       var b = doc.createElement("button");
       b.type = "button"; b.className = "btn btn--s"; b.setAttribute("data-hb-undo", ""); b.textContent = "Отменить";
       b.addEventListener("click", function () { drop(); if (typeof back === "function") back(); else undo(back); });
       t.appendChild(b);
-      var hold = function () { clearTimeout(timer); }, go = function () { clearTimeout(timer); timer = setTimeout(drop, 8000); };
-      t.addEventListener("mouseenter", hold); t.addEventListener("focusin", hold);
-      t.addEventListener("mouseleave", go); t.addEventListener("focusout", go);
+    } else {
+      var go = function () { clearTimeout(timer); timer = setTimeout(drop, Math.max(5000, text.length * 80)); };
+      t.addEventListener("mouseenter", function () { clearTimeout(timer); }); t.addEventListener("mouseleave", go);
       go();
-    } else timer = setTimeout(drop, 4000);
+    }
+    var x = doc.createElement("button");
+    x.type = "button"; x.className = "btn btn--icon btn--s btn--quiet"; x.setAttribute("data-hb-toast-x", ""); x.setAttribute("aria-label", "Закрыть сообщение");
+    x.innerHTML = window.HB ? window.HB.ic("x") : "";
+    x.addEventListener("click", drop);
+    t.appendChild(x);
   }
 
   /* ---------- привязки: data-ent / show-if / hide-if ---------- */
@@ -1199,6 +1240,9 @@
           emp.hidden = hasEv;
           var et = emp.querySelector(".empty__t");
           if (et && !hasEv && et.textContent === "Таких событий нет") et.textContent = "Действий пока не было";
+          /* журнал страницы без записей не занимает место: блок появляется с первой записью */
+          var lp = el.closest(".panel"), lh = lp && lp.querySelector("h2, h3");
+          if (lp && lh && /^(Мои действия|Журнал)/.test(lh.textContent.trim()) && !lp.querySelector(".hbct, table")) lp.classList.toggle("is-nolog", !hasEv);
         }
       }
       var chats = el.querySelectorAll(".cc-chat");
@@ -1390,7 +1434,7 @@
         found++;
         Array.prototype.forEach.call(tb.querySelectorAll(".hbct__row"), function (r) {
           var hid = false, p = r;
-          while (p && p !== tb) { if (p.matches(".is-live-off,.is-live-flt,.is-live-qf,[hidden],[data-live-hide]")) { hid = true; break; } p = p.parentElement; }
+          while (p && p !== tb) { if (p.matches(".is-live-off,.is-live-flt,.is-live-qf,.is-scope-off,[hidden],[data-live-hide]")) { hid = true; break; } p = p.parentElement; }
           if (!hid && tb.closest(".is-live-off,[data-live-hide]")) hid = true;
           if (!hid && !r.classList.contains("hbct__row--foreign") && !r.querySelector(".hbct__fgn")) kept++;
         });
@@ -1628,10 +1672,12 @@
       var em = scope.querySelector(":scope > [data-live-empty]");
       if (!em) {
         em = doc.createElement("div"); em.setAttribute("data-live-empty", ""); em.hidden = true;
-        em.innerHTML = '<hb-empty kind="filtered" icon="search-x" title="Ничего не найдено" compact><p>Измените запрос или сбросьте фильтры.</p></hb-empty>';
+        em.innerHTML = '<hb-empty kind="filtered" icon="search-x" title="Ничего не найдено" compact><p>Измените запрос или сбросьте отбор.</p><button type="button" class="btn btn--s" data-hb-emptyreset>Сбросить отбор</button></hb-empty>';
         bar.insertAdjacentElement("afterend", em);
       }
       em.hidden = !(spec.on && seen > 0 && kept === 0);
+      /* пусто: шапка таблицы без строк и подвал «0 из 0» не показываются */
+      scope.classList.toggle("is-none", !em.hidden);
       Array.prototype.forEach.call(scope.querySelectorAll(".clfoot"), function (f) {
         var n = f.querySelector(".clfoot__n");
         if (!n || f.hasAttribute("data-foot-auto")) return;

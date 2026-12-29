@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Агенты · Распределение регистраций</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="agenty" data-tab="distribution" data-page-roles="admin rpo mpo rm mar mi">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
@@ -35,7 +35,7 @@
 <div class="stack">
 <hb-panel title="Дежурный сегодня" tip="Кто сегодня на связи по срочным вопросам. Рядом с его именем на экранах появляется пометка «Дежурный», и утреннее сообщение о зависших заявках называет его по имени. Дежурство ставится на один день и само сменяется в полночь" data-roles="admin rpo mpo rm mar mi">
   <button slot="actions" type="button" class="btn btn--s" data-open="duty-clear" data-roles="admin rpo mpo" data-show-if="queue:main.onduty!=-"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Снять дежурство</button>
-  <p data-ent="queue:main" data-hide-if="$.onduty=-">Дежурит <b data-f="$.onduty" data-f-as="text">Анна Петрова</b> <span class="note">· назначил(а) Дарья Осокина</span></p>
+  <p data-ent="queue:main" data-hide-if="$.onduty=-">Дежурит <b data-f="$.onduty" data-f-as="text">Анна Петрова</b> <span class="note">· кто назначил: Дарья Осокина</span></p>
   <hb-select data-ent="queue:main" data-f="$.onduty" data-act-change="$.onduty=@value; log:$|duty|user-check|in|Дежурный назначен|{@value}; toast:Дежурит {@value}" label="Кто дежурит" placeholder="Выберите сотрудника" data-roles="admin rpo mpo rm mar mi" data-view="rm mar mi">
     <hb-option value="Анна Петрова" mark="АП" selected>Анна Петрова</hb-option>
     <hb-option value="Илья Волков" mark="ИВ">Илья Волков</hb-option>
@@ -45,7 +45,7 @@
   <p class="note" data-hb-except="admin rpo mpo">Дежурного ставит партнёрский отдел.</p>
 </hb-panel>
 <hb-panel title="Режим" tip="«Все на одного»: все новые регистрации уходят одному сотруднику, для больничных и отпусков разом. «По графику»: периоды с датами, внутри периода круг идёт только по названным сотрудникам. Оба варианта показаны ниже в «Состояниях макета»" data-roles="admin rpo mpo rm mar mi">
-  <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: режим"><hb-item open="dist-revert" data-roles="admin rpo">Вернуть сохранённое</hb-item></hb-menu>
+  <button slot="actions" type="button" class="btn" data-open="dist-revert" data-roles="admin rpo">Вернуть сохранённое</button>
   <button slot="actions" type="button" class="btn btn--acc" data-open="dist-save" data-roles="admin rpo">Сохранить</button>
   <hb-field label="Режим распределения" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi"><hb-seg label="Режим распределения" data-ent="queue:main" data-f="$.mode" data-act-change="$.mode=@value; log:$|mode|settings|in|Режим выбран, не сохранён|{@value}; toast:Режим выбран, нажмите «Сохранить», чтобы он вступил в силу" data-roles="admin rpo mpo rm mar mi" data-view="mpo rm mar mi">
     <hb-option value="rotation" selected>По очереди</hb-option><hb-option value="single">Все на одного</hb-option><hb-option value="schedule">По графику</hb-option>
@@ -57,7 +57,7 @@
 </div>
 
 <hb-panel title="Незакреплённые карточки" tip="Карточки агентов и локальных партнёров без ответственного. Сухой просмотр («Показать план») показывает, кому что достанется, и ничего не записывает, пока не нажата «Переназначить»" data-roles="admin rpo mpo rm mar mi">
-  <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: нераспределённые"><hb-item icon="refresh-cw" data-roles="admin rpo mpo rm mar mi" data-act="toast:План построен: 4 карточки, ничего не изменено">Показать план</hb-item></hb-menu>
+  <button slot="actions" type="button" class="btn" data-roles="admin rpo mpo rm mar mi" data-act="toast:План построен: 4 карточки, ничего не изменено"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Показать план</button>
   <button slot="actions" type="button" class="btn btn--s" data-open="dist-reassign" data-roles="admin rpo">Переназначить 4</button>
   <p class="note">Ещё 2 карточки без ответственного оставлены руками, план их не трогает.</p>
   <hb-col-table id="dist-plan" label="План переназначения" sortable>

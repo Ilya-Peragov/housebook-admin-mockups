@@ -12,15 +12,23 @@
     for (var p = bar.parentElement; p; p = p.parentElement) { var x = p.querySelector(sel); if (x) return x; if (p.localName === "section") return null; }
     return null;
   }
+  /* переключатель вида, который стоит один в строке над фильтрами: в ту же строку, первым после поиска */
+  function viewSwitch() {
+    all(".admapp__bar").forEach(function (b) {
+      var seg = b.children.length === 1 && b.firstElementChild.matches(".seg") && b.firstElementChild;
+      var bar = seg && scopeOf(b, ".hblbar"), row = bar && bar.querySelector(".hblbar__row");
+      if (row) { seg.classList.add("seg--ic"); all("button", seg).forEach(function (x) { x.title = x.textContent.trim(); }); row.insertBefore(seg, row.firstChild); b.hidden = true; }
+    });
+  }
   function run() {
-    top(); tiles();
+    top(); tiles(); single(); resets(); viewSwitch();
     all(".hblbar").forEach(function (bar) {
       var row = bar.querySelector(".hblbar__row");
       if (!row) return;
       var box = bar.querySelector("[data-cols-for]") || scopeOf(bar, "[data-cols-for]");
       if (box && box.parentElement !== row) row.appendChild(box);
       var list = all(":scope > .cs, :scope > .check", row).filter(function (x) { return !x.hidden && !x.classList.contains("is-live-off"); });
-      var max = box ? 3 : 4;
+      var max = row.querySelector(":scope > .period") ? 2 : box ? 3 : 4;
       var rank = function (x) { var i = PRIME.indexOf(x.getAttribute("data-l-field")); return i < 0 ? PRIME.length : i; };
       var main = list.slice().sort(function (a, b) { return rank(a) - rank(b); }).slice(0, list.length > max + 1 ? max : list.length);
       var chips = !!scopeOf(bar, "[data-views]"), hidden = 0;
@@ -43,7 +51,17 @@
     });
   }
   /* [data-top]: главная кнопка страницы с пояснением встаёт справа от заголовка, пояснение уходит в подсказку; на телефоне всё на месте */
+  /* первая строка страницы, где только кнопки: действия страницы всегда справа от заголовка */
+  function autoTop() {
+    var page = document.querySelector(".kab__page");
+    if (!page || page.hasAttribute("data-auto-top")) return;
+    page.setAttribute("data-auto-top", "");
+    var row = all(":scope > .row--gap", page).filter(function (r) { return Array.prototype.indexOf.call(page.children, r) < 5; })[0];
+    if (!row || row.hasAttribute("data-top") || !row.querySelector(".btn, .fresh")) return;
+    if (all(":scope > *", row).every(function (x) { return x.matches(".btn, .hbmenu, .note, .infotip, .fresh"); })) row.setAttribute("data-top", "");
+  }
   function top() {
+    autoTop();
     var head = document.querySelector(".phead__row"), els = all("[data-top]:not([data-top-done])");
     if (innerWidth < 768 || !head || !els.length) return;
     var box = head.querySelector(":scope > .hbtop"), tips = [], tip;
@@ -60,6 +78,20 @@
       if (el.isConnected && !el.matches(".note")) box.appendChild(el);
     });
     if (tips.length) box.insertAdjacentHTML("beforeend", window.HB.tip(tips.join(" "), "Что на странице"));
+  }
+  /* ряд подразделов из одной кнопки ничего не переключает: скрыт. Второй подраздел (новый или открытый ролью) возвращает ряд */
+  function single() {
+    all(".admapp__bar > .fpills").forEach(function (f) {
+      var n = all(":scope > .pill", f).filter(function (p) { return !p.hidden && getComputedStyle(p).display !== "none"; }).length;
+      var off = n < 2;
+      if (f.hidden !== off) f.hidden = off;
+      var bar = f.parentElement, empty = off && bar.children.length === 1;
+      if (bar.hidden !== empty) bar.hidden = empty;
+    });
+  }
+  /* «Сбросить» и «Снять все» делают одно и то же: где есть строка «Отобрано», остаётся только она */
+  function resets() {
+    all(".hblbar").forEach(function (b) { b.classList.toggle("has-chips", !!scopeOf(b, "[data-views]")); });
   }
   /* плитки в две строки (подпись и число): пояснение под числом видно при наведении на плитку */
   function tiles() {

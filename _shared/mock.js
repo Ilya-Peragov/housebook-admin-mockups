@@ -65,7 +65,8 @@
     if (!EMBED) loadScript("search.js", function () {});
     loadScript("typeset.js", function () {});
     loadScript("req-actions.js", function () {});
-    if (document.querySelector(".hblbar")) loadScript("compact.js", function () {});
+    loadScript("polish.js", function () {});
+    if (document.querySelector(".hblbar, .kab__page")) loadScript("compact.js", function () {});
     var cols = !window.HBCols; /* таблицы некоторых страниц (89) строятся позже, поэтому колонки нужны всегда */
     var views = function () { if (document.querySelector("[data-views]")) loadScript("views.js", function () {}); };
     if (cols) loadScript("columns.js", views); else views();

@@ -1,14 +1,10 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Заявки · Карточка «Клиент»</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="zayavki" data-tab="card-client" data-page-roles="admin rpo mpo mi okk">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
-<div class="row--gap">
-  <button type="button" class="btn" data-roles="admin rpo mpo mi" data-act="toast:Список клиентов обновлён"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
-  <a class="btn" href="#card" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>К карточке</a>
-</div>
 
 <!-- ============ Список клиентов (бывшее «Досье клиента») ============ -->
 <hb-sec-head title="Клиенты по телефону"></hb-sec-head>
@@ -16,7 +12,7 @@
   <hb-stat-filters slot="stats" label="Клиенты">
     <hb-option value="all" count="5" note="один человек - одна строка, склейка по телефону по всей базе" selected data-l-filter="client-list|" data-cnt="lnk.merge=1 & lnk.linked=0">Клиентов</hb-option>
     <hb-option value="dup" count="2" note="заявки от двух и более агентов" tone="warn" data-l-filter="client-list|client,lnk.dup=1">Дубли</hb-option>
-    <hb-option value="apps" count="21" note="без заявок клиента со странами" tip="Считаются подборы стран, проекты и заявки клиента без страны." data-l-filter="client-list|" data-cnt="lnk.linked=1">Заявок</hb-option>
+    <hb-option value="apps" count="21" note="без заявок клиента со странами" tip="Считаются подборы стран, проекты и заявки клиента без страны." data-cnt="lnk.linked=1">Заявок</hb-option>
   </hb-stat-filters>
 
   <hb-notice slot="notice" tone="warn" icon="info" title="Чего в списке нет">Заявки без разобранного телефона.<hb-info-tip text="Подошло клиентов 5, показано 5. У заявок без разобранного телефона нет ключа склейки."></hb-info-tip></hb-notice>
@@ -74,21 +70,6 @@
   <hb-list-foot slot="foot" cursor text="Показано 5 из 5" page="1" page-size="50"></hb-list-foot>
 </hb-list-screen>
 
-<!-- ============ Откуда открывается карточка: имя клиента - ссылка (BIT-145 V2 п.17) ============ -->
-<hb-panel title="Откуда открывается" id="entries">
-  <div class="stack">
-    <p class="note">Имя клиента везде ведёт сюда.<hb-info-tip text="Ссылка в иерархии «B2B агентов», в списке, в карточке заявки, в «Клиентах B2B агентов». Дополнительно: «досье клиента» в «Переписках без хозяина» и «Открыть клиента» в конфликтах распределения."></hb-info-tip></p>
-    <hb-app-tree>
-      <hb-node title="ОАЭ, Таиланд, Испания" kind="request" number="58210" po="PO-10482" status="in-work" name="Андрей Морозов" client-href="#card" client-roles="admin rpo mpo mi" phone="+971 50 *** ** 01" date="9 декабря" sourcer="Ирина Соколова" sourcer-href="37-agenty-list.html" sourcer-company="Prime Realty" sourcer-roles="admin rpo mpo mi" meta="Источник: кабинет агента" data-card="req:58210"></hb-node>
-    </hb-app-tree>
-    <div class="row--gap">
-      <a class="btn btn--s" href="12-zayavki-b2b.html" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-network"/></svg>Иерархия B2B</a>
-      <a class="btn btn--s" href="14-zayavki-b2b-clients.html" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Клиенты B2B</a>
-      <a class="btn btn--s" href="29-perepiski-orphan.html" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Без хозяина</a>
-      <a class="btn btn--s" href="17-zayavki-routing.html" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-git-compare-arrows"/></svg>Конфликты распределения</a>
-    </div>
-  </div>
-</hb-panel>
 
 <!-- ============ Карточка клиента ============ -->
 <hb-sec-head title="Карточка клиента" id="card"></hb-sec-head>
@@ -97,7 +78,7 @@
   <hb-card-head data-card-head eyebrow="Клиент" title="Андрей Морозов" data-f-title="$.name">
     <hb-badge slot="badges" tone="warn" icon="users" data-show-if="$.dup=1">Дубль от разных агентов</hb-badge>
     <hb-menu slot="actions" icon-only label="Ещё" aria-label="Действия карточки клиента" data-roles="admin rpo mpo mi">
-      <hb-item icon="refresh" data-act="toast:Карточка клиента обновлена">Обновить карточку</hb-item>
+      
       <hb-item icon="network" href="12-zayavki-b2b.html">Панель агентской заявки</hb-item>
       <hb-item icon="message-circle" href="26-perepiski-all.html">Переписка с агентом</hb-item>
       <hb-item icon="user" href="37-agenty-list.html">Участник (агент)</hb-item>

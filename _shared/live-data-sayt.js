@@ -104,7 +104,7 @@ HBLiveDefine({
        },
        "error": {
         "label": "Ошибка",
-        "tone": "overdue"
+        "tone": "err"
        },
        "generated": {
         "label": "Статья сгенерирована",
@@ -172,7 +172,7 @@ HBLiveDefine({
        },
        "rejected": {
         "label": "Отклонена",
-        "tone": "overdue"
+        "tone": "err"
        },
        "archived": {
         "label": "В архиве",

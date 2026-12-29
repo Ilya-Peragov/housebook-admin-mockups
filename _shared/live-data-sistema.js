@@ -26,7 +26,7 @@ HBLiveDefine({
        },
        "closed": {
         "label": "Вход закрыт",
-        "tone": "warn"
+        "tone": "err"
        },
        "nopass": {
         "label": "Пароль не задан",

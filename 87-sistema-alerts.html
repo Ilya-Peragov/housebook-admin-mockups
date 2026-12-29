@@ -1,28 +1,25 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Система · Технические тревоги</title>
-<link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
+<link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="sistema" data-tab="alerts" data-page-roles="admin">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap">
   <button type="button" class="btn btn--acc" data-take-al data-roles="admin">Взять следующую тревогу</button>
-  <button type="button" class="btn" data-roles="admin" data-act="toast:Тревоги обновлены: новых нет"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
 </div>
 
 <p class="note">Тревоги сторожей: что сломалось и кто разбирает.<hb-info-tip text="Журнал тревог от сторожей и автоматических задач. Вернуть тревогу в «открыта» вручную нельзя: она откроется сама, если проблема повторится."></hb-info-tip></p>
 <hb-notice data-mock-only tone="warn" title="Показаны первые 1000" data-roles="admin">Разберите часть, чтобы увидеть остальные.</hb-notice>
 
 <hb-list-screen label="Технические тревоги">
-  <hb-option count="5" selected data-l-filter="alerts-list|alert.st=open,taken" data-cnt="alert.st=open,taken">Требуют внимания</hb-option>
+  <hb-option count="6" selected data-l-filter="alerts-list|" data-cnt="alert.exists=1">Все</hb-option>
+  <hb-option count="5" data-l-filter="alerts-list|alert.st=open,taken" data-cnt="alert.st=open,taken">Требуют внимания</hb-option>
   <hb-option count="2" data-l-filter="alerts-list|alert.st=open" data-cnt="alert.st=open">Открытые</hb-option>
   <hb-option count="3" data-l-filter="alerts-list|alert.st=taken" data-cnt="alert.st=taken">Взятые</hb-option>
   <hb-option count="1" data-l-filter="alerts-list|alert.st=done" data-cnt="alert.st=done">Разобранные</hb-option>
-
-  <hb-stat-filters slot="stats" label="Состояние тревог">
-    <hb-option value="urgent" count="2" note="срочные, ещё живы" tone="warn" data-l-filter="alerts-list|alert.urgent=1" data-cnt="alert.urgent=1 & alert.st=open,taken">Срочные</hb-option>
-    <hb-option value="esc" count="2" note="эскалация: разбор не успел" data-l-filter="alerts-list|alert.esc=1" data-cnt="alert.esc=1 & alert.st=open,taken">С эскалацией</hb-option>
-  </hb-stat-filters>
+  <hb-option count="2" data-l-filter="alerts-list|alert.urgent=1" data-cnt="alert.urgent=1 & alert.st=open,taken">Срочные</hb-option>
+  <hb-option count="2" data-l-filter="alerts-list|alert.esc=1" data-cnt="alert.esc=1 & alert.st=open,taken">С эскалацией</hb-option>
 
   <hb-list-filter-bar slot="filters" search="Источник или текст" for="alerts-list" label="Фильтры тревог">
     <hb-filter label="Состояние" all="Любое">
@@ -133,7 +130,7 @@
   <hb-list-foot data-foot-auto="alerts-list" slot="foot" from="1" to="6" total="6" page="1" pages="1" page-size="30"></hb-list-foot>
 </hb-list-screen>
 
-<div data-live-only>
+<div data-live-only class="stack">
 <hb-panel title="Мои действия на этой странице">
   <p class="note">Что вы сами нажимали и меняли на этой странице. Записи хранятся в этом браузере, другим сотрудникам не видны.</p>
   <hb-day-timeline label="Мои действия на этой странице" data-events="page:sistema-alerts"></hb-day-timeline>
@@ -170,7 +167,7 @@
   <button slot="foot" type="submit" class="btn" data-live-only>Отметить просмотренной</button>
 </hb-drawer>
 
-<hb-confirm id="al-take" title="Взять тревогу?" confirm="Взять" data-act="$.st=taken; $.human=1; $.by=Анна Петрова; log:page:sistema-alerts|alert|user-check|in|Тревога взята|Взял человек: Анна Петрова; toast:Тревога взята: вы разбираете">Тревога получит отметку «взял человек».<hb-info-tip text="Отметка ставится с вашим идентификатором. После этого кнопка «Взять» неактивна."></hb-info-tip></hb-confirm>
+<hb-confirm data-quick id="al-take" title="Взять тревогу?" confirm="Взять" data-act="undo; $.st=taken; $.human=1; $.by=Анна Петрова; log:page:sistema-alerts|alert|user-check|in|Тревога взята|Взял человек: Анна Петрова; toast:Тревога взята: вы разбираете">Тревога получит отметку «взял человек».<hb-info-tip text="Отметка ставится с вашим идентификатором. После этого кнопка «Взять» неактивна."></hb-info-tip></hb-confirm>
 <hb-confirm id="al-resolve" title="Отметить разобранной?" tone="danger" confirm="Разобрано" data-act="$.st=done; log:page:sistema-alerts|alert|check|ai|Тревога разобрана|Вручную не открыть, откроется при повторе; toast:Тревога отмечена разобранной">Вручную не открыть, откроется при повторе.<hb-info-tip text="Сервер откажет, если нарушение ещё живо в последнем прогоне сторожа."></hb-info-tip></hb-confirm>
 
 <section class="mock-notes"><h2>Что на макете</h2>
