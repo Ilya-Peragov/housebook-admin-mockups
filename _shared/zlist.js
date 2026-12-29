@@ -300,6 +300,7 @@
     return Object.keys(seed).filter(function (k) { return seed[k].parent === R && g(k, "exists") !== "0"; }).map(function (k) { return (g(k, "hb") || g(k, "number")) + " " + g(k, "country").split(",")[0]; }).join(", ");
   }
   /* Д30. «Качество обработки»: плашка на каждое нарушение по каждой стране, пусто - нарушений нет */
+  var QSHORT = { nocontact: "Без контакта", fewtries: "Мало попыток", idle: "Без действий" };
   var QUALITY = { nocontact: "Закрыта без контакта", fewtries: "«Не выходит на связь» при малом числе попыток", idle: "Без действий слишком долго" };
   function flags(ent) {
     var seed = window.HBLIVE_DATA.seed, out = [], own = seed[ent];
@@ -376,7 +377,7 @@
     }
     var q = row.querySelector('[data-zl="quality"]');
     if (q) {
-      var html = flags(ent).map(function (f) { return '<span class="badge badge--warn" title="' + esc(f.land) + '">' + esc(QUALITY[f.id]) + "</span>"; }).join("");
+      var html = flags(ent).map(function (f) { return '<span class="badge badge--warn" title="' + esc(f.land) + '">' + esc(QSHORT[f.id]) + '</span><span class="note">' + esc(QUALITY[f.id]) + "</span>"; }).join("");
       if (q.getAttribute("data-sig") !== html) { q.setAttribute("data-sig", html); q.innerHTML = html; }
     }
     if (row.closest("#sorting-list")) {
@@ -506,7 +507,7 @@
     if (screen && TILES[id]) units = units.concat(all("[data-ent]:not(.hbct__row)", screen).filter(function (x) { return !x.closest("dialog") && !x.parentElement.closest(".hbct__row") && /^(req|app|prj):/.test(x.getAttribute("data-ent")); }));
     units.forEach(function (r) {
       var e = r.getAttribute("data-ent") || "";
-      var off = (feed === "act" && id === "orc-list" && r.hasAttribute("data-zl-stale")) || (feed === "act" && id === "orc-list" && r.classList.contains("hbct__row") && !/^(Ждёт одобрения|Заблокировано|Клиент ответил)$/.test(statusText(r))) || (!!chosen && r.classList.contains("hbct__row") && statusText(r) !== chosen) || !hit(id, e) ||
+      var off = (feed === "act" && id === "orc-list" && r.hasAttribute("data-zl-stale")) || (feed === "act" && chosen !== "Выполнено" && id === "orc-list" && r.classList.contains("hbct__row") && !/^(Ждёт одобрения|Заблокировано|Клиент ответил)$/.test(statusText(r))) || (!!chosen && r.classList.contains("hbct__row") && statusText(r) !== chosen) || !hit(id, e) ||
         (!!quality && id === "b2b-list" && !flags(e).some(function (f) { return quality === "any" || f.id === quality; }));
       /* узел дерева не прячем, пока под ним есть подходящая заявка */
       if (off && !r.classList.contains("hbct__row") && all("[data-ent]", r).some(function (c) { return hit(id, c.getAttribute("data-ent")); })) off = false;

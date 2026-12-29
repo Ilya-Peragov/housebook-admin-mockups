@@ -702,7 +702,15 @@
         var tparts = op.arg.split("|"), tid2 = tparts[0].trim().replace(/^#/, ""), tkey = tparts.length > 1 ? tparts.slice(1).join("|").trim() : "";
         var tbtn = findTab(tid2, tkey);
         if (!tbtn) warn("tab: вкладка «" + op.arg + "» не найдена", ctxEl);
-        else { tbtn.click(); try { tbtn.scrollIntoView({ block: "nearest" }); } catch (e) { /* silent-ok: прокрутка необязательна */ } }
+        else {
+          tbtn.click();
+          /* после перерисовки ведём взгляд к открытой вкладке: сначала к началу блока, курсор в поле ответа (на телефоне клавиатуру не открываем) */
+          setTimeout(function (tb) {
+            var pn = doc.getElementById(tb.getAttribute("aria-controls") || ""), ta = pn && pn.querySelector("textarea:not([disabled])");
+            tb.scrollIntoView({ block: "start" });
+            if (ta && window.matchMedia("(pointer: fine)").matches) ta.focus({ preventScroll: true }); else tb.focus({ preventScroll: true });
+          }, 60, tbtn);
+        }
         continue;
       }
       if (op.k === "each") {
@@ -1330,7 +1338,10 @@
       var t = d.getAttribute("data-f-title"), sub = d.getAttribute("data-f-sub");
       if (t) {
         var txt = titleText(t, d), h = d.querySelector(".modal__head h2, .drawer__head h2") || d.querySelector(":scope > .zk-row h2, :scope > h2, :scope > .sec__head h2");
-        if (txt != null && h) {
+        if (txt != null && h && h.textContent.trim() !== txt.trim()) {
+          /* typeset.js оборачивает номера и точки в span: разворачиваем, иначе текст дописывается, а не заменяется */
+          h.querySelectorAll(".nw-code,.sep").forEach(function (s) { s.replaceWith(doc.createTextNode(s.textContent)); });
+          h.normalize();
           var last = h.lastChild;
           if (last && last.nodeType === 3) last.nodeValue = txt;
           else if (!h.children.length) h.textContent = txt;

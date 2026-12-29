@@ -495,7 +495,6 @@ html[data-head-moved][data-card-embed] body.hb .zk-page:has(> [data-card-head]) 
 /* карточки строк на телефоне: текст и плашки переносятся, а не обрезаются краем (что сделать и кому читается целиком) */
 @media (max-width: 767px) {
   html .hb .hbct .hbct__row :is(.hbct__l1, .hbct__l2) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }
-  html .hb .hbct .hbct__row .badge { white-space: normal; max-width: 100%; height: auto; }
   html .hb .hbct .hbct__row .hbct__c > .btn { white-space: normal; max-width: 100%; height: auto; }
   html .hb .hbct .hbct__row .hbct__c > .note:has(+ .btn--icon) { -webkit-line-clamp: 4; }
 }
@@ -511,7 +510,7 @@ html[data-head-moved][data-card-embed] body.hb .zk-page:has(> [data-card-head]) 
 .hb .hbct .hbval--badge { margin: 0; padding: 0; }
 .hb .hbval--badge:is(:hover, :focus-visible) > .badge { box-shadow: 0 0 0 3px var(--hb-line); }
 .hb .hbct .hbval--badge > .badge { min-width: 0; max-width: 100%; padding-inline: 8px 6px; }
-.hb .hbct .hbval--badge > .badge { display: inline-flex; align-items: center; gap: 4px; padding-block: 6px; white-space: normal; line-height: 14px; }
+.hb .hbct .hbval--badge > .badge { display: inline-flex; align-items: center; gap: 4px; padding-block: 6px; line-height: 14px; }
 .hb .hbct.is-mx .hbval--badge > .badge { white-space: nowrap; }
 /* вторая строка клиента на широком экране в одну: строка таблицы ниже */
 @media (min-width: 1280px) { .hb .hbct.is-fit .hbct__c .hbct__l2.zk-nw-w { display: block; white-space: nowrap; } }
@@ -753,7 +752,7 @@ body[data-section="zayavki"] section.stack:has(.hblbar) .admapp__bar > .seg > bu
 /* кнопки строки друг под другом: колонка «Статус» ничем не закрыта на 1440 */
 @media (min-width: 768px) { body[data-section="zayavki"] .hb .hbct__row > .hbct__acts, body[data-section="zayavki"] .hbct__row > .hbct__acts { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; } }
 .hb[data-section="zayavki"] [data-zl="quality"] { min-width: 0; max-width: 100%; }
-.hb[data-section="zayavki"] [data-zl="quality"] .badge { white-space: normal; min-width: 0; max-width: 110px; height: auto; }
+.hb[data-section="zayavki"] [data-zl="quality"] .badge { min-width: 0; }
 /* «Заявки»: не меньше четырёх строк на 1440x900 (длинный текст сообщения в две строки, полный - по подсказке и в карточке) */
 .hb[data-section] #orc-list .hbct__c[data-label="Шаблон и текст"] > * { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
 .hb[data-section] #orc-list .hbct__c[data-label="Шаблон и текст"] > :last-child { -webkit-line-clamp: 2; }
@@ -778,24 +777,23 @@ body[data-section="zayavki"] section.stack:has(.hblbar) .admapp__bar > .seg > bu
 @media (max-width: 720px) { .hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv > div { grid-template-columns: 120px minmax(0, 1fr); } }
 .hb[data-section] .hbct__row > .hbct__c[data-label="Телефон"] :is(.hbct__l1, .hbval) { white-space: nowrap; }
 @media (min-width: 768px) {
-  .hb[data-section="zayavki"] :is(#unc-list, #needs-list) .hbct__c[data-label="Источник"] > .hbct__l2 { min-width: 11em; }
+  .hb[data-section="zayavki"] :is(#unc-list, #needs-list) .hbct__c[data-label="Источник"] > .hbct__l2 { min-width: 10em; }
   .hb[data-section="zayavki"] :is(#b2b-list, #needs-list, #ref-list) .hbct__row > .hbct__c, .hb[data-section="zayavki"] :is(#b2b-list, #needs-list, #ref-list) .hbct__head > * { padding-inline: 6px; }
 }
 .hb[data-section="zayavki"] #ref-list .hbct__head, .hb[data-section="zayavki"] #ref-list .hbct__head * { white-space: normal; }
 .hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__row > .hbct__acts { padding-inline: 4px; }
 .hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__row > .hbct__acts .btn { padding-inline: 6px; }
 .hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__row > .hbct__c, .hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__head > * { padding-inline: 4px; }
-@media (min-width: 768px) { .hb[data-section="zayavki"] #b2b-list .hbct__c[data-label="Источник"] > .hbct__l2 { min-width: 7.8em; } .hb[data-section="zayavki"]  .hb[data-section="zayavki"] #b2b-list [data-zl="quality"] { max-width: 116px; } }
+@media (min-width: 768px) { .hb[data-section="zayavki"] #b2b-list .hbct__c[data-label="Источник"] > .hbct__l2 { min-width: 7.8em; } .hb[data-section="zayavki"]  }
 /* п. 19: чтобы «Качество обработки» и «Агент» помещались, агент, партнёр и этап переносятся по словам */
-.hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c:is([data-label="Агент"], [data-label="Партнёр"], [data-label="Этап и страна"]) :is(.hbct__l1, .hbct__l2, .badge) { white-space: normal !important; height: auto; }
+.hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c:is([data-label="Агент"], [data-label="Партнёр"], [data-label="Этап и страна"]) :is(.hbct__l1, .hbct__l2) { white-space: normal !important; height: auto; }
 .hb[data-section="zayavki"] #unc-list .hbct__row > .hbct__c, .hb[data-section="zayavki"] #unc-list .hbct__head > * { padding-inline: 2px; }
 .hb[data-section="zayavki"] #unc-list .hbct__row > .hbct__c:first-child, .hb[data-section="zayavki"] #unc-list .hbct__head > :first-child { padding-inline-start: 8px; }
 .hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c, .hb[data-section="zayavki"] #b2b-list .hbct__head > * { padding-inline: 2px; }
 .hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c:first-child, .hb[data-section="zayavki"] #b2b-list .hbct__head > :first-child { padding-inline-start: 8px; }
-.hb[data-section="zayavki"] #b2b-list .hbct__c[data-label="Качество обработки"] .badge { max-width: 120px; }
 @media (min-width: 768px) { .hb[data-section="zayavki"] #b2b-list .hbct__row > :is(.hbct__c, .hbct__acts) { padding-block: 3px; } }
 .hb[data-section="zayavki"] #needs-list .hbct__row > .hbct__c, .hb[data-section="zayavki"] #needs-list .hbct__head > * { padding-inline: 4px; }
-@media (max-width: 720px) { .hb[data-section="zayavki"] #closer-list .hbct__c[data-label="Closer"] :is(.badge, .btn) { white-space: normal; max-width: 100%; height: auto; } }
+@media (max-width: 720px) { .hb[data-section="zayavki"] #closer-list .hbct__c[data-label="Closer"] .btn { white-space: normal; max-width: 100%; height: auto; } }
 /* 390: кнопки строки под значениями (не поверх номера), партнёр не сжат в узкую колонку */
 @media (max-width: 720px) {
   .hb[data-section="zayavki"] .hbct[data-short] .hbct__row > .hbct__acts, .hb[data-section="zayavki"] .hbct__row > .hbct__acts { position: static; grid-column: 1 / -1; order: 99; flex-wrap: wrap; justify-content: flex-end; }
@@ -814,3 +812,10 @@ body[data-section="zayavki"] section.stack:has(.hblbar) .admapp__bar > .seg > bu
 }
 @media (min-width: 1200px) { .hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c { row-gap: 0; gap: 0; } .hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c > :is(.hbct__l1, .hbct__l2) { margin: 0; line-height: 20px; min-height: 0; } .hb[data-section="zayavki"] #b2b-list .zl-tel > button.hbval { min-height: 0; height: 20px; padding-block: 0; margin-block: 0; } }
 @media (min-width: 1200px) { .hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__acts { gap: 4px; row-gap: 4px; } .hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__acts .btn { height: 28px; min-height: 0; } .hb[data-section="zayavki"] #b2b-list .hbct__acts:has([data-zl-ok]:not(.zl-no)) > [data-open="chat-agent"] { display: none; } }
+/* подписи шапки по одной верхней линии; телефон той же высоты строки, что имя; у шапки карточки одна рамка */
+@media (min-width: 768px) { .hb[data-section="zayavki"] .hbct__head > * { align-self: stretch; align-content: start; align-items: flex-start; padding-block: 6px !important; } }
+.hb[data-section="zayavki"] .hbct__row .zl-tel { margin: 0; line-height: 20px; }
+.hb[data-section="zayavki"] .hbct__row .zl-tel > button.hbval { min-height: 0; height: 20px; padding-block: 0; margin-block: 0; }
+.hb [data-zk="head"].panel { border: 0; box-shadow: none; }
+@media (min-width: 768px) { .hb[data-section="zayavki"] .hbct__head { padding-block: 0; } .hb[data-section="zayavki"] .hbct__head > * .sort { min-height: 0; height: auto; padding-block: 0; line-height: 18px; align-items: flex-start; } .hb[data-section="zayavki"] .hbct__head > * > .check { min-height: 0; margin: 0; } }
+@media (min-width: 768px) { .hb[data-section="zayavki"] .hbct__head > * { margin-block: 0 !important; } }

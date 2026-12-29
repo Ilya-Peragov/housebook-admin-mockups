@@ -90,7 +90,7 @@
       waiting: { label: "Ждёт принятия", tone: "warn" },
       accepted: { label: "Принята", tone: "ok" },
       refused: { label: "Отказался", tone: "err" },
-      timeout: { label: "Не принял за срок", tone: "warn" }
+      timeout: { label: "Не принят", tone: "warn" }
     } },
     partner: { values: partners },
     owner: { values: staff },
@@ -231,7 +231,7 @@
         assigned: { label: "Клиент назначен", tone: "won" },
         manual: { label: "Назначено вручную", tone: "won" },
         none: { label: "Никто не подошёл", tone: "overdue" },
-        timeout: { label: "Не принял за срок", tone: "overdue" },
+        timeout: { label: "Не принят", tone: "overdue" },
         refused: { label: "Отказался", tone: "refused" }
       } } } },
       conflict: { fields: { kind: {}, state: { values: { open: { label: "Открыт", tone: "warn" }, resolved: { label: "Разобрано", tone: "ok" } } } } },

@@ -66,6 +66,7 @@
   var run = manage && manage.querySelector("hb-disclose > div");
   if (run) run.appendChild(frag('<div class="stack stack--s" data-zk="steps" data-roles="admin rpo mpo" data-view="fin">' +
     '<div data-show-if="$.sourcer; $.sourcer!=-"><p class="eyebrow">Проверка перед передачей партнёру</p><p class="note" data-zk-ok>Ждёт подтверждения сотрудника Housebook</p><div class="row--gap"><button type="button" class="btn btn--s btn--acc" data-zk-confirm data-act="log:$|status|check|in|Заявка подтверждена|Сотрудник подтвердил заявку перед передачей локальному партнёру; toast:Заявка подтверждена, уходит локальному партнёру">Подтвердить заявку</button></div></div>' +
+    '<hb-textarea id="zk-closer-note" label="Комментарий для клоузера" rows="2" hint="Уходит в карточку заявки локального партнёра. Видят сотрудники Housebook и партнёр."></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#zk-closer-note; log:$|note|message-circle|in|Комментарий для клоузера|{#zk-closer-note}; toast:Комментарий передан клоузеру">Передать клоузеру</button></div>' +
     '<div class="row--gap"><button type="button" class="btn btn--s" data-act="$.mode=text-ai; toast:Клиент возвращён нейросотруднику">Вернуть нейросотруднику</button>' +
     '<button type="button" class="btn btn--s" data-act="log:$|status|send|in|Передана в оркестратор|Задача первого касания поставлена в оркестратор; toast:Заявка передана в оркестратор">В оркестратор</button></div></div>'));
 
@@ -140,11 +141,16 @@
     });
     var body = tree.querySelector("hb-disclose > div");
     if (body) {
-      body.insertBefore(frag('<div class="row--gap" data-roles="admin rpo mpo mi" data-view="fin"><button type="button" class="btn btn--s" data-act="log:$|project|plus|in|Добавлен проект|Housebook added a new project to the application.; toast:Проект добавлен, клиенту и партнёру ушло сообщение">Добавить проект</button>' +
+      body.insertBefore(frag('<div class="row--gap" data-roles="admin rpo mpo mi" data-view="fin"><button type="button" class="btn btn--s" data-open="zk-addprj">Добавить проект</button>' +
         '<button type="button" class="btn btn--s" data-act="log:$|status|message-circle|in|Запрошен статус|Партнёру отправлен запрос статуса; toast:Запрос статуса отправлен партнёру">Запросить статус</button></div>'), body.firstElementChild);
       body.appendChild(frag('<p class="note">При добавлении страны или проекта комиссия по заявке может измениться, пересчёт проходит согласование.</p>'));
     }
   }
+  var addprj = frag('<hb-modal id="zk-addprj" title="Добавить проект"><hb-select id="zk-prj" label="Проект" placeholder="Все проекты, без отбора по стране заявки" search required>' +
+    ["Amberfold Estate · ОАЭ", "Dubai Marina Lantern · ОАЭ", "Marina Heights · ОАЭ", "Marina Sorrel · ОАЭ", "Seaside Residences · Таиланд", "Palm Shore Villas · Таиланд", "Costa Verde Homes · Испания"]
+      .map(function (n) { return '<hb-option value="' + n + '">' + n + "</hb-option>"; }).join("") +
+    '</hb-select><button slot="foot" type="button" class="btn btn--acc" data-act="need:#zk-prj; log:$|project|plus|in|Добавлен проект|{#zk-prj}. Housebook added a new project to the application.; close; toast:Проект добавлен, клиенту и партнёру ушло сообщение">Добавить</button></hb-modal>');
+
   var money = frag('<section class="panel" data-roles="admin fin rpo" data-zk="money"' + ' data-show-if="$.sourcer; $.sourcer!=-"><hb-disclose summary="Комиссия по заявке" open><div class="stack stack--s"><hb-kv>' +
     fact("Доля агента", "По типу заявки") + fact("Статус расчёта", "На согласовании") + fact("Сумма", "Не рассчитана") + fact("Примечание", "Пересчитывается после смены типа заявки") +
     '</hb-kv><div class="row--gap"><button type="button" class="btn btn--s" data-act="toast:Оспаривание комиссии появится позже">Оспорить</button></div></div></hb-disclose></section>');
@@ -155,7 +161,7 @@
     '</hb-kv><p class="note">Статусы отмечает локальный партнёр в своём кабинете, документы остаются там и в Bitrix.</p></div></hb-disclose></section>');
 
   /* 5. порядок сверху вниз, одна колонка */
-  var order = [head, agent, manage, client, tree, deal, money, score, comments, history, chat, heat, quality, closer, src];
+  var order = [head, agent, manage, client, tree, deal, money, score, comments, history, chat, heat, quality, closer, src, addprj];
   var col = frag('<div class="stack"></div>');
   order.forEach(function (x) { if (x) col.appendChild(x); });
   grid.parentElement.insertBefore(col, grid);

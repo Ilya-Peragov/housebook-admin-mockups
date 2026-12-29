@@ -65,7 +65,7 @@ HBLiveDefine({ types: { bk: { fields: { state: { values: { active: { label: "Б�
 
 /* 16 «Потерянные у партнёра»: строка помнит, кто пропустил заявку (lostBy, lostHow), а карточка показывает, кто ведёт её сейчас.
    HB-30133 по 16 переназначена 06.12.2026 09:47 на Рашида Хана (Gulf Key Realty): так и в карточке и на 17 (конфликт 2). */
-HBLiveDefine({ types: { app: { fields: { lostHow: { values: { timeout: { label: "Не принял за срок", tone: "warn" }, refused: { label: "Отказался", tone: "err" } } } } } }, seed: {
+HBLiveDefine({ types: { app: { fields: { lostHow: { values: { timeout: { label: "Не принят", tone: "warn" }, refused: { label: "Отказался", tone: "err" } } } } } }, seed: {
   "app:HB-30133": {"cnContact":"дозвона ещё нет","partner":"partner:gulf-key","partnerFull":"Рашид Хан (Gulf Key Realty)","accept":"accepted","acceptedAt":"06.12.2026 09:58","acceptSla":"11 из 15 мин","sla":"ok","status":"qualification","step":"contact","stage":"trying","stReason":"Партнёр принял заявку и связывается с клиентом","stBy":"Сергей Ким, 06.12.2026","pausedFrom":"contact","lostBy":"partner:emirates-homes","lostHow":"timeout"},
   "app:HB-30169": {"lostBy":"partner:emirates-homes","lostHow":"timeout"},
   "app:HB-30127": {"lostBy":"partner:emirates-homes","lostHow":"refused"}
