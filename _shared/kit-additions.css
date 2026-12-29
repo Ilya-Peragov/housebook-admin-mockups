@@ -752,4 +752,65 @@ body[data-section="zayavki"] section.stack:has(.hblbar) .admapp__bar > .seg > bu
 .hb[data-section="zayavki"] .phead__row:has(> .hbtop) > .phead__main { flex: 1 1 320px; }
 /* кнопки строки друг под другом: колонка «Статус» ничем не закрыта на 1440 */
 @media (min-width: 768px) { body[data-section="zayavki"] .hb .hbct__row > .hbct__acts, body[data-section="zayavki"] .hbct__row > .hbct__acts { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; } }
-.hb[data-section="zayavki"] [data-zl="quality"] .badge { white-space: normal; max-width: 190px; }
+.hb[data-section="zayavki"] [data-zl="quality"] { min-width: 0; max-width: 100%; }
+.hb[data-section="zayavki"] [data-zl="quality"] .badge { white-space: normal; min-width: 0; max-width: 110px; height: auto; }
+/* «Заявки»: не меньше четырёх строк на 1440x900 (длинный текст сообщения в две строки, полный - по подсказке и в карточке) */
+.hb[data-section] #orc-list .hbct__c[data-label="Шаблон и текст"] > * { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+.hb[data-section] #orc-list .hbct__c[data-label="Шаблон и текст"] > :last-child { -webkit-line-clamp: 2; }
+.hb[data-section="zayavki"] [data-zl-clients] td { vertical-align: top; }
+@media (min-width: 768px) { .hb[data-section="zayavki"] [data-zl-clients] td[data-label="Телефон"], .hb[data-section="zayavki"] [data-zl-clients] td[data-label="Первая передача"] { white-space: nowrap; } .hb[data-section="zayavki"] [data-zl-clients] th { white-space: normal; } }
+.hb[data-section="zayavki"] #ref-list .hbct__l1 { white-space: normal; }
+.hb[data-section="zayavki"] [data-zl-clients] :is(td, th) { padding-inline: 10px; }
+/* «Заявки», списки: номер, дата, источник и имя не обрезаются, телефон и номер не переносятся */
+.hb[data-section] .hbct__row > .hbct__c :is(.hbct__l1, .hbct__l2) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }
+.hb[data-section] .hbct__row > .hbct__c[data-label="Заявка"] :is(.hbct__l1, .hbct__l2), .hb[data-section] .hbct__row .zl-tel > .hbval { white-space: nowrap; }
+.hb[data-section="zayavki"] :is(#unc-list, #unc-done) .hbct__row > .hbct__c, .hb[data-section="zayavki"] :is(#unc-list, #unc-done) .hbct__head > * { padding-inline: 6px; }
+/* карточка: подпись фиксированной ширины, значение сразу рядом, все по одной вертикали */
+.hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); justify-content: start; align-items: baseline; column-gap: 12px; padding: 6px 0; }
+.hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv dt { grid-column: 1; }
+.hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv dd { grid-column: 2; margin: 0; text-align: start; overflow-wrap: anywhere; }
+.hb [data-zk="head"] .zk-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: 28px 24px; align-items: start; }
+.hb [data-zk="head"] .zk-col > .eyebrow { margin-block-end: 6px; }
+.hb [data-zk="head"] .zk-col .kv > div { grid-template-columns: 120px minmax(0, 1fr); }
+.hb [data-zk="head"] .zk-col--client .kv > div { grid-template-columns: 76px minmax(0, 1fr); }
+.hb [data-zk="head"] .zk-col .btn { min-height: 28px; padding-block: 2px; padding-inline: 8px; }
+@media (max-width: 900px) { .hb [data-zk="head"] .zk-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv > div { grid-template-columns: 120px minmax(0, 1fr); } }
+.hb[data-section] .hbct__row > .hbct__c[data-label="Телефон"] :is(.hbct__l1, .hbval) { white-space: nowrap; }
+@media (min-width: 768px) {
+  .hb[data-section="zayavki"] :is(#unc-list, #needs-list) .hbct__c[data-label="Источник"] > .hbct__l2 { min-width: 11em; }
+  .hb[data-section="zayavki"] :is(#b2b-list, #needs-list, #ref-list) .hbct__row > .hbct__c, .hb[data-section="zayavki"] :is(#b2b-list, #needs-list, #ref-list) .hbct__head > * { padding-inline: 6px; }
+}
+.hb[data-section="zayavki"] #ref-list .hbct__head, .hb[data-section="zayavki"] #ref-list .hbct__head * { white-space: normal; }
+.hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__row > .hbct__acts { padding-inline: 4px; }
+.hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__row > .hbct__acts .btn { padding-inline: 6px; }
+.hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__row > .hbct__c, .hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__head > * { padding-inline: 4px; }
+@media (min-width: 768px) { .hb[data-section="zayavki"] #b2b-list .hbct__c[data-label="Источник"] > .hbct__l2 { min-width: 7.8em; } .hb[data-section="zayavki"]  .hb[data-section="zayavki"] #b2b-list [data-zl="quality"] { max-width: 116px; } }
+/* п. 19: чтобы «Качество обработки» и «Агент» помещались, агент, партнёр и этап переносятся по словам */
+.hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c:is([data-label="Агент"], [data-label="Партнёр"], [data-label="Этап и страна"]) :is(.hbct__l1, .hbct__l2, .badge) { white-space: normal !important; height: auto; }
+.hb[data-section="zayavki"] #unc-list .hbct__row > .hbct__c, .hb[data-section="zayavki"] #unc-list .hbct__head > * { padding-inline: 2px; }
+.hb[data-section="zayavki"] #unc-list .hbct__row > .hbct__c:first-child, .hb[data-section="zayavki"] #unc-list .hbct__head > :first-child { padding-inline-start: 8px; }
+.hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c, .hb[data-section="zayavki"] #b2b-list .hbct__head > * { padding-inline: 2px; }
+.hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c:first-child, .hb[data-section="zayavki"] #b2b-list .hbct__head > :first-child { padding-inline-start: 8px; }
+.hb[data-section="zayavki"] #b2b-list .hbct__c[data-label="Качество обработки"] .badge { max-width: 120px; }
+@media (min-width: 768px) { .hb[data-section="zayavki"] #b2b-list .hbct__row > :is(.hbct__c, .hbct__acts) { padding-block: 3px; } }
+.hb[data-section="zayavki"] #needs-list .hbct__row > .hbct__c, .hb[data-section="zayavki"] #needs-list .hbct__head > * { padding-inline: 4px; }
+@media (max-width: 720px) { .hb[data-section="zayavki"] #closer-list .hbct__c[data-label="Closer"] :is(.badge, .btn) { white-space: normal; max-width: 100%; height: auto; } }
+/* 390: кнопки строки под значениями (не поверх номера), партнёр не сжат в узкую колонку */
+@media (max-width: 720px) {
+  .hb[data-section="zayavki"] .hbct[data-short] .hbct__row > .hbct__acts, .hb[data-section="zayavki"] .hbct__row > .hbct__acts { position: static; grid-column: 1 / -1; order: 99; flex-wrap: wrap; justify-content: flex-end; }
+  .hb[data-section="zayavki"] .hbct__row > .hbct__c[data-label="Партнёр"] { grid-column: span 2; }
+}
+.hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv.zk-kv2 > div { grid-template-columns: 120px minmax(0, 1fr); }
+.hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv.zk-kv2 > div[data-stack] { grid-template-columns: minmax(0, 1fr); }
+.hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv.zk-kv2 > div[data-stack] > * { grid-column: 1; }
+.hb [data-zk="head"] { container-type: inline-size; }
+@container (max-width: 1040px) { .hb [data-zk="head"] .zk-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 640px) { .hb [data-zk="head"] .zk-cols { grid-template-columns: minmax(0, 1fr); } }
+/* B2B: плитки в одну строку, чтобы на 1440x900 было видно четыре заявки */
+@media (min-width: 1200px) {
+  .hb[data-section="zayavki"] #b2b-screen [data-zl-tiles] button { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding-block: 6px; min-height: 0; }
+  .hb[data-section="zayavki"] #b2b-screen [data-zl-tiles] button > * { margin: 0; }
+}
+@media (min-width: 1200px) { .hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c { row-gap: 0; gap: 0; } .hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c > :is(.hbct__l1, .hbct__l2) { margin: 0; line-height: 20px; min-height: 0; } .hb[data-section="zayavki"] #b2b-list .zl-tel > button.hbval { min-height: 0; height: 20px; padding-block: 0; margin-block: 0; } }
+@media (min-width: 1200px) { .hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__acts { gap: 4px; row-gap: 4px; } .hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__acts .btn { height: 28px; min-height: 0; } .hb[data-section="zayavki"] #b2b-list .hbct__acts:has([data-zl-ok]:not(.zl-no)) > [data-open="chat-agent"] { display: none; } }

@@ -8,12 +8,16 @@
   var DROP = /^(src|source|origin|chan|form|ls|country|place|type|partner|id|application|parent)$/;
   /* свои колонки страницы, без которых на ней нечего делать или которых требует ТЗ: остаются включёнными */
   var KEEP = {
-    "unc-list": ["owner", "email", "mode", "utm", "camp", "cont"], "unc-done": ["email", "mode", "utm", "camp", "cont", "owner"], "unc-done-live": ["email", "mode", "utm", "camp", "cont", "owner"],
+    "unc-list": ["phone", "email", "mode", "owner"], "unc-done": ["email", "mode", "utm", "camp", "cont", "owner"], "unc-done-live": ["email", "mode", "utm", "camp", "cont", "owner"],
     "cold-list": ["who", "comment"], "needs-list": ["reason"], "spam-list": ["reasons"], "orc-list": ["msg"], "media-list": ["adp", "adpl"], "b2b-list": ["sourcer", "quality"], "closer-lost": ["reason"], "sub-platform-tbl": ["sourcer"], "sub-needs-tbl": ["why"]
   };
   var ORDER = ["Ждёт разбора", "Неразобранная", "Новая", "Новый", "Не взята", "Установление контакта", "Контакт", "Квалификация", "В квалификации", "В работе", "Обзванивают", "Дозвонились", "Подбор", "Показ", "Показы", "Бронь", "Договор", "Договор SPA", "Передана дальше", "Покупка закрыта", "Обработана", "Пауза", "Отложили покупку", "Отказ", "Потеряна", "Потеря", "Спам"];
   var CAT = { "Messengers": "Мессенджеры", "Social Media": "Соцсети", "Platform": "Платформа", "Landing Pages": "Лендинги" };
   var KIND = { request: "Request", country: "Country Selection", project: "Project" };
+  var COLD = [["cl_8f31k2", "Аркадий Лебедев", "+971 50 000 01 12"], ["cl_bd0c93", "Бауыржан Нурпеисов", "+7 700 000 01 12"], ["cl_b078e3", "Виталий Сидоров", "+971 55 000 00 13"], ["cl_53d0f0", "Глеб Ковалёв", "+971 50 000 00 14"],
+    ["cl_712069", "Даниил Беляев", "+7 701 000 01 15"], ["cl_b4ff9f", "Ефим Панин", "+7 702 000 00 16"], ["cl_1b4c40", "Ждан Тимофеев", "+971 52 000 00 17"], ["cl_498daf", "Зиновий Назаров", "+7 705 000 00 18"]];
+  var cold = false;
+  var NARROW = { app: "104px", source: "128px", stage: "128px", partner: "92px", status: "128px", quality: "150px", sourcer: "130px" };
   var MODE = { "text-ai": "Text AI", "voice-ai": "Voice AI", staff: "Live Manager" };
 
   function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -47,7 +51,7 @@
     var order = ["id", "place", "status", "src", "parent", "partner", "date"];
     order = order.filter(function (k) { return keys.indexOf(k) >= 0; }).concat(keys.filter(function (k) { return !/^(client|type)$/.test(k) && order.indexOf(k) < 0; }));
     var on = /^(id|place|status|src|parent|partner)$/;
-    var label = { id: "Заявка, тип", place: "Страна, проект", parent: "Родитель", partner: "Closer" };
+    var label = { id: "Заявка", place: "Тип, страна, проект", parent: "Родитель", partner: "Closer" };
     kids(t, "hb-row").forEach(function (r) {
       var cells = kids(r, "hb-cell"), ref;
       /* клиент в одной ячейке с номером заявки (на рисунке колонка «Заявка»): так все колонки видны без прокрутки */
@@ -57,8 +61,10 @@
         var next = n.nextSibling; if (next && next.nodeType === 3) next.textContent = next.textContent.replace(/^\s*·\s*/, "");
         n.remove();
       });
-      var tp = cells[keys.indexOf("type")];
-      if (tp && idc) while (tp.firstChild) idc.appendChild(tp.firstChild);
+      if (idc) all(".hbct__l2, .hbct__l1", idc).forEach(function (n) { if (/^PO-\d+$/.test(n.textContent.trim())) n.remove(); });
+      /* тип стоит над страной: ячейка заявки ниже, на 1440x900 видно четыре строки */
+      var tp = cells[keys.indexOf("type")], pl = cells[keys.indexOf("place")];
+      if (tp && pl) { while (tp.lastChild) pl.insertBefore(tp.lastChild, pl.firstChild); }
       var row = order.map(function (k) { return cells[keys.indexOf(k)] || frag("<hb-cell></hb-cell>"); });
       cells.forEach(function (c) { c.remove(); });
       ref = r.firstElementChild;
@@ -90,13 +96,14 @@
     var client = keys.filter(function (k) { return /^(client|name)$/.test(k); })[0] || keys[1] || keys[0];
     var status = keys.filter(function (k) { return /^(status|statusMode|state|outcome)$/.test(k); })[0];
     var has = function (label) { return cols.some(function (c) { return c.getAttribute("label") === label; }); };
-    var head = ["app", client, "source", "stage", "partner", status || "status"];
+    var head = /^unc-/.test(t.id) ? ["app", client, "phone", "email", "mode", "source", status || "status", "owner"] : ["app", client, "source", "stage", "partner", status || "status"];
+    head = head.filter(function (k) { return keys.indexOf(k) >= 0 || NEW[k]; });
     var own = keys.filter(function (k) { return head.indexOf(k) < 0 && !DROP.test(k); });
     var extra = ["adp", "adpl", "sourcer", "utm", "mode", "up", "children"].concat(t.id === "b2b-list" ? ["quality"] : []).concat(t.id === "cold-list" ? ["comment"] : []).filter(function (k) {
       return keys.indexOf(k) < 0 && !has(NEW[k][0]) && !(k === "adp" && has("Медиапартнёр") && t.id !== "media-list") && !(k === "children" && has("Дочерние"));
     });
     if (t.id === "media-list") { own = own.filter(function (k) { return k !== "adProvider"; }); }
-    var order = head.concat(own.filter(function (k) { return keep.indexOf(k) >= 0; }), extra.filter(function (k) { return keep.indexOf(k) >= 0; }),
+    var order = head.concat(t.id === "b2b-list" ? ["quality"] : [], own.filter(function (k) { return keep.indexOf(k) >= 0; }), extra.filter(function (k) { return keep.indexOf(k) >= 0; }),
       own.filter(function (k) { return keep.indexOf(k) < 0; }), extra.filter(function (k) { return keep.indexOf(k) < 0; }));
     order = order.filter(function (k, i) { return order.indexOf(k) === i; });
     var newCols = order.map(function (k) {
@@ -108,6 +115,8 @@
       if (head.indexOf(k) >= 0) { c.removeAttribute("primary"); if (k === client) { c.setAttribute("primary", ""); c.setAttribute("label", "Клиент"); c.setAttribute("width", "minmax(150px, 1fr)"); }
         else if (NEW[k === status ? "status" : k]) c.setAttribute("width", NEW[k === status ? "status" : k][1]); }
       if (k === status) c.setAttribute("label", "Статус");
+      /* «Качество обработки» видно без прокрутки вбок: соседние колонки уже */
+      if (t.id === "b2b-list" && NARROW[k]) c.setAttribute("width", NARROW[k]);
       return c;
     });
     /* строки-шаблоны (<template data-repeat>) переставляются так же, иначе их ячейки разъезжаются с шапкой */
@@ -132,10 +141,16 @@
           ["Выключить по заявке", "$.status=stopped; toast:Оркестратор выключен по этой заявке, следующие шаги не выполнятся; undo"], ["Заменить шаг на прозвон", "toast:Шаг заменён: вместо сообщения задача прозвона"]]
           .forEach(function (x) { m.appendChild(frag('<hb-item data-roles="admin rpo" data-act="' + x[1] + '">' + x[0] + "</hb-item>")); });
       });
-      if (t.id === "unc-list") r.insertBefore(frag('<button slot="actions" type="button" class="btn btn--s btn--danger" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.card.status=spam; toast:Заявка убрана из списка как спам; undo">Удалить</button>'), kids(r, "hb-menu")[0] || null);
+      /* «Удалить» в меню строки: красная кнопка в каждой строке кричала */
+      if (t.id === "unc-list") {
+        var more0 = kids(r, "hb-menu")[0] || r.appendChild(frag('<hb-menu slot="actions" icon-only label="Ещё" data-roles="admin rpo mpo mi"></hb-menu>'));
+        more0.appendChild(frag('<hb-item icon="copy" data-act="toast:Телефон скопирован">Скопировать телефон</hb-item>'));
+        more0.appendChild(frag('<hb-item icon="trash-2" tone="danger" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.card.status=spam; toast:Заявка убрана из списка как спам; undo">Удалить</hb-item>'));
+      }
       if (!r.hasAttribute("foreign") && r.getAttribute("open") !== null || r.hasAttribute("data-card-row"))
         r.insertBefore(frag('<button slot="actions" type="button" class="btn btn--s" data-hb-proxy data-zl-more>Подробнее</button>'), kids(r, "hb-menu")[0] || null);
       if (CHAT[t.id] && (r.hasAttribute("data-card-row"))) r.insertBefore(frag(CHAT[t.id]), kids(r, "hb-menu")[0] || null);
+      if (t.id === "b2b-list" && r.hasAttribute("data-card-row") && !r.hasAttribute("data-zl-cold")) r.insertBefore(frag('<button slot="actions" type="button" class="btn btn--s btn--acc zl-no" data-roles="admin rpo mpo" data-view="fin" data-zl-ok title="Подтвердить заявку перед передачей партнёру" data-act="toast:Заявка подтверждена, уходит локальному партнёру">Подтвердить</button>'), kids(r, "hb-menu")[0] || null);
     });
     cols.forEach(function (c) { c.remove(); });
     var first = t.firstElementChild;
@@ -174,6 +189,20 @@
       have[ent] = row;
     });
   }
+  /* п. 18: контакты холодной базы стоят в списке B2B только по флажку «Показывать холодную базу» */
+  function addCold(t) {
+    var keys = kids(t, "hb-col").map(function (c) { return c.getAttribute("key"); });
+    COLD.forEach(function (c) {
+      var ent = "req:" + c[0];
+      var cells = keys.map(function (k) {
+        if (/^(client|name)$/.test(k)) return '<span class="hbct__l1">' + c[1] + '</span><span class="hbct__l2">' + c[2] + "</span>";
+        if (/^(status|statusMode)$/.test(k)) return '<hb-badge data-f="$.status" status="new"></hb-badge>';
+        if (k === "sourcer") return NEW.sourcer[2];
+        return '<span class="hbct__l1">-</span>';
+      });
+      t.appendChild(frag('<hb-row data-ent="' + ent + '" key="' + c[0] + '" data-zl-cold data-act="open:card-cold" data-card-row="' + ent + '"><hb-cell>' + cells.join("</hb-cell><hb-cell>") + "</hb-cell></hb-row>"));
+    });
+  }
   /* подписи кнопок иерархии по ТЗ (п. 41): «Написать Sourcer», «Написать Closer»; у стран с партнёром вторая есть всегда */
   all("hb-node").forEach(function (n) {
     var own = kids(n, "button");
@@ -191,30 +220,54 @@
     n.insertBefore(frag('<hb-badge slot="actions" tone="neutral">Добавил: ' + (closer ? "клоузер" : "клиент") + "</hb-badge>"), n.querySelector("hb-node"));
   });
   tables.filter(function (t) { return /^(b2c|b2b|media)-list$/.test(t.id); }).forEach(addRows);
+  tables.filter(function (t) { return t.id === "b2b-list"; }).forEach(addCold);
   tables.forEach(rebuild);
   if (document.getElementById("cl-list")) clientsSummary();
 
   /* п. 85: уникальные клиенты агентов со счётчиками по статусам; нулевые не показываются, строка раскрывается списком заявок */
   function clientsSummary() {
-    var list = document.getElementById("cl-list"), box = frag('<div class="stack stack--s" data-zl-clients></div>');
-    list.parentElement.insertBefore(box, list);
+    var list = document.getElementById("cl-list"), box = frag('<div class="stack stack--s" data-zl-clients></div>'), withCold = false;
+    var bar = document.querySelector('.hblbar[data-for="cl-list"]') || document.querySelector('hb-list-filter-bar[for="cl-list"]');
+    var home = bar && bar.closest("hb-list-screen") ? bar.closest("hb-list-screen") : list;
     var GROUPS = [["Новые", /^new$/], ["В работе", /^(qualification|in-work|selection|showing)$/], ["Отложенные", /^(paused|deferred)$/], ["Потенциальная сделка", /^(booking)$/], ["Сделка завершена", /^(deal|won)$/], ["Закрытые", /^(lost|spam)$/]];
-    document.addEventListener("hb-live-ready", function () {
+    function paintClients() {
       var seed = window.HBLIVE_DATA.seed, by = {};
       Object.keys(seed).forEach(function (k) {
-        if (seed[k].v12 !== "1" && !(seed[k].parent && seed[seed[k].parent] && seed[seed[k].parent].v12 === "1")) return;
+        var isCold = withCold && /^req:cl_/.test(k);
+        if (!isCold && seed[k].v12 !== "1" && !(seed[k].parent && seed[seed[k].parent] && seed[seed[k].parent].v12 === "1")) return;
         if (seed[k].exists === "0") return;
         var root = seed[k].parent && seed[seed[k].parent] ? seed[seed[k].parent] : seed[k];
         while (root.parent && seed[root.parent]) root = seed[root.parent];
         var id = root.client || seed[k].client;
         if (id) (by[id] = by[id] || []).push(k);
       });
-      box.innerHTML = "<p class=\"eyebrow\">Клиенты: " + Object.keys(by).length + "</p>" + Object.keys(by).map(function (id) {
-        var ks = by[id], first = ks.map(function (k) { return String(seed[k].created || ""); }).filter(Boolean).sort(function (a, b) { return a.split(/[ .]/).slice(0, 3).reverse().join("") > b.split(/[ .]/).slice(0, 3).reverse().join("") ? 1 : -1; })[0] || "-";
-        var counts = GROUPS.map(function (gr) { var n = ks.filter(function (k) { return gr[1].test(g(k, "status")); }).length; return n ? gr[0] + ": " + n : ""; }).filter(Boolean);
-        return '<details class="disclose"><summary>' + esc(g(id, "name")) + " · " + esc(g(id, "phone")) + " · первая передача " + esc(first) + " · всего заявок: " + ks.length + " · " + esc(counts.join(", ")) + '</summary><div class="stack stack--s">' +
-          ks.map(function (k) { return '<p class="row--gap"><span>' + esc([g(k, "hb") || g(k, "number"), KIND[g(k, "kind")] || "Request", g(k, "country") || "-", val(g(k, "status")) ? (window.HBLive.get(k, "status") || "") : "", g(k, "created"), g(k, "lastAt")].filter(Boolean).join(" · ")) + '</span> <a class="btn btn--s" href="' + (/^req:/.test(k) ? "22-zayavki-card-request.html" : "23-zayavki-card-cs.html") + '" data-card="' + k + '">Подробнее</a></p>'; }).join("") + "</div></details>";
-      }).join("");
+      var iso = function (d) { return d.split(/[ .]/).slice(0, 3).reverse().join(""); };
+      var cell = function (label, v) { return '<td data-label="' + label + '">' + v + "</td>"; };
+      box.innerHTML = '<div class="row--gap"><p class="eyebrow">Клиенты: ' + Object.keys(by).length + '</p><label class="check"><input type="checkbox" data-zl-clcold' + (withCold ? " checked" : "") + "><span>Показывать холодную базу</span></label></div>" +
+        '<table class="tbl tbl--stack"><thead><tr>' + ["Клиент", "Телефон", "Первая передача", "Всего заявок"].concat(GROUPS.map(function (x) { return x[0]; })).map(function (x) { return "<th>" + x + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        Object.keys(by).map(function (id, i) {
+          var ks = by[id], first = ks.map(function (k) { return String(seed[k].created || "").split(" ")[0]; }).filter(Boolean).sort(function (a, b) { return iso(a) > iso(b) ? 1 : -1; })[0] || "-";
+          return "<tr>" + cell("Клиент", '<button type="button" class="btn btn--s btn--quiet" aria-expanded="false" title="Показать заявки клиента" data-zl-exp="' + i + '">' + esc(g(id, "name")) + "</button>") + cell("Телефон", esc(g(id, "phone"))) + cell("Первая передача", esc(first)) + cell("Всего заявок", ks.length) +
+            GROUPS.map(function (gr) { var n = ks.filter(function (k) { return gr[1].test(g(k, "status")); }).length; return cell(gr[0], n || ""); }).join("") +
+            "</tr>" +
+            '<tr data-zl-sub="' + i + '" hidden><td colspan="10"><div class="stack stack--s">' +
+            ks.map(function (k) { return '<p class="row--gap"><span>' + esc([g(k, "hb") || g(k, "number"), KIND[g(k, "kind")] || "Request", g(k, "country") || "-", val(g(k, "status")) ? (window.HBLive.get(k, "status") || "") : "", g(k, "created"), g(k, "lastAt")].filter(Boolean).join(" · ")) + '</span> <a class="btn btn--s" href="' + (/^req:/.test(k) ? "22-zayavki-card-request.html" : "23-zayavki-card-cs.html") + '" data-card="' + k + '">Подробнее</a></p>'; }).join("") + "</div></td></tr>";
+        }).join("") + "</tbody></table>";
+      all('td[data-label="Телефон"]', box).forEach(function (td) { phoneMenu(null, td); });
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-zl-exp]");
+      if (!b) return;
+      var sub = box.querySelector('[data-zl-sub="' + b.getAttribute("data-zl-exp") + '"]');
+      sub.hidden = !sub.hidden;
+      b.setAttribute("aria-expanded", String(!sub.hidden));
+    });
+    box.addEventListener("change", function (e) { if (e.target.hasAttribute("data-zl-clcold")) { withCold = e.target.checked; paintClients(); } });
+    document.addEventListener("hb-live-ready", function () {
+      var anchor = document.querySelector("[data-zl-tiles]") || document.querySelector(".hblbar") || document.getElementById("cl-list");
+      /* таблица клиентов стоит над плитками и списком заявок */
+      anchor.parentElement.insertBefore(box, anchor);
+      paintClients();
     });
   }
   /* ---------- значения из данных демо ---------- */
@@ -274,27 +327,33 @@
     if (!ent || ent === "$") return;
     var R = request(ent), o = function (f) { return val(R ? g(R, f) : ""); }, own = function (f) { return val(g(ent, f)); };
     var cat = CAT[o("cat")] || o("cat"), lead = o("source") || own("src"), form = o("form");
-    if (!cat && /^orc:/.test(ent)) { cat = "Мессенджеры"; lead = "WhatsApp"; }
+    if (!cat && /^orc:/.test(ent)) { cat = "Мессенджеры"; lead = ent === "orc:t4" ? "Telegram" : "WhatsApp"; }
+    if (/^orc:/.test(ent)) orcNotes(row, ent);
     var num = o("hb") || o("number") || own("deal") || own("po") || ent.split(":")[1];
     var created = o("created") || own("created"), m = /^(\d\d)\.(\d\d)\.(\d{4})\D+(\d\d:\d\d)/.exec(created);
     set(row, "num", num);
     /* где номер под именем рисуют данные, а не разметка: убираем повтор */
     var who = row.querySelector(':scope > .hbct__c[data-label="Клиент"] .hbct__l2');
-    if (who && who.textContent.indexOf(num + " · ") === 0) who.textContent = who.textContent.slice(num.length + 3);
-    all(".hbct__l2", row).forEach(function (x) { var t = x.textContent; if (t.indexOf(num + " · ") === 0) x.textContent = t.slice(num.length + 3); });
+    if (who && !who.children.length && who.textContent.indexOf(num + " · ") === 0) who.textContent = who.textContent.slice(num.length + 3);
+    all(".hbct__l2", row).forEach(function (x) { var t = x.textContent; if (!x.children.length && t.indexOf(num + " · ") === 0) x.textContent = t.slice(num.length + 3); });
     set(row, "date", m ? m[1] + "." + m[2] + " " + m[4] : "");
     set(row, "bx", o("bitrix") && o("bitrix") !== "none" ? "Bitrix: " + o("bitrix") : own("deal") ? "Bitrix: " + own("deal") : "");
-    set(row, "cat", cat || "Не указан");
+    set(row, "cat", cat || (row.closest("#unc-list, #unc-done") ? "" : "Не указан"));
     set(row, "lead", lead === cat ? "" : lead);
-    set(row, "form", form === lead ? "" : form);
+    set(row, "form", form === lead || (form === "Холодная база" && row.closest("#cold-list")) ? "" : form);
     var ts = o("typeSource") || (o("chan") === "b2b" ? "B2B" : o("chan") === "b2c" || o("chan") === "site" ? "B2C" : "");
-    set(row, "ts", ts);
+    set(row, "ts", row.closest("#cold-list, #b2b-list, #needs-list, #unc-list") ? "" : ts);
     var kind = KIND[o("kind")] || (o("kind") === "lead" ? "Request" : ""), land = o("country") || own("country");
     if (!R && /^orc:/.test(ent)) kind = "Request";
     set(row, "kind", kind || "-");
     set(row, "land", land === "не выбрана" ? "" : land);
     var p = R ? g(R, "partner") : "", partner = /^partner:/.test(p) ? g(p, "closer") || g(p, "name") : "";
     set(row, "partner", partner || "-");
+    var ok = row.querySelector("[data-zl-ok]");
+    if (ok) { var wait = !/^partner:/.test(p) && !/^(lost|spam|won|deal)$/.test(g(ent, "status")) && !ok.hasAttribute("data-done"); if (ok.classList.contains("zl-no") === wait) ok.classList.toggle("zl-no", !wait); }
+    if (row.hasAttribute("data-zl-cold") || /^req:cl_/.test(ent)) row.classList.add("zl-cold");
+    oneValue(row);
+    phoneMenu(row, /^unc-/.test((row.closest(".hbct") || {}).id || "") ? row.querySelector(':scope > .hbct__c[data-label="Телефон"]') : null);
     var upId = R ? g(R, "parent") : "";
     set(row, "up", /^(req|app|prj):/.test(upId) ? g(upId, "hb") || g(upId, "number") : "-");
     /* п. 16: ник Telegram рядом с телефоном */
@@ -344,6 +403,49 @@
     }
   }
 
+  function orcNotes(row, ent) {
+    var cell = row.querySelector(':scope > .hbct__c[data-label="Шаблон и текст"]');
+    if (!cell || cell.querySelector("[data-zl-ch]")) return;
+    var add = function (cls, text) { cell.insertBefore(frag('<span class="' + cls + '" data-zl-ch>' + text + "</span>"), cell.firstChild); };
+    if (ent === "orc:t8") { add("hbct__l2 zl-late", "Устаревшая задача: собрана 3 дня назад, на одобрении не висит"); row.setAttribute("data-zl-stale", ""); }
+    add("hbct__l2", "Уйдёт с: " + (ent === "orc:t4" ? "Telegram Housebook" : "Housebook Global"));
+  }
+  /* в строке списка одно значение на строку, служебные коды не показываются */
+  var CODE = /(^|\s)(-|(ld|cl|rq|co|pr|tg|wa|lead)_[0-9a-z]+|PO-\d+)\s*·\s*/g;
+  function oneValue(row) {
+    all(":scope > .hbct__c .hbct__l1, :scope > .hbct__c .hbct__l2", row).forEach(function (el) {
+      if (el.closest('[data-label="Шаблон и текст"], [data-label="Комментарий"]')) return;
+      var w = document.createTreeWalker(el, 4, null), n;
+      while ((n = w.nextNode())) { var clean = n.nodeValue.replace(CODE, "$1"); if (clean !== n.nodeValue) n.nodeValue = clean; }
+      if (!el.children.length && el.textContent.indexOf(" · ") >= 0) {
+        var html = el.textContent.split(" · ").map(esc).join("<br>");
+        el.innerHTML = html;
+      }
+    });
+    if (!row.closest("#unc-list, #unc-done, #unc-done-live")) return;
+    /* п. 21: в списке видны исходные значения источника и utm */
+    var src = row.querySelector(':scope > .hbct__c[data-label="Источник"]'), ent = row.getAttribute("data-ent"), utm = g(ent, "utmLine") || g(ent, "utm");
+    if (src && utm && utm !== "-" && !src.querySelector("[data-zl-utm]")) src.appendChild(frag('<span class="hbct__l2" data-zl-utm>' + esc(utm) + "</span>"));
+    /* email переносится только перед «@» */
+    var mail = row.querySelector(':scope > .hbct__c[data-label="Email"] .hbct__l1');
+    if (mail && !mail.children.length && mail.textContent.indexOf("@") > 0) mail.innerHTML = esc(mail.textContent).replace("@", "<wbr>@");
+    /* телефон стоит своей колонкой */
+    all(':scope > .hbct__c[data-label="Клиент"] > .hbct__l2', row).forEach(function (x) { if (!x.hidden) x.hidden = true; });
+  }
+  /* п. 17: по нажатию на телефон в строке списка меню «Написать» / «Скопировать» */
+  var telSeq = 0;
+  function phoneMenu(row, td) {
+    var cell = td || row.querySelector(':scope > .hbct__c[data-label="Клиент"], :scope > .hbct__c[data-label="Заявка, тип"], :scope > .hbct__c[data-label="Контакт"]');
+    if (!cell || cell.querySelector(".zl-tel")) return;
+    var w = document.createTreeWalker(cell, 4, null), node, m;
+    while ((node = w.nextNode())) if (!node.parentElement.closest("button") && !(node.parentElement.closest("[hidden]") && cell.contains(node.parentElement.closest("[hidden]"))) && (m = /\+\d[\d\s()*-]{7,}\d/.exec(node.nodeValue))) break;
+    if (!node) return;
+    var tel = m[0], id = "zl-tel-" + (++telSeq), rest = node.splitText(m.index);
+    rest.nodeValue = rest.nodeValue.slice(tel.length);
+    /* сам номер остаётся в тексте строки для поиска и читается один раз: видимая копия на кнопке */
+    node.parentNode.insertBefore(frag('<span class="hbmenu zl-tel"><span class="sr-only" aria-hidden="true">' + tel + '</span><button type="button" class="hbval" aria-haspopup="menu" aria-label="Телефон ' + tel + ': написать или скопировать" popovertarget="' + id + '"><span>' + tel + '</span></button>' +
+      '<span id="' + id + '" class="hbmenu__l" role="menu" popover="auto"><button type="button" class="hbmenu__i" role="menuitem" data-zl-write>Написать</button><button type="button" class="hbmenu__i" role="menuitem" data-zl-copy="' + tel + '" data-act="toast:Телефон скопирован">Скопировать</button></span></span>'), rest);
+  }
   /* ---------- отбор по статусу: плитки над списком и первый фильтр ряда, одно состояние ---------- */
   var chosen = "";
   var ownTiles = !document.querySelector("hb-stat-filters");
@@ -352,7 +454,7 @@
   function shownTables() { return zt().filter(function (t) { return t.getClientRects().length; }); }
   function rowsOf(t) { return all(":scope > .hbct__row", t); }
   function mainList() { return zt().filter(function (t) { return TILES[t.id]; })[0] || shownTables()[0] || zt()[0]; }
-  function passes(r) { return !r.matches("[hidden],.is-live-off,.is-live-flt,.is-live-qf,[data-live-hide],.hbct__row--foreign"); }
+  function passes(r) { return !r.matches("[hidden],.is-live-off,.is-live-flt,.is-live-qf,[data-live-hide],.hbct__row--foreign") && (cold || !r.classList.contains("zl-cold")); }
   function hit(id, ent) {
     var d = (TILES[id] || []).filter(function (x) { return x[0] === tile; })[0];
     return !d || !d[2] || d[2](ent);
@@ -369,7 +471,7 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
   function option(v, label, on) { return '<hb-option value="' + esc(v) + '"' + (on ? " selected" : "") + ">" + esc(label) + "</hb-option>"; }
   function controls() {
-    var s = statuses(), sig = s.id + "|" + s.total + "|" + s.names.map(function (k) { return k + s.n[k]; }).join() + "|" + s.kpi.join() + "|" + chosen + "|" + tile + "|" + quality;
+    var s = statuses(), sig = s.id + "|" + s.total + "|" + s.names.map(function (k) { return k + s.n[k]; }).join() + "|" + s.kpi.join() + "|" + chosen + "|" + tile + "|" + quality + "|" + cold;
     if (sig === lastSig) return;
     lastSig = sig;
     var t = document.getElementById(s.id);
@@ -395,6 +497,7 @@
     if (s.id === "orc-list") add('<hb-select aria-label="Лента" small>' + option("act", "Требует действий", feed === "act") + option("all", "Вся лента", feed === "all") + "</hb-select>");
     if (s.id === "b2b-list") add('<hb-select aria-label="Качество обработки" small>' + option("", "Все флаги", !quality) + option("any", "Любой флаг", quality === "any") +
       Object.keys(QUALITY).map(function (k) { return option(k, QUALITY[k], quality === k); }).join("") + "</hb-select>");
+    if (s.id === "b2b-list") add('<hb-check label="Показывать холодную базу"' + (cold ? " checked" : "") + "></hb-check>");
   }
   function filter() {
     var main = mainList(), id = main ? main.id : "";
@@ -403,7 +506,7 @@
     if (screen && TILES[id]) units = units.concat(all("[data-ent]:not(.hbct__row)", screen).filter(function (x) { return !x.closest("dialog") && !x.parentElement.closest(".hbct__row") && /^(req|app|prj):/.test(x.getAttribute("data-ent")); }));
     units.forEach(function (r) {
       var e = r.getAttribute("data-ent") || "";
-      var off = (feed === "act" && id === "orc-list" && r.classList.contains("hbct__row") && !/^(Ждёт одобрения|Заблокировано|Клиент ответил)$/.test(statusText(r))) || (!!chosen && r.classList.contains("hbct__row") && statusText(r) !== chosen) || !hit(id, e) ||
+      var off = (feed === "act" && id === "orc-list" && r.hasAttribute("data-zl-stale")) || (feed === "act" && id === "orc-list" && r.classList.contains("hbct__row") && !/^(Ждёт одобрения|Заблокировано|Клиент ответил)$/.test(statusText(r))) || (!!chosen && r.classList.contains("hbct__row") && statusText(r) !== chosen) || !hit(id, e) ||
         (!!quality && id === "b2b-list" && !flags(e).some(function (f) { return quality === "any" || f.id === quality; }));
       /* узел дерева не прячем, пока под ним есть подходящая заявка */
       if (off && !r.classList.contains("hbct__row") && all("[data-ent]", r).some(function (c) { return hit(id, c.getAttribute("data-ent")); })) off = false;
@@ -420,15 +523,37 @@
   function soon() { clearTimeout(timer); timer = setTimeout(paint, 120); }
   function choose(v) { chosen = v; lastSig = ""; paint(); }
   var css = document.createElement("style");
-  css.textContent = ".is-zl-off,#b2b-list>.hbct__row.is-live-dim,#b2c-list>.hbct__row.is-live-dim,#media-list>.hbct__row.is-live-dim{display:none!important}.zl-late{color:var(--hb-danger,#b3261e)}";
+  css.textContent = ".hbct__acts>.zl-no{display:none!important}#b2b-list:not(.zl-cold-on)>.hbct__row.zl-cold,.is-zl-off,#b2b-list>.hbct__row.is-live-dim,#b2c-list>.hbct__row.is-live-dim,#media-list>.hbct__row.is-live-dim{display:none!important}.zl-late{color:var(--hb-danger,#b3261e)}";
   document.head.appendChild(css);
   document.addEventListener("hb-live-ready", function () {
     soon(); setTimeout(paint, 700);
     new MutationObserver(soon).observe(document.querySelector(".kab__page") || document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden", "data-live-hide"] });
   });
+  document.addEventListener("change", function (e) {
+    if (!e.target.closest || !e.target.closest("[data-zl-filter] .check")) return;
+    cold = e.target.checked;
+    var list = document.getElementById("b2b-list");
+    if (list) list.classList.toggle("zl-cold-on", cold);
+    /* строки холодной базы есть только в «Списке»: включение флажка открывает его */
+    if (cold && list && !list.getClientRects().length) all(".seg button").filter(function (b) { return b.textContent.trim() === "Список"; }).forEach(function (b) { b.click(); });
+    lastSig = ""; paint();
+  });
   document.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target : null;
     if (!t) return;
+    var write = t.closest("[data-zl-write]"), copyTel = t.closest("[data-zl-copy]"), done = t.closest("[data-zl-ok]");
+    if (copyTel && navigator.clipboard) navigator.clipboard.writeText(copyTel.getAttribute("data-zl-copy")).catch(function () {});
+    if (done) { done.setAttribute("data-done", ""); setTimeout(function () { done.classList.add("zl-no"); }, 50); }
+    if (write) {
+      e.preventDefault(); e.stopPropagation();
+      var menu = write.closest("[popover]"); if (menu && menu.hidePopover) menu.hidePopover();
+      var line0 = write.closest(".hbct__row");
+      if (!line0) { var first0 = write.closest("tr").nextElementSibling.querySelector("[data-card]"); first0.click(); return; }
+      var at0 = line0.querySelector(':scope > .hbct__c[data-label="Этап и страна"]');
+      var open0 = all(".hbct__acts button", line0).filter(function (x) { return x.textContent.trim() === "Подробнее"; })[0];
+      (open0 || at0 || line0).click();
+      return;
+    }
     var more = t.closest("[data-zl-more]");
     if (more) {
       e.preventDefault(); e.stopPropagation();

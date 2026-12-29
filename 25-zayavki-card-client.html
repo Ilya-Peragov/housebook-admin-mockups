@@ -16,7 +16,7 @@
 
   <hb-notice slot="notice" tone="warn" icon="info" title="Чего в списке нет">Заявки без разобранного телефона.<hb-info-tip text="Подошло клиентов 5, показано 5. У заявок без разобранного телефона нет ключа склейки."></hb-info-tip></hb-notice>
 
-  <hb-list-filter-bar slot="filters" search="Телефон, имя или номер HB" for="client-list" label="Поиск клиента"></hb-list-filter-bar>
+  <hb-list-filter-bar slot="filters" search="Телефон, имя или номер HB" for="client-list" label="Поиск клиента"><hb-filter data-l-text label="Страна" all="Все страны"><hb-option value="ОАЭ">ОАЭ</hb-option><hb-option value="Таиланд">Таиланд</hb-option><hb-option value="Португалия">Португалия</hb-option><hb-option value="Испания">Испания</hb-option><hb-option value="Турция">Турция</hb-option></hb-filter><hb-filter data-l-text label="Ответственный" all="Все ответственные"><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option></hb-filter></hb-list-filter-bar>
 
   <hb-col-table id="client-list" label="Клиенты" min-width="980px">
     <hb-col key="client" label="Клиент" primary width="minmax(200px, 1.3fr)"></hb-col>
@@ -25,6 +25,7 @@
     <hb-col key="count" label="Обращений" numeric width="110px"></hb-col>
     <hb-col key="agents" label="Агентов" numeric width="90px"></hb-col>
     <hb-col key="last" label="Активность" width="170px"></hb-col>
+    <hb-col key="owner" label="Ответственный" width="150px"></hb-col>
     <hb-row key="morozov" data-ent="client:morozov">
       <hb-cell sort="Андрей Морозов"><a class="hbct__l1" href="25-zayavki-card-client.html?card=client:morozov" data-card="client:morozov" data-roles="admin rpo mpo mi" data-f="$.name" data-f-as="text">Андрей Морозов</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi" data-f="$.name" data-f-as="text">Андрей Морозов</span><span class="hbct__l2">ОАЭ и ещё 4 страны</span></hb-cell>
       <hb-cell><span class="hbct__l1">+971 50 *** ** 01</span></hb-cell>
@@ -32,6 +33,7 @@
       <hb-cell sort="8"><span class="hbct__l1">8</span></hb-cell>
       <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
       <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12.2026 09:06</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell>
     </hb-row>
     <hb-row key="lebedev" data-ent="client:lebedev">
       <hb-cell sort="Владимир Лебедев"><a class="hbct__l1" href="25-zayavki-card-client.html?card=client:lebedev" data-card="client:lebedev" data-roles="admin rpo mpo mi" data-f="$.name" data-f-as="text">Владимир Лебедев</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi" data-f="$.name" data-f-as="text">Владимир Лебедев</span><span class="hbct__l2">Таиланд</span></hb-cell>
@@ -40,6 +42,7 @@
       <hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell>
       <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
       <hb-cell sort="2026-12-13"><span class="hbct__l1">13.12.2026 19:40</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell>
     </hb-row>
     <hb-row key="sidorov" data-ent="client:sidorov">
       <hb-cell sort="Дамир Сидоров"><a class="hbct__l1" href="25-zayavki-card-client.html?card=client:sidorov" data-card="client:sidorov" data-roles="admin rpo mpo mi" data-f="$.name" data-f-as="text">Дамир Сидоров</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi" data-f="$.name" data-f-as="text">Дамир Сидоров</span><span class="hbct__l2">Португалия</span></hb-cell>
@@ -48,6 +51,7 @@
       <hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell>
       <hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell>
       <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026 14:40</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Сергей Ким</span></hb-cell>
     </hb-row>
     <hb-row key="kovaleva" data-ent="client:kovaleva">
       <hb-cell sort="Галина Ковалёва"><a class="hbct__l1" href="25-zayavki-card-client.html?card=client:kovaleva" data-card="client:kovaleva" data-roles="admin rpo mpo mi" data-f="$.name" data-f-as="text">Галина Ковалёва</a><span class="hbct__l1" data-hb-except="admin rpo mpo mi" data-f="$.name" data-f-as="text">Галина Ковалёва</span><span class="hbct__l2">Таиланд</span></hb-cell>
@@ -56,14 +60,16 @@
       <hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell>
       <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
       <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026 12:00</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell>
     </hb-row>
     <hb-row key="noname" data-ent="lnk:rq_u9a11" data-hide-if="$.linked=1">
       <hb-cell sort="имя не записано"><span class="hbct__l1">имя не записано</span><span class="hbct__l2">страна интереса не названа</span></hb-cell>
       <hb-cell><span class="hbct__l1">+66 80 *** ** 11</span></hb-cell>
       <hb-cell><span class="hbct__l1">HB-31040</span></hb-cell>
-      <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
+      <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell>
       <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
       <hb-cell sort="2026-09-14"><span class="hbct__l1">14.09.2026 12:02</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell>
     </hb-row>
   </hb-col-table>
   <hb-list-foot slot="foot" cursor text="Показано 5 из 5" page="1" page-size="50"></hb-list-foot>
@@ -80,6 +86,7 @@
       <hb-item icon="network" href="12-zayavki-b2b.html">Панель агентской заявки</hb-item>
       <hb-item icon="message-circle" href="26-perepiski-all.html">Переписка с агентом</hb-item>
       <hb-item icon="user" href="37-agenty-list.html">Участник (агент)</hb-item>
+      <hb-item icon="user" data-act="toast:Отмечено: это агент. Обращение убрано из клиентов; undo">Это агент: убрать из клиентов</hb-item>
     </hb-menu>
     <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">+971 50 *** ** 01</span></hb-fact>
     <hb-fact label="Страна номера"><span data-cc-fact="country"></span></hb-fact>
