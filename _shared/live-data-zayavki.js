@@ -269,9 +269,9 @@
       "client:lebedev": { name: "Владимир Лебедев", phone: "+7 700 000 00 03" },
       "client:lebedev-e": { name: "Евгений Лебедев", phone: "+971 50 000 00 04", heat: "cold" },
       "client:kovaleva": { name: "Галина Ковалёва", phone: "+7 702 000 00 04", heat: "hot" },
-      "client:sidorov": { name: "Дамир Сидоров", phone: "+34 600 000 000", heat: "warm" },
+      "client:sidorov": { name: "Дамир Сидоров", phone: "+34 600 000 117", heat: "warm" },
       "client:tarasova": { name: "Елизавета Тарасова", phone: "+971 55 000 00 06", heat: "hot" },
-      "client:frolov": { name: "Лев Фролов", phone: "+971 50 000 00 31" },
+      "client:frolov": { name: "Лев Фролов", phone: "+971 50 000 00 32" },
       "client:andreeva": { name: "Мария Андреева", phone: "+7 701 000 00 32" },
       "client:sokolova": { name: "Нина Соколова", phone: "+971 55 000 00 33" },
       "client:timofeev": { name: "Остап Тимофеев", phone: "+90 500 000 00 34" },
@@ -280,14 +280,14 @@
       "client:zaharov": { name: "Роман Захаров", phone: "+971 50 000 00 41" },
       "client:belova": { name: "Татьяна Белова", phone: "+7 701 000 00 42" },
       "client:krylov": { name: "Денис Крылов", phone: "+90 500 000 00 43" },
-      "client:martynova": { name: "Екатерина Мартынова", phone: "+34 600 000 000" },
+      "client:martynova": { name: "Екатерина Мартынова", phone: "+34 600 000 118" },
       "client:isaeva": { name: "Наталья Исаева", phone: "+351 910 000 000" },
-      "client:zaharova": { name: "Жанна Захарова", phone: "+971 50 000 00 11" },
+      "client:zaharova": { name: "Жанна Захарова", phone: "+971 50 000 01 11" },
       "client:ilin": { name: "Захар Ильин", phone: "+7 701 000 00 12" },
       "client:romanova": { name: "Инна Романова", phone: "+7 702 000 00 13" },
       "client:nurlanov": { name: "Канат Нурланов", phone: "+7 705 000 00 14" },
       "client:fedorov": { name: "Лука Фёдоров", phone: "+7 777 000 00 15" },
-      "client:sokolov-m": { name: "Максим Соколов", phone: "+971 55 000 00 16" },
+      "client:sokolov-m": { name: "Максим Соколов", phone: "+971 55 000 01 16" },
       "client:belov-n": { name: "Никита Белов", phone: "+7 903 000 00 17" },
       "client:zaitsev": { name: "Леонид Зайцев", phone: "+971 50 000 00 45" },
 
@@ -389,7 +389,7 @@
       "prj:58391": { kind: "project", status: "booking", chan: "media", client: "client:krylov", po: "PO-10594", country: "Aqua Residences", counted: "1", created: "08.12.2026 12:00", parent: "app:HB-30288" },
       "app:HB-30295": { kind: "country", status: "lost", chan: "media", partner: "-", client: "client:martynova", po: "PO-10599", country: "Испания, Аликанте", counted: "1", created: "06.12.2026 12:00", parent: "req:58390" },
       "req:58390": { kind: "request", status: "lost", chan: "media", client: "client:martynova", po: "PO-10598", counted: "0", country: "Испания", created: "06.12.2026 11:50" },
-      "app:HB-30310": { kind: "country", status: "in-work", chan: "media", partner: "-", client: "client:isaeva", po: "PO-10609", country: "Португалия, Лиссабон", counted: "1", created: "11.12.2026 12:00" },
+      "app:HB-30310": { kind: "country", status: "in-work", chan: "media", partner: "-", client: "client:isaeva", po: "PO-10609", country: "Португалия, Лиссабон", counted: "1", created: "03.12.2026 12:00" },
 
       /* ===== Сортировка входящих (07): запись srt на каждую строку списка; лиды ld_* без номера, тип определяется при разборе ===== */
       "srt:ld_7a21c": { sortSt: "new", type: "b2c", pending: "-", client: "client:zaharova", po: "PO-10627", key: "ld_7a21c" },
@@ -481,9 +481,9 @@
       "dconv:c1": { name: "Алексей Иванов", phone: "+971 50 000 00 31", status: "waiting", exception: "1", owner: "Анна Петрова", lead: "Чарли (AI-ассистент)", line: "WhatsApp, основная", ready: "R2", noans: "1", today: "1" },
       "dconv:c2": { name: "Борис Петров", phone: "+66 80 000 00 32", status: "postponed", exception: "0", owner: "Илья Волков", lead: "Илья Волков", line: "WhatsApp, Таиланд", ready: "R3", noans: "0", today: "0" },
       "dconv:c3": { name: "Имя не получено", phone: "-", status: "waiting", exception: "1", owner: "-", lead: "никто", line: "Линия не определена", ready: "Не оценена", noans: "1", today: "0" },
-      "dconv:c4": { name: "Гульнара Ахметова", phone: "+7 701 000 00 34", status: "work", exception: "0", owner: "Мария Соколова", lead: "Чарли (AI-ассистент)", line: "WhatsApp, основная", ready: "R1", noans: "0", today: "1" },
-      "dconv:c5": { name: "Дмитрий Волков", phone: "+971 55 000 00 35", status: "pause", exception: "0", owner: "Анна Петрова", lead: "Анна Петрова", line: "WhatsApp, основная", ready: "R2", noans: "0", today: "0" },
-      "dconv:c6": { name: "Екатерина Мартынова", phone: "+34 600 000 000", status: "closed", exception: "0", owner: "Мария Соколова", lead: "никто", line: "WhatsApp, основная", ready: "R0", noans: "0", today: "0" },
+      "dconv:c4": { name: "Гаухар Ахметова", phone: "+7 701 000 00 34", status: "work", exception: "0", owner: "Мария Соколова", lead: "Чарли (AI-ассистент)", line: "WhatsApp, основная", ready: "R1", noans: "0", today: "1" },
+      "dconv:c5": { name: "Давлет Волков", phone: "+971 55 000 00 35", status: "pause", exception: "0", owner: "Анна Петрова", lead: "Анна Петрова", line: "WhatsApp, основная", ready: "R2", noans: "0", today: "0" },
+      "dconv:c6": { name: "Екатерина Мартынова", phone: "+34 600 000 118", status: "closed", exception: "0", owner: "Мария Соколова", lead: "никто", line: "WhatsApp, основная", ready: "R0", noans: "0", today: "0" },
       "pause:p1": { state: "due" }, "pause:p2": { state: "set" }, "pause:p3": { state: "set" },
       "req:58485": { kind: "request", status: "new", chan: "b2b", client: "client:morozov", counted: "0", country: "ОАЭ" }
     },
@@ -560,7 +560,7 @@
       if (todayLeft && (sx === "waiting" || sx === "work")) { tod = 1; todayLeft--; }
       var own = ld === "никто" ? "Ответственного нет" : "Ответственный: " + (ld.indexOf("Чарли") === 0 ? "Анна Петрова" : ld);
       out["dconv:c" + n] = {
-        gen: "1", name: first[i % first.length] + " " + sur[i], title: first[i % first.length] + " " + sur[i], sub: "Разговор WhatsApp", pauseUntil: "-", pauseWhy: "-", phone: pre[i % 5] + " 000 00 " + (50 + i), ask: asks[i % 8], status: sx, exception: "0",
+        gen: "1", name: first[i % first.length] + " " + sur[i], title: first[i % first.length] + " " + sur[i], sub: "Разговор WhatsApp", pauseUntil: "-", pauseWhy: "-", phone: pre[i % 5] + (i === 4 || i === 9 ? " 000 02 " : " 000 00 ") + (50 + i), ask: asks[i % 8], status: sx, exception: "0",
         owner: ld === "никто" ? "-" : (ld.indexOf("Чарли") === 0 ? "Анна Петрова" : ld), lead: ld, ownerLine: own, line: i % 7 === 0 ? lines[2] : lines[i % 2], country: ctry[i % 4], countryLine: "Страна: " + ctry[i % 4],
         ready: rx, noans: sx === "waiting" ? "1" : "0", today: String(tod), lastIn: "Клиент: " + back[i % 6], lastOut: "Мы: " + (sx === "waiting" ? "не писали" : back[(i + 2) % 6]),
         msgs: "Сообщений " + (3 + (i * 5) % 14), nextDue: sx === "closed" || sx === "transferred" ? "Не назначен" : "Срок: " + due[i % 7], nextWhat: sx === "closed" || sx === "transferred" ? "" : what[i % 3]

@@ -85,10 +85,10 @@ HBLiveDefine({
     /* ===== 04: клиенты прогрева (канон 14.12.2026: Морозов 58210 на 04 заменён на А. Иванова, Сделка 58485, как на странице 19) ===== */
     "wcl:ivanov": { phone: "+971 50 000 00 31", name: "Алексей Иванов", deal: "Заявка 58485", phase: "cold", act: "active", stuck: "1", changed: "0" },
     "wcl:ahmetova": { phone: "+7 700 000 00 02", name: "Ботагоз Ахметова", deal: "Заявка 58177", phase: "warm", act: "active", stuck: "0", changed: "0" },
-    "wcl:lim": { phone: "+66 80 000 00 03", name: "Виктория Лим", deal: "Заявка 58102", phase: "hot", act: "active", stuck: "0", changed: "0" },
-    "wcl:orlova": { phone: "+34 600 00 00 04", name: "Галия Орлова", deal: "Заявка 57990", phase: "cold", act: "noconsent", stuck: "1", changed: "0" },
-    "wcl:han": { phone: "+971 50 000 00 05", name: "Дина Хан", deal: "Заявка 57884", phase: "react", act: "active", stuck: "0", changed: "0" },
-    "wcl:novak": { phone: "+971 50 000 00 06", name: "Ева Новак", deal: "Заявка 57712", phase: "cold", act: "paused", stuck: "0", changed: "0" },
+    "wcl:lim": { phone: "+66 80 000 00 93", name: "Виктория Лим", deal: "Заявка 58102", phase: "hot", act: "active", stuck: "0", changed: "0" },
+    "wcl:orlova": { phone: "+34 600 00 00 94", name: "Галия Орлова", deal: "Заявка 57990", phase: "cold", act: "noconsent", stuck: "1", changed: "0" },
+    "wcl:han": { phone: "+971 50 000 00 95", name: "Дина Хан", deal: "Заявка 57884", phase: "react", act: "active", stuck: "0", changed: "0" },
+    "wcl:novak": { phone: "+971 50 000 00 96", name: "Ева Новак", deal: "Заявка 57712", phase: "cold", act: "paused", stuck: "0", changed: "0" },
 
     /* ===== 06: разборы диалогов (лента) ===== */
     "cvd:d58104": { deal: "58104", partner: "Phuket Homes Ltd", verdict: "problem", sent: "neg", step: "no", rerun: "0" },

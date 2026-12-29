@@ -7,7 +7,7 @@
      orph:p1,p2,r1,r2       переписки без хозяина (29)
      bk:HB-30199 ...        брони (20)
      deal:HB-30202 ...      сделки (21)
-     lnk:rq_p4t77 ...       заявки, которые можно связать с клиентом (25)
+     lnk:rq_u9a11 ...       заявки, которые можно связать с клиентом (25)
      thr:...                ленты переписки карточек (24), на них держатся отправленные сообщения
    Общие сущности заявок (app, req, prj, client, agent, partner) описаны в live-data-zayavki.js. Здесь к ним дописаны только
    свои поля (глубокое слияние): step, contactWith, share, pauseUntil, pauseReason, pausedFrom, addComment, addBudget, addTerm,
@@ -146,7 +146,7 @@
       /* ===== 27: клиентские сессии ===== */
       "cls:c1": { key: "c1", outcome: "Покупка", country: "ОАЭ", reqText: "Подбор страны HB-30141", phone: "+971 50 000 00 01", state: "waiting", title: "Андрей Морозов", sub: "HB-30141 · ОАЭ" },
       "cls:c2": { key: "c2", outcome: "Покупка", country: "Турция", reqText: "Подбор страны HB-30119", phone: "+90 530 000 00 02", state: "waiting", title: "Евгений Лебедев", sub: "HB-30119 · Турция" },
-      "cls:c3": { key: "c3", outcome: "Покупка", country: "Таиланд", reqText: "Подбор страны HB-30088", phone: "+66 80 000 00 03", state: "waiting", title: "Ботагоз Ахметова", sub: "HB-30088 · Таиланд" },
+      "cls:c3": { key: "c3", outcome: "Покупка", country: "Таиланд", reqText: "Подбор страны HB-30088", phone: "+66 80 000 00 03", state: "waiting", title: "Бибигуль Ахметова", sub: "HB-30088 · Таиланд" },
       "cls:c4": { key: "c4", outcome: "Покупка", country: "Испания", reqText: "Подбор страны HB-30012", phone: "+34 600 00 00 04", state: "buy", title: "Виктор Исаев", sub: "HB-30012 · Испания" },
       "cls:c5": { key: "c5", outcome: "Отказ", country: "ОАЭ", reqText: "Подбор страны HB-29979", phone: "+971 50 000 00 05", state: "lost", title: "Диана Романова", sub: "HB-29979 · ОАЭ" },
       "cls:c6": { key: "c6", outcome: "Иное", country: "Кипр", reqText: "Подбор страны HB-29931", phone: "+357 99 00 00 06", state: "other", title: "Елена Петросян", sub: "HB-29931 · Кипр" },
@@ -154,7 +154,7 @@
 
       /* ===== 29: переписки без хозяина ===== */
       /* Сессии клиентов, которые появляются на 27, когда переписку без хозяина на 29 относят к клиенту */
-      "cls:c8": { exists: "0", key: "c8", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка OL-5120", phone: "+971 50 000 00 11", title: "Переписка OL-5120", target: "Аркадий Лебедев", sub: "OL-5120" },
+      "cls:c8": { exists: "0", key: "c8", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка OL-5120", phone: "+971 50 000 01 12", title: "Переписка OL-5120", target: "Аркадий Лебедев", sub: "OL-5120" },
       "cls:c9": { exists: "0", key: "c9", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка WA-7702", phone: "без телефона", title: "Переписка WA-7702", target: "Андрей Морозов", sub: "WA-7702" },
       "cls:c10": { exists: "0", key: "c10", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка WA-7688", phone: "+971 50 000 00 22", title: "Переписка WA-7688", target: "Белла Соколова", sub: "WA-7688" },
       "orph:p1": { bound: "0", channel: "partner", code: "WA-7731", basis: "Клиент не определён", wait: "9 дек, 11:20", replies: "6", line: "WhatsApp партнёров", phone: "+7 700 000 00 42", title: "Переписка WA-7731", sub: "Партнёрский канал" },
@@ -176,7 +176,7 @@
 
       /* ===== 21: сделки ===== */
       "deal:HB-30202": { cc: "ОАЭ", ptn: "Emirates Homes LLC", viewing: "done", spad: "03.12.2026", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA Payment", suff: "1", nodocs: "0", fullTxt: "03.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30202", sub: "Платон Данилов · Dubai Hills Estate" },
-      "deal:HB-30088": { cc: "Таиланд", ptn: "Siam Estate Co.", viewing: "done", spad: "28.11.2026", status: "deal", dealRow: "1", state: "paid", contract: "deal", tag: "покупка полностью оплачена", suff: "1", nodocs: "0", fullTxt: "Оплачена полностью", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30088", sub: "Ботагоз Ахметова · Laguna Views" },
+      "deal:HB-30088": { cc: "Таиланд", ptn: "Siam Estate Co.", viewing: "done", spad: "28.11.2026", status: "deal", dealRow: "1", state: "paid", contract: "deal", tag: "покупка полностью оплачена", suff: "1", nodocs: "0", fullTxt: "Оплачена полностью", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30088", sub: "Бибигуль Ахметова · Laguna Views" },
       "deal:HB-29977": { cc: "Испания", ptn: "Costa Sol Partners", viewing: "done", spad: "20.11.2026", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "0", nodocs: "1", fullTxt: "20.05.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29977", sub: "Вадим Кузнецов · Marbella Hills" },
       "deal:HB-29850": { cc: "ОАЭ", ptn: "Emirates Homes LLC", viewing: "cancel", spad: "12.11.2026", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA Payment", suff: "1", nodocs: "1", fullTxt: "12.02.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29850", sub: "Григорий Лебедев · Business Bay Tower" },
       "deal:HB-29702": { cc: "Турция", ptn: "Antalya Prime", viewing: "done", spad: "02.11.2026", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "0", nodocs: "1", fullTxt: "02.05.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-29702", sub: "Диана Романова · Antalya Coast" },
@@ -196,8 +196,8 @@
       "deal:HB-30201": { cc: "Кипр", ptn: "Cyprus Prime", viewing: "none", spad: "14.12.2026", exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30201" },
 
       /* ===== 25: связать заявку с клиентом ===== */
-      "lnk:rq_p4t77": { linked: "0", merge: "1", title: "HB-31024" },
-      "lnk:rq_m4c18": { linked: "0", merge: "0", title: "HB-31027" },
+      "lnk:rq_u9a11": { linked: "0", merge: "1", title: "HB-31040" },
+      "lnk:rq_u9a27": { linked: "0", merge: "0", title: "HB-31041" },
 
       /* ===== 24: ленты переписки карточек (сообщения сохраняются как события этих сущностей) ===== */
       "thr:b2b-client": { title: "С клиентом" }, "thr:b2b-tg": { title: "Telegram" }, "thr:b2b-pc": { title: "Партнёр и клиент" },
