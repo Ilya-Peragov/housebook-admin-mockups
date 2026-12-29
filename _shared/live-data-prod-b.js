@@ -200,7 +200,7 @@ HBLiveDefine({
    "r15": "1"
   },
   "ui:media": {
-   "sel": "merab"
+   "sel": "tavrel"
   },
   "app:HB-30141": {
    "r16": "1"

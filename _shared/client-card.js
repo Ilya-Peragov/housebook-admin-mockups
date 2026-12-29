@@ -156,6 +156,7 @@
     events: function (m) {
       var days = [], byDay = {};
       m.ev.forEach(function (e) {
+        if (e.code === "s") return; /* служебные строки программы собраны отдельно */
         var k = e.d.getDate() + " " + MONTHS[e.d.getMonth()];
         if (!byDay[k]) { byDay[k] = []; days.push(k); }
         byDay[k].push('<hb-event type="' + e.type + '" tone="' + e.tone + '" icon="' + e.icon + '" title="' + esc(e.title) + '" meta="' + esc(e.meta) + '" time="' + p2(e.d.getHours()) + ":" + p2(e.d.getMinutes()) + '"' +
@@ -164,10 +165,15 @@
       return panel("Лента событий", "sec-events", '<hb-day-timeline label="Лента событий клиента" lg data-events="$">' +
         '<hb-option value="all" selected>Все каналы</hb-option><hb-option value="wa">WhatsApp</hb-option><hb-option value="tg">Telegram</hb-option><hb-option value="sys">Платформа</hb-option>' +
         days.map(function (k) { return '<hb-day label="' + k + '">' + byDay[k].join("") + "</hb-day>"; }).join("") + "</hb-day-timeline>" +
-        (m.ev.length ? "" : note(m.note || "Событий ещё не было.")));
+        (m.ev.length ? "" : note(m.note || "Событий ещё не было.")) + service(m));
     },
     tree: function (m) { return m.apps.length ? "" : note("Заявок у клиента ещё нет."); }
   };
+
+  function service(m) {
+    var s = m.ev.filter(function (e) { return e.code === "s"; });
+    return s.length ? '<hb-disclose summary="Служебные события: ' + s.length + '">' + s.map(function (e) { return note(full(e.d) + " · " + e.title); }).join("") + "</hb-disclose>" : "";
+  }
 
   function facts(card, m) {
     var phone = get(m.client, "phone").replace(/\s/g, ""), digits = phone.replace(/\D/g, "");

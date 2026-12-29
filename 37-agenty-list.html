@@ -198,7 +198,7 @@
       </hb-menu>
     </hb-row>
     <hb-row key="a7" data-ent="agent:usr_8f21c4" data-live-only open="a-card-6">
-      <hb-cell sort="Анна Петрова"><span class="hbct__l1" data-f="$.name" data-f-as="text">Анна Петрова</span><span class="hbct__l2">Emirates Homes LLC · бывший партнёр</span></hb-cell>
+      <hb-cell sort="Анна Петрова"><span class="hbct__l1" data-f="$.name" data-f-as="text">Анна Петрова</span><span class="hbct__l2">Emirates Homes LLC · бывший партнёр</span><span class="hbct__l2"><a href="30-partnery-list.html">Также локальный партнёр</a></span></hb-cell>
       <hb-cell><hb-badge tone="ok" data-f="$.status">Активен</hb-badge></hb-cell>
       <hb-cell sort="2026-11-02"><span class="hbct__l1">02.11.2026</span><span class="hbct__l2">42 дн. назад</span></hb-cell>
       <hb-cell><span class="hbct__l1">0 из 1 в работе</span><span class="hbct__l2">клиент не на связи</span></hb-cell>
@@ -638,7 +638,7 @@
   <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Скопировано: petr.gromov@example.com"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать почту</button>
 </hb-drawer>
 
-<hb-confirm id="a-block" title="Заблокировать агента?" data-f-title="Заблокировать: {$.name}?" tone="danger" confirm="Заблокировать" data-roles="admin rpo mpo rm mi" data-act="$.status=blocked; log:$|status|ban|bad|Агент заблокирован|Вход закрыт; toast:Агент {$.name} заблокирован, статус в списке изменился">Агент потеряет вход, вернуть можно кнопкой «Восстановить». <hb-info-tip text="Статус запишется в журнал"></hb-info-tip></hb-confirm>
+<hb-confirm id="a-block" title="Заблокировать агента?" data-f-title="Заблокировать: {$.name}?" tone="danger" confirm="Заблокировать" data-roles="admin rpo mpo rm mi" data-act="$.status=blocked; log:$|status|ban|bad|Агент заблокирован|Вход закрыт; toast:Агент {$.name} заблокирован, статус в списке изменился"><p class="note">Если человек также локальный партнёр, эта роль останется: приостановите её в «Локальных партнёрах».</p>Агент потеряет вход, вернуть можно кнопкой «Восстановить». <hb-info-tip text="Статус запишется в журнал"></hb-info-tip></hb-confirm>
 <hb-confirm id="a-restore" title="Восстановить агента?" data-f-title="Восстановить: {$.name}?" confirm="Восстановить" data-roles="admin rpo mpo rm mi" data-act="$.status=active; log:$|status|lock-open|in|Агент восстановлен|Вход открыт, API работает; toast:Агент {$.name} восстановлен">Агент снова сможет входить в кабинет. Действие пишется в журнал.</hb-confirm>
 <hb-confirm id="a-suspend" title="Приостановить агента?" data-f-title="Приостановить: {$.name}?" tone="danger" confirm="Приостановить" data-roles="admin rpo mpo rm mi" data-act="$.status=suspended; log:$|status|pause|bad|Агент приостановлен|Агент и его API приостановлены; toast:Агент {$.name} приостановлен">Агент и его API будут приостановлены. Обратимо кнопкой «Восстановить».</hb-confirm>
 <hb-confirm id="a-unsuspend" title="Снять приостановку API?" confirm="Снять" data-roles="admin rpo mpo rm mi" data-act="$.status=active; log:$|status|lock-open|in|Приостановка снята|Приём заявок по API возобновлён; toast:Приостановка снята у {$.name}">Приём заявок по API возобновится сразу. <hb-info-tip text="Приостановку поставила система за превышение лимита приёма"></hb-info-tip></hb-confirm>
@@ -753,8 +753,8 @@
     <hb-col key="f" label="Файл" primary width="minmax(160px, 1fr)"></hb-col>
     <hb-col key="r" label="Строк" numeric width="90px"></hb-col>
     <hb-col key="s" label="Состояние" width="150px"></hb-col>
-    <hb-row key="g1"><hb-cell><span class="hbct__l1">11.12.2026 15:02</span></hb-cell><hb-cell><span class="hbct__l1">agents-prime.csv</span></hb-cell><hb-cell><span class="hbct__l1">120</span></hb-cell><hb-cell><hb-badge tone="ok">Записано</hb-badge></hb-cell></hb-row>
-    <hb-row key="g2"><hb-cell><span class="hbct__l1">12.12.2026 09:15</span></hb-cell><hb-cell><span class="hbct__l1">alma-leads.xlsx</span></hb-cell><hb-cell><span class="hbct__l1">48</span></hb-cell><hb-cell><hb-badge tone="warn">В процессе, 60%</hb-badge></hb-cell></hb-row>
+    <hb-row key="g1" data-ent="upl:g1"><hb-cell><span class="hbct__l1">11.12.2026 15:02</span></hb-cell><hb-cell><span class="hbct__l1">agents-prime.csv</span></hb-cell><hb-cell><span class="hbct__l1">120</span></hb-cell><hb-cell><hb-badge tone="ok">Записано</hb-badge><span data-show-if="$.off=1"><hb-badge tone="muted">Отменена</hb-badge></span><button type="button" class="btn btn--s btn--quiet" data-hide-if="$.off=1" data-act="$.off=1; toast:Загрузка agents-prime.csv отменена, строк убрано: 120; undo">Отменить загрузку</button></hb-cell></hb-row>
+    <hb-row key="g2" data-ent="upl:g2"><hb-cell><span class="hbct__l1">12.12.2026 09:15</span></hb-cell><hb-cell><span class="hbct__l1">alma-leads.xlsx</span></hb-cell><hb-cell><span class="hbct__l1">48</span></hb-cell><hb-cell><hb-badge tone="warn">В процессе, 60%</hb-badge><span data-show-if="$.off=1"><hb-badge tone="muted">Отменена</hb-badge></span><button type="button" class="btn btn--s btn--quiet" data-hide-if="$.off=1" data-act="$.off=1; toast:Загрузка alma-leads.xlsx отменена, строк убрано: 48; undo">Отменить загрузку</button></hb-cell></hb-row>
   </hb-col-table>
 </hb-modal>
 
@@ -864,5 +864,15 @@
 </script>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
 <!-- CHECK: строк прав 19/19, пунктов BIT-145 0/0, самописного: 0, исправлено: в mock-notes добавлена строка НУЖЕН КОМПОНЕНТ про дерево рефералов (hb-app-tree взят вместо отсутствующего компонента); ; нужны компоненты: чипы-фильтры с подсказкой под строкой, полноэкранная карточка агента, дерево рефералов; не исправить: нет -->
+<script>
+/* ссылка с именем агента из других разделов (?open=досье): сразу открывает его карточку */
+document.addEventListener("hb-live-ready", function () {
+  var id = new URLSearchParams(location.search).get("open");
+  var row = id && document.querySelector('.hbct__row[data-open="' + id + '"]');
+  var name = new URLSearchParams(location.search).get("agent");
+  if (!row && name) row = Array.prototype.filter.call(document.querySelectorAll('.hbct__row[data-open^="a-card"]'), function (r) { return r.textContent.indexOf(name) >= 0; })[0];
+  if (row) setTimeout(function () { (row.querySelector(".hbct__l1") || row).click(); }, 200);
+});
+</script>
 </body>
 </html>

@@ -616,7 +616,9 @@
     if (dlg) {
       if (t === dlg && !dlg.hasAttribute("data-static")) { dlgAsk(dlg); return; }
       if (t.closest(".modal__head > .x, .drawer__head > .x")) { e.preventDefault(); dlgAsk(dlg); return; }
-      if (t.closest("[data-close], [data-hb-close]")) { e.preventDefault(); dlgClose(dlg); return; }
+      const cb = t.closest("[data-close], [data-hb-close]");
+      /* «Отмена» в боковой панели с набранным текстом сначала спрашивает; кнопка с действием это сохранение */
+      if (cb) { e.preventDefault(); if (dlg.classList.contains("drawer") && !cb.hasAttribute("data-act")) dlgAsk(dlg); else dlgClose(dlg); return; }
     }
 
     /* вкладки HbTabs (кнопки role=tab) */
@@ -1316,7 +1318,9 @@
     th.setAttribute("aria-sort", dir);
     s.querySelector("use").setAttribute("href", "#i-arrow-up");
     const idx = Array.prototype.indexOf.call(th.parentElement.children, th);
-    const val = (r) => { const cell = r.children[idx]; return cell ? (cell.getAttribute("data-sort") || cell.textContent).trim() : ""; };
+    const val = (r) => { const cell = r.children[idx]; if (!cell) return "";
+      /* «1 дек 2026» сортируется как дата, а не как текст */
+      return (cell.getAttribute("data-sort") || cell.textContent.replace(/(\d{1,2})\s(янв|фев|мар|апр|мая|июн|июл|авг|сен|окт|ноя|дек)\s(20\d\d)/g, (m, d, mo, y) => y + "-" + String(100 + "янв фев мар апр мая июн июл авг сен окт ноя дек".split(" ").indexOf(mo) + 1).slice(1) + "-" + String(100 + +d).slice(1))).trim(); };
     /* пустые и «Без имени» идут последними в обе стороны */
     const none = (v) => (v === "" || v === "-" || v.indexOf("Без имени") === 0 ? 1 : 0);
     const rows = tableRows(t).sort((a, b) => none(val(a)) - none(val(b)) || val(a).localeCompare(val(b), "ru", { numeric: true }) * (dir === "ascending" ? 1 : -1));
@@ -1506,6 +1510,7 @@
   def("hb-date-pick", (el, c) => {
     used(c);
     const r = dpickHtml({ id: at(el, "id"), label: at(el, "label"), from: anyDate(at(el, "value")), past: has(el, "past"), min: at(el, "min"), max: at(el, "max"), compact: has(el, "compact"), disabled: has(el, "disabled"), aria: at(el, "aria-label") });
+    if (!has(el, "hint") && !has(el, "compact")) el.setAttribute("hint", "Формат: ДД.ММ.ГГГГ");
     return fieldOf(el, r.id, r.html);
   });
 
@@ -2002,6 +2007,9 @@
     } else if (vals.length > 1) {
       const p = sparkPath(vals, 120, 40, 4);
       art = '<svg class="kpi__spark" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path class="kpi__area" d="' + p.area + '"/><path class="kpi__line" d="' + p.line + '"/></svg>';
+      /* последняя точка это «сегодня» демо (14.12.2026): подписываем день максимума */
+      { const m = vals.indexOf(Math.max.apply(null, vals)), d = new Date(2026, 11, 14 - (vals.length - 1 - m));
+        art += '<small class="kpi__n kpi__peak">пик ' + ["вс", "пн", "вт", "ср", "чт", "пт", "сб"][d.getDay()] + ", " + d.getDate() + " " + ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"][d.getMonth()] + ": " + vals[m] + "</small>"; }
     }
     const tn = at(el, "tone"), cls = "kpi" + (tn ? " kpi--" + tn : "") + (art && !at(el, "ring") ? "" : " kpi--bare");
     const body = '<span class="kpi__l">' + esc(at(el, "label")) + "</span>" + '<span class="kpi__m"><b class="kpi__v">' + esc(at(el, "value")) + "</b>" + d + "</span>" +
@@ -2069,12 +2077,13 @@
   function clientName(n) {
     const name = esc(at(n, "name"));
     if (!at(n, "client-href")) return name;
-    const link = '<a class="admapp__ref" href="' + esc(at(n, "client-href")) + '"' + rolesOf(n, "client-roles") + ">" + name + "</a>";
+    const own = /^25-zayavki-card-client\.html$/.test(at(n, "client-href")) ? ' data-card="$.client"' : ""; /* имя ведёт в карточку клиента этой заявки */
+    const link = '<a class="admapp__ref" href="' + esc(at(n, "client-href")) + '"' + own + rolesOf(n, "client-roles") + ">" + name + "</a>";
     return at(n, "client-roles") ? link + '<span data-hb-except="' + esc(at(n, "client-roles")) + '">' + name + "</span>" : link;
   }
   function sourcerLine(n) {
     if (!at(n, "sourcer")) return "";
-    const who = at(n, "sourcer-href") ? '<a class="admapp__ref" href="' + esc(at(n, "sourcer-href")) + '">' + esc(at(n, "sourcer")) + "</a>" : esc(at(n, "sourcer"));
+    const who = at(n, "sourcer-href") ? '<a class="admapp__ref" href="' + esc(at(n, "sourcer-href")) + (at(n, "sourcer-href") === "37-agenty-list.html" ? "?agent=" + encodeURIComponent(at(n, "sourcer")) : "") + '">'  + esc(at(n, "sourcer")) + "</a>" : esc(at(n, "sourcer"));
     return '<p class="zk-hm"' + rolesOf(n, "sourcer-roles") + '><span><span class="note">Sourcer:</span> ' + who + "</span>" + (at(n, "sourcer-company") ? '<span><span class="note">Sourcer Company:</span> ' + esc(at(n, "sourcer-company")) + "</span>" : "") + "</p>";
   }
   function partnerCell(n) {
@@ -2383,6 +2392,7 @@
   document.addEventListener("click", () => setTimeout(() => fullTextTips(), 120), true);
 
   /* ---------- открыть наружу для страниц и отладки ---------- */
+  window.addEventListener("beforeunload", (e) => { if (Array.from(document.querySelectorAll("dialog.drawer[open]")).some((d) => dlgTyped(d).length)) { e.preventDefault(); e.returnValue = ""; } });
   Object.assign(window.HB, { open: dlgOpen, close: dlgClose, ask: dlgAsk, parseDate: fromRu, ruDate: ru, selectSet: csSet, selectValue: csValue, tableSync: tableSync, tip: tipHtml });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

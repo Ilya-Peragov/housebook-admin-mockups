@@ -2,8 +2,13 @@
    Пара «подпись - значение» (.kv): значение, не поместившееся справа, встаёт под подписью слева (атрибут data-stack). */
 (function () {
   var N = "\u00a0";
+  var MON = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+  function words(s) {
+    return s.replace(/(^|[^\d.\/\-])(0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2])\.(20\d\d)(?![\d.])/g, function (m, p, d, mo, y) { return p + +d + N + MON[mo - 1] + N + y; })
+      .replace(/(^|[^\d.\/\-])(0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2]),?[ \u00a0](?=\d{1,2}:\d\d)/g, function (m, p, d, mo) { return p + +d + N + MON[mo - 1] + ", "; });
+  }
   function fix(s) {
-    return s.replace(/\+\d[\d ]{5,}\d/g, function (m) { return m.replace(/ /g, N); })
+    return words(s).replace(/\+\d[\d ]{5,}\d/g, function (m) { return m.replace(/ /g, N); })
       .replace(/\d{1,3}(?: \d{3})+(?!\d)/g, function (m) { return m.replace(/ /g, N); })
       .replace(/(\d{1,2}\.\d{2}(?:\.\d{4})?,?) (?=\d{1,2}:\d{2})/g, "$1" + N)
       .replace(/(\d{1,2}) (?=(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?![а-яё]))/g, "$1" + N)

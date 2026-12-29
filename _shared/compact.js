@@ -14,6 +14,7 @@
   }
   /* переключатель вида, который стоит один в строке над фильтрами: в ту же строку, первым после поиска */
   function viewSwitch() {
+    if (document.body.getAttribute("data-section") === "zayavki") return; /* в «Заявках» переключатель вида с подписями остаётся справа */
     all(".admapp__bar").forEach(function (b) {
       var seg = b.children.length === 1 && b.firstElementChild.matches(".seg") && b.firstElementChild;
       var bar = seg && scopeOf(b, ".hblbar"), row = bar && bar.querySelector(".hblbar__row");
@@ -29,7 +30,8 @@
       if (box && box.parentElement !== row) row.appendChild(box);
       var list = all(":scope > .cs, :scope > .check", row).filter(function (x) { return !x.hidden && !x.classList.contains("is-live-off"); });
       var max = row.querySelector(":scope > .period") ? 2 : box ? 3 : 4;
-      var rank = function (x) { var i = PRIME.indexOf(x.getAttribute("data-l-field")); return i < 0 ? PRIME.length : i; };
+      var prime = document.body.getAttribute("data-section") === "zayavki" ? ["status", "partner", "sourcer.name", "source", "country"] : PRIME;
+      var rank = function (x) { var i = prime.indexOf(x.getAttribute("data-l-field")); return i < 0 ? prime.length : i; };
       var main = list.slice().sort(function (a, b) { return rank(a) - rank(b); }).slice(0, list.length > max + 1 ? max : list.length);
       var chips = !!scopeOf(bar, "[data-views]"), hidden = 0;
       list.forEach(function (x) {

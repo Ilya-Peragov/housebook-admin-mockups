@@ -9,7 +9,7 @@
   <button type="button" class="btn btn--acc" data-take-al data-roles="admin">Взять следующую тревогу</button>
 </div>
 
-<p class="note">Тревоги сторожей: что сломалось и кто разбирает.<hb-info-tip text="Журнал тревог от сторожей и автоматических задач. Вернуть тревогу в «открыта» вручную нельзя: она откроется сама, если проблема повторится."></hb-info-tip></p>
+<p class="note">Тревоги сторожей: одна строка на причину, повторы собраны в неё.<hb-info-tip text="Журнал тревог от сторожей и автоматических задач. Вернуть тревогу в «открыта» вручную нельзя: она откроется сама, если проблема повторится."></hb-info-tip></p>
 <hb-notice data-mock-only tone="warn" title="Показаны первые 1000" data-roles="admin">Разберите часть, чтобы увидеть остальные.</hb-notice>
 
 <hb-list-screen label="Технические тревоги">
@@ -48,7 +48,7 @@
         <hb-cell><span class="hbct__l1">Автоматизация рекламы</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="warn">Открыта</hb-badge></hb-cell>
         <hb-cell sort="7"><span class="hbct__l1">7</span></hb-cell>
-        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 06:10</span><span class="hbct__l2">повтор 12.12, 10:45</span></hb-cell>
+        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 06:10</span><span class="hbct__l2">висит 2 дня</span><span class="hbct__l2">повтор 12.12, 10:45</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Никто не взял</span><span class="hbct__l2" data-show-if="$.told=0">Владельцу не сказано</span><span class="hbct__l2" data-live-only data-show-if="$.told=1">Владельцу сказано</span></hb-cell>
         <hb-cell><hb-badge tone="warn" data-show-if="$.st=open">Не взята 90 минут</hb-badge><hb-badge tone="ok" data-live-only data-show-if="$.st=taken,done">Взята</hb-badge><span class="hbct__l2" data-show-if="$.told=0">не дошла до владельца</span><span class="hbct__l2" data-live-only data-show-if="$.told=1">владельцу сообщили</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с тревогой: расход рекламы">
@@ -57,6 +57,7 @@
           <hb-item icon="send" data-roles="admin" data-live-only data-show-if="$.told=0" data-act="$.told=1; log:page:sistema-alerts|alert|send|ai|Владельцу сказано|{$.alert}: срочная тревога; toast:Владельцу сказано: срочная тревога передана">Сообщить владельцу</hb-item>
           <hb-item icon="check" open="al-resolve" data-roles="admin" data-live-only data-show-if="$.told=1; $.st!=done,muted">Разобрано</hb-item>
           <hb-item icon="eye-off" data-roles="admin" data-live-only data-show-if="$.st!=done,muted" data-act="$.st=muted; log:page:sistema-alerts|alert|eye-off|sys|Тревога заглушена|Повторы не будут беспокоить, пока не изменится причина; toast:Тревога заглушена">Заглушить</hb-item>
+          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,muted" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 7; toast:Разобраны все повторы: 7; undo">Разобрать все 7</hb-item>
         </hb-menu>
       </hb-row>
       <hb-row key="a2" data-ent="alert:a2" open="al-card">
@@ -64,13 +65,14 @@
         <hb-cell><span class="hbct__l1">Очередь Bitrix24</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="warn">Открыта</hb-badge></hb-cell>
         <hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell>
-        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 09:02</span><span class="hbct__l2">повтор 12.12, 10:30</span></hb-cell>
+        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 09:02</span><span class="hbct__l2">висит 2 дня</span><span class="hbct__l2">повтор 12.12, 10:30</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Никто не взял</span></hb-cell>
         <hb-cell><span class="hbct__l1">Нет</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с тревогой: очередь Bitrix24">
           <hb-item icon="user-check" open="al-take" data-roles="admin" data-show-if="$.human=0; $.st!=done,muted">Взять</hb-item>
           <hb-item icon="check" open="al-resolve" data-roles="admin" data-show-if="$.st!=done,muted">Разобрано</hb-item>
           <hb-item icon="eye-off" data-roles="admin" data-live-only data-show-if="$.st!=done,muted" data-act="$.st=muted; log:page:sistema-alerts|alert|eye-off|sys|Тревога заглушена|Повторы не будут беспокоить, пока не изменится причина; toast:Тревога заглушена">Заглушить</hb-item>
+          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,muted" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 3; toast:Разобраны все повторы: 3; undo">Разобрать все 3</hb-item>
         </hb-menu>
       </hb-row>
       <hb-row key="a3" data-ent="alert:a3" open="al-card">
@@ -78,13 +80,14 @@
         <hb-cell><span class="hbct__l1">Загрузка каталога из Core</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge></hb-cell>
         <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
-        <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12, 03:00</span><span class="hbct__l2">взята 11.12, 04:20</span></hb-cell>
+        <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12, 03:00</span><span class="hbct__l2">висит 3 дня</span><span class="hbct__l2">взята 11.12, 04:20</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Claude, обход</span><span class="hbct__l2">человек не брал</span></hb-cell>
         <hb-cell><hb-badge tone="warn">Больше суток</hb-badge><hb-info-tip text="Разбор взял тревогу больше суток назад и не закончил."></hb-info-tip></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с тревогой: загрузка каталога">
           <hb-item icon="user-check" open="al-take" data-roles="admin" data-show-if="$.human=0; $.st!=done,muted">Взять</hb-item>
           <hb-item icon="check" open="al-resolve" data-roles="admin" data-show-if="$.st!=done,muted">Разобрано</hb-item>
           <hb-item icon="eye-off" data-roles="admin" data-live-only data-show-if="$.st!=done,muted" data-act="$.st=muted; log:page:sistema-alerts|alert|eye-off|sys|Тревога заглушена|Повторы не будут беспокоить, пока не изменится причина; toast:Тревога заглушена">Заглушить</hb-item>
+          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,muted" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 2; toast:Разобраны все повторы: 2; undo">Разобрать все 2</hb-item>
         </hb-menu>
       </hb-row>
       <hb-row key="a4" data-ent="alert:a4" open="al-card">
@@ -92,13 +95,14 @@
         <hb-cell><span class="hbct__l1">Сторож выплат</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge></hb-cell>
         <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
-        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 07:40</span><span class="hbct__l2">взята 12.12, 07:55</span></hb-cell>
+        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 07:40</span><span class="hbct__l2">висит 2 дня</span><span class="hbct__l2">взята 12.12, 07:55</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Анна Петрова</span><span class="hbct__l2">владельцу сказано 12.12, 08:20</span></hb-cell>
         <hb-cell><span class="hbct__l1">Нет</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с тревогой: платёж партнёру">
           <hb-item icon="user-check" disabled data-roles="admin">Взять: уже взята</hb-item>
           <hb-item icon="check" open="al-resolve" data-roles="admin" data-show-if="$.st!=done,muted">Разобрано</hb-item>
           <hb-item icon="eye-off" data-roles="admin" data-live-only data-show-if="$.st!=done,muted" data-act="$.st=muted; log:page:sistema-alerts|alert|eye-off|sys|Тревога заглушена|Повторы не будут беспокоить, пока не изменится причина; toast:Тревога заглушена">Заглушить</hb-item>
+          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,muted" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 2; toast:Разобраны все повторы: 2; undo">Разобрать все 2</hb-item>
         </hb-menu>
       </hb-row>
       <hb-row key="a5" data-ent="alert:a5" open="al-card">
@@ -106,7 +110,7 @@
         <hb-cell><span class="hbct__l1">Сторож проглоченных ошибок</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge></hb-cell>
         <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
-        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 08:15</span><span class="hbct__l2">взята 12.12, 08:30</span></hb-cell>
+        <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 08:15</span><span class="hbct__l2">висит 2 дня</span><span class="hbct__l2">взята 12.12, 08:30</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Claude, сессия</span><span class="hbct__l2">человек не брал</span></hb-cell>
         <hb-cell><span class="hbct__l1">Нет</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с тревогой: проглоченная ошибка">
@@ -120,7 +124,7 @@
         <hb-cell><span class="hbct__l1">Рассылки</span></hb-cell>
         <hb-cell><hb-badge data-f="$.st" tone="ok">Разобрана</hb-badge></hb-cell>
         <hb-cell sort="4"><span class="hbct__l1">4</span></hb-cell>
-        <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12, 14:00</span><span class="hbct__l2">разобрана 10.12, 16:35</span></hb-cell>
+        <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12, 14:00</span><span class="hbct__l2">висит 4 дня</span><span class="hbct__l2">разобрана 10.12, 16:35</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Анна Петрова</span><span class="hbct__l2">владельцу не нужно</span></hb-cell>
         <hb-cell><span class="hbct__l1">Нет</span></hb-cell>
       </hb-row>

@@ -7,12 +7,13 @@
 
 <p class="note">Здесь служебные настройки, остальное вынесено в свои разделы.<hb-info-tip text="Сотрудники и роли, источники заявок и интеграции вынесены в свои вкладки раздела «Система»; Telegram и аккаунт - в личное меню; рабочее время - в раздел «Локальные партнёры»."></hb-info-tip></p>
 
+<hb-text-field id="se-find" label="Найти настройку" placeholder="Название: карусель, WhatsApp, премиум"></hb-text-field>
+<div id="se-found" class="row--gap" aria-live="polite" hidden></div>
 <hb-tabs label="Разделы настроек">
-  <hb-tab panel="se-agents" selected data-roles="admin">Агенты</hb-tab>
+  <hb-tab panel="se-routing" selected data-roles="admin rpo mi">Маршрутизация</hb-tab>
+  <hb-tab panel="se-agents" data-roles="admin">Агенты</hb-tab>
   <hb-tab panel="se-closers" data-roles="admin rpo">Локальные партнёры</hb-tab>
   <hb-tab panel="se-site" data-roles="admin">Сайт</hb-tab>
-  <hb-tab panel="se-linkedin" data-roles="admin">LinkedIn</hb-tab>
-  <hb-tab panel="se-routing" data-roles="admin rpo mi">Маршрутизация</hb-tab>
   <hb-tab panel="se-app" data-roles="admin">Приложение</hb-tab>
   <hb-tab panel="se-analytics" data-roles="admin">Аналитика</hb-tab>
   <hb-tab panel="se-kyc" data-roles="admin">Сверка KYC</hb-tab>
@@ -104,33 +105,6 @@
 <div data-mock-only><hb-notice tone="err" icon="circle-alert" title="Настройка не сохранилась">Значение возвращено прежним.<button slot="action" type="button" class="btn btn--s" data-act="toast:Значение записано повторно">Повторить</button></hb-notice></div>
 </div>
 </hb-panel>
-</div>
-</div>
-
-<div id="se-linkedin" class="stack">
-<div class="stack" data-roles="admin">
-<hb-panel title="LinkedIn" tip="Публикация статей блога на страницу компании" data-show-if="xcfg:li.on=1">
-<p class="note" data-se-info="p4">Влияет на: выходят ли статьи блога на странице компании. Менял последним: <span data-ent="xcfg:who" data-f="$.p4" data-f-as="text">Мария Седова, 28.11</span></p>
-<div class="stack">
-<hb-kpi-grid cols="2">
-<hb-kpi label="Статус" value="Подключено" note="страница компании Housebook"></hb-kpi>
-<hb-kpi label="Токен до" value="03.02.2027" note="потом переподключить"></hb-kpi>
-</hb-kpi-grid>
-<hb-notice tone="warn" icon="triangle-alert" title="Публикация остановлена">Ждёт решения владельца.<hb-info-tip text="Подключение и кнопки сохранены, но публикация не уйдёт, пока владелец её не включит."></hb-info-tip></hb-notice>
-<ul>
-<li>По расписанию источника в SEO<hb-info-tip text="Источник «Репост из LinkedIn» в разделе SEO."></hb-info-tip></li>
-<li>Англоязычные SEO-статьи из блога</li>
-<li>Ссылки с UTM-метками</li>
-</ul>
-<div class="row--gap">
-<button type="button" class="btn btn--acc" data-open="se-li-publish"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button>
-<button type="button" class="btn" data-open="se-li-off"><svg class="ic" aria-hidden="true"><use href="#i-unplug"/></svg>Отключить</button>
-<button type="button" class="btn" data-open="se-li-on"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>Переподключить</button>
-</div>
-</div>
-</hb-panel>
-<hb-empty kind="genuine" icon="unplug" title="LinkedIn не подключён" compact data-show-if="xcfg:li.on=0">Статьи блога не уходят в ленту.
-<button slot="action" type="button" class="btn" data-open="se-li-on">Подключить</button></hb-empty>
 </div>
 </div>
 
@@ -318,27 +292,13 @@
 
 <div id="se-analytics" class="stack">
 <div class="stack" data-roles="admin">
-<div class="ov-grid ov-grid--even">
-<hb-panel title="Партнёры в аналитике" tip="Чьи данные попадают в отчёты и сводки">
-<p class="note" data-se-info="p14">Влияет на: чьи цифры попадут в отчёты и сводки. Менял последним: <span data-ent="xcfg:who" data-f="$.p14" data-f-as="text">Дарья Лебедева, 07.12</span></p>
-<hb-multi-select label="Партнёры" placeholder="Партнёры">
-<hb-option selected>Emirates Homes LLC</hb-option><hb-option selected>Siam Estate Co.</hb-option><hb-option>Costa Nova (неактивен)</hb-option><hb-option>Antalya Prime (нет Bitrix24 user id)</hb-option>
+<hb-panel title="Кого не считать в отчётах" tip="Считаются все партнёры, в том числе новые. Здесь только исключения.">
+<p class="note" data-se-info="p14">Считаются все, кроме <b id="an-n">1</b>. Менял последним: <span data-ent="xcfg:who" data-f="$.p14" data-f-as="text">Дарья Лебедева, 07.12</span></p>
+<hb-multi-select id="an-excl" label="Не считать" placeholder="Найдите партнёра">
+<hb-option>Emirates Homes LLC</hb-option><hb-option>Siam Estate Co.</hb-option><hb-option selected>Costa Nova (неактивен)</hb-option><hb-option>Antalya Prime (нет Bitrix24 user id)</hb-option>
 </hb-multi-select>
 </hb-panel>
-<hb-panel title="Источники рекламы" tip="Какие источники включены в раздел «Реклама» и формы бюджета">
-<p class="note" data-se-info="p15">Влияет на: какие расходы видны в «Рекламе» и в бюджете. Менял последним: <span data-ent="xcfg:who" data-f="$.p15" data-f-as="text">Елена Орлова, 03.12</span></p>
-<hb-multi-select label="Источники" placeholder="Источники">
-<hb-option selected>Meta</hb-option><hb-option selected>Google Ads</hb-option><hb-option>TikTok</hb-option><hb-option>Yandex Direct</hb-option>
-</hb-multi-select>
-</hb-panel>
-</div>
-<hb-panel title="Стадии сделок" tip="Стадия по умолчанию в отчётах">
-<p class="note" data-se-info="p16">Влияет на: какая стадия подставляется в отчётах по умолчанию. Менял последним: <span data-ent="xcfg:who" data-f="$.p16" data-f-as="text">Илья Волков, 27.11</span></p>
-<hb-select id="an-stage" data-f="xcfg:an.stage" label="По умолчанию">
-<hb-option value="all" selected>Все стадии</hb-option><hb-option value="invoice">Выставлен счёт и дальше</hb-option><hb-option value="deal">Только покупка</hb-option>
-</hb-select>
-</hb-panel>
-<div class="row--gap"><button type="button" class="btn btn--acc" data-act="xcfg:an.stage=#an-stage; log:page:sistema-settings|set|save|sys|Настройки аналитики|Партнёры, источники и стадия записаны; toast:Настройки аналитики сохранены">Сохранить</button></div>
+<div class="row--gap"><button type="button" class="btn btn--acc" data-act="xcfg:an.excl=#an-excl; log:page:sistema-settings|set|save|sys|Настройки аналитики|Исключения записаны; toast:Настройки аналитики сохранены">Сохранить</button></div>
 <hb-notice tone="ok" icon="circle-check" data-mock-only>Настройки сохранены.</hb-notice>
 </div>
 </div>
@@ -388,9 +348,6 @@
 
 <hb-confirm id="se-cc-add" title="Добавить в список?" confirm="Добавить" data-act="need:#cc-mail; ccl:new.name={#cc-mail}; ccl:new.note={#cc-note}; ccl:new.exists=1; log:page:sistema-settings|set|plus|ai|Добавлен в список|{#cc-mail}; toast:Добавлен в список: {#cc-mail}">Человек сразу увидит новый кабинет локального партнёра.</hb-confirm>
 <hb-confirm id="se-cc-remove" title="Убрать из списка?" tone="danger" confirm="Убрать" data-act="$.exists=0; log:page:sistema-settings|set|trash-2|bad|Убран из списка|{$.name}; toast:Убран из списка: {$.name}">Человек вернётся к прежнему кабинету в течение одной-двух минут.</hb-confirm>
-<hb-confirm id="se-li-publish" title="Опубликовать сейчас?" confirm="Опубликовать" data-act="xcfg:li.published=1; log:page:sistema-settings|set|send|ai|Публикация в LinkedIn|Запрос принят, но публикация остановлена владельцем: статья на страницу не ушла; toast:Статья не ушла: публикация остановлена владельцем">Публикация остановлена владельцем, статья не уйдёт.</hb-confirm>
-<hb-confirm id="se-li-off" title="Отключить LinkedIn?" tone="danger" confirm="Отключить" data-act="xcfg:li.on=0; log:page:sistema-settings|set|unplug|bad|LinkedIn отключён|Автопубликация остановлена, токен удалён; toast:LinkedIn отключён, токен удалён">Автопубликация остановится, токен удалится.</hb-confirm>
-<hb-confirm id="se-li-on" title="Подключить LinkedIn?" confirm="Подключить" data-act="xcfg:li.on=1; log:page:sistema-settings|set|plug|ai|LinkedIn подключён|Страница компании Housebook; toast:LinkedIn подключён">Откроется вход в LinkedIn для выдачи доступа странице компании.</hb-confirm>
 <hb-confirm id="se-carousel-remove" title="Убрать из карусели?" tone="danger" confirm="Убрать" data-act="$.exists=0; log:page:sistema-settings|set|trash-2|bad|Партнёр убран из карусели|{$.name}; toast:Партнёр убран из карусели: {$.name}">Партнёр перестанет получать заявки каталога по кругу.</hb-confirm>
 <hb-confirm id="se-ad-remove" title="Убрать кампанию?" tone="danger" confirm="Убрать" data-act="$.exists=0; log:page:sistema-settings|set|trash-2|bad|Кампания убрана|{$.name}; toast:Кампания убрана: {$.name}">Заявки кампании останутся на дефолтном назначении Bitrix.</hb-confirm>
 <hb-confirm id="se-app-confirm" title="Сохранить режимы?" confirm="Сохранить" data-act="xcfg:app.mode=#ap-mode; xcfg:app.tg=#ap-tg; xcfg:app.sp=#ap-sp; xcfg:app.vo=#ap-vo; xcfg:app.st=#ap-st; xcfg:app.cd=#ap-cd; xcfg:app.pu=#ap-pu; log:page:sistema-settings|set|save|sys|Режимы функций|Новые экраны: {xcfg:app.mode}, вход через Telegram: {xcfg:app.tg}, Спутник текстом: {xcfg:app.sp}, голос Спутника: {xcfg:app.vo}, экраны из магазинов: {xcfg:app.st}, вход по коду: {xcfg:app.cd}, пуш: {xcfg:app.pu}; toast:Режимы функций сохранены">Режимы «По списку» касаются 2 человек из списка, «Всем» включает функцию у всех агентов.<hb-info-tip text="В приложении из магазинов ничего не изменится. Включать «Всем» только по слову владельца."></hb-info-tip></hb-confirm>
@@ -417,12 +374,11 @@
 <li>«Сделать агентом» (Админ и РПО): пункт меню у локального партнёра и окно с причиной и итогом; у РПО остальные пункты скрыты (флаг руководителя как сейчас).</li>
 <li>Кабинет локального партнёра: панель с положениями «Выключено / По списку / Всем», списком допущенных, добавлением, удалением, журналом изменений, подтверждения; только Админ.</li>
 <li>«Сайт»: переключатель «Премиум-шлюз» и плашка ошибки записи (решение расхождения 1: сбой виден человеку); только Админ.</li>
-<li>«LinkedIn»: «Подключить», «Отключить», «Опубликовать», плашка «Публикация остановлена», пустое состояние «LinkedIn не подключён»; только Админ.</li>
 <li>«Маршрутизация», карусель лидов каталога: включатель, добавление и удаление партнёров, каналы WhatsApp, Telegram, Max; Админ и РПО (МПО закрыто по П2).</li>
 <li>«Маршрутизация», роутинг рекламных лидов: кампании utm_campaign и менеджеры Bitrix; Админ и МИ (экран открыт по серверу, П11).</li>
 <li>«Маршрутизация», номера WhatsApp стран: выбор номера на страну, «Сохранить»; Админ и МИ.</li>
 <li>Вкладка «Приложение»: режимы семи функций, наименьшая сборка с «Сохранить сборку», пробные пуши, семь лимитов голоса и проверка ключа, список допущенных (роль, организация, бот, новые экраны; добавление с предпросмотром), расход голоса, панель «Бот Telegram» (кнопка «Кабинет» в боте, «Завершить сессии»), журнал; только Админ; «Всем» только по слову владельца (подсказка и подтверждение).</li>
-<li>Вкладка «Аналитика»: выбор партнёров и источников рекламы, режим по стадиям сделок, «Сохранить»; только Админ.</li>
+<li>Вкладка «Аналитика»: список исключений из отчётов и «Сохранить»; только Админ.</li>
 <li>«Сверка KYC»: «Сверить» (безопасно повторять), счётчики сверки; только Админ.</li>
 <li>Убраны со страницы: «Сотрудники» (вкладка «Сотрудники и роли»), «Источники заявок» (отдельные вкладки), «Telegram» и «Аккаунт» (личное меню), «Рабочее время» (раздел «Локальные партнёры»). Интеграции - своя вкладка; ссылка на них из плитки убрана. Пунктов BIT-145 для страницы нет.</li>
 <li>Состояния: загрузка, ошибка списка, пустые списки, закрытая роль - блок «Состояния макета».</li>
@@ -434,6 +390,50 @@
 </div></main></div>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
 <script>
+/* вкладка в адресе ?tab=, поиск по настройкам, число исключений */
+(function () {
+  var tabs = function () { return Array.prototype.slice.call(document.querySelectorAll('.tabs__list [role="tab"]')); };
+  var shown = function (t) { return !t.hidden && getComputedStyle(t).display !== "none"; };
+  var byPanel = function (id) { return tabs().filter(function (t) { return t.getAttribute("aria-controls") === id; })[0]; };
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest('.tabs__list [role="tab"]');
+    if (t) history.replaceState(history.state, "", "?tab=" + t.getAttribute("aria-controls").replace("se-", "") + location.hash);
+  });
+  var want = new URLSearchParams(location.search).get("tab");
+  if (want) document.addEventListener("hb-live-ready", function () { var t = byPanel("se-" + want); if (t && shown(t)) t.click(); });
+  var box = document.getElementById("se-found"), found = [];
+  document.addEventListener("input", function (e) {
+    if (!e.target.closest || !e.target.closest("#se-find")) return;
+    var q = e.target.value.trim().toLowerCase().replace(/ё/g, "е");
+    box.textContent = ""; found = [];
+    if (q.length < 2) { box.hidden = true; return; }
+    tabs().filter(shown).forEach(function (t) {
+      var p = document.getElementById(t.getAttribute("aria-controls"));
+      p.querySelectorAll(".panel__t, .field > label, .field > legend, .switch__t, .check__t, h2, h3").forEach(function (n) {
+        var name = n.textContent.trim();
+        if (name && name.toLowerCase().replace(/ё/g, "е").indexOf(q) >= 0 && !found.some(function (x) { return x.name === name && x.tab === t; }) && found.length < 8) found.push({ name: name, tab: t, node: n });
+      });
+    });
+    found.forEach(function (x, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn--s"; b.setAttribute("data-se-hit", i); b.setAttribute("data-hb-proxy", ""); b.textContent = x.name + " · " + x.tab.textContent.trim();
+      box.appendChild(b);
+    });
+    if (!found.length) box.textContent = "Ничего не найдено";
+    box.hidden = false;
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-se-hit]");
+    if (!b) return;
+    var x = found[+b.getAttribute("data-se-hit")];
+    x.tab.click(); x.node.scrollIntoView({ block: "center" });
+  });
+  document.addEventListener("hb-change", function (e) {
+    var m = document.getElementById("an-excl");
+    if (m && m.contains(e.target)) document.getElementById("an-n").textContent = m.querySelectorAll('.cs__opt[aria-selected="true"]').length;
+  });
+})();
+
 /* «Менял последним»: запоминаем панель, где начали изменение, и отмечаем её после действия */
 (function () {
   var last = "";

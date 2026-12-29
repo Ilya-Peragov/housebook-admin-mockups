@@ -22,6 +22,26 @@
       <hb-col key="what" label="Что" primary width="minmax(200px, 1.4fr)"></hb-col>
       <hb-col key="n" label="Сколько" width="minmax(120px, 1fr)"></hb-col>
       <hb-col key="go" label="" width="112px"></hb-col>
+      <hb-row key="q-sort" data-roles="admin rpo mpo mi">
+        <hb-cell><span class="hbct__l1">Ждёт разбора</span><span class="hbct__l2">новые заявки</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="req,app.r07=1">63</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="07-zayavki-sorting.html">Открыть</a></hb-cell>
+      </hb-row>
+      <hb-row key="q-orph" data-roles="admin rpo mpo mi">
+        <hb-cell><span class="hbct__l1">Переписки без хозяина</span><span class="hbct__l2">ответить некому</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="orph.bound!=1">4</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="29-perepiski-orphan.html">Открыть</a></hb-cell>
+      </hb-row>
+      <hb-row key="q-call" data-roles="admin rpo mpo mi">
+        <hb-cell><span class="hbct__l1">Связаться сегодня</span><span class="hbct__l2">моя работа: просрочено и на сегодня</span></hb-cell>
+        <hb-cell><hb-badge tone="err" data-my-today>11</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="91-obzor-calendar.html">Открыть</a></hb-cell>
+      </hb-row>
+      <hb-row key="q-agents" data-roles="admin rpo mpo mi">
+        <hb-cell><span class="hbct__l1">Агенты ждут ответа</span><span class="hbct__l2">переписки с агентами</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="dlg.state=waiting">3</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="26-perepiski-all.html?f=pp-list|dlg.state=waiting">Открыть</a></hb-cell>
+      </hb-row>
       <hb-row key="bitrix" tone="err" data-ent="ovr:bitrix" data-roles="admin mi">
         <hb-cell><span class="hbct__l1">Связь с Bitrix24</span><span class="hbct__l2">сбои вебхука за 30 суток</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="err" data-cnt="bxq.state=error">сбоев: 1</hb-badge></hb-cell>
@@ -30,7 +50,7 @@
       </hb-row>
       <hb-row key="notpub" data-ent="ovr:notpub" data-roles="admin rk mk">
         <hb-cell><span class="hbct__l1">Не попали на сайт</span><span class="hbct__l2">не прошли проверку загрузки или под замком</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
-        <hb-cell><hb-badge tone="warn" data-cnt="cat.pub=0 & cat.exists=1">3 проекта</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="cat.pub=0 & cat.exists=1">230 проектов</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="47-katalog-projects.html?f=pj-list|cat.pub=0" data-roles="admin rk mk rpo mpo mi">Открыть</a></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Не попали на сайт" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
       </hb-row>
@@ -1912,7 +1932,7 @@
   <hb-col-table id="who-country-tbl" label="Люди" min-width="420px">
     <hb-col key="n" label="Имя" primary width="minmax(160px, 1fr)"></hb-col>
     <hb-col key="r" label="Роль" width="150px"></hb-col>
-    <hb-row key="1" data-ent="agent:usr_a1c9f2" data-act="go:37-agenty-list.html#a-card-1"><hb-cell><a class="hbct__l1" href="37-agenty-list.html" data-roles="admin rpo mpo rm mar mi">Ирина Соколова</a></hb-cell><hb-cell><span class="hbct__l1">Агент</span></hb-cell></hb-row>
+    <hb-row key="1" data-ent="agent:usr_a1c9f2" data-act="go:37-agenty-list.html#a-card-1"><hb-cell><a class="hbct__l1" href="37-agenty-list.html?open=a-card-1" data-roles="admin rpo mpo rm mar mi">Ирина Соколова</a></hb-cell><hb-cell><span class="hbct__l1">Агент</span></hb-cell></hb-row>
     <hb-row key="2" data-ent="puser:usr_8f21c4" data-act="go:30-partnery-list.html#p-card-1"><hb-cell><a class="hbct__l1" href="30-partnery-list.html" data-roles="admin rpo mpo rk rm mar mi">Emirates Homes LLC</a></hb-cell><hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell></hb-row>
   </hb-col-table>
 </hb-drawer>
@@ -1920,8 +1940,8 @@
   <hb-col-table id="who-tool-tbl" label="Люди" min-width="420px">
     <hb-col key="n" label="Имя" primary width="minmax(160px, 1fr)"></hb-col>
     <hb-col key="r" label="Использований" width="160px" numeric></hb-col>
-    <hb-row key="1" data-ent="agent:usr_b7e310" data-act="go:37-agenty-list.html#a-card-2"><hb-cell><a class="hbct__l1" href="37-agenty-list.html" data-roles="admin rpo mpo rm mar mi">Марат Алиев</a></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell></hb-row>
-    <hb-row key="2" data-ent="agent:usr_c04d77" data-act="go:37-agenty-list.html#a-card-3"><hb-cell><a class="hbct__l1" href="37-agenty-list.html" data-roles="admin rpo mpo rm mar mi">Ольга Ким</a></hb-cell><hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell></hb-row>
+    <hb-row key="1" data-ent="agent:usr_b7e310" data-act="go:37-agenty-list.html#a-card-2"><hb-cell><a class="hbct__l1" href="37-agenty-list.html?open=a-card-2" data-roles="admin rpo mpo rm mar mi">Марат Алиев</a></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell></hb-row>
+    <hb-row key="2" data-ent="agent:usr_c04d77" data-act="go:37-agenty-list.html#a-card-3"><hb-cell><a class="hbct__l1" href="37-agenty-list.html?open=a-card-3" data-roles="admin rpo mpo rm mar mi">Ольга Ким</a></hb-cell><hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell></hb-row>
   </hb-col-table>
 </hb-drawer>
 <hb-drawer id="who-req" title="Кто за строкой: ОАЭ" eyebrow="Заявки по стране интереса" width="480">
@@ -2147,4 +2167,13 @@
 })();
 </script>
 
+<script>
+/* «Связаться сегодня» равно сумме из блока «Моя работа сегодня» */
+document.addEventListener("hb-live-ready", function () {
+  setTimeout(function () {
+    var m = /Просрочено\s+(\d+), на сегодня\s+(\d+)/.exec(document.body.textContent.replace(/\u00a0/g, " ")), el = document.querySelector("[data-my-today]");
+    if (m && el) (el.querySelector(".badge") || el).textContent = +m[1] + +m[2];
+  }, 500);
+});
+</script>
 </body></html>

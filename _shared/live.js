@@ -342,6 +342,8 @@
   function labelVal(id) {
     var el = doc && doc.getElementById(id);
     if (!el) return "";
+    var radio = el.querySelector ? el.querySelector('input[type="radio"]:checked') : null;
+    if (radio && radio.parentElement) return radio.parentElement.textContent.replace(/\s+/g, " ").trim();
     var pressed = el.querySelector ? el.querySelector('[aria-pressed="true"]') : null;
     if (pressed) return pressed.textContent.replace(/\s+/g, " ").trim();
     var cs = el.classList && el.classList.contains("cs") ? el : (el.closest && el.closest(".cs")) || (el.querySelector && el.querySelector(".cs"));
@@ -438,7 +440,7 @@
     if (roleNow() === "okk" && d.matches(".modal")) return false; /* ОКК только смотрит: окна действий ему не открываются, шторки читает */
     var list = openersOf(d.id);
     /* финансист в заявках только смотрит: окно с действием ему открывает только кнопка, где он назван */
-    if (d.matches(".modal") && roleNow() === "fin" && doc.body.getAttribute("data-section") === "zayavki" && (d.hasAttribute("data-act") || d.querySelector("input,textarea,.cs,[data-act],.btn--acc,.btn--danger")) &&
+    if (d.matches(".modal") && roleNow() === "fin" && /^(zayavki|klienty|broni|sdelki|orkestrator|raspredelenie)$/.test(doc.body.getAttribute("data-section")) && (d.hasAttribute("data-act") || d.querySelector("input,textarea,.cs,[data-act],.btn--acc,.btn--danger")) &&
         !list.some(function (x) { return x.hasAttribute("data-roles") && inList(x, "data-roles", "fin"); })) return false;
     if (!list.length) return own || !state;
     seen = seen || {}; seen[d.id] = 1;

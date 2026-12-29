@@ -568,7 +568,7 @@ HBLiveDefine({
     "cat": "Social Media",
     "lead": "Instagram",
     "form": "Instagram Ads - Direct",
-    "prov": "Merab",
+    "prov": "Tavrel Media",
     "route": "0",
     "to": "",
     "funnel": ""
@@ -823,7 +823,7 @@ HBLiveDefine({
     "cat": "Social Media",
     "lead": "Instagram",
     "form": "Instagram Ads - Direct",
-    "prov": "Merab",
+    "prov": "Tavrel Media",
     "route": "1",
     "to": "closer",
     "funnel": "cs",
@@ -842,8 +842,8 @@ HBLiveDefine({
     "outcome": "added",
     "param": "utm_provider",
     "cond": "содержит",
-    "value": "merab",
-    "prov": "Merab Media"
+    "value": "tavrel",
+    "prov": "Tavrel Media"
    },
    "srule:p2": {
     "group": "prov",
@@ -912,7 +912,7 @@ HBLiveDefine({
     "param": "utm_provider",
     "cond": "содержит",
     "value": "",
-    "prov": "Merab Media"
+    "prov": "Tavrel Media"
    },
    "srule:pl1": {
     "group": "plat",
@@ -1018,7 +1018,7 @@ HBLiveDefine({
     "cat": "Landing Pages",
     "lead": "Blue Marina",
     "form": "Blue Marina Quiz",
-    "prov": "Merab",
+    "prov": "Tavrel Media",
     "funnel": "cs"
    },
    "srule:l2": {

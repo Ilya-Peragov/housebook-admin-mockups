@@ -24,7 +24,7 @@
       <hb-col key="src" label="Источник" primary width="minmax(160px, 1.2fr)"></hb-col>
       <hb-col key="run" label="Проверка" width="minmax(180px, 1.2fr)"></hb-col>
       <hb-col key="state" label="Статус" width="150px"></hb-col>
-      <hb-row key="j1" data-ent="feed:j1"><hb-cell sort="Emaar Properties"><span class="hbct__l1">Emaar Properties</span><span class="hbct__l2">JSON, раз в неделю</span></hb-cell><hb-cell sort="2026-12-12 03:40"><span class="hbct__l1">12.12.2026, 03:40</span><span class="hbct__l2">без замечаний, приём <span data-f="$.appliedAt" data-f-as="text">05.12.2026, 04:12</span></span></hb-cell><hb-cell><hb-badge tone="ok" data-f="$.status">Без замечаний</hb-badge></hb-cell></hb-row>
+      <hb-row key="j1" data-ent="feed:j1"><hb-cell sort="Vellora Properties"><span class="hbct__l1">Vellora Properties</span><span class="hbct__l2">JSON, раз в неделю</span></hb-cell><hb-cell sort="2026-12-12 03:40"><span class="hbct__l1">12.12.2026, 03:40</span><span class="hbct__l2">без замечаний, приём <span data-f="$.appliedAt" data-f-as="text">05.12.2026, 04:12</span></span></hb-cell><hb-cell><hb-badge tone="ok" data-f="$.status">Без замечаний</hb-badge></hb-cell></hb-row>
       <hb-row key="j2" tone="warn" data-ent="feed:j2"><hb-cell sort="Sunrise Estates Thailand"><span class="hbct__l1">Sunrise Estates Thailand</span><span class="hbct__l2" data-show-if="$.appliedAt=приёма ещё не было">XML, после первого приёма</span><span class="hbct__l2" data-live-only data-show-if="$.appliedAt!=приёма ещё не было">XML, раз в неделю</span></hb-cell><hb-cell sort="2026-12-11 17:25"><span class="hbct__l1">11.12.2026, 17:25</span><span class="hbct__l2" data-show-if="$.status=warn">предупреждения, приёма ещё не было</span><span class="hbct__l2" data-live-only data-show-if="$.status!=warn">без замечаний, приём <span data-f="$.appliedAt" data-f-as="text">-</span></span></hb-cell><hb-cell><hb-badge tone="warning" data-f="$.status">Предупреждения</hb-badge></hb-cell></hb-row>
       <hb-row key="j3" tone="err" data-ent="feed:j3"><hb-cell sort="Costa Verde Homes"><span class="hbct__l1">Costa Verde Homes</span><span class="hbct__l2">формат определяется, раз в неделю</span></hb-cell><hb-cell sort="2026-12-10 04:05"><span class="hbct__l1">10.12.2026, 04:05</span><span class="hbct__l2">не открылся адрес, проверьте ссылку; приём <span data-f="$.appliedAt" data-f-as="text">03.12.2026, 04:18</span></span></hb-cell><hb-cell><hb-badge tone="err" data-f="$.status">Ошибки</hb-badge></hb-cell></hb-row>
     <hb-row key="j4" data-live-only data-ent="feed:j4" data-show-if="feed:j4.exists=1"><hb-cell sort="new"><span class="hbct__l1" data-f="$.name" data-f-as="text">-</span><span class="hbct__l2" data-f="$.fmt" data-f-as="text">-</span></hb-cell><hb-cell sort="now"><span class="hbct__l1" data-f="$.runAt" data-f-as="text">-</span><span class="hbct__l2">источник заведён, приёма ещё не было</span></hb-cell><hb-cell><hb-badge tone="ok" data-f="$.status">Без замечаний</hb-badge></hb-cell></hb-row>
@@ -53,9 +53,9 @@
 
 <div class="stack" data-roles="admin mi">
 
-<hb-panel title="Emaar Properties" data-roles="admin mi" data-ent="feed:j1">
+<hb-panel title="Vellora Properties" data-roles="admin mi" data-ent="feed:j1">
   <hb-badge slot="actions" tone="ok" data-f="$.status">Проверен без замечаний</hb-badge>
-  <p class="note">https://feeds.emaar-partner.example/housebook/v1.json</p>
+  <p class="note">https://feeds.vellora-partner.example/housebook/v1.json</p>
   <p class="note">Формат: JSON · Ключ доступа: задан · Опрос: раз в неделю</p>
   <p class="note">Последняя проверка: <span data-f="$.runAt" data-f-as="text">12.12.2026, 03:40</span> · без замечаний</p>
   <hb-kpi-grid cols="3">
@@ -170,7 +170,7 @@
 
 <hb-modal id="feed-new" title="Новый источник" size="m" stack>
   <p class="note">Мы забираем выгрузку с адреса партнёра раз в неделю.<hb-info-tip text="Партнёр держит один постоянный адрес. JSON и XML равноправны, форма данных одна и описана в спецификации Housebook Feed v1. Ключ уходит в заголовке Authorization: Bearer и хранится зашифрованным в закрытом пространстве."></hb-info-tip></p>
-  <hb-text-field id="fn-name" label="Поставщик" placeholder="Например: Emaar Properties" required></hb-text-field>
+  <hb-text-field id="fn-name" label="Поставщик" placeholder="Например: Vellora Properties" required></hb-text-field>
   <hb-link-field id="fn-url" label="Адрес фида" placeholder="https://..." hint="Только http или https и только внешний адрес" required></hb-link-field>
   <hb-select id="fn-fmt" label="Формат">
     <hb-option value="auto" selected>Определить самим</hb-option>
@@ -184,7 +184,7 @@
 
 <hb-confirm data-quick id="feed-check" title="Проверить фид?" data-f-title="Проверить фид «{$.name}»?" tone="neutral" confirm="Проверить" data-act="$.runAt=Сегодня, только что; log:$|feed|refresh|in|Проверка фида выполнена|В каталог ничего не записано; toast:Проверка выполнена, в каталог ничего не записано">В каталог ничего не запишется.<hb-info-tip text="Платформа сходит по адресу партнёра (с ключом, если он задан), разберёт файл и сверит его с городами и прошлым приёмом."></hb-info-tip></hb-confirm>
 
-<hb-confirm id="feed-apply" title="Принять фид «Emaar Properties» в каталог?" data-f-title="Принять фид «{$.name}» в каталог?" tone="danger" confirm="Принять" data-act="$.appliedAt=Сегодня, только что; $.runAt=Сегодня, только что; $.status=clean; log:$|feed|check|in|Фид принят в каталог|Карточки и цены обновлены; toast:Фид принят в каталог: карточки и цены обновлены">Карточки и цены обновятся, отменить нельзя.<hb-info-tip text="Будут созданы и обновлены карточки и цены, при необходимости заведены застройщики, сброшен публичный кеш каталога. Новые карточки создаются закрытыми. Цены и карточки можно исправить вручную. Приём идёт до 9 минут; не дойдя до конца, продолжится ближайшим заходом расписания."></hb-info-tip></hb-confirm>
+<hb-confirm id="feed-apply" title="Принять фид «Vellora Properties» в каталог?" data-f-title="Принять фид «{$.name}» в каталог?" tone="danger" confirm="Принять" data-act="$.appliedAt=Сегодня, только что; $.runAt=Сегодня, только что; $.status=clean; log:$|feed|check|in|Фид принят в каталог|Карточки и цены обновлены; toast:Фид принят в каталог: карточки и цены обновлены">Карточки и цены обновятся, отменить нельзя.<hb-info-tip text="Будут созданы и обновлены карточки и цены, при необходимости заведены застройщики, сброшен публичный кеш каталога. Новые карточки создаются закрытыми. Цены и карточки можно исправить вручную. Приём идёт до 9 минут; не дойдя до конца, продолжится ближайшим заходом расписания."></hb-info-tip></hb-confirm>
 
 <hb-sec-head data-mock-only title="Состояния макета"></hb-sec-head>
 <div data-mock-only class="stack">

@@ -665,7 +665,7 @@ html[data-head-moved][data-card-embed] body.hb .zk-page:has(> [data-card-head]) 
 /* пустая ячейка: серый дефис вместо пустоты */
 @media (min-width: 768px) { .hb .hbct__row:not(:has(.hbct__fgn)) > .hbct__c:not(:first-child, :last-child):empty::before { content: "-"; color: var(--hb-ink-3); } }
 /* скрытые колонки */
-.hb [data-cols-for] .cs__btn[data-cols-off]::after { content: "· " attr(data-cols-off); color: var(--hb-ink-3); font-weight: 400; white-space: nowrap; }
+.hb [data-cols-for] .cs__btn[data-cols-off]::before { content: "· " attr(data-cols-off); order: 1; color: var(--hb-ink-3); font-weight: 400; white-space: nowrap; }
 /* найденное */
 ::highlight(hb-found) { background-color: #ffe58a; color: #1a1a1a; }
 /* строка пояснения не длиннее 80 знаков */
@@ -706,3 +706,50 @@ html { scroll-padding-bottom: 88px; }
   .hb .zk-page .zk-hr--foreign .zk-lnk { display: inline; white-space: normal; }
   .hb .zk-page .zk-hb { flex-wrap: wrap; max-width: 100%; }
 }
+
+/* Короткая карточка строки на телефоне (hb-col-table data-short): клиент, ждёт и срок, шаг, ответственный и статус. */
+@media (max-width: 720px) {
+  [data-short] .hbct__row { grid-template-columns: repeat(2, minmax(0, 1fr)) 32px !important; grid-auto-flow: row; gap: 2px 8px !important; padding: 8px 12px !important; position: relative; }
+  [data-short] .hbct__row > .hbct__c { min-width: 0; margin: 0; }
+  [data-short] .hbct__row > .hbct__c::before { content: none !important; }
+  [data-short] .hbct__row > .hbct__c--cli { grid-column: 1 / 3; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+  [data-short] .hbct__row > [data-label="Ждёт"] { order: 1; }
+  [data-short] .hbct__row > [data-label="Срок"] { order: 2; grid-column: span 2; }
+  [data-short] .hbct__row > [data-label="Следующий шаг"] { order: 3; grid-column: 1 / -1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  [data-short] .hbct__row > [data-label="Ответственный"] { order: 4; }
+  [data-short] .hbct__row > [data-label="Статус"] { order: 5; grid-column: span 2; }
+  [data-short] .hbct__row > [data-label="Горячесть"] { display: none; }
+  [data-short] .hbct__row [data-work="due"] > :not(.badge) { display: none; }
+  [data-short] .hbct__row [data-work="next"] > :not(:first-child) { display: none; }
+  [data-short] .hbct__row [data-label="Статус"] .admapp__stack { flex-direction: row; flex-wrap: wrap; }
+  [data-short] .hbct__row > .hbct__acts { position: absolute; top: 4px; right: 6px; }
+}
+
+/* Отключённая кнопка серая, а не полупрозрачная цветная */
+.hb .btn[disabled], .hb .btn[aria-disabled="true"] { opacity: 1; background: #eceef1; border-color: #dde0e5; color: #6b7280; box-shadow: none; }
+/* Кольцо фокуса двухцветное: светлая внутренняя и тёмная внешняя линия */
+.hb :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid #111827 !important; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+/* Шапка таблицы не ниже и не выше однострочной строки */
+.hb .hbct__head, .hb .hbct__row { min-height: 48px; }
+@media (max-width: 720px) {
+  .hb .chips, .hb .tabs__list, .hb .seg { flex-wrap: wrap; overflow: visible; max-width: 100%; }
+  .hb .seg { height: auto; }
+  /* главное действие экрана: во всю ширину над нижним меню */
+  .hb .shell-cta { position: fixed; left: 12px; right: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 30; width: auto; justify-content: center; min-height: 44px; box-shadow: 0 6px 20px rgb(17 24 39 / 25%); }
+  .hb.has-cta .kab__page { padding-bottom: 72px; }
+  .hb .row--gap[data-top] > .btn--acc { flex: 1 1 100%; justify-content: center; }
+}
+@media (min-width: 721px) { .hb .shell-cta { display: none; } }
+@media (max-width: 720px) { .hb .row--gap.hbviews { flex-wrap: wrap; overflow: visible; } }
+
+/* карточка клиента видна только у выбранного клиента (?card=client:...); без выбора на странице один список */
+html:not([data-card-id]) [data-client-only] { display: none; }
+
+/* «Заявки» (HBR-500): переключатель «Иерархия / Список / Доска» с подписями, прижат вправо */
+.hb body[data-section="zayavki"] section.stack:has(.hblbar) .admapp__bar > .seg, body[data-section="zayavki"] .admapp__bar > .seg { margin-inline-start: auto; }
+body[data-section="zayavki"] section.stack:has(.hblbar) .admapp__bar > .seg > button > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+.hb[data-section="zayavki"] .phead__row:has(> .hbtop) { flex-wrap: wrap; }
+.hb[data-section="zayavki"] .phead__row:has(> .hbtop) > .phead__main { flex: 1 1 320px; }
+/* кнопки строки друг под другом: колонка «Статус» ничем не закрыта на 1440 */
+@media (min-width: 768px) { body[data-section="zayavki"] .hb .hbct__row > .hbct__acts, body[data-section="zayavki"] .hbct__row > .hbct__acts { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; } }
+.hb[data-section="zayavki"] [data-zl="quality"] .badge { white-space: normal; max-width: 190px; }

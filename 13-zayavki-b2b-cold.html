@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Заявки · B2B агентов · Холодная база</title>
+<title>Холодная база · Заявки</title>
 <link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
 <body class="hb" data-section="zayavki" data-tab="b2b-cold" data-page-roles="admin fin rpo mpo mi okk">
 <div id="sprite"></div>
@@ -51,7 +51,7 @@
 
 </div>
 <hb-list-screen id="cold-screen" label="Холодная база" sub-label="Подразделы B2B">
-<hb-option data-act="go:12-zayavki-b2b.html">Все</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Заявка клиента</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Подбор страны</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Проект</hb-option><hb-option selected>Холодная база</hb-option><hb-option data-act="go:14-zayavki-b2b-clients.html">Клиенты</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Чарли AI</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Требуется сотрудник</hb-option>
+<hb-option data-act="go:12-zayavki-b2b.html">Все</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Request</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Country Selection</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Project</hb-option><hb-option selected>Холодная база</hb-option><hb-option data-act="go:14-zayavki-b2b-clients.html">Клиенты</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Charlie AI</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Требуется сотрудник</hb-option>
 <div slot="head" class="row--gap" data-top><button type="button" class="btn" data-open="cold-report" data-roles="admin fin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Отчёт</button><button type="button" class="btn" data-roles="admin rpo" data-act="toast:Файл CSV холодной базы сформирован"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button><span class="note">Холодная база агентов: контакты без заявки</span></div>
 <hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки" for="cold-list" label="Фильтры холодной базы"><hb-filter data-l-field="dueState" label="Срок" all="Любой"><hb-option value="overdue">Просрочено</hb-option><hb-option value="soon">Скоро</hb-option><hb-option value="ok">В срок</hb-option></hb-filter><hb-filter data-l-field="hasNext" label="Следующий шаг" all="Все"><hb-option value="0">Без следующего шага</hb-option><hb-option value="1">Шаг записан</hb-option></hb-filter><hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter><hb-filter data-l-field="sourcer.name" label="Агент" all="Все агенты"><hb-option value="Ирина Соколова">Ирина Соколова</hb-option><hb-option value="Денис Орлов">Денис Орлов</hb-option><hb-option value="Марат Алиев">Марат Алиев</hb-option><hb-option value="Ольга Ким">Ольга Ким</hb-option></hb-filter><hb-filter data-l-field="source" label="Источник" all="Все источники"><hb-option value="Sourcer Portal">Sourcer Portal</hb-option></hb-filter><hb-filter data-l-field="form" label="Форма" all="Все формы"><hb-option value="Холодная база">Передача клиента</hb-option><hb-option value="Quick Transfer">Быстрая передача</hb-option></hb-filter><hb-filter data-l-field="caller" label="Кто звонит" all="Все">
       <hb-option value="-">Никому не поручено</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option>
@@ -60,12 +60,6 @@
     </hb-filter><hb-filter data-l-text label="Кто общается" all="Любой способ">
       <hb-option value="Voice AI Housebook">Voice AI Housebook</hb-option><hb-option value="Text AI Housebook">Text AI Housebook</hb-option><hb-option value="Сотрудник">Сотрудник</hb-option><hb-option value="Не определён">Не определён</hb-option>
     </hb-filter></hb-list-filter-bar>
-  <div slot="filters" data-views="cold" data-views-for="cold-list">
-      <span hidden data-view-name="Мои" data-view-filters="caller=Анна Петрова" data-view-mine="caller"></span>
-      <span hidden data-view-name="Просрочены" data-view-filters="dueState=overdue"></span>
-      <span hidden data-view-name="Без следующего шага" data-view-filters="hasNext=0"></span>
-      <span hidden data-view-name="Без ответственного" data-view-filters="caller=-"></span>
-  </div>
 <hb-bulk-bar slot="bulk" for="cold-list">
     <hb-select id="cb-who" size="t" aria-label="Кому поручить обзвон" placeholder="Сотрудник" data-roles="admin rpo mi">
       <hb-option value="Анна Петрова" mark="АП" meta="дежурный">Анна Петрова</hb-option><hb-option value="Илья Волков" mark="ИВ">Илья Волков</hb-option><hb-option value="Сергей Ким" mark="СК">Сергей Ким</hb-option><hb-option value="-">Убрать сотрудника</hb-option>
@@ -260,5 +254,5 @@
 </section>
 
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 6/6, пунктов BIT-145 33/33, самописного: 0, исправлено: ничего (расхождений не найдено); нужны компоненты: hb-report-dialog должен передавать в hb-date-range признак all-time (пункт «Всё время»); не исправить: нет -->
+<script src="_shared/zlist.js"></script><script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 6/6, пунктов BIT-145 33/33, самописного: 0, исправлено: ничего (расхождений не найдено); нужны компоненты: hb-report-dialog должен передавать в hb-date-range признак all-time (пункт «Всё время»); не исправить: нет -->
 </body></html>

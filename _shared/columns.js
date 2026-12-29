@@ -12,7 +12,7 @@
   };
   var COUNTRIES = ["ОАЭ", "Таиланд", "Испания", "Турция", "Португалия", "Греция"];
   function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function key(id) { return "hb-cols:" + id; }
+  function key(id) { return "hb-cols2:" + id; }
   function saved(id) {
     try { return JSON.parse(localStorage.getItem(key(id))); } catch (e) { return null; }
   }

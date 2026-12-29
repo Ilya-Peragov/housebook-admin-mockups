@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Заявки · Оркестратор</title>
 <link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
-<body class="hb" data-section="zayavki" data-tab="orchestrator" data-page-roles="admin rpo">
+<body class="hb" data-section="orkestrator" data-tab="orchestrator" data-page-roles="admin rpo">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
@@ -25,12 +25,6 @@
       <hb-filter data-l-field="country" label="Страна" all="Все страны"><hb-option value="ОАЭ">ОАЭ</hb-option><hb-option value="Таиланд">Таиланд</hb-option><hb-option value="Испания">Испания</hb-option><hb-option value="Турция">Турция</hb-option><hb-option value="не указана">не указана</hb-option></hb-filter>
       <hb-filter data-l-field="status" label="Статус" all="Все статусы"><hb-option value="dry_run">Пробный: записана</hb-option><hb-option value="blocked">Остановлена шлюзом</hb-option><hb-option value="done">Выполнен</hb-option><hb-option value="sched">Отложен до окна</hb-option></hb-filter>
     </hb-list-filter-bar>
-  <div slot="filters" data-views="orc" data-views-for="orc-list">
-      <span hidden data-view-name="Мои" data-view-filters="owner=Анна Петрова"></span>
-      <span hidden data-view-name="Просрочены" data-view-filters="dueState=overdue"></span>
-      <span hidden data-view-name="Ждут решения" data-view-filters="status=dry_run"></span>
-      <span hidden data-view-name="Без ответственного" data-view-filters="owner=-"></span>
-  </div>
     <hb-view key="list" label="Список" icon="list" selected>
       <hb-col-table data-pin data-cols id="orc-list" label="Задачи оркестратора" sortable min-width="1150px">
         
@@ -85,6 +79,11 @@
     </hb-view>
     <hb-list-foot slot="foot" text="Показано 5 из 5" page="1" page-size="50" data-foot-auto="orc-day"></hb-list-foot>
   </hb-list-screen>
+  <hb-panel title="Расходы помощника" tip="Выше этой суммы за день помощник не тратит сам: спрашивает у администратора.">
+    <div class="stack" data-ent="page:orc">
+      <hb-kv><hb-fact label="Спрашивать выше, USD в день"><span data-f="$.spendLimit" data-f-as="text">10</span> <button type="button" class="btn btn--icon btn--quiet btn--round" data-open="orc-limit" data-roles="admin" aria-label="Изменить лимит трат помощника"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-fact></hb-kv>
+    </div>
+  </hb-panel>
 </div>
 
 <div id="or-pilot" class="stack">
@@ -116,6 +115,11 @@
   </hb-panel>
 </div>
 
+<hb-modal id="orc-limit" title="Лимит трат помощника" size="s" stack data-act="need:#orc-limit-v; $.spendLimit=#orc-limit-v; toast:Лимит сохранён; close; undo">
+  <hb-text-field id="orc-limit-v" type="number" label="Спрашивать выше, USD в день" data-f="$.spendLimit" value="10" required></hb-text-field>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
+</hb-modal>
 <hb-modal id="orc-approve" title="Одобрить шаг?" size="m" data-roles="admin rpo">
   <div class="stack">
     <p><b>Заявка <span data-f="$.deal"></span>, <span data-f="$.name" data-f-as="text"></span>, <span data-f="$.phone"></span></b></p>
@@ -143,5 +147,5 @@
 </hb-modal>
 
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script src="_shared/zlist.js"></script><script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
 </body></html>

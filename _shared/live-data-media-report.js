@@ -5,11 +5,11 @@
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   function iso(t) { return new Date(t).toISOString().slice(0, 10); }
   var DAY = 86400000;
-  var PARTNERS = [["Merab", "MP-0038"], ["Nova Ads", "MP-0042"], ["Atlas Media", "MP-0029"], ["Delta Reach", "MP-0033"]];
+  var PARTNERS = [["Tavrel Media", "MP-0038"], ["Nova Ads", "MP-0042"], ["Atlas Media", "MP-0029"], ["Delta Reach", "MP-0033"]];
   /* id, партнёр, название, страна, начало, конец, расход в день, лидов */
   var CAMPS = [
-    ["c1", "Merab", "Dubai Q4 Lead Ads", "ОАЭ", "2026-10-01", "2026-12-12", 38, 46],
-    ["c2", "Merab", "Phuket Villas", "Таиланд", "2026-11-02", "2026-12-12", 29, 24],
+    ["c1", "Tavrel Media", "Dubai Q4 Lead Ads", "ОАЭ", "2026-10-01", "2026-12-12", 38, 46],
+    ["c2", "Tavrel Media", "Phuket Villas", "Таиланд", "2026-11-02", "2026-12-12", 29, 24],
     ["c4", "Nova Ads", "Dubai Reels", "ОАЭ", "2026-10-12", "2026-11-30", 22, 31],
     ["c5", "Nova Ads", "Antalya Investment", "Турция", "2026-11-09", "2026-11-30", 17, 14],
     ["c6", "Atlas Media", "Cyprus Residency", "Кипр", "2026-10-05", "2026-11-28", 26, 18],

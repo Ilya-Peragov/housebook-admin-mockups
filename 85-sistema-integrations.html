@@ -8,7 +8,7 @@
 <p class="note" data-roles="admin mi">Связь заявок с CRM Bitrix24.<hb-info-tip text="Что куда отправлять, как сопоставлять поля, статусы и сотрудников, и где сломалось. Все восемь вкладок открыты администратору и менеджеру интеграций."></hb-info-tip></p>
 
 <hb-notice tone="ok" title="Bitrix24 подключён" icon="circle-check" data-roles="admin mi" data-show-if="bx:main.on=1">Обмен идёт.<hb-info-tip text="Портал housebook.bitrix24.ru, режим вебхука. Последняя проверка 12.12.2026 09:14."></hb-info-tip></hb-notice>
-<hb-notice tone="warn" title="Bitrix24 отключён" icon="triangle-alert" data-roles="admin mi" data-live-only data-show-if="bx:main.on=0">Обмен стоит, токены удалены.<hb-info-tip text="Подключите интеграцию на вкладке «Подключение»: данные в Bitrix24 не менялись."></hb-info-tip></hb-notice>
+<hb-notice tone="warn" title="Обмен с Bitrix24 выключен" icon="triangle-alert" data-roles="admin mi" data-live-only data-show-if="bx:main.on=0">Обмен стоит, настройки сохранены.<hb-info-tip text="Включите на вкладке «Подключение»: данные в Bitrix24 не менялись."></hb-info-tip></hb-notice>
 
 <hb-tabs label="Интеграция с Bitrix24" data-roles="admin mi">
   <hb-tab panel="bx-p-conn" icon="plug" selected>Подключение</hb-tab>
@@ -29,15 +29,13 @@
   <div class="stack">
   <hb-panel title="Подключение">
     <div class="stack">
-      <hb-switch label="Интеграция" hint="Если выключить, обмен остановится" checked data-act-change="bx:main.on=@value; log:page:sistema-bx|bx|plug|sys|Переключатель интеграции|Bitrix24: {bx:main.on}; toast:Интеграция Bitrix24: {bx:main.on}" data-roles="admin mi"></hb-switch>
-      <hb-field label="Способ подключения" data-roles="admin mi"><hb-seg label="Способ подключения" data-roles="admin mi">
-        <hb-option selected data-act="ui:bx.mode=hook">Вебхук</hb-option><hb-option data-act="ui:bx.mode=oauth">OAuth-приложение</hb-option>
-      </hb-seg></hb-field>
+      <hb-switch label="Обмен с Bitrix24" hint="Если выключить, обмен остановится в обе стороны, настройки сохранятся" checked data-act-change="bx:main.on=@value; log:page:sistema-bx|bx|plug|sys|Переключатель интеграции|Bitrix24: {bx:main.on}; toast:Обмен с Bitrix24: {bx:main.on}" data-roles="admin mi"></hb-switch>
+      <p class="note" data-show-if="bx:main.on=1">Сейчас: обмен идёт в обе стороны.</p><p class="note" data-show-if="bx:main.on=0" data-live-only>Сейчас: обмен стоит, в обе стороны.</p>
       <hb-text-field label="Домен" value="housebook.bitrix24.ru" hint="Без https://" required data-roles="admin mi"></hb-text-field>
     </div>
   </hb-panel>
 
-  <hb-panel title="Режим вебхука" data-hide-if="ui:bx.mode=oauth">
+  <hb-panel title="Режим вебхука">
     <div class="stack">
       <hb-link-field label="URL вебхука" value="https://housebook.bitrix24.ru/rest/" data-roles="admin mi"></hb-link-field>
       <hb-text-field label="ID пользователя" value="1" data-roles="admin mi"></hb-text-field>
@@ -45,16 +43,8 @@
     </div>
   </hb-panel>
 
-  <hb-panel title="Режим OAuth-приложения" data-show-if="ui:bx.mode=oauth">
-    <div class="stack">
-      <hb-text-field label="Client ID" value="local.64f1a2b3c4d5e6.00000000" data-roles="admin mi"></hb-text-field>
-      <hb-text-field type="password" label="Client Secret" value="••••••••3c7d" hint="Хранится зашифрованным" data-roles="admin mi"></hb-text-field>
-      <hb-text-field copy label="Redirect URI" value="https://housebook.global/api/bitrix24/oauth" data-roles="admin mi"></hb-text-field>
-    </div>
-  </hb-panel>
-
   <div class="row--gap">
-    <button type="button" class="btn btn--acc" data-roles="admin mi" data-act="log:page:sistema-bx|bx|save|sys|Настройки подключения сохранены|Режим, домен и вебхук записаны; toast:Настройки подключения сохранены"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button>
+    <button type="button" class="btn btn--acc" data-roles="admin mi" data-act="log:page:sistema-bx|bx|save|sys|Настройки подключения сохранены|Домен и вебхук записаны; toast:Настройки подключения сохранены"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить</button>
     <button type="button" class="btn" data-open="bx-test-ok" data-act="bx:main.checked=Сегодня; log:page:sistema-bx|bx|plug|ai|Проверка соединения|Подключение успешно, права на CRM есть; toast:Соединение с Bitrix проверено: ответ получен, права на CRM есть" data-show-if="bx:main.on=1" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg>Проверить</button>
     <button type="button" class="btn" data-live-only data-show-if="bx:main.on=0" data-act="toast:Проверка не пройдена: интеграция отключена, сначала подключите её" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg>Проверить</button>
     <button type="button" class="btn" data-open="bx-disconnect" data-show-if="bx:main.on=1" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-unplug"/></svg>Отключить</button>
@@ -67,7 +57,7 @@
     <div class="stack">
       <p>1. Создайте входящий вебхук в Bitrix24.<hb-info-tip text="«Разработчикам - Другое - Входящий вебхук», права на CRM, пользователей и дела."></hb-info-tip></p>
       <p>2. Скопируйте сюда URL, секрет и домен.</p>
-      <p>3. Нажмите «Сохранить», затем «Проверить».<hb-info-tip text="Для OAuth-приложения укажите Client ID, Client Secret и Redirect URI, затем авторизуйте приложение."></hb-info-tip></p>
+      <p>3. Нажмите «Сохранить», затем «Проверить».</p>
       <p>4. События настройте на вкладке «События».</p>
     </div>
   </hb-panel>
@@ -201,22 +191,8 @@
     </div>
   </hb-panel>
 
-  <hb-panel title="Правила синхронизации">
+  <hb-panel title="Игнорируемые источники">
     <div class="stack">
-      <hb-radio-group label="Направление" data-roles="admin mi">
-        <hb-option>В Bitrix24</hb-option><hb-option>Из Bitrix24</hb-option><hb-option selected>Двусторонняя</hb-option>
-      </hb-radio-group>
-      <hb-select label="Конфликты" hint="При двусторонней" data-roles="admin mi"><hb-option selected>Побеждает последнее изменение</hb-option><hb-option>Приоритет Bitrix24</hb-option><hb-option>Приоритет приложения</hb-option><hb-option>Вручную</hb-option></hb-select>
-      <hb-chips label="Объекты" multiple data-roles="admin mi">
-        <hb-option selected>Неразобранные заявки</hb-option><hb-option selected>Заявки</hb-option><hb-option selected>Контакты</hb-option><hb-option selected>Статус или стадия</hb-option><hb-option selected>Источник</hb-option><hb-option>Кастомные поля UF_*</hb-option><hb-option selected>Комментарии таймлайна</hb-option><hb-option>Дела</hb-option><hb-option selected>Ответственный</hb-option>
-      </hb-chips>
-      <div class="stack stack--s">
-        <hb-switch label="Создавать контакты" checked data-roles="admin mi"></hb-switch>
-        <hb-switch label="Создавать компании" data-roles="admin mi"></hb-switch>
-        <hb-switch label="Пропускать пустые" checked data-roles="admin mi"></hb-switch>
-        <hb-switch label="Перезаписывать значения" data-roles="admin mi"></hb-switch>
-        <hb-switch label="Удалённые записи" data-roles="admin mi"></hb-switch>
-      </div>
       <hb-multi-select label="Игнорировать источники" placeholder="Добавьте источник" data-roles="admin mi">
         <hb-option selected>Холодный звонок</hb-option><hb-option selected>Рекомендация сотрудника</hb-option><hb-option>Выставка</hb-option><hb-option>Партнёр</hb-option>
       </hb-multi-select>
@@ -242,35 +218,6 @@
     </div>
   </hb-panel>
 
-  <hb-panel title="Подписки OAuth (3)">
-    <div class="stack">
-      <div class="row--gap">
-        <button type="button" class="btn btn--acc" data-roles="admin mi" data-act="bxsub:e1.exists=1; bxsub:e2.exists=1; bxsub:e3.exists=1; log:page:sistema-bx|bx|webhook|ai|Подписаны основные события|ONCRMLEADADD, ONCRMLEADUPDATE, ONCRMDEALADD; toast:Основные события подписаны"><svg class="ic" aria-hidden="true"><use href="#i-webhook"/></svg>Подписать основные</button>
-        <button type="button" class="btn" data-roles="admin mi" data-act="toast:Обновлено"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
-      </div>
-      <hb-col-table id="bx-subs" label="Активные подписки" min-width="800px">
-        <hb-col key="ev" label="Событие" primary width="minmax(220px, 1fr)"></hb-col>
-        <hb-col key="url" label="Обработчик" width="minmax(260px, 1.4fr)"></hb-col>
-        <hb-row key="e1" data-ent="bxsub:e1" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1">ONCRMLEADADD</span><span class="hbct__l2">Создана неразобранная заявка</span></hb-cell><hb-cell><span class="hbct__l1">/api/bitrix24/webhook</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия подписки ONCRMLEADADD"><hb-item icon="trash-2" tone="danger" open="bx-sub-del" data-roles="admin mi">Удалить подписку</hb-item></hb-menu></hb-row>
-        <hb-row key="e2" data-ent="bxsub:e2" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1">ONCRMLEADUPDATE</span><span class="hbct__l2">Обновлена неразобранная заявка</span></hb-cell><hb-cell><span class="hbct__l1">/api/bitrix24/webhook</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия подписки ONCRMLEADUPDATE"><hb-item icon="trash-2" tone="danger" open="bx-sub-del" data-roles="admin mi">Удалить подписку</hb-item></hb-menu></hb-row>
-        <hb-row key="e3" data-ent="bxsub:e3" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1">ONCRMDEALADD</span><span class="hbct__l2">Создана заявка</span></hb-cell><hb-cell><span class="hbct__l1">/api/bitrix24/webhook</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия подписки ONCRMDEALADD"><hb-item icon="trash-2" tone="danger" open="bx-sub-del" data-roles="admin mi">Удалить подписку</hb-item></hb-menu></hb-row>
-      </hb-col-table>
-    </div>
-  </hb-panel>
-
-  <hb-panel title="События OAuth">
-    <hb-col-table id="bx-avail" label="Доступные события" min-width="800px">
-      <hb-col key="ev" label="Событие" primary width="minmax(220px, 1fr)"></hb-col>
-      <hb-col key="kind" label="Тип" width="160px"></hb-col>
-      <hb-col key="act" label="Подписка" width="170px"></hb-col>
-      <hb-row key="a1" data-ent="bxavail:a1"><hb-cell><span class="hbct__l1">ONCRMDEALUPDATE</span><span class="hbct__l2">Обновлена заявка</span></hb-cell><hb-cell><hb-badge tone="neutral">Обязательное</hb-badge></hb-cell><hb-cell><button type="button" class="btn btn--s" data-roles="admin mi" data-show-if="$.sub=0" data-act="$.sub=1; log:page:sistema-bx|bx|webhook|ai|Подписка оформлена|ONCRMDEALUPDATE; toast:Подписка на ONCRMDEALUPDATE оформлена">Подписаться</button><hb-badge tone="ok" data-live-only data-show-if="$.sub=1">Подписан</hb-badge></hb-cell></hb-row>
-      <hb-row key="a2" data-ent="bxavail:a2"><hb-cell><span class="hbct__l1">ONCRMTIMELINECOMMENTADD</span><span class="hbct__l2">Комментарий таймлайна</span></hb-cell><hb-cell><hb-badge tone="neutral">Дополнительное</hb-badge></hb-cell><hb-cell><button type="button" class="btn btn--s" data-roles="admin mi" data-show-if="$.sub=0" data-act="$.sub=1; log:page:sistema-bx|bx|webhook|ai|Подписка оформлена|ONCRMTIMELINECOMMENTADD; toast:Подписка на ONCRMTIMELINECOMMENTADD оформлена">Подписаться</button><hb-badge tone="ok" data-live-only data-show-if="$.sub=1">Подписан</hb-badge></hb-cell></hb-row>
-      <hb-row key="a3" data-ent="bxavail:a3"><hb-cell><span class="hbct__l1">ONCRMACTIVITYADD</span><span class="hbct__l2">Создано дело</span></hb-cell><hb-cell><hb-badge tone="neutral">Дополнительное</hb-badge></hb-cell><hb-cell><button type="button" class="btn btn--s" data-roles="admin mi" data-show-if="$.sub=0" data-act="$.sub=1; log:page:sistema-bx|bx|webhook|ai|Подписка оформлена|ONCRMACTIVITYADD; toast:Подписка на ONCRMACTIVITYADD оформлена">Подписаться</button><hb-badge tone="ok" data-live-only data-show-if="$.sub=1">Подписан</hb-badge></hb-cell></hb-row>
-    </hb-col-table>
-  </hb-panel>
 </div>
 
 <!-- ============ ЖУРНАЛ ============ -->
@@ -417,7 +364,6 @@
 <hb-confirm id="bx-disconnect" title="Отключить Bitrix24?" tone="danger" confirm="Отключить" data-roles="admin mi" data-act="bx:main.on=0; log:page:sistema-bx|bx|unplug|bad|Интеграция отключена|Токены удалены, обмен остановлен; toast:Bitrix24 отключён, обмен остановлен">Токены удалятся, обмен остановится.<hb-info-tip text="Данные между платформой и Bitrix24 перестанут ходить, пока подключение не настроено заново."></hb-info-tip></hb-confirm>
 <hb-confirm id="bx-fields-reset" title="Сбросить поля к умолчаниям?" tone="danger" confirm="Сбросить" data-roles="admin mi" data-act="bxmap:f1.exists=1; bxmap:f2.exists=1; bxmap:f3.exists=1; bxmap:f4.exists=1; bxmap:f5.exists=1; bxmap:f6.exists=1; bxmap:f5.on=0; bxmap:new.exists=0; log:page:sistema-bx|bx|refresh|sys|Поля сброшены|Соответствия сущности «Неразобранная заявка» вернулись к умолчаниям; toast:Поля сброшены к умолчаниям">Ваши изменения в сущности «Неразобранная заявка» будут потеряны.</hb-confirm>
 <hb-confirm id="bx-status-reset" title="Сбросить маппинги статусов?" tone="danger" confirm="Сбросить" data-roles="admin mi" data-act="log:page:sistema-bx|bx|refresh|sys|Маппинги статусов сброшены|Соответствия вернулись к умолчаниям; toast:Маппинги статусов сброшены">Соответствия вернутся к умолчаниям.</hb-confirm>
-<hb-confirm id="bx-sub-del" title="Удалить подписку на событие?" tone="danger" confirm="Удалить" data-roles="admin mi" data-act="$.exists=0; log:page:sistema-bx|bx|trash-2|bad|Подписка удалена|Bitrix24 перестанет присылать событие; toast:Подписка удалена">Bitrix24 перестанет присылать это событие.</hb-confirm>
 <hb-confirm id="bx-queue-del" title="Удалить операцию из очереди?" tone="danger" confirm="Удалить" data-roles="admin mi" data-act="$.exists=0; log:page:sistema-bx|bx|trash-2|bad|Операция удалена|{$.op}; toast:Операция удалена из очереди">Операция не будет повторена, данные в Bitrix24 не обновятся.</hb-confirm>
 <hb-confirm id="bx-clear-done" title="Очистить завершённые?" tone="neutral" confirm="Очистить" data-roles="admin mi" data-act="bx:main.qclear=1; log:page:sistema-bx|bx|trash-2|sys|Очищены завершённые|Удалены завершённые операции очереди; toast:Завершённые операции очищены">Уйдут все завершённые операции, остальные останутся.</hb-confirm>
 <hb-confirm id="bx-import-live" title="Запустить боевой импорт?" tone="danger" confirm="Запустить" data-roles="admin mi" data-act="bxrun:r3.exists=1; log:page:sistema-bx|bx|download|bad|Боевой импорт запущен|Режим «Только создавать», записи в базе изменены; toast:Боевой импорт запущен: создано 0, обновлено 0">Записи в базе изменятся, отменить нельзя.</hb-confirm>
@@ -471,10 +417,10 @@
 <ul>
   <li>Вид (проход 13.12.2026): сводки «Подключение», «Синхронизация» (Диагностика) и «Очередь повторов» стали плитками (у «Завершено» кольцо 128 из 132); на вкладке «Подключение» поля слева, «Как подключить» справа; в «Диагностике» панели «Подключение» и «Вебхук» рядом.</li>
   <li>Смотреть все 8 вкладок (admin mi): полоса вкладок под плашкой статуса, панели «Подключение», «Поля», «Синхронизация», «События», «Журнал», «Диагностика», «Импорт и очередь», «Сотрудники»; data-page-roles = admin mi, остальным страницы нет.</li>
-  <li>«Подключение»: «Сохранить», «Проверить» (окно bx-test-ok), «Отключить» (подтверждение bx-disconnect, токены удаляются) (admin mi): кнопки под формой, переключатель «Интеграция», режим вебхук или OAuth, домен, поля вебхука и OAuth, секреты обрезаны с кнопкой «Показать», блок «Как подключить», плитки статуса, последней проверки и ошибки.</li>
+  <li>«Подключение»: «Сохранить», «Проверить» (окно bx-test-ok), «Отключить» (подтверждение bx-disconnect, токены удаляются) (admin mi): кнопки под формой, переключатель «Обмен с Bitrix24», домен, поля вебхука, секреты обрезаны с кнопкой «Показать», блок «Как подключить», плитки статуса, последней проверки и ошибки.</li>
   <li>«Поля»: «Загрузить поля», «Добавить маппинг» (окно bx-map-add), «Сбросить» (подтверждение), «Сохранить» (admin mi): выбор сущности Лид, Сделка, Контакт, Компания со счётчиками, таблица с направлением, полем Bitrix24, преобразованием, переключателем «Вкл.» и удалением строки.</li>
-  <li>«Синхронизация»: «Сохранить» в панели «Маппинг статусов», «Сбросить» (подтверждение), «Сохранить» в панели «Правила синхронизации» (admin mi): статусы лида и стадии сделки с воронкой, «Обновить статусы», статусы по умолчанию; правила: направление, конфликты, объекты, параметры, игнорируемые источники.</li>
-  <li>«События»: подписаться на события, удалить подписку (admin mi): плашка «Вебхук: события вручную» и панель «Адрес и события» с полем «Обратный вызов» и перечнем событий; для OAuth панель «Подписки OAuth» с активными подписками (удаление с подтверждением), «Подписать основные», «Обновить», доступные события с кнопкой «Подписаться».</li>
+  <li>«Синхронизация»: «Сохранить» в панели «Маппинг статусов», «Сбросить» (подтверждение), «Сохранить» в панели «Правила синхронизации» (admin mi): статусы лида и стадии сделки с воронкой, «Обновить статусы», статусы по умолчанию; игнорируемые источники.</li>
+  <li>«События»: плашка «Вебхук: события вручную» и панель «Адрес и события».</li>
   <li>«Журнал» (смотреть, admin mi): таблица Время, Тип, Статус, Объект, фильтры «Все типы» и «Все статусы», строка журнала открывает шторку bx-log-card («Запись журнала»), подвал списка с курсором (кнопка «Вперёд»), пустое состояние среди состояний макета.</li>
   <li>«Диагностика»: «Запустить», ничего не меняет (admin mi): блоки подключения, вебхука, синхронизации (плитки событий, ошибок, отклонённых команд, последней успешной, очереди), конфигурации; итог «Все проверки пройдены», вариант с проблемами в состояниях.</li>
   <li>«Импорт и очередь»: «Обработать», повтор и удаление строки очереди, тестовый импорт, «Очистить завершённые» (admin mi): счётчики очереди, таблица, меню строки, режим импорта, переключатель «Тест» (по умолчанию включён), список запусков.</li>

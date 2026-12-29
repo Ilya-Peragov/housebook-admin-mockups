@@ -42,7 +42,7 @@
     modal("hbr-spam", "Отметить заявку как спам?", "", why("hbr-spam-r", "Причина") + note("Заявка уйдёт во вкладку «Спам»."), "В спам", true) +
     modal("hbr-deal", "Перевести в договор покупки?", "", why("hbr-deal-r", "Причина смены статуса") + note("Статус станет «Договор покупки (SPA)», партнёр получит уведомление."), "Перевести в договор") +
     modal("hbr-reopen", "Вернуть заявку в работу?", "admin rpo mpo mi",
-      '<hb-select id="hbr-reopen-s" label="Стадия" required placeholder="Выберите стадию" search="off"><hb-option value="new">Новая</hb-option><hb-option value="contact">Контакт</hb-option><hb-option value="selection">Подбор</hb-option></hb-select>' + why("hbr-reopen-r", "Причина возврата"), "Вернуть в работу") +
+      '<hb-radio-group id="hbr-reopen-s" label="Стадия" required row><hb-option value="new">Новая</hb-option><hb-option value="contact">Контакт</hb-option><hb-option value="selection">Подбор</hb-option></hb-radio-group>' + why("hbr-reopen-r", "Причина возврата"), "Вернуть в работу") +
     modal("hbr-won", "Закрыть покупку?", "", why("hbr-won-r", "Основание") + note("Заявка закроется успешно: начислятся комиссии по сделке."), "Закрыть покупку");
   while (host.firstChild) document.body.appendChild(host.firstChild);
   if (window.HBMock) window.HBMock.applyRoleEls(); /* окна появились после прав роли: кнопки, которые их открывают, перепроверяются */
@@ -125,7 +125,7 @@
     var d = b.closest("dialog"), id = d.id, act = ACT[id];
     if (id === "cs-swap" && !$("cs-swap-why-box").hidden) act = act.replace("need:#cs-swap-p,#cs-swap-c", "need:#cs-swap-p,#cs-swap-c,#cs-swap-why").replace("Комментарий: {#cs-swap-c}", "Комментарий: {#cs-swap-c}. Вне допуска: {#cs-swap-why}");
     /* у заявки клиента статус называется иначе, чем стадия */
-    if (id === "hbr-reopen") act = act.replace("{status}", /^req:/.test(d.__ctx) ? { contact: "qualification", selection: "in-work" }[window.HB.selectValue($("hbr-reopen-s").closest(".cs"))] || "new" : "new");
+    if (id === "hbr-reopen") act = act.replace("{status}", /^req:/.test(d.__ctx) ? { contact: "qualification", selection: "in-work" }[($("hbr-reopen-s").querySelector("input:checked") || {}).value] || "new" : "new");
     if (id === "cs-swap" && !/^partner:/.test(window.HBLive.get(d.__ctx, "partner"))) act = act.replace("Партнёр сменён|", "Назначен партнёр|");
     if (extra) act += "; " + extra;
     var res = window.HBLive.run(act + "; undo", b);

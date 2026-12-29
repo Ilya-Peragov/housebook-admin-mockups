@@ -23,6 +23,10 @@
       <hb-notice id="pp-scope-note" icon="user" data-roles="admin rpo mpo mi">Ждут ответа вне «Моих»: <b data-pp-out>2</b>. Они в «Все диалоги».</hb-notice>
       <p class="note" id="pp-scope-empty" hidden>Ваших диалогов нет. Откройте «Все диалоги».</p>
       <hb-search-field placeholder="Имя, телефон, идентификатор или фраза" for="pp-list" data-roles="admin rpo mpo mi"></hb-search-field>
+      <hb-list-filter-bar for="pp-list" label="Отбор диалогов" data-roles="admin rpo mpo mi">
+        <hb-filter data-l-field="channels" label="Канал" all="Все"><hb-option value="WhatsApp, Telegram, Кабинет||WhatsApp">WhatsApp</hb-option><hb-option value="Кабинет, WhatsApp Additional||WhatsApp Additional">WhatsApp Additional</hb-option><hb-option value="WhatsApp, Telegram, Кабинет||Telegram">Telegram</hb-option><hb-option value="WhatsApp, Telegram, Кабинет||Кабинет, WhatsApp Additional||Кабинет">Кабинет</hb-option></hb-filter>
+        <hb-filter data-l-period="lastAt" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
+      </hb-list-filter-bar>
       <hb-chips label="Какие беседы показывать" data-roles="admin rpo mpo mi">
         <hb-option selected data-l-filter="pp-list|" data-cnt="dlg.state=waiting,work,toclose,finished,bitrix,refused,answered,snoozed">Все (8)</hb-option><hb-option data-l-filter="pp-list|dlg.unread=1" data-cnt="dlg.unread=1">Непрочитанные (1)</hb-option><hb-option data-l-filter="pp-list|dlg.state=waiting" data-cnt="dlg.state=waiting">Нужен ответ (3)</hb-option><hb-option data-l-filter="pp-list|dlg.human=1" data-cnt="dlg.human=1">Позвали человека (2)</hb-option><hb-option data-l-filter="pp-list|dlg.state=toclose" data-cnt="dlg.state=toclose">Требуют закрытия (1)</hb-option><hb-option data-l-filter="pp-list|dlg.state=finished,bitrix,refused" data-cnt="dlg.state=finished,bitrix,refused">Завершённые (3)</hb-option>
       </hb-chips>
@@ -110,7 +114,7 @@
         <hb-row key="d8" data-ent="dlg:d8">
           <hb-cell><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">Prime Realty · HB-30119 · Отказ по заявке</span></hb-cell>
           <hb-cell><hb-badge tone="muted" data-f="$.state">Закрыт по отказу</hb-badge><hb-info-tip text="Заявка по заявке получила отказ, диалог закрылся сам. В истории беседы записано, что закрыла система. Открыть заново можно кнопкой в ленте."></hb-info-tip></hb-cell>
-          <hb-cell><span class="hbct__l1">2 дек</span><span class="hbct__l2">Кабинет</span></hb-cell>
+          <hb-cell><span class="hbct__l1">8 дек</span><span class="hbct__l2">Кабинет</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Ирина Соколова" data-live-only>
             <hb-item icon="user-check" data-show-if="$.state=waiting,toclose" data-act="$.state=work; $.owner=Анна Петрова; log:$|take|user-check|in|Взята в работу|Ведёт Анна Петрова; toast:Беседа Ирина Соколова взята в работу">Взять в работу</hb-item>
             <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Ирина Соколова завершён">Завершить диалог</hb-item>
@@ -157,6 +161,10 @@
         <button type="button" class="btn" data-roles="admin rpo mpo mi" data-show-if="$.state=finished,bitrix,refused" data-act="$.state=waiting; log:$|state|refresh|ai|Открыта заново|Беседа снова ждёт ответа; toast:Беседа открыта заново"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Открыть заново</button>
       </div>
 
+      <div class="stack stack--s" data-roles="admin rpo mpo mi">
+        <hb-textarea id="pp-comment" label="Комментарий отдела" hint="Виден только сотрудникам" data-f="$.comment" data-f-as="value"></hb-textarea>
+        <div class="row--gap"><button type="button" class="btn btn--s" data-keep data-act="$.comment=#pp-comment; log:$|note|pencil|in|Комментарий сохранён|{#pp-comment}; toast:Комментарий сохранён">Сохранить</button><button type="button" class="btn btn--s btn--quiet" data-keep data-act="$.comment=-; log:$|note|trash-2|in|Комментарий стёрт|Заметка сотрудника удалена; toast:Комментарий стёрт">Стереть</button></div>
+      </div>
       <div class="stack stack--s" data-live-only data-roles="admin rpo mpo mi" data-hb-dlg="pp">
 <div class="row--gap"><hb-badge tone="info" data-show-if="$.owner=-; $.bot=1">Отвечает помощник AI</hb-badge><hb-badge tone="warn" data-show-if="$.owner=-; $.bot=0">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="label">Анна Петрова</b></span><button type="button" class="btn btn--s" data-keep data-show-if="$.owner=-" data-act="$.owner={me}; $.bot=0; log:$|take|user-check|in|Взят на себя|Помощник AI больше не отвечает; toast:Диалог взят на себя; undo">Взять на себя</button></div>
 <div class="stack stack--s" data-hide-if="$.state=snoozed"><hb-date-pick id="pp-sn-date" label="Отложить до" value="2026-12-16" min="2026-12-15"></hb-date-pick><hb-check id="pp-sn-back" label="Вернуть, если ответит" checked></hb-check><div class="row--gap"><button type="button" class="btn" data-keep data-act="need:#pp-sn-date; $.snoozeFrom={$.state}; $.state=snoozed; $.snoozeTo=#pp-sn-date; $.snoozeBack=#pp-sn-back; log:$|state|clock|in|Отложен|до {#pp-sn-date}; toast:Диалог отложен; undo">Отложить до даты</button></div></div>
@@ -267,7 +275,7 @@
       <div data-live-only data-show-if="$.key=d8">
       <hb-thread label="Каналы переписки" data-roles="admin rpo mpo mi" data-events="dlg:d8">
         <hb-tab key="all" label="Общая" count="1" selected attach no-voice>
-          <hb-msg from="bot" who="Система" time="Кабинет · 09:00" day="2 дек">Заявка по заявке получила отказ, диалог закрыт автоматически.</hb-msg>
+          <hb-msg from="bot" who="Система" time="Кабинет · 16:05" day="8 дек">Заявка по заявке получила отказ, диалог закрыт автоматически.</hb-msg>
         </hb-tab>
       </hb-thread>
       </div>

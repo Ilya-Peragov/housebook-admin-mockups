@@ -22,7 +22,7 @@
   <hb-kpi-grid slot="stats" cols="4">
     <hb-kpi label="Организаций" value="8" data-cnt="dev.exists=1" note="в справочнике застройщиков"></hb-kpi>
     <hb-kpi data-l-filter="dev-list|dev.adm=yes" label="С допуском" value="5" data-cnt="dev.adm=yes & dev.exists=1" note="из 8 принимают прайс" ring="63" data-cnt-note="dev.exists=1"></hb-kpi>
-    <hb-kpi data-l-filter="dev-list|dev.adm=no,wait" label="Без допуска" value="3" data-cnt="dev.adm=no,wait & dev.exists=1" note="проекты вне каталога" tone="warn"></hb-kpi>
+    <hb-kpi data-l-filter="dev-list|dev.adm=no,wait" label="Без допуска" value="3" data-cnt="dev.adm=no,wait & dev.exists=1" note="у 2 из них проекты открыты на сайте" tone="warn"></hb-kpi>
     <hb-kpi data-l-filter="dev-list|dev.tok=active" label="Кабинет активен" value="3" data-cnt="dev.tok=active" note="из 8 вошли в кабинет" ring="38" data-cnt-note="dev.exists=1"></hb-kpi>
   </hb-kpi-grid>
 
@@ -51,7 +51,7 @@
       <hb-row key="d2" tone="warn" open="dev-card" data-ent="dev:d2">
         <hb-cell sort="Marina Heights Group"><span class="hbct__l1">Marina Heights Group</span><span class="hbct__l2">ОАЭ · dv_7be310</span></hb-cell>
         <hb-cell sort="7"><span class="hbct__l1">7</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.admRow" tone="warn">Нет - 3 вне каталога</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-show-if="$.admRow=no">Нет - 1 на сайте</hb-badge><hb-badge tone="ok" data-show-if="$.admRow=yes">Да</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">4 из 7</span><span class="hbct__l2">не заполнено: 3</span></hb-cell>
         <hb-cell><hb-badge data-f="$.acc" tone="muted">Не связана</hb-badge></hb-cell>
         <hb-cell><hb-badge data-f="$.tok" tone="muted">Нет</hb-badge></hb-cell>
@@ -83,7 +83,7 @@
       <hb-row key="d6" tone="warn" open="dev-card" data-ent="dev:d6">
         <hb-cell sort="Alma Group Development"><span class="hbct__l1">Alma Group Development</span><span class="hbct__l2">Казахстан · dv_d20b64</span></hb-cell>
         <hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.admRow" tone="warn">Нет - 3 вне каталога</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-show-if="$.admRow=no">Нет - 2 на сайте</hb-badge><hb-badge tone="ok" data-show-if="$.admRow=yes">Да</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">0 из 3</span><span class="hbct__l2">не заполнено: 3</span></hb-cell>
         <hb-cell><hb-badge data-f="$.acc" tone="muted">Не связана</hb-badge></hb-cell>
         <hb-cell><hb-badge data-f="$.tok" tone="muted">Нет</hb-badge></hb-cell>
@@ -342,7 +342,7 @@
 
     <hb-panel title="Допуск и проверки" tip="Допуск подтверждают двое разных сотрудников: первая подпись пишет «ждём вторую», повтор той же подписью отклоняется. Отказ действует с одной подписи. У уже допущенной организации пересмотра нет.">
       <hb-notice tone="ok" icon="check" title="Проекты публикуем" data-show-if="$.adm=yes">Две подписи, документы в сроке.</hb-notice>
-      <hb-notice tone="warn" icon="triangle-alert" title="Проекты вне каталога" data-live-only data-show-if="$.adm=no">Допуск не выдан или снят: проекты организации на сайте не публикуются.</hb-notice>
+      <hb-notice tone="warn" icon="triangle-alert" title="Допуска нет, а на сайте проектов: 1" data-f-title="Допуска нет, а на сайте проектов: {$.onSite}" data-live-only data-show-if="$.adm=no">Проекты открыты покупателям. <a href="47-katalog-projects.html" data-roles="admin rpo mpo rk mk mi">Открыть «Проекты»</a></hb-notice>
       <hb-notice tone="neutral" icon="clock" title="Ждём вторую подпись" data-live-only data-show-if="$.adm=wait">Первая подпись записана, допуск вступит после второй.</hb-notice>
       <h3 class="h4">Документы</h3>
       <hb-col-table id="dev-docs" label="Документы организации" min-width="760px">
@@ -379,7 +379,7 @@
         <hb-col key="r" label="Ставка, %" numeric width="130px"></hb-col>
         <hb-col key="m" label="Модель" width="170px"></hb-col>
         <hb-col key="e" label="Правка" nosort width="90px"></hb-col>
-        <hb-row key="p1"><hb-cell><span class="hbct__l1">Sunrise Bay Residences</span></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell><hb-cell><span class="hbct__l1">Бронирование</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Bay Residences" data-roles="admin rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
+        <hb-row key="p1"><hb-cell><span class="hbct__l1">Saffron Cove Residences</span></hb-cell><hb-cell sort="6"><span class="hbct__l1">6</span></hb-cell><hb-cell><span class="hbct__l1">Бронирование</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Saffron Cove Residences" data-roles="admin rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
         <hb-row key="p2"><hb-cell><span class="hbct__l1">Sunrise Creek Towers</span></hb-cell><hb-cell sort="5"><span class="hbct__l1">5</span></hb-cell><hb-cell><span class="hbct__l1">Подбор</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Creek Towers" data-roles="admin rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
         <hb-row key="p3" tone="warn"><hb-cell><span class="hbct__l1">Sunrise Hills Villas</span></hb-cell><hb-cell sort="0"><span class="hbct__l1">не заполнено</span></hb-cell><hb-cell><span class="hbct__l1">Бронирование</span></hb-cell><hb-cell><button type="button" class="btn btn--icon btn--quiet btn--round" data-open="dev-rate" aria-label="Править ставку Sunrise Hills Villas" data-roles="admin rk mk mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-cell></hb-row>
       </hb-col-table>
@@ -431,16 +431,16 @@
         <hb-col key="s" label="Состояние" width="180px"></hb-col>
         <hb-col key="g" label="Защита до" width="160px"></hb-col>
         <hb-col key="r" label="Решение" nosort width="240px"></hb-col>
-        <hb-row key="g1" data-ent="devreg:g1"><hb-cell><span class="hbct__l1">REG-3301</span></hb-cell><hb-cell><span class="hbct__l1">Sunrise Bay Residences</span></hb-cell><hb-cell><hb-badge tone="warn" data-f="$.status">Ждёт решения</hb-badge></hb-cell><hb-cell><span class="hbct__l1">09.03.2027</span><span class="hbct__l2">подана 09.12.2026</span></hb-cell><hb-cell><div class="row--gap" data-show-if="$.status=wait"><button type="button" class="btn btn--s" data-open="dev-reg-ok" data-roles="admin rk mk mi">Подтвердить</button><button type="button" class="btn btn--s" data-open="dev-reg-no" data-roles="admin rk mk mi">Отклонить</button></div><span class="hbct__l1" data-live-only data-show-if="$.status=ok,no">решение принято сегодня</span></hb-cell></hb-row>
+        <hb-row key="g1" data-ent="devreg:g1"><hb-cell><span class="hbct__l1">REG-3301</span></hb-cell><hb-cell><span class="hbct__l1">Saffron Cove Residences</span></hb-cell><hb-cell><hb-badge tone="warn" data-f="$.status">Ждёт решения</hb-badge></hb-cell><hb-cell><span class="hbct__l1">09.03.2027</span><span class="hbct__l2">подана 09.12.2026</span></hb-cell><hb-cell><div class="row--gap" data-show-if="$.status=wait"><button type="button" class="btn btn--s" data-open="dev-reg-ok" data-roles="admin rk mk mi">Подтвердить</button><button type="button" class="btn btn--s" data-open="dev-reg-no" data-roles="admin rk mk mi">Отклонить</button></div><span class="hbct__l1" data-live-only data-show-if="$.status=ok,no">решение принято сегодня</span></hb-cell></hb-row>
         <hb-row key="g2" tone="warn" data-ent="devreg:g2"><hb-cell><span class="hbct__l1">REG-3294</span></hb-cell><hb-cell><span class="hbct__l1">Sunrise Creek Towers</span><span class="hbct__l2">конкурирует с REG-3297</span></hb-cell><hb-cell><hb-badge tone="warn" data-f="$.status">Срок не подтверждён</hb-badge></hb-cell><hb-cell><span class="hbct__l1">-</span><span class="hbct__l2">подана 06.12.2026</span></hb-cell><hb-cell><div class="row--gap" data-show-if="$.status=wait"><button type="button" class="btn btn--s" data-open="dev-reg-ok" data-roles="admin rk mk mi">Подтвердить</button><button type="button" class="btn btn--s" data-open="dev-reg-no" data-roles="admin rk mk mi">Отклонить</button></div><span class="hbct__l1" data-live-only data-show-if="$.status=ok,no">решение принято сегодня</span></hb-cell></hb-row>
-        <hb-row key="g3" data-ent="devreg:g3"><hb-cell><span class="hbct__l1">REG-3280</span></hb-cell><hb-cell><span class="hbct__l1">Sunrise Bay Residences</span></hb-cell><hb-cell><hb-badge tone="ok" data-f="$.status">Подтверждена</hb-badge></hb-cell><hb-cell><span class="hbct__l1">20.02.2027</span><span class="hbct__l2">подана 20.11.2026</span></hb-cell><hb-cell><span class="hbct__l1">решение 21.11.2026</span></hb-cell></hb-row>
+        <hb-row key="g3" data-ent="devreg:g3"><hb-cell><span class="hbct__l1">REG-3280</span></hb-cell><hb-cell><span class="hbct__l1">Saffron Cove Residences</span></hb-cell><hb-cell><hb-badge tone="ok" data-f="$.status">Подтверждена</hb-badge></hb-cell><hb-cell><span class="hbct__l1">20.02.2027</span><span class="hbct__l2">подана 20.11.2026</span></hb-cell><hb-cell><span class="hbct__l1">решение 21.11.2026</span></hb-cell></hb-row>
       </hb-col-table>
     </hb-panel>
   </div>
 </hb-drawer>
 
 <hb-confirm id="dev-kyb-ok" title="Организация проверку прошла?" confirm="Подписать" data-act="$.adm=yes; $.admRow=yes; log:$|dev|shield|in|Проверка пройдена, допуск подтверждён|{#dk-why}; toast:Подпись записана: организация допущена, проекты публикуются">Ваша подпись первая, допуск подтвердит второй сотрудник.</hb-confirm>
-<hb-confirm id="dev-kyb-no" title="Отказать организации?" tone="danger" confirm="Отказать" data-act="$.adm=no; $.admRow=no; log:$|dev|shield|bad|Допуск отказан|{#dk-why}; toast:Отказ записан: проекты организации перестанут публиковаться">Отказ действует с одной подписи. Проекты организации перестанут публиковаться.</hb-confirm>
+<hb-confirm id="dev-kyb-no" title="Отказать организации?" tone="danger" confirm="Отказать" data-act="$.adm=no; $.admRow=no; log:$|dev|shield|bad|Допуск отказан|{#dk-why}; toast:Отказ записан. Проекты организации на сайте не скрываются сами">Отказ действует с одной подписи. Проекты, уже открытые на сайте, останутся: их скрывают в «Проектах».</hb-confirm>
 
 <hb-modal id="dev-rate" title="Ставка вознаграждения" size="xs" stack>
   <hb-number-field id="dr-rate" label="Ставка" value="6" unit="%" hint="Только этого дома"></hb-number-field>

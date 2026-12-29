@@ -143,7 +143,7 @@
       if (ro) el.setAttribute("title", "Только просмотр"); else if (el.getAttribute("title") === "Только просмотр") el.removeAttribute("title");
     });
     /* финансист в заявках только смотрит (таблица прав на 80): запирается всё действующее, кроме того, где он назван в data-roles */
-    var finView = r === "fin" && document.body.getAttribute("data-section") === "zayavki";
+    var finView = r === "fin" && /^(zayavki|klienty|broni|sdelki|orkestrator|raspredelenie)$/.test(document.body.getAttribute("data-section"));
     if (okk || finView) okkLock(finView ? "fin" : "");
     valueMenus(okk);
     closedLinks(okk ? "okk" : r);
@@ -221,7 +221,8 @@
     var bar = document.createElement("div");
     bar.className = "mockbar";
     var seg = "";
-    var reset = '<button type="button" class="btn btn--s btn--quiet mockbar__reset" data-mock-reset>Сбросить демо</button>';
+    var reset = '<button type="button" class="btn btn--s btn--quiet mockbar__reset" data-mock-reset>Сбросить демо</button>' +
+      '<a class="btn btn--s btn--quiet" href="93-vhod-istek.html">Показать «Вход истёк»</a>';
     bar.innerHTML = seg + '<span class="mockbar__t">' + "Смотреть как:" + "</span>" + ROLES.map(function (x) {
       return '<button type="button" class="btn btn--s btn--quiet" data-mock-role-btn="' + x[0] + '">' + x[1] + "</button>";
     }).join("") + reset;
@@ -314,7 +315,19 @@
     if (dd) { foldActs(box); preHead(dd, id); }
     var f = document.createElement("iframe");
     f.className = "cardframe__f"; f.setAttribute("aria-label", "Карточка заявки"); /* не title: Safari показывает его подсказкой поверх карточки */ f.src = url;
-    f.addEventListener("load", function () { syncHead(f); setTimeout(function () { syncHead(f); }, 700); });
+    /* пока карточка грузится, в панели заготовка кита, а не пустота */
+    var sk = document.createElement("hb-loading");
+    sk.setAttribute("shape", "detail"); sk.setAttribute("label", "Загружаем карточку"); sk.setAttribute("data-cardframe-skel", "");
+    f.style.cssText = "position:absolute;opacity:0;pointer-events:none";
+    var tries = 0, show = function () {
+      var doc = null;
+      try { doc = f.contentDocument; } catch (e) { /* чужой источник: показываем фрейм как есть */ }
+      if (doc && doc.documentElement.hasAttribute("data-card-pending") && tries++ < 100) { setTimeout(show, 80); return; }
+      f.style.cssText = "";
+      Array.prototype.slice.call(box.children).forEach(function (c) { if (c !== f) box.removeChild(c); });
+    };
+    f.addEventListener("load", function () { syncHead(f); show(); setTimeout(function () { syncHead(f); }, 700); });
+    box.appendChild(sk);
     box.appendChild(f);
   }
   /* шапка шторки из карточки во фрейме: надзаголовок «Заявка · B2B», имя клиента, плашка этапа (одна шапка, как на проде).

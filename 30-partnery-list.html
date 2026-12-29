@@ -20,12 +20,14 @@
     <hb-col key="c2" label="" width="190px"></hb-col>
     <hb-row key="tr" tone="err" data-ent="terms:tr" data-show-if="terms:tr.contract=terminated"><hb-cell><span class="hbct__l1">Турция</span><span class="hbct__l2">партнёра нет</span></hb-cell><hb-cell><span class="hbct__l1">Договор расторгнут, партнёр вышел</span><span class="hbct__l2">срок был до 28.02.2026</span></hb-cell><hb-cell><a class="btn btn--s" href="31-partnery-waitlist.html" data-roles="admin rpo mpo">Найти кандидата</a></hb-cell></hb-row>
     <hb-row key="pa" tone="err" data-ent="terms:pa"><hb-cell><span class="hbct__l1">Панама</span><span class="hbct__l2">партнёра нет</span></hb-cell><hb-cell><span class="hbct__l1">Условия истекли 13.10.2026</span><span class="hbct__l2">поиск запрещён</span></hb-cell><hb-cell><a class="btn btn--s" href="34-partnery-terms.html" data-roles="admin fin rpo mpo">Открыть условия</a></hb-cell></hb-row>
+    <hb-row key="th-adm" tone="warn"><hb-cell><span class="hbct__l1">Таиланд</span><span class="hbct__l2">допущено 0 из 1</span></hb-cell><hb-cell><span class="hbct__l1">Нет допущенного партнёра</span><span class="hbct__l2">партнёр есть, клиентов не получает</span></hb-cell><hb-cell><a class="btn btn--s" href="33-partnery-admission.html" data-roles="admin rpo mpo">Открыть подключение</a></hb-cell></hb-row>
     <hb-row key="cy" tone="warn"><hb-cell><span class="hbct__l1">Кипр</span><span class="hbct__l2">партнёра нет</span></hb-cell><hb-cell><span class="hbct__l1">Страна ждёт партнёра</span><span class="hbct__l2">условия не заведены</span></hb-cell><hb-cell><a class="btn btn--s" href="31-partnery-waitlist.html" data-roles="admin rpo mpo">Найти кандидата</a></hb-cell></hb-row>
     <hb-row key="me" tone="warn"><hb-cell><span class="hbct__l1">Черногория</span><span class="hbct__l2">партнёра нет</span></hb-cell><hb-cell><span class="hbct__l1">Страна ждёт партнёра</span><span class="hbct__l2">условия не заведены</span></hb-cell><hb-cell><a class="btn btn--s" href="31-partnery-waitlist.html" data-roles="admin rpo mpo">Найти кандидата</a></hb-cell></hb-row>
     <hb-row key="gr" tone="warn"><hb-cell><span class="hbct__l1">Греция</span><span class="hbct__l2">партнёра нет</span></hb-cell><hb-cell><span class="hbct__l1">Страна ждёт партнёра</span><span class="hbct__l2">условия не заведены</span></hb-cell><hb-cell><a class="btn btn--s" href="31-partnery-waitlist.html" data-roles="admin rpo mpo">Найти кандидата</a></hb-cell></hb-row>
     <hb-row key="th" tone="warn" data-ent="terms:th" data-show-if="terms:th.contract=resign,terminated"><hb-cell><span class="hbct__l1">Таиланд</span><span class="hbct__l2">Сергей Ким</span></hb-cell><hb-cell><span class="hbct__l1">Договор заканчивается 31.12.2026</span><span class="hbct__l2">осталось 17 дней, переподписать</span></hb-cell><hb-cell><a class="btn btn--s" href="34-partnery-terms.html" data-roles="admin fin rpo mpo">Открыть условия</a></hb-cell></hb-row>
   </hb-col-table>
 </hb-panel>
+<p class="note" data-roles="admin rpo mpo mi">Допущено: ОАЭ 1 из 1, Испания 1 из 1, Таиланд 0 из 1.</p>
 <hb-panel title="Обращения партнёров" tip="Вопрос из Telegram-бота партнёра приходит сюда, ответ уходит в тот же чат. Блок исчезает, когда очередь пуста">
   <hb-col-table id="p-inbox" label="Обращения партнёров">
     <hb-col key="from" label="Партнёр" primary width="minmax(150px, 1fr)"></hb-col>
@@ -72,6 +74,7 @@
 </hb-tabs>
 
 <div id="p-tab-list" class="stack">
+<div class="seg seg--s" role="group" aria-label="Отбор партнёров" id="p-adm"><button type="button" data-hb-proxy data-v="" aria-pressed="true">Все <b>3</b></button><button type="button" data-hb-proxy data-v="1" aria-pressed="false">Без допуска <b>1</b></button><button type="button" data-hb-proxy data-v="nocountry" aria-pressed="false">Без страны <b>1</b></button><button type="button" data-hb-proxy data-v="nophone" aria-pressed="false">Без телефона <b>2</b></button></div>
 <hb-list-screen label="Локальные партнёры">
   <hb-list-filter-bar slot="filters" search="Имя, почта, страна, бренд" for="p-list" label="Фильтры партнёров">
     <hb-select label="Сортировка" small>
@@ -108,8 +111,8 @@
         <hb-item icon="user-cog" open="p-agent" data-roles="admin rpo">Сделать агентом</hb-item>
       </hb-menu>
     </hb-row>
-    <hb-row key="p2" tone="warn" open="p-card-2" data-ent="puser:usr_3a97d0" data-show-if="$.kind=partner">
-      <hb-cell sort="Сергей Ким"><span class="hbct__l1" data-f="$.name" data-f-as="text">Сергей Ким</span><span class="hbct__l2" data-f="$.email" data-f-as="text">sergey.kim@example.com</span></hb-cell>
+    <hb-row key="p2" tone="warn" open="p-card-2" data-ent="puser:usr_3a97d0" data-noadm="1" data-nophone data-show-if="$.kind=partner">
+      <hb-cell sort="Сергей Ким"><span class="hbct__l1" data-f="$.name" data-f-as="text">Сергей Ким</span><span class="hbct__l2" data-f="$.email" data-f-as="text">sergey.kim@example.com</span><hb-badge tone="err">клиентов не получает</hb-badge> <hb-badge tone="warn">нет телефона</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l1">usr_3a97d0</span></hb-cell>
       <hb-cell><hb-badge tone="err" data-f="$.access">Вход закрыт</hb-badge><span class="hbct__l2" data-f="$.password" data-f-as="label">Пароль не задан</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.showcase" data-f-as="label">Активна</span></hb-cell>
@@ -142,6 +145,20 @@
         <hb-item icon="lock" open="p-close" data-roles="admin rpo mpo mi" data-show-if="$.access=open">Закрыть вход</hb-item>
         <hb-item icon="lock-open" open="p-reopen" data-roles="admin rpo mpo mi" data-live-only data-show-if="$.access=closed">Вернуть вход</hb-item>
         <hb-item icon="mail" open="p-pwd" data-roles="admin rpo mpo mi" data-show-if="$.access=open">Письмо для пароля</hb-item>
+      </hb-menu>
+    </hb-row>
+    <hb-row key="p4" tone="warn" data-ent="puser:usr_77ab10" data-nocountry data-nophone data-show-if="$.kind=partner">
+      <hb-cell sort="Лариса Н."><span class="hbct__l1" data-f="$.name" data-f-as="text">Лариса Н.</span><span class="hbct__l2">larisa.n@example.com</span><hb-badge tone="warn">нет страны</hb-badge> <hb-badge tone="warn">нет телефона</hb-badge></hb-cell>
+      <hb-cell><span class="hbct__l1">usr_77ab10</span></hb-cell>
+      <hb-cell><hb-badge tone="muted">Вход не открывали</hb-badge><span class="hbct__l2">Пароль не задан</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Не заведена</span></hb-cell>
+      <hb-cell><span class="hbct__l1">-</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Nova Homes</span></hb-cell>
+      <hb-cell sort="2026-01-01 00:00"><span class="hbct__l1">Не входил</span></hb-cell>
+      <hb-cell><span class="hbct__l1">Подборки 0, видео 0</span></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия партнёра Лариса Н.">
+        <hb-item icon="globe" open="p-countries" data-roles="admin rpo mpo">Назначить страны</hb-item>
+        <hb-item icon="phone" open="p-phone" data-roles="admin">Указать телефон</hb-item>
       </hb-menu>
     </hb-row>
     <hb-row key="pa1" data-ent="puser:adm-r1" data-live-only data-show-if="$.kind=partner">
@@ -270,6 +287,7 @@
 
 
 <hb-drawer id="p-card-1" data-ent="puser:usr_8f21c4" data-f-title="$.name" title="Анна Петрова" eyebrow="Локальный партнёр" width="640">
+<p class="note"><a href="37-agenty-list.html">Также агент</a></p>
   <div class="stack">
     <hb-card-head bare>
       <hb-badge slot="badges" tone="ok" data-f="$.access">Доступ открыт</hb-badge>
@@ -311,6 +329,7 @@
 </hb-drawer>
 
 <hb-drawer id="p-card-2" data-ent="puser:usr_3a97d0" data-f-title="$.name" title="Сергей Ким" eyebrow="Локальный партнёр" width="640">
+<hb-notice tone="warn" title="Клиентов не получает, допуск не выдан">Причина: вход закрыт, пароль не задан.<a slot="action" class="btn btn--s" href="33-partnery-admission.html" data-roles="admin rpo mpo">Открыть подключение</a></hb-notice>
   <div class="stack">
     <hb-card-head bare>
       <hb-badge slot="badges" tone="err" data-f="$.access">Вход закрыт</hb-badge>
@@ -532,5 +551,32 @@
 </script>
 
 <!-- CHECK: строк прав 17/17, пунктов BIT-145 0/0 (отдельных нет), самописного: 0, исправлено: класс grid заменён на grid grid--2 (в ките только grid--N) в двух окнах; четыре значка, которых нет в спрайте (flag, archive, user-round, repeat), заменены на map-pin, inbox, user-cog, arrow-left-right ; нужны компоненты: раскрывашка (HbDisclose) для «Покрытие по странам» ; не исправить: нет -->
+<script>
+/* отбор «Без допуска» и форма нового партнёра из досье подключения */
+(function () {
+  var st = document.createElement("style"); st.textContent = "#p-list > .is-adm-off{display:none!important}"; document.head.appendChild(st);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#p-adm button");
+    if (!b) return;
+    var v = b.getAttribute("data-v");
+    document.querySelectorAll("#p-adm button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+    document.querySelectorAll("#p-list > .hbct__row").forEach(function (r) { r.classList.toggle("is-adm-off", !!v && !r.hasAttribute(v === "1" ? "data-noadm" : "data-" + v)); });
+  });
+  document.addEventListener("hb-live-ready", function () {
+    var q = new URLSearchParams(location.search);
+    if (!q.get("add")) return;
+    var open = document.querySelector('[data-open="p-add"]');
+    if (!open) return;
+    open.click();
+    setTimeout(function () {
+      var n = q.get("add").split(" ");
+      [["pa-first", n[0]], ["pa-last", n.slice(1).join(" ")], ["pa-email", q.get("email")], ["pa-phone", (q.get("phone") || "").replace(/\u00a0/g, " ").replace(/^\+971 ?/, "")]].forEach(function (p) {
+        var h = document.getElementById(p[0]), i = h && (h.matches("input") ? h : (h.closest(".tel") || h).querySelector("input"));
+        if (i) { i.value = p[1] || ""; i.dispatchEvent(new Event("input", { bubbles: true })); }
+      });
+    }, 100);
+  });
+})();
+</script>
 </body>
 </html>

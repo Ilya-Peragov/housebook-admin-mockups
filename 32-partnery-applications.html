@@ -18,6 +18,7 @@
   <hb-kpi href="#ra-list" label="Отказы" value="2" note="за 30 дней" data-roles="admin rpo mpo mi" data-cnt="appl.state=rejected"></hb-kpi>
 </hb-kpi-grid>
 
+<hb-notice tone="warn" title="Панама: поиск партнёров запрещён договором" data-roles="admin rpo mpo">Решение по кандидату из Панамы принимайте после проверки условий.<a slot="action" class="btn btn--s" href="34-partnery-terms.html">Условия по стране</a></hb-notice>
 <hb-list-screen label="Заявки на подключение">
   <hb-option count="3" selected data-cnt="appl.state=new,review">В очереди</hb-option>
 
@@ -93,7 +94,7 @@
         <hb-cell sort="Клиент-партнёр Д."><span class="hbct__l1">Клиент-партнёр Д.</span><span class="hbct__l2">компания не указана</span><span class="hbct__l2">ID ra_9w6e04</span></hb-cell><hb-cell><div data-show-if="$.state=new"><span class="hbct__l1">Никто не взял в разбор</span><span class="hbct__l2">шаг: партнёрский отдел</span></div><div data-show-if="$.state=review; $.proposal=approve"><span class="hbct__l1">Нет второго подтверждения</span><span class="hbct__l2">шаг: второй администратор</span></div><div data-show-if="$.state=review; $.proposal=reject"><span class="hbct__l1">Отказ не подтверждён</span><span class="hbct__l2">шаг: второй администратор</span></div></hb-cell>
         <hb-cell data-roles="admin rpo mpo mi"><span class="hbct__l2" data-mock-only>телефона нет</span><a class="hbct__l1" data-live-only href="tel:+7 701 000 00 19" data-f="$.phone" data-f-as="text">+7 701 000 00 19</a><a class="hbct__l2" href="mailto:d.partner@example.com" data-f="$.email" data-f-as="text">d.partner@example.com</a></hb-cell>
         <hb-cell sort="Обычная"><span class="hbct__l1">Обычная</span></hb-cell>
-        <hb-cell sort="Казахстан"><span class="hbct__l1">Казахстан</span></hb-cell>
+        <hb-cell sort="Панама"><span class="hbct__l1">Панама</span></hb-cell>
         <hb-cell sort="z"><span class="hbct__l2">анкеты нет</span><span class="hbct__l2">спам: 78 из 100</span></hb-cell>
         <hb-cell sort="new"><hb-badge tone="muted" data-f="$.state">Новая</hb-badge></hb-cell>
         <hb-cell sort="я"><span class="hbct__l1" data-f="$.step" data-f-as="label"><hb-badge tone="warn">не взята</hb-badge></span></hb-cell>
@@ -285,10 +286,11 @@
 <hb-drawer id="ra-d5" data-ent="appl:ra_9w6e04" data-f-title="$.name" title="Клиент-партнёр Д." eyebrow="Заявка кандидата" width="560">
   <div class="row--gap"><hb-badge tone="muted" data-f="$.state">Новая</hb-badge><hb-badge tone="neutral">Обычная</hb-badge></div>
   <hb-notice tone="warn" icon="shield-alert" title="Ждёт второго администратора" data-live-only data-show-if="$.state=review">Решение предложено. Подтвердите его, как второй администратор.</hb-notice>
+  <hb-notice tone="warn" title="Панама: поиск партнёров запрещён договором" data-roles="admin rpo mpo mi">Проверьте условия до решения.<a slot="action" class="btn btn--s" href="34-partnery-terms.html">Условия по стране</a></hb-notice>
   <hb-kv two-cols>
     <hb-fact label="ID заявки">ra_9w6e04</hb-fact><hb-fact label="Подана">06.12.2026 18:22</hb-fact>
     <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">не указан</span></hb-fact><hb-fact label="Почта"><span data-f="$.email" data-f-as="text">d.partner@example.com</span></hb-fact>
-    <hb-fact label="Компания">не указана</hb-fact><hb-fact label="Страна">Казахстан</hb-fact>
+    <hb-fact label="Компания">не указана</hb-fact><hb-fact label="Страна">Панама</hb-fact>
     <hb-fact label="Страница входа" full>/become-a-closer</hb-fact><hb-fact label="Спам">78 из 100</hb-fact>
     <hb-fact label="Письмо">-</hb-fact>
   </hb-kv>
@@ -375,7 +377,7 @@
   <hb-panel title="Анкета кандидата"><hb-kv><hb-fact label="Страна">Казахстан</hb-fact><hb-fact label="Должность">Менеджер</hb-fact><hb-fact label="Город и регионы">Алматы</hb-fact><hb-fact label="Команда">до 10</hb-fact><hb-fact label="Лицензия">нет</hb-fact><hb-fact label="Лет на рынке">1-3 года</hb-fact><hb-fact label="Сегменты">вторичная</hb-fact><hb-fact label="Интерес">передавать своих</hb-fact></hb-kv></hb-panel>
   <hb-panel title="Путь кандидата">
     <div class="stack">
-      <hb-kv><hb-fact label="Ответственный">Илья Волков</hb-fact><hb-fact label="Шаг и срок">Связаться, срок 15.12 12:00 (просрочен)</hb-fact></hb-kv>
+      <hb-kv><hb-fact label="Ответственный">Илья Волков</hb-fact><hb-fact label="Шаг и срок">Связаться, срок 15.12 12:00</hb-fact></hb-kv>
       <div class="row--gap">
         <button type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-show-if="$.step=contact" data-act="$.step=interview; log:$|step|phone|in|Связались с кандидатом|Отметка поставлена; toast:Отметка «связался» поставлена">Связался</button>
         <button type="button" class="btn btn--s" data-open="ra-interview" data-roles="admin rpo mpo mi" data-show-if="$.step=interview,docs">Назначить собеседование</button>

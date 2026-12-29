@@ -24,7 +24,7 @@
 
 <hb-panel title="Условия по странам" tip="Порядок строк: сначала то, что требует действия: истёкшие и расторгнутые договоры, затем требующие переподписания и истекающие, затем страны с договорным запретом">
   <hb-search-field placeholder="Поиск по стране" for="terms-table" data-roles="admin fin rpo mpo"></hb-search-field>
-  <hb-col-table id="terms-table" label="Условия по странам" sortable min-width="1160px">
+  <hb-col-table data-pin id="terms-table" label="Условия по странам" sortable min-width="1160px">
     <hb-col key="country" label="Страна" primary width="minmax(180px, 1.2fr)"></hb-col>
     <hb-col key="contract" label="Договор" width="minmax(190px, 1.2fr)"></hb-col>
     <hb-col key="royalty" label="Роялти" width="minmax(130px, 0.9fr)"></hb-col>
@@ -34,7 +34,7 @@
     <hb-col key="edit" label="Правка" nosort width="130px" data-roles="admin rpo"></hb-col>
     <hb-row key="tr" data-ent="terms:tr" tone="err">
       <hb-cell sort="1"><span class="hbct__l1">Турция</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Правка 05.12, Анна Петрова</span></hb-cell>
-      <hb-cell><hb-badge tone="err" data-f="$.contract">Расторгнут</hb-badge><span class="hbct__l2">Партнёр вышел</span></hb-cell>
+      <hb-cell><hb-badge tone="err" data-f="$.contract">Расторгнут</hb-badge><span class="hbct__l2" data-show-if="$.contract=signed">Автораздача включена</span><span class="hbct__l2" data-show-if="$.contract!=signed">Клиенты идут отделу</span><hb-badge tone="err">срок истёк</hb-badge><span class="hbct__l2">Партнёр вышел</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.royalty" data-f-as="text">8%</span></hb-cell>
       <hb-cell><span class="note" data-f="$.marketing" data-f-as="text">не назначено</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 0</span></hb-cell>
       <hb-cell sort="2026-10-31"><span class="hbct__l1">31.10.2026</span><span class="hbct__l2">подписан 01.11.2025</span></hb-cell>
@@ -43,7 +43,7 @@
     </hb-row>
     <hb-row key="th" data-ent="terms:th" tone="warn">
       <hb-cell sort="2"><span class="hbct__l1">Таиланд</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Правка 28.11, Илья Волков</span></hb-cell>
-      <hb-cell><hb-badge tone="warn" data-f="$.contract">Переподписать</hb-badge></hb-cell>
+      <hb-cell><hb-badge tone="warn" data-f="$.contract">Переподписать</hb-badge><span class="hbct__l2" data-show-if="$.contract=signed">Автораздача включена</span><span class="hbct__l2" data-show-if="$.contract!=signed">Клиенты идут отделу</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.royalty" data-f-as="text">9% или 2 000 USD</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">1 500 USD</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 3</span></hb-cell>
       <hb-cell sort="2026-12-31"><span class="hbct__l1">31.12.2026</span><span class="hbct__l2">подписан 01.01.2026</span></hb-cell>
@@ -52,7 +52,7 @@
     </hb-row>
     <hb-row key="ae" data-ent="terms:ae">
       <hb-cell sort="3"><span class="hbct__l1">ОАЭ</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Правка 20.11, Анна Петрова</span></hb-cell>
-      <hb-cell><hb-badge tone="ok" data-f="$.contract">Подписан</hb-badge></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">Подписан</hb-badge><span class="hbct__l2" data-show-if="$.contract=signed">Автораздача включена</span><span class="hbct__l2" data-show-if="$.contract!=signed">Клиенты идут отделу</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.royalty" data-f-as="text">10%</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">3 000 USD</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 5</span></hb-cell>
       <hb-cell sort="2027-09-01"><span class="hbct__l1">01.09.2027</span><span class="hbct__l2">подписан 02.09.2026</span></hb-cell>
@@ -61,7 +61,7 @@
     </hb-row>
     <hb-row key="es" data-ent="terms:es">
       <hb-cell sort="4"><span class="hbct__l1">Испания</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Заведено автоматически</span></hb-cell>
-      <hb-cell><hb-badge tone="done" data-f="$.contract">Отправлен</hb-badge></hb-cell>
+      <hb-cell><hb-badge tone="done" data-f="$.contract">Отправлен</hb-badge><span class="hbct__l2" data-show-if="$.contract=signed">Автораздача включена</span><span class="hbct__l2" data-show-if="$.contract!=signed">Клиенты идут отделу</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.royalty" data-f-as="text">7%</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">1 000 USD</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 2</span></hb-cell>
       <hb-cell sort="9999"><span class="hbct__l1">срок не назначен</span></hb-cell>
@@ -70,7 +70,7 @@
     </hb-row>
     <hb-row key="pa" data-ent="terms:pa" tone="err">
       <hb-cell sort="5"><span class="hbct__l1">Панама</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Правка 14.10, Илья Волков</span></hb-cell>
-      <hb-cell><hb-badge tone="ok" data-f="$.contract">Подписан</hb-badge><span class="hbct__l2">Стратегический</span></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.contract">Подписан</hb-badge><span class="hbct__l2" data-show-if="$.contract=signed">Автораздача включена</span><span class="hbct__l2" data-show-if="$.contract!=signed">Клиенты идут отделу</span><span class="hbct__l2">Стратегический</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.royalty" data-f-as="text">6%</span></hb-cell>
       <hb-cell><span class="note" data-f="$.marketing" data-f-as="text">не назначено</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 1</span></hb-cell>
       <hb-cell sort="2028-03-15"><span class="hbct__l1">15.03.2028</span><span class="hbct__l2">подписан 15.03.2026</span></hb-cell>
@@ -79,7 +79,7 @@
     </hb-row>
     <hb-row key="cy" data-ent="terms:cy" data-live-only data-show-if="$.created=1">
       <hb-cell sort="9"><span class="hbct__l1">Кипр</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Заведено сейчас</span></hb-cell>
-      <hb-cell><hb-badge tone="done" data-f="$.contract">Отправлен</hb-badge></hb-cell>
+      <hb-cell><hb-badge tone="done" data-f="$.contract">Отправлен</hb-badge><span class="hbct__l2" data-show-if="$.contract=signed">Автораздача включена</span><span class="hbct__l2" data-show-if="$.contract!=signed">Клиенты идут отделу</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.royalty" data-f-as="text">-</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">-</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 0</span></hb-cell>
       <hb-cell sort="9999"><span class="hbct__l1">срок не назначен</span></hb-cell>
@@ -88,7 +88,7 @@
     </hb-row>
     <hb-row key="me" data-ent="terms:me" data-live-only data-show-if="$.created=1">
       <hb-cell sort="9"><span class="hbct__l1">Черногория</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Заведено сейчас</span></hb-cell>
-      <hb-cell><hb-badge tone="done" data-f="$.contract">Отправлен</hb-badge></hb-cell>
+      <hb-cell><hb-badge tone="done" data-f="$.contract">Отправлен</hb-badge><span class="hbct__l2" data-show-if="$.contract=signed">Автораздача включена</span><span class="hbct__l2" data-show-if="$.contract!=signed">Клиенты идут отделу</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.royalty" data-f-as="text">-</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">-</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 0</span></hb-cell>
       <hb-cell sort="9999"><span class="hbct__l1">срок не назначен</span></hb-cell>
@@ -97,7 +97,7 @@
     </hb-row>
     <hb-row key="gr" data-ent="terms:gr" data-live-only data-show-if="$.created=1">
       <hb-cell sort="9"><span class="hbct__l1">Греция</span><span class="hbct__l2" data-f="$.editNote" data-f-as="text">Заведено сейчас</span></hb-cell>
-      <hb-cell><hb-badge tone="done" data-f="$.contract">Отправлен</hb-badge></hb-cell>
+      <hb-cell><hb-badge tone="done" data-f="$.contract">Отправлен</hb-badge><span class="hbct__l2" data-show-if="$.contract=signed">Автораздача включена</span><span class="hbct__l2" data-show-if="$.contract!=signed">Клиенты идут отделу</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.royalty" data-f-as="text">-</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.marketing" data-f-as="text">-</span><span class="hbct__l2" data-f="$.crmLabel" data-f-as="text">аккаунты CRM: 0</span></hb-cell>
       <hb-cell sort="9999"><span class="hbct__l1">срок не назначен</span></hb-cell>
@@ -119,6 +119,7 @@
 
 
 <hb-modal id="terms-edit" title="Условия: Таиланд" data-f-title="Условия: {$.country}" size="m" stack data-roles="admin rpo">
+  <p class="note">Статус «Подписан» включает автораздачу клиентов партнёру, любой другой передаёт клиентов отделу. Истёкший срок раздачу сам не останавливает.</p>
   <p class="note">Отмены нет: исправить можно только новой правкой. <hb-info-tip text="Письма, Telegram и Bitrix не затрагиваются. Если за время открытия окна условия изменил другой человек, сохранение откажет, список обновится, и правку нужно повторить."></hb-info-tip></p>
   <div class="hb-grid hb-grid--2">
     <hb-select id="te-contract" label="Договор" data-f="$.contract" required><hb-option value="signed">Подписан</hb-option><hb-option value="sent">Отправлен</hb-option><hb-option value="resign" selected>Переподписать</hb-option><hb-option value="terminated">Расторгнут</hb-option></hb-select>
