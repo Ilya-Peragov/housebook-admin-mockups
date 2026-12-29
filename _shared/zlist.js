@@ -17,7 +17,7 @@
   var COLD = [["cl_8f31k2", "Аркадий Лебедев", "+971 50 000 01 12"], ["cl_bd0c93", "Бауыржан Нурпеисов", "+7 700 000 01 12"], ["cl_b078e3", "Виталий Сидоров", "+971 55 000 00 13"], ["cl_53d0f0", "Глеб Ковалёв", "+971 50 000 00 14"],
     ["cl_712069", "Даниил Беляев", "+7 701 000 01 15"], ["cl_b4ff9f", "Ефим Панин", "+7 702 000 00 16"], ["cl_1b4c40", "Ждан Тимофеев", "+971 52 000 00 17"], ["cl_498daf", "Зиновий Назаров", "+7 705 000 00 18"]];
   var cold = false;
-  var NARROW = { app: "104px", source: "128px", stage: "128px", partner: "92px", status: "128px", quality: "150px", sourcer: "130px" };
+  var NARROW = { app: "104px", source: "128px", stage: "128px", partner: "92px", status: "128px", quality: "120px", sourcer: "130px" };
   var MODE = { "text-ai": "Text AI", "voice-ai": "Voice AI", staff: "Live Manager" };
 
   function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }

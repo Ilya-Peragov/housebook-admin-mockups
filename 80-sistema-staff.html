@@ -23,6 +23,11 @@
 </hb-kpi-grid>
 
 <p><a href="#st-rights">Что видит и может каждая роль</a></p>
+<hb-tabs label="Разделы сотрудников">
+  <hb-tab panel="st-people" selected>Сотрудники</hb-tab>
+  <hb-tab panel="st-sched">График работы</hb-tab>
+</hb-tabs>
+<div id="st-people" class="stack">
 <hb-list-screen label="Сотрудники панели">
   <hb-option count="13" selected data-l-filter="staff-list|" data-cnt="staff.role!=Брокер,Партнёр">Все сотрудники</hb-option>
 
@@ -324,6 +329,50 @@
 
   <hb-list-foot slot="foot" from="1" to="13" total="13" page="1" pages="1" data-cnt-foot="staff.role!=Брокер,Партнёр"></hb-list-foot>
 </hb-list-screen>
+</div>
+<div id="st-sched" class="stack">
+<hb-panel title="График работы сотрудников" tip="Рабочие дни и часы, отпуск и больничный, кто получает заявки на это время. Часовой пояс у каждого свой">
+<hb-col-table id="st-sched-list" label="График работы" min-width="820px">
+<hb-col key="n" label="Сотрудник" primary width="minmax(170px, 1.2fr)"></hb-col><hb-col key="d" label="Дни" width="100px"></hb-col><hb-col key="h" label="Часы" width="120px"></hb-col><hb-col key="z" label="Пояс" width="140px"></hb-col><hb-col key="o" label="Отсутствие" width="minmax(150px, 1fr)"></hb-col><hb-col key="s" label="Замена" width="140px"></hb-col>
+<hb-row key="g0"><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:0">Пн-Пт</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:0">10:00-19:00</span></hb-cell><hb-cell><span class="hbct__l1">МСК (UTC+3)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:0">Нет</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:0">Не назначена</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-0" aria-label="Изменить график: Анна Петрова"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
+<hb-row key="g1"><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:1">Пн-Пт</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:1">10:00-19:00</span></hb-cell><hb-cell><span class="hbct__l1">МСК (UTC+3)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:1">Отпуск 21.12-27.12</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:1">Сергей Ким</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-1" aria-label="Изменить график: Илья Волков"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
+<hb-row key="g2"><hb-cell><span class="hbct__l1">Сергей Ким</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:2">Вт-Сб</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:2">12:00-21:00</span></hb-cell><hb-cell><span class="hbct__l1">Дубай (UTC+4)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:2">Нет</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:2">Не назначена</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-2" aria-label="Изменить график: Сергей Ким"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
+<hb-row key="g3"><hb-cell><span class="hbct__l1">Дмитрий Орлов</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:3">Пн-Пт</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:3">09:00-18:00</span></hb-cell><hb-cell><span class="hbct__l1">МСК (UTC+3)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:3">Нет</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:3">Не назначена</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-3" aria-label="Изменить график: Дмитрий Орлов"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
+</hb-col-table>
+</hb-panel>
+<hb-modal id="st-sched-0" title="График: Анна Петрова" size="s" stack>
+  <hb-select id="sch-d-0" label="Рабочие дни"><hb-option value="Пн-Пт" selected>Пн-Пт</hb-option><hb-option value="Вт-Сб">Вт-Сб</hb-option><hb-option value="Пн-Вс">Пн-Вс</hb-option></hb-select>
+  <hb-text-field id="sch-h-0" label="Часы" value="10:00-19:00" required></hb-text-field>
+  <hb-text-field id="sch-o-0" label="Отпуск или больничный" value="Нет" hint="Например: Отпуск 21.12-27.12. «Нет», если не уходит."></hb-text-field>
+  <hb-select id="sch-s-0" label="Заявки на это время получает"><hb-option value="Не назначена" selected>Не назначена</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option></hb-select>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-0; sched:0.days=#sch-d-0; sched:0.hours=#sch-h-0; sched:0.off=#sch-o-0; sched:0.sub=#sch-s-0; log:page:sistema-staff|status|calendar|in|График изменён|Анна Петрова: {#sch-d-0}, {#sch-h-0}, {#sch-o-0}; close; toast:График сохранён">Сохранить</button>
+</hb-modal>
+<hb-modal id="st-sched-1" title="График: Илья Волков" size="s" stack>
+  <hb-select id="sch-d-1" label="Рабочие дни"><hb-option value="Пн-Пт" selected>Пн-Пт</hb-option><hb-option value="Вт-Сб">Вт-Сб</hb-option><hb-option value="Пн-Вс">Пн-Вс</hb-option></hb-select>
+  <hb-text-field id="sch-h-1" label="Часы" value="10:00-19:00" required></hb-text-field>
+  <hb-text-field id="sch-o-1" label="Отпуск или больничный" value="Отпуск 21.12-27.12" hint="Например: Отпуск 21.12-27.12. «Нет», если не уходит."></hb-text-field>
+  <hb-select id="sch-s-1" label="Заявки на это время получает"><hb-option value="Не назначена">Не назначена</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Сергей Ким" selected>Сергей Ким</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option></hb-select>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-1; sched:1.days=#sch-d-1; sched:1.hours=#sch-h-1; sched:1.off=#sch-o-1; sched:1.sub=#sch-s-1; log:page:sistema-staff|status|calendar|in|График изменён|Илья Волков: {#sch-d-1}, {#sch-h-1}, {#sch-o-1}; close; toast:График сохранён">Сохранить</button>
+</hb-modal>
+<hb-modal id="st-sched-2" title="График: Сергей Ким" size="s" stack>
+  <hb-select id="sch-d-2" label="Рабочие дни"><hb-option value="Пн-Пт">Пн-Пт</hb-option><hb-option value="Вт-Сб" selected>Вт-Сб</hb-option><hb-option value="Пн-Вс">Пн-Вс</hb-option></hb-select>
+  <hb-text-field id="sch-h-2" label="Часы" value="12:00-21:00" required></hb-text-field>
+  <hb-text-field id="sch-o-2" label="Отпуск или больничный" value="Нет" hint="Например: Отпуск 21.12-27.12. «Нет», если не уходит."></hb-text-field>
+  <hb-select id="sch-s-2" label="Заявки на это время получает"><hb-option value="Не назначена" selected>Не назначена</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option></hb-select>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-2; sched:2.days=#sch-d-2; sched:2.hours=#sch-h-2; sched:2.off=#sch-o-2; sched:2.sub=#sch-s-2; log:page:sistema-staff|status|calendar|in|График изменён|Сергей Ким: {#sch-d-2}, {#sch-h-2}, {#sch-o-2}; close; toast:График сохранён">Сохранить</button>
+</hb-modal>
+<hb-modal id="st-sched-3" title="График: Дмитрий Орлов" size="s" stack>
+  <hb-select id="sch-d-3" label="Рабочие дни"><hb-option value="Пн-Пт" selected>Пн-Пт</hb-option><hb-option value="Вт-Сб">Вт-Сб</hb-option><hb-option value="Пн-Вс">Пн-Вс</hb-option></hb-select>
+  <hb-text-field id="sch-h-3" label="Часы" value="09:00-18:00" required></hb-text-field>
+  <hb-text-field id="sch-o-3" label="Отпуск или больничный" value="Нет" hint="Например: Отпуск 21.12-27.12. «Нет», если не уходит."></hb-text-field>
+  <hb-select id="sch-s-3" label="Заявки на это время получает"><hb-option value="Не назначена" selected>Не назначена</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option></hb-select>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-3; sched:3.days=#sch-d-3; sched:3.hours=#sch-h-3; sched:3.off=#sch-o-3; sched:3.sub=#sch-s-3; log:page:sistema-staff|status|calendar|in|График изменён|Дмитрий Орлов: {#sch-d-3}, {#sch-h-3}, {#sch-o-3}; close; toast:График сохранён">Сохранить</button>
+</hb-modal>
+</div>
 
 <div data-live-only class="stack">
 <hb-panel title="Мои действия на этой странице">
@@ -505,6 +554,7 @@
 </ul></section>
 
 </div></main></div>
+<script>if (location.hash === "#st-sched") addEventListener("load", function () { setTimeout(function () { var t = document.querySelector('[role="tab"][aria-controls="st-sched"], [role="tab"][data-panel="st-sched"]') || Array.prototype.filter.call(document.querySelectorAll('[role="tab"]'), function (x) { return x.textContent.trim() === "График работы"; })[0]; if (t) t.click(); }, 100); });</script>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 6/6, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось ; нужны компоненты: нет ; не исправить: нет. Служебные под-роли Компл. и Утв. в списках выдачи оставлены, как в разделе 2 плана -->
 <script>
 /* вывод из штата сменой роли: только после ввода почты сотрудника */
