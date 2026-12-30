@@ -244,20 +244,9 @@
 </hb-list-screen>
 
 <hb-drawer id="a-card-1" data-ent="agent:usr_a1c9f2" data-f-title="$.name" title="Ирина Соколова" eyebrow="Агент" width="760">
+  <span slot="title-extra" class="row--gap"><hb-badge tone="info" data-f="$.contactWith">Связь с агентом</hb-badge><hb-badge tone="ok" data-f="$.status">Активен</hb-badge><hb-badge tone="neutral">Руководитель</hb-badge></span>
   <div class="stack">
-    <hb-card-head bare>
-      <hb-badge slot="badges" tone="info" data-f="$.contactWith">Связь с агентом</hb-badge>
-      <hb-badge slot="badges" tone="ok" data-f="$.status">Активен</hb-badge>
-      <hb-badge slot="badges" tone="neutral">Руководитель</hb-badge>
-      <hb-fact label="Housebook User ID">usr_a1c9f2</hb-fact>
-      <hb-fact label="Сотрудники"><a href="#a-card-staff">Сотрудников: 3</a></hb-fact>
-    </hb-card-head>
-    <hb-kpi-grid cols="3">
-      <hb-kpi label="Заявки" value="3" note="передано"></hb-kpi>
-      <hb-kpi label="Покупки" value="1" note="закрытые покупки"></hb-kpi>
-      <hb-kpi label="Рефералы" value="4" note="L1 2, L2 1, L3 1"></hb-kpi>
-    </hb-kpi-grid>
-    <hb-panel title="Общие данные" tip="Контакты правят только учётки из служебного перечня «partner_contact_editors» и полный администратор; остальным сервер откажет" data-roles="admin rpo mpo rm mi" data-view="mar">
+<hb-panel title="Общие данные" tip="Контакты правят только учётки из служебного перечня «partner_contact_editors» и полный администратор; остальным сервер откажет" data-roles="admin rpo mpo rm mi" data-view="mar">
       <hb-kv two-cols>
         <hb-fact label="ФИО"><span class="kv-edit"><span data-f="$.name">Ирина Соколова</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-name" data-roles="admin rpo mpo rm mi" aria-label="Изменить ФИО"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Компания" data-f="$.company">Prime Realty</hb-fact><hb-fact label="Email"><span class="kv-edit"><span data-f="$.email">irina.sokolova@example.com</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-mail" data-roles="admin rpo mpo rm mi" aria-label="Изменить email"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
         <hb-fact label="Телефон"><span class="kv-edit"><span data-f="$.phone">+971 50 000 00 11</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-phone" data-roles="admin rpo mpo rm mi" aria-label="Изменить телефон"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Мессенджер">Telegram @irina_prime</hb-fact>
@@ -265,8 +254,18 @@
         <hb-fact label="Тип">Компания</hb-fact><hb-fact label="Дата регистрации">01.09.2026</hb-fact>
         <hb-fact label="Соглашение">Подписано</hb-fact><hb-fact label="Реферальный код">PRIME-7K2</hb-fact>
         <hb-fact label="Пригласил"><span class="kv-edit"><button type="button" class="btn btn--s btn--link" data-open="a-card-5">Надежда Ершова</button></span></hb-fact><hb-fact label="Ответственный"><span class="kv-edit"><span data-f="$.resp" data-f-as="text">Не назначен</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-resp" data-roles="admin rpo mpo" aria-label="Изменить ответственного"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="С кем держать связь"><span class="kv-edit"><span><span data-show-if="$.contactWith!=client">С агентом</span><span data-show-if="$.contactWith=client">С клиентом</span></span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-cw" data-roles="admin rpo mpo" aria-label="Изменить, с кем держать связь"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
+        <hb-fact label="Housebook User ID">usr_a1c9f2</hb-fact><hb-fact label="Сотрудники"><span class="kv-edit"><button type="button" class="btn btn--s btn--link" data-open="a-card-staff">3 человека</button></span></hb-fact>
       </hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-contacts" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить контакты</button>
+    </hb-panel>
+    <hb-panel title="Онбординг" tip="Ведёт ответственный: отметка, комментарии и напоминания">
+      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_a1c9f2">Напомнить</button>
+      <hb-switch form id="onb-a-card-1" label="Онбординг пройден" data-f="$.onboarded" data-roles="admin rpo mpo" data-act-change="$.onboarded=@value; log:$|resp|user-cog|in|Онбординг: отметка изменена; toast:Сохранено"></hb-switch>
+      <div data-rem-list="agent:usr_a1c9f2"></div>
+    
+      <div class="stack stack--s" data-roles="admin rpo mpo rm mi"><hb-textarea id="note-a-card-1" label="Новый комментарий" rows="2"></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#note-a-card-1; $.touch=2026-12-14T12:00; $.touchTxt=14.12.2026 12:00; log:$|note|pencil|in|Комментарий|{#note-a-card-1}; clear:#note-a-card-1; toast:Комментарий добавлен">Добавить</button></div></div>
+      <hb-day-timeline label="Комментарии об агенте" empty="Комментариев пока нет" data-events="$" data-events-type="note"></hb-day-timeline>
+    
     </hb-panel>
     <hb-panel title="Сообщения" tip="Если канал закрыт, кнопка отправки гаснет и над полем стоит причина, например «У агента не подключён Telegram»">
       <hb-select label="Переписка с" data-roles="admin rpo mpo" data-view="rm mar mi" small data-act-change="$.thr=@value; toast:-"><hb-option value="owner" selected>Ирина Соколова (владелец)</hb-option><hb-option value="staff">Пётр Громов (сотрудник)</hb-option></hb-select>
@@ -315,10 +314,6 @@
       </hb-thread>
       </div>
     </hb-panel>
-    <hb-panel title="Комментарии">
-      <div class="stack stack--s" data-roles="admin rpo mpo rm mi"><hb-textarea id="note-a-card-1" label="Новый комментарий" rows="2"></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#note-a-card-1; $.touch=2026-12-14T12:00; $.touchTxt=14.12.2026 12:00; log:$|note|pencil|in|Комментарий|{#note-a-card-1}; clear:#note-a-card-1; toast:Комментарий добавлен">Добавить</button></div></div>
-      <hb-day-timeline label="Комментарии об агенте" empty="Комментариев пока нет" data-events="$" data-events-type="note"></hb-day-timeline>
-    </hb-panel>
     <hb-panel title="Заявка за агента" tip="Записывает заявку клиента от имени агента; агенту уходит сообщение в его бота, если он подключён" data-roles="admin rpo mpo">
       <hb-kv><hb-fact label="Бот агента" data-f="$.tgBot" data-f-as="label">Подключён</hb-fact><hb-fact label="Кому уйдёт сообщение">Агенту, в его бот</hb-fact></hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-lead" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Записать заявку</button>
@@ -330,9 +325,11 @@
       <button slot="actions" type="button" class="btn btn--s" data-open="a-tgrev" data-roles="admin rpo mpo rm mi" data-show-if="$.tgLink=issued"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отозвать ссылку</button>
       <button slot="actions" type="button" class="btn" data-open="a-tgunbind" data-roles="admin rpo mpo rm mi" data-show-if="$.tgBot!=off"><svg class="ic" aria-hidden="true"><use href="#i-unplug"/></svg>Отвязать бота</button>
     </hb-panel>
-    <hb-panel title="Пароль для входа" tip="Письмо со ссылкой на создание пароля уходит на почту учётной записи агента, ссылку сотрудник не видит">
-      <hb-kv><hb-fact label="Почта для письма" data-f="$.email">irina.sokolova@example.com</hb-fact></hb-kv>
-      <button slot="actions" type="button" class="btn btn--s" data-open="a-pwd" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Выслать письмо</button>
+  <hb-panel title="Почта и вход" tip="Письмо со ссылкой на создание пароля уходит только на подтверждённую почту">
+      <hb-kv><hb-fact label="Адрес" data-f="$.email">-</hb-fact><hb-fact label="Подтверждение"><hb-badge tone="ok" data-f="$.emailOk">Подтверждена</hb-badge></hb-fact></hb-kv>
+      <button slot="actions" type="button" class="btn btn--s" data-open="a-mailok" data-roles="admin rpo mpo rm mi" data-show-if="$.emailOk=0">Подтвердить почту</button>
+          <button data-show-if="$.emailOk=1" slot="actions" type="button" class="btn btn--s" data-open="a-pwd" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Выслать письмо</button>
+      <p class="note" data-show-if="$.emailOk=0">Письмо для входа не уйдёт, пока почта не подтверждена.</p>
     </hb-panel>
     <hb-panel title="Код подписи" tip="Код для подписи договора или дополнения. Запасной ход: показать сотруднику одноразовый код, действует 10 минут. Причина обязательна, показ пишется в журнал, прежний код перестаёт работать">
       <hb-kv><hb-fact label="Срок кода">10 минут, прежний код перестаёт работать</hb-fact></hb-kv>
@@ -344,22 +341,6 @@
     </hb-panel>
     <hb-panel title="Медиапартнёр" tip="Допуск агента к разделу «Медиапартнёр». Галочку ставит партнёрский отдел" data-roles="admin rpo mpo">
       <hb-switch form label="Допуск к разделу"></hb-switch>
-    </hb-panel>
-    <div class="ov-grid ov-grid--even">
-    <hb-panel title="Подтверждение активности" tip="Освобождать от подтверждения активности могут только учётки из перечня «network_activity_grantors» (четыре учётки по решению владельца)">
-      <hb-kv><hb-fact label="Состояние" data-f="$.exempt" data-f-as="label">не освобождён</hb-fact></hb-kv>
-      <button slot="actions" type="button" class="btn btn--s" data-open="a-exempt" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Освободить</button>
-    </hb-panel>
-    <hb-panel title="Личность" tip="Подтверждение финансистом. Ставит и снимает отметку только финансист и «Утверждение выплат» во вкладке «Деньги, Выплаты, Одобрение». Здесь отметка только показывается, кнопки нет ни у кого, включая полного администратора (сервер ему откажет)">
-      <hb-kv><hb-fact label="Состояние">Не подтверждена</hb-fact></hb-kv>
-    </hb-panel>
-    </div>
-    <hb-panel title="Активность">
-      <hb-kpi-grid cols="4"><hb-kpi label="Подборки" value="14" note="подборки"></hb-kpi><hb-kpi label="Сторителлинг" value="3" note="сторителлинг"></hb-kpi><hb-kpi label="Видео" value="2" note="видео"></hb-kpi><hb-kpi label="Заявки" value="3" note="заявки"></hb-kpi></hb-kpi-grid>
-      <hb-kv><hb-fact label="Последний вход">12.12.2026 08:20</hb-fact><hb-fact label="Последняя активность">11.12.2026</hb-fact></hb-kv>
-    </hb-panel>
-    <hb-panel title="Реферальная сеть">
-      <div class="stack stack--s"><p class="eyebrow">Кого пригласил</p><ul class="reftree"><li><details><summary class="reftree__row"><span class="reftree__who"><button type="button" class="btn btn--s btn--link reftree__name" data-open="a-card-2">Марат Алиев</button><span class="note">Alma Invest</span></span><span class="note reftree__n">Пригласил 1</span></summary><ul><li><details><summary class="reftree__row"><span class="reftree__who"><button type="button" class="btn btn--s btn--link reftree__name" data-open="a-card-3">Ольга Ким</button><span class="note">Kim Estate</span></span><span class="note reftree__n">Пригласил 1</span></summary><ul><li><div class="reftree__row"><span class="reftree__who"><span class="reftree__name">Артур Галиев</span><span class="note">Galiev Homes · карточки в демо нет</span></span></div></li></ul></details></li></ul></details></li><li><div class="reftree__row"><span class="reftree__who"><button type="button" class="btn btn--s btn--link reftree__name" data-open="a-card-4">Денис Орлов</button><span class="note">Orlov Estate</span></span></div></li></ul></div>
     </hb-panel>
     <hb-panel title="Заявки агента">
       <hb-col-table id="a-leads" label="Заявки агента">
@@ -374,19 +355,26 @@
           <hb-cell><hb-badge status="qualification"></hb-badge></hb-cell></hb-row>
       </hb-col-table>
     </hb-panel>
-    <hb-panel title="Оценки"><hb-kpi-grid cols="3"><hb-kpi label="Средняя" value="4,7" note="из 5"></hb-kpi><hb-kpi label="Оценок" value="9" note="за всё время"></hb-kpi><hb-kpi label="Низких" value="0" note="ниже 3"></hb-kpi></hb-kpi-grid></hb-panel>
-  <hb-panel title="Почта">
-      <hb-kv><hb-fact label="Адрес" data-f="$.email">-</hb-fact><hb-fact label="Подтверждение"><hb-badge tone="ok" data-f="$.emailOk">Подтверждена</hb-badge></hb-fact></hb-kv>
-      <button slot="actions" type="button" class="btn btn--s" data-open="a-mailok" data-roles="admin rpo mpo rm mi" data-show-if="$.emailOk=0">Подтвердить почту</button>
+    <hb-panel title="Реферальная сеть">
+      <div class="stack stack--s"><p class="eyebrow">Кого пригласил</p><ul class="reftree"><li><details><summary class="reftree__row"><span class="reftree__who"><button type="button" class="btn btn--s btn--link reftree__name" data-open="a-card-2">Марат Алиев</button><span class="note">Alma Invest</span></span><span class="note reftree__n">Пригласил 1</span></summary><ul><li><details><summary class="reftree__row"><span class="reftree__who"><button type="button" class="btn btn--s btn--link reftree__name" data-open="a-card-3">Ольга Ким</button><span class="note">Kim Estate</span></span><span class="note reftree__n">Пригласил 1</span></summary><ul><li><div class="reftree__row"><span class="reftree__who"><span class="reftree__name">Артур Галиев</span><span class="note">Galiev Homes · карточки в демо нет</span></span></div></li></ul></details></li></ul></details></li><li><div class="reftree__row"><span class="reftree__who"><button type="button" class="btn btn--s btn--link reftree__name" data-open="a-card-4">Денис Орлов</button><span class="note">Orlov Estate</span></span></div></li></ul></div>
     </hb-panel>
-    <hb-panel title="Напоминания">
-      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_a1c9f2">Напомнить</button>
-      <div data-rem-list="agent:usr_a1c9f2"></div>
+    <hb-panel title="Оценки"><hb-kpi-grid cols="3"><hb-kpi label="Средняя" value="4,7" note="из 5"></hb-kpi><hb-kpi label="Оценок" value="9" note="за всё время"></hb-kpi><hb-kpi label="Низких" value="0" note="ниже 3"></hb-kpi></hb-kpi-grid></hb-panel>
+    <hb-panel title="Активность">
+    <hb-kpi-grid cols="3"><hb-kpi label="Заявки" value="3" note="передано"></hb-kpi>
+      
+      <hb-kpi label="Покупки" value="1" note="закрытые покупки"></hb-kpi>
+      <hb-kpi label="Рефералы" value="4" note="L1 2, L2 1, L3 1"></hb-kpi>
+    </hb-kpi-grid>
+      <hb-kpi-grid cols="3"><hb-kpi label="Подборки" value="14" note="подборки"></hb-kpi><hb-kpi label="Сторителлинг" value="3" note="сторителлинг"></hb-kpi><hb-kpi label="Видео" value="2" note="видео"></hb-kpi></hb-kpi-grid>
+      <hb-kv><hb-fact label="Последний вход">12.12.2026 08:20</hb-fact><hb-fact label="Последняя активность">11.12.2026</hb-fact><hb-fact label="Подтверждение активности" data-f="$.exempt" data-f-as="label">не освобождён</hb-fact><hb-fact label="Личность">Не подтверждена</hb-fact></hb-kv>
+    
+      <p class="note">Раз в 6 месяцев нужна одна своя закрытая заявка либо две у разных агентов первой линии. Иначе бонусы 2-5 уровней копятся, но не выплачиваются. «Освободить»: условие не требуется.</p>
+      <button slot="actions" type="button" class="btn btn--s" data-open="a-exempt" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Освободить</button>
+    </hb-panel>
+    <hb-panel title="Автоматические письма">
+      <hb-kv><hb-fact label="Этап">Передал клиента</hb-fact><hb-fact label="Дальше">напоминание через 7 дней</hb-fact><hb-fact label="История касаний">3 письма, 1 переключение этапа</hb-fact></hb-kv>
     </hb-panel>
     <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="13 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="09:12"></hb-event></hb-day><hb-day label="8 декабря 2026"><hb-event type="key" icon="key-round" tone="in" title="Выдан ключ API" meta="Для выгрузки заявок" time="15:40"></hb-event></hb-day><hb-day label="20 ноября 2026"><hb-event type="bot" icon="send" tone="in" title="Подключён Telegram-бот" meta="Уведомления о заявках" time="11:05"></hb-event></hb-day><hb-day label="1 сентября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="10:30"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="10:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
-    <hb-panel title="Онбординг">
-      <hb-kv><hb-fact label="Этап">Передал клиента</hb-fact><hb-fact label="Дальше">напоминание через 7 дней</hb-fact><hb-fact label="История касаний">3 письма, 1 переключение этапа</hb-fact><hb-fact label="Пройден"><span data-show-if="$.onboarded=1">Да</span><span data-show-if="$.onboarded!=1">Нет</span></hb-fact></hb-kv>
-    </hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-write" data-roles="admin rpo mpo rm mi" data-show-if="$.status!=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
@@ -394,20 +382,24 @@
 </hb-drawer>
 
 <hb-drawer id="a-card-2" data-ent="agent:usr_b7e310" data-f-title="$.name" title="Марат Алиев" eyebrow="Агент" width="760">
+  <span slot="title-extra" class="row--gap"><hb-badge tone="info" data-f="$.contactWith">Связь с агентом</hb-badge><hb-badge tone="ok" data-f="$.status">Активен</hb-badge></span>
   <div class="stack">
-    <hb-card-head bare>
-      <hb-badge slot="badges" tone="info" data-f="$.contactWith">Связь с агентом</hb-badge>
-      <hb-badge slot="badges" tone="ok" data-f="$.status">Активен</hb-badge>
-      <hb-fact label="Housebook User ID">usr_b7e310</hb-fact>
-      <hb-fact label="Компания">Alma Invest</hb-fact>
-      <hb-fact label="Соглашение">Подписано, код передал сотрудник</hb-fact>
-    </hb-card-head>
-    <hb-panel title="Общие данные">
+<hb-panel title="Общие данные">
       <hb-kv two-cols>
         <hb-fact label="ФИО"><span class="kv-edit"><span data-f="$.name">Марат Алиев</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-name" data-roles="admin rpo mpo rm mi" aria-label="Изменить ФИО"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Компания" data-f="$.company">Alma Invest</hb-fact><hb-fact label="Email"><span class="kv-edit"><span data-f="$.email">marat.aliev@example.com</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-mail" data-roles="admin rpo mpo rm mi" aria-label="Изменить email"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Телефон"><span class="kv-edit"><span data-f="$.phone">+7 700 000 00 22</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-phone" data-roles="admin rpo mpo rm mi" aria-label="Изменить телефон"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
         <hb-fact label="Пригласил"><span class="kv-edit"><button type="button" class="btn btn--s btn--link" data-open="a-card-1">Ирина Соколова</button></span></hb-fact><hb-fact label="Ответственный"><span class="kv-edit"><span data-f="$.resp" data-f-as="text">Не назначен</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-resp" data-roles="admin rpo mpo" aria-label="Изменить ответственного"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="С кем держать связь"><span class="kv-edit"><span><span data-show-if="$.contactWith!=client">С агентом</span><span data-show-if="$.contactWith=client">С клиентом</span></span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-cw" data-roles="admin rpo mpo" aria-label="Изменить, с кем держать связь"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
+        <hb-fact label="Housebook User ID">usr_b7e310</hb-fact><hb-fact label="Соглашение">Подписано, код передал сотрудник</hb-fact>
       </hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-contacts" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить контакты</button>
+    </hb-panel>
+    <hb-panel title="Онбординг" tip="Ведёт ответственный: отметка, комментарии и напоминания">
+      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_b7e310">Напомнить</button>
+      <hb-switch form id="onb-a-card-2" label="Онбординг пройден" data-f="$.onboarded" data-roles="admin rpo mpo" data-act-change="$.onboarded=@value; log:$|resp|user-cog|in|Онбординг: отметка изменена; toast:Сохранено"></hb-switch>
+      <div data-rem-list="agent:usr_b7e310"></div>
+    
+      <div class="stack stack--s" data-roles="admin rpo mpo rm mi"><hb-textarea id="note-a-card-2" label="Новый комментарий" rows="2"></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#note-a-card-2; $.touch=2026-12-14T12:00; $.touchTxt=14.12.2026 12:00; log:$|note|pencil|in|Комментарий|{#note-a-card-2}; clear:#note-a-card-2; toast:Комментарий добавлен">Добавить</button></div></div>
+      <hb-day-timeline label="Комментарии об агенте" empty="Комментариев пока нет" data-events="$" data-events-type="note"></hb-day-timeline>
+    
     </hb-panel>
     <hb-panel title="Сообщения" tip="Если канал закрыт, кнопка отправки гаснет и над полем стоит причина, например «У агента не подключён Telegram»">
       <hb-select label="Переписка с" data-roles="admin rpo mpo" data-view="rm mar mi" small data-act-change="$.thr=@value; toast:-"><hb-option value="owner" selected>Марат Алиев (владелец)</hb-option><hb-option value="staff">Руслан Тагиров (сотрудник)</hb-option></hb-select>
@@ -456,26 +448,18 @@
       </hb-thread>
       </div>
     </hb-panel>
-    <hb-panel title="Комментарии">
-      <div class="stack stack--s" data-roles="admin rpo mpo rm mi"><hb-textarea id="note-a-card-2" label="Новый комментарий" rows="2"></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#note-a-card-2; $.touch=2026-12-14T12:00; $.touchTxt=14.12.2026 12:00; log:$|note|pencil|in|Комментарий|{#note-a-card-2}; clear:#note-a-card-2; toast:Комментарий добавлен">Добавить</button></div></div>
-      <hb-day-timeline label="Комментарии об агенте" empty="Комментариев пока нет" data-events="$" data-events-type="note"></hb-day-timeline>
-    </hb-panel>
-    <hb-panel title="Код подписи" tip="Код для подписи договора или дополнения. Запасной ход, действует 10 минут, причина обязательна"><hb-kv><hb-fact label="Срок кода">10 минут, прежний код перестаёт работать</hb-fact></hb-kv><button slot="actions" type="button" class="btn btn--s" data-open="a-otp" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Код договора</button></hb-panel>
-    <hb-panel title="Личность" tip="Подтверждение финансистом. Ставит и снимает отметку только финансист и «Утверждение выплат» во вкладке «Деньги, Выплаты, Одобрение». Здесь отметка только показывается, кнопки нет ни у кого, включая полного администратора (сервер ему откажет)">
-      <hb-kv><hb-fact label="Состояние">Подтверждена финансистом 02.11.2026, способ: документ</hb-fact></hb-kv>
-    </hb-panel>
   <hb-panel title="Почта">
       <hb-kv><hb-fact label="Адрес" data-f="$.email">-</hb-fact><hb-fact label="Подтверждение"><hb-badge tone="warn" data-f="$.emailOk">Не подтверждена</hb-badge></hb-fact></hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-mailok" data-roles="admin rpo mpo rm mi" data-show-if="$.emailOk=0">Подтвердить почту</button>
     </hb-panel>
-    <hb-panel title="Напоминания">
-      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_b7e310">Напомнить</button>
-      <div data-rem-list="agent:usr_b7e310"></div>
-    </hb-panel>
-    <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="12 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="18:20"></hb-event></hb-day><hb-day label="2 декабря 2026"><hb-event type="col" icon="layers" tone="in" title="Опубликована подборка" meta="Дубай для семьи" time="12:15"></hb-event></hb-day><hb-day label="18 октября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="14:00"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Приглашён агентом Ириной Соколовой" time="13:40"></hb-event></hb-day></hb-day-timeline></hb-panel>
+    <hb-panel title="Код подписи" tip="Код для подписи договора или дополнения. Запасной ход, действует 10 минут, причина обязательна"><hb-kv><hb-fact label="Срок кода">10 минут, прежний код перестаёт работать</hb-fact></hb-kv><button slot="actions" type="button" class="btn btn--s" data-open="a-otp" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Код договора</button></hb-panel>
     <hb-panel title="Реферальная сеть">
       <div class="stack stack--s"><p class="eyebrow">Кого пригласил</p><ul class="reftree"><li><details><summary class="reftree__row"><span class="reftree__who"><button type="button" class="btn btn--s btn--link reftree__name" data-open="a-card-3">Ольга Ким</button><span class="note">Kim Estate</span></span><span class="note reftree__n">Пригласил 1</span></summary><ul><li><div class="reftree__row"><span class="reftree__who"><span class="reftree__name">Артур Галиев</span><span class="note">Galiev Homes · карточки в демо нет</span></span></div></li></ul></details></li></ul></div>
     </hb-panel>
+    <hb-panel title="Личность" tip="Подтверждение финансистом. Ставит и снимает отметку только финансист и «Утверждение выплат» во вкладке «Деньги, Выплаты, Одобрение». Здесь отметка только показывается, кнопки нет ни у кого, включая полного администратора (сервер ему откажет)">
+      <hb-kv><hb-fact label="Состояние">Подтверждена финансистом 02.11.2026, способ: документ</hb-fact></hb-kv>
+    </hb-panel>
+    <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="12 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="18:20"></hb-event></hb-day><hb-day label="2 декабря 2026"><hb-event type="col" icon="layers" tone="in" title="Опубликована подборка" meta="Дубай для семьи" time="12:15"></hb-event></hb-day><hb-day label="18 октября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="14:00"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Приглашён агентом Ириной Соколовой" time="13:40"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-write" data-roles="admin rpo mpo rm mi" data-show-if="$.status!=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
@@ -483,40 +467,37 @@
 </hb-drawer>
 
 <hb-drawer id="a-card-3" data-ent="agent:usr_c04d77" data-f-title="$.name" title="Ольга Ким" eyebrow="Агент" width="760">
+  <span slot="title-extra" class="row--gap"><hb-badge tone="info" data-f="$.contactWith">Связь с агентом</hb-badge><hb-badge tone="err" data-f="$.status">Вход закрыт</hb-badge></span>
   <div class="stack">
-    <hb-card-head bare>
-      <hb-badge slot="badges" tone="info" data-f="$.contactWith">Связь с агентом</hb-badge>
-      <hb-badge slot="badges" tone="err" data-f="$.status">Вход закрыт</hb-badge>
-      <hb-fact label="Housebook User ID">usr_c04d77</hb-fact>
-      <hb-fact label="Компания">Kim Estate</hb-fact>
-    </hb-card-head>
+<hb-notice tone="err" icon="ban" title="Вход закрыт">Открыть можно кнопкой «Вернуть вход». <hb-info-tip text="Восстановление возвращает вход в кабинет и пишется в журнал"></hb-info-tip></hb-notice>
     <hb-panel title="Общие данные">
       <hb-kv two-cols>
         <hb-fact label="ФИО"><span class="kv-edit"><span data-f="$.name">Ольга Ким</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-name" data-roles="admin rpo mpo rm mi" aria-label="Изменить ФИО"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Компания" data-f="$.company">Kim Estate</hb-fact><hb-fact label="Email"><span class="kv-edit"><span data-f="$.email">olga.kim.agent@example.com</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-mail" data-roles="admin rpo mpo rm mi" aria-label="Изменить email"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Телефон"><span class="kv-edit"><span data-f="$.phone">+66 80 000 00 33</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-phone" data-roles="admin rpo mpo rm mi" aria-label="Изменить телефон"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
         <hb-fact label="Пригласил"><span class="kv-edit"><button type="button" class="btn btn--s btn--link" data-open="a-card-2">Марат Алиев</button></span></hb-fact><hb-fact label="Ответственный"><span class="kv-edit"><span data-f="$.resp" data-f-as="text">Не назначен</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-resp" data-roles="admin rpo mpo" aria-label="Изменить ответственного"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="С кем держать связь"><span class="kv-edit"><span><span data-show-if="$.contactWith!=client">С агентом</span><span data-show-if="$.contactWith=client">С клиентом</span></span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-cw" data-roles="admin rpo mpo" aria-label="Изменить, с кем держать связь"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
+        <hb-fact label="Housebook User ID">usr_c04d77</hb-fact>
       </hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-contacts" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить контакты</button>
     </hb-panel>
-    <hb-panel title="Комментарии">
+    <hb-panel title="Онбординг" tip="Ведёт ответственный: отметка, комментарии и напоминания">
+      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_c04d77">Напомнить</button>
+      <hb-switch form id="onb-a-card-3" label="Онбординг пройден" data-f="$.onboarded" data-roles="admin rpo mpo" data-act-change="$.onboarded=@value; log:$|resp|user-cog|in|Онбординг: отметка изменена; toast:Сохранено"></hb-switch>
+      <div data-rem-list="agent:usr_c04d77"></div>
+    
       <div class="stack stack--s" data-roles="admin rpo mpo rm mi"><hb-textarea id="note-a-card-3" label="Новый комментарий" rows="2"></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#note-a-card-3; $.touch=2026-12-14T12:00; $.touchTxt=14.12.2026 12:00; log:$|note|pencil|in|Комментарий|{#note-a-card-3}; clear:#note-a-card-3; toast:Комментарий добавлен">Добавить</button></div></div>
       <hb-day-timeline label="Комментарии об агенте" empty="Комментариев пока нет" data-events="$" data-events-type="note"></hb-day-timeline>
-    </hb-panel>
-    <hb-notice tone="err" icon="ban" title="Вход закрыт">Открыть можно кнопкой «Вернуть вход». <hb-info-tip text="Восстановление возвращает вход в кабинет и пишется в журнал"></hb-info-tip></hb-notice>
-    <hb-panel title="Личность" tip="Подтверждение финансистом. Ставит и снимает отметку только финансист и «Утверждение выплат» во вкладке «Деньги, Выплаты, Одобрение». Здесь отметка только показывается, кнопки нет ни у кого, включая полного администратора (сервер ему откажет)">
-      <hb-kv><hb-fact label="Состояние">Не подтверждена</hb-fact></hb-kv>
+    
     </hb-panel>
   <hb-panel title="Почта">
       <hb-kv><hb-fact label="Адрес" data-f="$.email">-</hb-fact><hb-fact label="Подтверждение"><hb-badge tone="warn" data-f="$.emailOk">Не подтверждена</hb-badge></hb-fact></hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-mailok" data-roles="admin rpo mpo rm mi" data-show-if="$.emailOk=0">Подтвердить почту</button>
     </hb-panel>
-    <hb-panel title="Напоминания">
-      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_c04d77">Напомнить</button>
-      <div data-rem-list="agent:usr_c04d77"></div>
-    </hb-panel>
-    <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="9 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="10:05"></hb-event></hb-day><hb-day label="15 ноября 2026"><hb-event type="bot" icon="send" tone="in" title="Подключён Telegram-бот" meta="Уведомления о заявках" time="16:30"></hb-event></hb-day><hb-day label="3 октября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="11:20"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="11:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
     <hb-panel title="Реферальная сеть">
       <div class="stack stack--s"><p class="eyebrow">Кого пригласил</p><ul class="reftree"><li><div class="reftree__row"><span class="reftree__who"><span class="reftree__name">Артур Галиев</span><span class="note">Galiev Homes · карточки в демо нет</span></span></div></li></ul></div>
     </hb-panel>
+    <hb-panel title="Личность" tip="Подтверждение финансистом. Ставит и снимает отметку только финансист и «Утверждение выплат» во вкладке «Деньги, Выплаты, Одобрение». Здесь отметка только показывается, кнопки нет ни у кого, включая полного администратора (сервер ему откажет)">
+      <hb-kv><hb-fact label="Состояние">Не подтверждена</hb-fact></hb-kv>
+    </hb-panel>
+    <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="9 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="10:05"></hb-event></hb-day><hb-day label="15 ноября 2026"><hb-event type="bot" icon="send" tone="in" title="Подключён Telegram-бот" meta="Уведомления о заявках" time="16:30"></hb-event></hb-day><hb-day label="3 октября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="11:20"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="11:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
   <button slot="foot" type="button" class="btn btn--danger" data-open="a-del" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg>Удалить</button>
@@ -524,80 +505,74 @@
 </hb-drawer>
 
 <hb-drawer id="a-card-4" data-ent="agent:usr_d19a03" data-f-title="$.name" title="Денис Орлов" eyebrow="Агент" width="760">
+  <span slot="title-extra" class="row--gap"><hb-badge tone="info" data-f="$.contactWith">Связь с агентом</hb-badge><hb-badge tone="warn" data-f="$.status">Приостановлен</hb-badge></span>
   <div class="stack">
-    <hb-card-head bare>
-      <hb-badge slot="badges" tone="info" data-f="$.contactWith">Связь с агентом</hb-badge>
-      <hb-badge slot="badges" tone="warn" data-f="$.status">Приостановлен</hb-badge>
-      <hb-fact label="Housebook User ID">usr_d19a03</hb-fact>
-      <hb-fact label="Компания">Orlov Estate</hb-fact>
-    </hb-card-head>
+<hb-notice tone="warn" icon="pause" title="API приостановлен системой">Лимит превышен: 1200 запросов за час при 600. <hb-info-tip text="Приём заявок по API превысил лимит. Снять приостановку может партнёрский отдел после разбора"></hb-info-tip></hb-notice>
     <hb-panel title="Общие данные">
       <hb-kv two-cols>
         <hb-fact label="ФИО"><span class="kv-edit"><span data-f="$.name">Денис Орлов</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-name" data-roles="admin rpo mpo rm mi" aria-label="Изменить ФИО"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Компания" data-f="$.company">Orlov Estate</hb-fact><hb-fact label="Email"><span class="kv-edit"><span data-f="$.email">denis.orlov@example.com</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-mail" data-roles="admin rpo mpo rm mi" aria-label="Изменить email"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Телефон"><span class="kv-edit"><span data-f="$.phone">+34 600 00 00 44</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-phone" data-roles="admin rpo mpo rm mi" aria-label="Изменить телефон"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
         <hb-fact label="Пригласил"><span class="kv-edit"><button type="button" class="btn btn--s btn--link" data-open="a-card-1">Ирина Соколова</button></span></hb-fact><hb-fact label="Ответственный"><span class="kv-edit"><span data-f="$.resp" data-f-as="text">Не назначен</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-resp" data-roles="admin rpo mpo" aria-label="Изменить ответственного"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="С кем держать связь"><span class="kv-edit"><span><span data-show-if="$.contactWith!=client">С агентом</span><span data-show-if="$.contactWith=client">С клиентом</span></span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-cw" data-roles="admin rpo mpo" aria-label="Изменить, с кем держать связь"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
+        <hb-fact label="Housebook User ID">usr_d19a03</hb-fact>
       </hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-contacts" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить контакты</button>
     </hb-panel>
-    <hb-panel title="Комментарии">
+    <hb-panel title="Онбординг" tip="Ведёт ответственный: отметка, комментарии и напоминания">
+      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_d19a03">Напомнить</button>
+      <hb-switch form id="onb-a-card-4" label="Онбординг пройден" data-f="$.onboarded" data-roles="admin rpo mpo" data-act-change="$.onboarded=@value; log:$|resp|user-cog|in|Онбординг: отметка изменена; toast:Сохранено"></hb-switch>
+      <div data-rem-list="agent:usr_d19a03"></div>
+    
       <div class="stack stack--s" data-roles="admin rpo mpo rm mi"><hb-textarea id="note-a-card-4" label="Новый комментарий" rows="2"></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#note-a-card-4; $.touch=2026-12-14T12:00; $.touchTxt=14.12.2026 12:00; log:$|note|pencil|in|Комментарий|{#note-a-card-4}; clear:#note-a-card-4; toast:Комментарий добавлен">Добавить</button></div></div>
       <hb-day-timeline label="Комментарии об агенте" empty="Комментариев пока нет" data-events="$" data-events-type="note"></hb-day-timeline>
-    </hb-panel>
-    <hb-notice tone="warn" icon="pause" title="API приостановлен системой">Лимит превышен: 1200 запросов за час при 600. <hb-info-tip text="Приём заявок по API превысил лимит. Снять приостановку может партнёрский отдел после разбора"></hb-info-tip></hb-notice>
-    <hb-panel title="Личность" tip="Подтверждение финансистом. Ставит и снимает отметку только финансист и «Утверждение выплат» во вкладке «Деньги, Выплаты, Одобрение». Здесь отметка только показывается, кнопки нет ни у кого, включая полного администратора (сервер ему откажет)">
-      <hb-kv><hb-fact label="Состояние">Не подтверждена</hb-fact></hb-kv>
+    
     </hb-panel>
   <hb-panel title="Почта">
       <hb-kv><hb-fact label="Адрес" data-f="$.email">-</hb-fact><hb-fact label="Подтверждение"><hb-badge tone="ok" data-f="$.emailOk">Подтверждена</hb-badge></hb-fact></hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-mailok" data-roles="admin rpo mpo rm mi" data-show-if="$.emailOk=0">Подтвердить почту</button>
     </hb-panel>
-    <hb-panel title="Напоминания">
-      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_d19a03">Напомнить</button>
-      <div data-rem-list="agent:usr_d19a03"></div>
-    </hb-panel>
-    <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="11 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="08:48"></hb-event></hb-day><hb-day label="5 декабря 2026"><hb-event type="key" icon="key-round" tone="in" title="Выдан ключ API" meta="Для выгрузки заявок" time="13:25"></hb-event></hb-day><hb-day label="2 декабря 2026"><hb-event type="col" icon="layers" tone="in" title="Опубликована подборка" meta="Новостройки Дубая" time="10:10"></hb-event></hb-day><hb-day label="3 июня 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="09:30"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="09:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
     <hb-panel title="Реферальная сеть">
       <div class="stack stack--s"><p class="eyebrow">Кого пригласил</p><p class="note">Никого</p></div>
     </hb-panel>
+    <hb-panel title="Личность" tip="Подтверждение финансистом. Ставит и снимает отметку только финансист и «Утверждение выплат» во вкладке «Деньги, Выплаты, Одобрение». Здесь отметка только показывается, кнопки нет ни у кого, включая полного администратора (сервер ему откажет)">
+      <hb-kv><hb-fact label="Состояние">Не подтверждена</hb-fact></hb-kv>
+    </hb-panel>
+    <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="11 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="08:48"></hb-event></hb-day><hb-day label="5 декабря 2026"><hb-event type="key" icon="key-round" tone="in" title="Выдан ключ API" meta="Для выгрузки заявок" time="13:25"></hb-event></hb-day><hb-day label="2 декабря 2026"><hb-event type="col" icon="layers" tone="in" title="Опубликована подборка" meta="Новостройки Дубая" time="10:10"></hb-event></hb-day><hb-day label="3 июня 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="09:30"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="09:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
   <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="shield-check" open="a-unsuspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=suspended">Снять приостановку</hb-item><hb-item icon="key-round" open="a-revoke" data-roles="admin rpo mpo rm mi">Отозвать ключ</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: denis.orlov@example.com">Скопировать почту</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
 </hb-drawer>
 
 <hb-drawer id="a-card-5" data-ent="agent:usr_e55b19" data-f-title="$.name" title="Надежда Ершова" eyebrow="Агент" width="760">
+  <span slot="title-extra" class="row--gap"><hb-badge tone="info" data-f="$.contactWith">Связь с агентом</hb-badge><hb-badge tone="neutral" data-f="$.status">Ожидает</hb-badge></span>
   <div class="stack">
-    <hb-card-head bare>
-      <hb-badge slot="badges" tone="info" data-f="$.contactWith">Связь с агентом</hb-badge>
-      <hb-badge slot="badges" tone="neutral" data-f="$.status">Ожидает</hb-badge>
-      <hb-fact label="Housebook User ID">usr_e55b19</hb-fact>
-      <hb-fact label="Соглашение">Не подписано</hb-fact>
-    </hb-card-head>
+<hb-notice tone="warn" icon="file-pen-line" title="Договор не подписан">Идёт автоматический онбординг.</hb-notice>
     <hb-panel title="Общие данные">
       <hb-kv two-cols>
         <hb-fact label="ФИО"><span class="kv-edit"><span data-f="$.name">Надежда Ершова</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-name" data-roles="admin rpo mpo rm mi" aria-label="Изменить ФИО"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Компания" data-f="$.company">Без компании</hb-fact><hb-fact label="Email"><span class="kv-edit"><span data-f="$.email">ershova.n@example.com</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-mail" data-roles="admin rpo mpo rm mi" aria-label="Изменить email"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Телефон"><span class="kv-edit"><span data-f="$.phone">+7 701 000 00 55</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-phone" data-roles="admin rpo mpo rm mi" aria-label="Изменить телефон"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
         <hb-fact label="Пригласил">Пришёл сам</hb-fact><hb-fact label="Ответственный"><span class="kv-edit"><span data-f="$.resp" data-f-as="text">Не назначен</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-resp" data-roles="admin rpo mpo" aria-label="Изменить ответственного"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="С кем держать связь"><span class="kv-edit"><span><span data-show-if="$.contactWith!=client">С агентом</span><span data-show-if="$.contactWith=client">С клиентом</span></span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-cw" data-roles="admin rpo mpo" aria-label="Изменить, с кем держать связь"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
+        <hb-fact label="Housebook User ID">usr_e55b19</hb-fact><hb-fact label="Соглашение">Не подписано</hb-fact>
       </hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-contacts" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить контакты</button>
     </hb-panel>
-    <hb-panel title="Комментарии">
+    <hb-panel title="Онбординг" tip="Ведёт ответственный: отметка, комментарии и напоминания">
+      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_e55b19">Напомнить</button>
+      <hb-switch form id="onb-a-card-5" label="Онбординг пройден" data-f="$.onboarded" data-roles="admin rpo mpo" data-act-change="$.onboarded=@value; log:$|resp|user-cog|in|Онбординг: отметка изменена; toast:Сохранено"></hb-switch>
+      <div data-rem-list="agent:usr_e55b19"></div>
+    
       <div class="stack stack--s" data-roles="admin rpo mpo rm mi"><hb-textarea id="note-a-card-5" label="Новый комментарий" rows="2"></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#note-a-card-5; $.touch=2026-12-14T12:00; $.touchTxt=14.12.2026 12:00; log:$|note|pencil|in|Комментарий|{#note-a-card-5}; clear:#note-a-card-5; toast:Комментарий добавлен">Добавить</button></div></div>
       <hb-day-timeline label="Комментарии об агенте" empty="Комментариев пока нет" data-events="$" data-events-type="note"></hb-day-timeline>
-    </hb-panel>
-    <hb-notice tone="warn" icon="file-pen-line" title="Договор не подписан">Идёт автоматический онбординг.</hb-notice>
-    <hb-panel title="Личность" tip="Подтверждение финансистом. Ставит и снимает отметку только финансист и «Утверждение выплат» во вкладке «Деньги, Выплаты, Одобрение». Здесь отметка только показывается, кнопки нет ни у кого, включая полного администратора (сервер ему откажет)">
-      <hb-kv><hb-fact label="Состояние">Не подтверждена</hb-fact></hb-kv>
+    
     </hb-panel>
   <hb-panel title="Почта">
       <hb-kv><hb-fact label="Адрес" data-f="$.email">-</hb-fact><hb-fact label="Подтверждение"><hb-badge tone="warn" data-f="$.emailOk">Не подтверждена</hb-badge></hb-fact></hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-mailok" data-roles="admin rpo mpo rm mi" data-show-if="$.emailOk=0">Подтвердить почту</button>
     </hb-panel>
-    <hb-panel title="Напоминания">
-      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_e55b19">Напомнить</button>
-      <div data-rem-list="agent:usr_e55b19"></div>
-    </hb-panel>
-    <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="10 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="19:02"></hb-event></hb-day><hb-day label="26 ноября 2026"><hb-event type="col" icon="layers" tone="in" title="Опубликована подборка" meta="Для клиента: Надежда Ершова" time="12:45"></hb-event></hb-day><hb-day label="12 ноября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="15:10"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="15:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
     <hb-panel title="Реферальная сеть">
       <div class="stack stack--s"><p class="eyebrow">Кого пригласил</p><ul class="reftree"><li><details><summary class="reftree__row"><span class="reftree__who"><button type="button" class="btn btn--s btn--link reftree__name" data-open="a-card-1">Ирина Соколова</button><span class="note">Prime Realty</span></span><span class="note reftree__n">Пригласил 2</span></summary><ul><li><details><summary class="reftree__row"><span class="reftree__who"><button type="button" class="btn btn--s btn--link reftree__name" data-open="a-card-2">Марат Алиев</button><span class="note">Alma Invest</span></span><span class="note reftree__n">Пригласил 1</span></summary><ul><li><div class="reftree__row"><span class="reftree__who"><button type="button" class="btn btn--s btn--link reftree__name" data-open="a-card-3">Ольга Ким</button><span class="note">Kim Estate</span></span></div></li></ul></details></li><li><div class="reftree__row"><span class="reftree__who"><button type="button" class="btn btn--s btn--link reftree__name" data-open="a-card-4">Денис Орлов</button><span class="note">Orlov Estate</span></span></div></li></ul></details></li></ul></div>
     </hb-panel>
+    <hb-panel title="Личность" tip="Подтверждение финансистом. Ставит и снимает отметку только финансист и «Утверждение выплат» во вкладке «Деньги, Выплаты, Одобрение». Здесь отметка только показывается, кнопки нет ни у кого, включая полного администратора (сервер ему откажет)">
+      <hb-kv><hb-fact label="Состояние">Не подтверждена</hb-fact></hb-kv>
+    </hb-panel>
+    <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="10 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="19:02"></hb-event></hb-day><hb-day label="26 ноября 2026"><hb-event type="col" icon="layers" tone="in" title="Опубликована подборка" meta="Для клиента: Надежда Ершова" time="12:45"></hb-event></hb-day><hb-day label="12 ноября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="15:10"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="15:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-write" data-roles="admin rpo mpo rm mi" data-show-if="$.status!=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
@@ -605,37 +580,33 @@
 </hb-drawer>
 
 <hb-drawer id="a-card-6" data-live-only data-ent="agent:usr_8f21c4" data-f-title="$.name" title="Ахмед Рашид" eyebrow="Агент" width="760">
+  <span slot="title-extra" class="row--gap"><hb-badge tone="info" data-f="$.contactWith">Связь с агентом</hb-badge><hb-badge tone="ok" data-f="$.status">Активен</hb-badge></span>
   <div class="stack">
-    <hb-card-head bare>
-      <hb-badge slot="badges" tone="info" data-f="$.contactWith">Связь с агентом</hb-badge>
-      <hb-badge slot="badges" tone="ok" data-f="$.status">Активен</hb-badge>
-      <hb-fact label="Housebook User ID">usr_8f21c4</hb-fact>
-      <hb-fact label="Компания" data-f="$.company">Emirates Homes LLC</hb-fact>
-      <hb-fact label="Почта" data-f="$.email">ahmed.rashid@example.com</hb-fact>
-      <hb-fact label="Соглашение">Не подписано</hb-fact>
-    </hb-card-head>
     <hb-notice tone="ok" icon="user-cog" title="Переведена из локальных партнёров">Доступ партнёра закрыт, теперь это самостоятельный агент.</hb-notice>
-    <hb-panel title="Общие данные">
+<hb-panel title="Общие данные">
       <hb-kv two-cols>
         <hb-fact label="ФИО"><span class="kv-edit"><span data-f="$.name">Ахмед Рашид</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-name" data-roles="admin rpo mpo rm mi" aria-label="Изменить ФИО"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Компания" data-f="$.company">Emirates Homes LLC</hb-fact><hb-fact label="Email"><span class="kv-edit"><span data-f="$.email">ahmed.rashid@example.com</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-mail" data-roles="admin rpo mpo rm mi" aria-label="Изменить email"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Телефон"><span class="kv-edit"><span data-f="$.phone">+971 50 000 01 31</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-phone" data-roles="admin rpo mpo rm mi" aria-label="Изменить телефон"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
         <hb-fact label="Пригласил">Приглашение отдела</hb-fact><hb-fact label="Ответственный"><span class="kv-edit"><span data-f="$.resp" data-f-as="text">Не назначен</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-resp" data-roles="admin rpo mpo" aria-label="Изменить ответственного"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="С кем держать связь"><span class="kv-edit"><span><span data-show-if="$.contactWith!=client">С агентом</span><span data-show-if="$.contactWith=client">С клиентом</span></span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-cw" data-roles="admin rpo mpo" aria-label="Изменить, с кем держать связь"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
+        <hb-fact label="Housebook User ID">usr_8f21c4</hb-fact><hb-fact label="Соглашение">Не подписано</hb-fact>
+        
       </hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-contacts" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить контакты</button>
     </hb-panel>
-    <hb-panel title="Комментарии">
+    <hb-panel title="Онбординг" tip="Ведёт ответственный: отметка, комментарии и напоминания">
+      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_8f21c4">Напомнить</button>
+      <hb-switch form id="onb-a-card-6" label="Онбординг пройден" data-f="$.onboarded" data-roles="admin rpo mpo" data-act-change="$.onboarded=@value; log:$|resp|user-cog|in|Онбординг: отметка изменена; toast:Сохранено"></hb-switch>
+      <div data-rem-list="agent:usr_8f21c4"></div>
+    
       <div class="stack stack--s" data-roles="admin rpo mpo rm mi"><hb-textarea id="note-a-card-6" label="Новый комментарий" rows="2"></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#note-a-card-6; $.touch=2026-12-14T12:00; $.touchTxt=14.12.2026 12:00; log:$|note|pencil|in|Комментарий|{#note-a-card-6}; clear:#note-a-card-6; toast:Комментарий добавлен">Добавить</button></div></div>
       <hb-day-timeline label="Комментарии об агенте" empty="Комментариев пока нет" data-events="$" data-events-type="note"></hb-day-timeline>
-    </hb-panel>
-    <hb-panel title="Личность" tip="Подтверждение финансистом. Здесь отметка только показывается.">
-      <hb-kv><hb-fact label="Состояние">Не подтверждена</hb-fact></hb-kv>
+    
     </hb-panel>
   <hb-panel title="Почта">
       <hb-kv><hb-fact label="Адрес" data-f="$.email">-</hb-fact><hb-fact label="Подтверждение"><hb-badge tone="warn" data-f="$.emailOk">Не подтверждена</hb-badge></hb-fact></hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-mailok" data-roles="admin rpo mpo rm mi" data-show-if="$.emailOk=0">Подтвердить почту</button>
     </hb-panel>
-    <hb-panel title="Напоминания">
-      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_8f21c4">Напомнить</button>
-      <div data-rem-list="agent:usr_8f21c4"></div>
+    <hb-panel title="Личность" tip="Подтверждение финансистом. Здесь отметка только показывается.">
+      <hb-kv><hb-fact label="Состояние">Не подтверждена</hb-fact></hb-kv>
     </hb-panel>
     <hb-panel title="История касаний"><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="14 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="07:58"></hb-event></hb-day><hb-day label="30 ноября 2026"><hb-event type="bot" icon="send" tone="in" title="Подключён Telegram-бот" meta="Уведомления о заявках" time="14:20"></hb-event></hb-day><hb-day label="2 сентября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="10:05"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Партнёр добавлен в список агентов" time="10:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
@@ -645,41 +616,37 @@
 </hb-drawer>
 
 <hb-drawer id="a-card-staff" data-ent="agent:usr_g4m0v8" data-f-title="$.name" title="Пётр Громов" eyebrow="Сотрудник компании" width="640">
+  <span slot="title-extra" class="row--gap"><hb-badge tone="info" data-f="$.contactWith">Связь с агентом</hb-badge><hb-badge tone="ok" data-f="$.status">Активен</hb-badge></span>
   <div class="stack">
-    <hb-card-head bare>
-      <hb-badge slot="badges" tone="info" data-f="$.contactWith">Связь с агентом</hb-badge>
-      <hb-badge slot="badges" tone="ok" data-f="$.status">Активен</hb-badge>
-      <hb-fact label="Компания">Prime Realty (<a href="#a-card-1">Ирина Соколова</a>)</hb-fact>
-      <hb-fact label="Почта" data-f="$.email">petr.gromov@example.com</hb-fact>
-      <hb-fact label="Роль в компании">Сотрудник</hb-fact>
-    </hb-card-head>
-    <hb-panel title="Общие данные">
+<hb-panel title="Общие данные">
       <hb-kv two-cols>
         <hb-fact label="ФИО"><span class="kv-edit"><span data-f="$.name">Пётр Громов</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-name" data-roles="admin rpo mpo rm mi" aria-label="Изменить ФИО"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Компания" data-f="$.company">Prime Realty</hb-fact><hb-fact label="Email"><span class="kv-edit"><span data-f="$.email">petr.gromov@example.com</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-mail" data-roles="admin rpo mpo rm mi" aria-label="Изменить email"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="Телефон"><span class="kv-edit"><span data-f="$.phone">+971 50 000 00 12</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-edit-phone" data-roles="admin rpo mpo rm mi" aria-label="Изменить телефон"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
         <hb-fact label="Пригласил"><span class="kv-edit"><button type="button" class="btn btn--s btn--link" data-open="a-card-1">Ирина Соколова</button></span></hb-fact><hb-fact label="Ответственный"><span class="kv-edit"><span data-f="$.resp" data-f-as="text">Не назначен</span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-resp" data-roles="admin rpo mpo" aria-label="Изменить ответственного"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact><hb-fact label="С кем держать связь"><span class="kv-edit"><span><span data-show-if="$.contactWith!=client">С агентом</span><span data-show-if="$.contactWith=client">С клиентом</span></span><button type="button" class="btn btn--icon btn--quiet btn--s" data-open="a-cw" data-roles="admin rpo mpo" aria-label="Изменить, с кем держать связь"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></span></hb-fact>
+        <hb-fact label="Роль в компании">Сотрудник</hb-fact>
       </hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-contacts" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить контакты</button>
     </hb-panel>
-    <hb-panel title="Комментарии">
+    <hb-panel title="Онбординг" tip="Ведёт ответственный: отметка, комментарии и напоминания">
+      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_g4m0v8">Напомнить</button>
+      <hb-switch form id="onb-a-card-staff" label="Онбординг пройден" data-f="$.onboarded" data-roles="admin rpo mpo" data-act-change="$.onboarded=@value; log:$|resp|user-cog|in|Онбординг: отметка изменена; toast:Сохранено"></hb-switch>
+      <div data-rem-list="agent:usr_g4m0v8"></div>
+    
       <div class="stack stack--s" data-roles="admin rpo mpo rm mi"><hb-textarea id="note-a-card-staff" label="Новый комментарий" rows="2"></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#note-a-card-staff; $.touch=2026-12-14T12:00; $.touchTxt=14.12.2026 12:00; log:$|note|pencil|in|Комментарий|{#note-a-card-staff}; clear:#note-a-card-staff; toast:Комментарий добавлен">Добавить</button></div></div>
       <hb-day-timeline label="Комментарии об агенте" empty="Комментариев пока нет" data-events="$" data-events-type="note"></hb-day-timeline>
-    </hb-panel>
-    <hb-panel title="Вход сотрудника" tip="«Сделать самостоятельным» - только РПО с флагом руководителя в учётке, как сейчас, и полный администратор">
-      <hb-kv><hb-fact label="Закрытый вход">да, закрыт компанией</hb-fact><hb-fact label="Пароль">задан</hb-fact></hb-kv>
-      <button slot="actions" type="button" class="btn btn--s" data-open="a-pwd" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Письмо для пароля</button><hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: вход сотрудника"><hb-item icon="whatsapp" open="a-wa-tpl" data-roles="admin rpo mpo rm mi">WhatsApp шаблоном</hb-item><hb-item icon="lock-open" open="a-open" data-roles="admin rpo mpo mi">Открыть вход</hb-item><hb-item icon="user-cog" open="a-indep" data-roles="admin rpo">Сделать самостоятельным</hb-item></hb-menu>
+    
     </hb-panel>
     <hb-panel title="Почта">
       <hb-kv><hb-fact label="Адрес" data-f="$.email">-</hb-fact><hb-fact label="Подтверждение"><hb-badge tone="ok" data-f="$.emailOk">Подтверждена</hb-badge></hb-fact></hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-mailok" data-roles="admin rpo mpo rm mi" data-show-if="$.emailOk=0">Подтвердить почту</button>
     </hb-panel>
-    <hb-panel title="Напоминания">
-      <button slot="actions" type="button" class="btn btn--s" data-hb-rem-new="agent:usr_g4m0v8">Напомнить</button>
-      <div data-rem-list="agent:usr_g4m0v8"></div>
+    <hb-panel title="Вход сотрудника" tip="«Сделать самостоятельным» - только РПО с флагом руководителя в учётке, как сейчас, и полный администратор">
+      <hb-kv><hb-fact label="Закрытый вход">да, закрыт компанией</hb-fact><hb-fact label="Пароль">задан</hb-fact></hb-kv>
+      <button slot="actions" type="button" class="btn btn--s" data-open="a-pwd" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Письмо для пароля</button><hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: вход сотрудника"><hb-item icon="whatsapp" open="a-wa-tpl" data-roles="admin rpo mpo rm mi">WhatsApp шаблоном</hb-item><hb-item icon="lock-open" open="a-open" data-roles="admin rpo mpo mi">Открыть вход</hb-item><hb-item icon="user-cog" open="a-indep" data-roles="admin rpo">Сделать самостоятельным</hb-item></hb-menu>
     </hb-panel>
-    <hb-panel title="История касаний"><hb-day-timeline label="История касаний" empty="Касаний пока не было" data-events="$"></hb-day-timeline></hb-panel>
-    <hb-panel title="Онбординг">
+    <hb-panel title="Автоматические письма">
       <hb-kv><hb-fact label="Этап"><span data-show-if="$.onboarded!=1">Вне онбординга</span><span data-show-if="$.onboarded=1">Пройден</span></hb-fact><hb-fact label="Комментарий"><span data-f="$.onbNote" data-f-as="text">-</span></hb-fact></hb-kv>
     </hb-panel>
+    <hb-panel title="История касаний"><hb-day-timeline label="История касаний" empty="Касаний пока не было" data-events="$"></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Скопировано: petr.gromov@example.com"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать почту</button>
 </hb-drawer>
