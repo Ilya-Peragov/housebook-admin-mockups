@@ -896,3 +896,40 @@ html .hb .kv > div > dd:has(> .kv-edit) { flex: 0 1 auto; margin-inline-start: a
 .hb :is([data-ctx-panel], #content-list) .hbct__row { cursor: pointer; }
 /* имя-ссылка в строке данных: высота обычной строки */
 .hb .kv .kv-edit > .btn--link.btn--s { min-height: 24px; height: auto; padding: 0; }
+
+/* Рассылка: карточки шаблонов и вид готового письма */
+.hb .mtpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.hb .mtpl { display: grid; gap: 10px; padding: 10px; text-align: left; font: inherit; color: inherit; background: var(--hb-paper); border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); cursor: pointer; }
+.hb .mtpl:hover { border-color: var(--hb-accent); }
+.hb .mtpl[aria-pressed="true"] { border-color: var(--hb-accent); box-shadow: inset 0 0 0 1px var(--hb-accent); background: var(--hb-sel-bg); }
+.hb .mtpl__pic { display: grid; gap: 6px; padding: 12px; background: var(--hb-sunken); border-radius: var(--hb-r-m); }
+.hb .mtpl__pic .ic { width: 24px; height: 24px; color: var(--hb-accent); }
+.hb .mtpl__pic i { height: 4px; border-radius: 2px; background: var(--hb-line); }
+.hb .mtpl__pic i:last-child { width: 45%; background: var(--hb-accent); }
+.hb .mlet { background: var(--hb-sunken); border-radius: var(--hb-r-l); padding: 16px; }
+.hb .mlet__subj { margin: 0 0 12px; font-weight: 600; }
+.hb .mlet__subj span { color: var(--hb-ink-3); font-weight: 400; margin-right: 6px; }
+.hb .mlet__page { max-width: 560px; margin: 0 auto; background: var(--hb-paper); border-radius: var(--hb-r-l); overflow: hidden; border: 1px solid var(--hb-line); }
+.hb .mlet__top { display: flex; align-items: center; gap: 10px; padding: 18px 24px; color: var(--hb-ink-3); }
+.hb .mlet__top svg { width: 120px; height: 18px; color: var(--hb-ink); }
+.hb .mlet__hero { display: grid; gap: 14px; padding: 28px 24px; background: var(--hb-accent); color: #fff; }
+.hb .mlet__hero .ic { width: 32px; height: 32px; }
+.hb .mlet__hero h3 { margin: 0; font-size: 24px; line-height: 1.25; color: #fff; overflow-wrap: anywhere; }
+.hb .mlet__body { display: grid; gap: 14px; padding: 24px; line-height: 1.55; overflow-wrap: anywhere; }
+.hb .mlet__body p { margin: 0; }
+.hb .mlet__body dl { margin: 0; padding: 4px 16px; background: var(--hb-sunken); border-radius: var(--hb-r-m); }
+.hb .mlet__f { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.hb .mlet__f + .mlet__f { border-top: 1px solid var(--hb-line); }
+.hb .mlet__f dt { color: var(--hb-ink-3); }
+.hb .mlet__f dd { margin: 0; font-weight: 600; text-align: right; }
+.hb .mlet__btn { justify-self: start; padding: 12px 22px; border-radius: var(--hb-r-m); background: var(--hb-accent); color: #fff; font-weight: 600; }
+.hb .mlet__foot { display: grid; gap: 4px; padding: 18px 24px; border-top: 1px solid var(--hb-line); font-size: var(--hb-fs-small); color: var(--hb-ink-3); }
+.hb [data-note-comp] .mcomp { margin: 0; }
+
+/* «Назад» к прошлой карточке; сообщение о действии не закрывает кнопки внизу карточки */
+.hb .card-back { margin: 0 8px 0 -8px; vertical-align: middle; }
+.hb:has(dialog.drawer[open] .drawer__foot) .toasts { bottom: calc(92px + env(safe-area-inset-bottom)); }
+.hb .textarea[rows="2"] { min-height: 72px; }
+.hb .mtpl { align-content: start; }
+.hb dialog[id^="a-card-"] .drawer__foot { flex-wrap: nowrap; }
+.hb dialog[id^="a-card-"] .drawer__foot > .btn { min-width: 0; padding-inline: 12px; }

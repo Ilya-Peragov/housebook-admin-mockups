@@ -558,14 +558,18 @@
   function tipShow(t) {
     const text = (t.getAttribute("data-tip") || "").replace(/^\n/, "");
     if (!text) return;
-    if (!tipEl) { tipEl = document.createElement("div"); tipEl.className = "tip"; tipEl.setAttribute("role", "tooltip"); tipEl.hidden = true; (document.querySelector("body.hb") || document.body).appendChild(tipEl); }
+    if (!tipEl) { tipEl = document.createElement("div"); tipEl.className = "tip"; tipEl.setAttribute("role", "tooltip"); tipEl.hidden = true; }
+    /* окно и карточка лежат в верхнем слое браузера: плашка живёт внутри них, иначе она рисуется под ними */
+    const host = t.closest("dialog[open]") || document.querySelector("body.hb") || document.body;
+    if (tipEl.parentNode !== host) host.appendChild(tipEl);
+    tipEl.style.transform = "none";
     tipEl.textContent = text; tipEl.hidden = false; tipFor = t;
-    const r = t.getBoundingClientRect();
+    const r = t.getBoundingClientRect(), zero = tipEl.getBoundingClientRect();
     const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
     let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
     let y = r.top - h - 8;
     if (y < 8) y = r.bottom + 8;
-    tipEl.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+    tipEl.style.transform = "translate(" + Math.round(x - zero.left) + "px," + Math.round(y - zero.top) + "px)";
   }
   function tipHide() { if (tipEl) tipEl.hidden = true; tipFor = null; }
   /* с элемента на саму подсказку можно перевести курсор: прячется с небольшой задержкой и не прячется, пока курсор на ней */
@@ -577,6 +581,9 @@
     if (t && t !== tipFor) tipShow(t); else if (!t && tipFor) tipT = setTimeout(tipHide, 180);
   });
   document.addEventListener("focusin", (e) => { const t = e.target.closest && e.target.closest("[data-tip]"); if (t) tipShow(t); else tipHide(); });
+
+  /* Safari не ставит фокус на кнопку по нажатию, на телефоне нет наведения: «i» открывается и нажатием */
+  document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest(".infotip"); if (t) { clearTimeout(tipT); tipShow(t); } else if (tipFor) tipHide(); }, true);
 
   /* ---------- щелчки ---------- */
   document.addEventListener("click", (e) => {

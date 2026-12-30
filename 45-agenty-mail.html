@@ -224,6 +224,13 @@
   <hb-panel title="Отправка остановлена" data-live-only data-ent="mail:manual" data-show-if="$.status=stopped">
     <p class="note">Ни одно письмо не ушло.</p>
   </hb-panel>
+  <hb-panel title="Шаблоны" tip="Выберите шаблон: тема и текст подставятся в письмо, их можно поправить.">
+    <button slot="actions" type="button" class="btn btn--s" id="mt-file-btn" data-hb-proxy><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Загрузить</button>
+    <button slot="actions" type="button" class="btn btn--s" data-open="mt-new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Сохранить как шаблон</button>
+    <div class="mtpls" id="mt-list" role="group" aria-label="Шаблоны писем"></div>
+    <input type="file" id="mt-file" accept=".txt,.html,.htm" hidden aria-label="Файл шаблона">
+    <div class="row--gap"><p class="note">Свой шаблон: файл TXT или HTML, первая строка станет темой.</p><button type="button" class="btn btn--s btn--quiet" id="mt-del" data-hb-proxy hidden>Удалить шаблон</button></div>
+  </hb-panel>
   <div class="ov-grid ov-grid--even">
   <hb-panel title="Новое письмо">
     <button slot="actions" type="button" class="btn" data-open="mail-ai-ok" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Составить с AI</button>
@@ -234,14 +241,18 @@
       </hb-radio-group>
       <p class="note" id="mm-count" aria-live="polite">Получат 126 агентов: активных 149, из них отписались 23. Всего в реестре 212.</p>
       <div class="hb-grid hb-grid--2">
-        <hb-select label="Бренд">
+        <hb-select id="mt-brand" label="Бренд">
           <hb-option selected>Housebook</hb-option><hb-option>Housebook Thailand</hb-option><hb-option>Housebook Spain</hb-option>
         </hb-select>
         <hb-select label="Язык текста">
           <hb-option>English</hb-option><hb-option selected>Русский</hb-option><hb-option>Deutsch</hb-option><hb-option>Italiano</hb-option><hb-option>Français</hb-option>
         </hb-select>
       </div>
-      <hb-textarea label="О чём письмо" rows="5" required hint="Ссылку на кабинет, кнопки и контакты добавит генератор" placeholder="Опишите, о чём письмо" value="Сообщаем, что с 20 декабря меняется порядок выплаты комиссии: выплаты проходят по понедельникам."></hb-textarea>
+      <hb-text-field id="mt-subj" label="Тема письма" required></hb-text-field>
+      <hb-text-field id="mt-head" label="Заголовок в письме"></hb-text-field>
+      <hb-textarea id="mt-text" label="Текст" rows="5" required hint="Приветствие и контакты добавятся сами"></hb-textarea>
+      <hb-textarea id="mt-facts" label="Главное списком" rows="3" hint="По одному на строку: «Дата: 24 декабря»"></hb-textarea>
+      <hb-text-field id="mt-btn" label="Кнопка" hint="Пусто: письмо без кнопки"></hb-text-field>
     </div>
   </hb-panel>
 
@@ -250,13 +261,7 @@
     <button slot="actions" type="button" class="btn" id="mm-test" data-hb-proxy data-roles="admin rpo rm mi">Проба себе</button>
     <button slot="actions" type="button" class="btn btn--acc" id="mm-go" data-hb-proxy data-roles="admin rpo rm mi" disabled><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span id="mm-go-t">Отправить 126 агентам</span></button>
     <p class="note" id="mm-hint" data-roles="admin rpo rm mi">Сначала пришлите пробу себе.</p>
-    <hb-col-table id="mail-subjects" label="Темы писем по брендам" min-width="400px">
-      <hb-col key="brand" label="Бренд" primary width="minmax(140px, 1fr)"></hb-col>
-      <hb-col key="subj" label="Тема" width="minmax(200px, 1.4fr)"></hb-col>
-      <hb-row key="b1"><hb-cell><span class="hbct__l1">Housebook</span></hb-cell><hb-cell><span class="hbct__l1">Новый порядок выплаты комиссии с 20 декабря</span></hb-cell></hb-row>
-      <hb-row key="b2"><hb-cell><span class="hbct__l1">Housebook Thailand</span></hb-cell><hb-cell><span class="hbct__l1">Новый порядок выплаты комиссии с 20 декабря</span></hb-cell></hb-row>
-    </hb-col-table>
-    <hb-field label="Бренд"><hb-seg label="Бренд"><hb-option selected>Housebook</hb-option><hb-option>Housebook Thailand</hb-option></hb-seg></hb-field>
+    <div class="mlet" data-mt-letter></div>
   </hb-panel>
   </div>
 
@@ -280,16 +285,23 @@
   <button slot="foot" type="button" class="btn btn--acc" data-live-only data-roles="admin rpo rm mi" data-act="log:cfg:digest|send|send|in|Тестовое письмо отправлено|Ушло на почту текущего пользователя; toast:Тестовое письмо отправлено; close"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Отправить тест себе</button>
 </hb-modal>
 
+<hb-modal id="mt-new" title="Сохранить как шаблон" size="s">
+  <hb-text-field id="mt-name" label="Название шаблона" required></hb-text-field>
+  <p class="note">Сохранятся тема, заголовок, текст и кнопка из письма на экране.</p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" id="mt-save" data-hb-proxy>Сохранить</button>
+</hb-modal>
+
 <hb-modal id="mail-preview" title="Предпросмотр письма" size="w">
   <hb-notice>Письмо ещё не отправлено.<hb-info-tip text="Ссылку на кабинет, кнопки и блок контактов добавил генератор."></hb-info-tip></hb-notice>
-  <p>Новый порядок выплаты комиссии с 20 декабря: выплаты проходят по понедельникам.</p>
+  <div class="mlet" data-mt-letter></div>
 </hb-modal>
 
 <hb-confirm id="mail-send-confirm" title="Отправить письмо агентам?" tone="danger" confirm="Отправить" data-act="mail:manual.status=queued; log:mail:manual|send|send|in|Рассылка поставлена в очередь|Уйдёт через 5 минут; toast:Рассылка в очереди, 5 минут можно остановить"><span id="mm-body">Получатели: все агенты.</span></hb-confirm>
 <hb-confirm id="dg-sync" title="Синхронизировать статусы агентов?" tone="neutral" confirm="Синхронизировать" data-act="log:cfg:digest|sync|users-round|sys|Статусы агентов синхронизированы|Все активные агенты в очереди; toast:Все активные агенты в очереди">Все активные агенты встанут в очередь писем.</hb-confirm>
 <hb-confirm id="dg-save-ok" title="Сохранить настройки дайджеста?" tone="neutral" confirm="Сохранить" data-act="log:cfg:digest|cfg|save|in|Настройки дайджеста сохранены|Новые значения действуют с ближайшего запуска; toast:Настройки дайджеста сохранены">Новые значения повлияют на ближайший ежедневный запуск отправки.</hb-confirm>
 <hb-confirm id="dg-test-ok" title="Отправить тестовое письмо?" tone="neutral" confirm="Отправить" data-act="log:cfg:digest|send|send|in|Тестовое письмо отправлено|Ушло на почту текущего пользователя; toast:Тестовое письмо отправлено">Письмо уйдёт живой почтой платформы на введённый адрес.</hb-confirm>
-<hb-confirm id="mail-ai-ok" title="Составить письмо с AI?" tone="neutral" confirm="Составить" data-act="log:mail:manual|ai|sparkles|ai|Письмо составлено ИИ|Темы по брендам заполнены в блоке Готовое письмо; toast:ИИ составил письмо, проверьте предпросмотр">Внешний ИИ-сервис составит письмо, без отправки.</hb-confirm>
+<hb-confirm id="mail-ai-ok" title="Составить письмо с AI?" tone="neutral" confirm="Составить" data-act="log:mail:manual|ai|sparkles|ai|Письмо составлено ИИ|Черновик открыт в блоке Готовое письмо; toast:ИИ составил письмо, проверьте предпросмотр">Внешний ИИ-сервис составит письмо, без отправки.</hb-confirm>
 <hb-confirm data-quick id="dg-csv" title="Скачать CSV получателей?" tone="neutral" confirm="Скачать" data-act="log:cfg:digest|csv|download|sys|CSV получателей выгружен|Файл по выбранному периоду; toast:CSV скачан">Файл содержит всех получателей писем за выбранный период.</hb-confirm>
 
 <div data-mock-only>
@@ -324,7 +336,7 @@
 </section>
 
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 6/6, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не требовалось ; нужны компоненты: нет ; не исправить: нет -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><script src="_shared/mail-tpl.js"></script><!-- CHECK: строк прав 6/6, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не требовалось ; нужны компоненты: нет ; не исправить: нет -->
 <script>
 /* получатели считаются по «Кому», бренду и отпискам; без пробы себе не отправить; 5 минут на отмену */
 (function () {
@@ -336,8 +348,7 @@
     var root = el("mail-manual"), r = root.querySelector('input[type=radio]:checked'), cs = root.querySelectorAll(".cs"), b = "", lang = "";
     if (window.HB.selectValue && cs.length) { b = String(window.HB.selectValue(cs[0])); lang = String(window.HB.selectValue(cs[1] || cs[0])); }
     var brand = r && r.value === "brand" ? (b || "Housebook") : "";
-    var t = root.querySelector("textarea");
-    return { brand: brand, n: brand ? BRAND[brand] : ALL, key: brand + "|" + b + "|" + lang + "|" + (t ? t.value : "") };
+    return { brand: brand, n: brand ? BRAND[brand] : ALL, key: brand + "|" + b + "|" + lang + "|" + ["mt-subj", "mt-head", "mt-text", "mt-facts", "mt-btn"].map(function (i) { return el(i) ? el(i).value : ""; }).join("|") };
   }
   function sync() {
     if (!el("mail-manual") || !el("mm-go")) return;

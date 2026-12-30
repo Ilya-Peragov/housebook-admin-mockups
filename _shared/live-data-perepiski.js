@@ -67,7 +67,7 @@
         state: { values: {
           waiting: { label: "Ждёт ответа", tone: "warn" },
           work: { label: "В работе", tone: "neutral" },
-          toclose: { label: "Требует закрытия", tone: "neutral" },
+          toclose: { label: "Можно завершить", tone: "neutral" },
           finished: { label: "Завершён", tone: "ok" },
           bitrix: { label: "Закрыт в Bitrix", tone: "neutral" },
           refused: { label: "Закрыт по отказу", tone: "neutral" },
