@@ -552,8 +552,6 @@ html[data-head-moved][data-card-embed] body.hb .zk-page:has(> [data-card-head]) 
   .hb .kab__page .hbct__row .btn:not(.btn--link), .hb .kab__page .tbl td .btn:not(.btn--link) { min-height: 32px; padding-block: 0; }
   .hb .kab__page :is(.hbct__row, .tbl td) .btn--icon { width: 32px; }
   .hb .kab__page .hbct__row .btn--link { min-height: 24px; }
-  /* пояснение под числом плитки есть в подсказке самой плитки */
-  .hb .kab__page .stats.admapp__tiles .stat--filter > small { display: none; }
   .hb section.stack:has(.hblbar) { gap: 8px; }
   .hb .kab__page .admapp__bar:not(:has(.fpills)):has(+ .hbviews) { margin-bottom: -44px; height: 40px; align-items: center; } /* переключатель вида стоит в строке видов */
 }
@@ -933,3 +931,14 @@ html .hb .kv > div > dd:has(> .kv-edit) { flex: 0 1 auto; margin-inline-start: a
 .hb .mtpl { align-content: start; }
 .hb dialog[id^="a-card-"] .drawer__foot { flex-wrap: nowrap; }
 .hb dialog[id^="a-card-"] .drawer__foot > .btn { min-width: 0; padding-inline: 12px; }
+
+/* Плитки статусов как на сайте (решение владельца 30.12): отдельные карточки с отступом, у числа пояснение; ряды ровные */
+@media (min-width: 601px) {
+  .hb .stats.admapp__tiles { gap: 8px; }
+  .hb .stats.admapp__tiles > .stat.stat--filter { margin: 0; border-radius: var(--hb-r-m); padding: 12px 16px; gap: 2px; align-content: start; }
+  .hb .stats.admapp__tiles > .stat--filter > small { display: block; }
+}
+@media (min-width: 601px) and (max-width: 1099px) { .hb .stats.admapp__tiles:has(> :nth-child(12)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hb .stats.admapp__tiles > .stat.stat--filter { margin: 0; border-radius: var(--hb-r-m); width: max-content; min-width: 104px; } }
+/* число просроченных стоит рядом со словом кнопки, а не поверх него */
+.hb a.btn > .badge[data-a501-over] { position: static; margin-inline-start: 4px; }

@@ -345,7 +345,7 @@
       po: po, rid: rid, bitrix: "58487", budget: "250 000 - 350 000 USD", created: "03.12.2026 14:00", createdLong: "3 декабря 2026, 14:00", sentLong: "3 декабря 2026", dateText: "3 декабря",
       developer: "нет", lostReason: why, stReason: "Нет партнёра по стране", stBy: "Анна Петрова, 05.12.2026", goal: "ВНЖ через недвижимость" });
   }
-  child("app:HB-30121", "ОАЭ", "ОАЭ, Дубай", "PO-10761", "co_58a121", "no-offers");
+  child("app:HB-30121", "ОАЭ", "ОАЭ, Дубай", "PO-10762", "co_58a121", "no-offers");
   child("app:HB-30123", "Турция", "Турция, Анталья", "PO-10763", "co_58a123", "no-offers");
   child("app:HB-30124", "Таиланд", "Таиланд, Пхукет", "PO-10764", "co_58a124", "no-offers");
   function past(id, key, name, phone, mail, o) {
