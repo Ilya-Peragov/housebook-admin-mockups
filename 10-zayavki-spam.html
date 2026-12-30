@@ -45,10 +45,11 @@
 <hb-list-screen label="Заявки: Сортировка, Потеряна: спам">
   <div slot="head" class="row--gap" data-top><span class="note">Сортировка, плитка «Потеряна»: спам. Эти заявки не маршрутизируются.</span><button type="button" class="btn" data-roles="admin rpo" data-act="toast:Файл CSV сформирован: заявки из спама"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button></div>
   <hb-option count="5" selected data-cnt="app,req,prj.status=spam">Спам</hb-option>
-<hb-notice slot="notice" icon="shield-alert" title="Эти заявки не маршрутизируются">Живого клиента верните кнопкой «Не спам». <hb-info-tip text="Скоринга и распределения нет, пока человек не решит иначе. Это очередь с выходом, а не архив мусора. Заявки, помеченные спамом в «Неразобранных» и в карточке, тоже попадают сюда."></hb-info-tip></hb-notice>
+<hb-notice slot="notice" icon="shield-alert" title="Эти заявки не маршрутизируются">Живого клиента верните кнопкой «Не спам». <hb-info-tip text="Очередь с выходом, а не архив: сюда попадают и заявки, помеченные спамом в других местах. Скоринг и распределение выключены, пока человек не решит иначе."></hb-info-tip></hb-notice>
   <hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки" for="spam-list" label="Фильтры спама">
     <hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
   </hb-list-filter-bar>
+  <div slot="filters" data-views="p10-spam-list" data-views-for="spam-list"></div>
 
   <hb-view key="list" label="Список" icon="list" selected>
   <hb-col-table data-pin data-cols sortable id="spam-list" label="Спам" min-width="1150px">

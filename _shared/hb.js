@@ -422,7 +422,9 @@
   function csFilter(cs, text) {
     const t = plain(text).trim();
     let any = false;
-    cs.querySelectorAll(".cs__opt").forEach((li) => { const ok = !t || plain(li.textContent).indexOf(t) >= 0; li.hidden = !ok; any = any || ok; });
+    /* номер телефона ищется и без пробелов, целиком и по части */
+    const d = /^[\d\s+()-]+$/.test(t) ? t.replace(/\D/g, "") : "";
+    cs.querySelectorAll(".cs__opt").forEach((li) => { const ok = !t || plain(li.textContent).indexOf(t) >= 0 || (d.length >= 3 && li.textContent.replace(/[\s()-]/g, "").indexOf(d) >= 0); li.hidden = !ok; any = any || ok; });
     cs.querySelectorAll(".cs__grp").forEach((g) => { g.hidden = !!t; });
     const none = cs.querySelector(".cs__none:not([data-loading])");
     if (none) none.hidden = any;
@@ -512,6 +514,12 @@
     if (d.localName !== "dialog") { d.hidden = false; d.classList.add("is-open"); return; }
     d.hidden = false;
     d.__opener = opener || document.activeElement;
+    const pop = d.__opener.closest && d.__opener.closest(".hbmenu__l");
+    if (pop && pop.id) d.__opener = document.querySelector('[popovertarget="' + pop.id + '"]') || d.__opener;
+    /* Esc закрывает окно сам браузер, мимо dlgClose: фокус возвращается на кнопку меню, а не на строку под ней */
+    if (!d.__escBack) { d.__escBack = true; d.addEventListener("close", () => setTimeout(() => { const o = d.__opener; if (!d.open && o && o.isConnected && o.hasAttribute("popovertarget")) o.focus({ preventScroll: true }); }, 0)); }
+    setTimeout(() => { if (d.open && !d.__touched) dlgSnap(d); }, 0);
+    d.__was = null; d.__touched = false;
     /* data-quick: действие обратимое и повседневное, вместо вопроса сразу выполняется, в сообщении есть «Отменить» */
     if (d.hasAttribute("data-quick") && opener) { setTimeout(() => { const f = d.querySelector("form.modal__in"); if (f) f.requestSubmit(); }, 0); return; }
     if (!d.open) { try { d.showModal(); } catch (err) { d.setAttribute("open", ""); } }
@@ -530,35 +538,78 @@
     if (op && op.focus) op.focus({ preventScroll: true });
   }
 
-  /* введённый текст не теряется от крестика, Esc и щелчка по фону: сначала вопрос. Кнопка «Отмена» закрывает сразу */
-  const dlgTyped = (d) => Array.from(d.querySelectorAll("input,textarea")).filter((i) => i.__typed && i.value.trim() && i.value !== i.__was);
+  /* изменения не теряются от крестика, «Отмены», Esc и щелчка по фону: сначала вопрос. Изменением считается и список, и флажок, и переключатель, и дата */
+  const DLG_CTL = "textarea,input:not([readonly],[type=hidden],[type=search],[type=file],[type=submit],[type=button],.cs__q,[data-hb-filter],[data-word]),.cs,.pill[aria-pressed],.seg>button[aria-pressed],[role=switch]";
+  const ctlVal = (x) => x.classList.contains("cs") ? Array.from(x.querySelectorAll('.cs__opt[aria-selected="true"]'), (o) => o.getAttribute("data-value")).join("|")
+    : x.matches("[type=checkbox],[type=radio]") ? (x.checked ? "1" : "") : x.matches("button,[role=switch]") ? x.getAttribute("aria-pressed") || x.getAttribute("aria-checked") || "" : x.value;
+  const dlgChanged = (d) => (d.__was || []).filter((p) => p[0].isConnected && ctlVal(p[0]) !== p[1]);
+  const dlgSnap = (d) => { d.__was = Array.from(d.querySelectorAll(DLG_CTL), (x) => [x, ctlVal(x)]); d.__files = d.querySelectorAll(".files li").length; d.__touched = false; };
+  /* спрашиваем, только если в окне есть что сохранять: набранный текст либо кнопка действия в подвале */
+  function dlgDirty(d) {
+    if (!d.__touched) return false;
+    const typed = dlgChanged(d).some((p) => p[0].matches("textarea,input:not([type=checkbox],[type=radio],[role=combobox])") && p[0].value.trim());
+    if (typed) return true;
+    const saves = d.querySelector("[type=submit],:is(.modal__foot,.drawer__foot) :is([data-act],.btn--acc:not([data-hb-close]))");
+    return !!saves && (dlgChanged(d).length > 0 || d.querySelectorAll(".files li").length > d.__files);
+  }
+  function dlgReset(d) {
+    dlgChanged(d).forEach((p) => {
+      const x = p[0];
+      if (x.classList.contains("cs")) csSet(x, x.classList.contains("cs--multi") ? p[1].split("|").filter(Boolean) : p[1]);
+      else if (x.matches("[type=checkbox],[type=radio]")) { x.checked = p[1] === "1"; fire(x, "change"); }
+      else if (x.matches("button,[role=switch]")) x.setAttribute(x.hasAttribute("aria-pressed") ? "aria-pressed" : "aria-checked", p[1]);
+      else { x.value = p[1]; fire(x, "input"); fire(x, "change"); }
+    });
+    Array.from(d.querySelectorAll(".files li")).slice(d.__files).forEach((li) => li.remove());
+    d.querySelectorAll(".field.is-err").forEach((f) => { f.classList.remove("is-err"); f.querySelectorAll(".field__err").forEach((p) => p.remove()); });
+    const sum = d.querySelector("[data-live-sum]"); if (sum) sum.remove();
+    d.__touched = false;
+  }
   function dlgAsk(d) {
-    if (d.id === "hb-keep" || !dlgTyped(d).length) { dlgClose(d); return; }
+    if (d.id === "hb-keep" || !dlgDirty(d)) { dlgClose(d); return; }
     let k = document.getElementById("hb-keep");
     if (!k) {
       const t = document.createElement("template");
-      t.innerHTML = modalHtml({ id: "hb-keep", title: "Закрыть без сохранения?", size: "xs", confirm: true, body: "<p>Введённый текст пропадёт.</p>",
+      t.innerHTML = modalHtml({ id: "hb-keep", title: "Закрыть без сохранения?", size: "xs", confirm: true, body: "<p>Изменения пропадут.</p>",
         foot: '<button type="button" class="btn" data-keep-drop data-hb-proxy>Закрыть без сохранения</button><button type="button" class="btn btn--acc" data-autofocus data-hb-close>Вернуться к вводу</button>' });
       k = t.content.firstElementChild;
       document.body.appendChild(k);
-      k.querySelector("[data-keep-drop]").addEventListener("click", () => { dlgClose(k); dlgTyped(k.__for).forEach((i) => { i.value = i.__was; i.__typed = false; fire(i, "input"); i.__typed = false; }); dlgClose(k.__for); });
+      k.querySelector("[data-keep-drop]").addEventListener("click", () => { dlgClose(k); dlgReset(k.__for); dlgClose(k.__for); });
     }
     const back = document.activeElement;
     k.__for = d;
     dlgOpen(k, d.contains(back) ? back : null);
   }
-  document.addEventListener("focusin", (e) => { const i = e.target; if (i.matches && i.matches("dialog input, dialog textarea") && !i.__typed) i.__was = i.value; });
-  document.addEventListener("input", (e) => { const i = e.target; if (e.isTrusted && i.matches && i.matches("dialog :is(textarea, input:not([type=checkbox],[type=radio],[type=search],[type=file],[type=range],.cs__q,[role=combobox],[data-hb-filter],[data-word]))")) i.__typed = true; }, true);
+  ["pointerdown", "keydown", "input"].forEach((type) => document.addEventListener(type, (e) => {
+    const d = e.isTrusted && e.target.closest && e.target.closest("dialog");
+    if (!d || d.id === "hb-keep") return;
+    if (!d.__was) dlgSnap(d);
+    d.__touched = true;
+  }, true));
   /* действие окна выполнено: введённое уже сохранено */
-  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("dialog [data-act], dialog [type=submit]"); if (b) { const d = b.closest("dialog"); setTimeout(() => { if (!d.querySelector(".field.is-err")) dlgTyped(d).forEach((i) => { i.__typed = false; }); }, 0); } });
-  document.addEventListener("cancel", (e) => { const d = e.target; if (d.localName === "dialog" && d.id !== "hb-keep" && !document.querySelector(".dpick__pop") && dlgTyped(d).length) { e.preventDefault(); dlgAsk(d); } }, true);
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("dialog [data-act], dialog [type=submit]"); if (b) { const d = b.closest("dialog"); setTimeout(() => { if (!d.querySelector(".field.is-err")) dlgSnap(d); }, 0); } });
+  document.addEventListener("cancel", (e) => { const d = e.target; if (d.localName === "dialog" && d.id !== "hb-keep" && !document.querySelector(".dpick__pop") && dlgDirty(d)) { e.preventDefault(); dlgAsk(d); } }, true);
+
+  /* на время «сохранения» кнопка занята: второй щелчок ничего не делает */
+  const BUSY = { "Сохранить": "Сохранение...", "Отправить": "Отправка...", "Добавить": "Сохранение...", "Создать": "Создание...", "Сгенерировать": "Генерация..." };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(":is(.modal__foot,.drawer__foot) button");
+    if (!b || b.__go) return;
+    if (b.getAttribute("aria-busy") === "true") { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    const word = b.textContent.trim().split(/\s+/)[0];
+    if (!BUSY[word]) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const html = b.innerHTML;
+    b.setAttribute("aria-busy", "true"); b.setAttribute("aria-disabled", "true"); b.textContent = BUSY[word];
+    setTimeout(() => { b.innerHTML = html; b.removeAttribute("aria-busy"); b.removeAttribute("aria-disabled"); b.__go = true; b.click(); b.__go = false; }, 700);
+  }, true);
 
   /* ---------- подсказка [data-tip] (одна плашка .tip на страницу, как hb-ui.js) ---------- */
   let tipEl = null, tipFor = null;
   function tipShow(t) {
     const text = (t.getAttribute("data-tip") || "").replace(/^\n/, "");
     if (!text) return;
-    if (!tipEl) { tipEl = document.createElement("div"); tipEl.className = "tip"; tipEl.setAttribute("role", "tooltip"); tipEl.hidden = true; }
+    if (!tipEl) { tipEl = document.createElement("div"); tipEl.className = "tip"; tipEl.setAttribute("role", "tooltip"); tipEl.hidden = true; tipEl.style.pointerEvents = "auto"; tipEl.style.userSelect = "text"; }
     /* окно и карточка лежат в верхнем слое браузера: плашка живёт внутри них, иначе она рисуется под ними */
     const host = t.closest("dialog[open]") || document.querySelector("body.hb") || document.body;
     if (tipEl.parentNode !== host) host.appendChild(tipEl);
@@ -573,12 +624,12 @@
   }
   function tipHide() { if (tipEl) tipEl.hidden = true; tipFor = null; }
   /* с элемента на саму подсказку можно перевести курсор: прячется с небольшой задержкой и не прячется, пока курсор на ней */
-  let tipT = 0;
+  let tipT = 0, tipIn = 0;
   document.addEventListener("mouseover", (e) => {
     const t = e.target.closest && e.target.closest("[data-tip]");
-    clearTimeout(tipT);
+    clearTimeout(tipT); clearTimeout(tipIn);
     if (tipEl && tipEl.contains(e.target)) return;
-    if (t && t !== tipFor) tipShow(t); else if (!t && tipFor) tipT = setTimeout(tipHide, 180);
+    if (t && t !== tipFor) tipIn = setTimeout(() => tipShow(t), 180); else if (!t && tipFor) tipT = setTimeout(tipHide, 250);
   });
   document.addEventListener("focusin", (e) => { const t = e.target.closest && e.target.closest("[data-tip]"); if (t) tipShow(t); else tipHide(); });
 
@@ -624,8 +675,8 @@
       if (t === dlg && !dlg.hasAttribute("data-static")) { dlgAsk(dlg); return; }
       if (t.closest(".modal__head > .x, .drawer__head > .x")) { e.preventDefault(); dlgAsk(dlg); return; }
       const cb = t.closest("[data-close], [data-hb-close]");
-      /* «Отмена» в боковой панели с набранным текстом сначала спрашивает; кнопка с действием это сохранение */
-      if (cb) { e.preventDefault(); if (dlg.classList.contains("drawer") && !cb.hasAttribute("data-act")) dlgAsk(dlg); else dlgClose(dlg); return; }
+      /* «Отмена» после изменений сначала спрашивает; кнопка с действием это сохранение */
+      if (cb) { e.preventDefault(); if (!cb.hasAttribute("data-act")) dlgAsk(dlg); else dlgClose(dlg); return; }
     }
 
     /* вкладки HbTabs (кнопки role=tab) */
@@ -1012,7 +1063,7 @@
     const opts = [{ value: "", text: "Код", html: "Код", short: "" }].concat(DIAL.map((d) => ({ value: d[0], text: d[1] + " " + d[2], html: esc(d[1] + " " + d[2]), short: d[1], selected: d[0] === cc })));
     const sel = selectHtml({ id: id, aria: "Код страны", options: opts, search: true, find: "Найти страну", invalid: !!err });
     const inp = '<input id="' + esc(id) + '-number" class="input" type="tel" inputmode="tel" autocomplete="tel"' + (at(el, "value") ? ' value="' + esc(at(el, "value")) + '"' : "") +
-      (at(el, "placeholder") ? ' placeholder="' + esc(at(el, "placeholder")) + '"' : "") + (err ? ' aria-invalid="true"' : "") + (has(el, "disabled") ? " disabled" : "") + ' aria-label="Номер телефона">';
+      ' placeholder="' + esc(at(el, "placeholder", "50 123 45 67")) + '"' + (err ? ' aria-invalid="true"' : "") + (has(el, "disabled") ? " disabled" : "") + ' aria-label="Номер телефона">';
     return fieldOf(el, id, '<div class="tel">' + sel + inp + "</div>");
   });
 
@@ -1186,12 +1237,24 @@
     const undoing = /^Отменить/.test(at(el, "confirm", "")) || /^Отменить/.test(at(el, "title", ""));
     const id = at(el, "id") || uid("confirm");
     const body = rest(el);
+    const plain = body.length === 1 && body[0].nodeType === 3 ? "<p>" + esc(body[0].textContent.trim()) + "</p>" : c.put(body);
     const text = body.length === 1 && body[0].nodeType === 3 ? "<p>" + esc(body[0].textContent.trim()) + "</p>" : c.put(body);
     const word = at(el, "word");
     const wordField = word ? fieldHtml({ id: id + "-w", label: "Введите слово " + word, control: '<input id="' + esc(id) + '-w" class="input" type="text" autocomplete="off" data-word="' + esc(word) + '">' }) : "";
     return modalHtml({ id: id, title: at(el, "title"), icon: tone === "danger" ? "triangle-alert" : "", size: "xs", confirm: true, body: text + wordField,
       foot: '<button type="button" class="' + cancel + '" data-autofocus="" data-hb-close>' + esc(at(el, "cancel", undoing ? "Оставить" : "Отмена")) + '</button><button type="submit" class="' + ok + '"' + (word ? " disabled" : "") + ">" + esc(at(el, "confirm", "Подтвердить")) + "</button>" });
   }, (root) => {
+    /* фраза о необратимости жирным: только текстовые узлы, разметка окна не меняется */
+    const re = /[^.!?]*(?:[Нн]ельзя (?:будет )?(?:вернуть|отменить|восстановить)|(?:[Вв]ернуть|[Оо]тменить|[Вв]осстановить)(?: это| её| его)? (?:будет )?нельзя|[Нн]еобратим|[Бб]езвозвратн|[Оо]тмены нет)[^.!?]*[.!?]?/;
+    const body = root.querySelector(".modal__body") || root;
+    const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach((n) => {
+      const m = re.exec(n.nodeValue);
+      if (!m || n.parentElement.closest("b,strong,label,button")) return;
+      const hit = n.splitText(m.index); hit.splitText(m[0].length);
+      const b = document.createElement("b"); hit.replaceWith(b); b.appendChild(hit);
+    });
     const w = root.querySelector("[data-word]");
     if (w) w.addEventListener("input", () => { root.querySelector('[type="submit"]').disabled = w.value.trim() !== w.getAttribute("data-word"); });
   });
@@ -1276,7 +1339,12 @@
     const n = picks.filter((p) => p.checked).length;
     const all = t.querySelector("[data-hb-all]");
     /* пока идёт выбор, действия отдельных строк не нажимаются: остаётся одно место для действия, панель выбранного */
-    rows.forEach((r) => { const a = r.querySelector(":scope > .hbct__acts"); if (a && a.inert !== n > 0) a.inert = n > 0; });
+    rows.forEach((r) => {
+      const a = r.querySelector(":scope > .hbct__acts");
+      if (!a) return;
+      Array.from(a.children).forEach((x) => { if (x.inert !== n > 0) x.inert = n > 0; });
+      if (n) a.setAttribute("data-tip", "Снимите выбор"); else if (a.getAttribute("data-tip") === "Снимите выбор") a.removeAttribute("data-tip");
+    });
     if (all) { all.checked = picks.length > 0 && n === picks.length; all.indeterminate = n > 0 && n < picks.length; }
     document.querySelectorAll('.hbbulk[data-for="' + t.id + '"]').forEach((b) => {
       b.hidden = n === 0;
@@ -1571,7 +1639,10 @@
     const from = pr ? pr[0] : anyDate(at(el, "from")), to = pr ? pr[1] : anyDate(at(el, "to"));
     const sel = selectHtml({ id: id, labelId: id + "-l", aria: at(el, "label", "Период"), search: false, options: list.map((p) => ({ value: p[0], text: p[1], html: esc(p[1]), selected: p[0] === preset })) });
     const dp = dpickHtml({ id: id + "-from", range: true, from: from, to: to, past: true, label: "период" });
-    if (has(el, "compact")) return '<div class="period">' + dp.html + "</div>";
+    if (has(el, "compact")) {
+      let n = 0;
+      return '<div class="period">' + dp.html.replace(/<div class="inwrap">/g, (m) => '<span class="note" aria-hidden="true">' + (n++ ? "По" : "С") + "</span>" + m) + "</div>";
+    }
     return '<div class="period"><div class="field"><label id="' + id + '-l" for="' + id + '">' + esc(at(el, "label", "Период")) + "</label>" + sel + "</div>" +
       '<fieldset class="field"><legend>Даты</legend><label class="sr-only" for="' + id + '-from">С какой даты</label>' + dp.html + "</fieldset></div>";
   }, (root) => {
@@ -1769,7 +1840,37 @@
   }, (root) => {
     const ul = root.querySelector(".files"), drop = root.querySelector(".drop"), inp = root.querySelector("input[type=file]");
     const kb = (n) => (n > 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " МБ" : Math.max(1, Math.round(n / 1024)) + " КБ");
-    inp.addEventListener("change", () => { Array.from(inp.files).forEach((f) => ul.insertAdjacentHTML("beforeend", fileLi(f.name, kb(f.size)))); ul.hidden = !ul.children.length; inp.value = ""; });
+    /* тип, пустота и предел из подсказки («до 5 МБ») проверяются сразу; годный файл показывает ход и готовность */
+    const badWhy = (f) => {
+      const acc = (inp.getAttribute("accept") || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean), name = f.name.toLowerCase();
+      if (acc.length && !acc.some((a) => a.charAt(0) === "." ? name.endsWith(a) || a === ".jpg" && name.endsWith(".jpeg") : (f.type || "").startsWith(a.replace("*", "")))) return "не подходит по типу. Нужен " + acc.map((a) => a === "image/*" ? "файл картинки" : a.slice(1).toUpperCase()).join(", ");
+      if (!f.size) return "пустой. Выберите файл с содержимым";
+      const m = /(?:до|предел) (\d+) (КБ|МБ|ГБ)/.exec((root.querySelector(".drop span") || {}).textContent || "");
+      if (m && f.size > m[1] * { "КБ": 1024, "МБ": 1048576, "ГБ": 1073741824 }[m[2]]) return "больше " + m[1] + " " + m[2] + ". Уменьшите файл";
+      return "";
+    };
+    const fail = (text) => {
+      let p = root.querySelector("[data-hb-ferr]");
+      root.classList.toggle("is-err", !!text);
+      if (!text) { if (p) p.remove(); inp.removeAttribute("aria-invalid"); return; }
+      if (!p) { p = document.createElement("p"); p.className = "field__err"; p.setAttribute("role", "alert"); p.setAttribute("data-hb-ferr", ""); drop.insertAdjacentElement("afterend", p); }
+      p.innerHTML = ic("circle-alert"); p.appendChild(document.createTextNode(text)); inp.setAttribute("aria-invalid", "true");
+    };
+    inp.addEventListener("change", () => {
+      const errs = [];
+      Array.from(inp.files).forEach((f) => {
+        const why = badWhy(f);
+        if (why) { errs.push("Файл " + f.name + " " + why + "."); return; }
+        ul.insertAdjacentHTML("beforeend", fileLi(f.name, "загружается"));
+        const li = ul.lastElementChild, b = li.querySelector("b"), note = li.querySelector(".note");
+        b.title = f.name; b.style.cssText = "display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+        li.querySelector(".files__b").style.minWidth = "0";
+        note.insertAdjacentHTML("afterend", "<progress></progress>");
+        setTimeout(() => { note.textContent = "загружен, " + kb(f.size); const pr = li.querySelector("progress"); if (pr) pr.remove(); }, 700);
+      });
+      fail(errs.join(" "));
+      ul.hidden = !ul.children.length; inp.value = "";
+    });
     ul.addEventListener("click", (e) => { const b = e.target.closest("[data-hb-rm]"); if (b) { b.closest("li").remove(); ul.hidden = !ul.children.length; } });
     ["dragenter", "dragover"].forEach((n) => drop.addEventListener(n, () => drop.classList.add("is-over")));
     ["dragleave", "drop"].forEach((n) => drop.addEventListener(n, () => drop.classList.remove("is-over")));
@@ -1949,7 +2050,7 @@
     const vals = at(el, "values").split(/[,\s]+/).filter(Boolean).map(Number);
     const vals2 = at(el, "values2").split(/[,\s]+/).filter(Boolean).map(Number), name2 = at(el, "name2", "Сравнение");
     const labs = words(at(el, "labels"));
-    const W = 600, H = 220, L = 40, R = 8, T = 8, B = 24, ih = H - T - B;
+    const W = window.innerWidth < 600 ? Math.max(260, window.innerWidth - 96) : 600, H = 220, L = 40, R = 8, T = 8, B = 24, ih = H - T - B;
     const top = Math.max(1, Math.max.apply(null, vals.concat(vals2, [0])));
     const step = Math.pow(10, Math.floor(Math.log10(Math.max(1, top / 4))));
     const max = Math.max(4, Math.ceil(top / 4 / step) * step * 4);
@@ -1957,7 +2058,7 @@
     const y = (v) => T + ih * (1 - v / max);
     let g = "";
     for (let k = 0; k <= 4; k++) { const yy = T + ih * (1 - k / 4); g += '<g><line class="lchart__g" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '"/><text class="lchart__ax" x="' + (L - 8) + '" y="' + (yy + 4) + '" text-anchor="end">' + (max * k / 4).toLocaleString("ru-RU") + "</text></g>"; }
-    const every = Math.max(1, Math.ceil(vals.length / 8));
+    const every = Math.max(1, Math.ceil(vals.length / Math.min(8, Math.floor(W / 64))));
     const lastI = vals.length - 1, xl = vals.map((v, i) => ((i % every === 0 && (lastI - i >= every || i === lastI)) || i === lastI) && labs[i] ? '<text class="lchart__ax" x="' + x(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(labs[i]) + "</text>" : "").join("");
     const d = vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
     const d2 = vals2.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
@@ -2016,7 +2117,7 @@
       art = '<svg class="kpi__spark" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path class="kpi__area" d="' + p.area + '"/><path class="kpi__line" d="' + p.line + '"/></svg>';
       /* последняя точка это «сегодня» демо (14.12.2026): подписываем день максимума */
       { const m = vals.indexOf(Math.max.apply(null, vals)), d = new Date(2026, 11, 14 - (vals.length - 1 - m));
-        art += '<small class="kpi__n kpi__peak">пик ' + ["вс", "пн", "вт", "ср", "чт", "пт", "сб"][d.getDay()] + ", " + d.getDate() + " " + ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"][d.getMonth()] + ": " + vals[m] + "</small>"; }
+        art += '<small class="kpi__n kpi__peak">пик ' + ["вс", "пн", "вт", "ср", "чт", "пт", "сб"][d.getDay()] + ", " + d.getDate() + " " + ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"][d.getMonth()] + ": " + Number(vals[m]).toLocaleString("ru-RU") + "</small>"; }
     }
     const tn = at(el, "tone"), cls = "kpi" + (tn ? " kpi--" + tn : "") + (art && !at(el, "ring") ? "" : " kpi--bare");
     const body = '<span class="kpi__l">' + esc(at(el, "label")) + "</span>" + '<span class="kpi__m"><b class="kpi__v">' + esc(at(el, "value")) + "</b>" + d + "</span>" +
@@ -2287,7 +2388,7 @@
     }).join("");
     const exp = at(el, "export") ? '<button type="button" class="btn"' + (at(el, "export-roles") ? ' data-roles="' + esc(at(el, "export-roles")) + '"' : "") + (at(el, "export-view") ? ' data-view="' + esc(at(el, "export-view")) + '"' : "") + ">" + ic("download") + esc(at(el, "export")) + "</button>" : "";
     const period = has(el, "no-period") ? "" : '<hb-date-range label="Период" preset="' + esc(at(el, "preset", "last30")) + '"></hb-date-range>';
-    return modalHtml({ id: id, title: at(el, "title", "Отчёт"), size: at(el, "size", "m"), body: '<div class="stack stack--s">' + period + parts + "</div>", foot: exp || null }); /* КН-14 (12.12.2026): без «Закрыть» внизу, закрытие крестиком и фоном */
+    return modalHtml({ id: id, title: at(el, "title", "Отчёт"), size: at(el, "size", "m"), body: '<div class="stack stack--s">' + period + parts + "</div>", foot: has(el, "close") ? exp + '<button type="button" class="btn" data-hb-close>Закрыть</button>' : exp || null }); /* КН-14 (12.12.2026): без «Закрыть» внизу, закрытие крестиком и фоном */
   });
 
   /* =====================================================================================
@@ -2399,7 +2500,7 @@
   document.addEventListener("click", () => setTimeout(() => fullTextTips(), 120), true);
 
   /* ---------- открыть наружу для страниц и отладки ---------- */
-  window.addEventListener("beforeunload", (e) => { if (Array.from(document.querySelectorAll("dialog.drawer[open]")).some((d) => dlgTyped(d).length)) { e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("beforeunload", (e) => { if (Array.from(document.querySelectorAll("dialog.drawer[open]")).some(dlgDirty)) { e.preventDefault(); e.returnValue = ""; } });
   Object.assign(window.HB, { open: dlgOpen, close: dlgClose, ask: dlgAsk, parseDate: fromRu, ruDate: ru, selectSet: csSet, selectValue: csValue, tableSync: tableSync, tip: tipHtml });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

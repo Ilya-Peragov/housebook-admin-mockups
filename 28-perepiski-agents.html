@@ -5,7 +5,7 @@
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
-<p class="note" data-roles="admin rpo mpo mi">Одна строка на агента, ждущие сверху.<hb-info-tip text="WhatsApp партнёрского номера, кабинет и Telegram вместе. Номер без карточки агента - отдельная строка. Ждущие менеджера стоят сверху."></hb-info-tip></p>
+<p class="note" data-roles="admin rpo mpo mi">Одна строка на агента, ждущие сверху.<hb-info-tip text="WhatsApp партнёрского номера, кабинет и Telegram вместе; номер без карточки агента - отдельная строка. Ждущие менеджера стоят сверху."></hb-info-tip></p>
 
 <hb-kpi-grid cols="3" data-roles="admin rpo mpo mi">
   <hb-kpi label="Ждут ответа" value="3" tone="warn" note="агент написал, ответа нет" data-cnt="dlg.state=waiting"></hb-kpi>
@@ -15,6 +15,7 @@
   <hb-filter data-l-period="lastAt" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
   <hb-check slot="trail" label="Только ждущие" data-l-check="state=waiting"></hb-check>
 </hb-list-filter-bar>
+  <div slot="filters" data-views="p28-ag-list" data-views-for="ag-list"></div>
 
 <hb-notice tone="warn" icon="search" title="Переписка из ссылки не найдена" data-mock-only data-roles="admin rpo mpo mi">Проверьте период и поиск.</hb-notice>
 
@@ -24,6 +25,34 @@
   <hb-col key="state" label="Состояние" width="minmax(200px, 1.2fr)"></hb-col>
   <hb-col key="last" label="Действие отдела" width="minmax(200px, 1.2fr)"></hb-col>
   <hb-col key="time" label="Последнее" width="120px"></hb-col>
+  <hb-row key="nkr1" open="ag-moved-r1" tone="warn" data-ent="orph:r1" data-show-if="$.toAgents=1">
+    <hb-cell><span class="hbct__l1">+971 50 000 00 01</span><span class="hbct__l2">без заявки</span></hb-cell>
+    <hb-cell><span class="hbct__l1">Открытая линия</span><span class="hbct__l2">Что с моей заявкой?</span></hb-cell>
+    <hb-cell><hb-badge tone="warn">Ждёт ответа</hb-badge></hb-cell>
+    <hb-cell><span class="hbct__l1" data-f="$.who" data-f-as="text">Агент</span></hb-cell>
+    <hb-cell sort="2026-12-08T00:00"><span class="hbct__l1">8 дек</span></hb-cell>
+  </hb-row>
+  <hb-row key="nkr2" open="ag-moved-r2" tone="warn" data-ent="orph:r2" data-show-if="$.toAgents=1">
+    <hb-cell><span class="hbct__l1">+971 55 000 00 06</span><span class="hbct__l2">без заявки</span></hb-cell>
+    <hb-cell><span class="hbct__l1">WhatsApp</span><span class="hbct__l2">Да, давайте на четверг</span></hb-cell>
+    <hb-cell><hb-badge tone="warn">Ждёт ответа</hb-badge></hb-cell>
+    <hb-cell><span class="hbct__l1" data-f="$.who" data-f-as="text">Агент</span></hb-cell>
+    <hb-cell sort="2026-12-08T00:00"><span class="hbct__l1">11 дек</span></hb-cell>
+  </hb-row>
+  <hb-row key="nkp1" open="ag-moved-p1" tone="warn" data-ent="orph:p1" data-show-if="$.toAgents=1">
+    <hb-cell><span class="hbct__l1">+7 700 000 00 42</span><span class="hbct__l2">без заявки</span></hb-cell>
+    <hb-cell><span class="hbct__l1">WhatsApp партнёров</span><span class="hbct__l2">Переписка партнёрского канала</span></hb-cell>
+    <hb-cell><hb-badge tone="warn">Ждёт ответа</hb-badge></hb-cell>
+    <hb-cell><span class="hbct__l1" data-f="$.who" data-f-as="text">Агент</span></hb-cell>
+    <hb-cell sort="2026-12-08T00:00"><span class="hbct__l1">9 дек</span></hb-cell>
+  </hb-row>
+  <hb-row key="nkp2" open="ag-moved-p2" tone="warn" data-ent="orph:p2" data-show-if="$.toAgents=1">
+    <hb-cell><span class="hbct__l1">Номер не указан</span><span class="hbct__l2">без заявки</span></hb-cell>
+    <hb-cell><span class="hbct__l1">WhatsApp партнёров</span><span class="hbct__l2">Отправил список объектов</span></hb-cell>
+    <hb-cell><hb-badge tone="warn">Ждёт ответа</hb-badge></hb-cell>
+    <hb-cell><span class="hbct__l1" data-f="$.who" data-f-as="text">Агент</span></hb-cell>
+    <hb-cell sort="2026-12-08T00:00"><span class="hbct__l1">10 дек</span></hb-cell>
+  </hb-row>
   <hb-row key="a1" open="ag-conv" tone="warn" data-ent="dlg:d1">
     <hb-cell><span class="hbct__l1"><a href="#agent" data-roles="admin rpo mpo mi">Ирина Соколова</a></span><span class="hbct__l2">Prime Realty · +971 50 000 00 11</span></hb-cell>
     <hb-cell><span class="hbct__l1">WhatsApp, Кабинет</span><span class="hbct__l2">Подтвердите показ?</span></hb-cell>
@@ -157,8 +186,8 @@
     </hb-thread>
     </div>
     <div class="stack stack--s" data-live-only data-roles="admin rpo mpo mi" data-hb-dlg="ag">
-<div class="row--gap"><hb-badge tone="info" data-show-if="$.owner=-; $.bot=1">Отвечает помощник AI</hb-badge><hb-badge tone="warn" data-show-if="$.owner=-; $.bot=0">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="label">Анна Петрова</b></span><hb-menu label="Шаблон ответа"><hb-item data-hb-tpl="Добрый день! Приняли вопрос, уточняем у партнёра и вернёмся сегодня до 18:00.">Добрый день! Приняли вопрос, уточняем у партнёра и вернёмся сегодня до 18:00.</hb-item><hb-item data-hb-tpl="Добрый день! Пришлите, пожалуйста, документы по заявке.">Добрый день! Пришлите, пожалуйста, документы по заявке.</hb-item><hb-item data-hb-tpl="Показ подтверждён, точное время пришлём отдельным сообщением.">Показ подтверждён, точное время пришлём отдельным сообщением.</hb-item></hb-menu></div>
-<div class="stack stack--s" data-hide-if="$.state=snoozed"><hb-date-pick id="ag-sn-date" label="Отложить до" value="2026-12-16" min="2026-12-15"></hb-date-pick><hb-check id="ag-sn-back" label="Вернуть, если ответит" checked></hb-check><div class="row--gap"><button type="button" class="btn" data-keep data-act="need:#ag-sn-date; $.snoozeFrom={$.state}; $.state=snoozed; $.snoozeTo=#ag-sn-date; $.snoozeBack=#ag-sn-back; log:$|state|clock|in|Отложен|до {#ag-sn-date}; toast:Диалог отложен; undo">Отложить до даты</button></div></div>
+<div class="row--gap"><hb-badge tone="warn" data-show-if="$.owner=-">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="label">Анна Петрова</b></span><hb-menu label="Шаблон ответа"><hb-item data-hb-tpl="Добрый день! Приняли вопрос, уточняем у партнёра и вернёмся сегодня до 18:00.">Добрый день! Приняли вопрос, уточняем у партнёра и вернёмся сегодня до 18:00.</hb-item><hb-item data-hb-tpl="Добрый день! Пришлите, пожалуйста, документы по заявке.">Добрый день! Пришлите, пожалуйста, документы по заявке.</hb-item><hb-item data-hb-tpl="Показ подтверждён, точное время пришлём отдельным сообщением.">Показ подтверждён, точное время пришлём отдельным сообщением.</hb-item></hb-menu></div>
+<div class="stack stack--s" data-hide-if="$.state=snoozed"><hb-date-pick id="ag-sn-date" label="Отложить до" value="2026-12-16" min="2026-12-15"></hb-date-pick><hb-check id="ag-sn-back" label="Вернуть, если ответит"></hb-check><div class="row--gap"><button type="button" class="btn" data-keep data-act="need:#ag-sn-date; $.snoozeFrom={$.state}; $.state=snoozed; $.snoozeTo=#ag-sn-date; $.snoozeBack=#ag-sn-back; log:$|state|clock|in|Отложен|до {#ag-sn-date}; toast:Диалог отложен; undo">Отложить до даты</button></div></div>
 <hb-notice icon="clock" data-show-if="$.state=snoozed">Отложено до <span data-f="$.snoozeTo" data-f-as="text">16.12.2026</span>. <span data-show-if="$.snoozeBack=1">Если ответят раньше, диалог вернётся в очередь.</span><span data-show-if="$.snoozeBack=0">До даты не вернётся, даже если ответят.</span></hb-notice>
 <div class="row--gap" data-show-if="$.state=snoozed"><button type="button" class="btn" data-keep data-act="$.state=waiting; log:$|state|refresh|in|Возвращён в очередь|Отсрочка снята; toast:Диалог снова в очереди; undo">Вернуть сейчас</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=1" data-act="$.state=waiting; $.waitFrom={now}; $.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог вернулся в очередь; toast:Пришёл ответ, диалог вернулся в очередь">Демо: пришёл ответ</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=0" data-act="$.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог остаётся отложенным; toast:Ответ пришёл, диалог остаётся отложенным">Демо: пришёл ответ</button></div>
 </div>
@@ -168,7 +197,7 @@
       <hb-option value="web" meta="подпись «отдел партнёров»">Кабинет</hb-option>
       <hb-option value="tg" meta="подпись «отдел партнёров»">Telegram</hb-option>
     </hb-select>
-    <p class="note" data-roles="admin rpo mpo mi">Ответ уйдёт без имени сотрудника. <hb-info-tip text="Агент увидит ответ от номера платформы, без имени сотрудника. В WhatsApp пока только текст; в кабинет и Telegram можно приложить картинку или PDF. Ответ в WhatsApp снимает пометку «позвали человека». Отправленное не отозвать."></hb-info-tip></p>
+    <p class="note" data-roles="admin rpo mpo mi">Ответ уйдёт без имени сотрудника. <hb-info-tip text="Агент увидит ответ от номера платформы без имени сотрудника; картинку и PDF можно приложить в кабинет и Telegram. Отправленное не отозвать."></hb-info-tip></p>
     <hb-message-composer placeholder="Ответ агенту" attach no-voice data-roles="admin rpo mpo mi" data-mock-only></hb-message-composer>
     <div class="stack" data-live-only data-roles="admin rpo mpo mi">
       <hb-textarea id="ag-reply" label="Ответ агенту" rows="2" placeholder="Ответ агенту"></hb-textarea>
@@ -191,8 +220,8 @@
       <hb-option value="t2">Напоминание об ответе по заявке</hb-option>
     </hb-select>
   </div>
-  <button slot="foot" type="submit" class="btn btn--acc">Отправить</button>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Отправить</button>
 </hb-modal>
 
 <div data-mock-only>
@@ -201,8 +230,8 @@
   <hb-panel title="Загрузка списка"><hb-loading shape="table" rows="4"></hb-loading></hb-panel>
   <hb-panel title="Ничего не найдено"><hb-empty kind="filtered" icon="search" title="Ничего не найдено" compact>Уточните запрос.</hb-empty></hb-panel>
   <hb-panel title="Ждущих менеджера нет"><hb-empty kind="genuine" icon="inbox" title="Ждущих нет" compact>Все переписки отвечены.</hb-empty></hb-panel>
-  <hb-panel title="Агенты не писали"><hb-empty kind="genuine" icon="inbox" title="Агенты пока никуда не писали." compact></hb-empty></hb-panel>
-  <hb-panel title="Ошибка загрузки"><hb-empty kind="error" icon="alert-triangle" title="Не удалось загрузить переписки." compact><button slot="action" type="button" class="btn">Повторить</button></hb-empty></hb-panel>
+  <hb-panel title="Агенты не писали"><hb-empty kind="genuine" icon="inbox" title="Агенты пока никуда не писали." compact>Здесь появятся переписки агентов.</hb-empty></hb-panel>
+  <hb-panel title="Ошибка загрузки"><hb-empty kind="error" icon="alert-triangle" title="Не удалось загрузить переписки." compact>Обновите страницу.<button slot="action" type="button" class="btn">Повторить</button></hb-empty></hb-panel>
   <hb-panel title="Загрузка ленты"><hb-loading shape="list" rows="3"></hb-loading></hb-panel>
   <hb-panel title="Ограниченный доступ"><hb-empty kind="restricted" icon="lock" title="Раздел закрыт для вашей роли" compact>Доступ у администратора, РПО, МПО и МИ.</hb-empty></hb-panel>
 </div>
@@ -230,5 +259,34 @@
 </section>
 
 </div></main></div>
+<hb-drawer id="ag-moved-r1" title="Переписка OL-5120" eyebrow="Без заявки" width="620" data-roles="admin rpo mpo mi" data-ent="orph:r1">
+  <div class="stack">
+    <hb-card-head bare><hb-fact label="Кто это"><span data-f="$.who" data-f-as="text">Агент</span></hb-fact><hb-fact label="Канал">Открытая линия</hb-fact><hb-fact label="Контакт">+971 50 000 00 01</hb-fact></hb-card-head>
+    <hb-thread label="Вся переписка OL-5120"><hb-tab key="all" label="Переписка" count="3" selected readonly><hb-msg from="in" who="клиент" time="Открытая линия · 09:10" day="8 дек">Подскажите, что с моей заявкой?</hb-msg><hb-msg from="bot" who="Помощник AI" time="09:10" day="8 дек">Передаю ваш вопрос менеджеру.</hb-msg><hb-msg from="staff" who="сотрудник" time="09:45" day="8 дек">Здравствуйте! Уточните, пожалуйста, ваше имя.</hb-msg></hb-tab></hb-thread>
+  </div>
+</hb-drawer>
+<hb-drawer id="ag-moved-r2" title="Переписка WA-7688" eyebrow="Без заявки" width="620" data-roles="admin rpo mpo mi" data-ent="orph:r2">
+  <div class="stack">
+    <hb-card-head bare><hb-fact label="Кто это"><span data-f="$.who" data-f-as="text">Агент</span></hb-fact><hb-fact label="Канал">WhatsApp</hb-fact><hb-fact label="Контакт">+971 55 000 00 06</hb-fact></hb-card-head>
+    <hb-thread label="Вся переписка WA-7688"><hb-tab key="all" label="Переписка" count="4" selected readonly><hb-msg from="in" who="клиент" time="WhatsApp · 13:40" day="11 дек">Добрый день, это Елизавета. Можно посмотреть квартиру на этой неделе?</hb-msg><hb-msg from="bot" who="Помощник AI" time="13:40" day="11 дек">Подскажу менеджеру. Какой день удобен?</hb-msg><hb-msg from="in" who="клиент" time="13:52" day="11 дек">Четверг после обеда.</hb-msg><hb-msg from="in" who="клиент" time="13:53" day="11 дек">Да, давайте на четверг.</hb-msg></hb-tab></hb-thread>
+  </div>
+</hb-drawer>
+<hb-drawer id="ag-moved-p1" title="Переписка WA-7731" eyebrow="Без заявки" width="620" data-roles="admin rpo mpo mi" data-ent="orph:p1">
+  <div class="stack">
+    <hb-card-head bare><hb-fact label="Кто это"><span data-f="$.who" data-f-as="text">Агент</span></hb-fact><hb-fact label="Канал">WhatsApp партнёров</hb-fact><hb-fact label="Контакт">+7 700 000 00 42</hb-fact></hb-card-head>
+    <hb-thread label="Вся переписка WA-7731"><hb-tab key="all" label="Переписка" count="2" selected readonly><hb-msg from="in" who="агент" time="WhatsApp · 11:20" day="9 дек">Хочу подключиться к платформе</hb-msg><hb-msg from="in" who="агент" time="WhatsApp · 11:21" day="9 дек">Есть клиенты на Таиланд</hb-msg></hb-tab></hb-thread><hb-thread label="Вся переписка">
+      <hb-tab key="all" label="Переписка" count="2" selected readonly>
+        <hb-msg from="in" who="агент" time="WhatsApp · 11:20" day="9 дек">Хочу подключиться к платформе</hb-msg>
+        <hb-msg from="in" who="агент" time="WhatsApp · 11:21" day="9 дек">Есть клиенты на Таиланд</hb-msg>
+      </hb-tab>
+    </hb-thread>
+  </div>
+</hb-drawer>
+<hb-drawer id="ag-moved-p2" title="Переписка WA-7702" eyebrow="Без заявки" width="620" data-roles="admin rpo mpo mi" data-ent="orph:p2">
+  <div class="stack">
+    <hb-card-head bare><hb-fact label="Кто это"><span data-f="$.who" data-f-as="text">Агент</span></hb-fact><hb-fact label="Канал">WhatsApp партнёров</hb-fact><hb-fact label="Контакт">Номер не указан</hb-fact></hb-card-head>
+    <hb-thread label="Вся переписка WA-7702"><hb-tab key="all" label="Переписка" count="3" selected readonly><hb-msg from="in" who="клиент" time="WhatsApp партнёров · 15:05" day="10 дек">Мне дали этот номер, чтобы уточнить по брони.</hb-msg><hb-msg from="bot" who="Помощник AI" time="15:05" day="10 дек">Напишите, пожалуйста, номер заявки.</hb-msg><hb-msg from="in" who="клиент" time="15:20" day="10 дек">Номера у меня нет.</hb-msg></hb-tab></hb-thread>
+  </div>
+</hb-drawer>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 5/5, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось; нужны компоненты: нет; не исправить: нет -->
 </body></html>

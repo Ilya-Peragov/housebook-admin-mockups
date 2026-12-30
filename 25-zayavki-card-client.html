@@ -17,8 +17,9 @@
   <hb-notice slot="notice" tone="warn" icon="info" title="Чего в списке нет">Заявки без разобранного телефона.<hb-info-tip text="Подошло клиентов 5, показано 5. У заявок без разобранного телефона нет ключа склейки."></hb-info-tip></hb-notice>
 
   <hb-list-filter-bar slot="filters" search="Телефон, имя или номер HB" for="client-list" label="Поиск клиента"><hb-filter data-l-text label="Страна" all="Все страны"><hb-option value="ОАЭ">ОАЭ</hb-option><hb-option value="Таиланд">Таиланд</hb-option><hb-option value="Португалия">Португалия</hb-option><hb-option value="Испания">Испания</hb-option><hb-option value="Турция">Турция</hb-option></hb-filter><hb-filter data-l-text label="Ответственный" all="Все ответственные"><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option></hb-filter></hb-list-filter-bar>
+  <div slot="filters" data-views="p25-client-list" data-views-for="client-list"></div>
 
-  <hb-col-table id="client-list" label="Клиенты" min-width="980px">
+  <hb-col-table id="client-list" sortable label="Клиенты" min-width="980px">
     <hb-col key="client" label="Клиент" primary width="minmax(200px, 1.3fr)"></hb-col>
     <hb-col key="phone" label="Телефон" width="150px"></hb-col>
     <hb-col key="nums" label="Заявки" width="minmax(200px, 1.2fr)"></hb-col>
@@ -65,8 +66,8 @@
     <hb-row key="noname" data-ent="lnk:rq_u9a11" data-hide-if="$.linked=1">
       <hb-cell sort="имя не записано"><span class="hbct__l1">имя не записано</span><span class="hbct__l2">страна интереса не названа</span></hb-cell>
       <hb-cell><span class="hbct__l1">+66 80 *** ** 11</span></hb-cell>
-      <hb-cell><span class="hbct__l1">HB-31040</span></hb-cell>
-      <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell>
+      <hb-cell><span class="hbct__l1">HB-31097</span></hb-cell>
+      <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
       <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
       <hb-cell sort="2026-09-14"><span class="hbct__l1">14.09.2026 12:02</span></hb-cell>
       <hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell>
@@ -99,7 +100,7 @@
     <div class="stack stack--s">
       <p><b>Последнее:</b> клиент, сегодня 09:05, «можно показ в субботу?»</p>
       <p data-ent="app:HB-30141"><b>Дальше:</b> <span data-f="$.nextText" data-f-as="text">Подтвердить показ</span>, <span data-f="$.nextAt" data-f-as="text">14.12.2026 15:00</span>, ОАЭ, партнёр Ахмед Рашид, <span data-f="$.owner" data-f-as="text">Анна Петрова</span></p>
-      <p><b>Ведут:</b> ОАЭ <span data-ent="app:HB-30141" data-f="$.owner" data-f-as="text">Анна Петрова</span>, Таиланд <span data-ent="app:HB-30160" data-f="$.owner" data-f-as="text">Илья Волков</span></p>
+      <p><b>Ведут:</b> ОАЭ <span data-ent="app:HB-30141" data-f="$.owner" data-f-as="text">-</span>, Португалия <span data-ent="app:HB-30150" data-f="$.owner" data-f-as="text">-</span>, Таиланд <span data-ent="app:HB-30142" data-f="$.owner" data-f-as="text">-</span>, Испания <span data-ent="app:HB-30143"><span data-show-if="$.owner=-">без ответственного</span><span data-show-if="$.owner!=-" data-f="$.owner" data-f-as="text"></span></span>, Турция <span data-ent="app:HB-30195" data-f="$.owner" data-f-as="text">-</span></p>
       <div class="row--gap" data-roles="admin rpo mpo mi"><a class="btn btn--acc" href="23-zayavki-card-cs.html?card=app:HB-30141&write=1">Написать клиенту</a><a class="btn" href="23-zayavki-card-cs.html?card=app:HB-30141">Открыть заявку</a></div>
     </div>
   </hb-panel>
@@ -108,16 +109,16 @@
   <div class="row--gap" data-live-only data-roles="admin rpo mpo mi">
     <button type="button" class="btn" data-open="cl-edit-live"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить данные</button>
     <hb-menu label="Связать заявку" icon="link" aria-label="Связать заявку с клиентом">
-      <hb-item icon="link" data-show-if="lnk:rq_u9a11.linked=0" data-act="lnk:rq_u9a11.linked=1; log:$|link|link|in|Заявка связана по телефону|rq_u9a11 (имя не записано) присоединена к клиенту; toast:Заявка HB-31040 связана с клиентом">HB-31040, имя не записано</hb-item>
+      <hb-item icon="link" data-show-if="lnk:rq_u9a11.linked=0" data-act="lnk:rq_u9a11.linked=1; log:$|link|link|in|Заявка связана по телефону|rq_u9a11 (имя не записано) присоединена к клиенту; toast:Заявка HB-31097 связана с клиентом">HB-31097, имя не записано</hb-item>
       <hb-item icon="link" data-show-if="lnk:rq_u9a27.linked=0" data-act="lnk:rq_u9a27.linked=1; log:$|link|link|in|Заявка связана|rq_u9a27 (медиапартнёр) присоединена к клиенту; toast:Заявка HB-31041 связана с клиентом">HB-31041, медиапартнёр</hb-item>
-      <hb-item icon="x" data-show-if="lnk:rq_u9a11.linked=1" data-act="lnk:rq_u9a11.linked=0; log:$|link|x|in|Заявка отвязана|rq_u9a11 больше не связана с клиентом; toast:Заявка HB-31040 отвязана">Отвязать HB-31040</hb-item>
+      <hb-item icon="x" data-show-if="lnk:rq_u9a11.linked=1" data-act="lnk:rq_u9a11.linked=0; log:$|link|x|in|Заявка отвязана|rq_u9a11 больше не связана с клиентом; toast:Заявка HB-31097 отвязана">Отвязать HB-31097</hb-item>
       <hb-item icon="x" data-show-if="lnk:rq_u9a27.linked=1" data-act="lnk:rq_u9a27.linked=0; log:$|link|x|in|Заявка отвязана|rq_u9a27 больше не связана с клиентом; toast:Заявка HB-31041 отвязана">Отвязать HB-31041</hb-item>
     </hb-menu>
   </div>
 
   <div data-cc="kpi"></div>
 
-  <hb-panel data-show-if="$.dossier=full" title="Заявки" id="sec-apps" tip="Склейка по телефону: собраны все заявки этого номера по всей базе. Заявки сайта, карточки Открытой линии и передачи всех агентов, а не только заявки текущей страницы списка. Метки «на странице» нет: число заявок и агентов - итог по клиенту. Старые заявки дописаны ключом телефона.">
+  <hb-panel data-show-if="$.dossier=full" title="Заявки" id="sec-apps" tip="Склейка по телефону: все заявки номера по всей базе, с сайта, Открытой линии и от агентов. Числа - итог по клиенту.">
     <hb-app-tree>
       <hb-node title="ОАЭ, Таиланд, Испания" kind="request" number="58210" po="PO-10482" status="in-work" name="Андрей Морозов" date="9 декабря" sourcer="Ирина Соколова" sourcer-href="37-agenty-list.html" sourcer-company="Prime Realty" sourcer-roles="admin rpo mpo mi" meta="Источник: кабинет агента" data-card="req:58210">
         <a slot="actions" class="btn btn--s" href="22-zayavki-card-request.html" data-card="req:58210" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Открыть заявку</span></a>
@@ -148,7 +149,7 @@
         </hb-node>
         <hb-node title="Подбор страны" kind="country" foreign="ОАЭ, Таиланд, Испания · 58210" foreign-card="req:58210" subtitle="ОАЭ · Дубай" date="12 декабря"></hb-node>
       </hb-node>
-          <hb-node title="Страна не выбрана" data-live-only data-show-if="lnk:rq_u9a11.linked=1" kind="request" number="HB-31040" po="-" status="new" name="имя не записано" date="14 сентября" meta="Связана по телефону, +66 80 *** ** 11">
+          <hb-node title="Страна не выбрана" data-live-only data-show-if="lnk:rq_u9a11.linked=1" kind="request" number="HB-31097" po="-" status="new" name="имя не записано" date="14 сентября" meta="Связана по телефону, +66 80 *** ** 11">
       </hb-node>
       <hb-node title="Без страны" data-live-only data-show-if="lnk:rq_u9a27.linked=1" kind="request" number="HB-31073" po="PO-10608" status="new" name="Андрей Морозов" date="12 декабря" meta="Связана вручную, Медиапартнёр">
       </hb-node>

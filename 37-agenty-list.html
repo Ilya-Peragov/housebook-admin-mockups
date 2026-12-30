@@ -4,13 +4,14 @@
 <body class="hb" data-section="agenty" data-tab="list" data-page-roles="admin rpo mpo rm mar mi">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
+<p class="note" data-roles-hint>Роли: Агент <hb-info-tip text="Сорсер (Sourcer): приводит клиента и передаёт заявку."></hb-info-tip>, Локальный партнёр <hb-info-tip text="Клоузер (Closer): принимает заявку в своей стране и ведёт клиента."></hb-info-tip></p>
 
 <div class="row--gap" data-top>
     <button type="button" class="btn" data-open="a-export" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button>
     <button type="button" class="btn btn--acc" data-open="a-bulk" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Массовая загрузка</button>
     
     
-    <hb-menu icon-only label="Ещё действия" aria-label="Ещё действия: реестр"><hb-item icon="history" open="a-log" data-roles="admin rpo">Журнал загрузок</hb-item><hb-item icon="inbox" open="a-reqs" data-roles="admin rpo">Запросы загрузки</hb-item></hb-menu><span class="note">Реестр агентов и сотрудников компаний. <hb-info-tip text="Список, карточка агента, воронка, онбординг, доступ и переписка. Тестовые агенты в список и счётчики не попадают. Числа в панелях считаются по счётчикам фильтров."></hb-info-tip></span><span class="note">Скрыто тестовых записей: 6, в список и счётчики они не попадают.</span>
+    <hb-menu icon-only label="Ещё действия" aria-label="Ещё действия: реестр"><hb-item icon="history" open="a-log" data-roles="admin rpo">Журнал загрузок</hb-item><hb-item icon="inbox" open="a-reqs" data-roles="admin rpo">Запросы загрузки</hb-item></hb-menu><span class="note">Реестр агентов и сотрудников компаний. <hb-info-tip text="Список, карточка, воронка, онбординг, доступ и переписка. Тестовые агенты не считаются, числа в панелях - по фильтрам."></hb-info-tip></span><span class="note">Скрыто тестовых записей: 6, в список и счётчики они не попадают.</span>
 </div>
 <div class="hbdisc">
 <hb-disclose summary="Затихли: 2 агента не передавали клиентов больше 7 дней">
@@ -51,6 +52,10 @@
 </hb-disclose>
 </div>
 
+<hb-panel title="Возможный дубль: Марат Алиев" data-ent="agent:usr_b7e310" data-roles="admin" data-show-if="$.merged!=1">
+  <p class="note">Один номер у двух карточек, email разные.</p>
+  <button type="button" class="btn btn--s" data-open="a-merge">Сравнить и объединить</button>
+</hb-panel>
 <hb-list-screen label="Агенты">
   <hb-option count="212" selected data-cnt="agent.exists=1" data-l-filter="a-list|">Все</hb-option>
   <hb-option count="148" data-cnt="agent.account=company" data-l-filter="a-list|agent.account=company">Компании</hb-option>
@@ -67,9 +72,7 @@
     <hb-filter label="Статус" all="Любой статус" multi data-l-field="status">
       <hb-option count="149" value="active">Активен</hb-option><hb-option count="9" value="blocked">Вход закрыт</hb-option><hb-option count="5" value="off">Отключён</hb-option><hb-option count="48" value="pending">Ожидает</hb-option><hb-option count="1" value="suspended">Приостановлен</hb-option>
     </hb-filter>
-    <hb-filter label="Ответственный" all="Все ответственные" data-l-field="resp">
-      <hb-option>Не назначен</hb-option><hb-option>Анна Мельник</hb-option><hb-option>Марина Ли</hb-option><hb-option>Тимур Сайфуллин</hb-option>
-    </hb-filter>
+    <hb-filter label="Ответственный" all="Все ответственные" data-l-field="resp"><hb-option>Анна Мельник</hb-option><hb-option>Марина Ли</hb-option><hb-option>Не назначен</hb-option><hb-option>Тимур Сайфуллин</hb-option></hb-filter>
     <hb-filter label="Онбординг" all="Любой этап" data-l-field="onb">
       <hb-option count="41" value="nosign">Не подписал соглашение</hb-option><hb-option count="23" value="noclient">Подписал, клиента нет</hb-option><hb-option count="75" value="done">Онбординг завершён</hb-option><hb-option count="73" value="out">Вне онбординга</hb-option>
     </hb-filter>
@@ -79,9 +82,11 @@
     <hb-filter label="Страна" all="Все страны" data-l-field="country">
       <hb-option>ОАЭ</hb-option><hb-option>Казахстан</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option>
     </hb-filter>
+    <hb-filter label="Источник регистрации" all="Все источники" data-l-field="source"><hb-option value="Telegram-бот">Telegram-бот</hb-option><hb-option value="Приглашение агента">Приглашение агента</hb-option><hb-option value="Приглашение компании">Приглашение компании</hb-option><hb-option value="Приглашение отдела">Приглашение отдела</hb-option><hb-option value="Прямая ссылка">Прямая ссылка</hb-option><hb-option value="Сайт Housebook">Сайт Housebook</hb-option></hb-filter>
     <hb-filter label="Регистрация" all="За всё время" data-l-period="registered"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
     <hb-check slot="trail" label="Без пароля" data-l-check="nopwd=1"></hb-check>
   </hb-list-filter-bar>
+  <div slot="filters" data-views="p37-a-list" data-views-for="a-list"></div>
 
   <hb-col-table data-cols id="a-list" label="Агенты" sortable data-pin min-width="1100px">
     <hb-col key="name" label="Агент" primary width="minmax(220px, 1.3fr)"></hb-col>
@@ -95,7 +100,8 @@
     <hb-col key="onb" label="Онбординг" width="minmax(170px, 1fr)" data-off></hb-col>
     <hb-col key="resp" label="Ответственный" width="minmax(130px, 1fr)" data-off></hb-col>
     <hb-col key="reg" label="Регистрация" width="110px" data-off></hb-col>
-    <hb-row key="a1" data-ent="agent:usr_a1c9f2" open="a-card-1">
+    <hb-col key="source" label="Источник регистрации" width="190px"></hb-col>
+    <hb-row key="a1" data-ent="agent:usr_a1c9f2" data-hide-if="$.asPartner=1" open="a-card-1">
       <hb-cell sort="Ирина Соколова"><span class="hbct__l1" data-f="$.name" data-f-as="text">Ирина Соколова</span><span class="hbct__l2">Prime Realty · Руководитель</span></hb-cell>
       <hb-cell><hb-badge tone="ok" data-f="$.status">Активен</hb-badge><span class="hbct__l2" data-show-if="$.status=blocked; $.clients!=0">клиентов без агента: <span data-ag-left></span></span></hb-cell>
       <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">2 дн. назад</span></hb-cell>
@@ -107,6 +113,7 @@
       <hb-cell><span class="hbct__l1">Передал клиента</span><span class="hbct__l2">Напомним через неделю, ответил, ждёт нас</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.resp" data-f-as="text">Анна Мельник</span></hb-cell>
       <hb-cell sort="2026-09-01"><span class="hbct__l1">01.09.2026</span></hb-cell>
+      <hb-cell sort="Приглашение агента"><span class="hbct__l1">Приглашение агента</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Ирина Соколова"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" data-write data-hb-proxy data-roles="admin rpo mpo rm mi">Написать</hb-item>
         <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
@@ -116,7 +123,7 @@
         <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
       </hb-menu>
     </hb-row>
-    <hb-row key="a2" data-ent="agent:usr_b7e310" open="a-card-2">
+    <hb-row key="a2" data-ent="agent:usr_b7e310" data-hide-if="$.asPartner=1" open="a-card-2">
       <hb-cell sort="Марат Алиев"><span class="hbct__l1" data-f="$.name" data-f-as="text">Марат Алиев</span><span class="hbct__l2">Alma Invest</span></hb-cell>
       <hb-cell><hb-badge tone="ok" data-f="$.status">Активен</hb-badge><span class="hbct__l2" data-show-if="$.status=blocked; $.clients!=0">клиентов без агента: <span data-ag-left></span></span></hb-cell>
       <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026</span><span class="hbct__l2">3 дн. назад</span></hb-cell>
@@ -128,6 +135,7 @@
       <hb-cell><span class="hbct__l1">Подписал, клиента нет</span><span class="hbct__l2">Письмо завтра, только почта</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.resp" data-f-as="text">Не назначен</span></hb-cell>
       <hb-cell sort="2026-11-14"><span class="hbct__l1">14.11.2026</span></hb-cell>
+      <hb-cell sort="Сайт Housebook"><span class="hbct__l1">Сайт Housebook</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Марат Алиев"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" data-write data-hb-proxy data-roles="admin rpo mpo rm mi">Написать</hb-item>
         <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
@@ -137,7 +145,7 @@
         <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
       </hb-menu>
     </hb-row>
-    <hb-row key="a3" data-ent="agent:usr_c04d77" tone="warn" open="a-card-3">
+    <hb-row key="a3" data-ent="agent:usr_c04d77" data-hide-if="$.asPartner=1" tone="warn" open="a-card-3">
       <hb-cell sort="Ольга Ким"><span class="hbct__l1" data-f="$.name" data-f-as="text">Ольга Ким</span><span class="hbct__l2">Kim Estate</span></hb-cell>
       <hb-cell><hb-badge tone="err" data-f="$.status">Вход закрыт</hb-badge><span class="hbct__l2" data-show-if="$.status=blocked; $.clients!=0">клиентов без агента: <span data-ag-left></span></span></hb-cell>
       <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span><span class="hbct__l2">4 дн. назад</span></hb-cell>
@@ -149,6 +157,7 @@
       <hb-cell><span class="hbct__l1">Молчит 7+ дней</span><span class="hbct__l2">Письма не доходят</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.resp" data-f-as="text">Анна Мельник</span></hb-cell>
       <hb-cell sort="2026-08-20"><span class="hbct__l1">20.08.2026</span></hb-cell>
+      <hb-cell sort="Telegram-бот"><span class="hbct__l1">Telegram-бот</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Ольга Ким"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" data-write data-hb-proxy data-roles="admin rpo mpo rm mi">Написать</hb-item>
         <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
@@ -156,7 +165,7 @@
         <hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item>
       </hb-menu>
     </hb-row>
-    <hb-row key="a4" data-ent="agent:usr_d19a03" tone="warn" open="a-card-4">
+    <hb-row key="a4" data-ent="agent:usr_d19a03" data-hide-if="$.asPartner=1" tone="warn" open="a-card-4">
       <hb-cell sort="Денис Орлов"><span class="hbct__l1" data-f="$.name" data-f-as="text">Денис Орлов</span><span class="hbct__l2">Orlov Estate</span></hb-cell>
       <hb-cell><hb-badge tone="warn" data-f="$.status">Приостановлен</hb-badge></hb-cell>
       <hb-cell sort="2026-12-05"><span class="hbct__l1">05.12.2026</span><span class="hbct__l2">9 дн. назад</span></hb-cell>
@@ -168,6 +177,7 @@
       <hb-cell><span class="hbct__l1">Вне онбординга</span><span class="hbct__l2">Онбординг пройден, отписался</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.resp" data-f-as="text">Марина Ли</span></hb-cell>
       <hb-cell sort="2026-06-03"><span class="hbct__l1">03.06.2026</span></hb-cell>
+      <hb-cell sort="Сайт Housebook"><span class="hbct__l1">Сайт Housebook</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Денис Орлов"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" data-write data-hb-proxy data-roles="admin rpo mpo rm mi">Написать</hb-item>
         <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
@@ -177,7 +187,7 @@
         <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
       </hb-menu>
     </hb-row>
-    <hb-row key="a5" data-ent="agent:usr_e55b19" open="a-card-5">
+    <hb-row key="a5" data-ent="agent:usr_e55b19" data-hide-if="$.asPartner=1" open="a-card-5">
       <hb-cell sort="Надежда Ершова"><span class="hbct__l1" data-f="$.name" data-f-as="text">Надежда Ершова</span><span class="hbct__l2">Без компании</span></hb-cell>
       <hb-cell><hb-badge tone="neutral" data-f="$.status">Ожидает</hb-badge></hb-cell>
       <hb-cell sort="0"><span class="hbct__l1">Не было</span><span class="hbct__l2"></span></hb-cell>
@@ -189,6 +199,7 @@
       <hb-cell><span class="hbct__l1">Не подписал соглашение</span><span class="hbct__l2">Получает напоминания</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.resp" data-f-as="text">Не назначен</span></hb-cell>
       <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span></hb-cell>
+      <hb-cell sort="Прямая ссылка"><span class="hbct__l1">Прямая ссылка</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Надежда Ершова"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" data-write data-hb-proxy data-roles="admin rpo mpo rm mi">Написать</hb-item>
         <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
@@ -198,7 +209,7 @@
         <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
       </hb-menu>
     </hb-row>
-    <hb-row key="a7" data-ent="agent:usr_8f21c4" data-live-only open="a-card-6">
+    <hb-row key="a7" data-ent="agent:usr_8f21c4" data-hide-if="$.asPartner=1" data-live-only open="a-card-6">
       <hb-cell sort="Ахмед Рашид"><span class="hbct__l1" data-f="$.name" data-f-as="text">Ахмед Рашид</span><span class="hbct__l2">Emirates Homes LLC · бывший партнёр</span><span class="hbct__l2"><a href="30-partnery-list.html">Также локальный партнёр</a></span></hb-cell>
       <hb-cell><hb-badge tone="ok" data-f="$.status">Активен</hb-badge></hb-cell>
       <hb-cell sort="2026-11-02"><span class="hbct__l1">02.11.2026</span><span class="hbct__l2">42 дн. назад</span></hb-cell>
@@ -210,6 +221,7 @@
       <hb-cell><span class="hbct__l1">Вне онбординга</span><span class="hbct__l2">Переведён из партнёров</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.resp" data-f-as="text">Не назначен</span></hb-cell>
       <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12.2026</span></hb-cell>
+      <hb-cell sort="Приглашение отдела"><span class="hbct__l1">Приглашение отдела</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Ахмед Рашид"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" data-write data-hb-proxy data-roles="admin rpo mpo rm mi">Написать</hb-item>
         <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
@@ -231,6 +243,7 @@
       <hb-cell><span class="hbct__l1">Вне онбординга</span><span class="hbct__l2">Отказался от напоминаний</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.resp" data-f-as="text">Анна Мельник</span></hb-cell>
       <hb-cell sort="2026-10-05"><span class="hbct__l1">05.10.2026</span></hb-cell>
+      <hb-cell sort="Приглашение компании"><span class="hbct__l1">Приглашение компании</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Пётр Громов"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" data-write data-hb-proxy data-roles="admin rpo mpo rm mi">Написать</hb-item>
         <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
@@ -240,7 +253,7 @@
       </hb-menu>
     </hb-row>
   </hb-col-table>
-  <hb-list-foot slot="foot" cursor pager text="Показано 6 из 212" page="1" page-size="50" data-cnt="agent.exists=1"></hb-list-foot>
+  <hb-list-foot slot="foot" cursor has-next pager text="1-6 из 212" page="1" page-size="50" data-cnt="agent.exists=1 & agent.asPartner!=1"></hb-list-foot>
 </hb-list-screen>
 
 <hb-drawer id="a-card-1" data-ent="agent:usr_a1c9f2" data-f-title="$.name" title="Ирина Соколова" eyebrow="Агент" width="760">
@@ -384,11 +397,16 @@
     <hb-panel title="Автоматические письма">
       <hb-kv><hb-fact label="Этап">Передал клиента</hb-fact><hb-fact label="Дальше">напоминание через 7 дней</hb-fact><hb-fact label="История касаний">3 письма, 1 переключение этапа</hb-fact></hb-kv>
     </hb-panel>
+    <hb-panel title="Роль">
+      <hb-kv><hb-fact label="Роль на платформе"><span data-show-if="$.asPartner!=1">Агент</span><span data-show-if="$.asPartner=1">Локальный партнёр</span></hb-fact></hb-kv>
+      <button slot="actions" type="button" class="btn btn--s" data-open="a-topartner-1" data-roles="admin" data-show-if="$.asPartner!=1">Сделать локальным партнёром</button>
+      <p class="note" data-show-if="$.asPartner=1"><a href="30-partnery-list.html">Открыть список локальных партнёров</a></p>
+    </hb-panel>
     <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="13 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="09:12"></hb-event></hb-day><hb-day label="8 декабря 2026"><hb-event type="key" icon="key-round" tone="in" title="Выдан ключ API" meta="Для выгрузки заявок" time="15:40"></hb-event></hb-day><hb-day label="20 ноября 2026"><hb-event type="bot" icon="send" tone="in" title="Подключён Telegram-бот" meta="Уведомления о заявках" time="11:05"></hb-event></hb-day><hb-day label="1 сентября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="10:30"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="10:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-write data-hb-proxy data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
   <button slot="foot" type="button" class="btn" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
-  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: irina.sokolova@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
+  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="eye" data-view-as="agent:usr_a1c9f2" data-hb-proxy data-roles="admin rpo mpo" data-act="log:$|view|eye|in|Смотрели кабинет|Вход на просмотр, изменений нет">Посмотреть как агент</hb-item><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: irina.sokolova@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
 </hb-drawer>
 
 <hb-drawer id="a-card-2" data-ent="agent:usr_b7e310" data-f-title="$.name" title="Марат Алиев" eyebrow="Агент" width="760">
@@ -529,11 +547,30 @@
       <button slot="actions" type="button" class="btn btn--s" data-open="a-exempt" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Освободить</button>
     </hb-panel>
     <hb-panel title="Автоматические письма"><hb-kv><hb-fact label="Этап"><span data-show-if="$.onboarded!=1">Онбординг</span><span data-show-if="$.onboarded=1">Онбординг пройден</span></hb-fact></hb-kv></hb-panel>
+    <hb-panel title="Объединённые карточки" data-show-if="$.merged=1">
+      <table class="tbl tbl--stack"><thead><tr><th>Что</th><th>Откуда</th></tr></thead><tbody>
+        <tr><td data-label="Что">Заявка 58481</td><td data-label="Откуда">Карточка 1</td></tr>
+        <tr><td data-label="Что">Заявка HB-30195</td><td data-label="Откуда">Карточка 1</td></tr>
+        <tr><td data-label="Что">Заявка rq_k2m91</td><td data-label="Откуда">Карточка 1</td></tr>
+        <tr><td data-label="Что">Заявка HB-30160</td><td data-label="Откуда">Карточка 1</td></tr>
+        <tr><td data-label="Что">Заявка HB-30193</td><td data-label="Откуда">Карточка 1</td></tr>
+        <tr><td data-label="Что">Заявка 58333</td><td data-label="Откуда">Карточка 1</td></tr>
+        <tr><td data-label="Что">Заявка HB-30324</td><td data-label="Откуда">Карточка 2</td></tr>
+        <tr><td data-label="Что">Заявка 58487</td><td data-label="Откуда">Карточка 2</td></tr>
+        <tr><td data-label="Что">Выплата: запрос 5 200,00 USD</td><td data-label="Откуда">Карточка 1</td></tr>
+        <tr><td data-label="Что">Выплата ПК-20431, бонус 450</td><td data-label="Откуда">Карточка 2</td></tr>
+      </tbody></table>
+    </hb-panel>
+    <hb-panel title="Роль">
+      <hb-kv><hb-fact label="Роль на платформе"><span data-show-if="$.asPartner!=1">Агент</span><span data-show-if="$.asPartner=1">Локальный партнёр</span></hb-fact></hb-kv>
+      <button slot="actions" type="button" class="btn btn--s" data-open="a-topartner-2" data-roles="admin" data-show-if="$.asPartner!=1">Сделать локальным партнёром</button>
+      <p class="note" data-show-if="$.asPartner=1"><a href="30-partnery-list.html">Открыть список локальных партнёров</a></p>
+    </hb-panel>
     <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="12 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="18:20"></hb-event></hb-day><hb-day label="2 декабря 2026"><hb-event type="col" icon="layers" tone="in" title="Опубликована подборка" meta="Дубай для семьи" time="12:15"></hb-event></hb-day><hb-day label="18 октября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="14:00"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Приглашён агентом Ириной Соколовой" time="13:40"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-write data-hb-proxy data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
   <button slot="foot" type="button" class="btn" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
-  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: marat.aliev@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
+  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="eye" data-view-as="agent:usr_b7e310" data-hb-proxy data-roles="admin rpo mpo" data-act="log:$|view|eye|in|Смотрели кабинет|Вход на просмотр, изменений нет">Посмотреть как агент</hb-item><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: marat.aliev@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
 </hb-drawer>
 
 <hb-drawer id="a-card-3" data-ent="agent:usr_c04d77" data-f-title="$.name" title="Ольга Ким" eyebrow="Агент" width="760">
@@ -633,11 +670,16 @@
       <button slot="actions" type="button" class="btn btn--s" data-open="a-exempt" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Освободить</button>
     </hb-panel>
     <hb-panel title="Автоматические письма"><hb-kv><hb-fact label="Этап"><span data-show-if="$.onboarded!=1">Онбординг</span><span data-show-if="$.onboarded=1">Онбординг пройден</span></hb-fact></hb-kv></hb-panel>
+    <hb-panel title="Роль">
+      <hb-kv><hb-fact label="Роль на платформе"><span data-show-if="$.asPartner!=1">Агент</span><span data-show-if="$.asPartner=1">Локальный партнёр</span></hb-fact></hb-kv>
+      <button slot="actions" type="button" class="btn btn--s" data-open="a-topartner-3" data-roles="admin" data-show-if="$.asPartner!=1">Сделать локальным партнёром</button>
+      <p class="note" data-show-if="$.asPartner=1"><a href="30-partnery-list.html">Открыть список локальных партнёров</a></p>
+    </hb-panel>
     <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="9 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="10:05"></hb-event></hb-day><hb-day label="15 ноября 2026"><hb-event type="bot" icon="send" tone="in" title="Подключён Telegram-бот" meta="Уведомления о заявках" time="16:30"></hb-event></hb-day><hb-day label="3 октября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="11:20"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="11:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-write data-hb-proxy data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
   <button slot="foot" type="button" class="btn" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
-  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: olga.kim.agent@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
+  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="eye" data-view-as="agent:usr_c04d77" data-hb-proxy data-roles="admin rpo mpo" data-act="log:$|view|eye|in|Смотрели кабинет|Вход на просмотр, изменений нет">Посмотреть как агент</hb-item><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: olga.kim.agent@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
 </hb-drawer>
 
 <hb-drawer id="a-card-4" data-ent="agent:usr_d19a03" data-f-title="$.name" title="Денис Орлов" eyebrow="Агент" width="760">
@@ -737,11 +779,16 @@
       <button slot="actions" type="button" class="btn btn--s" data-open="a-exempt" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Освободить</button>
     </hb-panel>
     <hb-panel title="Автоматические письма"><hb-kv><hb-fact label="Этап"><span data-show-if="$.onboarded!=1">Онбординг</span><span data-show-if="$.onboarded=1">Онбординг пройден</span></hb-fact></hb-kv></hb-panel>
+    <hb-panel title="Роль">
+      <hb-kv><hb-fact label="Роль на платформе"><span data-show-if="$.asPartner!=1">Агент</span><span data-show-if="$.asPartner=1">Локальный партнёр</span></hb-fact></hb-kv>
+      <button slot="actions" type="button" class="btn btn--s" data-open="a-topartner-4" data-roles="admin" data-show-if="$.asPartner!=1">Сделать локальным партнёром</button>
+      <p class="note" data-show-if="$.asPartner=1"><a href="30-partnery-list.html">Открыть список локальных партнёров</a></p>
+    </hb-panel>
     <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="11 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="08:48"></hb-event></hb-day><hb-day label="5 декабря 2026"><hb-event type="key" icon="key-round" tone="in" title="Выдан ключ API" meta="Для выгрузки заявок" time="13:25"></hb-event></hb-day><hb-day label="2 декабря 2026"><hb-event type="col" icon="layers" tone="in" title="Опубликована подборка" meta="Новостройки Дубая" time="10:10"></hb-event></hb-day><hb-day label="3 июня 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="09:30"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="09:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-write data-hb-proxy data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
   <button slot="foot" type="button" class="btn" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
-  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: denis.orlov@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
+  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="eye" data-view-as="agent:usr_d19a03" data-hb-proxy data-roles="admin rpo mpo" data-act="log:$|view|eye|in|Смотрели кабинет|Вход на просмотр, изменений нет">Посмотреть как агент</hb-item><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: denis.orlov@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
 </hb-drawer>
 
 <hb-drawer id="a-card-5" data-ent="agent:usr_e55b19" data-f-title="$.name" title="Надежда Ершова" eyebrow="Агент" width="760">
@@ -836,11 +883,16 @@
       <button slot="actions" type="button" class="btn btn--s" data-open="a-exempt" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Освободить</button>
     </hb-panel>
     <hb-panel title="Автоматические письма"><hb-kv><hb-fact label="Этап"><span data-show-if="$.onboarded!=1">Онбординг</span><span data-show-if="$.onboarded=1">Онбординг пройден</span></hb-fact></hb-kv></hb-panel>
+    <hb-panel title="Роль">
+      <hb-kv><hb-fact label="Роль на платформе"><span data-show-if="$.asPartner!=1">Агент</span><span data-show-if="$.asPartner=1">Локальный партнёр</span></hb-fact></hb-kv>
+      <button slot="actions" type="button" class="btn btn--s" data-open="a-topartner-5" data-roles="admin" data-show-if="$.asPartner!=1">Сделать локальным партнёром</button>
+      <p class="note" data-show-if="$.asPartner=1"><a href="30-partnery-list.html">Открыть список локальных партнёров</a></p>
+    </hb-panel>
     <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="10 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="19:02"></hb-event></hb-day><hb-day label="26 ноября 2026"><hb-event type="col" icon="layers" tone="in" title="Опубликована подборка" meta="Для клиента: Надежда Ершова" time="12:45"></hb-event></hb-day><hb-day label="12 ноября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="15:10"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="15:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-write data-hb-proxy data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
   <button slot="foot" type="button" class="btn" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
-  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: ershova.n@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
+  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="eye" data-view-as="agent:usr_e55b19" data-hb-proxy data-roles="admin rpo mpo" data-act="log:$|view|eye|in|Смотрели кабинет|Вход на просмотр, изменений нет">Посмотреть как агент</hb-item><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: ershova.n@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
 </hb-drawer>
 
 <hb-drawer id="a-card-6" data-live-only data-ent="agent:usr_8f21c4" data-f-title="$.name" title="Ахмед Рашид" eyebrow="Агент" width="760">
@@ -933,11 +985,16 @@
       <button slot="actions" type="button" class="btn btn--s" data-open="a-exempt" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Освободить</button>
     </hb-panel>
     <hb-panel title="Автоматические письма"><hb-kv><hb-fact label="Этап"><span data-show-if="$.onboarded!=1">Онбординг</span><span data-show-if="$.onboarded=1">Онбординг пройден</span></hb-fact></hb-kv></hb-panel>
+    <hb-panel title="Роль">
+      <hb-kv><hb-fact label="Роль на платформе"><span data-show-if="$.asPartner!=1">Агент</span><span data-show-if="$.asPartner=1">Локальный партнёр</span></hb-fact></hb-kv>
+      <button slot="actions" type="button" class="btn btn--s" data-open="a-topartner-6" data-roles="admin" data-show-if="$.asPartner!=1">Сделать локальным партнёром</button>
+      <p class="note" data-show-if="$.asPartner=1"><a href="30-partnery-list.html">Открыть список локальных партнёров</a></p>
+    </hb-panel>
     <hb-panel title="История касаний"><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="14 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="07:58"></hb-event></hb-day><hb-day label="30 ноября 2026"><hb-event type="bot" icon="send" tone="in" title="Подключён Telegram-бот" meta="Уведомления о заявках" time="14:20"></hb-event></hb-day><hb-day label="2 сентября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="10:05"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Партнёр добавлен в список агентов" time="10:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-write data-hb-proxy data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
   <button slot="foot" type="button" class="btn" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
-  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: ahmed.rashid@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
+  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="eye" data-view-as="agent:usr_8f21c4" data-hb-proxy data-roles="admin rpo mpo" data-act="log:$|view|eye|in|Смотрели кабинет|Вход на просмотр, изменений нет">Посмотреть как агент</hb-item><hb-item icon="pause" open="a-suspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending">Приостановить агента</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: ahmed.rashid@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
 </hb-drawer>
 
 <hb-drawer id="a-card-staff" data-ent="agent:usr_g4m0v8" data-f-title="$.name" title="Пётр Громов" eyebrow="Сотрудник компании" width="640">
@@ -1094,6 +1151,58 @@
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="button" class="btn btn--acc" data-ae-save="email" data-act="need:#ae-mail; $.email=#ae-mail; log:$|status|pencil|in|Изменены данные агента|Email: {#ae-mail}; close; toast:Сохранено">Сохранить</button>
 </hb-modal>
+<hb-modal id="a-topartner-1" title="Сделать локальным партнёром: Ирина Соколова" size="s" stack data-ctx="agent:usr_a1c9f2" data-roles="admin">
+  <p>Станет локальным партнёром. Рефералы, заявки и выплаты сохранятся.</p>
+  <hb-textarea id="alp-why-1" label="Причина" rows="3" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#alp-why-1; $.asPartner=1; puser:ag_a1c9f2.exists=1; puser:ag_a1c9f2.kind=partner; puser:ag_a1c9f2.name={$.name}; puser:ag_a1c9f2.email={$.email}; puser:ag_a1c9f2.phone={$.phone}; uacc:ag0.role=Локальный партнёр; log:$|kind|user-cog|in|Сделан локальным партнёром|Причина: {#alp-why-1}. Администратор Анна Петрова. Рефералы и заявки сохранены; log:puser:ag_a1c9f2|create|user-cog|in|Был агентом|Причина: {#alp-why-1}. Администратор Анна Петрова; close; toast:{$.name} теперь локальный партнёр: есть в списке партнёров">Сделать партнёром</button>
+</hb-modal>
+<hb-modal id="a-topartner-2" title="Сделать локальным партнёром: Марат Алиев" size="s" stack data-ctx="agent:usr_b7e310" data-roles="admin">
+  <p>Станет локальным партнёром. Рефералы, заявки и выплаты сохранятся.</p>
+  <hb-textarea id="alp-why-2" label="Причина" rows="3" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#alp-why-2; $.asPartner=1; puser:ag_b7e310.exists=1; puser:ag_b7e310.kind=partner; puser:ag_b7e310.name={$.name}; puser:ag_b7e310.email={$.email}; puser:ag_b7e310.phone={$.phone}; uacc:ag1.role=Локальный партнёр; log:$|kind|user-cog|in|Сделан локальным партнёром|Причина: {#alp-why-2}. Администратор Анна Петрова. Рефералы и заявки сохранены; log:puser:ag_b7e310|create|user-cog|in|Был агентом|Причина: {#alp-why-2}. Администратор Анна Петрова; close; toast:{$.name} теперь локальный партнёр: есть в списке партнёров">Сделать партнёром</button>
+</hb-modal>
+<hb-modal id="a-topartner-3" title="Сделать локальным партнёром: Ольга Ким" size="s" stack data-ctx="agent:usr_c04d77" data-roles="admin">
+  <p>Станет локальным партнёром. Рефералы, заявки и выплаты сохранятся.</p>
+  <hb-textarea id="alp-why-3" label="Причина" rows="3" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#alp-why-3; $.asPartner=1; puser:ag_c04d77.exists=1; puser:ag_c04d77.kind=partner; puser:ag_c04d77.name={$.name}; puser:ag_c04d77.email={$.email}; puser:ag_c04d77.phone={$.phone}; uacc:ag2.role=Локальный партнёр; log:$|kind|user-cog|in|Сделан локальным партнёром|Причина: {#alp-why-3}. Администратор Анна Петрова. Рефералы и заявки сохранены; log:puser:ag_c04d77|create|user-cog|in|Был агентом|Причина: {#alp-why-3}. Администратор Анна Петрова; close; toast:{$.name} теперь локальный партнёр: есть в списке партнёров">Сделать партнёром</button>
+</hb-modal>
+<hb-modal id="a-topartner-4" title="Сделать локальным партнёром: Денис Орлов" size="s" stack data-ctx="agent:usr_d19a03" data-roles="admin">
+  <p>Станет локальным партнёром. Рефералы, заявки и выплаты сохранятся.</p>
+  <hb-textarea id="alp-why-4" label="Причина" rows="3" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#alp-why-4; $.asPartner=1; puser:ag_d19a03.exists=1; puser:ag_d19a03.kind=partner; puser:ag_d19a03.name={$.name}; puser:ag_d19a03.email={$.email}; puser:ag_d19a03.phone={$.phone}; log:$|kind|user-cog|in|Сделан локальным партнёром|Причина: {#alp-why-4}. Администратор Анна Петрова. Рефералы и заявки сохранены; log:puser:ag_d19a03|create|user-cog|in|Был агентом|Причина: {#alp-why-4}. Администратор Анна Петрова; close; toast:{$.name} теперь локальный партнёр: есть в списке партнёров">Сделать партнёром</button>
+</hb-modal>
+<hb-modal id="a-topartner-5" title="Сделать локальным партнёром: Надежда Ершова" size="s" stack data-ctx="agent:usr_e55b19" data-roles="admin">
+  <p>Станет локальным партнёром. Рефералы, заявки и выплаты сохранятся.</p>
+  <hb-textarea id="alp-why-5" label="Причина" rows="3" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#alp-why-5; $.asPartner=1; puser:ag_e55b19.exists=1; puser:ag_e55b19.kind=partner; puser:ag_e55b19.name={$.name}; puser:ag_e55b19.email={$.email}; puser:ag_e55b19.phone={$.phone}; log:$|kind|user-cog|in|Сделан локальным партнёром|Причина: {#alp-why-5}. Администратор Анна Петрова. Рефералы и заявки сохранены; log:puser:ag_e55b19|create|user-cog|in|Был агентом|Причина: {#alp-why-5}. Администратор Анна Петрова; close; toast:{$.name} теперь локальный партнёр: есть в списке партнёров">Сделать партнёром</button>
+</hb-modal>
+<hb-modal id="a-topartner-6" title="Сделать локальным партнёром: Ахмед Рашид" size="s" stack data-ctx="agent:usr_8f21c4" data-roles="admin">
+  <p>Станет локальным партнёром. Рефералы, заявки и выплаты сохранятся.</p>
+  <hb-textarea id="alp-why-6" label="Причина" rows="3" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#alp-why-6; $.asPartner=1; puser:usr_8f21c4.exists=1; puser:usr_8f21c4.kind=partner; log:$|kind|user-cog|in|Сделан локальным партнёром|Причина: {#alp-why-6}. Администратор Анна Петрова. Рефералы и заявки сохранены; log:puser:usr_8f21c4|create|user-cog|in|Был агентом|Причина: {#alp-why-6}. Администратор Анна Петрова; close; toast:{$.name} теперь локальный партнёр: есть в списке партнёров">Сделать партнёром</button>
+</hb-modal>
+<hb-modal id="a-merge" title="Объединить карточки" size="l" stack data-ctx="agent:usr_b7e310" data-roles="admin">
+  <table class="tbl tbl--stack"><thead><tr><th>Поле</th><th>Карточка 1</th><th>Карточка 2</th></tr></thead><tbody>
+    <tr><td data-label="Поле">ФИО</td><td data-label="Карточка 1">Марат Алиев</td><td data-label="Карточка 2">Марат Алиев</td></tr>
+    <tr><td data-label="Поле">User ID</td><td data-label="Карточка 1">usr_b7e310</td><td data-label="Карточка 2">usr_b7e399</td></tr>
+    <tr><td data-label="Поле">Email</td><td data-label="Карточка 1">marat.aliev@example.com</td><td data-label="Карточка 2">marat.a.old@example.com</td></tr>
+    <tr><td data-label="Поле">Телефон</td><td data-label="Карточка 1">+7 700 000 00 22</td><td data-label="Карточка 2">+7 700 000 00 22</td></tr>
+    <tr><td data-label="Поле">Регистрация</td><td data-label="Карточка 1">14.11.2026</td><td data-label="Карточка 2">02.09.2026</td></tr>
+    <tr><td data-label="Поле">Заявки</td><td data-label="Карточка 1">58481, HB-30195, rq_k2m91, HB-30160, HB-30193, 58333</td><td data-label="Карточка 2">HB-30324, 58487</td></tr>
+    <tr><td data-label="Поле">Выплаты</td><td data-label="Карточка 1">запрос 5 200,00 USD</td><td data-label="Карточка 2">ПК-20431, бонус 450</td></tr>
+  </tbody></table>
+  <hb-select id="mrg-main" label="Основная карточка" search="off"><hb-option value="marat.aliev@example.com" selected>Карточка 1: marat.aliev@example.com</hb-option><hb-option value="marat.a.old@example.com">Карточка 2: marat.a.old@example.com</hb-option></hb-select>
+  <p class="note">Заявки и выплаты обеих карточек перейдут в основную.</p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="a-merge-ok">Объединить</button>
+</hb-modal>
+<hb-confirm id="a-merge-ok" title="Объединить без возврата?" confirm="Объединить" data-ctx="agent:usr_b7e310" data-roles="admin" data-act="$.email=#mrg-main; $.merged=1; log:$|kind|users|in|Дубли объединены|Основная карточка: {#mrg-main}. Администратор Анна Петрова; close:a-merge; toast:Карточки объединены, заявки и выплаты в основной">Вторая карточка закроется. Разъединить карточки будет нельзя.</hb-confirm>
 <hb-modal id="a-contacts" title="Данные агента" data-f-title="Данные: {$.name}" size="w" stack data-roles="admin rpo mpo rm mi">
   <div class="hb-grid hb-grid--2">
     <hb-text-field id="ac-first" label="Имя" data-f="$.first" required></hb-text-field>
@@ -1174,8 +1283,9 @@
 <hb-modal id="a-resp" title="Назначить ответственного" size="s" stack data-roles="admin rpo mpo">
   <hb-select id="ar-resp" label="Ответственный" placeholder="Выберите сотрудника" data-f="$.resp"><hb-option mark="АМ" selected>Анна Мельник</hb-option><hb-option mark="МЛ">Марина Ли</hb-option><hb-option mark="ТС">Тимур Сайфуллин</hb-option></hb-select>
   <hb-switch form id="ar-onb" label="Онбординг пройден" data-f="$.onboarded"></hb-switch>
+  <hb-textarea id="ar-note" label="Комментарий к онбордингу" rows="2" data-f="$.onbNote" data-f-as="value"></hb-textarea>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#ar-resp; $.resp={#ar-resp}; $.onboarded=#ar-onb; log:$|resp|user-cog|in|Ответственный назначен|{#ar-resp}; toast:Ответственный: {#ar-resp}">Сохранить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#ar-resp; $.resp={#ar-resp}; $.onboarded=#ar-onb; $.onbNote=#ar-note; log:$|resp|user-cog|in|Ответственный назначен|{#ar-resp}; toast:Ответственный: {#ar-resp}">Сохранить</button>
 </hb-modal>
 
 <hb-modal id="a-exempt" title="Освободить агента" size="s" stack data-roles="admin rpo mpo rm mi">
@@ -1203,7 +1313,7 @@
   <button slot="foot" type="button" class="btn btn--acc" data-keep data-show-if="$.tgLink!=issued" data-act="$.tgLink=issued; log:$|bot|link|sys|Ссылка для Telegram-бота|Действует 7 суток; toast:Ссылка создана, скопируйте её">Создать ссылку</button>
 </hb-modal>
 <hb-confirm id="a-tgrev" title="Отозвать ссылку бота?" tone="danger" confirm="Отозвать" data-roles="admin rpo mpo rm mi" data-act="$.tgLink=none; log:$|bot|link|bad|Ссылка бота отозвана|Выданная ссылка не работает; toast:Ссылка бота отозвана">Выданная ссылка перестанет работать.</hb-confirm>
-<hb-confirm id="a-tgunbind" title="Отвязать Telegram-бота?" tone="danger" confirm="Отвязать" data-roles="admin rpo mpo rm mi" data-act="$.tgBot=off; $.tgLink=none; log:$|bot|unlink|bad|Бот отвязан|Уведомления в Telegram отключены; toast:Telegram-бот отвязан">Агент перестанет получать уведомления в Telegram. Подключить снова можно новой ссылкой.</hb-confirm>
+<hb-confirm id="a-tgunbind" title="Отвязать Telegram-бота?" confirm="Отвязать" data-roles="admin rpo mpo rm mi" data-act="$.tgBot=off; $.tgLink=none; log:$|bot|unlink|bad|Бот отвязан|Уведомления в Telegram отключены; toast:Telegram-бот отвязан">Агент перестанет получать уведомления в Telegram. Подключить снова можно новой ссылкой.</hb-confirm>
 <hb-confirm id="a-wa-tpl" title="Отправить шаблон в WhatsApp?" confirm="Отправить" data-roles="admin rpo mpo rm mi" data-act="log:$|wa|message-circle|wa|Шаблон WhatsApp|Отправлен сотруднику первым сообщением; toast:Шаблон отправлен в WhatsApp">Шаблон уйдёт сотруднику первым сообщением. <hb-info-tip text="Кнопка доступна, пока шаблон одобрен Meta"></hb-info-tip></hb-confirm>
 <hb-confirm id="a-open" title="Открыть закрытый вход?" confirm="Открыть" data-roles="admin rpo mpo mi" data-act="log:$|access|lock-open|in|Вход открыт|Сотрудник снова может войти; toast:Вход открыт">Сотрудник снова сможет войти в кабинет компании.</hb-confirm>
 <hb-modal id="a-indep" title="Сделать самостоятельным" size="s" stack data-roles="admin rpo">
@@ -1217,27 +1327,28 @@
   <hb-select label="Руководитель" required placeholder="Выберите руководителя"><hb-option>Ирина Соколова (Prime Realty)</hb-option><hb-option>Марат Алиев (Alma Invest)</hb-option></hb-select>
   <hb-file-pick hint="CSV или XLSX" accept=".csv,.xlsx"></hb-file-pick>
   <hb-check label="Согласие агентов получено"></hb-check>
+  <hb-select label="Если агент уже есть" search="off"><hb-option selected>Объединить</hb-option><hb-option>Пропустить строку</hb-option></hb-select>
   <hb-notice tone="ok" icon="eye" title="Предпросмотр без записи">Ход записи виден в «Журнале загрузок». <hb-info-tip text="Загрузка агентов и заявок. Согласие агентов на обработку данных обязательно. Файл сначала проверяется, затем пишется кусками в фоне"></hb-info-tip></hb-notice>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="toast:Файл принят в загрузку, результат появится в журнале загрузок">Проверить</button>
 </hb-modal>
 
 <hb-modal id="a-log" title="Журнал загрузок" size="w" stack data-roles="admin rpo">
-  <div class="row--gap" data-live-only><button type="button" class="btn btn--s" data-act="toast:Файл CSV сформирован: журнал загрузок"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button></div>
+  <div class="row--gap" data-live-only><button type="button" class="btn btn--s" data-act="toast:Файл CSV сформирован: журнал загрузок"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button><button type="button" class="btn btn--s" data-act="toast:Файл со строками с ошибками скачан"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать строки с ошибками</button></div>
   <hb-col-table id="a-log-t" label="Журнал загрузок">
     <hb-col key="d" label="Начата" width="150px"></hb-col>
     <hb-col key="f" label="Файл" primary width="minmax(160px, 1fr)"></hb-col>
     <hb-col key="r" label="Строк" numeric width="90px"></hb-col>
     <hb-col key="s" label="Состояние" width="150px"></hb-col>
     <hb-row key="g1" data-ent="upl:g1"><hb-cell><span class="hbct__l1">11.12.2026 15:02</span></hb-cell><hb-cell><span class="hbct__l1">agents-prime.csv</span></hb-cell><hb-cell><span class="hbct__l1">120</span></hb-cell><hb-cell><hb-badge tone="ok">Записано</hb-badge><span data-show-if="$.off=1"><hb-badge tone="muted">Отменена</hb-badge></span><button type="button" class="btn btn--s btn--quiet" data-hide-if="$.off=1" data-act="$.off=1; toast:Загрузка agents-prime.csv отменена, строк убрано: 120; undo">Отменить загрузку</button></hb-cell></hb-row>
-    <hb-row key="g2" data-ent="upl:g2"><hb-cell><span class="hbct__l1">12.12.2026 09:15</span></hb-cell><hb-cell><span class="hbct__l1">alma-leads.xlsx</span></hb-cell><hb-cell><span class="hbct__l1">48</span></hb-cell><hb-cell><hb-badge tone="warn">В процессе, 60%</hb-badge><span data-show-if="$.off=1"><hb-badge tone="muted">Отменена</hb-badge></span><button type="button" class="btn btn--s btn--quiet" data-hide-if="$.off=1" data-act="$.off=1; toast:Загрузка alma-leads.xlsx отменена, строк убрано: 48; undo">Отменить загрузку</button></hb-cell></hb-row>
+    <hb-row key="g2" data-ent="upl:g2"><hb-cell><span class="hbct__l1">12.12.2026 09:15</span></hb-cell><hb-cell><span class="hbct__l1">alma-leads.xlsx</span></hb-cell><hb-cell><span class="hbct__l1">48</span></hb-cell><hb-cell><hb-badge tone="warn">В процессе, 60%</hb-badge><span class="hbct__l2" data-hide-if="$.off=1">Осталось около 2 мин, сообщим в уведомлениях</span><span data-show-if="$.off=1"><hb-badge tone="muted">Отменена</hb-badge></span><button type="button" class="btn btn--s btn--quiet" data-hide-if="$.off=1" data-act="$.off=1; toast:Загрузка alma-leads.xlsx остановлена, строк убрано: 48; undo">Остановить</button></hb-cell></hb-row>
   </hb-col-table>
 </hb-modal>
 
 <hb-modal id="a-reqs" title="Запросы загрузки" size="w" stack data-roles="admin rpo">
   <hb-col-table id="a-reqs-t" label="Запросы загрузки">
     <hb-col key="d" label="Получен" width="150px"></hb-col>
-    <hb-col key="p" label="Партнёр" primary width="minmax(160px, 1fr)"></hb-col>
+    <hb-col key="p" label="Локальный партнёр" primary width="minmax(160px, 1fr)"></hb-col>
     <hb-col key="f" label="Файл" width="minmax(160px, 1fr)"></hb-col>
     <hb-row key="q1"><hb-cell><span class="hbct__l1">12.12.2026 08:40</span></hb-cell><hb-cell><span class="hbct__l1">Ирина Соколова</span></hb-cell><hb-cell><span class="hbct__l1">clients-dec.csv</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия запроса"><hb-item icon="upload" open="a-bulk" data-act="log:page:agenty-list|upload|upload|sys|Запрос загрузки принят|clients-dec.csv, Ирина Соколова">Загрузить</hb-item></hb-menu></hb-row>
@@ -1388,6 +1499,20 @@ window.addEventListener("input", function (e) {
   if (d) aeReset(d);
 }, true);
 </script>
+<script>
+/* шапка карточки называет ту же роль, что и остальные экраны */
+(function () {
+  function paint() {
+    Array.prototype.forEach.call(document.querySelectorAll('dialog[id^="a-card-"]'), function (d) {
+      var eb = d.querySelector(".drawer__eb");
+      if (eb && window.HBLive && window.HBLive.get(d.getAttribute("data-ent"), "asPartner") === "1") eb.textContent = "Локальный партнёр";
+    });
+  }
+  addEventListener("click", function () { setTimeout(paint, 200); });
+  addEventListener("load", function () { setTimeout(paint, 900); });
+})();
+</script>
+<script src="_shared/view-as.js"></script>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
 <!-- CHECK: строк прав 19/19, пунктов BIT-145 0/0, самописного: 0, исправлено: в mock-notes добавлена строка НУЖЕН КОМПОНЕНТ про дерево рефералов (hb-app-tree взят вместо отсутствующего компонента); ; нужны компоненты: чипы-фильтры с подсказкой под строкой, полноэкранная карточка агента, дерево рефералов; не исправить: нет -->
 <script>

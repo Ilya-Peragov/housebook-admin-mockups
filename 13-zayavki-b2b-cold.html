@@ -13,15 +13,15 @@
   </hb-select>
   <hb-date-range label="Передан" preset="last30" compact></hb-date-range>
   <hb-info-tip text="Период считается по дате, когда агент передал контакт. Он действует на сводку, плитки статусов и список. Страны у холодного контакта нет, поэтому фильтра страны тут нет."></hb-info-tip>
-  <button type="button" class="btn" data-open="cold-report" data-roles="admin fin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Сформировать отчёт</button>
-  <button type="button" class="btn" data-roles="admin rpo" data-act="toast:Файл CSV холодной базы сформирован"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button>
+  <button type="button" class="btn" data-open="cold-report" data-roles="admin fin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Отчёт</button>
+  <button type="button" class="btn" data-roles="admin rpo" data-act="toast:Файл CSV холодной базы сформирован"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>CSV</button>
   <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42"></hb-fresh>
 </div>
 
-<hb-notice tone="ok" icon="info" title="Контакты, переданные агентами списком">Заявки по ним - на вкладке <a href="12-zayavki-b2b.html">B2B агентов</a>. <hb-info-tip text="Контакты загружены вручную или из файла и зеркалятся в Bitrix24 как Request с типом Холодная база. Партнёрский отдел раздаёт их сотрудникам на обзвон и ведёт статусы. Контакт после передачи остаётся в базе для истории."></hb-info-tip></hb-notice>
+<hb-notice tone="ok" icon="info" title="Контакты, переданные агентами списком">Заявки по ним - на вкладке <a href="12-zayavki-b2b.html">B2B агентов</a>.</hb-notice>
 
 <hb-panel>
-  <hb-sec-head title="Сводка за месяц" tip="Контакты, которые агенты передали за период. Числа сходятся с плитками статусов: 214 = 96 ждут ответа + 78 в работе + 40 закрыто. График по неделям, последняя неделя неполная (12-13.12)."></hb-sec-head>
+  <hb-sec-head title="Сводка за месяц" tip="Контакты от агентов за период: 214 = 96 ждут ответа + 78 в работе + 40 закрыто. График по неделям, последняя неполная (12-13.12)."></hb-sec-head>
   <hb-kpi-grid cols="4">
     <hb-kpi label="Переданы" value="214" delta="+19%" note="к прошлому месяцу" spark="52,47,44,49,22" meaning="Контакты холодной базы, переданные агентами за период" formula="Число контактов по дате передачи" source="Request с типом Холодная база в Bitrix24"></hb-kpi>
     <hb-kpi label="Не поручены" value="58" tone="warn" note="из 214, никто не звонит" ring="27" tip="Контакты без сотрудника на обзвоне. Фильтр «Кто звонит: Никому не поручено» покажет их в списке."></hb-kpi>
@@ -52,23 +52,23 @@
 </div>
 <hb-list-screen id="cold-screen" label="Холодная база" sub-label="Подразделы B2B">
 <hb-option data-act="go:12-zayavki-b2b.html">Все</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Request</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Country Selection</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Project</hb-option><hb-option selected>Холодная база</hb-option><hb-option data-act="go:14-zayavki-b2b-clients.html">Клиенты</hb-option><hb-option data-act="go:95-zayavki-referral.html">Referral Leads</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Charlie AI</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Требуется сотрудник</hb-option>
-<div slot="head" class="row--gap" data-top><button type="button" class="btn" data-open="cold-report" data-roles="admin fin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Сформировать отчёт</button><button type="button" class="btn" data-roles="admin rpo" data-act="toast:Файл CSV холодной базы сформирован"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button><span class="note">Холодная база агентов: контакты без заявки</span></div>
-<hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки" for="cold-list" label="Фильтры холодной базы"><hb-filter data-l-field="dueState" label="Срок" all="Любой"><hb-option value="overdue">Просрочено</hb-option><hb-option value="soon">Скоро</hb-option><hb-option value="ok">В срок</hb-option></hb-filter><hb-filter data-l-field="hasNext" label="Следующий шаг" all="Все"><hb-option value="0">Без следующего шага</hb-option><hb-option value="1">Шаг записан</hb-option></hb-filter><hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter><hb-filter data-l-field="sourcer.name" label="Агент" all="Все агенты"><hb-option value="Ирина Соколова">Ирина Соколова</hb-option><hb-option value="Денис Орлов">Денис Орлов</hb-option><hb-option value="Марат Алиев">Марат Алиев</hb-option><hb-option value="Ольга Ким">Ольга Ким</hb-option></hb-filter><hb-filter data-l-field="source" label="Источник" all="Все источники"><hb-option value="Sourcer Portal">Sourcer Portal</hb-option></hb-filter><hb-filter data-l-field="form" label="Форма" all="Все формы"><hb-option value="Холодная база">Передача клиента</hb-option><hb-option value="Quick Transfer">Быстрая передача</hb-option></hb-filter><hb-filter data-l-field="caller" label="Кто звонит" all="Все">
-      <hb-option value="-">Никому не поручено</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option>
-    <hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option><hb-option value="Елена Ким">Елена Ким</hb-option><hb-option value="Мария Соколова">Мария Соколова</hb-option></hb-filter><hb-filter data-l-field="status" data-l-own label="Обзвон" all="Все">
-      <hb-option value="new">Новая</hb-option><hb-option value="answered">Ответил</hb-option><hb-option value="calling">Звонок</hb-option><hb-option value="nurturing">Прогрев</hb-option><hb-option value="converted">Передана</hb-option><hb-option value="closed">Закрыта</hb-option><hb-option value="lost">Отказ</hb-option>
-    </hb-filter><hb-filter data-l-text label="Кто общается" all="Любой способ">
-      <hb-option value="Voice AI Housebook">Voice AI Housebook</hb-option><hb-option value="Text AI Housebook">Text AI Housebook</hb-option><hb-option value="Сотрудник">Сотрудник</hb-option><hb-option value="Не определён">Не определён</hb-option>
-    </hb-filter></hb-list-filter-bar>
-<hb-bulk-bar slot="bulk" for="cold-list">
-    <hb-select id="cb-who" size="t" aria-label="Кому поручить обзвон" placeholder="Сотрудник" data-roles="admin rpo mi">
-      <hb-option value="Анна Петрова" mark="АП" meta="дежурный">Анна Петрова</hb-option><hb-option value="Илья Волков" mark="ИВ">Илья Волков</hb-option><hb-option value="Сергей Ким" mark="СК">Сергей Ким</hb-option><hb-option value="-">Убрать сотрудника</hb-option>
-    </hb-select>
-    <button type="button" class="btn btn--acc" data-mock-only data-open="cold-assign" data-roles="admin rpo mi">Назначить</button><button type="button" class="btn btn--acc" data-live-only data-roles="admin rpo mi" data-act="need:#cb-who; each:cold-list|$.caller=#cb-who\; log:$|partner|phone|in|Обзвон поручен|Сотрудник: {#cb-who}; toast:Обзвон поручен: {#cb-who}; undo">Назначить</button>
-    <span class="note" data-roles="mpo">Поручить обзвон списком может руководитель партнёрского отдела.</span>
-  </hb-bulk-bar>
+<div slot="head" class="row--gap" data-top><button type="button" class="btn" data-open="cold-report" data-roles="admin fin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Отчёт</button><button type="button" class="btn" data-roles="admin rpo" data-act="toast:Файл CSV холодной базы сформирован"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>CSV</button></div>
+<hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки" for="cold-list" label="Фильтры холодной базы">
+    <hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
+    <hb-filter data-l-field="source" label="Источник" all="Все"><hb-option value="Catalog">Catalog</hb-option><hb-option value="Facebook">Facebook</hb-option><hb-option value="Google">Google</hb-option><hb-option value="Homepage">Homepage</hb-option><hb-option value="Instagram">Instagram</hb-option><hb-option value="Sourcer Portal">Sourcer Portal</hb-option><hb-option value="Telegram">Telegram</hb-option><hb-option value="WhatsApp">WhatsApp</hb-option><hb-option value="Сайт||Форма сайта||Лендинг">Сайт</hb-option><hb-option value="-||">Не определён</hb-option></hb-filter>
+    <hb-filter data-l-field="cat" label="Категория" all="Все"><hb-option value="Messengers">Мессенджеры</hb-option><hb-option value="Social Media">Соцсети</hb-option><hb-option value="Platform">Платформа</hb-option><hb-option value="Landing Pages">Лендинги</hb-option><hb-option value="-||||Без классификации">Не определён</hb-option></hb-filter>
+    <hb-filter data-l-field="form" label="Форма" all="Все"><hb-option value="Blue Marina Quiz">Blue Marina Quiz</hb-option><hb-option value="Instagram DM">Instagram DM</hb-option><hb-option value="Personal Consultation Modal">Personal Consultation Modal</hb-option><hb-option value="Sourcer Transfer">Sourcer Transfer</hb-option><hb-option value="Telegram Bot">Telegram Bot</hb-option><hb-option value="Telegram Bot Чарли">Telegram Bot Чарли</hb-option><hb-option value="WhatsApp Sales Line">WhatsApp Sales Line</hb-option><hb-option value="Заявка на сайте">Заявка на сайте</hb-option><hb-option value="Квиз «Подбор виллы»">Квиз «Подбор виллы»</hb-option><hb-option value="-||">Не определён</hb-option></hb-filter>
+    <hb-filter data-l-field="mode" label="Режим связи" all="Все"><hb-option value="text-ai">Текст AI</hb-option><hb-option value="voice-ai">Голос AI</hb-option><hb-option value="staff">Сотрудник</hb-option></hb-filter>
+    <hb-filter data-l-field="partner" label="Партнёр" all="Все"><hb-option value="-||">Партнёр не назначен</hb-option></hb-filter>
+    <hb-filter data-l-field="owner" data-mine label="Ответственный" all="Все"><hb-option value="__me">Я</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option><hb-option value="Елена Ким">Елена Ким</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option></hb-filter>
+    <hb-filter data-l-field="type" data-more label="Тип" all="Все"><hb-option value="b2c">B2C</hb-option><hb-option value="b2b">B2B</hb-option></hb-filter>
+    <hb-filter data-l-field="provider" data-more label="Провайдер рекламы" all="Все"><hb-option value="MP-0038 (Tavrel Media)||Tavrel Media">Tavrel Media</hb-option><hb-option value="MP-0041 (Orbit Media)">Orbit Media</hb-option><hb-option value="GG-3304 (Google Ads)||Google Ads">Google Ads</hb-option><hb-option value="YD-2150 (Яндекс Директ)||Яндекс Директ">Яндекс Директ</hb-option><hb-option value="-||||не рекламная заявка">Не определён</hb-option></hb-filter>
+    <hb-filter data-l-field="platform" data-more label="Площадка" all="Все"><hb-option value="FB-8812 (Facebook Ads)||Facebook">Facebook Ads</hb-option><hb-option value="IG-5520 (Instagram Ads)">Instagram Ads</hb-option><hb-option value="GG-3304 (Google Ads)">Google Ads</hb-option><hb-option value="YD-2150 (Яндекс Директ)">Яндекс Директ</hb-option><hb-option value="-||||не рекламная заявка">Не определён</hb-option></hb-filter>
+    <hb-filter data-l-field="sourcer" data-more label="Агент" all="Все"><hb-option value="agent:usr_w4b2n9">Артём Белов</hb-option><hb-option value="agent:usr_d19a03">Денис Орлов</hb-option><hb-option value="agent:usr_a1c9f2">Ирина Соколова</hb-option><hb-option value="agent:usr_b7e310">Марат Алиев</hb-option><hb-option value="agent:usr_c04d77">Ольга Ким</hb-option></hb-filter>
+  </hb-list-filter-bar>
+  <div slot="filters" data-views="p13-cold-list" data-views-for="cold-list"></div>
 <hb-view key="list" label="Список" icon="list" selected>
-<hb-col-table data-pin data-cols id="cold-list" label="Холодная база агентов" selectable pick-roles="admin rpo mi" sortable min-width="1150px">
+<hb-col-table data-pin data-cols id="cold-list" label="Холодная база агентов" sortable min-width="1150px">
 
       <hb-col key="client" label="Клиент" primary width="minmax(150px, 1fr)"></hb-col>
       <hb-col key="wait" label="Ждёт" width="90px" data-off></hb-col>
@@ -157,7 +157,7 @@
 </hb-drawer>
 
 <!-- Окно «Сформировать отчёт»: агент и период «с - по» -->
-<hb-report-dialog id="cold-report" title="Отчёт: холодная база" export="Выгрузить" export-roles="admin rpo" preset="custom" size="w">
+<hb-report-dialog id="cold-report" close title="Отчёт: холодная база" export="Выгрузить" export-roles="admin rpo" preset="custom" size="w">
   <hb-remote-select label="Агент" source="/api/admin/applications/sourcers" placeholder="Выберите агента" required>
     <hb-option mark="ИС" meta="Prime Realty" selected>Ирина Соколова</hb-option><hb-option mark="МА" meta="Alma Invest">Марат Алиев</hb-option><hb-option mark="ОК" meta="Kim Estate">Ольга Ким</hb-option><hb-option mark="ДО" meta="Orlov Estate">Денис Орлов</hb-option>
   </hb-remote-select>
@@ -178,7 +178,7 @@
     <hb-option value="7">Закрыта</hb-option>
     <hb-option value="4" tone="err">Отказ</hb-option>
   </hb-bar-list>
-  <hb-share-bar heading="Способ связи" label="Способ связи" total="48">
+  <hb-share-bar heading="Режим связи" label="Режим связи" total="48">
     <hb-option value="18" tone="2">Voice AI Housebook</hb-option>
     <hb-option value="21" tone="1">Text AI Housebook</hb-option>
     <hb-option value="6" tone="3" note="12%">Сотрудник</hb-option>

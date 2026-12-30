@@ -7,6 +7,19 @@
 
 <div id="ob-top" class="stack" data-live-only>
 <div id="ob-s1" class="kpis kpis--2 ob-s1" data-roles="rpo mpo"></div>
+<p id="ob-mine" data-roles="admin rpo mpo mi" style="display:none"><a href="07-zayavki-sorting.html?f=sorting-list|req,app.r07=1%20%26%20req,app.owner=__me">Мои заявки: <b data-cnt-now="req,app.r07=1 &amp; req,app.owner=__me">0</b></a></p>
+<script>
+/* строка «Мои заявки: N»: число и ссылка для роли страницы; своих нет - строки нет */
+(function () {
+  var who = { admin: "Анна Петрова", rpo: "Илья Волков", mpo: "Сергей Ким", mi: "Роман Исаев" }, role = "admin";
+  try { role = localStorage.getItem("hbmock-role") || "admin"; } catch (e) { /* без хранилища администратор */ }
+  var row = document.getElementById("ob-mine"), a = row.querySelector("a"), n = row.querySelector("b"), me = who[role] || "-";
+  a.setAttribute("href", a.getAttribute("href").replace("__me", encodeURIComponent(me)));
+  n.setAttribute("data-cnt-now", n.getAttribute("data-cnt-now").replace("__me", me));
+  function show() { row.style.display = Number(n.textContent) > 0 ? "" : "none"; }
+  new MutationObserver(show).observe(n, { childList: true, characterData: true, subtree: true });
+})();
+</script>
 <hb-panel id="ob-alert-tasks" title="Задачи из тревог" hidden><div class="stack stack--s" id="ob-alert-tasks-box"></div></hb-panel>
 <hb-panel id="ob-money" title="Деньги: что ждёт решения" hidden><div id="ob-money-box"></div></hb-panel>
 <hb-panel title="Моя работа сегодня">
@@ -73,7 +86,7 @@
       <hb-row key="apps" data-ent="ovr:apps" data-roles="admin rpo mpo mi">
         <hb-cell><span class="hbct__l1">Заявки на подключение</span><span class="hbct__l2">2 тестовые не в счёт</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="warn" data-cnt="appl.state=new,review">живых: 3</hb-badge></hb-cell>
-        <hb-cell><a class="btn btn--s" href="32-partnery-applications.html" data-roles="admin rpo mpo mi">Открыть</a></hb-cell>
+        <hb-cell><a class="btn btn--s" href="32-partnery-applications.html?go=step" data-roles="admin rpo mpo mi">Открыть</a></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Заявки на подключение" data-live-only><hb-item icon="clock" data-hb-proxy data-defer="day">Убрать до завтра, 09:00</hb-item><hb-item icon="eye-off" data-hb-proxy data-defer="grow">Пока число не вырастет</hb-item></hb-menu>
       </hb-row>
       <hb-row key="wait" data-ent="ovr:wait" data-roles="admin rpo mpo">
@@ -142,7 +155,7 @@
       <hb-row key="pq" data-ent="ovr:pq" data-roles="admin rpo mpo rm mi" data-live-only>
         <hb-cell><span class="hbct__l1">Обращения партнёров</span><span class="hbct__l2">ждут ответа</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="warn" data-cnt="pq.state=wait">обращений: 2</hb-badge></hb-cell>
-        <hb-cell><a class="btn btn--s" href="30-partnery-list.html?jump=pq" data-roles="admin rpo mpo rk rm mar mi">Открыть</a></hb-cell>
+        <hb-cell><a class="btn btn--s" href="30-partnery-list.html?go=inbox" data-roles="admin rpo mpo rk rm mar mi">Открыть</a></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Обращения партнёров" data-live-only><hb-item icon="clock" data-hb-proxy data-defer="day">Убрать до завтра, 09:00</hb-item><hb-item icon="eye-off" data-hb-proxy data-defer="grow">Пока число не вырастет</hb-item></hb-menu>
       </hb-row>
     </hb-col-table>
@@ -161,7 +174,7 @@
   </hb-select>
   <button type="button" class="btn" data-act="log:page:obzor-svodka|refresh|refresh|sys|Сводка обновлена|Период {ovp:svodka.period}, страна {ovp:svodka.country}; toast:Сводка обновлена: {ovp:svodka.period}, {ovp:svodka.country}"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
   <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42"></hb-fresh>
-  <hb-info-tip text="Период и страна попадают в адрес страницы, ссылку можно переслать. От них зависят заявки, пользователи и здоровье платформы. Сайты агентов страну не учитывают; очередь и каталог показывают состояние на сегодня. Ничего не записывается."></hb-info-tip>
+  <hb-info-tip text="Период и страна пишутся в адрес, ссылку можно переслать. Они действуют на заявки, пользователей и здоровье платформы, но не на сайты агентов, очередь и каталог."></hb-info-tip>
 </div>
 
 <hb-kpi-grid data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=Все страны" cols="4">
@@ -360,7 +373,7 @@
 
 
 <hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=Все страны" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Эта неделя" values="42,24,26,32,35,29,26" name2="Прошлая неделя" values2="30,31,21,24,31,29,25" labels="06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -382,7 +395,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=ОАЭ" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: ОАЭ."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны ОАЭ открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Эта неделя" values="15,21,12,17,11,15,11" name2="Прошлая неделя" values2="14,16,13,13,9,14,17" labels="06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -400,7 +413,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=Таиланд" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Таиланд."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Таиланд открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Эта неделя" values="8,8,7,9,5,7,10" name2="Прошлая неделя" values2="5,6,7,9,7,5,10" labels="06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -418,7 +431,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=Испания" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Испания."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Испания открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Эта неделя" values="5,7,7,6,4,5,4" name2="Прошлая неделя" values2="6,5,6,6,4,6,4" labels="06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -436,7 +449,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=Турция" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Турция."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Турция открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Эта неделя" values="2,2,2,1,1,2,2" name2="Прошлая неделя" values2="1,2,2,1,2,2,1" labels="06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -454,7 +467,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=Кипр" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Кипр."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Кипр открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Эта неделя" values="1,1,2,1,1,1,1" name2="Прошлая неделя" values2="2,1,1,1,1,1,1" labels="06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -472,7 +485,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=Все страны" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот месяц" values="31,32,28,27,23,21,36,32,25,31,29,32,22,33,38,34,25,38,34,35,26,37,24,29,29,34,37,24,34,33" name2="Прошлый месяц" values2="31,24,37,20,33,27,34,28,37,20,29,23,20,24,22,38,36,27,19,23,32,22,32,21,33,22,37,20,27,32" labels="13.11|14.11|15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -494,7 +507,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=ОАЭ" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: ОАЭ."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны ОАЭ открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот месяц" values="10,20,12,18,12,15,11,12,14,12,16,15,11,16,14,15,19,19,12,18,14,18,16,16,12,13,14,17,13,11" name2="Прошлый месяц" values2="14,10,17,13,14,10,11,14,10,16,12,11,18,18,12,9,11,18,14,13,15,18,9,15,15,16,11,15,15,13" labels="13.11|14.11|15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -512,7 +525,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=Таиланд" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Таиланд."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Таиланд открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот месяц" values="6,9,9,8,5,9,9,9,9,7,9,6,7,7,7,10,8,5,5,10,10,9,8,9,6,9,7,7,5,7" name2="Прошлый месяц" values2="9,7,8,8,6,6,9,8,5,6,5,8,10,6,7,6,7,5,10,8,9,8,10,7,10,7,10,6,5,8" labels="13.11|14.11|15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -530,7 +543,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=Испания" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Испания."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Испания открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот месяц" values="4,6,6,7,7,7,7,4,5,4,5,5,6,7,5,6,7,4,7,5,5,4,5,4,4,6,5,5,6,4" name2="Прошлый месяц" values2="7,6,4,6,5,6,4,6,3,7,3,4,5,6,5,6,6,6,4,3,4,3,6,7,5,4,7,4,3,4" labels="13.11|14.11|15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -548,7 +561,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=Турция" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Турция."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Турция открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот месяц" values="2,1,2,2,2,1,2,1,1,2,2,1,1,2,2,2,1,2,2,1,2,2,2,2,2,2,1,2,2,2" name2="Прошлый месяц" values2="1,1,2,1,2,2,2,1,1,1,1,2,1,1,2,2,2,2,2,2,1,2,2,1,2,2,2,2,1,1" labels="13.11|14.11|15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -566,7 +579,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=Кипр" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Кипр."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Кипр открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот месяц" values="1,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1" name2="Прошлый месяц" values2="2,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1" labels="13.11|14.11|15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -584,7 +597,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=Все страны" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот квартал" values="178,263,172,191,196,287,172,232,184,218,239,282,193" name2="Прошлый квартал" values2="236,230,132,251,261,164,239,182,153,228,174,156,169" labels="19.09|26.09|03.10|10.10|17.10|24.10|31.10|07.11|14.11|21.11|28.11|05.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -606,7 +619,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=ОАЭ" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: ОАЭ."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны ОАЭ открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот квартал" values="127,68,123,121,74,130,127,130,118,109,65,81,65" name2="Прошлый квартал" values2="74,95,94,126,71,72,76,110,97,88,112,121,126" labels="19.09|26.09|03.10|10.10|17.10|24.10|31.10|07.11|14.11|21.11|28.11|05.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -624,7 +637,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=Таиланд" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Таиланд."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Таиланд открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот квартал" values="59,66,66,48,40,58,73,45,54,51,44,44,60" name2="Прошлый квартал" values2="38,64,57,62,68,59,41,39,36,44,47,56,51" labels="19.09|26.09|03.10|10.10|17.10|24.10|31.10|07.11|14.11|21.11|28.11|05.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -642,7 +655,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=Испания" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Испания."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Испания открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот квартал" values="35,34,48,48,50,27,49,41,27,31,32,36,41" name2="Прошлый квартал" values2="44,45,30,34,28,33,26,32,40,35,37,39,35" labels="19.09|26.09|03.10|10.10|17.10|24.10|31.10|07.11|14.11|21.11|28.11|05.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -660,7 +673,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=Турция" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Турция."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Турция открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот квартал" values="15,16,12,12,9,11,9,11,10,16,11,12,13" name2="Прошлый квартал" values2="13,8,14,7,14,8,14,8,14,10,7,10,14" labels="19.09|26.09|03.10|10.10|17.10|24.10|31.10|07.11|14.11|21.11|28.11|05.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -678,7 +691,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=Кипр" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Кипр."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Кипр открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот квартал" values="10,9,9,6,6,8,10,6,8,9,9,6,9" name2="Прошлый квартал" values2="7,7,5,9,5,9,10,6,9,7,6,5,10" labels="19.09|26.09|03.10|10.10|17.10|24.10|31.10|07.11|14.11|21.11|28.11|05.12|12.12"></hb-line-chart>
     <div class="stack">
@@ -696,7 +709,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=Все страны" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот год" values="1239,732,1119,937,652,1058,977,871,1202,1120,704,719" name2="Прошлый год" values2="666,1120,749,904,1011,668,779,1134,1059,1091,605,903" labels="янв|фев|мар|апр|май|июн|июл|авг|сен|окт|ноя|дек"></hb-line-chart>
     <div class="stack">
@@ -718,7 +731,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=ОАЭ" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: ОАЭ."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны ОАЭ открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот год" values="471,447,578,462,557,453,298,490,431,320,400,493" name2="Прошлый год" values2="416,550,367,332,414,375,610,383,423,553,464,356" labels="янв|фев|мар|апр|май|июн|июл|авг|сен|окт|ноя|дек"></hb-line-chart>
     <div class="stack">
@@ -736,7 +749,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=Таиланд" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Таиланд."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Таиланд открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот год" values="305,190,256,277,245,217,300,245,274,157,235,158" name2="Прошлый год" values2="262,154,189,221,258,233,179,259,136,230,222,233" labels="янв|фев|мар|апр|май|июн|июл|авг|сен|окт|ноя|дек"></hb-line-chart>
     <div class="stack">
@@ -754,7 +767,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=Испания" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Испания."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Испания открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот год" values="231,140,189,148,162,148,118,188,211,140,162,175" name2="Прошлый год" values2="118,162,168,182,178,117,122,111,183,191,104,160" labels="янв|фев|мар|апр|май|июн|июл|авг|сен|окт|ноя|дек"></hb-line-chart>
     <div class="stack">
@@ -772,7 +785,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=Турция" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Турция."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Турция открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот год" values="69,58,41,43,74,52,61,46,38,55,44,54" name2="Прошлый год" values2="48,35,57,54,46,46,44,68,54,51,48,54" labels="янв|фев|мар|апр|май|июн|июл|авг|сен|окт|ноя|дек"></hb-line-chart>
     <div class="stack">
@@ -790,7 +803,7 @@
   </div>
 </hb-panel>
 <hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=Кипр" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны. Только числа, без контактов. Строка страны открывает список заявок. Страна: Кипр."></hb-sec-head>
+  <hb-sec-head title="Заявки клиентов" tip="Считаются Подбор страны, Проект и Заявка клиента без страны, только числа. Строка страны Кипр открывает список заявок."></hb-sec-head>
   <div class="ov-grid">
     <hb-line-chart label="Заявки по дням" name="Этот год" values="33,30,33,39,32,37,32,43,30,39,33,43" name2="Прошлый год" values2="24,40,30,42,38,23,36,34,25,33,31,37" labels="янв|фев|мар|апр|май|июн|июл|авг|сен|окт|ноя|дек"></hb-line-chart>
     <div class="stack">
@@ -1217,621 +1230,9 @@
   </hb-kpi-grid>
 </hb-panel>
 
-<hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=Все страны" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="38" delta="+14%" note="возвратов 12" spark="6,7,5,4,4,6,6"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="4" delta="0" note="возвратов 1" spark="1,0,0,0,1,1,1"></hb-kpi>
-    <hb-kpi label="Застройщики" value="2" delta="+1" note="возвратов 0" spark="1,0,1,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="21" value2="3" open="who-country">ОАЭ</hb-option>
-        <hb-option value="9" value2="1" open="who-country">Таиланд</hb-option>
-        <hb-option value="6" value2="0" open="who-country">Испания</hb-option>
-        <hb-option value="1" value2="0" open="who-country">Турция</hb-option>
-        <hb-option value="1" value2="0" open="who-country">Кипр</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="29" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="17" open="who-tool">Подборки</hb-option>
-        <hb-option value="11" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=ОАЭ" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="21" delta="+8%" note="возвратов 7" spark="2,2,4,3,4,3,3"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="3" delta="+2" note="возвратов 1" spark="0,0,1,1,0,1,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="1" delta="+1" note="возвратов 0" spark="0,0,0,0,0,1,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="21" value2="3" open="who-country">ОАЭ</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="14" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="8" open="who-tool">Подборки</hb-option>
-        <hb-option value="5" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=Таиланд" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="9" delta="+12%" note="возвратов 3" spark="1,1,1,2,1,1,2"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="1" delta="+1" note="возвратов 0" spark="0,0,0,0,1,0,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="1" delta="0" trend="flat" note="возвратов 0" spark="0,0,0,0,0,0,1"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="9" value2="1" open="who-country">Таиланд</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="7" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="4" open="who-tool">Подборки</hb-option>
-        <hb-option value="3" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=Испания" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="6" delta="+7%" note="возвратов 2" spark="1,1,1,1,1,0,1"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="0" delta="+1" note="возвратов 0" spark="0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="0" delta="0" trend="flat" note="возвратов 0" spark="0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="6" value2="0" open="who-country">Испания</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="5" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="3" open="who-tool">Подборки</hb-option>
-        <hb-option value="2" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=Турция" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="1" delta="+12%" note="возвратов 0" spark="0,0,1,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="0" delta="+1" note="возвратов 0" spark="0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="0" delta="0" trend="flat" note="возвратов 0" spark="0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="1" value2="0" open="who-country">Турция</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="1" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="1" open="who-tool">Подборки</hb-option>
-        <hb-option value="1" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Неделя; ovp:svodka.country=Кипр" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="1" delta="+2%" note="возвратов 0" spark="0,0,1,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="0" delta="0" note="возвратов 0" spark="0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="0" delta="+2" note="возвратов 0" spark="0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="1" value2="0" open="who-country">Кипр</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="1" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="1" open="who-tool">Подборки</hb-option>
-        <hb-option value="0" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=Все страны" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="137" delta="+9%" note="возвратов 44" spark="3,7,3,6,4,4,7,3,5,6,7,4,5,3,4,4,2,3,4,4,6,6,4,7,6,4,6,3,5,2"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="14" delta="+1" note="возвратов 4" spark="1,0,0,1,1,1,1,1,0,0,0,0,1,1,0,1,1,0,0,0,1,0,0,0,0,1,1,0,0,1"></hb-kpi>
-    <hb-kpi label="Застройщики" value="7" delta="+1" note="возвратов 0" spark="0,0,0,1,0,0,0,0,1,0,1,1,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="76" value2="8" open="who-country">ОАЭ</hb-option>
-        <hb-option value="32" value2="3" open="who-country">Таиланд</hb-option>
-        <hb-option value="22" value2="1" open="who-country">Испания</hb-option>
-        <hb-option value="4" value2="1" open="who-country">Турция</hb-option>
-        <hb-option value="3" value2="1" open="who-country">Кипр</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="102" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="60" open="who-tool">Подборки</hb-option>
-        <hb-option value="38" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=ОАЭ" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="76" delta="+10%" note="возвратов 24" spark="2,3,2,3,2,3,2,4,4,3,3,3,2,2,1,4,1,3,3,3,2,1,1,4,4,1,1,3,3,3"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="8" delta="0" note="возвратов 2" spark="0,0,0,0,0,1,0,1,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,1,0,1,0,1,0,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="3" delta="+2" note="возвратов 0" spark="0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="76" value2="8" open="who-country">ОАЭ</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="49" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="29" open="who-tool">Подборки</hb-option>
-        <hb-option value="18" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=Таиланд" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="32" delta="+12%" note="возвратов 10" spark="1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,0,1,1,2,1,1,1,1,1,1,1,1,1"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="3" delta="+1" note="возвратов 1" spark="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1"></hb-kpi>
-    <hb-kpi label="Застройщики" value="2" delta="+2" note="возвратов 0" spark="1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="32" value2="3" open="who-country">Таиланд</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="26" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="15" open="who-tool">Подборки</hb-option>
-        <hb-option value="10" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=Испания" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="22" delta="+13%" note="возвратов 7" spark="0,1,1,1,1,1,1,1,0,1,1,1,0,1,1,0,1,1,1,1,0,1,1,0,0,1,1,1,0,1"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="1" delta="0" note="возвратов 0" spark="0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="1" delta="+1" note="возвратов 0" spark="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="22" value2="1" open="who-country">Испания</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="18" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="11" open="who-tool">Подборки</hb-option>
-        <hb-option value="7" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=Турция" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="4" delta="+3%" note="возвратов 1" spark="1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="1" delta="+2" note="возвратов 0" spark="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="0" delta="+1" note="возвратов 0" spark="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="4" value2="1" open="who-country">Турция</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="6" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="3" open="who-tool">Подборки</hb-option>
-        <hb-option value="2" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Месяц,Свои даты; ovp:svodka.country=Кипр" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="3" delta="+2%" note="возвратов 1" spark="1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="1" delta="0" note="возвратов 0" spark="0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="0" delta="+1" note="возвратов 0" spark="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="3" value2="1" open="who-country">Кипр</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="4" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="2" open="who-tool">Подборки</hb-option>
-        <hb-option value="1" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=Все страны" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="359" delta="+8%" note="возвратов 115" spark="31,33,28,22,22,25,26,37,21,37,29,24,24"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="39" delta="+1" note="возвратов 10" spark="4,1,4,2,4,4,1,6,2,2,3,3,3"></hb-kpi>
-    <hb-kpi label="Застройщики" value="18" delta="0" trend="flat" note="возвратов 0" spark="2,1,1,2,2,1,1,1,2,1,2,0,2"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="198" value2="24" open="who-country">ОАЭ</hb-option>
-        <hb-option value="85" value2="8" open="who-country">Таиланд</hb-option>
-        <hb-option value="57" value2="3" open="who-country">Испания</hb-option>
-        <hb-option value="10" value2="2" open="who-country">Турция</hb-option>
-        <hb-option value="9" value2="2" open="who-country">Кипр</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="277" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="163" open="who-tool">Подборки</hb-option>
-        <hb-option value="105" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=ОАЭ" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="198" delta="+10%" note="возвратов 63" spark="21,13,13,10,13,14,15,13,17,22,15,21,11"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="24" delta="+1" note="возвратов 6" spark="2,1,0,2,2,2,2,3,1,3,1,3,2"></hb-kpi>
-    <hb-kpi label="Застройщики" value="9" delta="0" trend="flat" note="возвратов 0" spark="1,0,1,0,1,1,1,1,1,0,1,0,1"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="198" value2="24" open="who-country">ОАЭ</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="132" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="78" open="who-tool">Подборки</hb-option>
-        <hb-option value="50" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=Таиланд" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="85" delta="+8%" note="возвратов 27" spark="5,5,5,8,10,4,3,8,9,6,4,9,9"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="8" delta="+2" note="возвратов 2" spark="1,0,1,0,1,0,0,1,1,1,1,0,1"></hb-kpi>
-    <hb-kpi label="Застройщики" value="5" delta="0" trend="flat" note="возвратов 0" spark="1,0,0,0,1,1,0,1,0,0,0,1,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="85" value2="8" open="who-country">Таиланд</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="70" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="41" open="who-tool">Подборки</hb-option>
-        <hb-option value="26" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=Испания" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="57" delta="+3%" note="возвратов 18" spark="5,2,6,6,4,3,6,4,6,3,5,4,3"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="3" delta="+2" note="возвратов 1" spark="1,0,0,0,0,0,0,1,0,1,0,0,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="3" delta="+1" note="возвратов 0" spark="0,1,1,1,0,0,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="57" value2="3" open="who-country">Испания</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="49" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="29" open="who-tool">Подборки</hb-option>
-        <hb-option value="19" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=Турция" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="10" delta="+13%" note="возвратов 3" spark="1,1,1,1,1,1,1,0,1,0,0,1,1"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="2" delta="0" note="возвратов 0" spark="1,1,0,0,0,0,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="1" delta="0" trend="flat" note="возвратов 0" spark="0,0,0,1,0,0,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="10" value2="2" open="who-country">Турция</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="16" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="9" open="who-tool">Подборки</hb-option>
-        <hb-option value="6" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Квартал; ovp:svodka.country=Кипр" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="9" delta="+4%" note="возвратов 3" spark="0,0,1,1,1,0,1,1,1,1,1,1,0"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="2" delta="0" note="возвратов 0" spark="0,0,0,1,0,1,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="1" delta="+1" note="возвратов 0" spark="0,1,0,0,0,0,0,0,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="9" value2="2" open="who-country">Кипр</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="10" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="6" open="who-tool">Подборки</hb-option>
-        <hb-option value="4" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=Все страны" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="1151" delta="+7%" note="возвратов 368" spark="96,90,120,54,122,107,62,81,87,112,125,95"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="122" delta="+2" note="возвратов 30" spark="10,2,6,10,4,18,20,9,6,13,10,14"></hb-kpi>
-    <hb-kpi label="Застройщики" value="60" delta="0" trend="flat" note="возвратов 0" spark="6,6,3,6,3,5,2,2,5,10,5,7"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="636" value2="75" open="who-country">ОАЭ</hb-option>
-        <hb-option value="273" value2="25" open="who-country">Таиланд</hb-option>
-        <hb-option value="182" value2="8" open="who-country">Испания</hb-option>
-        <hb-option value="30" value2="7" open="who-country">Турция</hb-option>
-        <hb-option value="30" value2="7" open="who-country">Кипр</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="847" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="496" open="who-tool">Подборки</hb-option>
-        <hb-option value="321" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=ОАЭ" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="636" delta="+9%" note="возвратов 204" spark="45,36,49,43,43,58,50,65,68,38,65,76"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="75" delta="+1" note="возвратов 19" spark="10,4,9,1,1,4,7,2,8,13,6,10"></hb-kpi>
-    <hb-kpi label="Застройщики" value="28" delta="+1" note="возвратов 0" spark="1,2,2,1,4,3,2,1,3,3,2,4"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="636" value2="75" open="who-country">ОАЭ</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="403" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="237" open="who-tool">Подборки</hb-option>
-        <hb-option value="153" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=Таиланд" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="273" delta="+8%" note="возвратов 87" spark="28,32,26,20,26,25,12,31,16,17,13,27"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="25" delta="+1" note="возвратов 6" spark="2,2,2,0,1,2,3,3,4,4,2,0"></hb-kpi>
-    <hb-kpi label="Застройщики" value="15" delta="+1" note="возвратов 0" spark="2,2,0,2,1,1,2,2,1,1,0,1"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="273" value2="25" open="who-country">Таиланд</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="214" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="125" open="who-tool">Подборки</hb-option>
-        <hb-option value="81" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=Испания" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="182" delta="+4%" note="возвратов 58" spark="16,18,21,9,20,13,21,9,12,15,18,10"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="8" delta="+2" note="возвратов 2" spark="1,1,1,1,0,1,0,1,1,0,0,1"></hb-kpi>
-    <hb-kpi label="Застройщики" value="11" delta="+2" note="возвратов 0" spark="0,1,1,0,0,2,2,1,1,1,1,1"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="182" value2="8" open="who-country">Испания</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="151" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="88" open="who-tool">Подборки</hb-option>
-        <hb-option value="57" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=Турция" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="30" delta="+3%" note="возвратов 10" spark="3,4,3,2,2,3,3,2,2,1,3,2"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="7" delta="+1" note="возвратов 2" spark="1,1,1,0,0,1,0,0,1,1,0,1"></hb-kpi>
-    <hb-kpi label="Застройщики" value="3" delta="+1" note="возвратов 0" spark="0,0,0,0,0,1,1,0,0,0,1,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="30" value2="7" open="who-country">Турция</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="47" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="28" open="who-tool">Подборки</hb-option>
-        <hb-option value="18" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
-</hb-panel>
-<hb-panel data-show-if="ovp:svodka.period=Год; ovp:svodka.country=Кипр" data-roles="admin rpo mpo rm mar mi">
-  <hb-sec-head title="Пользователи" tip="Регистрации и возвраты за период. Контактов здесь нет. Строка открывает список людей."></hb-sec-head>
-  <hb-kpi-grid cols="4">
-    <hb-kpi label="Агенты" value="30" delta="+13%" note="возвратов 10" spark="1,2,4,3,2,2,4,3,2,3,3,1"></hb-kpi>
-    <hb-kpi label="Локальные партнёры" value="7" delta="0" note="возвратов 2" spark="1,1,1,1,0,0,1,0,0,1,0,1"></hb-kpi>
-    <hb-kpi label="Застройщики" value="2" delta="+1" note="возвратов 0" spark="0,0,0,0,1,0,1,0,0,0,0,0"></hb-kpi>
-    <hb-kpi label="Отключены сейчас" value="9" tone="warn" note="агенты и партнёры" data-cnt="agent.status=blocked,suspended,off"></hb-kpi>
-  </hb-kpi-grid>
-  <div class="ov-grid ov-grid--even">
-    <div class="stack">
-      <h3 class="h5">Страны агентов и партнёров</h3>
-      <hb-bar-list label="Страны агентов и партнёров" name="Агенты" name2="Партнёры" stack>
-        <hb-option value="30" value2="7" open="who-country">Кипр</hb-option>
-      </hb-bar-list>
-    </div>
-    <div class="stack">
-      <h3 class="h5">Инструменты за период</h3>
-      <hb-bar-list label="Инструменты за период" name="Пользователей">
-        <hb-option value="32" open="who-tool">Передача клиента</hb-option>
-        <hb-option value="18" open="who-tool">Подборки</hb-option>
-        <hb-option value="12" open="who-tool">Сайт агента</hb-option>
-      </hb-bar-list>
-    </div>
-  </div>
+<hb-panel data-roles="admin rpo mpo rm mar mi">
+  <hb-sec-head title="Люди на платформе" tip="Регистрации, возвраты, удержание и отключённые. Контактов здесь нет."></hb-sec-head>
+  <div class="stack" id="people-box"></div>
 </hb-panel>
 
 <hb-panel data-show-if="ovp:svodka.period=Неделя" data-roles="admin rpo mpo">
@@ -1952,7 +1353,7 @@
   <hb-notice tone="err" title="Исходящие в Bitrix стоят: в очереди 40">Самое старое ждёт больше часа. Откройте «Интеграции» и повторите отправку.</hb-notice>
   <hb-notice tone="err" title="Блок здоровья не загрузился" data-roles="admin rk mk rm mar">Остальная сводка на него не опирается.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-notice>
   <hb-loading shape="tiles"></hb-loading>
-  <hb-empty icon="inbox" title="За период ничего нет">Плитки и графики показывают нули, строки очереди на месте.</hb-empty>
+  <hb-empty icon="inbox" title="За 15 ноя - 14 дек ничего нет">Плитки и графики показывают нули, строки очереди на месте.</hb-empty>
   <hb-empty kind="error" title="Не удалось загрузить сводку" compact>Сервер не ответил.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
   <hb-notice tone="ok" title="Telegram подключён" data-roles="admin">Уведомления приходят в Telegram. <hb-info-tip text="Отключить можно здесь или в «Моём аккаунте». Карточка подключения с Обзора уходит."></hb-info-tip><button slot="action" type="button" class="btn btn--s" data-open="tg-off" data-roles="admin">Отключить</button></hb-notice>
   <hb-kpi-grid cols="4">
@@ -1965,7 +1366,7 @@
   <hb-text-field id="tg-code" label="Код привязки" value="HB-4821-7730"></hb-text-field>
   <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-roles="admin" data-act="need:#tg-code; obtg:main.on=1; log:page:obzor-svodka|tg|send|ai|Telegram подключён|Бот привязан по коду {#tg-code}; toast:Бот открыт, привязка по коду {#tg-code} выполнена: Telegram подключён">Открыть бота</button>
 </hb-modal>
-<hb-confirm id="tg-off" title="Отключить Telegram-бота?" tone="danger" confirm="Отключить" data-act="obtg:main.on=0; log:page:obzor-svodka|tg|bell-off|sys|Telegram отключён|Уведомления в Telegram больше не приходят; toast:Telegram отключён, уведомления в Telegram не приходят">Бот перестанет писать вам уведомления. Подключить его можно снова.</hb-confirm>
+<hb-confirm id="tg-off" title="Отключить Telegram-бота?" confirm="Отключить" data-act="obtg:main.on=0; log:page:obzor-svodka|tg|bell-off|sys|Telegram отключён|Уведомления в Telegram больше не приходят; toast:Telegram отключён, уведомления в Telegram не приходят">Бот перестанет писать вам уведомления. Подключить его можно снова.</hb-confirm>
 
 <hb-drawer id="who-country" title="Кто за строкой: ОАЭ" eyebrow="Агенты и локальные партнёры" width="480">
   <hb-col-table id="who-country-tbl" label="Люди" min-width="420px">
@@ -2020,6 +1421,7 @@
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="button" class="btn btn--acc" data-ob-go="step" data-hb-proxy>Записать шаг</button>
 </hb-modal>
+<script src="_shared/people.js"></script>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><script src="_shared/sayt-approve.js"></script><script src="_shared/alert-acts.js"></script>
 <script>
 /* «Моя работа сегодня», деньги и команда: считаются из тех же сущностей, что и списки, «сегодня» демо 14.12.2026 */
@@ -2115,7 +1517,7 @@
       var a = '<button type="button" class="btn btn--s btn--quiet" data-hb-proxy data-ob-who="' + esc(o) + '" data-ob-f="' + (extra || "") + '">' + n + "</button>";
       return tone ? a + window.HB.badgeHtml(tone, "err") : a;
     }
-    return '<p class="note">Считаются все открытые заявки: в разборе, у партнёров и по проектам.</p>' + table("ob-team-tbl", "Команда", [["Сотрудник", "minmax(180px, 1fr)"], ["Открытых", "120px", 1], ["Просрочено", "150px", 1], ["Без следующего шага", "170px", 1], ["Первый ответ, норма 30 мин", "minmax(190px, 1fr)"]],
+    return '<p class="note">Считаются все открытые заявки: в разборе, у партнёров и по проектам.</p>' + table("ob-team-tbl", "Команда", [["Сотрудник", "minmax(180px, 1fr)"], ["Открытых", "120px", 1], ["Просрочено", "150px", 1], ["Без шага", "170px", 1], ["Первый ответ", "minmax(190px, 1fr)"]],
       names.map(function (o) {
         var t = by[o], m = resp[o];
         return [two(o === "-" ? "Не назначен" : esc(o), ""), link(o, t.n), link(o, t.over, "dueState=overdue"), link(o, t.nonext, "hasNext=0"),
@@ -2143,7 +1545,7 @@
       compl: [["Реквизиты на проверке", count("payee", "review", ["pending"]), "58-dengi-payees.html", "получатели выплат"]],
       smm: [["Материалы на согласовании", count("mat", "stage", ["approval"]), "61-marketing-content.html?f=content-list|mat.stage=approval", "ждут решения"],
         ["Ждут выхода", 2, "63-marketing-publish.html", "публикации в очереди"]],
-      okk: [["Проблемные диалоги", 13, "06-obzor-otchety-convo.html", "разобраны AI"], ["Нет следующего шага", 16, "06-obzor-otchety-convo.html", "в разговоре не договорились"]]
+      okk: [["Проблемные диалоги", 13, "06-obzor-otchety-convo.html?f=cv-feed|cvd.verdict=problem", "разобраны AI"], ["Нет следующего шага", 16, "06-obzor-otchety-convo.html", "в разговоре не договорились"]]
     }[r];
     if (waits) {
       waits.forEach(function (w) { row(w[0], w[1], w[2], w[3]); });

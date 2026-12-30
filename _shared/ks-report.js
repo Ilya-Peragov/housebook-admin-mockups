@@ -15,12 +15,17 @@
     var to = d[1] || Date.UTC(2026, 11, 14), days = { "Неделя": 7, "Квартал": 90, "Год": 365 }[period];
     return [days ? to - (days - 1) * 864e5 : d[0] || to - 29 * 864e5, to];
   }
+  /* источник заявки в данных уточняется после двоеточия или тире: «Instagram: история», «Facebook Ads - Dubai Q4» */
+  function from(sources, v) {
+    if (v === "Реклама Facebook") v = "Facebook Ads";
+    return sources.some(function (n) { return v === n || v.indexOf(n + ":") === 0 || v.indexOf(n + " -") === 0; });
+  }
   function match(sources, col, period) {
     var S = window.HBLIVE_DATA.seed, r = range(period), partner = field("ovp:ist", "partner");
     return Object.keys(S).filter(function (k) {
       if (!/^(req|app|prj):/.test(k) || S[k].exists === "0" || !S[S[k].client]) return false;
       var at = day(field(k, "created")), p = field(k, "partner");
-      if (sources.indexOf(field(k, "source")) < 0 || !(at >= r[0] && at <= r[1])) return false;
+      if (!from(sources, field(k, "source")) || !(at >= r[0] && at <= r[1])) return false;
       if (STATUSES[col] && !STATUSES[col].test(field(k, "status"))) return false;
       return !partner || partner === "Все партнёры" || (p !== "" && field(p, "name") === partner);
     }).map(function (k) {
@@ -52,7 +57,7 @@
     d.querySelector("tbody").innerHTML = list.map(row).join("");
     d.querySelector("table").hidden = !list.length;
     var p = d.querySelector("[data-ks-rest]");
-    p.textContent = !count ? "Заявок за период нет." : rest ? (list.length ? "Ещё " : "") + rest + " заявок за период, в макете не заведены." : "";
+    p.textContent = !list.length ? "Таких заявок за период в макете нет." : rest ? "Показаны заявки макета: " + list.length + " из " + count + "." : "";
     window.HB.open(d, opener);
   }
   document.addEventListener("click", function (e) {

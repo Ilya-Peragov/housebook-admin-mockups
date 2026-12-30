@@ -24,6 +24,62 @@
   function headCells(t) { return all(":scope > .hbct__head > [role=columnheader]", t); }
   function colName(h) { return h.getAttribute("data-col-name") || ""; }
 
+  /* порядок колонок: имена в localStorage; ячейка помнит исходное место (data-co), перерисованные строки приходят в исходном порядке */
+  function orderKey(id) { return "hb-colorder:" + id; }
+  function order(id) { try { return JSON.parse(localStorage.getItem(orderKey(id))); } catch (e) { return null; /* silent-ok: без хранилища порядок страницы */ } }
+  function arrange(t) {
+    var want = order(t.id), heads = headCells(t);
+    if (!want && !t.__moved) return;
+    var lines = [t.querySelector(":scope > .hbct__head")].concat(all(":scope > .hbct__row", t));
+    lines.forEach(function (r) { if (!r.children[0].hasAttribute("data-co")) Array.prototype.forEach.call(r.children, function (c, i) { c.setAttribute("data-co", i); }); });
+    /* двигаются только именованные колонки; первая, флажки и действия на месте */
+    var named = heads.filter(colName).sort(function (a, b) { return a.getAttribute("data-co") - b.getAttribute("data-co"); }).slice(1);
+    var slots = named.map(function (h) { return +h.getAttribute("data-co"); });
+    var seq = named.slice();
+    if (want) seq.sort(function (a, b) { var x = want.indexOf(colName(a)), y = want.indexOf(colName(b)); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+    var at = heads.map(function (h) { return +h.getAttribute("data-co"); }).sort(function (a, b) { return a - b; });
+    slots.forEach(function (slot, k) { at[at.indexOf(slot)] = "m" + k; });
+    at = at.map(function (v) { return typeof v === "string" ? +seq[+v.slice(1)].getAttribute("data-co") : v; });
+    lines.forEach(function (r) {
+      var by = {}; Array.prototype.forEach.call(r.children, function (c) { by[c.getAttribute("data-co")] = c; });
+      if (Array.prototype.map.call(r.children, function (c) { return +c.getAttribute("data-co"); }).join() !== at.join()) at.forEach(function (i) { if (by[i]) r.appendChild(by[i]); });
+    });
+    t.__moved = !!want;
+  }
+  function move(t, name, step) {
+    var names = headCells(t).filter(colName).map(colName).slice(1), i = names.indexOf(name), j = i + step;
+    if (i < 0 || j < 0 || j >= names.length) return;
+    names.splice(j, 0, names.splice(i, 1)[0]);
+    localStorage.setItem(orderKey(t.id), JSON.stringify(names));
+    layout(t); sync(t);
+  }
+  function orderDialog(t) {
+    var esc = window.HB.esc, d = document.getElementById("hb-col-order");
+    if (d) d.remove();
+    var tpl = document.createElement("template");
+    tpl.innerHTML = window.HB.modalHtml({ id: "hb-col-order", title: "Порядок колонок", size: "s", body: '<ul class="colorder"></ul>',
+      foot: '<button type="button" class="btn btn--acc" data-hb-close>Готово</button>' });
+    d = tpl.content.firstElementChild;
+    document.body.appendChild(d);
+    var draw = function () {
+      var names = headCells(t).filter(colName).map(colName).slice(1);
+      d.querySelector(".colorder").innerHTML = names.map(function (n, i) {
+        var b = function (step, icon, word, off) { return '<button type="button" class="btn btn--icon btn--s btn--quiet" data-hb-proxy data-step="' + step + '" data-name="' + esc(n) + '" aria-label="' + word + ": " + esc(n) + '"' + (off ? " disabled" : "") + ">" + window.HB.ic(icon) + "</button>"; };
+        return "<li><span>" + esc(n) + "</span>" + b(-1, "arrow-up", "Выше", i === 0) + b(1, "arrow-down", "Ниже", i === names.length - 1) + "</li>";
+      }).join("");
+    };
+    draw();
+    d.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-step]");
+      if (!b) return;
+      move(t, b.getAttribute("data-name"), +b.getAttribute("data-step"));
+      draw();
+      var again = d.querySelector('[data-step="' + b.getAttribute("data-step") + '"][data-name="' + CSS.escape(b.getAttribute("data-name")) + '"]');
+      if (again && !again.disabled) again.focus();
+    });
+    window.HB.open(d, document.activeElement);
+  }
+
   function picker(t) {
     var heads = headCells(t);
     heads.forEach(function (h) {
@@ -48,6 +104,7 @@
     box.className = "row--gap";
     box.setAttribute("data-cols-for", t.id);
     box.appendChild(m);
+    box.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn--s btn--quiet" data-cols-order data-hb-proxy>Порядок</button>');
     box.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn--s btn--quiet" data-cols-reset data-hb-proxy hidden>Вернуть как было</button>');
     var bar = t.previousElementSibling;
     if (bar && bar.classList.contains("tbar")) bar.appendChild(box); else t.parentElement.insertBefore(box, t);
@@ -57,7 +114,7 @@
   function sync(t) {
     var b = document.querySelector('[data-cols-for="' + t.id + '"] [data-cols-reset]');
     if (!b) return;
-    var same = hiddenCols(t.id).slice().sort().join("|") === defaults(t).sort().join("|");
+    var same = !order(t.id) && hiddenCols(t.id).slice().sort().join("|") === defaults(t).sort().join("|");
     if (b.hidden !== same) b.hidden = same;
   }
   /* выбрать набор скрытых колонок (null - по умолчанию): отметки списка, видимость, «Вернуть как было» */
@@ -71,10 +128,13 @@
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-cols-reset]");
-    if (b) setCols(b.closest("[data-cols-for]").getAttribute("data-cols-for"), null);
+    if (b) { var id = b.closest("[data-cols-for]").getAttribute("data-cols-for"); localStorage.removeItem(orderKey(id)); setCols(id, null); return; }
+    var o = e.target.closest("[data-cols-order]");
+    if (o) orderDialog(document.getElementById(o.closest("[data-cols-for]").getAttribute("data-cols-for")));
   });
 
   function layout(t) {
+    arrange(t);
     var off = hiddenCols(t.id), heads = headCells(t);
     var rows = all(":scope > .hbct__row", t);
     heads.forEach(function (h, i) {

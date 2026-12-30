@@ -292,10 +292,10 @@
       "client:zaitsev": { name: "Леонид Зайцев", phone: "+971 50 000 00 45" },
 
       /* ===== Агенты (Sourcer) ===== */
-      "agent:usr_a1c9f2": { name: "Ирина Соколова", company: "Prime Realty", status: "active", responsible: "-", blacklist: "0", onboarded: "1" },
-      "agent:usr_b7e310": { name: "Марат Алиев", company: "Alma Invest", status: "active", responsible: "-", blacklist: "0", onboarded: "0" },
-      "agent:usr_c04d77": { name: "Ольга Ким", company: "Kim Estate", status: "blocked", responsible: "-", blacklist: "0" },
-      "agent:usr_d19a03": { name: "Денис Орлов", company: "Orlov Estate", status: "suspended", responsible: "-", blacklist: "0" },
+      "agent:usr_a1c9f2": { source: "Приглашение агента", name: "Ирина Соколова", company: "Prime Realty", status: "active", responsible: "-", blacklist: "0", onboarded: "1" },
+      "agent:usr_b7e310": { source: "Сайт Housebook", name: "Марат Алиев", company: "Alma Invest", status: "active", responsible: "-", blacklist: "0", onboarded: "0" },
+      "agent:usr_c04d77": { source: "Telegram-бот", name: "Ольга Ким", company: "Kim Estate", status: "blocked", responsible: "-", blacklist: "0" },
+      "agent:usr_d19a03": { source: "Сайт Housebook", name: "Денис Орлов", company: "Orlov Estate", status: "suspended", responsible: "-", blacklist: "0" },
 
       /* ===== Партнёры (компании) и их Closer (учётные записи) ===== */
       "partner:emirates-homes": { name: "Emirates Homes LLC", closer: "Ахмед Рашид", country: "ОАЭ", status: "active" },
@@ -693,6 +693,10 @@
     all("[data-q] .hbmenu").forEach(function (menu) {
       var box = menu.closest("[data-q]"), ent = entOf(box);
       if (!ent) return;
+      if (box.getAttribute("data-q") === "status" && window.HBLive.wordAs) menu.querySelectorAll("[data-q-val]").forEach(function (it) {
+        var t = window.HBLive.wordAs(ent, it.getAttribute("data-q-val")), own = it.querySelector("span") || it;
+        if (own.textContent !== t) own.textContent = t;
+      });
       var v = window.HBLive.get(ent, box.getAttribute("data-q")) || "-";
       var item = menu.querySelector('[data-q-val="' + v + '"]'), btn = menu.querySelector("[aria-haspopup]"), label = btn.querySelector(":scope > span");
       if (!item || !label) return;

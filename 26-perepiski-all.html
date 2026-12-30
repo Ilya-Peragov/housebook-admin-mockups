@@ -18,13 +18,17 @@
       <hb-seg id="pp-scope" label="Какие диалоги показывать" data-roles="admin rpo mpo mi"><hb-option selected>Мои диалоги</hb-option><hb-option>Все диалоги</hb-option></hb-seg></div>
       <hb-notice id="pp-scope-note" icon="user" data-roles="admin rpo mpo mi">Ждут ответа вне «Моих»: <b data-pp-out>2</b>. Они в «Все диалоги».</hb-notice>
       <p class="note" id="pp-scope-empty" hidden>Таких диалогов у вас нет. Откройте «Все диалоги».</p>
-      <hb-search-field placeholder="Имя, телефон, идентификатор или фраза" for="pp-list" data-roles="admin rpo mpo mi"></hb-search-field>
+      <p class="note" id="pp-scope-empty" hidden>Ваших диалогов нет. Откройте «Все диалоги».</p>
+      <div class="stack stack--s" data-roles="admin rpo mpo mi"><input type="search" id="pp-search" class="input" placeholder="Имя, телефон, идентификатор или фраза" aria-label="Поиск беседы">
+      <p class="note" id="pp-frag" hidden>Есть в переписке. <button type="button" class="btn btn--s btn--link" data-hb-proxy data-pp-frag>Открыть фрагмент</button></p>
+      <div class="row--gap"><label class="check" id="pp-show-all"><input type="checkbox"><span>Показать все беседы</span></label><label class="check" id="pp-open-only"><input type="checkbox"><span>Искать только в открытых</span></label></div></div>
       <hb-list-filter-bar for="pp-list" label="Отбор диалогов" data-roles="admin rpo mpo mi">
         <hb-filter data-l-field="channels" label="Канал" all="Все"><hb-option value="WhatsApp, Telegram, Кабинет||WhatsApp">WhatsApp</hb-option><hb-option value="Кабинет, WhatsApp Additional||WhatsApp Additional">WhatsApp Additional</hb-option><hb-option value="WhatsApp, Telegram, Кабинет||Telegram">Telegram</hb-option><hb-option value="WhatsApp, Telegram, Кабинет||Кабинет, WhatsApp Additional||Кабинет">Кабинет</hb-option></hb-filter>
         <hb-filter data-l-period="lastAt" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
       </hb-list-filter-bar>
+  <div slot="filters" data-views="p26-pp-list" data-views-for="pp-list"></div>
       <hb-chips label="Какие беседы показывать" data-roles="admin rpo mpo mi">
-        <hb-option selected data-l-filter="pp-list|" data-cnt="dlg,cls,ppc.kind=agent,client">Все (17)</hb-option><hb-option data-l-filter="pp-list|dlg.unread=1" data-cnt="dlg.unread=1">Непрочитанные (1)</hb-option><hb-option data-l-filter="pp-list|dlg,cls,ppc.state=waiting" data-cnt="dlg,cls,ppc.state=waiting">Нужен ответ (8)</hb-option><hb-option data-l-filter="pp-list|dlg.human=1" data-cnt="dlg.human=1">Позвали человека (2)</hb-option><hb-option data-l-filter="pp-list|dlg.state=toclose" data-cnt="dlg.state=toclose">Можно завершить (1)</hb-option><hb-option data-l-filter="pp-list|dlg.state=finished,bitrix,refused" data-cnt="dlg.state=finished,bitrix,refused">Завершённые (3)</hb-option>
+        <hb-option selected data-l-filter="pp-list|" data-pp-chip="">Все</hb-option><hb-option data-l-filter="pp-list|dlg,cls,ppc.unread=1" data-pp-chip="dlg,cls,ppc.unread=1">Непрочитанные</hb-option><hb-option data-l-filter="pp-list|dlg,cls,ppc.state=waiting" data-pp-chip="dlg,cls,ppc.state=waiting">Нужен ответ</hb-option><hb-option data-l-filter="pp-list|dlg,cls,ppc.human=1" data-pp-chip="dlg,cls,ppc.human=1">Позвали человека</hb-option><hb-option data-l-filter="pp-list|dlg,cls,ppc.state=toclose" data-pp-chip="dlg,cls,ppc.state=toclose">Можно завершить</hb-option><hb-option data-l-filter="pp-list|dlg,cls,ppc.state=finished,bitrix,refused" data-pp-chip="dlg,cls,ppc.state=finished,bitrix,refused">Завершённые</hb-option>
       </hb-chips>
       <hb-col-table id="pp-list" label="Диалоги с клиентами и агентами" min-width="420px" data-roles="admin rpo mpo mi" data-ctx-panel="pp-detail">
         <hb-col key="agent" label="Собеседник" primary width="minmax(200px, 1fr)"></hb-col>
@@ -36,7 +40,7 @@
           <hb-cell><span class="hbct__l1">10:42</span><span class="hbct__l2">WhatsApp</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Ирина Соколова" data-live-only>
             <hb-item icon="user-check" data-show-if="$.state=waiting,toclose" data-act="$.state=work; $.owner=Анна Петрова; log:$|take|user-check|in|Взята в работу|Ведёт Анна Петрова; toast:Беседа Ирина Соколова взята в работу">Взять в работу</hb-item>
-            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Ирина Соколова завершён">Завершить диалог</hb-item>
+            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; $.human=0; $.unread=0; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Ирина Соколова завершён">Завершить диалог</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=toclose" data-act="$.state=work; log:$|state|refresh|ai|Оставлена активной|Беседа осталась в работе; toast:Беседа Ирина Соколова осталась активной">Оставить активной</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=finished,bitrix,refused" data-act="$.state=waiting; log:$|state|refresh|ai|Открыта заново|Беседа снова ждёт ответа; toast:Беседа Ирина Соколова открыта заново">Открыть заново</hb-item>
           </hb-menu>
@@ -47,7 +51,7 @@
           <hb-cell><span class="hbct__l1">10:15</span><span class="hbct__l2">Telegram</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Марат Алиев" data-live-only>
             <hb-item icon="user-check" data-show-if="$.state=waiting,toclose" data-act="$.state=work; $.owner=Анна Петрова; log:$|take|user-check|in|Взята в работу|Ведёт Анна Петрова; toast:Беседа Марат Алиев взята в работу">Взять в работу</hb-item>
-            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Марат Алиев завершён">Завершить диалог</hb-item>
+            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; $.human=0; $.unread=0; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Марат Алиев завершён">Завершить диалог</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=toclose" data-act="$.state=work; log:$|state|refresh|ai|Оставлена активной|Беседа осталась в работе; toast:Беседа Марат Алиев осталась активной">Оставить активной</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=finished,bitrix,refused" data-act="$.state=waiting; log:$|state|refresh|ai|Открыта заново|Беседа снова ждёт ответа; toast:Беседа Марат Алиев открыта заново">Открыть заново</hb-item>
           </hb-menu>
@@ -58,7 +62,7 @@
           <hb-cell><span class="hbct__l1">09:58</span><span class="hbct__l2">WhatsApp</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога +7 700 000 00 42" data-live-only>
             <hb-item icon="user-check" data-show-if="$.state=waiting,toclose" data-act="$.state=work; $.owner=Анна Петрова; log:$|take|user-check|in|Взята в работу|Ведёт Анна Петрова; toast:Беседа +7 700 000 00 42 взята в работу">Взять в работу</hb-item>
-            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог +7 700 000 00 42 завершён">Завершить диалог</hb-item>
+            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; $.human=0; $.unread=0; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог +7 700 000 00 42 завершён">Завершить диалог</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=toclose" data-act="$.state=work; log:$|state|refresh|ai|Оставлена активной|Беседа осталась в работе; toast:Беседа +7 700 000 00 42 осталась активной">Оставить активной</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=finished,bitrix,refused" data-act="$.state=waiting; log:$|state|refresh|ai|Открыта заново|Беседа снова ждёт ответа; toast:Беседа +7 700 000 00 42 открыта заново">Открыть заново</hb-item>
           </hb-menu>
@@ -69,7 +73,7 @@
           <hb-cell><span class="hbct__l1">вчера</span><span class="hbct__l2">Кабинет</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Ольга Ким" data-live-only>
             <hb-item icon="user-check" data-show-if="$.state=waiting,toclose" data-act="$.state=work; $.owner=Анна Петрова; log:$|take|user-check|in|Взята в работу|Ведёт Анна Петрова; toast:Беседа Ольга Ким взята в работу">Взять в работу</hb-item>
-            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Ольга Ким завершён">Завершить диалог</hb-item>
+            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; $.human=0; $.unread=0; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Ольга Ким завершён">Завершить диалог</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=toclose" data-act="$.state=work; log:$|state|refresh|ai|Оставлена активной|Беседа осталась в работе; toast:Беседа Ольга Ким осталась активной">Оставить активной</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=finished,bitrix,refused" data-act="$.state=waiting; log:$|state|refresh|ai|Открыта заново|Беседа снова ждёт ответа; toast:Беседа Ольга Ким открыта заново">Открыть заново</hb-item>
           </hb-menu>
@@ -80,7 +84,7 @@
           <hb-cell><span class="hbct__l1">8 дек</span><span class="hbct__l2">Кабинет</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Денис Орлов" data-live-only>
             <hb-item icon="user-check" data-show-if="$.state=waiting,toclose" data-act="$.state=work; $.owner=Анна Петрова; log:$|take|user-check|in|Взята в работу|Ведёт Анна Петрова; toast:Беседа Денис Орлов взята в работу">Взять в работу</hb-item>
-            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Денис Орлов завершён">Завершить диалог</hb-item>
+            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; $.human=0; $.unread=0; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Денис Орлов завершён">Завершить диалог</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=toclose" data-act="$.state=work; log:$|state|refresh|ai|Оставлена активной|Беседа осталась в работе; toast:Беседа Денис Орлов осталась активной">Оставить активной</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=finished,bitrix,refused" data-act="$.state=waiting; log:$|state|refresh|ai|Открыта заново|Беседа снова ждёт ответа; toast:Беседа Денис Орлов открыта заново">Открыть заново</hb-item>
           </hb-menu>
@@ -91,7 +95,7 @@
           <hb-cell><span class="hbct__l1">5 дек</span><span class="hbct__l2">WhatsApp Additional</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Денис Орлов" data-live-only>
             <hb-item icon="user-check" data-show-if="$.state=waiting,toclose" data-act="$.state=work; $.owner=Анна Петрова; log:$|take|user-check|in|Взята в работу|Ведёт Анна Петрова; toast:Беседа Денис Орлов взята в работу">Взять в работу</hb-item>
-            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Денис Орлов завершён">Завершить диалог</hb-item>
+            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; $.human=0; $.unread=0; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Денис Орлов завершён">Завершить диалог</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=toclose" data-act="$.state=work; log:$|state|refresh|ai|Оставлена активной|Беседа осталась в работе; toast:Беседа Денис Орлов осталась активной">Оставить активной</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=finished,bitrix,refused" data-act="$.state=waiting; log:$|state|refresh|ai|Открыта заново|Беседа снова ждёт ответа; toast:Беседа Денис Орлов открыта заново">Открыть заново</hb-item>
           </hb-menu>
@@ -102,18 +106,18 @@
           <hb-cell><span class="hbct__l1">3 дек</span><span class="hbct__l2">Telegram</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Артём Белов" data-live-only>
             <hb-item icon="user-check" data-show-if="$.state=waiting,toclose" data-act="$.state=work; $.owner=Анна Петрова; log:$|take|user-check|in|Взята в работу|Ведёт Анна Петрова; toast:Беседа Артём Белов взята в работу">Взять в работу</hb-item>
-            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Артём Белов завершён">Завершить диалог</hb-item>
+            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; $.human=0; $.unread=0; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Артём Белов завершён">Завершить диалог</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=toclose" data-act="$.state=work; log:$|state|refresh|ai|Оставлена активной|Беседа осталась в работе; toast:Беседа Артём Белов осталась активной">Оставить активной</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=finished,bitrix,refused" data-act="$.state=waiting; log:$|state|refresh|ai|Открыта заново|Беседа снова ждёт ответа; toast:Беседа Артём Белов открыта заново">Открыть заново</hb-item>
           </hb-menu>
         </hb-row>
         <hb-row key="d8" data-ent="dlg:d8">
           <hb-cell><span class="hbct__l1">Ирина Соколова</span><hb-badge tone="neutral">Агент</hb-badge><span class="hbct__l2">Prime Realty · HB-30119 · Отказ по заявке</span></hb-cell>
-          <hb-cell><hb-badge tone="muted" data-f="$.state">Закрыт по отказу</hb-badge><hb-info-tip text="Заявка по заявке получила отказ, диалог закрылся сам. В истории беседы записано, что закрыла система. Открыть заново можно кнопкой в ленте."></hb-info-tip></hb-cell>
+          <hb-cell><hb-badge tone="muted" data-f="$.state">Закрыт по отказу</hb-badge><hb-info-tip text="По заявке был отказ, и система сама закрыла диалог. Открыть заново можно кнопкой в ленте."></hb-info-tip></hb-cell>
           <hb-cell><span class="hbct__l1">8 дек</span><span class="hbct__l2">Кабинет</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Ирина Соколова" data-live-only>
             <hb-item icon="user-check" data-show-if="$.state=waiting,toclose" data-act="$.state=work; $.owner=Анна Петрова; log:$|take|user-check|in|Взята в работу|Ведёт Анна Петрова; toast:Беседа Ирина Соколова взята в работу">Взять в работу</hb-item>
-            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Ирина Соколова завершён">Завершить диалог</hb-item>
+            <hb-item icon="check" data-show-if="$.state=waiting,work,toclose" data-act="$.state=finished; $.human=0; $.unread=0; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог Ирина Соколова завершён">Завершить диалог</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=toclose" data-act="$.state=work; log:$|state|refresh|ai|Оставлена активной|Беседа осталась в работе; toast:Беседа Ирина Соколова осталась активной">Оставить активной</hb-item>
             <hb-item icon="refresh" data-show-if="$.state=finished,bitrix,refused" data-act="$.state=waiting; log:$|state|refresh|ai|Открыта заново|Беседа снова ждёт ответа; toast:Беседа Ирина Соколова открыта заново">Открыть заново</hb-item>
           </hb-menu>
@@ -161,6 +165,7 @@
         
         <hb-menu label="Шаблон ответа" data-roles="admin rpo mpo mi"><hb-item data-hb-tpl="Добрый день! Приняли вопрос, уточняем у партнёра и вернёмся сегодня до 18:00.">Добрый день! Приняли вопрос, уточняем у партнёра и вернёмся сегодня до 18:00.</hb-item><hb-item data-hb-tpl="Добрый день! Пришлите, пожалуйста, документы по заявке.">Добрый день! Пришлите, пожалуйста, документы по заявке.</hb-item><hb-item data-hb-tpl="Показ подтверждён, точное время пришлём отдельным сообщением.">Показ подтверждён, точное время пришлём отдельным сообщением.</hb-item></hb-menu>
         <hb-menu label="Сменить ответственного" data-roles="admin rpo mpo mi"><hb-item icon="user" data-act="$.owner=Анна Петрова; log:$|owner|user|in|Ответственный сменён|Теперь ведёт Анна Петрова; toast:Ответственный: Анна Петрова">Анна Петрова</hb-item><hb-item icon="user" data-act="$.owner=Илья Волков; log:$|owner|user|in|Ответственный сменён|Теперь ведёт Илья Волков; toast:Ответственный: Илья Волков">Илья Волков</hb-item><hb-item icon="user" data-act="$.owner=Сергей Ким; log:$|owner|user|in|Ответственный сменён|Теперь ведёт Сергей Ким; toast:Ответственный: Сергей Ким">Сергей Ким</hb-item></hb-menu>
+        <button type="button" class="btn" data-hb-proxy data-pp-task data-hb-rem-new="" data-roles="admin rpo mpo mi">Создать задачу</button>
         <button type="button" class="btn" data-open="pp-finish" data-roles="admin rpo mpo mi" data-show-if="$.state=waiting,work,toclose"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Завершить диалог</button>
         <button type="button" class="btn" data-roles="admin rpo mpo mi" data-show-if="$.state=toclose" data-act="$.state=work; log:$|state|refresh|ai|Оставлена активной|Беседа осталась в работе; toast:Беседа осталась активной"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Оставить активной</button>
         <button type="button" class="btn" data-roles="admin rpo mpo mi" data-show-if="$.state=finished,bitrix,refused" data-act="$.state=waiting; log:$|state|refresh|ai|Открыта заново|Беседа снова ждёт ответа; toast:Беседа открыта заново"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Открыть заново</button>
@@ -285,7 +290,7 @@
 <div class="row--gap" data-show-if="$.state=snoozed"><button type="button" class="btn" data-keep data-act="$.state=waiting; log:$|state|refresh|in|Возвращён в очередь|Отсрочка снята; toast:Диалог снова в очереди; undo">Вернуть сейчас</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=1" data-act="$.state=waiting; $.waitFrom={now}; $.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог вернулся в очередь; toast:Пришёл ответ, диалог вернулся в очередь">Демо: пришёл ответ</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=0" data-act="$.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог остаётся отложенным; toast:Ответ пришёл, диалог остаётся отложенным">Демо: пришёл ответ</button></div>
 </div>
       <hb-day-timeline label="Действия по диалогу" data-live-only data-events="$"></hb-day-timeline>
-      <p class="note" data-roles="admin rpo mpo mi">Реакции только в Кабинете. <hb-info-tip text="Реакция эмодзи на реплику агента в чате кабинета: кнопка на нижнем углу пузыря, у коллег видна таблеткой. В WhatsApp и Telegram реакций нет. Отправленное не отозвать."></hb-info-tip></p>
+      <p class="note" data-roles="admin rpo mpo mi">Реакции только в Кабинете. <hb-info-tip text="Реакция эмодзи на реплику агента в чате кабинета, в WhatsApp и Telegram реакций нет. Отправленное не отозвать."></hb-info-tip></p>
     </div>
   </hb-panel>
 
@@ -305,8 +310,8 @@
       <hb-row key="b3" data-ent="dlg:b3" data-show-if="$.state=toclose"><hb-cell><span class="hbct__l1">+7 700 000 00 17</span><span class="hbct__l2">номер без карточки</span></hb-cell><hb-cell><span class="hbct__l1">6 дек</span></hb-cell></hb-row>
     </hb-col-table>
   </div>
-  <button slot="foot" type="button" class="btn btn--acc" data-act="each:pp-bulk-list|$.state=finished\; log:$|state|check|in|Диалог завершён|Закрыт пакетом; toast:Отмеченные беседы завершены">Завершить (0)</button>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="each:pp-bulk-list|$.state=finished\; log:$|state|check|in|Диалог завершён|Закрыт пакетом; toast:Отмеченные беседы завершены">Завершить (0)</button>
 </hb-modal>
 
 <hb-modal id="pp-template" title="Шаблон WhatsApp" size="s" data-roles="admin rpo mpo mi" data-act="$.state=work; log:$|msg|send|ai|Отправлен шаблон WhatsApp|Шаблон отдела партнёров ушёл агенту; toast:Шаблон WhatsApp отправлен">
@@ -317,27 +322,27 @@
       <hb-option value="t2">Напоминание об ответе по заявке</hb-option>
     </hb-select>
   </div>
-  <button slot="foot" type="submit" class="btn btn--acc">Отправить</button>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--acc">Отправить</button>
 </hb-modal>
 
-<hb-confirm id="pp-finish" title="Завершить диалог?" confirm="Завершить" data-roles="admin rpo mpo mi" data-act="$.state=finished; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог завершён">Беседа с <span data-mock-only>Ириной Соколовой</span><span data-live-only>агентом <span data-f="$.title" data-f-as="text">Ирина Соколова</span></span> уйдёт в завершённые, кто закрыл, запишется. Новое сообщение агента откроет её заново.</hb-confirm>
+<hb-confirm id="pp-finish" title="Завершить диалог?" confirm="Завершить" data-roles="admin rpo mpo mi" data-act="$.state=finished; $.human=0; $.unread=0; log:$|state|check|in|Диалог завершён|Диалог закрыл сотрудник; toast:Диалог завершён">Беседа с <span data-mock-only>Ириной Соколовой</span><span data-live-only>агентом <span data-f="$.title" data-f-as="text">Ирина Соколова</span></span> уйдёт в завершённые, кто закрыл, запишется. Новое сообщение агента откроет её заново.</hb-confirm>
 
 <div data-mock-only>
 <h2 class="h3">Состояния макета</h2>
 <div class="hb-grid hb-grid--2 hb-grid--top">
   <hb-panel title="Загрузка списка"><hb-loading shape="list" rows="4"></hb-loading></hb-panel>
   <hb-panel title="Ничего не найдено"><hb-empty kind="filtered" icon="search" title="Ничего не найдено" compact>Уточните запрос.</hb-empty></hb-panel>
-  <hb-panel title="Непрочитанных нет"><hb-empty kind="genuine" icon="inbox" title="Непрочитанных бесед нет." compact></hb-empty></hb-panel>
-  <hb-panel title="Бесед, ждущих ответа, нет"><hb-empty kind="genuine" icon="inbox" title="Бесед, ждущих ответа, нет." compact></hb-empty></hb-panel>
-  <hb-panel title="Никого не позвали"><hb-empty kind="genuine" icon="inbox" title="Бесед, где позвали человека, нет." compact></hb-empty></hb-panel>
-  <hb-panel title="Закрывать нечего"><hb-empty kind="genuine" icon="inbox" title="Завершать пока нечего." compact></hb-empty></hb-panel>
-  <hb-panel title="За Вами никого не закреплено"><hb-empty kind="genuine" icon="inbox" title="За Вами пока никого не закреплено." compact><button slot="action" type="button" class="btn">Все диалоги</button></hb-empty></hb-panel>
-  <hb-panel title="Все беседы завершены"><hb-empty kind="genuine" icon="inbox" title="Все беседы завершены." compact><button slot="action" type="button" class="btn">Показать завершённые</button></hb-empty></hb-panel>
-  <hb-panel title="Агенты не писали"><hb-empty kind="genuine" icon="inbox" title="Агенты пока никуда не писали." compact></hb-empty></hb-panel>
-  <hb-panel title="Ошибка загрузки"><hb-empty kind="error" icon="alert-triangle" title="Не удалось загрузить переписки." compact><button slot="action" type="button" class="btn">Повторить</button></hb-empty></hb-panel>
+  <hb-panel title="Непрочитанных нет"><hb-empty kind="genuine" icon="inbox" title="Непрочитанных бесед нет." compact>Здесь появятся новые сообщения.</hb-empty></hb-panel>
+  <hb-panel title="Бесед, ждущих ответа, нет"><hb-empty kind="genuine" icon="inbox" title="Бесед, ждущих ответа, нет." compact>Здесь появятся беседы без ответа.</hb-empty></hb-panel>
+  <hb-panel title="Никого не позвали"><hb-empty kind="genuine" icon="inbox" title="Бесед, где позвали человека, нет." compact>Здесь появятся такие беседы.</hb-empty></hb-panel>
+  <hb-panel title="Закрывать нечего"><hb-empty kind="genuine" icon="inbox" title="Завершать пока нечего." compact>Здесь появятся такие беседы.</hb-empty></hb-panel>
+  <hb-panel title="За Вами никого не закреплено"><hb-empty kind="genuine" icon="inbox" title="За Вами пока никого не закреплено." compact>Здесь появятся ваши клиенты.<button slot="action" type="button" class="btn">Все диалоги</button></hb-empty></hb-panel>
+  <hb-panel title="Все беседы завершены"><hb-empty kind="genuine" icon="inbox" title="Все беседы завершены." compact>Новые сообщения вернут беседу сюда.<button slot="action" type="button" class="btn">Показать завершённые</button></hb-empty></hb-panel>
+  <hb-panel title="Агенты не писали"><hb-empty kind="genuine" icon="inbox" title="Агенты пока никуда не писали." compact>Здесь появятся переписки агентов.</hb-empty></hb-panel>
+  <hb-panel title="Ошибка загрузки"><hb-empty kind="error" icon="alert-triangle" title="Не удалось загрузить переписки." compact>Обновите страницу.<button slot="action" type="button" class="btn">Повторить</button></hb-empty></hb-panel>
   <hb-panel title="Загрузка ленты"><hb-loading shape="list" rows="3"></hb-loading></hb-panel>
-  <hb-panel title="Нет реплик в канале"><hb-empty kind="genuine" icon="message-circle" title="В канале «Telegram» реплик нет." compact></hb-empty></hb-panel>
+  <hb-panel title="Нет реплик в канале"><hb-empty kind="genuine" icon="message-circle" title="В канале «Telegram» реплик нет." compact>Выберите другой канал.</hb-empty></hb-panel>
   <hb-panel title="Ограниченный доступ"><hb-empty kind="restricted" icon="lock" title="Раздел «Переписки» закрыт для вашей роли" compact>Доступ у администратора, РПО, МПО и МИ.</hb-empty></hb-panel>
 </div>
 </div>
@@ -369,6 +374,7 @@
 </section>
 
 </div></main></div>
+<script src="_shared/pp-filter.js"></script>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><script>
 /* «Мои диалоги»: только беседы, которые ведёт сотрудник текущей роли; «Все диалоги»: все */
 (function () {

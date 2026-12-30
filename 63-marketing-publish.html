@@ -12,7 +12,7 @@
   <a slot="action" class="btn btn--s" href="71-marketing-ops.html">Проверить подключение</a>
 </hb-notice>
 <hb-notice tone="err" icon="alert-triangle" title="Соцсети не принимают публикации: сервис Publora не отвечает с 09:12" data-roles="smm" data-show-if="mkconn:publora.status=down">Подключение проверяет администратор. Утверждённые материалы остаются в очереди «Ждут выхода».</hb-notice>
-<hb-notice tone="warn" icon="alert-triangle" title="Telegram «Housebook Thai» просит войти заново" data-roles="admin rm mar smm" data-show-if="mkacct:a4.status=reconnect">
+<hb-notice icon="alert-triangle" tone="neutral" title="Telegram «Housebook Thai» просит войти заново" data-roles="admin rm mar smm" data-show-if="mkacct:a4.status=reconnect">
   <span data-show-if="mat:pub-s5.pub=planned">Не выйдет пост «<span data-f="mat:pub-s5.title" data-f-as="text">Пхукет: виллы у пляжа Банг Тао</span>», <span data-f="mat:pub-s5.outDate" data-f-as="text">14.12</span> в <span data-f="mat:pub-s5.outAt" data-f-as="text">19:00</span>. </span><span data-roles="rm mar smm">Войти может администратор Анна Петрова. </span><span data-roles="admin">Вход - в сервисе Publora. </span><span data-show-if="mkacct:a4.asked=1">Просьба отправлена.</span>
   <span slot="action" class="row--gap"><button type="button" class="btn btn--s" data-roles="rm mar smm" data-show-if="mkacct:a4.asked!=1" data-act="mkacct:a4.asked=1; log:mkacct:a4|ops|send|sys|Просьба войти в аккаунт|Telegram Housebook Thai; toast:Просьба отправлена: дело появилось на Сводке у администратора">Попросить войти</button><a class="btn btn--s" data-roles="admin" href="71-marketing-ops.html">Где войти</a><a class="btn btn--s" data-show-if="mat:pub-s5.pub=planned" href="#" data-act="tab:pub-send">Показать пост</a></span>
 </hb-notice>
@@ -147,7 +147,7 @@
 </div>
 
 <div id="pub-send" class="stack" hidden>
-  <hb-panel title="Отправляются" tip="До 200 незавершённых задач. В очереди, в работе, на паузе. Кнопки «Перенести» и «Отменить» только у публикации, которая ещё не передана сервису и не на паузе; «Перенести» только у запланированной на будущее.">
+  <hb-panel title="Отправляются" tip="До 200 незавершённых задач. «Перенести» и «Отменить» есть только у публикации, ещё не переданной сервису и не на паузе; «Перенести» - только у будущей.">
   <hb-col-table id="send-list" label="Задачи публикации, которые не завершены" sortable min-width="900px">
     <hb-col key="title" label="Материал" primary width="minmax(260px, 1.5fr)"></hb-col>
     <hb-col key="step" label="Шаг" width="170px"></hb-col>
@@ -589,8 +589,8 @@
 
 <h2 data-mock-only>Состояния макета</h2>
 <hb-empty icon="inbox" title="Нечего публиковать" compact data-mock-only>Утвердите материал в «Контенте».</hb-empty>
-<hb-empty icon="inbox" title="Сейчас ничего не отправляется" compact data-mock-only></hb-empty>
-<hb-empty icon="inbox" title="Выходов пока нет" compact data-mock-only></hb-empty>
+<hb-empty icon="inbox" title="Сейчас ничего не отправляется" compact data-mock-only>Здесь появятся публикации в очереди.</hb-empty>
+<hb-empty icon="inbox" title="Выходов пока нет" compact data-mock-only>Здесь появятся запланированные публикации.</hb-empty>
 <hb-loading shape="table" rows="3" data-mock-only></hb-loading>
 <hb-empty kind="error" title="Не удалось загрузить" compact data-mock-only>Сервер не ответил.<button slot="action" type="button" class="btn btn--s">Обновить</button></hb-empty>
 <hb-notice tone="err" icon="alert-triangle" title="Отменить нельзя" data-roles="admin rm smm" data-mock-only>Публикация уже у сервиса (ALREADY_SENT).</hb-notice>

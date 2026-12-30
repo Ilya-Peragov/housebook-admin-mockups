@@ -5,7 +5,7 @@
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
-<p class="note" data-roles="admin rpo mpo mi">Пока переписка здесь, её не видит ни один партнёр.<hb-info-tip text="Переписки WhatsApp и Открытых линий, которые платформа не смогла привязать к клиенту либо привязала по догадке. Ваш выбор сохранится с Вашим именем и причиной: причина обязательна, по ней потом разбирают спор. Дольше всех ждущие стоят сверху."></hb-info-tip></p>
+<p class="note" data-roles="admin rpo mpo mi">Пока переписка здесь, её не видит ни один партнёр.<hb-info-tip text="Переписки, не привязанные к клиенту или привязанные по догадке; дольше ждущие сверху. Выбор сохранится с вашим именем и обязательной причиной."></hb-info-tip></p>
 
 <div class="row--gap" data-roles="admin rpo mpo mi">
   <hb-seg label="Какие переписки показывать">
@@ -102,7 +102,7 @@
     </hb-card-head>
     <div class="stack stack--s" data-live-only data-roles="admin rpo mpo mi" data-hb-dlg="orph">
 <div class="row--gap"><hb-badge tone="info" data-show-if="$.owner=-; $.bot=1">Отвечает помощник AI</hb-badge><hb-badge tone="warn" data-show-if="$.owner=-; $.bot=0">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="label">Анна Петрова</b></span><button type="button" class="btn btn--s" data-keep data-show-if="$.owner=-" data-act="$.owner={me}; $.bot=0; log:$|take|user-check|in|Взят на себя|Помощник AI больше не отвечает; toast:Диалог взят на себя; undo">Взять на себя</button></div>
-<div class="stack stack--s" data-hide-if="$.state=snoozed"><hb-date-pick id="orph-sn-date" label="Отложить до" value="2026-12-16" min="2026-12-15"></hb-date-pick><hb-check id="orph-sn-back" label="Вернуть, если ответит" checked></hb-check><div class="row--gap"><button type="button" class="btn" data-keep data-act="need:#orph-sn-date; $.snoozeFrom={$.state}; $.state=snoozed; $.snoozeTo=#orph-sn-date; $.snoozeBack=#orph-sn-back; log:$|state|clock|in|Отложен|до {#orph-sn-date}; toast:Диалог отложен; undo">Отложить до даты</button></div></div>
+<div class="stack stack--s" data-hide-if="$.state=snoozed"><hb-date-pick id="orph-sn-date" label="Отложить до" value="2026-12-16" min="2026-12-15"></hb-date-pick><hb-check id="orph-sn-back" label="Вернуть, если ответит"></hb-check><div class="row--gap"><button type="button" class="btn" data-keep data-act="need:#orph-sn-date; $.snoozeFrom={$.state}; $.state=snoozed; $.snoozeTo=#orph-sn-date; $.snoozeBack=#orph-sn-back; log:$|state|clock|in|Отложен|до {#orph-sn-date}; toast:Диалог отложен; undo">Отложить до даты</button></div></div>
 <hb-notice icon="clock" data-show-if="$.state=snoozed">Отложено до <span data-f="$.snoozeTo" data-f-as="text">16.12.2026</span>. <span data-show-if="$.snoozeBack=1">Если ответят раньше, диалог вернётся в очередь.</span><span data-show-if="$.snoozeBack=0">До даты не вернётся, даже если ответят.</span></hb-notice>
 <div class="row--gap" data-show-if="$.state=snoozed"><button type="button" class="btn" data-keep data-act="$.state=waiting; log:$|state|refresh|in|Возвращён в очередь|Отсрочка снята; toast:Диалог снова в очереди; undo">Вернуть сейчас</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=1" data-act="$.state=waiting; $.waitFrom={now}; $.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог вернулся в очередь; toast:Пришёл ответ, диалог вернулся в очередь">Демо: пришёл ответ</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=0" data-act="$.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог остаётся отложенным; toast:Ответ пришёл, диалог остаётся отложенным">Демо: пришёл ответ</button></div>
 </div>
@@ -123,11 +123,19 @@
     </hb-chips>
     <hb-textarea id="orph-reason" label="Причина" required hint="Обязательна, по ней разбирают спор." placeholder="Почему именно этот клиент"></hb-textarea>
   </div>
+  <button slot="foot" type="button" class="btn" data-open="orph-nk" data-roles="admin rpo mpo mi">Это не клиент</button>
   <button slot="foot" type="button" class="btn btn--acc" data-mock-only data-open="orph-confirm" data-act="need:#orph-reason" data-roles="admin rpo mpo mi">Отнести к клиенту</button>
   <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=OL-5120" data-roles="admin rpo mpo mi" data-pick="orph-cand-ol" data-act="undo; need:#orph-cand-ol,#orph-reason; $.bound=1; $.target={#orph-cand-ol}; ornote:last.done=1; cls:c8.exists=1; cls:c8.target={#orph-cand-ol}; ornote:last.target={#orph-cand-ol}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand-ol}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand-ol}; close">Отнести к клиенту</button>
   <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=WA-7702" data-roles="admin rpo mpo mi" data-pick="orph-find" data-act="undo; need:#orph-find,#orph-reason; $.bound=1; $.target={#orph-find}; ornote:last.done=1; cls:c9.exists=1; cls:c9.target={#orph-find}; ornote:last.target={#orph-find}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-find}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-find}; close">Отнести к клиенту</button>
   <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=WA-7688" data-roles="admin rpo mpo mi" data-pick="orph-cand-88" data-act="undo; need:#orph-cand-88,#orph-reason; $.bound=1; $.target={#orph-cand-88}; ornote:last.done=1; cls:c10.exists=1; cls:c10.target={#orph-cand-88}; ornote:last.target={#orph-cand-88}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand-88}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand-88}; close">Отнести к клиенту</button>
 </hb-drawer>
+
+<hb-modal id="orph-nk" title="Это не клиент" size="s" stack data-roles="admin rpo mpo mi">
+  <p>Переписка уйдёт в «Сообщения агентов» без заявки.</p>
+  <hb-radio-group id="orph-nk-who" required label="Кто это"><hb-option value="Агент">Агент</hb-option><hb-option value="Клоузер">Клоузер</hb-option></hb-radio-group>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#orph-nk-who; $.bound=1; $.toAgents=1; $.who={#orph-nk-who}; log:$|bind|link|in|Это не клиент|{#orph-nk-who}: переписка в «Сообщениях агентов», без заявки; close:orph-conv-drawer; close; toast:Переписка перенесена в «Сообщения агентов»">Перенести</button>
+</hb-modal>
 
 <hb-drawer id="orph-partner-drawer" title="Переписка WA-7731" eyebrow="Партнёрский канал" width="560" data-roles="admin rpo mpo mi">
 <p class="note">Служебные события: 2. <hb-info-tip text="Закрытие и переоткрытие сессии. В списке вместо слов клиента не показываются."></hb-info-tip></p>
@@ -141,7 +149,7 @@
     </hb-card-head>
     <div class="stack stack--s" data-live-only data-roles="admin rpo mpo mi" data-hb-dlg="orphp">
 <div class="row--gap"><hb-badge tone="info" data-show-if="$.owner=-; $.bot=1">Отвечает помощник AI</hb-badge><hb-badge tone="warn" data-show-if="$.owner=-; $.bot=0">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="label">Анна Петрова</b></span><button type="button" class="btn btn--s" data-keep data-show-if="$.owner=-" data-act="$.owner={me}; $.bot=0; log:$|take|user-check|in|Взят на себя|Помощник AI больше не отвечает; toast:Диалог взят на себя; undo">Взять на себя</button></div>
-<div class="stack stack--s" data-hide-if="$.state=snoozed"><hb-date-pick id="orphp-sn-date" label="Отложить до" value="2026-12-16" min="2026-12-15"></hb-date-pick><hb-check id="orphp-sn-back" label="Вернуть, если ответит" checked></hb-check><div class="row--gap"><button type="button" class="btn" data-keep data-act="need:#orphp-sn-date; $.snoozeFrom={$.state}; $.state=snoozed; $.snoozeTo=#orphp-sn-date; $.snoozeBack=#orphp-sn-back; log:$|state|clock|in|Отложен|до {#orphp-sn-date}; toast:Диалог отложен; undo">Отложить до даты</button></div></div>
+<div class="stack stack--s" data-hide-if="$.state=snoozed"><hb-date-pick id="orphp-sn-date" label="Отложить до" value="2026-12-16" min="2026-12-15"></hb-date-pick><hb-check id="orphp-sn-back" label="Вернуть, если ответит"></hb-check><div class="row--gap"><button type="button" class="btn" data-keep data-act="need:#orphp-sn-date; $.snoozeFrom={$.state}; $.state=snoozed; $.snoozeTo=#orphp-sn-date; $.snoozeBack=#orphp-sn-back; log:$|state|clock|in|Отложен|до {#orphp-sn-date}; toast:Диалог отложен; undo">Отложить до даты</button></div></div>
 <hb-notice icon="clock" data-show-if="$.state=snoozed">Отложено до <span data-f="$.snoozeTo" data-f-as="text">16.12.2026</span>. <span data-show-if="$.snoozeBack=1">Если ответят раньше, диалог вернётся в очередь.</span><span data-show-if="$.snoozeBack=0">До даты не вернётся, даже если ответят.</span></hb-notice>
 <div class="row--gap" data-show-if="$.state=snoozed"><button type="button" class="btn" data-keep data-act="$.state=waiting; log:$|state|refresh|in|Возвращён в очередь|Отсрочка снята; toast:Диалог снова в очереди; undo">Вернуть сейчас</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=1" data-act="$.state=waiting; $.waitFrom={now}; $.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог вернулся в очередь; toast:Пришёл ответ, диалог вернулся в очередь">Демо: пришёл ответ</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=0" data-act="$.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог остаётся отложенным; toast:Ответ пришёл, диалог остаётся отложенным">Демо: пришёл ответ</button></div>
 </div>
@@ -153,7 +161,7 @@
     </hb-thread>
     <hb-notice icon="info" title="Формы разбора здесь нет">Агенту отвечают в «Сообщениях агентов». <hb-info-tip text="У партнёрской строки без карточки нет клиента, к которому можно отнести переписку."></hb-info-tip><a slot="action" class="btn" href="28-perepiski-agents.html">Сообщения агентов</a></hb-notice>
   </div>
-  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-ent="orph:p1" data-act="$.bound=1; log:$|bind|link|in|Передана в «Сообщения агентов»|Агенту отвечает отдел партнёров; toast:Переписка WA-7731 передана в «Сообщения агентов»; close">Передать в «Сообщения агентов»</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-ent="orph:p1" data-act="$.bound=1; $.toAgents=1; $.who=Агент; log:$|bind|link|in|Передана в «Сообщения агентов»|Агенту отвечает отдел партнёров; toast:Переписка WA-7731 передана в «Сообщения агентов»; close">Передать в «Сообщения агентов»</button>
 </hb-drawer>
 
 <hb-confirm id="orph-confirm" title="Отнести переписку к клиенту?" confirm="Отнести" data-roles="admin rpo mpo mi" data-act="$.bound=1; ornote:last.done=1; ornote:last.target={#orph-cand}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand}">Ручное решение с Вашим именем и причиной уйдёт в аудит. Отменить можно только новым решением.</hb-confirm>
@@ -164,7 +172,7 @@
   <hb-panel title="Загрузка очереди"><hb-loading shape="list" rows="3"></hb-loading></hb-panel>
   <hb-panel title="Разбирать нечего"><hb-empty kind="genuine" icon="inbox" title="Разбирать нечего" compact>Все переписки привязаны.</hb-empty></hb-panel>
   <hb-panel title="В группе переписок нет"><hb-empty kind="filtered" icon="filter" title="В группе пусто" compact>Снимите фильтр.</hb-empty></hb-panel>
-  <hb-panel title="Ошибка загрузки"><hb-empty kind="error" icon="alert-triangle" title="Не удалось загрузить переписки." compact><button slot="action" type="button" class="btn">Повторить</button></hb-empty></hb-panel>
+  <hb-panel title="Ошибка загрузки"><hb-empty kind="error" icon="alert-triangle" title="Не удалось загрузить переписки." compact>Обновите страницу.<button slot="action" type="button" class="btn">Повторить</button></hb-empty></hb-panel>
   <hb-panel title="Кандидаты считаются"><hb-loading shape="lines" rows="2"></hb-loading></hb-panel>
   <hb-panel title="Кандидаты не собрались"><hb-notice tone="warn" icon="alert-triangle" title="Кандидаты не собраны">Поиск клиента и разбор вручную доступны.</hb-notice></hb-panel>
   <hb-panel title="Кандидатов нет"><hb-empty kind="genuine" icon="search" title="Кандидатов нет" compact>Найдите клиента вручную.</hb-empty></hb-panel>

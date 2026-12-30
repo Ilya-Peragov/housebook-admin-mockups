@@ -6,20 +6,20 @@
 (function () {
   var NAV = [
     {"id":"obzor","title":"Обзор","icon":"layout-dashboard","groups":[{"title":"","tabs":[{"id":"svodka","title":"Сводка","file":"01-obzor-svodka.html","roles":["admin","fin","rpo","mpo","rk","mk","rm","mar","mi","smm","compl","utv","okk"]}]},{"title":"","tabs":[{"id":"calendar","title":"Календарь","file":"91-obzor-calendar.html","roles":["admin","fin","rpo","mpo","rk","mk","rm","mar","smm","mi","compl","utv"]}]},{"title":"Отчёты","tabs":[{"id":"otchety-ist","title":"Источники","file":"02-obzor-otchety-ist.html","roles":["admin","fin","rpo","mpo","rk","mk","rm","mar","mi"]},{"id":"otchety-speed","title":"Скорость ответа","file":"03-obzor-otchety-speed.html","roles":["admin","fin","rpo","mpo","rk","mk","rm","mar","mi","okk"]},{"id":"otchety-defer","title":"Отложили покупку","file":"04-obzor-otchety-defer.html","roles":["admin","fin","rpo","mpo","mi"]},{"id":"otchety-nums","title":"Номера","file":"05-obzor-otchety-nums.html","roles":["admin","fin","rpo","mpo","rk","mk","rm","mar","mi"]},{"id":"otchety-convo","title":"Разбор переписок","file":"06-obzor-otchety-convo.html","roles":["admin","fin","rpo","mpo","rk","mi","okk"]},{"id":"otchety-media","title":"Медиапартнёры","file":"90-obzor-otchety-media.html","roles":["admin","fin","rm","mar"]}]}]},
-    {"id":"klienty","title":"Клиенты","icon":"users-round","nobar":1,"groups":[{"title":"","tabs":[{"id":"card-client","title":"Клиенты","file":"25-zayavki-card-client.html","roles":["admin","rpo","mpo","mi","okk"]}]}]},
-    {"id":"zayavki","title":"Заявки","icon":"inbox","groups":[{"title":"","tabs":[{"id":"sorting","title":"Сортировка","file":"07-zayavki-sorting.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"63","now":1,"cnt":"req,app.r07=1"}]},{"title":"","tabs":[{"id":"unclassified","title":"Неразобранные","file":"08-zayavki-unclassified.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"5","cnt":"req.r10=1 & req.tstat=new,in-work & req.status!=spam,deleted"}]},{"title":"","tabs":[{"id":"b2c","title":"B2C","file":"11-zayavki-b2c.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"12","now":1,"cnt":"req,app,prj.v11=1"}]},{"title":"","tabs":[{"id":"b2b","title":"B2B агентов","file":"12-zayavki-b2b.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"14","now":1,"cnt":"req,app,prj.v12=1"}]},{"title":"","tabs":[{"id":"closer","title":"Партнёры","file":"16-zayavki-closer.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"50","now":1,"cnt":"app,prj.v16=1"}]},{"title":"","tabs":[{"id":"media","title":"Медиапартнёры","file":"15-zayavki-media.html","roles":["admin","fin","rpo","mpo","rm","mar","mi","okk"],"count":"15","now":1,"cnt":"req,app,prj.v15=1"}]}],"sub":[{"id":"spam","title":"Спам","file":"10-zayavki-spam.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"sorting"},{"id":"b2b-cold","title":"Холодная база","file":"13-zayavki-b2b-cold.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"b2b-clients","title":"Клиенты B2B","file":"14-zayavki-b2b-clients.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"b2b-referral","title":"Referral Leads","file":"95-zayavki-referral.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"card-request","title":"Заявка клиента","file":"22-zayavki-card-request.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":""},{"id":"card-cs","title":"Подбор страны","file":"23-zayavki-card-cs.html","roles":["admin","fin","rpo","mpo","rm","mar","mi","okk"],"parent":""},{"id":"card-comms","title":"Общение","file":"24-zayavki-card-comms.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":""},{"id":"needs","title":"Требуется сотрудник","file":"09-zayavki-needs.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"reopen","title":"Переоткрытие","file":"18-zayavki-reopen.html","roles":["admin","rpo","mpo"],"parent":"sorting"},{"id":"deferred","title":"Отложили покупку","file":"19-zayavki-deferred.html","roles":["admin","fin","rpo","mpo","mi"],"parent":"sorting"},{"id":"types","title":"Смены Application Type","file":"94-zayavki-smeny-tipa.html","roles":["admin","rpo","mpo"],"parent":"sorting"}]},
-    {"id":"broni","title":"Бронирования","icon":"wallet","nobar":1,"groups":[{"title":"","tabs":[{"id":"bookings","title":"Бронирования","file":"20-zayavki-bookings.html","roles":["admin","fin","rpo","mpo"]}]}]},
-    {"id":"sdelki","title":"Сделки","icon":"building-2","nobar":1,"groups":[{"title":"","tabs":[{"id":"deals","title":"Сделки","file":"21-zayavki-deals.html","roles":["admin","fin","rpo","mpo"]}]}]},
-    {"id":"orkestrator","title":"Оркестратор","icon":"settings","nobar":1,"groups":[{"title":"","tabs":[{"id":"orchestrator","title":"Оркестратор","file":"92-zayavki-orchestrator.html","roles":["admin","rpo"]}]}]},
+    {"id":"klienty","title":"Клиенты","icon":"id-card","nobar":1,"groups":[{"title":"","tabs":[{"id":"card-client","title":"Клиенты","file":"25-zayavki-card-client.html","roles":["admin","rpo","mpo","mi","okk"]}]}]},
+    {"id":"zayavki","title":"Заявки","icon":"inbox","groups":[{"title":"","tabs":[{"id":"sorting","title":"Сортировка","file":"07-zayavki-sorting.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"63","now":1,"cnt":"req,app.r07=1"}]},{"title":"","tabs":[{"id":"unclassified","title":"Неразобранные","file":"08-zayavki-unclassified.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"5","cnt":"req.r10=1 & req.tstat=new,in-work & req.status!=spam,deleted"}]},{"title":"","tabs":[{"id":"b2c","title":"B2C","file":"11-zayavki-b2c.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"12","now":1,"cnt":"req,app,prj.v11=1"}]},{"title":"","tabs":[{"id":"b2b","title":"B2B агентов","file":"12-zayavki-b2b.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"14","now":1,"cnt":"req,app,prj.v12=1"}]},{"title":"","tabs":[{"id":"closer","title":"Партнёры","file":"16-zayavki-closer.html","roles":["admin","fin","rpo","mpo","mi","okk"],"now":1,"cnt":"app,prj.v16=1"}]},{"title":"","tabs":[{"id":"media","title":"Медиапартнёры","file":"15-zayavki-media.html","roles":["admin","fin","rpo","mpo","rm","mar","mi","okk"],"now":1,"cnt":"req,app,prj.v15=1"}]}],"sub":[{"id":"spam","title":"Спам","file":"10-zayavki-spam.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"sorting"},{"id":"b2b-cold","title":"Холодная база","file":"13-zayavki-b2b-cold.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"b2b-clients","title":"Клиенты B2B","file":"14-zayavki-b2b-clients.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"b2b-referral","title":"Referral Leads","file":"95-zayavki-referral.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"card-request","title":"Заявка клиента","file":"22-zayavki-card-request.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":""},{"id":"card-cs","title":"Подбор страны","file":"23-zayavki-card-cs.html","roles":["admin","fin","rpo","mpo","rm","mar","mi","okk"],"parent":""},{"id":"card-comms","title":"Общение","file":"24-zayavki-card-comms.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":""},{"id":"needs","title":"Требуется сотрудник","file":"09-zayavki-needs.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"reopen","title":"Переоткрытие","file":"18-zayavki-reopen.html","roles":["admin","rpo","mpo"],"parent":"sorting"},{"id":"deferred","title":"Отложили покупку","file":"19-zayavki-deferred.html","roles":["admin","fin","rpo","mpo","mi"],"parent":"sorting"},{"id":"types","title":"Смены Application Type","file":"94-zayavki-smeny-tipa.html","roles":["admin","rpo","mpo"],"parent":"sorting"}]},
+    {"id":"broni","title":"Бронирования","icon":"calendar","nobar":1,"groups":[{"title":"","tabs":[{"id":"bookings","title":"Бронирования","file":"20-zayavki-bookings.html","roles":["admin","fin","rpo","mpo"]}]}]},
+    {"id":"sdelki","title":"Сделки","icon":"handshake","nobar":1,"groups":[{"title":"","tabs":[{"id":"deals","title":"Сделки","file":"21-zayavki-deals.html","roles":["admin","fin","rpo","mpo"]}]}]},
+    {"id":"orkestrator","title":"Оркестратор","icon":"bot","nobar":1,"groups":[{"title":"","tabs":[{"id":"orchestrator","title":"Оркестратор","file":"92-zayavki-orchestrator.html","roles":["admin","rpo"]}]}]},
     {"id":"perepiski","title":"Переписки","icon":"messages-square","count":"3","cnt":"dlg.state=waiting","query":"?f=pp-list|dlg.state=waiting","groups":[{"title":"","tabs":[{"id":"all","title":"Все переписки","file":"26-perepiski-all.html","roles":["admin","rpo","mpo","mi","okk"]}]},{"title":"","tabs":[{"id":"clients","title":"Клиенты","file":"27-perepiski-clients.html","roles":["admin","rpo","mpo","mi","okk"]}]},{"title":"","tabs":[{"id":"orphan","title":"Без хозяина","file":"29-perepiski-orphan.html","roles":["admin","rpo","mpo","mi","okk"]}]}],"sub":[{"id":"agents","title":"Сообщения агентов","file":"28-perepiski-agents.html","roles":["admin","rpo","mpo","mi","okk"],"parent":"all"}]},
-    {"id":"partnery","title":"Локальные партнёры","icon":"handshake","count":"1","cnt":"appl.state=new","cntRoles":["admin","rpo","mpo","mi"],"groups":[{"title":"","tabs":[{"id":"list","title":"Партнёры","file":"30-partnery-list.html","roles":["admin","rpo","mpo","rk","rm","mar","mi"]}]},{"title":"Набор","tabs":[{"id":"waitlist","title":"Лист ожидания","file":"31-partnery-waitlist.html","roles":["admin","rpo","mpo"]},{"id":"applications","title":"Заявки","file":"32-partnery-applications.html","count":"1","cnt":"appl.state=new","roles":["admin","rpo","mpo","mi"]},{"id":"admission","title":"Подключение","file":"33-partnery-admission.html","roles":["admin","rpo","mpo","mi","compl"]}]},{"title":"","tabs":[{"id":"terms","title":"Условия","file":"34-partnery-terms.html","roles":["admin","fin","rpo","mpo"]}]},{"title":"","tabs":[{"id":"rules","title":"Правила страны","file":"35-partnery-rules.html","roles":["admin","rpo"]}]},{"title":"","tabs":[{"id":"hours","title":"Рабочее время","file":"36-partnery-hours.html","roles":["admin","rpo"]}]}],"short":"Партнёры"},
-    {"id":"raspredelenie","title":"Распределение клиентов","icon":"handshake","count":"3","cnt":"route.state=none,timeout,refused & route.dueState=overdue","nobar":1,"groups":[{"title":"","tabs":[{"id":"routing","title":"Распределение клиентов","file":"17-zayavki-routing.html","roles":["admin","rpo","mpo","mi"]}]}]},
+    {"id":"partnery","title":"Локальные партнёры","icon":"briefcase","count":"1","cnt":"appl.state=new","cntRoles":["admin","rpo","mpo","mi"],"groups":[{"title":"","tabs":[{"id":"list","title":"Партнёры","file":"30-partnery-list.html","roles":["admin","rpo","mpo","rk","rm","mar","mi"]}]},{"title":"Набор","tabs":[{"id":"waitlist","title":"Лист ожидания","file":"31-partnery-waitlist.html","roles":["admin","rpo","mpo"]},{"id":"applications","title":"Заявки","file":"32-partnery-applications.html","count":"1","cnt":"appl.state=new","roles":["admin","rpo","mpo","mi"]},{"id":"admission","title":"Подключение","file":"33-partnery-admission.html","roles":["admin","rpo","mpo","mi","compl"]}]},{"title":"","tabs":[{"id":"terms","title":"Условия","file":"34-partnery-terms.html","roles":["admin","fin","rpo","mpo"]}]},{"title":"","tabs":[{"id":"rules","title":"Правила страны","file":"35-partnery-rules.html","roles":["admin","rpo"]}]},{"title":"","tabs":[{"id":"hours","title":"Рабочее время","file":"36-partnery-hours.html","roles":["admin","rpo"]}]}],"short":"Партнёры"},
+    {"id":"raspredelenie","title":"Распределение клиентов","icon":"route","count":"3","cnt":"route.state=none,timeout,refused & route.dueState=overdue","nobar":1,"groups":[{"title":"","tabs":[{"id":"routing","title":"Распределение клиентов","file":"17-zayavki-routing.html","roles":["admin","rpo","mpo","rm","mar","mi"]}]}]},
     {"id":"agenty","title":"Агенты","icon":"users-round","groups":[{"title":"Работа","tabs":[{"id":"list","title":"Агенты","file":"37-agenty-list.html","roles":["admin","rpo","mpo","rm","mar","mi"]},{"id":"orphans","title":"Без карточки","file":"38-agenty-orphans.html","roles":["admin","rpo","mpo","rm","mar","mi"]},{"id":"distribution","title":"Распределение","file":"39-agenty-distribution.html","roles":["admin","rpo","mpo","rm","mar","mi"]},{"id":"cases","title":"Кейсы рефералки","file":"40-agenty-cases.html","roles":["admin","rpo","mpo","rm","mi"]},{"id":"ratings","title":"Оценки","file":"41-agenty-ratings.html","roles":["admin","rpo","mpo"]}]},{"title":"Инструменты агентов","tabs":[{"id":"sites","title":"Сайты","file":"42-agenty-sites.html","roles":["admin","rpo","mpo"]},{"id":"collections","title":"Подборки","file":"43-agenty-collections.html","roles":["admin","rpo","mpo"]},{"id":"curated","title":"Подборки Housebook","file":"44-agenty-curated.html","roles":["admin","rpo","mpo"]}]},{"title":"Рассылки и документы","tabs":[{"id":"mail","title":"Рассылка","file":"45-agenty-mail.html","roles":["admin","rpo","mpo","rm","mar","mi"]},{"id":"legal","title":"Правовые документы","file":"46-agenty-legal.html","roles":["admin","rpo","rm","mi"]}]}]},
     {"id":"katalog","title":"Каталог","icon":"building-2","groups":[{"title":"","tabs":[{"id":"projects","title":"Проекты","file":"47-katalog-projects.html","roles":["admin","rpo","mpo","rk","mk","mi"]}]},{"title":"","tabs":[{"id":"markets","title":"Рынки","file":"48-katalog-markets.html","roles":["admin","rk","mk","rm","mar","mi"]}]},{"title":"","tabs":[{"id":"developers","title":"Застройщики","file":"49-katalog-developers.html","roles":["admin","rpo","mpo","rk","mk","mi","compl"]}]},{"title":"","tabs":[{"id":"prices","title":"Цены","file":"50-katalog-prices.html","roles":["admin","rk","mk","mi"]}]},{"title":"","tabs":[{"id":"offers","title":"Инвест-предложения","file":"51-katalog-offers.html","roles":["admin","rk","mk"]}]},{"title":"","tabs":[{"id":"feed","title":"Приём фида","file":"52-katalog-feed.html","roles":["admin","mi"]}]}]},
     {"id":"dengi","title":"Деньги","icon":"wallet","groups":[{"title":"","tabs":[{"id":"receipts","title":"Поступления комиссии","file":"53-dengi-receipts.html","roles":["admin","fin","rpo","mpo","compl"]}]},{"title":"Выплаты","tabs":[{"id":"payouts-batches","title":"Партии","file":"54-dengi-payouts-batches.html","roles":["admin","fin","compl"]},{"id":"payouts-requests","title":"Заявки","file":"55-dengi-payouts-requests.html","roles":["admin","fin","compl"]},{"id":"payouts-disputes","title":"Споры","file":"56-dengi-payouts-disputes.html","roles":["admin","fin","rpo","compl"]},{"id":"payouts-approval","title":"Одобрение","file":"57-dengi-payouts-approval.html","roles":["admin","fin","utv"]}]},{"title":"","tabs":[{"id":"payees","title":"Реквизиты","count":"16","cnt":"payee.review=pending","file":"58-dengi-payees.html","roles":["admin","fin","compl"]}]},{"title":"","tabs":[{"id":"fx","title":"Курсы валют","file":"59-dengi-fx.html","roles":["admin","fin","rpo","mpo","rk","mk","mi"]}]},{"title":"","tabs":[{"id":"budget","title":"Бюджет отделов","file":"89-dengi-budget.html","roles":["admin","fin","rpo","rk","rm"]}]}]},
     {"id":"marketing","title":"Маркетинг","icon":"megaphone","groups":[{"title":"","tabs":[{"id":"home","title":"Главная","file":"60-marketing-home.html","roles":["admin","rm","mar","smm"]}]},{"title":"Производство","tabs":[{"id":"content","title":"Контент","file":"61-marketing-content.html","roles":["admin","rm","mar","smm"]},{"id":"plan","title":"План","file":"62-marketing-plan.html","roles":["admin","rm","mar","smm"]},{"id":"publish","title":"Публикации","file":"63-marketing-publish.html","roles":["admin","rm","mar","smm"]},{"id":"brand","title":"Память бренда","file":"64-marketing-brand.html","roles":["admin","rm","mar","smm"]},{"id":"video","title":"Видео","file":"65-marketing-video.html","roles":["admin","rk","mk","rm","mar","mi"]},{"id":"promo","title":"Промо-наборы","file":"66-marketing-promo.html","roles":["admin","rm","mar","smm"]}]},{"title":"Привлечение","tabs":[{"id":"ads","title":"Реклама","file":"67-marketing-ads.html","roles":["admin","rm","mar","mi"]},{"id":"media","title":"Медиапартнёры","file":"68-marketing-media.html","roles":["admin","fin","rm","mar","utv"]},{"id":"broadcasts","title":"Рассылки","file":"69-marketing-broadcasts.html","roles":["admin","rm"]},{"id":"mleads","title":"Маркетинговые заявки","file":"70-marketing-mleads.html","roles":["admin","rm"]}]},{"title":"Управление","tabs":[{"id":"ops","title":"Расходы","file":"71-marketing-ops.html","roles":["admin","rm","mar"]}]}]},
     {"id":"sayt","title":"Сайт","icon":"globe","groups":[{"title":"SEO","tabs":[{"id":"seo-sources","title":"Источники","file":"72-sayt-seo-sources.html","roles":["admin","rk","mk","rm","mar","smm","mi"]},{"id":"seo-topics","title":"Банк тем","file":"73-sayt-seo-topics.html","roles":["admin","rk","mk","rm","mar","smm","mi"]},{"id":"seo-queue","title":"Очередь","file":"74-sayt-seo-queue.html","roles":["admin","rk","mk","rm","mar","smm","mi"]},{"id":"seo-history","title":"История","file":"75-sayt-seo-history.html","roles":["admin","rk","mk","rm","mar","smm","mi"]},{"id":"seo-gsc","title":"Search Console","file":"76-sayt-seo-gsc.html","roles":["admin","rk","mk","rm","mar","smm","mi"]}]},{"title":"","tabs":[{"id":"blog","title":"Блог","file":"77-sayt-blog.html","roles":["admin","rk","mk","rm","mar","smm","mi"]}]},{"title":"","tabs":[{"id":"web","title":"Веб-аналитика","file":"78-sayt-web.html","roles":["admin","rk","mk","rm","mar","smm"]}]},{"title":"","tabs":[{"id":"search","title":"Поиск","file":"79-sayt-search.html","roles":["admin","rk","mk","rm","mar"]}]}]},
-    {"id":"sistema","title":"Система","icon":"settings","groups":[{"title":"","tabs":[{"id":"staff","title":"Сотрудники","file":"80-sistema-staff.html","roles":["admin"]}]},{"title":"Источники заявок","tabs":[{"id":"sources-messengers","title":"Мессенджеры","count":"14","cnt":"srule.group=msg","file":"81-sistema-sources-messengers.html","roles":["admin","rpo","rm","mi"]},{"id":"sources-providers","title":"Провайдеры","count":"6","cnt":"srule.group=prov","file":"82-sistema-sources-providers.html","roles":["admin","rpo","rm","mi"]},{"id":"sources-platforms","title":"Площадки","count":"7","cnt":"srule.group=plat","file":"83-sistema-sources-platforms.html","roles":["admin","rpo","rm","mi"]},{"id":"sources-landings","title":"Лендинги","count":"5","cnt":"srule.group=land","file":"84-sistema-sources-landings.html","roles":["admin","rpo","rm","mi"]}]},{"title":"","tabs":[{"id":"integrations","title":"Интеграции","file":"85-sistema-integrations.html","roles":["admin","mi"]}]},{"title":"","tabs":[{"id":"settings","title":"Настройки","file":"86-sistema-settings.html","roles":["admin"]}]},{"title":"","tabs":[{"id":"alerts","title":"Технические тревоги","file":"87-sistema-alerts.html","roles":["admin"]}]},{"title":"","tabs":[{"id":"feedback","title":"Разбор обращений","file":"88-sistema-feedback.html","roles":["admin","rpo","mi"]}]}]}
+    {"id":"sistema","title":"Система","icon":"settings","groups":[{"title":"","tabs":[{"id":"staff","title":"Сотрудники","file":"80-sistema-staff.html","roles":["admin"]}]},{"title":"Источники заявок","tabs":[{"id":"sources-messengers","title":"Мессенджеры","file":"81-sistema-sources-messengers.html","roles":["admin","rpo","rm","mi"]},{"id":"sources-providers","title":"Провайдеры","file":"82-sistema-sources-providers.html","roles":["admin","rpo","rm","mi"]},{"id":"sources-platforms","title":"Площадки","file":"83-sistema-sources-platforms.html","roles":["admin","rpo","rm","mi"]},{"id":"sources-landings","title":"Лендинги","file":"84-sistema-sources-landings.html","roles":["admin","rpo","rm","mi"]}]},{"title":"","tabs":[{"id":"integrations","title":"Интеграции","file":"85-sistema-integrations.html","roles":["admin","mi"]}]},{"title":"","tabs":[{"id":"settings","title":"Настройки","file":"86-sistema-settings.html","roles":["admin","rpo","mi"]}]},{"title":"","tabs":[{"id":"alerts","title":"Технические тревоги","file":"87-sistema-alerts.html","roles":["admin"]}]},{"title":"","tabs":[{"id":"feedback","title":"Разбор обращений","file":"88-sistema-feedback.html","roles":["admin","rpo","mi"]}]}]}
   ];;
   /* вкладки «Заявок»: заголовок один, подпись своя (как в живой админке) */
   var Z_LEAD = {
@@ -27,9 +27,9 @@
     unclassified: "Не определён источник: заявки не подошли ни под одну категорию, нужен ручной разбор",
     b2c: "Квалифицированные обращения клиентов (тип источника B2C)",
     b2b: "Заявки, переданные агентами (тип источника B2B)",
-    "b2b-cold": "Холодная база: контакты агентов без подтверждённого интереса",
-    "b2b-clients": "Клиенты агентов и все их заявки",
-    "b2b-referral": "Заявки по реферальным ссылкам и презентациям агентов",
+    "b2b-cold": "Заявки, переданные агентами (тип источника B2B)",
+    "b2b-clients": "Заявки, переданные агентами (тип источника B2B)",
+    "b2b-referral": "Заявки, переданные агентами (тип источника B2B)",
     needs: "Заявки, переданные агентами: где ждут сотрудника Housebook",
     closer: "Заявки по локальным партнёрам",
     media: "Заявки по рекламе медиапартнёров"
@@ -81,12 +81,12 @@
     return '<div class="kab__head">' + brand() + bellBtn() +
       '<button type="button" class="btn btn--icon btn--quiet btn--round" data-shell-rail aria-controls="k-side" aria-expanded="true" aria-label="Свернуть меню">' + ic("panel-left-close") + "</button></div>" +
       '<div class="kab__me"><span class="avatar avatar--s" aria-hidden="true" data-shell-ava>А</span><span><b data-shell-me>Администратор</b></span></div>' +
-      '<div class="kab__row"><button type="button" class="btn btn--s" data-shell-search aria-keyshortcuts="Control+K Meta+K" title="Клиент, телефон, номер HB, агент, партнёр, проект, страница">' + ic("search") + "<span>Поиск (Ctrl+K)</span></button></div>" +
+      '<div class="kab__row"><button type="button" class="btn btn--s" data-shell-search aria-keyshortcuts="Control+K Meta+K" title="Клиент, телефон, номер HB, агент, партнёр, проект, страница">' + ic("search") + "<span>Поиск</span><kbd class=\"shell-kbd\">Ctrl+K</kbd></button></div>" +
       '<nav class="knav" aria-label="Разделы админки"><div><ul data-shell-menu></ul></div></nav>' +
       '<div class="kab__foot"><nav class="knav knav--pin" aria-label="Личное меню"><ul>' +
       PERSONAL.map(function (p) { return '<li><a href="#" data-shell-personal>' + ic(p.icon) + "<span>" + esc(p.title) + "</span></a></li>"; }).join("") +
-      '</ul></nav><p class="note">anna.petrova@housebook.example</p>' +
-      '<div class="kab__row"><button type="button" class="btn btn--s btn--quiet" data-shell-logout>' + ic("log-out") + "<span>Выйти</span></button></div></div>";
+      '</ul></nav><div class="kab__row shell-acc"><p class="note" title="anna.petrova@housebook.example">anna.petrova@housebook.example</p>' +
+      '<button type="button" class="btn btn--icon btn--quiet btn--round" data-shell-logout aria-label="Выйти" title="Выйти">' + ic("log-out") + "</button></div></div>";
   }
   function searchBtn() {
     return '<button type="button" class="btn btn--icon btn--quiet btn--round" data-shell-search aria-label="Поиск по админке (Ctrl+K)" title="Поиск по админке (Ctrl+K или Cmd+K)">' + ic("search") + "</button>";
@@ -105,7 +105,14 @@
     return d;
   }
 
-  function firstFile(sec, r) { var t = openTabs(sec, r)[0]; return t ? t.file + (sec.query || "") : "#"; }
+  var TAB_KEY = "hbmock-tab-";
+  /* раздел открывается на вкладке, где его оставили; отбор раздела (query) только у первой вкладки */
+  function firstFile(sec, r) {
+    var vis = openTabs(sec, r), last = null;
+    try { var id = localStorage.getItem(TAB_KEY + sec.id); last = vis.filter(function (t) { return t.id === id; })[0]; } catch (e) { /* без хранилища первая вкладка */ }
+    var t = last || vis[0];
+    return t ? t.file + (t === vis[0] ? sec.query || "" : "") : "#";
+  }
   /* счётчик раздела (count и cnt у раздела в NAV): в боковом меню, нижней панели и шторке «Ещё» */
   function secCount(sec) { return sec.count && (!sec.cntRoles || sec.cntRoles.indexOf(window.HBShell ? window.HBShell.role() : "admin") >= 0) ? '<span class="badge badge--n" data-cnt="' + esc(sec.cnt) + '">' + esc(sec.count) + "</span>" : ""; }
   /* мои просроченные заявки: число ставит applyMine, щелчок по нему ведёт в отобранный список */
@@ -118,6 +125,7 @@
   }
   function myName() { var d = window.HBLIVE_DATA; return (d && d.people && d.people[role()]) || ""; }
   function applyMine() {
+    document.querySelectorAll(".knav .badge[data-cnt], .kab__bar .badge[data-cnt], [data-shell-sheet] .badge[data-cnt]").forEach(function (b) { if (Number(b.textContent) > 99) b.textContent = "99+"; });
     var W = window.HBWork, n = W ? W.mine(myName()).length : 0;
     document.querySelectorAll("[data-my-overdue]").forEach(function (b) {
       b.hidden = !n; b.textContent = n || "";
@@ -204,7 +212,7 @@
     // колокольчик скрыт у SMM (решение владельца 03.12.2026)
     document.querySelectorAll("[data-shell-bell]").forEach(function (b) { b.hidden = r === "smm"; });
     // боковое меню
-    el.menu.innerHTML = secs.map(function (s) { return "<li>" + itemLink(s, r) + "</li>"; }).join("");
+    el.menu.innerHTML = secs.map(function (s) { return (s.id === "katalog" ? '<li class="shell-sep">' : "<li>") + itemLink(s, r) + "</li>"; }).join("");
     // нижняя панель: первые четыре раздела и «Ещё»
     var bar = secs.filter(function (s) { return !s.nobar; }).slice(0, 4), more = secs.filter(function (s) { return bar.indexOf(s) < 0; });
     var moreCur = more.some(function (s) { return s.id === cur.section; });
@@ -225,6 +233,8 @@
       var sec = sectionById(cur.section);
       if (sec) box.insertAdjacentHTML("beforeend", buildTabs(sec, r));
     }
+    /* телефон: вкладки одной прокручиваемой строкой, выбранная видна */
+    document.querySelectorAll(".tabs__list [aria-current]").forEach(function (t) { t.parentElement.scrollLeft = t.offsetLeft - t.parentElement.offsetLeft - 16; });
     /* меню перерисовано заново: счётчики пересчитываются по состоянию демо */
     if (window.HBLive) window.HBLive.apply();
     applyMine();
@@ -235,6 +245,8 @@
   function init() {
     cur.section = document.body.getAttribute("data-section") || "";
     cur.tab = document.body.getAttribute("data-tab") || "";
+    var here = sectionById(cur.section);
+    if (here && openTabs(here, role()).some(function (t) { return t.id === cur.tab; })) { try { localStorage.setItem(TAB_KEY + cur.section, cur.tab); } catch (e) { /* не запомнилось */ } }
     var kab = document.querySelector(".kab");
     if (!kab) { kab = document.createElement("div"); kab.className = "kab"; document.body.appendChild(kab); }
     // Решение владельца 12.12.2026: один вид всех кабинетов; вид агента (hb-kab-ag-v2*) общий, в макете включается здесь одним классом.
@@ -332,24 +344,39 @@
   document.addEventListener("mouseover", railTip);
   document.addEventListener("focusin", railTip);
 
-  /* телефон: главное действие не на первом экране - дублируем его кнопкой над нижним меню */
+  /* телефон: главное действие не на первом экране - дублируем его кнопкой над нижним меню; пока оригинал на экране, копии нет.
+     data-cta на элементе выбирает главное действие; с текстом (data-cta="К лимитам") кнопка только ведёт к нему, не нажимая. */
   function phoneCta() {
     if (!window.matchMedia("(max-width: 720px)").matches) return;
     var page = document.querySelector(".kab__page");
     if (!page || document.querySelector(".shell-cta")) return;
-    var list = page.querySelectorAll("[data-cta], .btn--acc"), main = null;
+    var list = [].concat(Array.from(page.querySelectorAll("[data-cta]")), Array.from(page.querySelectorAll(".btn--acc"))), main = null;
     for (var i = 0; i < list.length; i++) {
       var b = list[i];
-      if (!b.offsetHeight || !b.textContent.trim() || b.disabled || b.closest("dialog") || /^(Сохранить|Применить)/.test(b.textContent.trim())) continue;
+      if (!b.offsetHeight || !b.textContent.trim() || b.disabled || b.closest("dialog")) continue;
+      if (!b.hasAttribute("data-cta") && /^(Сохранить|Применить)/.test(b.textContent.trim())) continue;
       main = b; break;
     }
-    if (!main || main.getBoundingClientRect().bottom <= window.innerHeight - 64) return;
-    var c = document.createElement("button");
-    c.type = "button"; c.className = "btn btn--acc shell-cta"; c.textContent = main.textContent.replace(/\s+/g, " ").trim();
-    c.addEventListener("click", function () { main.scrollIntoView({ block: "center" }); main.click(); });
-    document.body.appendChild(c); document.body.classList.add("has-cta");
+    if (!main) return;
+    var label = main.getAttribute("data-cta"), c = document.createElement("button");
+    c.type = "button"; c.className = "btn btn--acc shell-cta"; c.textContent = label || main.textContent.replace(/\s+/g, " ").trim();
+    c.addEventListener("click", function () { main.scrollIntoView({ block: "center" }); if (!label) main.click(); });
+    document.body.appendChild(c);
+    var show = function (on) { c.hidden = !on; document.body.classList.toggle("has-cta", on); };
+    show(main.getBoundingClientRect().bottom > window.innerHeight - 64);
+    var io = new IntersectionObserver(function (es) { show(!es[es.length - 1].isIntersecting && !main.disabled && main.offsetHeight > 0); }, { rootMargin: "0px 0px -64px 0px" });
+    io.observe(main);
+    c.__main = main; c.__io = io;
   }
   window.addEventListener("load", function () { setTimeout(phoneCta, 600); });
+  /* действие могло исчезнуть (заявку закрыли, поставили на паузу): копия кнопки собирается заново */
+  document.addEventListener("click", function () {
+    setTimeout(function () {
+      var c = document.querySelector(".shell-cta");
+      if (c && !c.__main.offsetHeight) { c.__io.disconnect(); c.remove(); document.body.classList.remove("has-cta"); c = null; }
+      if (!c) phoneCta();
+    }, 900);
+  });
 
   window.HBShell = { NAV: NAV, ROLE_NAME: ROLE_NAME, applyRole: applyRole, visibleSections: visibleSections, openTabs: openTabs, role: role };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

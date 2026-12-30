@@ -21,7 +21,7 @@
 
 <div class="ov-grid">
   <hb-panel title="Журнал источников" tip="Последняя проверка и последний приём в каталог по каждому источнику. Подробности и кнопки в карточках ниже." data-roles="admin mi">
-    <hb-col-table id="feed-journal" label="Журнал источников фида" sortable>
+    <hb-col-table data-cols id="feed-journal" label="Журнал источников фида" sortable>
       <hb-col key="src" label="Источник" primary width="minmax(160px, 1.2fr)"></hb-col>
       <hb-col key="run" label="Проверка" width="minmax(180px, 1.2fr)"></hb-col>
       <hb-col key="state" label="Статус" width="150px"></hb-col>
@@ -50,7 +50,7 @@
   </hb-panel>
 </div>
 
-<hb-sec-head title="Источники фида" data-roles="admin mi" tip="Все партнёры, включая общие; свежие сверху. Источник, привязанный к одной карточке каталога, заводится и на её странице: «Приём по API» проекта. Здесь видны все сразу. Проверка ничего не записывает в карточки: чтобы здания и цены попали в каталог, нужен «Принять в каталог»."></hb-sec-head>
+<hb-sec-head title="Источники фида" data-roles="admin mi" tip="Все партнёры, включая общие, свежие сверху. «Проверить» ничего не записывает в карточки: для этого нужен «Принять в каталог»."></hb-sec-head>
 
 <div class="stack" data-roles="admin mi">
 
@@ -130,7 +130,7 @@
   <p class="note">https://data.costaverde.example/feed.json</p>
   <p class="note">Формат: определить самим · Ключ доступа: задан · Опрос: раз в неделю</p>
   <p class="note">Последняя проверка: <span data-f="$.runAt" data-f-as="text">10.12.2026, 04:05</span> · адрес недоступен</p>
-  <hb-notice tone="err" icon="circle-alert" title="Выгрузка не открылась: сервер партнёра молчит 30 секунд">Что сделать: попросите партнёра проверить адрес и доступ, затем нажмите «Проверить фид». Карточки из прошлого приёма остались в каталоге. Обойдён не весь каталог: продолжим с места обрыва.<hb-info-tip text="Предыдущий приём не затронут."></hb-info-tip></hb-notice>
+  <hb-notice tone="err" icon="circle-alert" title="Выгрузка не открылась: сервер партнёра молчит 30 секунд">Что сделать: попросите партнёра проверить адрес и доступ, затем нажмите «Проверить фид».<hb-info-tip text="Карточки прошлого приёма остались в каталоге. Обойдён не весь каталог: продолжим с места обрыва."></hb-info-tip></hb-notice>
   <p class="note">Последний приём: <span data-f="$.appliedAt" data-f-as="text">03.12.2026, 04:18</span></p>
   <hb-kpi-grid cols="3">
       <hb-kpi label="Создано" value="4" note="карточек"></hb-kpi>
@@ -166,7 +166,7 @@
 <p class="note" data-roles="admin mi">Принятый хотя бы раз источник забирается раз в неделю.<hb-info-tip text="Новые карточки создаются закрытыми, пока по ним не написан наш текст."></hb-info-tip></p>
 
 <hb-modal id="feed-new" title="Новый источник" size="m" stack>
-  <p class="note">Мы забираем выгрузку с адреса партнёра раз в неделю.<hb-info-tip text="Партнёр держит один постоянный адрес. JSON и XML равноправны, форма данных одна и описана в спецификации Housebook Feed v1. Ключ уходит в заголовке Authorization: Bearer и хранится зашифрованным в закрытом пространстве."></hb-info-tip></p>
+  <p class="note">Мы забираем выгрузку с адреса партнёра раз в неделю.<hb-info-tip text="Партнёр держит один постоянный адрес, JSON или XML по спецификации Housebook Feed v1. Ключ идёт в заголовке Authorization: Bearer и хранится зашифрованным."></hb-info-tip></p>
   <hb-text-field id="fn-name" label="Поставщик" placeholder="Например: Vellora Properties" required></hb-text-field>
   <hb-link-field id="fn-url" label="Адрес фида" placeholder="https://..." hint="Только http или https и только внешний адрес" required></hb-link-field>
   <hb-select id="fn-fmt" label="Формат">

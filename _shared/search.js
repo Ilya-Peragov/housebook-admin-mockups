@@ -85,6 +85,7 @@
       var p = all[file];
       if (!can(file) || (p.sub && !p.t.parent)) return; /* карточки без своей вкладки открываются из записей */
       add("Страницы", p.t.title, [p.sec.title, p.group], [p.t.title, p.sec.title, p.group], [], function () { location.href = file; });
+      out[out.length - 1].file = file;
     });
     /* один человек из двух записей с тем же телефоном: в выдаче одна строка */
     var seen = {};
@@ -129,14 +130,20 @@
   }
 
   function recent() { try { return JSON.parse(localStorage.getItem("hb-search-recent") || "[]"); } catch (e) { return []; /* silent-ok: без хранилища недавних нет */ } }
-  function row(list, title, rows, n) {
-    var esc = window.HB.esc, head = document.createElement("p");
+  /* найденное выделено; не нашлось дословно (опечатка, телефон без пробелов) - строка без выделения */
+  function hl(text, q) {
+    var esc = window.HB.esc, i = q ? norm(text).indexOf(norm(q)) : -1, len = norm(q).length;
+    if (i < 0 || norm(text).length !== text.length) return esc(text);
+    return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + len)) + "</mark>" + esc(text.slice(i + len));
+  }
+  function row(list, title, rows, n, q) {
+    var head = document.createElement("p");
     head.className = "eyebrow"; head.setAttribute("role", "presentation"); head.textContent = title;
     list.appendChild(head);
     rows.forEach(function (it) {
       var b = document.createElement("button");
       b.type = "button"; b.id = "hbs-" + n++; b.setAttribute("role", "option"); b.setAttribute("data-hb-proxy", ""); b.setAttribute("data-search-item", "");
-      b.innerHTML = '<span class="hbct__l1">' + esc(it.title) + '</span><span class="hbct__l2">' + esc(it.sub) + "</span>";
+      b.innerHTML = '<span class="hbct__l1">' + hl(it.title, q) + '</span><span class="hbct__l2">' + hl(it.sub, q) + "</span>";
       b.__go = it.go;
       b.addEventListener("click", function () {
         var k = it.group + "|" + it.title + "|" + it.sub;
@@ -146,6 +153,11 @@
     });
     return n;
   }
+  var OFTEN = ["07-zayavki-sorting.html", "26-perepiski-all.html", "37-agenty-list.html", "47-katalog-projects.html", "30-partnery-list.html", "01-obzor-svodka.html"];
+  function often(list, n) {
+    var rows = index.filter(function (it) { return it.group === "Страницы" && OFTEN.indexOf(it.file) >= 0; });
+    return rows.length ? row(list, "Частые разделы", rows, n) : n;
+  }
   function render() {
     var q = box.querySelector("input").value.trim(), list = box.querySelector("[data-search-list]"), note = box.querySelector("[data-search-note]");
     list.textContent = "";
@@ -154,7 +166,15 @@
     if (!q) { /* до ввода - то, что открывали недавно */
       var last = recent(), was = last.map(function (k) { return index.filter(function (it) { return it.group + "|" + it.title + "|" + it.sub === k; })[0]; }).filter(Boolean);
       note.textContent = HINT; note.hidden = was.length > 0;
-      if (was.length) { row(list, "Недавно открывали", was, 0); mark(0); }
+      var k = 0;
+      if (was.length) {
+        k = row(list, "Недавно открывали", was, 0);
+        var clear = document.createElement("button");
+        clear.type = "button"; clear.className = "btn btn--s btn--quiet"; clear.setAttribute("data-hb-proxy", ""); clear.textContent = "Очистить";
+        clear.addEventListener("click", function () { try { localStorage.removeItem("hb-search-recent"); } catch (e) { /* silent-ok: без хранилища недавних нет */ } render(); box.querySelector("input").focus(); });
+        list.querySelector(".eyebrow").appendChild(clear);
+      }
+      often(list, k); mark(0);
       return;
     }
     var found = match(index, q), n = 0;
@@ -163,8 +183,9 @@
     GROUPS.forEach(function (g) {
       var rows = found.filter(function (it) { return it.group === g; });
       if (!rows.length) return;
-      n = row(list, g + (rows.length > LIMIT ? " · первые " + LIMIT + " из " + rows.length : ""), rows.slice(0, LIMIT), n);
+      n = row(list, g + (rows.length > LIMIT ? " · первые " + LIMIT + " из " + rows.length : ""), rows.slice(0, LIMIT), n, q);
     });
+    if (!found.length) often(list, n);
     mark(0);
   }
 
@@ -196,7 +217,11 @@
     index = null; input.value = ""; render();
     if (!box.open) window.HB.open(box, document.activeElement);
     input.focus();
-    load().then(function (x) { index = build(x); render(); });
+    load().then(function (x) { index = build(x); render(); }).catch(function () {
+      var note = box.querySelector("[data-search-note]");
+      note.innerHTML = 'Поиск не ответил. <button type="button" class="btn btn--s" data-hb-proxy>Повторить</button>'; note.hidden = false;
+      note.querySelector("button").onclick = function () { extra = null; open(); };
+    });
   }
 
   document.addEventListener("keydown", function (e) {

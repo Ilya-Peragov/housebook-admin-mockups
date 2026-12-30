@@ -68,7 +68,7 @@
       if (!box) return;
       var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), t;
       while ((t = w.nextNode()) && list.length < 400) {
-        if (!t.parentElement.closest(".hbct__row,[data-ent],.hb-card,.zk-tree")) continue;
+        if (t.parentElement.closest(".hblbar,button,.btn,script,style,.sr-only,[data-live-empty],[data-live-like],label")) continue;
         var v = t.nodeValue.toLowerCase().replace(/[\u00a0\u202f]/g, " "), k = -1;
         while ((k = v.indexOf(q, k + 1)) >= 0) { var r = document.createRange(); r.setStart(t, k); r.setEnd(t, k + q.length); list.push(r); }
       }
@@ -101,8 +101,15 @@
     if (dp && i.matches(".inwrap > input")) {
       var ins = all(".inwrap > input", dp), a = window.HB.parseDate(ins[0].value), b = ins[1] && window.HB.parseDate(ins[1].value), d = window.HB.parseDate(v);
       if (!v) { say(i, ""); return true; }
-      if (!d) { say(i, "Такой даты нет. Напишите, например, 15.12.2026"); return false; }
+      if (!d) {
+        var miss = /^\d{1,2}[.\/ -]\d{1,2}[.\/ -]?$/.test(v) ? "Не хватает года" : /^\d{1,2}[.\/ -]?$/.test(v) ? "Не хватает месяца и года" : "Такой даты нет";
+        say(i, miss + ". Напишите, например, 15.12.2026"); return false;
+      }
       if (a && b && b < a) { say(i, "Окончание раньше начала. Поменяйте даты местами"); return false; }
+      /* границы поля действуют и на ввод руками, а не только в календаре */
+      var lim = function (n) { var x = dp.getAttribute(n); return x ? new Date(x.slice(0, 10) + "T00:00") : null; }, min = lim("data-min"), max = lim("data-max");
+      if (min && d < min) { say(i, "Не раньше " + window.HB.ruDate(min)); return false; }
+      if (max && d > max) { say(i, "Не позже " + window.HB.ruDate(max)); return false; }
       say(i, ""); return true;
     }
     if (i.matches("textarea,[type=search],.cs__q,[role=combobox]") || i.closest(".hblbar")) return true;
@@ -110,10 +117,18 @@
       var bad = v && v.split(/[,;]\s*/).some(function (x) { return x && !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(x); });
       say(i, bad ? "Проверьте адрес: он выглядит как name@mail.com" : ""); return !bad;
     }
+    var im = i.getAttribute("inputmode");
+    if (i.type === "text" && (im === "numeric" || im === "decimal") && v) {
+      /* «120 м2» и «$ 500» чистим сами, буквы называем ошибкой (A35) */
+      var num = v.replace(/м²|м2|кв\.?\s?м\.?|usd|[$€%\s\u00a0]/gi, "");
+      if (!/^[-+]?\d+([.,]\d+)*$/.test(num)) { say(i, "Только цифры, например 1500"); return false; }
+      if (num !== v.replace(/[\s\u00a0]/g, "")) { i.value = num; i.dispatchEvent(new Event("input", { bubbles: true })); }
+      say(i, ""); return true;
+    }
     if (i.type === "tel") {
       var n = v.replace(/\D/g, "").length, no = v && (n < 8 || n > 15);
       if (v && !no) { var f = phone(v); if (f !== i.value) { i.value = f; i.dispatchEvent(new Event("input", { bubbles: true })); } }
-      say(i, no ? "Номер целиком с кодом страны, например +971 50 123 45 67" : ""); return !no;
+      say(i, no ? "Впишите номер с кодом страны, например +971 50 123 45 67" : ""); return !no;
     }
     return true;
   }
@@ -154,11 +169,11 @@
   var dirty = null;
   document.addEventListener("input", function (e) {
     var i = e.target;
-    if (!e.isTrusted || !i.matches || !i.matches("input:not([type=search]),textarea") || i.closest("dialog,.hblbar,.mcomp,.dpick,.period")) return;
+    if (!e.isTrusted || !i.matches || !i.matches("input:not([type=search]),textarea,select") || i.closest("dialog,.hblbar,.mcomp,.dpick,.period")) return;
     var box = i.closest("form,.panel,.sec");
-    if (box && all("button", box).some(function (b) { return /^Сохранить/.test(b.textContent.trim()); })) dirty = box;
+    if (box && all("button", box).some(function (b) { return /^(Сохранить|Опубликовать|Разослать)/.test(b.textContent.trim()); })) dirty = box;
   }, true);
-  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (b && dirty && dirty.contains(b) && /^(Сохранить|Отмен|Сбросить)/.test(b.textContent.trim())) dirty = null; }, true);
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (b && dirty && dirty.contains(b) && /^(Сохранить|Опубликовать|Разослать|Отмен|Сбросить)/.test(b.textContent.trim())) dirty = null; }, true);
   addEventListener("beforeunload", function (e) { if (dirty && dirty.isConnected) { e.preventDefault(); e.returnValue = ""; } });
 
   /* ---------- кнопка в пустой выдаче ---------- */
@@ -191,11 +206,13 @@
 
   /* ---------- «До 155 знаков: 120 из 155» считает по мере ввода ---------- */
   function count(i) {
-    var h = i.closest(".field"), p = h && h.querySelector(".field__hint"), m = p && /^До (\d+) знаков/.exec(p.textContent);
+    var h = i.closest(".field"), p = h && h.querySelector(".field__hint"), base = p && (p.dataset.base || p.textContent), m = base && /[Дд]о (\d+) знаков/.exec(base);
     if (!m) return;
-    var n = i.value.length;
-    p.textContent = "До " + m[1] + " знаков: " + n + " из " + m[1] + (n > +m[1] ? ", лишних " + (n - m[1]) : "");
-    p.classList.toggle("is-over", n > +m[1]);
+    p.dataset.base = base;
+    var n = i.value.length, max = +m[1];
+    /* длинный лимит показываем с 75%, до этого подсказка как есть (A33) */
+    p.textContent = max >= 500 && n < max * 0.75 ? base : base + ": " + n + " из " + max + (n > max ? ", лишних " + (n - max) : "");
+    p.classList.toggle("is-over", n > max);
   }
   document.addEventListener("input", function (e) { if (e.target.matches && e.target.matches("textarea,input")) count(e.target); });
 
@@ -209,7 +226,7 @@
   function menus() {
     all(".hbmenu__i[data-open]").forEach(function (b) {
       var d = document.getElementById(b.getAttribute("data-open"));
-      if (d && d.matches(".modal") && d.querySelector(".field :is(textarea,input:not([type=hidden]),.cs__btn)")) b.setAttribute("data-asks", "");
+      if (d && d.matches(".modal") && d.querySelector(".field :is(textarea,input:not([type=hidden]),.cs__btn)") && !b.hasAttribute("data-asks")) b.setAttribute("data-asks", "");
     });
     all(".hbct__acts .hbmenu").forEach(function (m) {
       var its = all(".hbmenu__l > li", m).filter(function (li) { var i = li.firstElementChild; return !li.hidden && i && !i.hidden && getComputedStyle(i).display !== "none" && getComputedStyle(li).display !== "none"; });
@@ -239,8 +256,16 @@
     touched[e.detail] = 1;
   });
 
+  /* ---------- последняя открытая строка тихо отмечена ---------- */
+  document.addEventListener("click", function (e) {
+    var r = e.target.closest && e.target.closest(".hbct__row[data-ent]");
+    if (!r || e.target.closest(".hbct__acts,input,label,.cs,.hbmenu") || !(r.hasAttribute("data-card-row") || r.querySelector("a[data-card]") || r.hasAttribute("data-act"))) return;
+    all(".hbct__row[data-last]").forEach(function (x) { x.removeAttribute("data-last"); x.style.boxShadow = ""; });
+    r.setAttribute("data-last", ""); r.style.boxShadow = "inset 3px 0 0 var(--fg-mute, #7a857f)";
+  }, true);
+
   /* ---------- раскрытые секции помнятся до закрытия вкладки ---------- */
-  function secKey(d) { var s = d.querySelector("summary"), t = s && (s.querySelector("h2,h3,b,span") || s).textContent.replace(/[\d\s]+/g, " ").trim(); return t ? "hb-open:" + page + location.search + ":" + t : ""; }
+  function secKey(d) { var s = d.querySelector("summary"), t = s && (s.querySelector("h2,h3,b,span") || s).textContent.replace(/[\d\s]+/g, " ").trim(); return t ? "hb-open:" + page + location.search + ":" + all("main details").indexOf(d) + ":" + t : ""; }
   function sections() { all("main details").forEach(function (d) { if (d.__kept || d.closest("dialog")) return; d.__kept = 1; try { var v = sessionStorage.getItem(secKey(d)); if (v) d.open = v === "1"; } catch (e) { /* silent-ok: без хранилища секции как в разметке */ } }); }
   document.addEventListener("click", function (e) {
     var s = e.isTrusted && e.target.closest && e.target.closest("main details > summary");
@@ -261,8 +286,66 @@
   /* ---------- кнопка-значок подписана при наведении ---------- */
   function tips() { all(".btn--icon[aria-label]:not([data-tip]):not([title]):not(.x)").forEach(function (b) { b.setAttribute("data-tip", b.getAttribute("aria-label")); }); all(".files__b:not([title])").forEach(function (b) { b.title = b.textContent.trim(); }); }
 
+  /* ---------- имя в нажимаемой строке выглядит входом в карточку, как ссылка на «Заявках» ---------- */
+  function links() {
+    all('.hbct__row[data-hb-row], .hbct__row[data-card-row], .hbct__row[data-act*="open:"]').forEach(function (r) {
+      var c = r.querySelector(".hbct__c:not(:has(input))"), l = c && !c.querySelector("a,button") && c.querySelector(".hbct__l1");
+      if (l && !l.style.textDecoration) { l.style.textDecoration = "underline"; l.style.textUnderlineOffset = "3px"; }
+    });
+  }
+
+  /* ---------- клавиатура и автозамена по смыслу поля на 01-46 (на 47-95 это делает mock.js) ---------- */
+  function keyboard() {
+    var n = /^(\d\d)-/.exec(page);
+    if (!n || +n[1] > 46) return;
+    all(".field input").forEach(function (i) {
+      var l = ((i.closest(".field").querySelector("label") || {}).textContent || "").trim();
+      if (/телефон|whatsapp/i.test(l)) i.setAttribute("inputmode", "tel");
+      if (/почта|e-?mail/i.test(l)) { i.type = "email"; i.setAttribute("autocapitalize", "none"); }
+      if (/сумма|бюджет|стоимость/i.test(l) && i.type === "text") i.setAttribute("inputmode", "decimal");
+      if (/почта|e-?mail|^имя|фамилия|получатель|iban|swift|номер|код/i.test(l)) { i.spellcheck = false; i.setAttribute("autocorrect", "off"); }
+    });
+  }
+
+  /* ---------- стрелки вверх и вниз по строкам списка ---------- */
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    if (e.defaultPrevented || !/^Arrow(Up|Down)$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey || !t.closest || t.matches("input:not([type=checkbox]),textarea,select,.cs__btn,[popovertarget]")) return;
+    var r = t.closest(".hbct__row");
+    if (!r) return;
+    var rows = all(".hbct__row", r.closest(".hbct")).filter(function (x) { return x.getClientRects().length; });
+    var next = rows[rows.indexOf(r) + (e.key === "ArrowDown" ? 1 : -1)];
+    var sel = 'a[href],button:not([disabled]),input,[tabindex="0"]';
+    var to = next && (next.matches("[tabindex]") && t === r ? next : all(sel, next).filter(function (x) { return x.tagName === t.tagName && x.getClientRects().length; })[0] || all(sel, next)[0] || next);
+    if (!to) return;
+    e.preventDefault();
+    if (to === next && !to.matches("[tabindex]")) to.tabIndex = -1;
+    to.focus();
+  });
+
+  /* ---------- на телефоне длинный список показывается порциями по 25 ---------- */
+  function portions() {
+    if (EMBED || innerWidth >= 768) return;
+    all(".hbct[id]").forEach(function (t) {
+      if (t.closest("dialog")) return;
+      var rows = all(":scope > .hbct__row", t);
+      rows.forEach(function (r) { if (r.hasAttribute("data-later")) { r.removeAttribute("data-later"); r.style.display = ""; } });
+      var shown = rows.filter(function (r) { return getComputedStyle(r).display !== "none"; });
+      var max = t.__max || 25, more = t.nextElementSibling && t.nextElementSibling.hasAttribute("data-more25") ? t.nextElementSibling : null;
+      shown.slice(max).forEach(function (r) { r.setAttribute("data-later", ""); r.style.display = "none"; });
+      if (shown.length <= max) { if (more) more.remove(); return; }
+      if (!more) {
+        more = document.createElement("button");
+        more.type = "button"; more.className = "btn"; more.setAttribute("data-more25", ""); more.setAttribute("data-hb-proxy", "");
+        more.addEventListener("click", function () { t.__max = (t.__max || 25) + 25; portions(); });
+        t.parentNode.insertBefore(more, t.nextSibling);
+      }
+      more.textContent = "Показать ещё " + Math.min(25, shown.length - max);
+    });
+  }
+
   var timer = 0;
-  function later() { clearTimeout(timer); timer = setTimeout(function () { sorts(); sections(); tips(); sizes(); singles(); menus(); hiddenCount(); marks(); heads(); }, 60); }
+  function later() { clearTimeout(timer); timer = setTimeout(function () { sorts(); sections(); tips(); sizes(); singles(); menus(); hiddenCount(); links(); keyboard(); portions(); marks(); heads(); }, 60); }
   document.addEventListener("hb-live-ready", later);
   document.addEventListener("hb-live-applied", later);
   document.addEventListener("hb-layout", later);

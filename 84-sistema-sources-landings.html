@@ -7,10 +7,10 @@
 
 <div class="stack">
 
-<hb-notice tone="warn" data-roles="rpo rm" title="Только просмотр">Пробная проверка доступна.<hb-info-tip text="Правила лендингов правят администратор и менеджер интеграций. Руководитель партнёрского отдела и руководитель маркетинга смотрят правила, журнал и могут запускать пробную проверку. Руководитель маркетинга правит только «Провайдеры» и «Площадки»."></hb-info-tip></hb-notice>
+<hb-notice tone="warn" data-roles="rpo rm" title="Только просмотр">Пробная проверка доступна.<hb-info-tip text="Правила правят администратор и менеджер интеграций, руководитель маркетинга - только «Провайдеры» и «Площадки». Руководители партнёрского отдела и маркетинга смотрят журнал и запускают проверку."></hb-info-tip></hb-notice>
 
 
-<hb-panel title="Лендинги" tip="Источники заявок с лендингов. Правила привязки заявки к источнику (Adjust Sources) по хосту лендинга, форме, значению Source, части адреса и Referrer. Действуют только для новых заявок: уже созданные не меняются.">
+<hb-panel title="Лендинги" tip="Правила привязки заявок с лендингов по хосту, форме, Source, части адреса и Referrer. Действуют только на новые заявки.">
 <hb-switch slot="actions" id="sr-hide" label="Скрыть неактивные" data-act-change="scfg:srhide.on=@value; toast:-" data-roles="admin rpo rm mi"></hb-switch>
 <button slot="actions" type="button" class="btn btn--acc" data-open="sr-modal" data-mock-only data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить лендинг</button>
 <button slot="actions" type="button" class="btn btn--acc" data-open="sr-modal-add" data-ctx="srule:l6" data-live-only data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить лендинг</button>
@@ -18,7 +18,7 @@
 
 <hb-menu slot="actions" icon-only label="Ещё действия" aria-label="Ещё действия: правила"><hb-item icon="book-open" open="sr-dict-modal" data-roles="admin mi">Новое значение</hb-item><hb-item icon="history" href="#sr-log-panel" data-roles="admin rpo rm mi">Журнал</hb-item><hb-item icon="flask-conical" href="#sr-check-panel" data-roles="admin rpo rm mi">Проверить</hb-item></hb-menu>
 <div class="stack">
-<p class="note">Срабатывает первое подошедшее сверху; без правила заявка ждёт в <a href="08-zayavki-unclassified.html">неразобранных</a>.<hb-info-tip text="Порядок сверху вниз - порядок проверки. Если на одном хосте несколько лендингов, ставьте выше правило с более узким признаком (форма, Source, часть адреса). Перетащите строку за ручку или используйте стрелки. Без правила - нераспознана: Поля источника пустые, значения не угадываются. Администраторам уходит сообщение в Telegram с кнопками «Открыть» и «Правила»."></hb-info-tip></p>
+<p class="note">Срабатывает первое подошедшее сверху; без правила заявка ждёт в <a href="08-zayavki-unclassified.html">неразобранных</a>.<hb-info-tip text="Правила проверяются сверху вниз: более узкий признак ставьте выше. Без правила поля источника пустые, администраторам приходит сообщение в Telegram."></hb-info-tip></p>
 
 <hb-sort-list label="Правила: лендинги" readonly-roles="rpo rm">
       <hb-item data-ent="srule:l1" data-show-if="$.exists=1" data-hide-if="scfg:srhide.on=1; $.on=0" name="Blue Marina"><b data-f="$.name" data-f-as="text">Blue Marina</b><small data-f="$.note" data-f-as="text">blue-marina.housebook.global → Blue Marina Quiz</small><hb-badge slot="actions" tone="in" icon="pencil" data-live-only data-show-if="$.edited=1">Изменено</hb-badge><hb-badge slot="actions" tone="muted" icon="eye-off" data-live-only data-show-if="$.on=0">Неактивно</hb-badge><hb-badge slot="actions" tone="neutral" data-f="$.country">ОАЭ</hb-badge><hb-info-tip slot="actions" text="blue-marina.housebook.global · формы blue-marina-quiz, blue-marina-contact · Source blue-marina · Referrer содержит eventsmanager.facebook.com → B2C · Landing Pages · Blue Marina · Blue Marina Quiz · провайдер Tavrel Media · воронка Country Selection"></hb-info-tip><hb-badge slot="actions" tone="won" icon="circle-check">В списках Bitrix</hb-badge><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Изменить правило «Blue Marina»" data-open="sr-modal" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button><button slot="actions" type="button" class="btn btn--icon btn--s btn--quiet" aria-label="Удалить правило «Blue Marina»" data-open="sr-del" data-roles="admin mi"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button><hb-switch slot="actions" data-act-change="$.on=@value; log:page:sistema-srlog|rule|settings|sys|Статус правила|{$.name}: теперь {$.on}; toast:Лендинг «{$.name}»: статус «{$.on}»; undo" aria-label="Правило «Blue Marina» активно" checked data-roles="admin mi"></hb-switch></hb-item>
@@ -57,7 +57,7 @@
 </hb-col-table>
 </hb-panel>
 
-<hb-panel title="Сайты агентов (B2B)" tip="Формы сайта агента. Источник у них задаётся кодом: это имя агента. Правила здесь не редактируются. Порядок значений: Type Source · Source Category · Источник · Form Name.">
+<hb-panel title="Сайты агентов (B2B)" tip="Источник форм сайта агента задан кодом (имя агента), правила здесь не редактируются. Порядок: Type Source · Source Category · Источник · Form Name.">
 <hb-col-table id="sr-agent" label="Лендинги сайтов агентов" min-width="760px">
 <hb-col key="n" label="Форма" primary width="minmax(220px, 1.4fr)"></hb-col>
 <hb-col key="v" label="Значения" width="minmax(300px, 2fr)"></hb-col>
@@ -122,7 +122,7 @@
 <h2 class="h3">Состояния макета</h2>
 
 <hb-panel title="Нет правил в подразделе"><hb-empty kind="genuine" icon="globe" title="Правил пока нет" compact>Без правил заявки не распознаются.</hb-empty></hb-panel>
-<hb-panel title="Все неактивны и скрыты"><hb-empty kind="filtered" icon="eye-off" title="Активных правил нет" compact><button slot="action" type="button" class="btn btn--s">Показать все</button></hb-empty></hb-panel>
+<hb-panel title="Все неактивны и скрыты"><hb-empty kind="filtered" icon="eye-off" title="Активных правил нет" compact>Без правила заявка нераспознана.<button slot="action" type="button" class="btn btn--s">Показать все</button></hb-empty></hb-panel>
 <hb-panel title="Справочник пуст"><hb-empty kind="genuine" icon="book-open" title="Значений пока нет" compact>Появятся с первым правилом или значением.</hb-empty></hb-panel>
 <hb-panel title="Загрузка правил"><hb-loading shape="list" rows="4"></hb-loading></hb-panel>
 <hb-panel title="Правила не загрузились"><hb-empty kind="error" icon="triangle-alert" title="Правила не загрузились" compact>Сервер не ответил. Данные не потеряны.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty></hb-panel>

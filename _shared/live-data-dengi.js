@@ -355,8 +355,8 @@ var DATA = {
     "batch:usd-2026-12-A": {"builtBy": "Финансист Р.", "status": "built", "currency": "USD", "recipients": 14, "total_usd": 48250, "rows": 39, "approvedAt": "ещё нет", "approvedBy": "-", "comp": "", "totalText": "48 250", "fp": "a91f 3c7d 0be2 58aa 77d1", "addedText": "", "changed": "-", "resigned": "0"},
     "batch:aed-2026-12-A": {"builtBy": "Финансист Р.", "exists": "0", "status": "built", "currency": "AED", "recipients": 5, "total": 31000},
     "sess:stepup": {"ok": "0"},
-    "binstr:i1": {"status": "wait", "tries": 0, "doneAt": "-"},
-    "binstr:i2": {"status": "wait", "tries": 0, "doneAt": "-"},
+    "binstr:i1": {"status": "wait", "amount": "7 400,00 USD", "tries": 0, "doneAt": "-"},
+    "binstr:i2": {"status": "wait", "amount": "5 200,00 USD", "tries": 0, "doneAt": "-"},
     "preq:r1": {"account": "IBAN KZ00 0000 0000 0000 4821, Example Bank Kazakhstan", "partner": "Ирина С.", "code": "4F7A-0201", "amount": "7 400,00 USD", "cur": "USD", "usd": 7400, "filed": "12.12.2026, 09:42", "status": "new", "reason": "-", "decided": "-"},
     "preq:r2": {"account": "IBAN AE00 0000 0000 0000 0188, Emirates Example Bank", "partner": "Марат А.", "code": "4F7A-0188", "amount": "5 200,00 USD", "cur": "USD", "usd": 5200, "filed": "11.12.2026, 17:05", "status": "new", "reason": "-", "decided": "-"},
     "preq:r3": {"account": "счёт 000-0-00175-0, Example Bank Thailand", "partner": "Ольга К.", "code": "4F7A-0175", "amount": "148 000,00 THB", "cur": "THB", "usd": 4100, "filed": "10.12.2026, 11:20", "status": "new", "reason": "-", "decided": "-"},
@@ -503,11 +503,26 @@ function sync(ent) {
     if (KNOWN[code]) return;
     var won = g(ent, "status") === "won" || g(ent, "step") === "won", x = "rexp:" + code;
     if (!won) { if (g(x, "dyn") === "1" && g(x, "phase") !== "received") set(x, { exists: "0" }); return; }
-    var prj = g(ent, "projectName") || g(ent, "project") || "проект не записан в заявке", dev = g(ent, "developer");
+    if (g(x, "phase") === "received") return; /* поступление уже подтверждено: ожидание не возвращаем */
+    var prj = g(ent, "projectName") || g(ent, "project"), dev = g(ent, "developer");
+    if (!prj) {
+      /* проект берём из покупки: дочерняя заявка проекта, где он записан как «застройщик · проект» */
+      Object.keys(window.HBLIVE_DATA.seed).some(function (k) {
+        if (k.indexOf("prj:") !== 0 || g(k, "parent") !== ent || g(k, "exists") === "0") return false;
+        var p = String(g(k, "country")).split(" · ");
+        if (p.length < 2) return false;
+        prj = p[1]; if (!dev || dev === "-" || dev === "нет") dev = p[0];
+        return true;
+      });
+    }
+    if (!prj) prj = "проект не записан в заявке";
     if (!dev || dev === "нет" || dev === "-") dev = "Застройщик не записан в заявке";
     var buy = code + ", " + prj;
-    set(x, { exists: "1", dyn: "1", code: code, app: code, buy: buy, title: buy, payer: dev, phase: "nosum", status: "expect", invSt: "none", inv: "-", debt: "0", over: "0", usd: 0, sumText: "не известна", expected: "-" });
-    set("rcpt:" + code, { dyn: "1", code: code, from: code, buy: buy, payer: dev, part: "Часть 1", sumText: "-", sumNum: "", cur: "AED", inv: "-", due: "-" });
+    /* dyn ставим последним: строка списка строится по нему и должна уже знать номер */
+    set(x, { code: code, app: code, buy: buy, title: buy, payer: dev, phase: "nosum", status: "expect", invSt: "none", inv: "-", debt: "0", over: "0", usd: 0, sumText: "не известна", expected: "-", exists: "1", dyn: "1" });
+    /* заведённый черновик (есть документ) не перетираем: в нём сумма, с которой идёт сверка */
+    if (!g("rcpt:" + code, "doc")) set("rcpt:" + code, { code: code, from: code, buy: buy, payer: dev, part: "Часть 1", sumText: "-", sumNum: "", cur: "AED", inv: "-", due: "-", dyn: "1" });
+    else set("rcpt:" + code, { code: code, from: code, buy: buy, dyn: "1" });
     if (g("rcpt:" + code, "status") !== "confirmed") set("rcpt:" + code, { exists: g("rcpt:" + code, "doc") ? "1" : "0" });
   } else if (/^rcpt:/.test(ent)) {
     var from = g(ent, "from"), e = from ? "rexp:" + from : "";

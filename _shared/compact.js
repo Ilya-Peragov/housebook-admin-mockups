@@ -32,7 +32,9 @@
       var max = row.querySelector(":scope > .period") ? 2 : box ? 3 : 4;
       var prime = document.body.getAttribute("data-section") === "zayavki" ? ["status", "partner", "sourcer.name", "source", "country"] : PRIME;
       var rank = function (x) { var i = prime.indexOf(x.getAttribute("data-l-field")); return i < 0 ? prime.length : i; };
-      var main = list.slice().sort(function (a, b) { return rank(a) - rank(b); }).slice(0, list.length > max + 1 ? max : list.length);
+      /* «Заявки» (как на проде): редкие фильтры помечены data-more, остальные всегда в строке */
+      var fixed = !!row.querySelector(":scope > [data-more]");
+      var main = fixed ? list.filter(function (x) { return !x.hasAttribute("data-more"); }) : list.slice().sort(function (a, b) { return rank(a) - rank(b); }).slice(0, list.length > max + 1 ? max : list.length);
       var chips = !!scopeOf(bar, "[data-views]"), hidden = 0;
       list.forEach(function (x) {
         var more = main.indexOf(x) < 0 && !(!chips && (x.classList.contains("cs") ? (x.hasAttribute("data-l-field") || x.hasAttribute("data-l-period") || x.hasAttribute("data-l-text")) && on(x) : x.querySelector("input:checked")));
@@ -48,7 +50,7 @@
         row.insertBefore(btn, row.querySelector(":scope > .hblbar__reset"));
         btn.addEventListener("click", function () { var open = bar.classList.toggle("is-all"); btn.setAttribute("aria-expanded", open); run(); });
       }
-      var text = bar.classList.contains("is-all") ? "Свернуть фильтры" : "Ещё фильтры (" + hidden + ")";
+      var text = bar.classList.contains("is-all") ? "Свернуть фильтры" : fixed ? "Ещё фильтры" : "Ещё фильтры (" + hidden + ")";
       if (btn.textContent !== text) btn.textContent = text;
     });
   }

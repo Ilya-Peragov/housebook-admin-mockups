@@ -24,6 +24,7 @@
   <hb-list-filter-bar slot="filters" search="Имя, телефон" for="adm-list" label="Фильтры подключения">
     <hb-check slot="trail" label="Завершённые (2)" checked data-cnt="puser.kind=partner & puser.appId"></hb-check>
   </hb-list-filter-bar>
+  <div slot="filters" data-views="p33-adm-list" data-views-for="adm-list"></div>
 
   <hb-view key="list" label="Список" icon="list" selected>
     <hb-col-table id="adm-list" label="Одобренные заявки" sortable min-width="1150px">
@@ -109,7 +110,7 @@
     <hb-notice tone="err" icon="circle-alert" title="Отказано: дело закрыто" data-live-only data-show-if="$.kind=denied">Проверка личности, <span data-f="$.denyWhen" data-f-as="text"></span>. Причина: <span data-f="$.denyReason" data-f-as="text"></span><button slot="action" type="button" class="btn btn--s" data-open="adm-reopen" data-roles="compl">Открыть дело снова</button></hb-notice>
     <hb-panel title="Получает клиентов?">
       <hb-badge tone="warning" data-f="$.receives">Клиентов не получает</hb-badge>
-      <p class="note">Отвечает система распределения ОАЭ. <hb-info-tip text="Ответ даёт та же система, которая раздаёт клиентов по стране. Страница его не пересчитывает: свой подсчёт однажды разошёлся бы с настоящим распределением, и никто бы этого не заметил. Без записи в списке ОАЭ три отметки клиентов не дают."></hb-info-tip></p>
+      <p class="note">Отвечает система распределения ОАЭ. <hb-info-tip text="Ответ даёт система распределения, страница его не пересчитывает. Без записи в списке ОАЭ три отметки клиентов не дают."></hb-info-tip></p>
       <div class="hb-grid hb-grid--3" data-hide-if="$.receives=1">
         <hb-notice tone="err" icon="circle-alert" title="Личность проверена">Проверка идёт. <hb-info-tip text="Исправляет сотрудник комплаенса: дождаться ответа сервиса и подтвердить его."></hb-info-tip></hb-notice>
         <hb-notice tone="err" icon="circle-alert" title="Документы в порядке">Документ не подтверждён. <hb-info-tip text="Исправляет тот, кто ведёт документы: лицензия, карта брокера, доверенность, каждая с датой окончания."></hb-info-tip></hb-notice>
@@ -334,7 +335,7 @@
         <hb-fact label="Разрешено">Получать клиентов</hb-fact>
         <hb-fact label="Берёт клиентов">да</hb-fact>
       </hb-kv>
-      <div class="row--gap"><button type="button" class="btn btn--s" data-open="adm-amend" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Править положение</button></div>
+      <div class="row--gap"><button type="button" class="btn btn--s" data-open="adm-amend" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Изменить положение</button></div>
       <hb-notice tone="warn" icon="lock" data-hb-except="admin">Заведение в список партнёров выполняет администратор.</hb-notice>
     </hb-panel>
     <hb-panel title="История допуска" data-live-only><hb-day-timeline label="История допуска" data-events="$"></hb-day-timeline></hb-panel>
@@ -401,14 +402,17 @@
 
 <hb-modal id="adm-enroll" title="Завести в список страны" size="w" stack>
   <p class="note">Запись клиентов не даёт: личность, документы и обучение проверяются отдельно. <hb-info-tip text="Повторное заведение уже заведённого ничего не перезапишет."></hb-info-tip></p>
-  <hb-select id="ae-work" label="Работает как"><hb-option value="closer" selected>Локальный партнёр, частное лицо</hb-option><hb-option value="closer_company">Локальный партнёр, компания</hb-option></hb-select>
+  <h3 class="h4">Очередь</h3>
+<hb-select id="ae-work" label="Работает как"><hb-option value="closer" selected>Локальный партнёр, частное лицо</hb-option><hb-option value="closer_company">Локальный партнёр, компания</hb-option></hb-select>
   <hb-field label="Очередь"><hb-seg id="ae-queue" label="Очередь"><hb-option value="T1" selected>Первая</hb-option><hb-option value="T2">Вторая</hb-option><hb-option value="T3">Третья</hb-option></hb-seg></hb-field>
   <p class="note">T1 получает первым, T3 последним.</p>
-  <hb-multi-select id="ae-countries" label="Страны" placeholder="Выберите страны"><hb-option selected>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option><hb-option>Казахстан</hb-option></hb-multi-select>
+  <h3 class="h4">Где работает</h3>
+<hb-multi-select hint="Можно несколько" id="ae-countries" label="Страны" placeholder="Выберите страны"><hb-option selected>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option><hb-option>Казахстан</hb-option></hb-multi-select>
   <hb-select label="Место в стране"><hb-option value="primary" selected>Основной</hb-option><hb-option value="secondary">Вторичный</hb-option><hb-option value="duty">Дежурный</hb-option><hb-option value="overflow">Перелив</hb-option><hb-option value="long_cycle_owner">Владелец длинного цикла</hb-option></hb-select>
   <hb-text-field label="Регионы" hint="Через запятую; пусто - вся страна"></hb-text-field>
-  <hb-multi-select id="ae-langs" label="Языки" placeholder="Выберите языки"><hb-option selected>русский</hb-option><hb-option>английский</hb-option><hb-option>арабский</hb-option><hb-option>испанский</hb-option></hb-multi-select>
-  <hb-text-field label="Разрешено" value="Получать клиентов" hint="Без этого разрешения партнёр не получит клиентов"></hb-text-field>
+  <hb-multi-select hint="Можно несколько" id="ae-langs" label="Языки" placeholder="Выберите языки"><hb-option selected>русский</hb-option><hb-option>английский</hb-option><hb-option>арабский</hb-option><hb-option>испанский</hb-option></hb-multi-select>
+  <h3 class="h4">Связи</h3>
+<hb-text-field label="Разрешено" value="Получать клиентов" hint="Без этого разрешения партнёр не получит клиентов"></hb-text-field>
   <hb-text-field label="Застройщик" hint="Пусто, если не от застройщика"></hb-text-field>
   <hb-text-field label="Связи" hint="Через запятую; своих клиентов вести не даст"></hb-text-field>
   <hb-radio-group label="Берёт клиентов" row><hb-option>Да</hb-option><hb-option>Нет</hb-option></hb-radio-group>
@@ -445,14 +449,16 @@
   <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="$.countries={$.enrCountries}; $.langs={$.enrLangs}; $.listed=1; $.receives=1; $.basis=ok; $.kind=partner; $.access=open; $.stepsLeft=0; $.leftA=; $.leftB=; log:$|step|user-check|in|Допуск завершён|Завёл в список страны, партнёр получает клиентов; toast:Партнёр допущен и появился в списке «Локальные партнёры»">Завести</button>
 </hb-modal>
 
-<hb-modal id="adm-amend" title="Править положение" size="w" stack>
+<hb-modal id="adm-amend" title="Изменить положение" size="w" stack>
   <p class="note">Уже заведён: меняйте только то, что нужно исправить. <hb-info-tip text="Поля начинаются с текущего положения. Операционные счётчики (нагрузка, рейтинг, санкции) правка не трогает."></hb-info-tip></p>
-  <hb-select label="Работает как"><hb-option value="closer" selected>Локальный партнёр, частное лицо</hb-option><hb-option value="closer_company">Локальный партнёр, компания</hb-option></hb-select>
+  <h3 class="h4">Очередь</h3>
+<hb-select label="Работает как"><hb-option value="closer" selected>Локальный партнёр, частное лицо</hb-option><hb-option value="closer_company">Локальный партнёр, компания</hb-option></hb-select>
   <hb-field label="Очередь"><hb-seg id="am-q" label="Очередь"><hb-option value="T1" selected>Первая</hb-option><hb-option value="T2">Вторая</hb-option><hb-option value="T3">Третья</hb-option></hb-seg></hb-field>
-  <hb-multi-select label="Страны" placeholder="Выберите страны"><hb-option selected>Испания</hb-option><hb-option>ОАЭ</hb-option><hb-option>Турция</hb-option></hb-multi-select>
+  <h3 class="h4">Где работает</h3>
+<hb-multi-select hint="Можно несколько" label="Страны" placeholder="Выберите страны"><hb-option selected>Испания</hb-option><hb-option>ОАЭ</hb-option><hb-option>Турция</hb-option></hb-multi-select>
   <hb-select label="Место в стране"><hb-option value="primary" selected>Основной</hb-option><hb-option value="secondary">Вторичный</hb-option><hb-option value="duty">Дежурный</hb-option><hb-option value="overflow">Перелив</hb-option><hb-option value="long_cycle_owner">Владелец длинного цикла</hb-option></hb-select>
   <hb-text-field label="Регионы" hint="Через запятую; пусто - вся страна"></hb-text-field>
-  <hb-multi-select label="Языки" placeholder="Выберите языки"><hb-option selected>русский</hb-option><hb-option selected>английский</hb-option><hb-option selected>испанский</hb-option></hb-multi-select>
+  <hb-multi-select hint="Можно несколько" label="Языки" placeholder="Выберите языки"><hb-option selected>русский</hb-option><hb-option selected>английский</hb-option><hb-option selected>испанский</hb-option></hb-multi-select>
   <hb-text-field label="Разрешено" value="Получать клиентов"></hb-text-field>
   <hb-radio-group label="Берёт клиентов" row><hb-option selected>Да</hb-option><hb-option>Нет</hb-option></hb-radio-group>
   <hb-textarea id="am-why" label="Причина правки" required hint="Остаётся в записи аудита" placeholder="Например: опечатка при заведении"></hb-textarea>
@@ -482,7 +488,7 @@
   <hb-loading shape="detail" label="Загружаем карточку"></hb-loading>
   <hb-empty kind="genuine" icon="inbox" title="Подключать пока некого"><span>Одобренных заявок нет.</span><a slot="action" class="btn btn--s" href="32-partnery-applications.html" data-roles="admin rpo mpo mi">К заявкам</a></hb-empty>
   <hb-empty kind="filtered" icon="circle-check" title="Незаконченных нет"><span>Все 6 допущены: отметьте «Завершённые».</span></hb-empty>
-  <hb-empty kind="filtered" title="Ничего не найдено"></hb-empty>
+  <hb-empty kind="filtered" title="Ничего не найдено">Измените запрос или снимите фильтры.</hb-empty>
   <hb-notice tone="err" icon="circle-alert" title="Список не загрузился">Обновите страницу.</hb-notice>
   <hb-notice tone="err" icon="circle-alert" title="Выгрузка не собрана">Повторите выгрузку.</hb-notice>
   <hb-notice tone="err" icon="circle-alert" title="Карточка не прочитана">Карточку прочитать не удалось. <button slot="action" type="button" class="btn btn--s">Повторить</button></hb-notice>
@@ -506,7 +512,7 @@
 <li>«Сохранить реквизиты» (админ, РПО, МПО, МИ, Компл.): кнопка в блоке 5 «Компания и проверка», окно с названием, страной регистрации, номером, лицензией и сроком, сайтом, доказательствами.</li>
 <li>«Записать документ» (только админ): кнопка в блоке 6 «Документы», окно с видом, датами «Действует с», «Действует до», «Перепроверить»; остальным роли видна плашка «записывает администратор, ведущий допуск».</li>
 <li>«Подтвердить обучение» (только админ): кнопка в блоке 7 «Обучение», окно с программой, занятиями, сколько нужно, сроком; остальным плашка.</li>
-<li>«Заведение в список страны» (enroll) и правка (amend) (только админ, когда заявку одобрили два разных администратора): «Завести в список» (окно «Завести в список страны») в блоке 8 первого досье, «Править положение» во втором; формы с полем причины правки (обязательно при правке), шаг подтверждения со списком значений до записи, флажок согласия на пустой список стран; плашка «Заведение отклонено» («Сначала заявку должны одобрить два разных администратора») в состояниях. Остальным плашка «выполняет администратор».</li>
+<li>«Заведение в список страны» (enroll) и правка (amend) (только админ, когда заявку одобрили два разных администратора): «Завести в список» (окно «Завести в список страны») в блоке 8 первого досье, «Изменить положение» во втором; формы с полем причины правки (обязательно при правке), шаг подтверждения со списком значений до записи, флажок согласия на пустой список стран; плашка «Заведение отклонено» («Сначала заявку должны одобрить два разных администратора») в состояниях. Остальным плашка «выполняет администратор».</li>
 <li>Девять блоков досье как сейчас: Кандидат, Решение (только показ), Кабинет (ссылка на «Сотрудники и роли» только админу), Проверка личности, Компания и проверка, Документы, Обучение, Список страны, «Получает клиентов?» с тремя отметками и бейджем в шапке.</li>
 <li>Состояния: загрузка списка и досье, пусто («Подключать пока некого»), «Незаконченных нет», ничего не подошло, ошибки списка, выгрузки и карточки, успех и «Ничего не записано», решение владельца, «Ответить пока нечем», расхождение ответов.</li>
 <li>Вид (проход 13.12.2026): сверху четыре плитки (одобрены, в допуске, допущены, шагов осталось; числа сходятся с таблицей); в досье справочные плашки «Нет в списке ОАЭ», «Готово» и «В распределении» стали бейджами и подсказкой «i», в окнах «Запись клиентов не даёт» и «Уже заведён» стали строкой с «i»; предупреждения, красные отметки и плашки по ролям остались плашками.</li>

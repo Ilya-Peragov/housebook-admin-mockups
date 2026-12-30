@@ -29,7 +29,7 @@
   function phoneInput(id) { var x = el(id), f = x && x.closest(".field"); return f && f.querySelector("input[type=tel]"); }
   function phone(id) { var i = phoneInput(id), v = i ? i.value.trim() : "", c = i && i.closest(".field").querySelector(".cs__val"); return v ? (v.charAt(0) === "+" || !c ? "" : c.textContent.trim() + " ") + v : ""; }
   function fail(text, id) { var p = el("al-err"); p.textContent = text; p.hidden = false; var x = id && (/phone/.test(id) ? phoneInput(id) : el(id)); if (x && x.focus) x.focus(); }
-  document.addEventListener("hb-change", function () { setTimeout(function () { if (el("al-other")) el("al-other").hidden = via() !== "Через другого агента"; }, 0); });
+  document.addEventListener("hb-change", function () { setTimeout(function () { if (el("al-err")) el("al-err").hidden = true; if (el("al-other")) el("al-other").hidden = via() !== "Через другого агента"; }, 0); });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#al-save"); if (!b) return;
     var name = el("al-name").value.trim(), ph = phone("al-phone"), ctry = picked("al-ctry"), how = via(), clean = function (s) { return String(s).replace(/[;|{}\\]/g, ","); };

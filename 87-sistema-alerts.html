@@ -9,7 +9,7 @@
   <button type="button" class="btn btn--acc" data-take-al data-roles="admin">Взять следующую тревогу</button>
 </div>
 
-<p class="note">Тревоги сторожей: одна строка на причину, повторы собраны в неё.<hb-info-tip text="Журнал тревог от сторожей и автоматических задач. Разобранную тревогу вручную не открыть: она откроется сама, если проблема повторится. Отложить можно не дольше чем на сутки и только с причиной."></hb-info-tip></p>
+<p class="note">Тревоги сторожей: одна строка на причину, повторы собраны в неё.<hb-info-tip text="Разобранная тревога вручную не открывается: она вернётся сама, если проблема повторится. Отложить можно не дольше суток и только с причиной."></hb-info-tip></p>
 <hb-notice data-mock-only tone="warn" title="Показаны первые 1000" data-roles="admin">Разберите часть, чтобы увидеть остальные.</hb-notice>
 
 <hb-list-screen label="Технические тревоги">
@@ -33,6 +33,7 @@
       <hb-option>Срочные</hb-option><hb-option>Обычные</hb-option>
     </hb-filter>
   </hb-list-filter-bar>
+    <div slot="filters" data-views="sys-alerts" data-views-for="alerts-list"></div>
 
   <hb-view key="list" label="Список" icon="list" selected>
     <hb-col-table id="alerts-list" label="Тревоги" sortable data-pin min-width="1240px">
@@ -200,7 +201,7 @@
 </hb-modal>
 
 <hb-confirm data-quick id="al-take" title="Взять тревогу?" confirm="Взять" data-act="undo; $.st=taken; $.human=1; $.by=Анна Петрова; log:page:sistema-alerts|alert|user-check|in|Тревога взята|Взял человек: Анна Петрова; toast:Тревога взята: вы разбираете">Тревога получит отметку «взял человек».<hb-info-tip text="Отметка ставится с вашим идентификатором. После этого кнопка «Взять» неактивна."></hb-info-tip></hb-confirm>
-<hb-confirm id="al-resolve" title="Отметить разобранной?" tone="danger" confirm="Разобрано" data-act="$.st=done; log:page:sistema-alerts|alert|check|ai|Тревога разобрана|Вручную не открыть, откроется при повторе; toast:Тревога отмечена разобранной">Вручную не открыть, откроется при повторе.<hb-info-tip text="Сервер откажет, если нарушение ещё живо в последнем прогоне сторожа."></hb-info-tip></hb-confirm>
+<hb-confirm id="al-resolve" title="Отметить разобранной?" confirm="Разобрано" data-act="$.st=done; log:page:sistema-alerts|alert|check|ai|Тревога разобрана|Вручную не открыть, откроется при повторе; toast:Тревога отмечена разобранной">Вручную не открыть, откроется при повторе.<hb-info-tip text="Сервер откажет, если нарушение ещё живо в последнем прогоне сторожа."></hb-info-tip></hb-confirm>
 
 <section class="mock-notes"><h2>Что на макете</h2>
 <ul>

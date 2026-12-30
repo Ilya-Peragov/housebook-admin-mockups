@@ -231,6 +231,7 @@
     var day = days === 0 ? "сегодня" : days === 1 ? "завтра" : days === -1 ? "вчера" : pad2(d.getDate()) + "." + pad2(d.getMonth() + 1);
     return day + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
   }
+  function fullAt(d) { return d.getDate() + " " + ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"][d.getMonth()] + " " + d.getFullYear() + ", " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + " (время объекта)"; }
   function span(min) {
     min = Math.max(0, Math.round(Math.abs(min)));
     if (min < 60) return min + " мин";
@@ -261,13 +262,13 @@
       if (!d) return { text: "Без срока", sub: "", tone: "", sort: 9e9 };
       min = (d - NOW) / 60000;
       var st = get(ent, "dueState");
-      return { text: st === "overdue" ? "Просрочено на " + span(min) : st === "soon" ? "Скоро" : "В срок", sub: (st === "overdue" ? "был " : "до ") + shortAt(d),
+      return { text: st === "overdue" ? "Просрочено" : st === "soon" ? "Скоро" : "В срок", sub: (st === "overdue" ? "на " + span(min) + ", был " : "до ") + shortAt(d),
         tone: st === "overdue" ? "err" : st === "soon" ? "warn" : "ok", sort: d.getTime() / 60000 };
     }
     if (kind === "touch") {
       d = parseAt(get(ent, "lastAt"));
       if (!d) return { text: "Не было", sub: "", tone: "", sort: 0 };
-      return { text: shortAt(d), sub: [get(ent, "lastBy"), get(ent, "lastChannel")].filter(filled).join(" · "), tone: "", sort: d.getTime() / 60000 };
+      return { text: shortAt(d), full: fullAt(d), sub: [get(ent, "lastBy"), get(ent, "lastChannel")].filter(filled).join(" · "), tone: "", sort: d.getTime() / 60000 };
     }
     d = parseAt(get(ent, "nextAt"));
     if (!filled(get(ent, "nextText"))) return { text: closed ? "-" : "Без следующего шага", sub: "", tone: closed ? "" : "warn", sort: closed ? 9e9 : 0 };
@@ -283,6 +284,7 @@
     if (kind === "next") sub = (w.at ? '<span class="hbstep__at' + (w.sameAt ? " is-same" : "") + '">' + HB.esc(w.at) + "</span>" : "") +
       (w.at && w.who ? '<span class="hbstep__sep' + (w.sameAt ? " is-same-at" : "") + (w.sameWho ? " is-same-who" : "") + '"> · </span>' : "") +
       (w.who ? '<span class="hbstep__who' + (w.sameWho ? " is-same" : "") + '">' + HB.esc(w.who) + "</span>" : "");
+    if (w.full) head = '<span data-tip="' + HB.esc(w.full) + '">' + head + "</span>";
     return head + (w.sub ? '<span class="hbct__l2" title="' + HB.esc(w.sub) + '">' + sub + "</span>" : "");
   }
   function applyWork() {
@@ -603,9 +605,10 @@
   function errText(box, el) {
     var n = errName(box), q = n ? " «" + n + "»" : "";
     if (box.querySelector(".dpick")) return "Укажите дату" + q + ", например 15.12.2026";
-    if (box.querySelector("[type=radio],.cs") || el.matches(".cs")) return "Выберите вариант" + (n ? " в поле" + q : "");
+    if (box.querySelector(".tel,[type=tel]")) return "Впишите номер с кодом страны";
+    if (box.querySelector("[type=radio],.cs") || el.matches(".cs")) return n ? "Выберите из списка:" + q : "Выберите вариант из списка";
     if (box.querySelector("[type=file]")) return "Приложите файл" + q;
-    return "Заполните" + (q || " поле");
+    return "Впишите" + (q || " значение");
   }
   /* пустых полей два и больше: сверху окна список со ссылками на них */
   function errSum(d) {
@@ -647,6 +650,34 @@
     box.querySelectorAll("[aria-invalid]").forEach(function (x) { x.removeAttribute("aria-invalid"); });
     var p = box.querySelector("[data-live-err]"); if (p) p.remove();
     errSum(box.closest("dialog"));
+  }
+
+  /* перед действием окна: пустое обязательное поле или показанная ошибка - окно не закрывается и успех не объявляется */
+  function emptyCtl(box) {
+    var file = box.querySelector("input[type=file]");
+    if (file) return !box.querySelector(".files li");
+    var cs = box.querySelector(".cs");
+    if (cs && !box.querySelector(".tel")) return !cs.querySelector('.cs__opt[aria-selected="true"]:not([data-value=""])');
+    var pills = box.querySelector(".chips,.seg,[role=radiogroup]");
+    if (pills) return !pills.querySelector('[aria-pressed="true"],[aria-checked="true"],input:checked');
+    var t = box.querySelector("textarea,input:not([type=hidden],[type=checkbox],[type=radio],.cs__q)");
+    return !!t && !t.value.trim();
+  }
+  function gate(dlg, e) {
+    var bad = Array.prototype.filter.call(dlg.querySelectorAll(".modal__body .field,.drawer__body .field"), function (f) {
+      return f.getClientRects().length && (f.classList.contains("is-err") && !f.hasAttribute("data-live-need") || f.querySelector(":scope > label .field__req, :scope > legend .field__req") && emptyCtl(f) || f.hasAttribute("data-fmt"));
+    });
+    if (!bad.length) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    bad.forEach(function (f) { if (!f.classList.contains("is-err")) markErr(f.querySelector("textarea,input:not([type=hidden]),.cs,.chips,.seg") || f); });
+    var first = bad[0].querySelector("input:not([type=hidden],[type=file]),textarea,.cs__btn,.pill"); if (first) first.focus();
+  }
+  if (doc) {
+    window.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("dialog :is(.modal__foot,.drawer__foot) :is(.btn--acc,.btn--danger,[type=submit])");
+      if (b && (!b.hasAttribute("data-hb-close") || b.hasAttribute("data-act")) && !b.hasAttribute("data-back")) gate(b.closest("dialog"), e);
+    }, true);
+    window.addEventListener("submit", function (e) { if (e.target.matches && e.target.matches("form.modal__in")) gate(e.target.closest("dialog"), e); }, true);
   }
 
   /* ---------- выполнение действий ---------- */
@@ -769,16 +800,18 @@
     var no = refusal(ops, ctxEl);
     if (no) { toast(no, "info"); res.ok = false; return res; }
     /* сначала все need: (до любых присваиваний); отказ ничего не меняет */
-    var needBad = [], needOk = [];
+    var needBad = [], needOk = [], fmtBad = [];
     ops.forEach(function (o) {
       var po = parseOp(o);
       if (po.k !== "need") return;
       po.arg.split(",").map(function (x) { return x.trim().replace(/^#/, ""); }).filter(Boolean).forEach(function (id) {
-        (readVal(id) ? needOk : needBad).push(id);
+        var el = doc.getElementById(id), box = el && (el.closest(".field") || el.closest(".dpick"));
+        /* поле с ошибкой формата или границ не считается заполненным */
+        (box && box.hasAttribute("data-fmt") ? fmtBad : readVal(id) ? needOk : needBad).push(id);
       });
     });
     needOk.forEach(function (id) { var e = doc.getElementById(id) || doc.getElementById(id + "-t"); if (e) clearErr(e); });
-    if (needBad.length) {
+    if (needBad.length || fmtBad.length) {
       needBad.forEach(function (id) { var e = doc.getElementById(id) || doc.getElementById(id + "-t"); if (e) markErr(e); });
       res.ok = false;
       return res;
@@ -986,7 +1019,8 @@
     /* пришло следующее сообщение: прежнее с «Отменить» больше не нужно */
     Array.prototype.forEach.call(box.querySelectorAll(".toast[data-undo]"), function (o) { o.remove(); });
     if (window.HBMock && window.HBMock.slice) window.HBMock.slice(box); /* во фрейме карточки: у нижнего края видимой части */
-    while (box.children.length >= 4) box.removeChild(box.firstChild);
+    Array.prototype.forEach.call(box.querySelectorAll(".toast__t"), function (p) { if (p.textContent === text) p.parentElement.remove(); });
+    while (box.children.length >= 3) box.removeChild(box.firstChild);
     box.appendChild(t);
     try { if (box.showPopover && !box.matches(":popover-open")) box.showPopover(); } catch (e) { /* без popover остаётся fixed */ }
     var timer = 0;
@@ -1106,9 +1140,31 @@
   /* статус в списках и деревьях: одно из восьми слов, этап под ним */
   var TONES = { "new": "neutral", qualification: "neutral", done: "done", inWork: "inWork", booking: "inWork", paused: "neutral", won: "won", lost: "lost" };
   function word(ent) { var w = UWORD[uword(ent, get)]; return { label: w[0], tone: TONES[w[1]], stage: stageLine(ent) }; }
+  /* пункт меню смены статуса: каким из восьми слов станет заявка и на каком этапе */
+  function wordAs(ent, st) {
+    var w = UWORD[uword(ent, function (e, f) { return f === "status" ? st : get(e, f); })][0];
+    if (st === "spam") return w + ", спам";
+    if (st === "unclassified") return "Неразобранная";
+    if (st === "paused") return w + ", пауза";
+    if (st === "deferred") return w + ", отложили покупку";
+    return STAGE[st] && STAGE[st] !== w && w !== "Новая" ? w + ", этап: " + STAGE[st] : w;
+  }
+  /* окно «Сменить статус» на списках: пункты названы так же, как статус этой заявки в строке (№30) */
+  function paintStatusOptions() {
+    var d = doc.getElementById("lv-status"), ent = d && ctxEnt(d);
+    if (!ent || !/^(req|app|prj):/.test(ent)) return;
+    d.querySelectorAll(".cs__opt").forEach(function (o) {
+      var v = o.getAttribute("data-value"), tn = o.firstChild;
+      while (tn && tn.nodeType !== 3) tn = tn.firstChild || tn.nextSibling;
+      if (!v || !STAGE[v] && v !== "lost") return;
+      var t = wordAs(ent, v);
+      if (tn && tn.nodeValue !== t) { tn.nodeValue = t; if (o.getAttribute("aria-selected") === "true") { var b = d.querySelector(".cs__btn .cs__val, .cs__btn span"); if (b) b.textContent = t; } }
+    });
+  }
   function paintWords() {
     var HB = window.HB;
     if (!HB || !HB.badgeHtml) return;
+    paintStatusOptions();
     var put = function (ent, badge, after) {
       var w = UWORD[uword(ent, get)], html = HB.badgeHtml(w[0], TONES[w[1]]), line = stageLine(ent);
       if (badge.__word !== html || badge.textContent !== w[0]) {
@@ -1366,6 +1422,9 @@
     b.className = "bub bub--me bub--last"; b.setAttribute("data-live-ts", String(ev.ts));
     var md = doc.createElement("div"); md.className = "md"; var p = doc.createElement("p"); p.textContent = ev.note; md.appendChild(p);
     var f = doc.createElement("div"); f.className = "bub__f"; var t = doc.createElement("time"); t.textContent = ev.time || ""; f.appendChild(t);
+    /* канал отправленного ответа стоит у сообщения, как у остальных (HBR-501 №9) */
+    var ch = /· (WhatsApp(?: Additional)?|Telegram|Кабинет) ·/.exec(ev.title || "");
+    if (ch) t.textContent = ch[1] + " · " + t.textContent;
     b.appendChild(md); b.appendChild(f);
     return b;
   }
@@ -1799,6 +1858,10 @@
     if (!okTerms) return false;
     if (!spec.q) return true;
     var raw = unitText(unit); txt = qNorm(raw);
+    if (spec.near) {
+      var words = txt.split(/[^a-zа-я0-9]+/);
+      return spec.q.split(" ").every(function (w) { return words.some(function (k) { return k.indexOf(w) === 0 || w.length > 3 && qNear(w, k); }); });
+    }
     if (txt.indexOf(spec.q) >= 0 || (spec.qdig && qDigits(raw).indexOf(spec.qdig) >= 0)) return true;
     return fam.some(function (e) {
       return spec.paths.some(function (pth) {
@@ -1806,6 +1869,14 @@
         return qNorm(v).indexOf(spec.q) >= 0 || (spec.qdig && qDigits(v).indexOf(spec.qdig) >= 0);
       }) || qNorm(e).indexOf(spec.q) >= 0;
     });
+  }
+  /* одна буква лишняя, пропущена или другая (как в общем поиске, search.js) */
+  function qNear(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var i = 0, x = a.length, y = b.length;
+    while (i < x && a[i] === b[i]) i++;
+    while (x > i && y > i && a[x - 1] === b[y - 1]) { x--; y--; }
+    return x - i <= 1 && y - i <= 1;
   }
   function qFootText(orig, x) {
     /* «из 1 284»: всего больше, чем строк на странице, и отбор его не меняет */
@@ -1816,6 +1887,47 @@
     r = FOOT_B.exec(orig);
     if (r) return r[1] + x + r[3] + x + r[5];
     return orig.replace(/\d+/, String(x));
+  }
+  /* у значения фильтра - число записей; ноль серый (A26). Считаем в момент раскрытия списка, без учёта остальных фильтров */
+  doc.addEventListener("click", function (e) {
+    var cs = e.target.closest && e.target.closest(".cs[data-l-field]");
+    var bar = cs && cs.closest(".hblbar");
+    if (!bar || !bar.parentElement) return;
+    var kids = {};
+    [data().seed, store.fields].forEach(function (m) {
+      Object.keys(m || {}).forEach(function (k) {
+        var par = get(k, "parent");
+        if (par && par !== k && exists(k)) { (kids[par] = kids[par] || []); if (kids[par].indexOf(k) < 0) kids[par].push(k); }
+      });
+    });
+    var scope = bar.parentElement;
+    var units = Array.prototype.filter.call(scope.querySelectorAll("[data-ent]"), function (u) {
+      var ent = u.getAttribute("data-ent");
+      if (!ent || ent.charAt(0) === "$" || typeOf(ent) === "client" || u.closest("dialog,template,[hidden],.is-live-off,[data-live-hide]")) return false;
+      var up = u.parentElement && u.parentElement.closest("[data-ent]");
+      return !(up && scope.contains(up));
+    });
+    if (!units.length) return;
+    var fld = cs.getAttribute("data-l-field"), path = fld.slice(fld.indexOf("|") + 1).trim(), own = cs.hasAttribute("data-l-own");
+    var fams = units.map(function (u) { var f = qFamily(u.getAttribute("data-ent"), kids); return own ? f.slice(0, 1) : f; });
+    Array.prototype.forEach.call(cs.querySelectorAll(".cs__opt"), function (o) {
+      var v = o.getAttribute("data-value");
+      if (!v) return;
+      var alts = v.split("||");
+      o.setAttribute("data-n", fams.filter(function (f) { return f.some(function (x) { return alts.indexOf(pathVal(x, path)) >= 0; }); }).length);
+    });
+  }, true);
+  /* «Найдено N» рядом с выбранными фильтрами (A97) */
+  function qFound(bar, on, n) {
+    var p = bar.parentElement.querySelector(":scope > [data-live-found]");
+    if (!p) {
+      if (!on) return;
+      p = doc.createElement("p"); p.className = "note"; p.setAttribute("data-live-found", ""); p.setAttribute("role", "status");
+      bar.insertAdjacentElement("afterend", p);
+    }
+    p.hidden = !on;
+    var t = "Найдено " + n;
+    if (p.textContent !== t) p.textContent = t;
   }
   function applyForm() {
     var bars = qBars();
@@ -1840,9 +1952,20 @@
       });
       var seen = 0, kept = 0, tileOn = units.some(function (u) { return u.classList.contains("is-live-flt"); });
       /* строки-заголовки групп (type client: «клиент» над его заявками) не считаются и видны, пока видна хоть одна заявка группы */
-      var isGrp = function (u) { return typeOf(u.getAttribute("data-ent")) === "client"; };
+      /* в списке самих клиентов строка клиента не заголовок */
+      var grouped = units.filter(function (u) { return typeOf(u.getAttribute("data-ent")) !== "client"; }).length >= units.length / 2;
+      var isGrp = function (u) { return grouped && typeOf(u.getAttribute("data-ent")) === "client"; };
       var okOf = new Map();
-      units.forEach(function (u) { if (!isGrp(u)) okOf.set(u, !spec.on || qHolds(spec, qFamily(u.getAttribute("data-ent"), kids), u)); });
+      var pick = function () { units.forEach(function (u) { if (!isGrp(u)) okOf.set(u, !spec.on || qHolds(spec, qFamily(u.getAttribute("data-ent"), kids), u)); }); };
+      pick();
+      var approx = false;
+      /* точных совпадений нет: показываем похожие и говорим об этом */
+      if (spec.q.length > 3 && !/\d/.test(spec.q) && !units.some(function (u) { return okOf.get(u); })) {
+        spec.near = true; pick(); approx = units.some(function (u) { return okOf.get(u); });
+      }
+      var like = scope.querySelector(":scope > [data-live-like]");
+      if (!like && approx) { like = doc.createElement("p"); like.className = "note"; like.setAttribute("data-live-like", ""); like.setAttribute("role", "status"); bar.insertAdjacentElement("afterend", like); }
+      if (like) { like.hidden = !approx; if (approx) like.textContent = "Показаны похожие на «" + bar.querySelector(".hblbar__q input").value.trim() + "»."; }
       units.forEach(function (u) {
         var ok;
         if (isGrp(u)) {
@@ -1866,6 +1989,7 @@
         bar.insertAdjacentElement("afterend", em);
       }
       em.hidden = !(spec.on && seen > 0 && kept === 0);
+      qFound(bar, spec.on && seen > 0 && kept > 0, kept);
       /* пусто: шапка таблицы без строк и подвал «0 из 0» не показываются */
       scope.classList.toggle("is-none", !em.hidden);
       Array.prototype.forEach.call(scope.querySelectorAll(".clfoot"), function (f) {
@@ -2098,7 +2222,7 @@
   }
   function isMute(btn) {
     /* кнопки со своим обработчиком на странице: действие есть, «В демо» не нужно */
-    if (btn.matches("[data-wa-first],[data-num],[data-client],[data-next-pub],[data-take],[data-take-al],[data-take-fb]")) return false;
+    if (btn.matches("[data-wa-first],[data-num],[data-client],[data-next-pub],[data-take],[data-take-al],[data-take-fb],[data-a501-reply],[data-a501-do],[data-a501-assign]")) return false;
     if (btn.matches("[data-act],[data-act-change],[data-l-filter],[data-open],[data-close],[data-hb-close],[popovertarget],[aria-haspopup],[aria-controls],[aria-expanded]")) return false;
     if (btn.matches("a") && btn.getAttribute("href") && btn.getAttribute("href") !== "#") return false;
     if (btn.matches("[type=submit],[type=reset]")) return false;
@@ -2188,6 +2312,10 @@
     if (!isLive()) return;
     var t = e.target;
     if (!t || !t.closest) return;
+    if (e.type === "change" && t.matches("input[type=checkbox]") && t.closest(".switch") && !t.closest("[data-act-change],[data-act],dialog,form,[data-mock-only],.hblbar")) {
+      var was = !t.checked;
+      toast(t.checked ? "Включено" : "Выключено", "ok", function () { t.checked = was; });
+    }
     var h = t.closest("[data-act-change]");
     /* поиск внутри hb-select (input.cs__q) шлёт свой change: значение списка берём только из hb-change */
     if (h && e.type === "change" && t.closest(".cs")) h = null;
@@ -2303,6 +2431,7 @@
   window.HBLive = {
     version: "1.0",
     word: word,
+    wordAs: wordAs,
     get: function (ent, field) { return get(ent, field); },
     set: function (ent, field, value) { setField(ent, field, value); save(); apply(); },
     apply: apply,

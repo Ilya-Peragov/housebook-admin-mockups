@@ -21,8 +21,14 @@
 
 <div id="se-agents" class="stack">
 <div class="stack" data-roles="admin">
+<hb-panel title="ИИ в переписках агентов" tip="Только переписки с агентами. Помощника клиентов (Чарли) эта настройка не меняет">
+  <hb-kv><hb-fact label="Сейчас"><span data-ent="xcfg:aiag"><span data-show-if="$.on=0">Выключен, отвечают люди</span><span data-show-if="$.on=1">Включён по расписанию</span></span></hb-fact>
+  <hb-fact label="Пн-Пт 10:00-19:00 МСК">Отвечают люди</hb-fact><hb-fact label="Пн-Пт вечером">ИИ</hb-fact><hb-fact label="Выходные и праздники">ИИ</hb-fact></hb-kv>
+  <div class="row--gap" data-ent="xcfg:aiag"><button type="button" class="btn btn--acc" data-show-if="$.on=0" data-act="$.on=1; log:page:sistema-settings|status|check|in|Расписание ИИ для агентов включено|Пн-Пт 10:00-19:00 МСК отвечают люди; toast:Расписание включено">Включить расписание</button>
+  <button type="button" class="btn" data-show-if="$.on=1" data-act="$.on=0; log:page:sistema-settings|status|ban|in|ИИ в переписках агентов выключен|Отвечают только люди; toast:ИИ выключен">Выключить ИИ</button></div>
+</hb-panel>
 <hb-panel title="Агенты" tip="Список пользователей с ролью агента. Роль меняют только внутри внешних ролей">
-<p class="note" data-se-info="p0">Влияет на: кто входит в кабинет агента и видит заявки агента. Менял последним: <span data-ent="xcfg:who" data-f="$.p0" data-f-as="text">Анна Петрова, 09.12</span></p>
+<p class="note" data-se-info="p0">Влияет на: кто входит в кабинет агента и видит заявки агента. Менял последним: <span data-ent="xcfg:who" data-f="$.p0" data-f-as="text">Анна Петрова, 09 дек</span></p>
 <hb-col-table id="se-agents-list" label="Агенты" sortable min-width="760px">
 <hb-col key="name" label="Агент" primary width="minmax(220px, 1.4fr)"></hb-col>
 <hb-col key="role" label="Роль" width="170px"></hb-col>
@@ -43,7 +49,7 @@
 <div id="se-closers" class="stack">
 <div class="stack" data-roles="admin rpo">
 <hb-panel title="Локальные партнёры" tip="Список пользователей с ролью локального партнёра">
-<p class="note" data-se-info="p1">Влияет на: кто получает кабинет партнёра и заявки клиентов. Менял последним: <span data-ent="xcfg:who" data-f="$.p1" data-f-as="text">Илья Волков, 08.12</span></p>
+<p class="note" data-se-info="p1">Влияет на: кто получает кабинет партнёра и заявки клиентов. Менял последним: <span data-ent="xcfg:who" data-f="$.p1" data-f-as="text">Илья Волков, 08 дек</span></p>
 <hb-col-table id="se-closers-list" label="Локальные партнёры" sortable min-width="760px">
 <hb-col key="name" label="Партнёр" primary width="minmax(220px, 1.4fr)"></hb-col>
 <hb-col key="role" label="Роль" width="190px"></hb-col>
@@ -59,7 +65,7 @@
 <p class="note" data-roles="rpo">Сделать агентом можно, другие роли менять нельзя.</p>
 
 <hb-panel title="Кабинет локального партнёра" tip="Какие локальные партнёры видят новый кабинет" data-roles="admin">
-<p class="note" data-se-info="p2">Влияет на: какие партнёры увидят новый кабинет вместо старого. Менял последним: <span data-ent="xcfg:who" data-f="$.p2" data-f-as="text">Анна Петрова, 12.12</span></p>
+<p class="note" data-se-info="p2">Влияет на: какие партнёры увидят новый кабинет вместо старого. Менял последним: <span data-ent="xcfg:who" data-f="$.p2" data-f-as="text">Анна Петрова, 12 дек</span></p>
 <div class="ov-grid">
 <div class="stack">
 <hb-radio-group label="Новый кабинет" data-act-change="xcfg:cc.mode=@value; log:page:sistema-settings|set|settings|sys|Положение кабинета|Новый кабинет локального партнёра: {xcfg:cc.mode}; toast:Новый кабинет локального партнёра: {xcfg:cc.mode}">
@@ -72,9 +78,9 @@
 <hb-col-table id="se-cc-list" label="Список допущенных" min-width="640px">
 <hb-col key="who" label="Человек" primary width="minmax(220px, 1.2fr)"></hb-col>
 <hb-col key="note" label="Заметка" width="minmax(200px, 1fr)"></hb-col>
-<hb-row key="cc1" data-ent="ccl:cc1" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">d.orlov@partner.test</span></hb-cell><hb-cell><span class="hbct__l1">пилот, ОАЭ</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: d.orlov@partner.test"><hb-item icon="trash-2" tone="danger" open="se-cc-remove">Убрать из списка</hb-item></hb-menu></hb-row>
-<hb-row key="cc2" data-ent="ccl:cc2" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">n.praset@partner.test</span></hb-cell><hb-cell><span class="hbct__l1">пилот, Таиланд</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: n.praset@partner.test"><hb-item icon="trash-2" tone="danger" open="se-cc-remove">Убрать из списка</hb-item></hb-menu></hb-row>
-<hb-row key="ccn" data-ent="ccl:new" data-live-only data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">новый</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.note" data-f-as="text">-</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: новая запись"><hb-item icon="trash-2" tone="danger" open="se-cc-remove">Убрать из списка</hb-item></hb-menu></hb-row>
+<hb-row key="cc1" data-ent="ccl:cc1" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">d.orlov@partner.test</span></hb-cell><hb-cell><span class="hbct__l1">пилот, ОАЭ</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: d.orlov@partner.test"><hb-item icon="trash-2" open="se-cc-remove">Убрать из списка</hb-item></hb-menu></hb-row>
+<hb-row key="cc2" data-ent="ccl:cc2" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">n.praset@partner.test</span></hb-cell><hb-cell><span class="hbct__l1">пилот, Таиланд</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: n.praset@partner.test"><hb-item icon="trash-2" open="se-cc-remove">Убрать из списка</hb-item></hb-menu></hb-row>
+<hb-row key="ccn" data-ent="ccl:new" data-live-only data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">новый</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.note" data-f-as="text">-</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: новая запись"><hb-item icon="trash-2" open="se-cc-remove">Убрать из списка</hb-item></hb-menu></hb-row>
 </hb-col-table>
 <div class="hb-grid hb-grid--2">
 <hb-email-field id="cc-mail" label="Почта входа" placeholder="name@partner.test"></hb-email-field>
@@ -99,7 +105,7 @@
 <div id="se-site" class="stack">
 <div class="stack" data-roles="admin">
 <hb-panel title="Сайт" tip="Управление функциями публичного сайта">
-<p class="note" data-se-info="p3">Влияет на: что посетитель увидит без регистрации: часть контента закрывается формой контактов. Менял последним: <span data-ent="xcfg:who" data-f="$.p3" data-f-as="text">Анна Петрова, 02.12</span></p>
+<p class="note" data-se-info="p3">Влияет на: что посетитель увидит без регистрации: часть контента закрывается формой контактов. Менял последним: <span data-ent="xcfg:who" data-f="$.p3" data-f-as="text">Анна Петрова, 02 дек</span></p>
 <div class="stack">
 <div class="row--gap"><hb-switch label="Премиум-шлюз" hint="Контент за контактами" checked data-act-change="xcfg:site.gate=@value; log:page:sistema-settings|set|settings|sys|Премиум-шлюз|Значение переключателя: {xcfg:site.gate}; toast:Премиум-шлюз {xcfg:site.gate}"></hb-switch><hb-info-tip text="Шлюз включён: посетители без клиентской ссылки должны оставить контакты для доступа к контенту. Выключен: весь контент доступен без ограничений."></hb-info-tip></div>
 <div data-mock-only><hb-notice tone="err" icon="circle-alert" title="Настройка не сохранилась">Значение возвращено прежним.<button slot="action" type="button" class="btn btn--s" data-act="toast:Значение записано повторно">Повторить</button></hb-notice></div>
@@ -110,7 +116,7 @@
 
 <div id="se-routing" class="stack">
 <hb-panel title="Telegram: неразобранные обращения" tip="Кому приходит сообщение в Telegram, когда обращение не распознано и попало в неразобранные" data-roles="admin">
-<p class="note" data-se-info="p5">Влияет на: кто из сотрудников узнает о заявке без источника. Менял последним: <span data-ent="xcfg:who" data-f="$.p5" data-f-as="text">Анна Петрова, 05.12</span></p>
+<p class="note" data-se-info="p5">Влияет на: кто из сотрудников узнает о заявке без источника. Менял последним: <span data-ent="xcfg:who" data-f="$.p5" data-f-as="text">Анна Петрова, 05 дек</span></p>
 <hb-kpi-grid cols="3"><hb-kpi label="Получают уведомления" value="3" data-cnt="tgr.on=1" note="сотрудников"></hb-kpi></hb-kpi-grid>
 <hb-col-table id="se-tgr" label="Получатели уведомлений о неразобранных" sortable min-width="560px">
 <hb-col key="name" label="Сотрудник" primary width="minmax(200px, 1.4fr)"></hb-col>
@@ -129,7 +135,7 @@
 
 <div class="stack" data-roles="admin rpo mi">
 <hb-panel title="Карусель заявок" tip="Заявки каталога раздаются локальным партнёрам по кругу" data-roles="admin rpo">
-<p class="note" data-se-info="p6">Влияет на: кому из партнёров достанется следующая заявка из каталога. Менял последним: <span data-ent="xcfg:who" data-f="$.p6" data-f-as="text">Илья Волков, 11.12</span></p>
+<p class="note" data-se-info="p6">Влияет на: кому из партнёров достанется следующая заявка из каталога. Менял последним: <span data-ent="xcfg:who" data-f="$.p6" data-f-as="text">Илья Волков, 11 дек</span></p>
 <div class="stack">
 <hb-switch label="Карусель" checked data-act-change="xcfg:carousel.on=@value; log:page:sistema-settings|set|settings|sys|Карусель заявок|Переключатель: {xcfg:carousel.on}; toast:Карусель заявок: {xcfg:carousel.on}"></hb-switch>
 <hb-select id="ca-partner" label="Партнёр" placeholder="Локальный партнёр">
@@ -142,9 +148,9 @@
 <hb-col key="wa" label="WhatsApp" width="minmax(160px, 1fr)"></hb-col>
 <hb-col key="tg" label="Telegram" width="minmax(200px, 1fr)"></hb-col>
 <hb-col key="mx" label="Max" width="minmax(160px, 1fr)"></hb-col>
-<hb-row key="c1" data-ent="car:c1" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">Emirates Homes LLC</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.wa" data-f-as="text">+971 50 000 00 02</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.tg" data-f-as="text">t.me/emirates_homes</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.mx" data-f-as="text">не задан</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: Emirates Homes LLC"><hb-item icon="pencil" open="se-channels">Изменить каналы</hb-item><hb-item icon="trash-2" tone="danger" open="se-carousel-remove">Убрать из карусели</hb-item></hb-menu></hb-row>
-<hb-row key="c2" data-ent="car:c2" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">Siam Estate Co.</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.wa" data-f-as="text">+66 80 000 00 03</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.tg" data-f-as="text">не задан</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.mx" data-f-as="text">не задан</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: Siam Estate Co."><hb-item icon="pencil" open="se-channels">Изменить каналы</hb-item><hb-item icon="trash-2" tone="danger" open="se-carousel-remove">Убрать из карусели</hb-item></hb-menu></hb-row>
-<hb-row key="cn" data-ent="car:new" data-live-only data-show-if="$.exists=1; $.name!=Emirates Homes LLC (Д. Орлов),Siam Estate Co. (Н. Прасерт)"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">новый</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.wa" data-f-as="text">не задан</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.tg" data-f-as="text">не задан</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.mx" data-f-as="text">не задан</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: новый партнёр"><hb-item icon="pencil" open="se-channels">Изменить каналы</hb-item><hb-item icon="trash-2" tone="danger" open="se-carousel-remove">Убрать из карусели</hb-item></hb-menu></hb-row>
+<hb-row key="c1" data-ent="car:c1" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">Emirates Homes LLC</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.wa" data-f-as="text">+971 50 000 00 02</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.tg" data-f-as="text">t.me/emirates_homes</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.mx" data-f-as="text">не задан</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: Emirates Homes LLC"><hb-item icon="pencil" open="se-channels">Изменить каналы</hb-item><hb-item icon="trash-2" open="se-carousel-remove">Убрать из карусели</hb-item></hb-menu></hb-row>
+<hb-row key="c2" data-ent="car:c2" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">Siam Estate Co.</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.wa" data-f-as="text">+66 80 000 00 03</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.tg" data-f-as="text">не задан</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.mx" data-f-as="text">не задан</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: Siam Estate Co."><hb-item icon="pencil" open="se-channels">Изменить каналы</hb-item><hb-item icon="trash-2" open="se-carousel-remove">Убрать из карусели</hb-item></hb-menu></hb-row>
+<hb-row key="cn" data-ent="car:new" data-live-only data-show-if="$.exists=1; $.name!=Emirates Homes LLC (Д. Орлов),Siam Estate Co. (Н. Прасерт)"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">новый</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.wa" data-f-as="text">не задан</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.tg" data-f-as="text">не задан</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.mx" data-f-as="text">не задан</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: новый партнёр"><hb-item icon="pencil" open="se-channels">Изменить каналы</hb-item><hb-item icon="trash-2" open="se-carousel-remove">Убрать из карусели</hb-item></hb-menu></hb-row>
 </hb-col-table>
 <hb-empty kind="genuine" icon="users" title="Карусель пуста" compact data-mock-only>Добавьте локальных партнёров.</hb-empty>
 </div>
@@ -152,7 +158,7 @@
 
 <div class="ov-grid">
 <hb-panel title="Рекламные заявки" tip="Рекламные заявки по метке кампании уходят менеджерам Bitrix" data-roles="admin mi">
-<p class="note" data-se-info="p7">Влияет на: к какому менеджеру попадёт заявка по рекламной кампании. Менял последним: <span data-ent="xcfg:who" data-f="$.p7" data-f-as="text">Роман Исаев, 10.12</span></p>
+<p class="note" data-se-info="p7">Влияет на: к какому менеджеру попадёт заявка по рекламной кампании. Менял последним: <span data-ent="xcfg:who" data-f="$.p7" data-f-as="text">Роман Исаев, 10 дек</span></p>
 <div class="stack">
 <div data-mock-only><hb-notice tone="warn" icon="triangle-alert" title="Bitrix недоступен">Новые назначения не добавить.<hb-info-tip text="Список менеджеров пуст. Убрать назначения можно."></hb-info-tip></hb-notice></div>
 <div class="hb-grid hb-grid--2">
@@ -163,22 +169,31 @@
 <hb-col-table id="se-ad" label="Кампании" min-width="640px">
 <hb-col key="c" label="Кампания" primary width="minmax(200px, 1fr)"></hb-col>
 <hb-col key="m" label="Менеджер" width="minmax(200px, 1fr)"></hb-col>
-<hb-row key="k1" data-ent="adr:k1" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">it_whatsapp</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: it_whatsapp"><hb-item icon="trash-2" tone="danger" open="se-ad-remove">Убрать кампанию</hb-item></hb-menu></hb-row>
-<hb-row key="k2" data-ent="adr:k2" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">th_meta_dec</span></hb-cell><hb-cell><span class="hbct__l2">Менеджер не назначен - заявки остаются на дефолтном назначении Bitrix.</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: th_meta_dec"><hb-item icon="trash-2" tone="danger" open="se-ad-remove">Убрать кампанию</hb-item></hb-menu></hb-row>
-<hb-row key="kn" data-ent="adr:new" data-live-only data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">кампания</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.mgr" data-f-as="text">менеджер</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: новая кампания"><hb-item icon="trash-2" tone="danger" open="se-ad-remove">Убрать кампанию</hb-item></hb-menu></hb-row>
+<hb-row key="k1" data-ent="adr:k1" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">it_whatsapp</span></hb-cell><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: it_whatsapp"><hb-item icon="trash-2" open="se-ad-remove">Убрать кампанию</hb-item></hb-menu></hb-row>
+<hb-row key="k2" data-ent="adr:k2" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">th_meta_dec</span></hb-cell><hb-cell><span class="hbct__l2">Менеджер не назначен - заявки остаются на дефолтном назначении Bitrix.</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: th_meta_dec"><hb-item icon="trash-2" open="se-ad-remove">Убрать кампанию</hb-item></hb-menu></hb-row>
+<hb-row key="kn" data-ent="adr:new" data-live-only data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">кампания</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.mgr" data-f-as="text">менеджер</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: новая кампания"><hb-item icon="trash-2" open="se-ad-remove">Убрать кампанию</hb-item></hb-menu></hb-row>
 </hb-col-table>
 </div>
 </hb-panel>
 
 <hb-panel title="Номера WhatsApp" tip="Номер Wazzup на коридор клиента" data-roles="admin mi">
-<p class="note" data-se-info="p8">Влияет на: с какого номера клиенту напишут по его стране. Менял последним: <span data-ent="xcfg:who" data-f="$.p8" data-f-as="text">Роман Исаев, 04.12</span></p>
+<p class="note" data-se-info="p8">Влияет на: с какого номера клиенту напишут по его стране. Менял последним: <span data-ent="xcfg:who" data-f="$.p8" data-f-as="text">Роман Исаев, 04 дек</span></p>
 <div class="stack">
 <div class="stack">
-<hb-select id="wa-ae" data-act-change="xcfg:wa.ae=@value" label="ОАЭ"><hb-option value="" >Номера нет</hb-option><hb-option selected>+971 50 000 00 10</hb-option><hb-option>+971 50 000 00 11</hb-option></hb-select>
-<hb-select id="wa-th" data-act-change="xcfg:wa.th=@value" label="Таиланд"><hb-option selected>Номера нет</hb-option><hb-option>+66 80 000 00 12</hb-option></hb-select>
-<hb-select id="wa-es" data-act-change="xcfg:wa.es=@value" label="Испания"><hb-option selected>+34 600 000 013</hb-option><hb-option>Номера нет</hb-option></hb-select>
+<hb-text-field id="wa-ae" label="ОАЭ" type="tel" placeholder="Номера нет" value="+971 50 000 00 10" data-f="xcfg:wa.ae" data-f-as="value"></hb-text-field>
+<hb-text-field id="wa-th" label="Таиланд" type="tel" placeholder="Номера нет" value="" data-f="xcfg:wa.th" data-f-as="value"></hb-text-field>
+<hb-text-field id="wa-es" label="Испания" type="tel" placeholder="Номера нет" value="+34 600 000 013" data-f="xcfg:wa.es" data-f-as="value"></hb-text-field>
+<hb-text-field id="wa-pa" label="Панама" type="tel" placeholder="Номера нет" value="" data-f="xcfg:wa.pa" data-f-as="value"></hb-text-field>
+<hb-text-field id="wa-ge" label="Грузия" type="tel" placeholder="Номера нет" value="+995 500 000 014" data-f="xcfg:wa.ge" data-f-as="value"></hb-text-field>
+<hb-text-field id="wa-tr" label="Турция" type="tel" placeholder="Номера нет" value="+90 530 000 00 15" data-f="xcfg:wa.tr" data-f-as="value"></hb-text-field>
+<hb-text-field id="wa-nc" label="Северный Кипр" type="tel" placeholder="Номера нет" value="" data-f="xcfg:wa.nc" data-f-as="value"></hb-text-field>
+<hb-text-field id="wa-az" label="Азербайджан" type="tel" placeholder="Номера нет" value="" data-f="xcfg:wa.az" data-f-as="value"></hb-text-field>
+<hb-text-field id="wa-id" label="Индонезия" type="tel" placeholder="Номера нет" value="+62 800 000 016" data-f="xcfg:wa.id" data-f-as="value"></hb-text-field>
+<hb-text-field id="wa-cy" label="Кипр" type="tel" placeholder="Номера нет" value="+357 90 000017" data-f="xcfg:wa.cy" data-f-as="value"></hb-text-field>
+<hb-text-field id="wa-sa" label="Саудовская Аравия" type="tel" placeholder="Номера нет" value="" data-f="xcfg:wa.sa" data-f-as="value"></hb-text-field>
+<hb-text-field id="wa-cl" label="Чили" type="tel" placeholder="Номера нет" value="" data-f="xcfg:wa.cl" data-f-as="value"></hb-text-field>
 </div>
-<div class="row--gap"><button type="button" class="btn btn--acc" data-act="xcfg:wa.ae=#wa-ae; xcfg:wa.th=#wa-th; xcfg:wa.es=#wa-es; log:page:sistema-settings|set|save|sys|Номера WhatsApp|Номера по странам сохранены; toast:Номера WhatsApp сохранены">Сохранить</button></div>
+<div class="row--gap"><button type="button" class="btn btn--acc" data-act="xcfg:wa.ae=#wa-ae; xcfg:wa.th=#wa-th; xcfg:wa.es=#wa-es; xcfg:wa.pa=#wa-pa; xcfg:wa.ge=#wa-ge; xcfg:wa.tr=#wa-tr; xcfg:wa.nc=#wa-nc; xcfg:wa.az=#wa-az; xcfg:wa.id=#wa-id; xcfg:wa.cy=#wa-cy; xcfg:wa.sa=#wa-sa; xcfg:wa.cl=#wa-cl; log:page:sistema-settings|set|save|sys|Номера WhatsApp|Номера по странам сохранены; toast:Номера WhatsApp сохранены">Сохранить</button></div>
 <hb-notice tone="err" icon="circle-alert" data-mock-only>Номера не сохранены.</hb-notice>
 </div>
 </hb-panel>
@@ -190,7 +205,7 @@
 <div class="stack" data-roles="admin">
 <div class="ov-grid">
 <hb-panel title="Режимы функций" tip="Кто из агентов видит новые функции. Включать «Всем» только по слову владельца">
-<p class="note" data-se-info="p9">Влияет на: сколько агентов увидят новые экраны приложения. Менял последним: <span data-ent="xcfg:who" data-f="$.p9" data-f-as="text">Анна Петрова, 14.12</span></p>
+<p class="note" data-se-info="p9">Влияет на: сколько агентов увидят новые экраны приложения. Менял последним: <span data-ent="xcfg:who" data-f="$.p9" data-f-as="text">Анна Петрова, 14 дек</span></p>
 <div class="stack">
 <hb-radio-group id="ap-mode" data-f="xcfg:app.mode" label="Новые экраны" data-roles="admin"><hb-option value="off" note="Новых экранов не видит никто: у всех агентов прежний кабинет.">Выключено</hb-option><hb-option value="list" selected note="Новые экраны на телефоне видят только люди из списка ниже.">По списку</hb-option><hb-option value="all" note="Новые экраны на телефоне видят все агенты.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-tg" data-f="xcfg:app.tg" label="Вход через Telegram" data-roles="admin"><hb-option value="off" note="Входа без пароля нет ни у кого: вход по почте и паролю.">Выключено</hb-option><hb-option value="list" selected note="Без пароля входят только люди из списка, у кого Telegram подключён в личном чате.">По списку</hb-option><hb-option value="all" note="Без пароля входят все агенты с Telegram, подключённым в личном чате.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-sp" data-f="xcfg:app.sp" label="Спутник текстом" data-roles="admin"><hb-option value="off" note="Окно «Спутника» работает как раньше.">Выключено</hb-option><hb-option value="list" selected note="Спутник отвечает карточками только людям из списка.">По списку</hb-option><hb-option value="all" note="Спутник отвечает карточками всем агентам.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-vo" data-f="xcfg:app.vo" label="Голос Спутника" data-roles="admin"><hb-option value="off" selected note="Голоса нет ни у кого: значка микрофона нет.">Выключено</hb-option><hb-option value="list" note="Голос только у людей из списка при включённых Спутнике текстом и новых экранах.">По списку</hb-option><hb-option value="all" note="Голос у всех, у кого включены Спутник текстом и новые экраны.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-st" data-f="xcfg:app.st" label="Экраны в приложении из магазинов" data-roles="admin"><hb-option value="off" selected note="В приложении из магазинов прежний кабинет, как в браузере.">Выключено</hb-option><hb-option value="list" note="Новые экраны в приложении видят только люди из списка.">По списку</hb-option><hb-option value="all" note="Новые экраны в приложении видят все агенты.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-cd" data-f="xcfg:app.cd" label="Вход по коду из письма" data-roles="admin"><hb-option value="off" selected note="Входа по коду из письма нет ни у кого.">Выключено</hb-option><hb-option value="list" note="Письмо с кодом получают только люди из списка.">По списку</hb-option><hb-option value="all" note="Вход по коду из письма у всех.">Всем</hb-option></hb-radio-group><hb-radio-group id="ap-pu" data-f="xcfg:app.pu" label="Пуш-уведомления" data-roles="admin"><hb-option value="off" selected note="Пушей нет ни у кого: о событиях пишет бот.">Выключено</hb-option><hb-option value="list" note="Пуши только у людей из списка.">По списку</hb-option><hb-option value="all" note="Пуши у всех агентов с приложением.">Всем</hb-option></hb-radio-group>
 <hb-number-field id="ap-build" data-f="xcfg:app.build" label="Минимальная сборка" value="412" hint="Ниже просит обновиться, 0-9999"></hb-number-field>
@@ -204,7 +219,7 @@
 <div class="row--gap">
 <button type="button" class="btn" data-open="se-bot-on">Поставить кнопку</button>
 <button type="button" class="btn" data-open="se-bot-off">Вернуть меню</button>
-<button type="button" class="btn btn--danger" data-open="se-sess-all">Завершить сессии</button>
+<button type="button" class="btn" data-open="se-sess-all">Завершить сессии</button>
 </div>
 <hb-notice tone="neutral" icon="info" data-live-only data-show-if="xcfg:app.bot=0">Кнопка «Кабинет» не стоит, меню бота обычное.</hb-notice>
 <hb-notice tone="ok" icon="circle-check" data-show-if="xcfg:app.bot=1">Кнопка «Кабинет» у 2 человек.<hb-info-tip text="Без привязки бота в личном чате: 0."></hb-info-tip></hb-notice>
@@ -243,10 +258,10 @@
 <hb-col key="scr" label="Новые экраны" width="130px"></hb-col>
 <hb-col key="note" label="Заметка" width="minmax(120px, 1fr)"></hb-col>
 <hb-row key="p1" data-ent="appl:p1" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">Ирина Соколова</span><span class="hbct__l2">irina.s@agent.test</span></hb-cell><hb-cell><span class="hbct__l1">Агент</span></hb-cell><hb-cell><span class="hbct__l1">Estate Group</span></hb-cell><hb-cell><hb-badge tone="ok">Подключён</hb-badge></hb-cell><hb-cell><hb-badge tone="ok">Видит</hb-badge></hb-cell><hb-cell><span class="hbct__l1">пилот</span></hb-cell>
-<hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: Ирина Соколова"><hb-item icon="x" open="se-sess-user">Завершить сессии Telegram</hb-item><hb-item icon="mic-off" data-act="log:page:sistema-settings|set|mic-off|bad|Согласие на голос|{$.name}: согласие отозвано; toast:Согласие на голос отозвано: {$.name}">Отозвать согласие на голос</hb-item><hb-item icon="lock-open" data-act="log:page:sistema-settings|set|lock-open|in|Блокировка голоса|{$.name}: блокировка снята; toast:Блокировка голоса снята: {$.name}">Снять блокировку голоса</hb-item><hb-item icon="trash-2" tone="danger" open="se-app-remove">Убрать из списка</hb-item></hb-menu></hb-row>
+<hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: Ирина Соколова"><hb-item icon="x" open="se-sess-user">Завершить сессии Telegram</hb-item><hb-item icon="mic-off" data-act="log:page:sistema-settings|set|mic-off|bad|Согласие на голос|{$.name}: согласие отозвано; toast:Согласие на голос отозвано: {$.name}">Отозвать согласие на голос</hb-item><hb-item icon="lock-open" data-act="log:page:sistema-settings|set|lock-open|in|Блокировка голоса|{$.name}: блокировка снята; toast:Блокировка голоса снята: {$.name}">Снять блокировку голоса</hb-item><hb-item icon="trash-2" open="se-app-remove">Убрать из списка</hb-item></hb-menu></hb-row>
 <hb-row key="p2" data-ent="appl:p2" data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">Марат Алиев</span><span class="hbct__l2">marat.a@agent.test</span></hb-cell><hb-cell><span class="hbct__l1">Агент</span></hb-cell><hb-cell><span class="hbct__l1">Частный брокер</span></hb-cell><hb-cell><hb-badge tone="muted">Не подключён</hb-badge></hb-cell><hb-cell><hb-badge tone="ok">Видит</hb-badge></hb-cell><hb-cell><span class="hbct__l1">пилот</span></hb-cell>
-<hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: Марат Алиев"><hb-item icon="x" open="se-sess-user">Завершить сессии Telegram</hb-item><hb-item icon="mic-off" data-act="log:page:sistema-settings|set|mic-off|bad|Согласие на голос|{$.name}: согласие отозвано; toast:Согласие на голос отозвано: {$.name}">Отозвать согласие на голос</hb-item><hb-item icon="lock-open" data-act="log:page:sistema-settings|set|lock-open|in|Блокировка голоса|{$.name}: блокировка снята; toast:Блокировка голоса снята: {$.name}">Снять блокировку голоса</hb-item><hb-item icon="trash-2" tone="danger" open="se-app-remove">Убрать из списка</hb-item></hb-menu></hb-row>
-<hb-row key="pn" data-ent="appl:new" data-live-only data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">новый</span></hb-cell><hb-cell><span class="hbct__l1">Агент</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><hb-badge tone="muted">Не подключён</hb-badge></hb-cell><hb-cell><hb-badge tone="ok">Видит</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.note" data-f-as="text">-</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: новая запись"><hb-item icon="trash-2" tone="danger" open="se-app-remove">Убрать из списка</hb-item></hb-menu></hb-row>
+<hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: Марат Алиев"><hb-item icon="x" open="se-sess-user">Завершить сессии Telegram</hb-item><hb-item icon="mic-off" data-act="log:page:sistema-settings|set|mic-off|bad|Согласие на голос|{$.name}: согласие отозвано; toast:Согласие на голос отозвано: {$.name}">Отозвать согласие на голос</hb-item><hb-item icon="lock-open" data-act="log:page:sistema-settings|set|lock-open|in|Блокировка голоса|{$.name}: блокировка снята; toast:Блокировка голоса снята: {$.name}">Снять блокировку голоса</hb-item><hb-item icon="trash-2" open="se-app-remove">Убрать из списка</hb-item></hb-menu></hb-row>
+<hb-row key="pn" data-ent="appl:new" data-live-only data-show-if="$.exists=1"><hb-cell><span class="hbct__l1" data-f="$.name" data-f-as="text">новый</span></hb-cell><hb-cell><span class="hbct__l1">Агент</span></hb-cell><hb-cell><span class="hbct__l1">-</span></hb-cell><hb-cell><hb-badge tone="muted">Не подключён</hb-badge></hb-cell><hb-cell><hb-badge tone="ok">Видит</hb-badge></hb-cell><hb-cell><span class="hbct__l1" data-f="$.note" data-f-as="text">-</span></hb-cell><hb-menu slot="actions" icon-only label="Действия" aria-label="Действия: новая запись"><hb-item icon="trash-2" open="se-app-remove">Убрать из списка</hb-item></hb-menu></hb-row>
 </hb-col-table>
 <div class="hb-grid hb-grid--2">
 <hb-email-field id="ap-mail" label="Почта входа" placeholder="name@agent.test"></hb-email-field>
@@ -324,8 +339,8 @@
 <h2 class="h3">Состояния макета</h2>
 <hb-loading shape="form" rows="4"></hb-loading>
 <hb-empty kind="error" title="Список учётных записей не загружен">Проверьте соединение и повторьте.<button slot="action" type="button" class="btn">Повторить</button></hb-empty>
-<hb-empty kind="genuine" icon="users" title="Пока нет агентов" compact></hb-empty>
-<hb-empty kind="genuine" icon="users" title="В списке пока никого" compact></hb-empty>
+<hb-empty kind="genuine" icon="users" title="Пока нет агентов" compact>Здесь появятся агенты из списка.</hb-empty>
+<hb-empty kind="genuine" icon="users" title="В списке пока никого" compact>Добавьте первую учётную запись.</hb-empty>
 <hb-empty kind="restricted" title="Раздел закрыт для вашей роли" compact>Настройки открыты администратору.<hb-info-tip text="Руководитель партнёрского отдела и менеджер интеграций видят вкладку «Маршрутизация»."></hb-info-tip></hb-empty>
 
 </div>
@@ -347,14 +362,14 @@
 </hb-modal>
 
 <hb-confirm id="se-cc-add" title="Добавить в список?" confirm="Добавить" data-act="need:#cc-mail; ccl:new.name={#cc-mail}; ccl:new.note={#cc-note}; ccl:new.exists=1; log:page:sistema-settings|set|plus|ai|Добавлен в список|{#cc-mail}; toast:Добавлен в список: {#cc-mail}">Человек сразу увидит новый кабинет локального партнёра.</hb-confirm>
-<hb-confirm id="se-cc-remove" title="Убрать из списка?" tone="danger" confirm="Убрать" data-act="$.exists=0; log:page:sistema-settings|set|trash-2|bad|Убран из списка|{$.name}; toast:Убран из списка: {$.name}">Человек вернётся к прежнему кабинету в течение одной-двух минут.</hb-confirm>
-<hb-confirm id="se-carousel-remove" title="Убрать из карусели?" tone="danger" confirm="Убрать" data-act="$.exists=0; log:page:sistema-settings|set|trash-2|bad|Партнёр убран из карусели|{$.name}; toast:Партнёр убран из карусели: {$.name}">Партнёр перестанет получать заявки каталога по кругу.</hb-confirm>
-<hb-confirm id="se-ad-remove" title="Убрать кампанию?" tone="danger" confirm="Убрать" data-act="$.exists=0; log:page:sistema-settings|set|trash-2|bad|Кампания убрана|{$.name}; toast:Кампания убрана: {$.name}">Заявки кампании останутся на дефолтном назначении Bitrix.</hb-confirm>
+<hb-confirm id="se-cc-remove" data-f-title="Убрать {$.name} из списка?" title="Убрать из списка?" confirm="Убрать" data-act="$.exists=0; log:page:sistema-settings|set|trash-2|bad|Убран из списка|{$.name}; toast:Убран из списка: {$.name}">Человек вернётся к прежнему кабинету в течение одной-двух минут.</hb-confirm>
+<hb-confirm id="se-carousel-remove" data-f-title="Убрать «{$.name}» из карусели?" title="Убрать из карусели?" confirm="Убрать" data-act="$.exists=0; log:page:sistema-settings|set|trash-2|bad|Партнёр убран из карусели|{$.name}; toast:Партнёр убран из карусели: {$.name}">Партнёр перестанет получать заявки каталога по кругу.</hb-confirm>
+<hb-confirm id="se-ad-remove" data-f-title="Убрать кампанию «{$.name}»?" title="Убрать кампанию?" confirm="Убрать" data-act="$.exists=0; log:page:sistema-settings|set|trash-2|bad|Кампания убрана|{$.name}; toast:Кампания убрана: {$.name}">Заявки кампании останутся на дефолтном назначении Bitrix.</hb-confirm>
 <hb-confirm id="se-app-confirm" title="Сохранить режимы?" confirm="Сохранить" data-act="xcfg:app.mode=#ap-mode; xcfg:app.tg=#ap-tg; xcfg:app.sp=#ap-sp; xcfg:app.vo=#ap-vo; xcfg:app.st=#ap-st; xcfg:app.cd=#ap-cd; xcfg:app.pu=#ap-pu; log:page:sistema-settings|set|save|sys|Режимы функций|Новые экраны: {xcfg:app.mode}, вход через Telegram: {xcfg:app.tg}, Спутник текстом: {xcfg:app.sp}, голос Спутника: {xcfg:app.vo}, экраны из магазинов: {xcfg:app.st}, вход по коду: {xcfg:app.cd}, пуш: {xcfg:app.pu}; toast:Режимы функций сохранены">Режимы «По списку» касаются 2 человек из списка, «Всем» включает функцию у всех агентов.<hb-info-tip text="В приложении из магазинов ничего не изменится. Включать «Всем» только по слову владельца."></hb-info-tip></hb-confirm>
 <hb-confirm id="se-app-add" title="Добавить в список?" confirm="Добавить" data-act="need:#ap-mail; appl:new.name={#ap-mail}; appl:new.note={#ap-note}; appl:new.exists=1; log:page:sistema-settings|set|plus|ai|Добавлен в список приложения|{#ap-mail}; toast:Добавлен в список: {#ap-mail}">Ирине Соколовой функции включатся сразу.<hb-info-tip text="Агент, бот в личном чате подключён. Включатся функции в режиме «По списку»."></hb-info-tip></hb-confirm>
-<hb-confirm id="se-app-remove" title="Убрать из списка?" tone="danger" confirm="Убрать" data-act="$.exists=0; log:page:sistema-settings|set|trash-2|bad|Убран из списка приложения|{$.name}; toast:Убран из списка: {$.name}">Человек потеряет функции в режиме «По списку».</hb-confirm>
-<hb-confirm id="se-sess-user" title="Завершить сессии Telegram?" tone="danger" confirm="Завершить" data-act="log:page:sistema-settings|set|x|bad|Сессии Telegram|{$.name}: сессии завершены; toast:Сессии Telegram завершены: {$.name}">Через минуту вход только по паролю.</hb-confirm>
-<hb-confirm id="se-sess-all" title="Завершить все сессии Telegram?" tone="danger" confirm="Завершить все" data-act="log:page:sistema-settings|set|x|bad|Сессии Telegram|Завершены все сессии входа через Telegram; toast:Все сессии Telegram завершены">Вход без пароля выключится у всех.<hb-info-tip text="Открытые сессии закончатся в течение минуты. Если учёток много, действие идёт порциями, кнопка «Продолжить»."></hb-info-tip></hb-confirm>
+<hb-confirm id="se-app-remove" data-f-title="Убрать {$.name} из списка?" title="Убрать из списка?" confirm="Убрать" data-act="$.exists=0; log:page:sistema-settings|set|trash-2|bad|Убран из списка приложения|{$.name}; toast:Убран из списка: {$.name}">Человек потеряет функции в режиме «По списку».</hb-confirm>
+<hb-confirm id="se-sess-user" data-f-title="Завершить сессии: {$.name}?" title="Завершить сессии Telegram?" confirm="Завершить" data-act="log:page:sistema-settings|set|x|bad|Сессии Telegram|{$.name}: сессии завершены; toast:Сессии Telegram завершены: {$.name}">Через минуту вход только по паролю.</hb-confirm>
+<hb-confirm id="se-sess-all" title="Завершить все сессии Telegram?" confirm="Завершить все" data-act="log:page:sistema-settings|set|x|bad|Сессии Telegram|Завершены все сессии входа через Telegram; toast:Все сессии Telegram завершены">Вход без пароля выключится у всех.<hb-info-tip text="Открытые сессии закончатся в течение минуты. Если учёток много, действие идёт порциями, кнопка «Продолжить»."></hb-info-tip></hb-confirm>
 <hb-confirm id="se-bot-on" title="Поставить кнопку «Кабинет»?" confirm="Поставить" data-act="xcfg:app.bot=1; log:page:sistema-settings|set|plug|ai|Кнопка бота|Кнопка «Кабинет» поставлена в меню бота; toast:Кнопка «Кабинет» поставлена">Кнопка появится людям из списка, у кого бот подключён в личном чате.</hb-confirm>
 <hb-confirm id="se-bot-off" title="Вернуть обычное меню бота?" confirm="Вернуть" data-act="xcfg:app.bot=0; log:page:sistema-settings|set|x|bad|Кнопка бота|Кнопка «Кабинет» убрана, меню обычное; toast:Меню бота возвращено">Кнопка «Кабинет» исчезнет у людей из списка.</hb-confirm>
 <hb-confirm data-quick id="se-kyc-run" title="Сверить сейчас?" confirm="Сверить" data-act="xcfg:kyc.last=Сегодня; log:page:sistema-settings|set|refresh|ai|Сверка KYC|Сверено 148 кейсов, расхождений не найдено; toast:Сверка KYC выполнена: расхождений нет">Повторная сверка безопасна: уже подтверждённые кейсы не меняются.</hb-confirm>
@@ -374,8 +389,8 @@
 <li>«Сделать агентом» (Админ и РПО): пункт меню у локального партнёра и окно с причиной и итогом; у РПО остальные пункты скрыты (флаг руководителя как сейчас).</li>
 <li>Кабинет локального партнёра: панель с положениями «Выключено / По списку / Всем», списком допущенных, добавлением, удалением, журналом изменений, подтверждения; только Админ.</li>
 <li>«Сайт»: переключатель «Премиум-шлюз» и плашка ошибки записи (решение расхождения 1: сбой виден человеку); только Админ.</li>
-<li>«Маршрутизация», карусель лидов каталога: включатель, добавление и удаление партнёров, каналы WhatsApp, Telegram, Max; Админ и РПО (МПО закрыто по П2).</li>
-<li>«Маршрутизация», роутинг рекламных лидов: кампании utm_campaign и менеджеры Bitrix; Админ и МИ (экран открыт по серверу, П11).</li>
+<li>«Маршрутизация», карусель заявок каталога: включатель, добавление и удаление партнёров, каналы WhatsApp, Telegram, Max; Админ и РПО (МПО закрыто по П2).</li>
+<li>«Маршрутизация», роутинг рекламных заявок: кампании utm_campaign и менеджеры Bitrix; Админ и МИ (экран открыт по серверу, П11).</li>
 <li>«Маршрутизация», номера WhatsApp стран: выбор номера на страну, «Сохранить»; Админ и МИ.</li>
 <li>Вкладка «Приложение»: режимы семи функций, наименьшая сборка с «Сохранить сборку», пробные пуши, семь лимитов голоса и проверка ключа, список допущенных (роль, организация, бот, новые экраны; добавление с предпросмотром), расход голоса, панель «Бот Telegram» (кнопка «Кабинет» в боте, «Завершить сессии»), журнал; только Админ; «Всем» только по слову владельца (подсказка и подтверждение).</li>
 <li>Вкладка «Аналитика»: список исключений из отчётов и «Сохранить»; только Админ.</li>
@@ -384,7 +399,7 @@
 <li>Состояния: загрузка, ошибка списка, пустые списки, закрытая роль - блок «Состояния макета».</li>
 <li>Вкладка по умолчанию «Агенты» открыта только Админу; у РПО выбирается первая доступная «Локальные партнёры», у МИ - «Маршрутизация» (библиотека меняет выбранную вкладку, закрытую ролью, на первую доступную).</li>
 <li>Главных кнопок по две на вкладках «Маршрутизация» (карусель и номера WhatsApp) и «Приложение» (режимы и лимиты голоса): блоки независимы, у каждого своё сохранение.</li>
-<li>Вид (проход 13.12.2026): вводная плашка стала строкой с «i»; «Агенты» и «Локальные партнёры» собраны в панели вместо заголовка секции; в «Кабинете локального партнёра» список и добавление слева, журнал справа; плитки вместо сводок «Расход голоса» (кольцо доли кошелька) и «Сверка KYC» (кольцо подтверждённых, кнопка «Сверить» в шапке панели), на «LinkedIn» плашка «Подключено» стала плитками статуса и срока токена; рядом стоят «Рекламные лиды» и «Номера WhatsApp», «Режимы функций» и «Бот Telegram», «Расход голоса» и «Журнал изменений», «Партнёры в аналитике» и «Источники рекламы». Права вкладок и панелей не менялись.</li>
+<li>Вид (проход 13.12.2026): вводная плашка стала строкой с «i»; «Агенты» и «Локальные партнёры» собраны в панели вместо заголовка секции; в «Кабинете локального партнёра» список и добавление слева, журнал справа; плитки вместо сводок «Расход голоса» (кольцо доли кошелька) и «Сверка KYC» (кольцо подтверждённых, кнопка «Сверить» в шапке панели), на «LinkedIn» плашка «Подключено» стала плитками статуса и срока токена; рядом стоят «Рекламные заявки» и «Номера WhatsApp», «Режимы функций» и «Бот Telegram», «Расход голоса» и «Журнал изменений», «Партнёры в аналитике» и «Источники рекламы». Права вкладок и панелей не менялись.</li>
 </ul></section>
 
 </div></main></div>
@@ -406,6 +421,7 @@
     if (!e.target.closest || !e.target.closest("#se-find")) return;
     var q = e.target.value.trim().toLowerCase().replace(/ё/g, "е");
     box.textContent = ""; found = [];
+    var page = box.closest(".kab__page"); page.classList.remove("se-none");
     if (q.length < 2) { box.hidden = true; return; }
     tabs().filter(shown).forEach(function (t) {
       var p = document.getElementById(t.getAttribute("aria-controls"));
@@ -419,7 +435,7 @@
       b.type = "button"; b.className = "btn btn--s"; b.setAttribute("data-se-hit", i); b.setAttribute("data-hb-proxy", ""); b.textContent = x.name + " · " + x.tab.textContent.trim();
       box.appendChild(b);
     });
-    if (!found.length) box.textContent = "Ничего не найдено";
+    if (!found.length) { page.classList.add("se-none"); box.innerHTML = '<p class="h3">Ничего не найдено</p><p class="note">Проверьте слово или очистите поиск.</p>'; }
     box.hidden = false;
   });
   document.addEventListener("click", function (e) {

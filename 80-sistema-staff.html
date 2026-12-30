@@ -9,7 +9,7 @@
   <button type="button" class="btn btn--acc" data-open="st-invite" data-ctx="staff:new" data-roles="admin"><svg class="ic" aria-hidden="true"><use href="#i-user-plus"/></svg>Пригласить</button>
 </div>
 
-<p class="note">Только сотрудники компании, контрагентов заводят в своих разделах.<hb-info-tip text="Локальных партнёров, агентов и застройщиков в этом списке нет. Приглашение без пароля: пароль задают по ссылке из письма. Полного администратора приглашением не завести: приглашают с под-ролью и затем снимают её отдельным действием. Действия пишутся в журнал с автором, временем и причиной."></hb-info-tip></p>
+<p class="note">Только сотрудники компании, контрагентов заводят в своих разделах.<hb-info-tip text="Партнёров, агентов и застройщиков здесь нет; пароль задают по ссылке из письма. Полного администратора приглашают с под-ролью и снимают её отдельно."></hb-info-tip></p>
 
 <hb-notice tone="warn" title="Удаление не завершено: Вера Нестерова" data-show-if="staff:vera.exists=1; staff:vera.status=closed">Сотрудник остался с частью доступов.
   <button slot="action" type="button" class="btn btn--s" data-open="st-finish" data-ctx="staff:vera" data-roles="admin">Завершить</button>
@@ -26,6 +26,7 @@
 <hb-tabs label="Разделы сотрудников">
   <hb-tab panel="st-people" selected>Сотрудники</hb-tab>
   <hb-tab panel="st-sched">График работы</hb-tab>
+  <hb-tab panel="st-log" data-roles="admin">Журнал действий</hb-tab>
 </hb-tabs>
 <div id="st-people" class="stack">
 <hb-list-screen label="Сотрудники панели">
@@ -42,6 +43,7 @@
       <hb-option>Активен</hb-option><hb-option>Неактивен</hb-option><hb-option>Пароль не задан</hb-option>
     </hb-filter>
   </hb-list-filter-bar>
+    <div slot="filters" data-views="sys-staff" data-views-for="staff-list"></div>
 
   <hb-view key="list" label="Список" icon="list" selected>
     <hb-col-table id="staff-list" label="Сотрудники панели" sortable data-pin data-cols min-width="1180px">
@@ -334,43 +336,47 @@
 <hb-panel title="График работы сотрудников" tip="Рабочие дни и часы, отпуск и больничный, кто получает заявки на это время. Часовой пояс у каждого свой">
 <hb-col-table id="st-sched-list" label="График работы" min-width="820px">
 <hb-col key="n" label="Сотрудник" primary width="minmax(170px, 1.2fr)"></hb-col><hb-col key="d" label="Дни" width="100px"></hb-col><hb-col key="h" label="Часы" width="120px"></hb-col><hb-col key="z" label="Пояс" width="140px"></hb-col><hb-col key="o" label="Отсутствие" width="minmax(150px, 1fr)"></hb-col><hb-col key="s" label="Замена" width="140px"></hb-col>
-<hb-row key="g0"><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:0">Пн-Пт</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:0">10:00-19:00</span></hb-cell><hb-cell><span class="hbct__l1">МСК (UTC+3)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:0">Нет</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:0">Не назначена</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-0" aria-label="Изменить график: Анна Петрова"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
-<hb-row key="g1"><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:1">Пн-Пт</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:1">10:00-19:00</span></hb-cell><hb-cell><span class="hbct__l1">МСК (UTC+3)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:1">Отпуск 21.12-27.12</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:1">Сергей Ким</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-1" aria-label="Изменить график: Илья Волков"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
-<hb-row key="g2"><hb-cell><span class="hbct__l1">Сергей Ким</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:2">Вт-Сб</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:2">12:00-21:00</span></hb-cell><hb-cell><span class="hbct__l1">Дубай (UTC+4)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:2">Нет</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:2">Не назначена</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-2" aria-label="Изменить график: Сергей Ким"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
-<hb-row key="g3"><hb-cell><span class="hbct__l1">Дмитрий Орлов</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:3">Пн-Пт</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:3">09:00-18:00</span></hb-cell><hb-cell><span class="hbct__l1">МСК (UTC+3)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:3">Нет</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:3">Не назначена</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-3" aria-label="Изменить график: Дмитрий Орлов"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
+<hb-row key="g0"><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:0">Пн-Пт</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:0">10:00-19:00</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.zone" data-f-as="text" data-ent="sched:0">МСК (UTC+3)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:0">Нет</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:0">Не назначена</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-0" aria-label="Изменить график: Анна Петрова"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
+<hb-row key="g1"><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:1">Пн-Пт</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:1">10:00-19:00</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.zone" data-f-as="text" data-ent="sched:1">МСК (UTC+3)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:1">Отпуск 21.12-27.12</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:1">Сергей Ким</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-1" aria-label="Изменить график: Илья Волков"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
+<hb-row key="g2"><hb-cell><span class="hbct__l1">Сергей Ким</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:2">Вт-Сб</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:2">12:00-21:00</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.zone" data-f-as="text" data-ent="sched:2">Дубай (UTC+4)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:2">Нет</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:2">Не назначена</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-2" aria-label="Изменить график: Сергей Ким"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
+<hb-row key="g3"><hb-cell><span class="hbct__l1">Дмитрий Орлов</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.days" data-ent="sched:3">Пн-Пт</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.hours" data-ent="sched:3">09:00-18:00</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.zone" data-f-as="text" data-ent="sched:3">МСК (UTC+3)</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.off" data-f-as="text" data-ent="sched:3">Нет</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sub" data-f-as="text" data-ent="sched:3">Не назначена</span></hb-cell><button slot="actions" type="button" class="btn btn--icon btn--quiet" data-open="st-sched-3" aria-label="Изменить график: Дмитрий Орлов"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button></hb-row>
 </hb-col-table>
 </hb-panel>
 <hb-modal id="st-sched-0" title="График: Анна Петрова" size="s" stack>
   <hb-select id="sch-d-0" label="Рабочие дни"><hb-option value="Пн-Пт" selected>Пн-Пт</hb-option><hb-option value="Вт-Сб">Вт-Сб</hb-option><hb-option value="Пн-Вс">Пн-Вс</hb-option></hb-select>
   <hb-text-field id="sch-h-0" label="Часы" value="10:00-19:00" required></hb-text-field>
+  <hb-select id="sch-z-0" label="Часовой пояс" data-f="$.zone" data-ent="sched:0"><hb-option value="МСК (UTC+3)" selected>МСК (UTC+3)</hb-option><hb-option value="Дубай (UTC+4)">Дубай (UTC+4)</hb-option><hb-option value="Бангкок (UTC+7)">Бангкок (UTC+7)</hb-option><hb-option value="Мадрид (UTC+1)">Мадрид (UTC+1)</hb-option><hb-option value="Алматы (UTC+5)">Алматы (UTC+5)</hb-option><hb-option value="Стамбул (UTC+3)">Стамбул (UTC+3)</hb-option><hb-option value="Лиссабон (UTC+0)">Лиссабон (UTC+0)</hb-option></hb-select>
   <hb-text-field id="sch-o-0" label="Отпуск или больничный" value="Нет" hint="Например: Отпуск 21.12-27.12. «Нет», если не уходит."></hb-text-field>
   <hb-select id="sch-s-0" label="Заявки на это время получает"><hb-option value="Не назначена" selected>Не назначена</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option></hb-select>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-0; sched:0.days=#sch-d-0; sched:0.hours=#sch-h-0; sched:0.off=#sch-o-0; sched:0.sub=#sch-s-0; log:page:sistema-staff|status|calendar|in|График изменён|Анна Петрова: {#sch-d-0}, {#sch-h-0}, {#sch-o-0}; close; toast:График сохранён">Сохранить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-0; sched:0.days=#sch-d-0; sched:0.hours=#sch-h-0; sched:0.zone=#sch-z-0; sched:0.off=#sch-o-0; sched:0.sub=#sch-s-0; log:page:sistema-staff|status|calendar|in|График изменён|Анна Петрова: {#sch-d-0}, {#sch-h-0}, {#sch-o-0}; close; toast:График сохранён">Сохранить</button>
 </hb-modal>
 <hb-modal id="st-sched-1" title="График: Илья Волков" size="s" stack>
   <hb-select id="sch-d-1" label="Рабочие дни"><hb-option value="Пн-Пт" selected>Пн-Пт</hb-option><hb-option value="Вт-Сб">Вт-Сб</hb-option><hb-option value="Пн-Вс">Пн-Вс</hb-option></hb-select>
   <hb-text-field id="sch-h-1" label="Часы" value="10:00-19:00" required></hb-text-field>
+  <hb-select id="sch-z-1" label="Часовой пояс" data-f="$.zone" data-ent="sched:1"><hb-option value="МСК (UTC+3)" selected>МСК (UTC+3)</hb-option><hb-option value="Дубай (UTC+4)">Дубай (UTC+4)</hb-option><hb-option value="Бангкок (UTC+7)">Бангкок (UTC+7)</hb-option><hb-option value="Мадрид (UTC+1)">Мадрид (UTC+1)</hb-option><hb-option value="Алматы (UTC+5)">Алматы (UTC+5)</hb-option><hb-option value="Стамбул (UTC+3)">Стамбул (UTC+3)</hb-option><hb-option value="Лиссабон (UTC+0)">Лиссабон (UTC+0)</hb-option></hb-select>
   <hb-text-field id="sch-o-1" label="Отпуск или больничный" value="Отпуск 21.12-27.12" hint="Например: Отпуск 21.12-27.12. «Нет», если не уходит."></hb-text-field>
   <hb-select id="sch-s-1" label="Заявки на это время получает"><hb-option value="Не назначена">Не назначена</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Сергей Ким" selected>Сергей Ким</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option></hb-select>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-1; sched:1.days=#sch-d-1; sched:1.hours=#sch-h-1; sched:1.off=#sch-o-1; sched:1.sub=#sch-s-1; log:page:sistema-staff|status|calendar|in|График изменён|Илья Волков: {#sch-d-1}, {#sch-h-1}, {#sch-o-1}; close; toast:График сохранён">Сохранить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-1; sched:1.days=#sch-d-1; sched:1.hours=#sch-h-1; sched:1.zone=#sch-z-1; sched:1.off=#sch-o-1; sched:1.sub=#sch-s-1; log:page:sistema-staff|status|calendar|in|График изменён|Илья Волков: {#sch-d-1}, {#sch-h-1}, {#sch-o-1}; close; toast:График сохранён">Сохранить</button>
 </hb-modal>
 <hb-modal id="st-sched-2" title="График: Сергей Ким" size="s" stack>
   <hb-select id="sch-d-2" label="Рабочие дни"><hb-option value="Пн-Пт">Пн-Пт</hb-option><hb-option value="Вт-Сб" selected>Вт-Сб</hb-option><hb-option value="Пн-Вс">Пн-Вс</hb-option></hb-select>
   <hb-text-field id="sch-h-2" label="Часы" value="12:00-21:00" required></hb-text-field>
+  <hb-select id="sch-z-2" label="Часовой пояс" data-f="$.zone" data-ent="sched:2"><hb-option value="МСК (UTC+3)">МСК (UTC+3)</hb-option><hb-option value="Дубай (UTC+4)" selected>Дубай (UTC+4)</hb-option><hb-option value="Бангкок (UTC+7)">Бангкок (UTC+7)</hb-option><hb-option value="Мадрид (UTC+1)">Мадрид (UTC+1)</hb-option><hb-option value="Алматы (UTC+5)">Алматы (UTC+5)</hb-option><hb-option value="Стамбул (UTC+3)">Стамбул (UTC+3)</hb-option><hb-option value="Лиссабон (UTC+0)">Лиссабон (UTC+0)</hb-option></hb-select>
   <hb-text-field id="sch-o-2" label="Отпуск или больничный" value="Нет" hint="Например: Отпуск 21.12-27.12. «Нет», если не уходит."></hb-text-field>
   <hb-select id="sch-s-2" label="Заявки на это время получает"><hb-option value="Не назначена" selected>Не назначена</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option></hb-select>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-2; sched:2.days=#sch-d-2; sched:2.hours=#sch-h-2; sched:2.off=#sch-o-2; sched:2.sub=#sch-s-2; log:page:sistema-staff|status|calendar|in|График изменён|Сергей Ким: {#sch-d-2}, {#sch-h-2}, {#sch-o-2}; close; toast:График сохранён">Сохранить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-2; sched:2.days=#sch-d-2; sched:2.hours=#sch-h-2; sched:2.zone=#sch-z-2; sched:2.off=#sch-o-2; sched:2.sub=#sch-s-2; log:page:sistema-staff|status|calendar|in|График изменён|Сергей Ким: {#sch-d-2}, {#sch-h-2}, {#sch-o-2}; close; toast:График сохранён">Сохранить</button>
 </hb-modal>
 <hb-modal id="st-sched-3" title="График: Дмитрий Орлов" size="s" stack>
   <hb-select id="sch-d-3" label="Рабочие дни"><hb-option value="Пн-Пт" selected>Пн-Пт</hb-option><hb-option value="Вт-Сб">Вт-Сб</hb-option><hb-option value="Пн-Вс">Пн-Вс</hb-option></hb-select>
   <hb-text-field id="sch-h-3" label="Часы" value="09:00-18:00" required></hb-text-field>
+  <hb-select id="sch-z-3" label="Часовой пояс" data-f="$.zone" data-ent="sched:3"><hb-option value="МСК (UTC+3)" selected>МСК (UTC+3)</hb-option><hb-option value="Дубай (UTC+4)">Дубай (UTC+4)</hb-option><hb-option value="Бангкок (UTC+7)">Бангкок (UTC+7)</hb-option><hb-option value="Мадрид (UTC+1)">Мадрид (UTC+1)</hb-option><hb-option value="Алматы (UTC+5)">Алматы (UTC+5)</hb-option><hb-option value="Стамбул (UTC+3)">Стамбул (UTC+3)</hb-option><hb-option value="Лиссабон (UTC+0)">Лиссабон (UTC+0)</hb-option></hb-select>
   <hb-text-field id="sch-o-3" label="Отпуск или больничный" value="Нет" hint="Например: Отпуск 21.12-27.12. «Нет», если не уходит."></hb-text-field>
   <hb-select id="sch-s-3" label="Заявки на это время получает"><hb-option value="Не назначена" selected>Не назначена</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option></hb-select>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-3; sched:3.days=#sch-d-3; sched:3.hours=#sch-h-3; sched:3.off=#sch-o-3; sched:3.sub=#sch-s-3; log:page:sistema-staff|status|calendar|in|График изменён|Дмитрий Орлов: {#sch-d-3}, {#sch-h-3}, {#sch-o-3}; close; toast:График сохранён">Сохранить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-act="need:#sch-h-3; sched:3.days=#sch-d-3; sched:3.hours=#sch-h-3; sched:3.zone=#sch-z-3; sched:3.off=#sch-o-3; sched:3.sub=#sch-s-3; log:page:sistema-staff|status|calendar|in|График изменён|Дмитрий Орлов: {#sch-d-3}, {#sch-h-3}, {#sch-o-3}; close; toast:График сохранён">Сохранить</button>
 </hb-modal>
 </div>
 
@@ -386,6 +392,36 @@
 </hb-panel>
 </div>
 
+<div id="st-log" class="stack">
+<hb-list-screen label="Входы, выгрузки и удаления сотрудников">
+  <hb-list-filter-bar slot="filters" search="Что сделано" for="st-log-list" label="Фильтры журнала">
+    <hb-filter data-l-field="who" label="Сотрудник" all="Все"><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Вера Нестерова">Вера Нестерова</hb-option><hb-option value="Дарья Лебедева">Дарья Лебедева</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Роман Исаев">Роман Исаев</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option></hb-filter>
+    <hb-filter data-l-field="kind" label="Действие" all="Все"><hb-option value="Вход">Вход</hb-option><hb-option value="Неудачный вход">Неудачный вход</hb-option><hb-option value="Выгрузка">Выгрузка</hb-option><hb-option value="Удаление">Удаление</hb-option></hb-filter>
+    <hb-filter data-l-period="at" label="Период" all="Все"><hb-option value="0">Сегодня</hb-option><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option></hb-filter>
+  </hb-list-filter-bar>
+  <div slot="filters" data-views="sys-stafflog" data-views-for="st-log-list"></div>
+  <hb-view key="list" label="Список" icon="list" selected>
+    <hb-col-table id="st-log-list" label="Журнал действий сотрудников" sortable data-pin min-width="900px">
+      <hb-col key="who" label="Сотрудник" primary width="minmax(170px, 1fr)"></hb-col>
+      <hb-col key="kind" label="Действие" width="160px"></hb-col>
+      <hb-col key="what" label="Что" width="minmax(260px, 1.6fr)"></hb-col>
+      <hb-col key="at" label="Когда" width="170px" sort="desc"></hb-col>
+      <hb-col key="from" label="Откуда" width="minmax(170px, 1fr)"></hb-col>
+      <hb-row key="l0" data-ent="slog:0"><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><hb-badge tone="muted">Вход</hb-badge></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Вход в админку</span></hb-cell><hb-cell sort="2026-12-14 09:40"><span class="hbct__l1">14.12.2026, 09:40</span></hb-cell><hb-cell><span class="hbct__l1">Дубай, компьютер</span></hb-cell></hb-row>
+      <hb-row key="l1" data-ent="slog:1"><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><hb-badge tone="muted">Вход</hb-badge></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Вход в админку</span></hb-cell><hb-cell sort="2026-12-14 09:12"><span class="hbct__l1">14.12.2026, 09:12</span></hb-cell><hb-cell><span class="hbct__l1">Москва, компьютер</span></hb-cell></hb-row>
+      <hb-row key="l2" data-ent="slog:2"><hb-cell><span class="hbct__l1">Дарья Лебедева</span></hb-cell><hb-cell><hb-badge tone="muted">Выгрузка</hb-badge></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Выплаты партий, 34 строки, CSV</span></hb-cell><hb-cell sort="2026-12-13 18:05"><span class="hbct__l1">13.12.2026, 18:05</span></hb-cell><hb-cell><span class="hbct__l1">Москва, компьютер</span></hb-cell></hb-row>
+      <hb-row key="l3" data-ent="slog:3"><hb-cell><span class="hbct__l1">Сергей Ким</span></hb-cell><hb-cell><hb-badge tone="muted">Выгрузка</hb-badge></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Список агентов, 248 строк, XLSX</span></hb-cell><hb-cell sort="2026-12-12 16:48"><span class="hbct__l1">12.12.2026, 16:48</span></hb-cell><hb-cell><span class="hbct__l1">Дубай, компьютер</span></hb-cell></hb-row>
+      <hb-row key="l4" data-ent="slog:4"><hb-cell><span class="hbct__l1">Анна Петрова</span></hb-cell><hb-cell><hb-badge tone="err">Удаление</hb-badge></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Приглашение test@example.com</span></hb-cell><hb-cell sort="2026-12-12 11:20"><span class="hbct__l1">12.12.2026, 11:20</span></hb-cell><hb-cell><span class="hbct__l1">Москва, компьютер</span></hb-cell></hb-row>
+      <hb-row key="l5" data-ent="slog:5"><hb-cell><span class="hbct__l1">Сергей Ким</span></hb-cell><hb-cell><hb-badge tone="warn">Неудачный вход</hb-badge></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Неверный пароль, 3 раза</span></hb-cell><hb-cell sort="2026-12-11 23:14"><span class="hbct__l1">11.12.2026, 23:14</span></hb-cell><hb-cell><span class="hbct__l1">Бангкок, телефон</span></hb-cell></hb-row>
+      <hb-row key="l6" data-ent="slog:6"><hb-cell><span class="hbct__l1">Роман Исаев</span></hb-cell><hb-cell><hb-badge tone="err">Удаление</hb-badge></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Правило источника «Лендинг, тест»</span></hb-cell><hb-cell sort="2026-12-09 10:02"><span class="hbct__l1">09.12.2026, 10:02</span></hb-cell><hb-cell><span class="hbct__l1">Москва, компьютер</span></hb-cell></hb-row>
+      <hb-row key="l7" data-ent="slog:7"><hb-cell><span class="hbct__l1">Вера Нестерова</span></hb-cell><hb-cell><hb-badge tone="muted">Выгрузка</hb-badge></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Получатели выплат, 16 строк, CSV</span></hb-cell><hb-cell sort="2026-12-04 15:31"><span class="hbct__l1">04.12.2026, 15:31</span></hb-cell><hb-cell><span class="hbct__l1">Москва, компьютер</span></hb-cell></hb-row>
+      <hb-row key="l8" data-ent="slog:8"><hb-cell><span class="hbct__l1">Илья Волков</span></hb-cell><hb-cell><hb-badge tone="err">Удаление</hb-badge></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Подборка «Пхукет, виллы»</span></hb-cell><hb-cell sort="2026-11-20 12:00"><span class="hbct__l1">20.11.2026, 12:00</span></hb-cell><hb-cell><span class="hbct__l1">Дубай, телефон</span></hb-cell></hb-row>
+    </hb-col-table>
+  </hb-view>
+  <hb-list-foot slot="foot" from="1" to="9" total="9" page="1" pages="1"></hb-list-foot>
+</hb-list-screen>
+</div>
+
 <hb-panel id="st-rights" title="Что видит и может каждая роль">
   <hb-col-table id="st-rights-list" label="Права ролей" min-width="900px">
     <hb-col key="r" label="Роль" primary width="minmax(220px, 1fr)"></hb-col>
@@ -396,7 +432,7 @@
     <hb-row key="rr2"><hb-cell><span class="hbct__l1 hbct__l1--w">Менеджер партнёрского отдела</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Заявки и переписки своих стран; каталог проектов и застройщики на просмотр</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Вести заявки и партнёров; без выгрузки и массовых действий; в каталоге менять только условия комиссии</span></hb-cell></hb-row>
     <hb-row key="rr3"><hb-cell><span class="hbct__l1 hbct__l1--w">Финансист</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Деньги: поступления, выплаты, получатели, курсы, бюджет; заявки только на просмотр</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Отмечать поступления и готовить выплаты; не меняет заявки</span></hb-cell></hb-row>
     <hb-row key="rr4"><hb-cell><span class="hbct__l1 hbct__l1--w">Проверки и утверждение выплат</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Комплаенс получателей и пакеты выплат</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Проверки: получатели и сбор партии. Утверждение выплат: утверждать выплату и вести реквизиты Housebook для оплаты счетов</span></hb-cell></hb-row>
-    <hb-row key="rr5"><hb-cell><span class="hbct__l1 hbct__l1--w">Руководитель и менеджер контента</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Каталог, блог, SEO</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Править карточки и статьи; выгрузка и удаление только у руководителя</span></hb-cell></hb-row>
+    <hb-row key="rr5"><hb-cell><span class="hbct__l1 hbct__l1--w">Руководитель и менеджер контента</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Каталог, блог, SEO</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Изменить карточки и статьи; выгрузка и удаление только у руководителя</span></hb-cell></hb-row>
     <hb-row key="rr6"><hb-cell><span class="hbct__l1 hbct__l1--w">Маркетинг (РМ, маркетолог, SMM)</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Маркетинг, сайт, медиапартнёры</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Готовить материалы; деньги на рекламу запускают РМ и маркетолог</span></hb-cell></hb-row>
     <hb-row key="rr8"><hb-cell><span class="hbct__l1 hbct__l1--w">Отдел контроля качества (ОКК)</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Клиенты, заявки и переписки, как менеджер партнёрского отдела</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Только смотреть: действий нет</span></hb-cell></hb-row>
     <hb-row key="rr7"><hb-cell><span class="hbct__l1 hbct__l1--w">Менеджер интеграций</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Интеграции, фид, источники заявок</span></hb-cell><hb-cell><span class="hbct__l1 hbct__l1--w">Настраивать обмен и правила источников, запускать рекламу; не работает с выплатами и поступлениями</span></hb-cell></hb-row>
@@ -436,7 +472,7 @@
     <hb-option value="okk" data-opt-act="staff:new.dept=Контроль качества" meta="Контроль качества">Отдел контроля качества (ОКК)</hb-option>
   </hb-select>
   <hb-check label="Штатный сотрудник" checked></hb-check>
-  <p class="note">Без под-роли кнопка недоступна.<hb-info-tip text="Предвыбранной под-роли нет. Если по почте найден существующий участник, окно попросит подтвердить привязку."></hb-info-tip></p>
+  <p class="note">Без под-роли пригласить нельзя.<hb-info-tip text="Предвыбранной под-роли нет. Если по почте найден существующий участник, окно попросит подтвердить привязку."></hb-info-tip></p>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="submit" class="btn btn--acc">Пригласить</button>
 </hb-modal>
@@ -530,7 +566,7 @@
 </hb-modal>
 <hb-confirm id="st-delete" title="Удалить учётную запись: Сергей Ким?" tone="danger" confirm="Удалить навсегда" word="sergey.k@housebook.test" data-act="$.exists=0; log:page:sistema-staff|status|trash-2|bad|Запись удалена|{$.name}; toast:Учётная запись удалена">Права и вход снимутся, отменить нельзя.<hb-info-tip text="Будут удалены документ роли, запись входа и связанные карточки, открытый сеанс оборвётся. Свою запись удалить нельзя."></hb-info-tip></hb-confirm>
 
-<hb-confirm id="st-block" data-live-only data-f-title="Приостановить доступ: {$.name}?" title="Приостановить доступ?" tone="danger" confirm="Приостановить доступ" data-act="$.status=closed; log:page:sistema-staff|status|lock|bad|Вход закрыт|{$.name}; toast:Доступ приостановлен: {$.name}">Сотрудник не сможет войти в панель, пока доступ не вернут. Его заявки и задачи сами никому не перейдут: <span data-f="$.handover" data-f-as="text">проверьте, что передать</span>.<div data-show-if="$.handover; $.handover!=ничего"><button type="button" class="btn btn--s" data-open="st-handover">Передать дела</button></div></hb-confirm>
+<hb-confirm id="st-block" data-live-only data-f-title="Приостановить доступ: {$.name}?" title="Приостановить доступ?" confirm="Приостановить доступ" data-act="$.status=closed; log:page:sistema-staff|status|lock|bad|Вход закрыт|{$.name}; toast:Доступ приостановлен: {$.name}">Сотрудник не сможет войти в панель, пока доступ не вернут. Его заявки и задачи сами никому не перейдут: <span data-f="$.handover" data-f-as="text">проверьте, что передать</span>.<div data-show-if="$.handover; $.handover!=ничего"><button type="button" class="btn btn--s" data-open="st-handover">Передать дела</button></div></hb-confirm>
 
 <hb-modal id="st-handover" data-live-only title="Что передать при уходе" data-f-title="Что передать: {$.name}" size="m" stack data-roles="admin">
   <p>Сейчас за сотрудником: <b data-f="$.handover" data-f-as="text">ничего</b>.</p>

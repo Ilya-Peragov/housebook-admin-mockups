@@ -10,13 +10,13 @@
   <hb-info-tip text="Период по дате договора покупки, страна, партнёр, договор и показ отбирают строки списка; страну и партнёра можно выбрать несколько сразу."></hb-info-tip>
 </div>
 
-<p class="note">Покупки с подписанным договором покупки (SPA), только чтение. <hb-info-tip text="Контроль покупок после бронирования: оплата, дата договора покупки, взнос, достаточность взноса, срок полного внесения, документы. Деньги и записи отсюда не меняются. Строка - заявка Project со своим HB-номером."></hb-info-tip></p>
+<p class="note">Покупки с подписанным договором покупки (SPA), только чтение. <hb-info-tip text="Контроль оплаты, договора покупки, взноса и документов после брони, строка - заявка Project. Деньги и записи отсюда не меняются."></hb-info-tip></p>
 
 <hb-kpi-grid cols="4" data-roles="admin fin rpo mpo">
   <hb-kpi label="Покупки" value="5" data-cnt="deal.state=active,paid,closed & deal.exists!=0" note="с договором покупки" tip="Сколько строк в реестре при текущем отборе, как «Показано» в подвале списка."></hb-kpi>
   <hb-kpi label="Взнос недостаточен" value="2" data-cnt="deal.suff=0 & deal.state=active,paid,closed" data-cnt-note="deal.state=active,paid,closed & deal.exists!=0" tone="warn" note="из 5 покупок" tip="Покупки, где в колонке «Достаточно» стоит «Нет». На этой странице списка их 2: HB-29977, HB-29702."></hb-kpi>
   <hb-kpi label="Без документов" value="3" data-cnt="deal.nodocs=1 & deal.state=active,paid,closed" note="скрыты, не прочитаны или нет файла" tip="Документ скрыт без согласия клиента, журнал не прочитан или файла нет. На этой странице списка: HB-29977, HB-29850, HB-29702."></hb-kpi>
-  <hb-kpi label="В отказе" value="7" data-cnt="deal.state=refused & deal.exists!=0" tone="warn" note="договоров, 2 с перевыбором" tip="Договоры, закрытые с отказом с причиной в поле Причина в Bitrix: Договор. Из них «Перевыбор юнита» 2: клиент выбирает другой юнит, заявка страны возвращается в работу; это HB-30112 и HB-30104. Список - вид «В отказе» ниже."></hb-kpi>
+  <hb-kpi label="В отказе" value="7" data-cnt="deal.state=refused & deal.exists!=0" tone="warn" note="договоров, 2 с перевыбором" tip="Договоры, закрытые отказом; из них «Перевыбор юнита» 2 (HB-30112, HB-30104), заявка страны возвращается в работу. Список - вид «В отказе» ниже."></hb-kpi>
 </hb-kpi-grid>
 
 <div id="fc-box" class="stack" data-roles="admin fin rpo mpo"></div>
@@ -25,11 +25,12 @@
   <hb-list-filter-bar slot="filters" search="Номер, клиент, проект" for="deals-list" label="Отбор покупок" data-l-search="client.name,number,title,sub">
     <hb-filter data-l-period="spad" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
     <hb-filter data-l-field="cc" label="Страна" all="Все страны" multi><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option><hb-option>Португалия</hb-option><hb-option>Кипр</hb-option></hb-filter>
-    <hb-filter data-l-field="ptn" label="Партнёр" all="Все партнёры" multi><hb-option>Emirates Homes LLC</hb-option><hb-option>Siam Estate Co.</hb-option><hb-option>Costa Sol Partners</hb-option><hb-option>Antalya Prime</hb-option><hb-option>Costa Homes</hb-option><hb-option>Lisboa Homes</hb-option><hb-option>Cyprus Prime</hb-option></hb-filter>
+    <hb-filter data-l-field="ptn" label="Партнёр" all="Все партнёры" multi><hb-option>Antalya Prime</hb-option><hb-option>Costa Homes</hb-option><hb-option>Costa Sol Partners</hb-option><hb-option>Cyprus Prime</hb-option><hb-option>Emirates Homes LLC</hb-option><hb-option>Lisboa Homes</hb-option><hb-option>Siam Estate Co.</hb-option></hb-filter>
     <hb-filter data-l-field="contract" label="Договор" all="Любой договор"><hb-option value="spa">Договор покупки (SPA)</hb-option><hb-option value="deal">Покупка</hb-option><hb-option value="lost">Отказ</hb-option></hb-filter>
     <hb-filter data-l-field="reason" label="Причина отказа" all="Любая причина"><hb-option value="Перевыбор юнита">Перевыбор юнита</hb-option><hb-option value="Расторжение">Расторжение</hb-option><hb-option value="Не договорились по условиям договора">Не договорились по условиям договора</hb-option><hb-option value="Повторное обращение, дубль заявки">Повторное обращение, дубль заявки</hb-option><hb-option value="Нет подходящего лота">Нет подходящего лота</hb-option><hb-option value="Неизвестно">Неизвестно</hb-option></hb-filter>
     <hb-filter data-l-field="viewing" label="Показ" all="Любой исход показа"><hb-option value="done">Показ состоялся</hb-option><hb-option value="cancel">Показ отменён</hb-option></hb-filter>
   </hb-list-filter-bar>
+  <div slot="filters" data-views="p21-deals-list" data-views-for="deals-list"></div>
 
   <hb-view key="active" label="Действующие" icon="file-check" selected>
   <hb-col-table data-cols data-pin id="deals-list" label="Покупки с договором покупки" sortable min-width="1000px">
@@ -831,7 +832,7 @@
     var shown = month ? all.filter(function (x) { return x.month === month; }) : all;
     var h = '<hb-panel title="Ожидаемая комиссия по месяцам" tip="Щелчок по месяцу отбирает его сделки в таблице ниже.">' +
       '<p class="note">Как посчитано: полная сумма - все ещё не полученные комиссии с ожидаемой датой в этом месяце (по инвойсу - из дебиторки, без инвойса - оценка по средней ставке 4% цены). С учётом вероятности - та же сумма, где каждая сделка умножена на вероятность её этапа. Расчёт на ' + ru(F().now) + ".</p>" +
-      '<hb-col-table id="fc-months" label="Комиссия по месяцам" min-width="560px"><hb-col key="m" label="Месяц" primary width="minmax(180px, 1.4fr)"></hb-col><hb-col key="n" label="Сделок" numeric width="100px"></hb-col><hb-col key="f" label="Полная сумма, USD" numeric width="160px"></hb-col><hb-col key="w" label="С учётом вероятности, USD" numeric width="200px"></hb-col>';
+      '<hb-col-table id="fc-months" label="Комиссия по месяцам" min-width="560px"><hb-col key="m" label="Месяц" primary width="minmax(180px, 1.4fr)"></hb-col><hb-col key="n" label="Сделок" numeric width="100px"></hb-col><hb-col key="f" label="Сумма, USD" numeric width="160px"></hb-col><hb-col key="w" label="Прогноз, USD" numeric width="200px"></hb-col>';
     months.forEach(function (m) {
       var l = all.filter(function (x) { return x.month === m; });
       h += '<hb-row key="' + m + '"><hb-cell><button type="button" class="btn btn--s' + (month === m ? "" : " btn--quiet") + '" data-hb-fc data-fc-m="' + m + '" aria-pressed="' + (month === m) + '">' + mname(m) + "</button></hb-cell>" + cell(l.length, l.length) + cell(sum(l, "usd"), num(sum(l, "usd"))) + cell(sum(l, "weighted"), num(sum(l, "weighted"))) + "</hb-row>";

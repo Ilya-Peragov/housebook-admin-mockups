@@ -47,6 +47,7 @@
     <hb-check slot="trail" label="Возвращались"></hb-check>
     <hb-check slot="trail" label="Нужен ответ"></hb-check>
   </hb-list-filter-bar>
+    <div slot="filters" data-views="sys-feedback" data-views-for="fb-table"></div>
 
   <hb-view key="board" label="Доска" icon="layout-dashboard" selected>
     <hb-board label="Доска обращений" why="Двигается в карточке разбора, перетаскивать нельзя">
@@ -530,7 +531,7 @@
       <button type="button" class="btn btn--acc" data-open="fb-publish" data-roles="admin rpo mi"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>Опубликовать</button>
       <button type="button" class="btn btn--quiet" data-roles="admin rpo mi" data-hb-reset data-act="toast:Правка отменена, форма возвращена к сохранённому">Отменить правку</button>
     </div>
-    <p class="note">Письмо получат 2 автора обращений.<hb-info-tip text="Письмо уйдёт только авторам перечисленных обращений, каждому один раз. Рассылки по всей аудитории нет: аудитория решает, кому запись видна в кабинете. Номер обращения стоит в его карточке; если такого номера нет, запись не сохранится и мы скажем, какой номер не нашли."></hb-info-tip></p>
+    <p class="note">Письмо получат 2 автора обращений.<hb-info-tip text="Письмо уйдёт только авторам перечисленных обращений, каждому один раз. Если номера обращения нет, запись не сохранится и мы его назовём."></hb-info-tip></p>
   </div>
 </hb-panel>
 
@@ -726,7 +727,7 @@
         <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Исправлено, проверьте</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.text" data-f-as="text">Мы исправили ошибку. Проверьте, пожалуйста, и напишите, если осталось.</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с заготовкой" data-roles="admin">
-          <hb-item icon="pencil" open="fb-tpl-edit">Править</hb-item>
+          <hb-item icon="pencil" open="fb-tpl-edit">Изменить</hb-item>
           <hb-item icon="trash-2" tone="danger" open="fb-tpl-del">Удалить</hb-item>
         </hb-menu>
       </hb-row>
@@ -734,7 +735,7 @@
         <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Не будем делать</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.text" data-f-as="text">Спасибо за идею. Сейчас мы это делать не будем, потому что...</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с заготовкой" data-roles="admin">
-          <hb-item icon="pencil" open="fb-tpl-edit">Править</hb-item>
+          <hb-item icon="pencil" open="fb-tpl-edit">Изменить</hb-item>
           <hb-item icon="trash-2" tone="danger" open="fb-tpl-del">Удалить</hb-item>
         </hb-menu>
       </hb-row>
@@ -742,7 +743,7 @@
         <hb-cell><span class="hbct__l1" data-f="$.title" data-f-as="text">Новая заготовка</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.text" data-f-as="text">-</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с заготовкой" data-roles="admin">
-          <hb-item icon="pencil" open="fb-tpl-edit">Править</hb-item>
+          <hb-item icon="pencil" open="fb-tpl-edit">Изменить</hb-item>
           <hb-item icon="trash-2" tone="danger" open="fb-tpl-del">Удалить</hb-item>
         </hb-menu>
       </hb-row>
@@ -759,7 +760,7 @@
   <button slot="foot" type="submit" class="btn btn--acc" data-roles="admin">Сохранить</button>
 </hb-modal>
 
-<hb-confirm id="fb-tpl-del" title="Удалить заготовку?" tone="danger" confirm="Удалить" data-act="$.exists=0; log:page:sistema-feedback|fb|trash-2|bad|Заготовка удалена|{$.title}; toast:Заготовка удалена">Отправленные ответы не изменятся.</hb-confirm>
+<hb-confirm id="fb-tpl-del" data-f-title="Удалить заготовку «{$.title}»?" title="Удалить заготовку?" tone="danger" confirm="Удалить" data-act="$.exists=0; log:page:sistema-feedback|fb|trash-2|bad|Заготовка удалена|{$.title}; toast:Заготовка удалена">Отправленные ответы не изменятся.</hb-confirm>
 <hb-confirm id="fb-send-reply" title="Отправить ответ?" confirm="Отправить" data-act="need:#fb-end,#fb-reply; $.st=#fb-end; $.replied=1; log:$|fb|send|ai|Ответ автору|Обращение закрыто с итогом: {#fb-end}; toast:Ответ отправлен автору">Обращение закроется, ответ не отозвать.<hb-info-tip text="Автор может переоткрыть обращение сам."></hb-info-tip></hb-confirm>
 <hb-confirm id="fb-send-draft" title="Отправить черновик?" confirm="Отправить" data-act="$.st=resolved; $.replied=1; log:$|fb|send|ai|Черновик отправлен|Автор получил текст платформы; toast:Черновик платформы отправлен автору">Автор получит текст как есть, это необратимо.</hb-confirm>
 <hb-confirm id="fb-publish" title="Опубликовать запись?" confirm="Опубликовать" data-act="fbl:log1.st=pub; fbl:log1.people=написали 2 чел.; log:page:sistema-feedback|fb|megaphone|ai|Запись опубликована|Письмо «Вы это просили» ушло 2 авторам; toast:Запись опубликована, письма ушли 2 авторам">Письмо уйдёт 2 авторам, отозвать нельзя.<hb-info-tip text="Письмо «Вы это просили» уйдёт авторам перечисленных обращений. Изменить запись после публикации нельзя."></hb-info-tip></hb-confirm>
@@ -861,4 +862,20 @@
   });
 })();
 </script><!-- CHECK: строк прав 7/7, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось ; нужны компоненты: флажки-признаки в панели отбора (hb-filter multi «Признаки»); вкладки верхнего уровня «Обращения» и «Что нового» внутри вкладки раздела (hb-tabs с панелями) ; не исправить: нет -->
+<script>
+/* доска без совпадений: одно крупное сообщение вместо пустых колонок (A50) */
+(function () {
+  function sync() {
+    var t = document.getElementById("fb-table"), p = document.getElementById("fb-p-queue");
+    if (!t || !p) return;
+    var none = !t.querySelector(".hbct__row:not([hidden])") || /^Показано 0 /m.test(p.innerText);
+    var board = p.querySelector(".board"), box = p.querySelector("[data-fb-none]");
+    if (!board) return;
+    if (!box) { box = document.createElement("div"); box.setAttribute("data-fb-none", ""); box.innerHTML = '<p class="h3">Ничего не найдено</p><p class="note">Проверьте запрос или снимите фильтры.</p>'; board.parentElement.insertBefore(box, board); }
+    box.hidden = !none;
+    board.hidden = none;
+  }
+  ["input", "click"].forEach(function (e) { document.addEventListener(e, function () { setTimeout(sync, 300); }); });
+})();
+</script>
 </body></html>

@@ -5,7 +5,7 @@
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
-<p class="note">Бюджет по месяцам, USD. <hb-info-tip text="Отдел заполняет план своих статей и отправляет на утверждение. Финансист видит все отделы и утверждает, он же вносит план отделов продаж и финансов. Факт приходит из учёта расходов. Утверждённый план не меняется, пока финансист не вернёт его на доработку."></hb-info-tip></p>
+<p class="note">Бюджет по месяцам, USD. <hb-info-tip text="Отдел заполняет план и отправляет на утверждение, финансист утверждает; факт приходит из учёта расходов. Утверждённый план не меняется до возврата на доработку."></hb-info-tip></p>
 <hb-notice tone="neutral" title="Вам открыт только просмотр" icon="lock" data-roles="admin">План заполняют руководители отделов (продажи и финансы вносит финансист), утверждает финансист.</hb-notice>
 <div id="bud-month"></div>
 <div id="bud-body" class="stack"></div>
@@ -78,7 +78,7 @@
       if (own && st === "draft") h += '<button slot="actions" type="button" class="btn btn--s btn--acc" data-hb-bstate="sent" data-hb-dept="' + d.id + '">Отправить на утверждение</button>';
       if (role === "fin" && st === "sent") h += '<button slot="actions" type="button" class="btn btn--s btn--acc" data-hb-bstate="approved" data-hb-dept="' + d.id + '">Утвердить</button>';
       if (role === "fin" && st !== "draft") h += '<button slot="actions" type="button" class="btn btn--s" data-hb-bstate="draft" data-hb-dept="' + d.id + '">Вернуть на доработку</button>';
-      h += '<hb-col-table label="Статьи: ' + d.name + '" min-width="1100px"><hb-col key="n" label="Статья" primary width="minmax(200px, 1.4fr)"></hb-col><hb-col key="p" label="План" numeric width="130px"></hb-col><hb-col key="f" label="Факт" numeric width="120px"></hb-col><hb-col key="x" label="Факт минус план" numeric width="170px"></hb-col><hb-col key="fc" label="Прогноз месяца" numeric width="150px"></hb-col><hb-col key="y" label="Прогноз к плану" width="220px"></hb-col><hb-col key="a" label="" width="160px"></hb-col>';
+      h += '<hb-col-table label="Статьи: ' + d.name + '" min-width="1100px"><hb-col key="n" label="Статья" primary width="minmax(200px, 1.4fr)"></hb-col><hb-col key="p" label="План" numeric width="130px"></hb-col><hb-col key="f" label="Факт" numeric width="120px"></hb-col><hb-col key="x" label="Отклонение" numeric width="170px"></hb-col><hb-col key="fc" label="Прогноз месяца" numeric width="150px"></hb-col><hb-col key="y" label="Прогноз к плану" width="220px"></hb-col><hb-col key="a" label="" width="160px"></hb-col>';
       ls.forEach(function (l) {
         var lp = plan(l, i), lf = l.fact[i];
         h += '<hb-row key="' + l.id + '">' + cell(l.name, l.name) + cell(lp, num(lp)) + cell(lf == null ? 0 : lf, lf == null ? "-" : num(lf)) + cell(lf == null ? 0 : lf - lp, dev(lf, lp)) + fcCells(forecast(lf, i), lp) +

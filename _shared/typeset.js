@@ -21,7 +21,8 @@
     while ((n = w.nextNode())) list.push(n);
     list.forEach(function (t) {
       var p = t.parentElement;
-      if (!p || p.closest("script,style,textarea,option,[contenteditable]")) return;
+      /* пример даты в ошибке и подсказке поля остаётся в виде ДД.ММ.ГГГГ: его так и вписывают */
+      if (!p || p.closest("script,style,textarea,option,[contenteditable],.field__err,.field__hint,[data-raw]")) return;
       /* длинный этап в плашке одной строкой, полностью в подсказке */
       if (p.classList.contains("badge") && t.nodeValue.trim() === "Установление контакта") { p.title = t.nodeValue.trim(); t.nodeValue = "Контакт"; return; }
       var v = fix(t.nodeValue);

@@ -519,7 +519,7 @@
     "req:cl_bd0c93": {"po":"PO-10653","createdLong":"11 декабря 2026, 11:05","sentLong":"11 декабря 2026","dateText":"11 декабря","step":"new","contactWith":"client","rid":"cl_bd0c93","bitrix":"-","budget":"уточняется при звонке","criteria":"уточняется при звонке","rooms":"-","goal":"-","agentComment":"Агент передал контакт для прозвона, интерес не уточнён","sourcerFull":"Марат Алиев, Alma Invest","sourcerName":"Марат Алиев","sourcerCo":"Alma Invest","srcLine":"Sourcer Portal, органика","developer":"Zorvan Properties","transferCat":"-","typeLine":"Заявка до разбора","email":"b.nurpeisov@example.com","stReason":"Заявка получена, ждёт разбора","stComment":"0","stBy":"-","pauseUntil":"-","pauseReason":"-","pausedFrom":"new","created":"11.12.2026 11:05","clientName":"Бауыржан Нурпеисов","clientPhone":"+7 700 000 01 12"},
     "req:cl_b078e3": {"po":"PO-10654","createdLong":"10 декабря 2026, 12:55","sentLong":"10 декабря 2026","dateText":"10 декабря","step":"new","contactWith":"client","rid":"cl_b078e3","bitrix":"-","budget":"уточняется при звонке","criteria":"уточняется при звонке","rooms":"-","goal":"-","agentComment":"Агент передал контакт для прозвона, интерес не уточнён","sourcerFull":"Ольга Ким, Kim Estate","sourcerName":"Ольга Ким","sourcerCo":"Kim Estate","srcLine":"Sourcer Portal, органика","developer":"нет","transferCat":"-","typeLine":"Заявка до разбора","email":"v.sidorov@example.com","stReason":"Заявка получена, ждёт разбора","stComment":"0","stBy":"-","pauseUntil":"-","pauseReason":"-","pausedFrom":"new","created":"10.12.2026 12:55","clientName":"Виталий Сидоров","clientPhone":"+971 55 000 00 13"},
     "req:cl_53d0f0": {"po":"PO-10655","createdLong":"10 декабря 2026, 10:30","sentLong":"10 декабря 2026","dateText":"10 декабря","step":"new","contactWith":"client","rid":"cl_53d0f0","bitrix":"-","budget":"уточняется при звонке","criteria":"уточняется при звонке","rooms":"-","goal":"-","agentComment":"Агент передал контакт для прозвона, интерес не уточнён","sourcerFull":"Ирина Соколова, Prime Realty","sourcerName":"Ирина Соколова","sourcerCo":"Prime Realty","srcLine":"Sourcer Portal, органика","developer":"Vellora Properties","transferCat":"-","typeLine":"Заявка до разбора","email":"g.kovalev@example.com","stReason":"Заявка получена, ждёт разбора","stComment":"0","stBy":"-","pauseUntil":"-","pauseReason":"-","pausedFrom":"new","created":"10.12.2026 10:30","clientName":"Глеб Ковалёв","clientPhone":"+971 50 000 00 14"},
-    "req:cl_712069": {"po":"PO-10656","createdLong":"9 декабря 2026, 13:05","sentLong":"9 декабря 2026","dateText":"9 декабря","step":"new","contactWith":"client","rid":"cl_712069","bitrix":"-","budget":"уточняется при звонке","criteria":"уточняется при звонке","rooms":"-","goal":"-","agentComment":"Агент передал контакт для прозвона, интерес не уточнён","sourcerFull":"Денис Орлов, Orlov Estate","sourcerName":"Денис Орлов","sourcerCo":"Orlov Estate","srcLine":"Sourcer Portal, органика","developer":"Zorvan Properties","transferCat":"-","typeLine":"Заявка до разбора","email":"d.belyaev@example.com","stReason":"Заявка получена, ждёт разбора","stComment":"0","stBy":"-","pauseUntil":"-","pauseReason":"-","pausedFrom":"new","created":"09.12.2026 13:05","clientName":"Даниил Беляев","clientPhone":"+7 701 000 01 15"},
+    "req:cl_712069": {"po":"PO-10656","createdLong":"9 декабря 2026, 13:05","sentLong":"9 декабря 2026","dateText":"9 декабря","step":"new","contactWith":"client","rid":"cl_712069","lostReason":"no-reply","bitrix":"-","budget":"уточняется при звонке","criteria":"уточняется при звонке","rooms":"-","goal":"-","agentComment":"Агент передал контакт для прозвона, интерес не уточнён","sourcerFull":"Денис Орлов, Orlov Estate","sourcerName":"Денис Орлов","sourcerCo":"Orlov Estate","srcLine":"Sourcer Portal, органика","developer":"Zorvan Properties","transferCat":"-","typeLine":"Заявка до разбора","email":"d.belyaev@example.com","stReason":"Заявка получена, ждёт разбора","stComment":"0","stBy":"-","pauseUntil":"-","pauseReason":"-","pausedFrom":"new","created":"09.12.2026 13:05","clientName":"Даниил Беляев","clientPhone":"+7 701 000 01 15"},
     "req:cl_b4ff9f": {"po":"PO-10657","createdLong":"9 декабря 2026, 17:15","sentLong":"9 декабря 2026","dateText":"9 декабря","step":"new","contactWith":"client","rid":"cl_b4ff9f","bitrix":"-","budget":"уточняется при звонке","criteria":"уточняется при звонке","rooms":"-","goal":"-","agentComment":"Агент передал контакт для прозвона, интерес не уточнён","sourcerFull":"Марат Алиев, Alma Invest","sourcerName":"Марат Алиев","sourcerCo":"Alma Invest","srcLine":"Sourcer Portal, органика","developer":"нет","transferCat":"-","typeLine":"Заявка до разбора","email":"e.panin@example.com","stReason":"Заявка получена, ждёт разбора","stComment":"0","stBy":"-","pauseUntil":"-","pauseReason":"-","pausedFrom":"new","created":"09.12.2026 17:15","clientName":"Ефим Панин","clientPhone":"+7 702 000 00 16"},
     "req:cl_1b4c40": {"po":"PO-10658","createdLong":"8 декабря 2026, 10:10","sentLong":"8 декабря 2026","dateText":"8 декабря","step":"new","contactWith":"client","rid":"cl_1b4c40","bitrix":"-","budget":"уточняется при звонке","criteria":"уточняется при звонке","rooms":"-","goal":"-","agentComment":"Агент передал контакт для прозвона, интерес не уточнён","sourcerFull":"Ольга Ким, Kim Estate","sourcerName":"Ольга Ким","sourcerCo":"Kim Estate","srcLine":"Sourcer Portal, органика","developer":"Vellora Properties","transferCat":"-","typeLine":"Заявка до разбора","email":"zh.timofeev@example.com","stReason":"Заявка получена, ждёт разбора","stComment":"0","stBy":"-","pauseUntil":"-","pauseReason":"-","pausedFrom":"new","created":"08.12.2026 10:10","clientName":"Ждан Тимофеев","clientPhone":"+971 52 000 00 17"},
     "req:cl_498daf": {"po":"PO-10659","createdLong":"8 декабря 2026, 13:40","sentLong":"8 декабря 2026","dateText":"8 декабря","step":"new","contactWith":"client","rid":"cl_498daf","bitrix":"-","budget":"уточняется при звонке","criteria":"уточняется при звонке","rooms":"-","goal":"-","agentComment":"Агент передал контакт для прозвона, интерес не уточнён","sourcerFull":"Денис Орлов, Orlov Estate","sourcerName":"Денис Орлов","sourcerCo":"Orlov Estate","srcLine":"Sourcer Portal, органика","developer":"Orvessa","transferCat":"-","typeLine":"Заявка до разбора","email":"z.nazarov@example.com","stReason":"Заявка получена, ждёт разбора","stComment":"0","stBy":"-","pauseUntil":"-","pauseReason":"-","pausedFrom":"new","created":"08.12.2026 13:40","clientName":"Зиновий Назаров","clientPhone":"+7 705 000 00 18"},
@@ -666,11 +666,11 @@
     "client:belov-n": {"name": "Никита Белов"},
     "client:zaitsev": {"name": "Леонид Зайцев"},
     "client:lebedev-a": {"tg": "@arkady_lebedev"},
-    "agent:usr_a1c9f2": {"tg": "@irina_prime"},
-    "agent:usr_b7e310": {"tg": "@marat_alma"},
-    "agent:usr_c04d77": {"tg": "@olga_kimestate"},
-    "agent:usr_d19a03": {"tg": "@denis_orlov"},
-    "agent:usr_e55b19": {"tg": "@n_ershova"},
+    "agent:usr_a1c9f2": { source: "Приглашение агента","tg": "@irina_prime"},
+    "agent:usr_b7e310": { source: "Сайт Housebook","tg": "@marat_alma"},
+    "agent:usr_c04d77": { source: "Telegram-бот","tg": "@olga_kimestate"},
+    "agent:usr_d19a03": { source: "Сайт Housebook","tg": "@denis_orlov"},
+    "agent:usr_e55b19": { source: "Прямая ссылка","tg": "@n_ershova"},
     "agent:usr_w4b2n9": {"tg": "@artem_belov"},
     "req:58210": {"lastNote": "ОАЭ: клиент подтвердил показ в субботу, после показа обсудить бронь.", "lastNoteMeta": "Анна Петрова, 12.12.2026 16:45", "cn": "1", "calls": "1"},
     "app:HB-30141": {"lastNote": "Клиент подтвердил показ в субботу, после показа обсудить бронь.", "lastNoteMeta": "Анна Петрова, 12.12.2026 16:45", "cn": "1", "cnContact": "10.12.2026 09:25, дозвонился с первого раза", "calls": "1"},
@@ -922,24 +922,22 @@
     return list.sort(function (a, b) { return key(b).localeCompare(key(a)) || (b.ts || 0) - (a.ts || 0); });
   }
   function feedHtml(e) {
-    var all = feedItems(e).filter(function (x) { return filter === "all" || x.k === filter; });
-    var shown = full ? all : all.slice(0, 8), days = [];
+    /* «История», как на проде: счётчик, пять записей, «Показать всю», без отборов */
+    var all = feedItems(e);
+    var shown = full ? all : all.slice(0, 5), days = [];
     shown.forEach(function (x) {
       var d = x.at.split(" ")[0], p = d.split("."), label = d === "14.12" ? "Сегодня" : p[1] ? Number(p[0]) + " " + MONTHS[p[1] - 1] : "Ранее";
       if (!days.length || days[days.length - 1].label !== label) days.push({ label: label, items: [] });
       days[days.length - 1].items.push(x);
     });
-    var F = [["all", "Всё"], ["msg", "Сообщения"], ["call", "Звонки"], ["note", "Заметки"], ["status", "Статусы"]];
-    return '<div class="stack stack--s"><div class="row--gap" role="group" aria-label="Что показывать в ленте">' + F.map(function (f) {
-      return '<button type="button" class="pill" data-hb-card-filter="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + "</button>";
-    }).join("") + "</div>" +
+    return '<div class="stack stack--s"><p class="note">' + plural(all.length, "событие", "события", "событий") + ", новые сверху</p>" +
       (shown.length ? '<hb-day-timeline label="Лента по заявке">' + days.map(function (d) {
         return '<hb-day label="' + esc(d.label) + '">' + d.items.map(function (x) {
           var body = x.k === "call" ? '<hb-voice-player duration="' + esc(x.dur || "0:30") + '"></hb-voice-player><p class="tev__s">' + esc(x.text) + "</p>" : esc(x.text || "");
           return '<hb-event type="' + x.k + '" tone="' + esc(x.tone) + '" icon="' + esc(x.icon) + '" title="' + esc(x.title) + '" meta="' + esc(x.meta || "") + '" time="' + esc(x.at.split(" ")[1] || "") + '">' + body + "</hb-event>";
         }).join("") + "</hb-day>";
       }).join("") + "</hb-day-timeline>" : '<p class="note">Такого по заявке ещё не было. Напишите клиенту или добавьте заметку выше.</p>') +
-      (all.length > 8 ? '<button type="button" class="btn btn--s" data-hb-card-more>' + (full ? "Свернуть ленту" : "Показать всю ленту: " + all.length) + "</button>" : "") + "</div>";
+      (all.length > 5 ? '<button type="button" class="btn btn--s" data-hb-card-more>' + (full ? "Свернуть" : "Показать всю") + "</button>" : "") + "</div>";
   }
 
   function put(el, html) { if (el.__html !== html) { el.__html = html; el.innerHTML = html; } }

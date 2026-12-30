@@ -5,7 +5,7 @@
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
-<p class="note">Расход Meta и заявки по медиапартнёрам. <hb-info-tip text="Лиды считаются по дате прихода: период отбирает тех, кто пришёл в эти дни, и показывает, до какого этапа они дошли. Расход связан с лидом по ID лида Meta и берётся за тот же период. Стоимость этапа - расход, делённый на количество; если количество ноль, стоит прочерк."></hb-info-tip></p>
+<p class="note">Расход Meta и заявки по медиапартнёрам. <hb-info-tip text="Заявки берутся по дате прихода, расход - по ID лида Meta за тот же период. Стоимость этапа - расход, делённый на количество, при нуле прочерк."></hb-info-tip></p>
 <div class="row--gap" id="mr-filters">
   <hb-date-range label="Период" compact preset="custom" from="2026-12-01" to="2026-12-12"></hb-date-range>
   <span id="mr-partner"></span>
@@ -14,7 +14,7 @@
 </div>
 <div id="mr-body" class="stack"></div>
 
-<hb-drawer id="mr-list" title="Лиды" eyebrow="Отчёт по медиапартнёрам" width="960">
+<hb-drawer id="mr-list" title="Заявки" eyebrow="Отчёт по медиапартнёрам" width="960">
   <div class="stack" id="mr-list-body"></div>
 </hb-drawer>
 
@@ -24,7 +24,7 @@
 (function () {
   "use strict";
   var from = "2026-12-01", to = "2026-12-12", partner = "", camp = "", open = {};
-  var STAGES = [["all", "Всего лидов", function () { return true; }], ["uniq", "Уникальные", function (l) { return l.uniq; }], ["qual", "Квалифицированные", function (l) { return l.qual; }],
+  var STAGES = [["all", "Всего заявок", function () { return true; }], ["uniq", "Уникальные", function (l) { return l.uniq; }], ["qual", "Квалифицированные", function (l) { return l.qual; }],
     ["hot", "Горячие", function (l) { return l.hot; }], ["work", "Взяты в работу", function (l) { return l.work; }], ["win", "Успешные сделки", function (l) { return l.win; }]];
   function M() { return window.HB_MEDIA; }
   function num(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
@@ -58,7 +58,7 @@
   }
   function render() {
     var list = M().partners.filter(function (p) { return camps(p[0]).length; });
-    var h = '<hb-panel title="По партнёрам" tip="Под количеством стоит стоимость этапа. Число открывает список этих лидов."><hb-col-table data-cols data-pin id="mr-table" label="Медиапартнёры" min-width="1000px">' +
+    var h = '<hb-panel title="По партнёрам" tip="Под количеством стоит стоимость этапа. Число открывает список этих заявок."><hb-col-table data-cols data-pin id="mr-table" label="Медиапартнёры" min-width="1000px">' +
       '<hb-col key="n" label="Партнёр и кампания" primary width="minmax(220px, 1.4fr)"></hb-col><hb-col key="s" label="Расход Meta" numeric width="120px"></hb-col>' +
       STAGES.map(function (s) { return '<hb-col key="' + s[0] + '" label="' + s[1] + '" width="minmax(176px, 1fr)"></hb-col>'; }).join("");
     list.forEach(function (p) {
@@ -83,10 +83,10 @@
     var title = STAGES.filter(function (s) { return s[0] === stage; })[0][1] + ": " + ls.length;
     var dlg = document.getElementById("mr-list"), h2 = dlg.querySelector("h2");
     if (h2) h2.textContent = title;
-    var h = '<p class="note">' + who + ", лиды за период отчёта</p>";
-    if (!ls.length) h += '<hb-empty kind="filtered" icon="search-x" title="Лидов нет" compact></hb-empty>';
+    var h = '<p class="note">' + who + ", заявки за период отчёта</p>";
+    if (!ls.length) h += '<hb-empty kind="filtered" icon="search-x" title="Заявок нет" compact>Здесь появятся заявки за выбранный период.</hb-empty>';
     else {
-      h += '<hb-col-table id="mr-leads" label="Лиды" min-width="820px"><hb-col key="c" label="Клиент и заявка" primary width="minmax(190px, 1.3fr)"></hb-col><hb-col key="m" label="ID лида Meta" width="180px" data-off></hb-col><hb-col key="d" label="Пришёл" width="100px"></hb-col><hb-col key="k" label="Кампания" width="minmax(150px, 1fr)" data-off></hb-col><hb-col key="q" label="Качество" width="minmax(190px, 1fr)"></hb-col>';
+      h += '<hb-col-table id="mr-leads" label="Заявки" min-width="820px"><hb-col key="c" label="Клиент и заявка" primary width="minmax(190px, 1.3fr)"></hb-col><hb-col key="m" label="ID лида Meta" width="180px" data-off></hb-col><hb-col key="d" label="Пришёл" width="100px"></hb-col><hb-col key="k" label="Кампания" width="minmax(150px, 1fr)" data-off></hb-col><hb-col key="q" label="Качество" width="minmax(190px, 1fr)"></hb-col>';
       ls.forEach(function (l) {
         var badges = (!l.uniq ? '<hb-badge tone="muted">дубль</hb-badge>' : l.qual ? '<hb-badge tone="ok">квалифицирован</hb-badge>' : '<hb-badge tone="muted">не квалифицирован</hb-badge>') +
           (l.hot ? '<hb-badge tone="warn">горячий</hb-badge>' : "") + (l.win ? '<hb-badge tone="done">сделка</hb-badge>' : l.work ? '<hb-badge tone="info">в работе</hb-badge>' : "");
@@ -105,7 +105,7 @@
     if (n) { var p = n.getAttribute("data-hb-n").split("|"); showList(p[0], p[1]); }
     else if (tg) { var k = tg.getAttribute("data-hb-toggle"); open[k] = !open[k]; render(); }
     else if (lead) { e.preventDefault(); e.stopPropagation(); window.HBMock.openCard(lead.getAttribute("data-hb-lead"), lead); }
-    else if (t.closest("[data-hb-export]") && !t.closest(".is-readonly,[disabled]")) window.HBLive.toast("Файл CSV сформирован: лидов " + leadsOf("*", "all").length + ", расход " + num(spendOf("*")) + " USD", "ok");
+    else if (t.closest("[data-hb-export]") && !t.closest(".is-readonly,[disabled]")) window.HBLive.toast("Файл CSV сформирован: заявок " + leadsOf("*", "all").length + ", расход " + num(spendOf("*")) + " USD", "ok");
   }, true);
   document.getElementById("mr-filters").addEventListener("hb-change", function (e) {
     var d = e.detail || {};

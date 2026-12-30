@@ -5,7 +5,7 @@
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
-<p class="note">Сверка комиссии от застройщиков. <hb-info-tip text="Застройщик заплатил комиссию, и деньги пришли в ожидаемой сумме. Подтверждает один человек (схема «один подтверждающий»). Подтверждённое поступление запускает расчёт долей агентам и локальным партнёрам."></hb-info-tip></p>
+<p class="note">Сверка комиссии от застройщиков. <hb-info-tip text="Застройщик заплатил комиссию в ожидаемой сумме, подтверждает один человек. Подтверждение запускает расчёт долей агентам и локальным партнёрам."></hb-info-tip></p>
 
 <div class="row--gap">
   <button type="button" class="btn btn--acc" data-open="rc-draft" data-ctx="rcpt:PU-new" data-roles="fin"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Завести поступление</button>
@@ -725,7 +725,7 @@
 
 <hb-drawer id="rc-confirm" title="Подтвердить поступление" eyebrow="PU-2041" width="560" data-f-sub="$.code">
   <div class="stack">
-    <hb-notice tone="warn" title="Подтверждение запускает начисления долей" icon="triangle-alert">Отменить нельзя, только исправить отдельной записью. <hb-info-tip text="Подтверждает один человек. Если вы получатель одной из строк начисления, сервер откажет."></hb-info-tip></hb-notice>
+    <hb-notice tone="warn" title="Подтверждение запускает начисления долей" icon="triangle-alert"><strong>Отменить нельзя, только исправить отдельной записью.</strong> <hb-info-tip text="Подтверждает один человек. Если вы получатель одной из строк начисления, сервер откажет."></hb-info-tip></hb-notice>
     <hb-kv><hb-fact label="Покупка"><span data-f="$.buy" data-f-as="text">PU-2041, Juniper Row, юнит 1308</span></hb-fact><hb-fact label="Плательщик"><span data-f="$.payer" data-f-as="text">Emirates Developments LLC</span></hb-fact><hb-fact label="Ожидали"><span data-f="$.expected" data-f-as="text">11 440 USD</span></hb-fact></hb-kv>
     <hb-text-field id="rcf-doc" label="Номер документа" hint="Как в документе." required></hb-text-field>
     <p class="field__err" id="rcf-doc-err" role="alert" hidden></p>
@@ -815,8 +815,8 @@
     var want = toNum(get(e, "sumNum")), cur = get(e, "cur"), rec = get(e, "doc"), out = get(e, "outTol");
     var docBad = doc && rec && rec !== "-" && doc.toUpperCase() !== rec.toUpperCase();
     setErr("rcf-doc-err", docBad ? "Номер не совпадает с документом записи. Проверьте, тот ли это документ." : "");
-    var sumBad = sum && !(Math.abs(toNum(sum) - want) < 0.005);
-    setErr("rcf-sum-err", sumBad ? "В записи " + money(want) + " " + cur + ", вы ввели " + (isNaN(toNum(sum)) ? sum : money(toNum(sum))) + ". Сверьте с документом." : "");
+    var sumBad = sum && (isNaN(toNum(sum)) || (!isNaN(want) && Math.abs(toNum(sum) - want) >= 0.005));
+    setErr("rcf-sum-err", !sumBad ? "" : isNaN(toNum(sum)) ? "Только цифры, например 1500" : "В записи " + money(want) + " " + cur + ", вы ввели " + money(toNum(sum)) + ". Сверьте с документом.");
     var needWhy = !!out && !why;
     setErr("rcf-why-err", needWhy ? "Обязательно: " + out + " вне допуска." : "");
     if (!doc || !sum || docBad || sumBad || needWhy) ok = false;

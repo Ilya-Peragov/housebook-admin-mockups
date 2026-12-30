@@ -22,6 +22,7 @@
   <hb-list-filter-bar slot="filters" search="Поиск по промо-наборам" for="promo-list" label="Фильтры промо-наборов">
     <hb-filter label="Аудитория" all="Все аудитории"><hb-option>Партнёры</hb-option><hb-option>Агенты</hb-option><hb-option>Застройщики</hb-option><hb-option>Клиенты</hb-option></hb-filter>
   </hb-list-filter-bar>
+    <div slot="filters" data-views="mk-promo" data-views-for="promo-list"></div>
 
   <hb-view key="list" label="Список" icon="list" selected>
     <hb-col-table id="promo-list" label="Промо-наборы" sortable min-width="900px">
@@ -157,7 +158,7 @@
           <hb-text-field label="Рабочее название" value="Партнёрская программа для агентов в Дубае" hint="До 120 знаков, видно только в списке" required data-roles="admin rpo mpo rm mar" data-view="smm"></hb-text-field>
           <hb-text-field label="Короткое имя" value="agents-dubai" hint="Латиница, цифры, дефис; до 32 знаков" required data-roles="admin rpo mpo rm mar" data-view="smm"></hb-text-field>
           </div>
-          <p class="note">Адрес: agents-dubai.housebook.global <hb-info-tip text="Строчные буквы, цифры и дефис внутри. Имя идёт в метку источника, имена файлов и адрес поддомена. Занятые и служебные имена сервер отклоняет."></hb-info-tip></p>
+          <p class="note">Адрес: agents-dubai.housebook.global <hb-info-tip text="Строчные буквы, цифры и дефис; имя идёт в метку источника, файлы и адрес поддомена. Занятые и служебные имена сервер отклоняет."></hb-info-tip></p>
           <hb-select label="Аудитория" data-roles="admin rpo mpo rm mar" data-view="smm"><hb-option selected>Агенты</hb-option><hb-option>Партнёры</hb-option><hb-option>Застройщики</hb-option><hb-option>Клиенты</hb-option></hb-select>
         </div>
       </hb-panel>
@@ -257,7 +258,7 @@
 
     <div id="pk-facts" class="stack" hidden><div class="stack">
       
-      <hb-panel title="Факты" tip="Числа только на фактах: факт без источника блокирует выпуск. Каждое число в текстах должно стоять на факте с источником: документ, отчёт, дата. Фактов может быть до 60.">
+      <hb-panel title="Факты" tip="Каждое число в текстах должно стоять на факте с источником, иначе выпуск блокируется. Фактов может быть до 60.">
       <button slot="actions" type="button" class="btn" data-open="promo-fact-add" data-roles="admin rpo mpo rm mar" data-view="smm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить факт</button>
       <hb-col-table id="promo-facts" label="Факты набора" min-width="700px">
         <hb-col key="fact" label="Факт" primary width="minmax(240px, 2fr)"></hb-col>
@@ -265,20 +266,20 @@
         <hb-row key="f1" data-ent="pfact:f1">
           <hb-cell><span class="hbct__l1">Выплата партнёру через 3 рабочих дня после покупки</span></hb-cell>
           <hb-cell><span class="hbct__l1">Договор с партнёром, п. 4.2, 01.10.2026</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия факта f1"><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mpo rm mar" data-act="$.exists=0; log:$|fact|trash-2|bad|Факт убран|Факт исключён из набора; toast:Факт убран из набора">Убрать</hb-item></hb-menu>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия факта f1"><hb-item icon="trash-2" data-roles="admin rpo mpo rm mar" data-act="$.exists=0; log:$|fact|trash-2|bad|Факт убран|Факт исключён из набора; toast:Факт убран из набора">Убрать</hb-item></hb-menu>
         </hb-row>
         <hb-row key="f2" data-ent="pfact:f2">
           <hb-cell><span class="hbct__l1">Партнёры Housebook в 12 странах</span></hb-cell>
           <hb-cell><span class="hbct__l1">Реестр партнёров, 01.12.2026</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия факта f2"><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mpo rm mar" data-act="$.exists=0; log:$|fact|trash-2|bad|Факт убран|Факт исключён из набора; toast:Факт убран из набора">Убрать</hb-item></hb-menu>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия факта f2"><hb-item icon="trash-2" data-roles="admin rpo mpo rm mar" data-act="$.exists=0; log:$|fact|trash-2|bad|Факт убран|Факт исключён из набора; toast:Факт убран из набора">Убрать</hb-item></hb-menu>
         </hb-row>
         <hb-row key="f3" tone="warn" data-ent="pfact:f3">
           <hb-cell><span class="hbct__l1">Более 400 объектов в каталоге</span></hb-cell>
           <hb-cell><span class="hbct__l1">Источник не указан</span></hb-cell>
-          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия факта f3"><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mpo rm mar" data-act="$.exists=0; log:$|fact|trash-2|bad|Факт убран|Факт исключён из набора; toast:Факт убран из набора">Убрать</hb-item></hb-menu>
+          <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия факта f3"><hb-item icon="trash-2" data-roles="admin rpo mpo rm mar" data-act="$.exists=0; log:$|fact|trash-2|bad|Факт убран|Факт исключён из набора; toast:Факт убран из набора">Убрать</hb-item></hb-menu>
         </hb-row>
         <hb-row key="fnew" data-ent="pfact:new" data-live-only><hb-cell><span class="hbct__l1" data-f="$.text" data-f-as="text">Новый факт</span><span class="hbct__l2">Источник указан при добавлении</span></hb-cell><hb-cell><hb-badge tone="ok">с источником</hb-badge></hb-cell>
-      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия нового факта"><hb-item icon="trash-2" tone="danger" data-roles="admin rpo mpo rm mar" data-act="$.exists=0; toast:Факт убран из набора">Убрать</hb-item></hb-menu>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия нового факта"><hb-item icon="trash-2" data-roles="admin rpo mpo rm mar" data-act="$.exists=0; toast:Факт убран из набора">Убрать</hb-item></hb-menu>
     </hb-row>
       </hb-col-table>
       </hb-panel>
@@ -324,7 +325,7 @@
         </div>
       </hb-panel>
       </div>
-      <hb-panel title="PDF" tip="Четыре файла: экран 1920x1080 и телефон 1080x1920, на русском и английском. Печатает служба печати, минута-две. Готовые PDF хранятся 30 суток. Черновые несут пометку «Черновик, не для отправки».">
+      <hb-panel title="PDF" tip="Четыре файла (экран и телефон, русский и английский) печатаются минуту-две и хранятся 30 суток. Черновые несут пометку «Черновик, не для отправки».">
         <button slot="actions" type="button" class="btn" data-roles="admin rpo mpo rm mar" data-view="smm" data-act="ppdf:new1.exists=1; log:$|pdf|printer|sys|Собраны черновые PDF|Задание печати добавлено в список; toast:Черновое задание печати готово"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Собрать черновые</button>
         <button slot="actions" type="button" class="btn" data-roles="admin rpo mpo rm mar" data-view="smm" data-act="ppdf:new2.exists=1; log:$|pdf|printer|sys|Собраны итоговые PDF|Задание печати добавлено в список; toast:Итоговое задание печати готово"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Собрать итоговые</button>
         <div class="stack">
@@ -415,7 +416,7 @@
     <div class="row--gap"><button type="button" class="btn btn--acc" data-act="toast:Найдено: Amberfold Estate"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Найти</button></div>
     <hb-notice tone="warn" title="Права на рендеры не проверяются">Проверьте разрешение застройщика до выдачи.</hb-notice>
     <hb-panel title="Amberfold Estate, Дубай"><div class="row--gap"><button type="button" class="btn btn--s" data-act="log:$|frame|image|sys|Выбран кадр 1|Кадр добавлен в слайд; toast:Кадр 1 выбран">Кадр 1</button><button type="button" class="btn btn--s" data-act="log:$|frame|image|sys|Выбран кадр 2|Кадр добавлен в слайд; toast:Кадр 2 выбран">Кадр 2</button><button type="button" class="btn btn--s" data-act="log:$|frame|image|sys|Выбран кадр 3|Кадр добавлен в слайд; toast:Кадр 3 выбран">Кадр 3</button></div><p class="note">Кадр встанет на слайд. <hb-info-tip text="Нажатие на кадр ставит его на слайд и заполняет подпись «Проект, город», если она пуста."></hb-info-tip></p></hb-panel>
-    <hb-empty kind="filtered" icon="image" title="Проект с подходящими кадрами не найден." compact></hb-empty>
+    <hb-empty kind="filtered" icon="image" title="Проект с подходящими кадрами не найден." compact>Проверьте название проекта.</hb-empty>
     <hb-notice tone="err" title="Каталог не прочитался. Попробуйте ещё раз."></hb-notice>
   </div>
 </hb-drawer>
@@ -426,13 +427,13 @@
   <hb-text-field id="pc-short" label="Короткое имя" placeholder="agents-dubai" hint="Латиница, цифры, дефис; до 32 знаков" required></hb-text-field>
   <hb-text-field label="Короткое имя" value="api" error="Имя занято или служебное" data-mock-only></hb-text-field>
   <hb-select label="Аудитория" required><hb-option selected>Партнёры</hb-option><hb-option>Агенты</hb-option><hb-option>Застройщики</hb-option><hb-option>Клиенты</hb-option></hb-select>
-  <p class="note">Создастся черновик из шести пустых слайдов. <hb-info-tip text="Слайды: обложка, сравнение, шаги, список, призыв, контакты. Короткое имя идёт в метку источника, имена файлов и адрес поддомена имя.housebook.global. Черновик сразу откроется."></hb-info-tip></p>
+  <p class="note">Создастся черновик из шести пустых слайдов. <hb-info-tip text="Слайды: обложка, сравнение, шаги, список, призыв, контакты. Короткое имя идёт в метку источника, файлы и адрес имя.housebook.global."></hb-info-tip></p>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="submit" class="btn btn--acc">Создать</button>
 </hb-modal>
 
 <hb-modal id="promo-fill-create" title="Набор по теме" size="m" stack data-act="need:#pf-topic; promo:new2.exists=1; promo:new2.status=draft; promo:new2.fill=running; promo:new2.title=#pf-topic; promo:new2.changed=Сегодня; log:promo:new2|create|sparkles|ai|Набор создан по теме|Заполнение запущено: {#pf-topic}; toast:Набор по теме запущен, расход спишется из потолка">
-  <hb-notice tone="warn" title="Платная задача">Расход из потолка маркетинга. <hb-info-tip text="Модель напишет слайды на русском, переведёт, подберёт кадры, проверит и запишет набор. Расход идёт из потолка кабинета маркетинга. Повтор после сбоя сети попадает в тот же набор и не стоит денег второй раз."></hb-info-tip></hb-notice>
+  <hb-notice tone="warn" title="Платная задача">Расход из потолка маркетинга. <hb-info-tip text="Модель напишет слайды, переведёт, подберёт кадры и запишет набор, расход идёт из потолка маркетинга. Повтор после сбоя не стоит денег второй раз."></hb-info-tip></hb-notice>
   <hb-text-field id="pf-topic" label="Тема" placeholder="Партнёрская программа для агентов в Дубае" hint="Одна строка, 5-280 знаков" required></hb-text-field>
   <hb-field label="Для кого"><hb-seg label="Для кого"><hb-option selected>Партнёры</hb-option><hb-option>Агенты</hb-option><hb-option>Застройщики</hb-option><hb-option>Клиенты</hb-option></hb-seg></hb-field>
   <hb-link-field label="Страница оффера" value="https://housebook.global/" hint="https на housebook.global, сюда ведут кнопка и QR" required></hb-link-field>
@@ -465,15 +466,15 @@
 <hb-confirm id="confirm-replace" title="Заменить тексты?" tone="danger" confirm="Заменить" data-act="$.fill=running; $.changed=Сегодня; log:$|fill|sparkles|ai|Запущено заполнение по теме|Тексты слайдов будут заменены, оплата из потолка; toast:Заполнение запущено">Тексты слайдов заменятся, оплата из потолка маркетинга.</hb-confirm>
 <hb-confirm id="confirm-cancel-fill" title="Отменить заполнение?" tone="danger" confirm="Отменить" data-act="$.fill=cancelled; log:$|fill|x|bad|Заполнение отменено|Набор остался прежним; toast:Заполнение отменено">Набор останется прежним. Уже полученные ответы модели оплачиваются.</hb-confirm>
 <hb-confirm id="confirm-return-draft" title="Вернуть набор в черновик?" confirm="В черновик" data-act="$.status=draft; $.blockReason=0; $.changed=Сегодня; log:$|status|undo|ai|Набор возвращён в черновик|Утверждение или блокировка снята; toast:Набор снова черновик">Утверждение или блокировка снимется. <hb-info-tip text="Набор снова можно править. Из «Утверждён» и «Заблокирован» это может только руководитель."></hb-info-tip></hb-confirm>
-<hb-confirm id="confirm-remove-slide" title="Убрать слайд?" tone="danger" confirm="Убрать" data-act="log:$|slide|trash-2|bad|Слайд убран|Исчезнет из набора после сохранения; toast:Слайд убран, сохраните набор">Слайд пропадёт из набора после сохранения.</hb-confirm>
+<hb-confirm id="confirm-remove-slide" title="Убрать слайд?" confirm="Убрать" data-act="log:$|slide|trash-2|bad|Слайд убран|Исчезнет из набора после сохранения; toast:Слайд убран, сохраните набор">Слайд пропадёт из набора после сохранения.</hb-confirm>
 
 <h2 data-mock-only>Состояния макета</h2>
 <div class="stack" data-mock-only>
   <hb-empty kind="genuine" icon="package" title="Промо-наборов пока нет">Набор: лендинг, PDF и пакет по одной теме.</hb-empty>
-  <hb-empty kind="filtered" icon="funnel" title="Ничего не найдено по запросу"></hb-empty>
+  <hb-empty kind="filtered" icon="funnel" title="Ничего не найдено по запросу">Измените запрос.</hb-empty>
   <hb-empty kind="genuine" icon="file-text" title="Фактов нет">Тексту без чисел они не нужны.</hb-empty>
   <hb-empty kind="restricted" icon="lock" title="Нет доступа">Раздел для маркетинга и партнёрского отдела.</hb-empty>
-  <hb-empty kind="error" icon="circle-alert" title="Не удалось загрузить"><button slot="action" type="button" class="btn">Обновить</button></hb-empty>
+  <hb-empty kind="error" icon="circle-alert" title="Не удалось загрузить">Обновите страницу.<button slot="action" type="button" class="btn">Обновить</button></hb-empty>
   <hb-loading shape="table" rows="5"></hb-loading>
 </div>
 

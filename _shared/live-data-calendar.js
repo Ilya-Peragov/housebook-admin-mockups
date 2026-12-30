@@ -91,40 +91,51 @@
       }).join("") + "</hb-col-table>";
   }
   /* неделя: по строке на напоминание, пустые дни видны строкой «Свободно» */
-  /* дела по заявкам того же сотрудника, что и на Сводке (HBR-501 №34) */
+  /* дела по заявкам того же сотрудника и тем же отбором, что на Сводке (HBR-501 №34) */
   function deals() {
-    var r = "admin"; try { r = localStorage.getItem("hbmock-role") || "admin"; } catch (e) {}
-    var me = window.HBLIVE_DATA.people[r];
+    var who = window.HBLIVE_DATA.people[role()];
     return Object.keys(window.HBLIVE_DATA.seed).filter(function (e) {
       if (!/^(req|app|prj):/.test(e) || get(e, "exists") === "0" || /^(lost|spam|deal|won)$/.test(get(e, "status"))) return false;
-      if (get(e, "owner") !== me && !(me !== "Анна Петрова" && get(e, "nextOwner") === me)) return false;
-      return !!get(e, "nextText") && get(e, "nextText") !== "-" && /^\d\d\.\d\d\.\d{4}/.test(get(e, "due") || "");
-    }).map(function (e) { var due = get(e, "due"); return { e: e, iso: due.slice(6, 10) + "-" + due.slice(3, 5) + "-" + due.slice(0, 2), time: due.slice(11) }; });
+      return get(e, "owner") === who || (who !== ME && get(e, "nextOwner") === who);
+    }).map(function (e) {
+      var due = get(e, "due") || "", ok = /^\d\d\.\d\d\.\d{4}/.test(due), day = ok ? due.slice(6, 10) + "-" + due.slice(3, 5) + "-" + due.slice(0, 2) : "";
+      var next = get(e, "nextText");
+      return { e: e, iso: day, time: ok ? due.slice(11) : "", over: get(e, "dueState") === "overdue", text: next && next !== "-" ? next : "Назначить следующий шаг" };
+    }).filter(function (x) { return x.over || !!x.iso; });
   }
-  function dealRow(key, day, x) {
+  var kind = "all", opened = false;
+  function cells(x) {
+    if (x.rem) return "<hb-cell><span class=\"hbct__l2\">" + esc(x.time) + "</span>" + what(x.rem) + "</hb-cell><hb-cell>" + refLink(get(x.rem, "ref")) + "</hb-cell>" + toCell(x.rem) + "<hb-cell>" + buttons(x.rem) + "</hb-cell>";
     var hb = get(x.e, "hb"), num = hb && hb !== "-" ? hb : x.e.slice(x.e.indexOf(":") + 1);
     var href = (x.e.indexOf("req:") === 0 ? "22-zayavki-card-request.html" : "23-zayavki-card-cs.html") + "?card=" + x.e;
-    return '<hb-row key="' + key + '">' + day + '<hb-cell><span class="hbct__l2">' + esc(x.time) + '</span><span class="hbct__l1">' + esc(get(x.e, "nextText")) + '</span></hb-cell><hb-cell><a class="hbct__l1" href="' + href + '" data-card="' + x.e + '">Заявка ' + esc(num) + '</a></hb-cell><hb-cell></hb-cell><hb-cell><a class="btn btn--s" href="' + href + '">Открыть</a></hb-cell></hb-row>';
+    var client = field(x.e, "clientName") || (field(x.e, "client") && field(field(x.e, "client"), "name"));
+    return '<hb-cell><span class="hbct__l2">' + esc(x.time) + '</span><span class="hbct__l1">' + esc(x.text) + '</span></hb-cell><hb-cell><a class="hbct__l1" href="' + href + '" data-card="' + x.e + '">' + esc(client || "Заявка " + num) + "</a>" +
+      (client ? '<span class="hbct__l2">' + esc(num) + "</span>" : "") + "</hb-cell><hb-cell></hb-cell><hb-cell><a class=\"btn btn--s\" href=\"" + href + '">Открыть</a></hb-cell>';
   }
   function week(open) {
     var start = addDays(TODAY, weekShift * 7), names = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"];
-    var late = open.filter(function (e) { return get(e, "date") < TODAY; });
-    var rows = "";
+    var all = kind === "rem" ? [] : deals(), rems = kind === "deal" ? [] : open;
+    /* пауза уже стоит напоминанием о возврате: та же заявка второй строкой не идёт (HBR-501 №67) */
+    all = all.filter(function (x) { return !rems.some(function (e) { return e === "rem:pause-" + x.e.replace(/:/g, "-"); }); });
+    var item = function (e) { return { rem: e, iso: get(e, "date"), time: get(e, "time") }; };
+    var byTime = function (a, b) { return (a.iso + a.time).localeCompare(b.iso + b.time); };
+    var late = all.filter(function (x) { return x.over; }).concat(rems.filter(function (e) { return get(e, "date") < TODAY; }).map(item)).sort(byTime);
+    var rows = "", empty = "<hb-cell></hb-cell><hb-cell></hb-cell><hb-cell></hb-cell>";
     for (var n = 0; n < 7; n++) {
-      var d = addDays(start, n), list = open.filter(function (e) { return get(e, "date") === d && d >= TODAY; });
-      var all = deals(), mineDay = d >= TODAY ? all.filter(function (x) { return x.iso === d; }) : [], overdue = d === TODAY ? all.filter(function (x) { return x.iso < TODAY; }).length : 0;
-      var total = list.length + mineDay.length;
-      var day = '<hb-cell><span class="hbct__l1">' + names[n] + '</span><span class="hbct__l2">' + ru(d) + (d === TODAY ? ", сегодня" : "") + (total ? " · дел " + total : "") + "</span></hb-cell>";
-      if (overdue) rows += '<hb-row key="o' + n + '">' + day + '<hb-cell><span class="hbct__l1">Просрочено, дел: ' + overdue + '</span></hb-cell><hb-cell></hb-cell><hb-cell></hb-cell><hb-cell><a class="btn btn--s" href="01-obzor-svodka.html">Открыть</a></hb-cell></hb-row>';
-      mineDay.slice(0, 5).forEach(function (x, k) { rows += dealRow("z" + n + "-" + k, day, x); });
-      if (mineDay.length > 5) rows += '<hb-row key="m' + n + '">' + day + '<hb-cell><span class="hbct__l2">Ещё ' + (mineDay.length - 5) + '</span></hb-cell><hb-cell></hb-cell><hb-cell></hb-cell><hb-cell><a class="btn btn--s" href="01-obzor-svodka.html">Открыть</a></hb-cell></hb-row>';
-      if (!list.length && !mineDay.length && !overdue) rows += '<hb-row key="d' + n + '">' + day + '<hb-cell><span class="hbct__l2">Свободно</span></hb-cell><hb-cell></hb-cell><hb-cell></hb-cell><hb-cell></hb-cell></hb-row>';
-      list.forEach(function (e, k) {
-        rows += '<hb-row key="d' + n + "-" + k + '">' + day + '<hb-cell><span class="hbct__l2">' + esc(get(e, "time")) + "</span>" + what(e) + "</hb-cell><hb-cell>" + refLink(get(e, "ref")) + "</hb-cell>" + toCell(e) + "<hb-cell>" + buttons(e) + "</hb-cell></hb-row>";
-      });
+      var d = addDays(start, n), list = d < TODAY ? [] : all.filter(function (x) { return !x.over && x.iso === d; }).concat(rems.filter(function (e) { return get(e, "date") === d; }).map(item)).sort(byTime);
+      var overdue = d === TODAY ? late.length : 0;
+      var day = '<hb-cell><span class="hbct__l1">' + names[n] + '</span><span class="hbct__l2">' + ru(d) + (d === TODAY ? ", сегодня" : "") + (list.length ? " · дел " + list.length : "") + "</span></hb-cell>";
+      if (overdue) {
+        rows += '<hb-row key="o' + n + '">' + day + '<hb-cell><span class="hbct__l1">Просрочено, дел: ' + overdue + '</span></hb-cell><hb-cell></hb-cell><hb-cell></hb-cell><hb-cell><button type="button" class="btn btn--s" data-hb-rem-late aria-expanded="' + opened + '">' + (opened ? "Свернуть" : "Показать") + "</button></hb-cell></hb-row>";
+        if (opened) late.forEach(function (x, k) { rows += '<hb-row key="l' + k + '">' + day + cells(x.rem ? { rem: x.rem, time: ru(x.iso) + " " + x.time } : { e: x.e, time: (x.iso ? ru(x.iso) + " " : "") + x.time, text: x.text }) + "</hb-row>"; });
+      }
+      list.forEach(function (x, k) { rows += '<hb-row key="d' + n + "-" + k + '">' + day + cells(x) + "</hb-row>"; });
+      if (!list.length && !overdue) rows += '<hb-row key="f' + n + '">' + day + '<hb-cell><span class="hbct__l2">Свободно</span></hb-cell>' + empty + "</hb-row>";
     }
-    return (late.length ? '<hb-panel title="Просроченные">' + table(late, "rem-late", "Просроченные") + "</hb-panel>" : "") +
-      '<hb-panel title="Неделя с ' + ru(start) + '"><div class="row--gap"><button type="button" class="btn btn--s" data-hb-rem-week="-1">Предыдущая неделя</button>' +
+    var kinds = '<div class="seg seg--s" role="group" aria-label="Что показывать">' + [["all", "Всё"], ["deal", "Заявки"], ["rem", "Напоминания"]].map(function (v) {
+      return '<button type="button" aria-pressed="' + (kind === v[0]) + '" data-hb-rem-kind="' + v[0] + '">' + v[1] + "</button>";
+    }).join("") + "</div>";
+    return '<hb-panel title="Неделя с ' + ru(start) + '"><div class="row--gap">' + kinds + '<button type="button" class="btn btn--s" data-hb-rem-week="-1">Предыдущая неделя</button>' +
       (weekShift ? '<button type="button" class="btn btn--s" data-hb-rem-week="0">Эта неделя</button>' : "") + '<button type="button" class="btn btn--s" data-hb-rem-week="1">Следующая неделя</button></div>' +
       '<hb-col-table id="rem-week" label="Неделя" min-width="900px"><hb-col key="day" label="День" width="150px"></hb-col><hb-col key="what" label="Что сделать" primary width="minmax(180px, 1.4fr)"></hb-col><hb-col key="ref" label="О ком" width="minmax(120px, 1fr)"></hb-col><hb-col key="to" label="Кому" width="140px"></hb-col><hb-col key="go" label="" width="300px"></hb-col>' +
       rows + "</hb-col-table></hb-panel>";
@@ -250,6 +261,8 @@
       window.HBLive.toast("Напоминание отменено", "ok", function () { window.HBLive.set(gone, "exists", "1"); render(); });
     } else if ((b = t.closest("[data-hb-rem-view]"))) { shown = b.getAttribute("data-hb-rem-view"); render(); }
     else if ((b = t.closest("[data-hb-rem-week]"))) { var step = +b.getAttribute("data-hb-rem-week"); weekShift = step ? weekShift + step : 0; render(); }
+    else if ((b = t.closest("[data-hb-rem-kind]"))) { kind = b.getAttribute("data-hb-rem-kind"); render(); }
+    else if (t.closest("[data-hb-rem-late]")) { opened = !opened; render(); }
     else if ((b = t.closest("[data-hb-rem-scope]"))) { scope = b.getAttribute("data-hb-rem-scope"); render(); }
     else if (t.closest("[data-rem-type] [role=option]")) setTimeout(function () { var d = modal(); fillRef(d, window.HB.selectValue(d.querySelector("[data-rem-type] .cs")) || "", ""); }, 0);
     else if (t.closest("[data-hb-rem-save]")) save();

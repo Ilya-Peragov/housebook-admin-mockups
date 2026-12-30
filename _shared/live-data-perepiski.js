@@ -196,7 +196,7 @@
       "deal:HB-30201": { cc: "Кипр", ptn: "Cyprus Prime", viewing: "none", spad: "14.12.2026", exists: "0", status: "deal", dealRow: "1", state: "active", contract: "spa", tag: "SPA (Main Agreement)", suff: "1", nodocs: "0", fullTxt: "14.06.2027", reason: "-", reasonNote: "-", refusedAt: "-", title: "HB-30201" },
 
       /* ===== 25: связать заявку с клиентом ===== */
-      "lnk:rq_u9a11": { linked: "0", merge: "1", title: "HB-31040" },
+      "lnk:rq_u9a11": { linked: "0", merge: "1", title: "HB-31097" },
       "lnk:rq_u9a27": { linked: "0", merge: "0", title: "HB-31073" },
 
       /* ===== 24: ленты переписки карточек (сообщения сохраняются как события этих сущностей) ===== */
@@ -240,11 +240,12 @@
     "cls:c8": "14.12.2026 09:10", "cls:c9": "13.12.2026 15:05", "cls:c10": "13.12.2026 13:40",
     "orph:p1": "09.12.2026 11:20", "orph:p2": "10.12.2026 15:05", "orph:r1": "08.12.2026 09:10", "orph:r2": "11.12.2026 13:40"
   };
-  var bot = { "dlg:d3": "1", "cls:c3": "1", "orph:r1": "1" };
+  var bot = { "cls:c3": "1", "orph:r1": "1" }; /* в переписках с агентами ИИ выключен (решение владельца №6) */
   var seed = {};
   ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "a5"].forEach(function (k) { seed["dlg:" + k] = { bot: "0" }; });
   for (var i = 1; i <= 10; i++) seed["cls:c" + i] = { owner: "-", bot: "0" };
   ["p1", "p2", "r1", "r2"].forEach(function (k) { seed["orph:" + k] = { owner: "-", bot: "0", state: "waiting" }; });
+  seed["xcfg:aiag"] = { on: "0" };
   Object.keys(wait).forEach(function (e) { seed[e].waitFrom = wait[e]; });
   Object.keys(bot).forEach(function (e) { seed[e].bot = bot[e]; });
   HBLiveDefine({ types: { dlg: who, cls: who, orph: who }, seed: seed });

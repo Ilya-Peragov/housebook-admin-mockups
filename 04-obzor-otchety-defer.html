@@ -12,10 +12,10 @@
   <hb-date-range label="Период" from="2026-11-12" to="2026-12-12" compact data-act-change="ovp:defer.period=Месяц; log:page:obzor-defer|filter|filter|sys|Даты отчёта изменены|Свои даты периода; toast:Свои даты: показан готовый период Месяц"></hb-date-range>
   <button type="button" class="btn" data-roles="admin fin rpo mpo mi" data-act="log:page:obzor-defer|refresh|refresh|sys|Данные обновлены|Снимок прогрева перечитан; toast:Данные прогрева обновлены"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
   <hb-fresh label="Данные на" time="2026-12-12T14:32:07" age="14:32:07"></hb-fresh>
-  <hb-info-tip text="Период меняет динамику и плитку «Ушло в работу», остальное - снимок на сейчас. Дни считаются по поясу Бангкока. Последнее сообщение клиенту 12.12 в 14:05, последняя подтверждённая доставка 12.12 в 14:06."></hb-info-tip>
+  <hb-info-tip text="Период меняет динамику и «Ушло в работу», остальное - снимок на сейчас; дни по Бангкоку. Последнее сообщение клиенту 12.12 в 14:05, доставка подтверждена в 14:06."></hb-info-tip>
 </div>
 
-<hb-notice tone="warn" title="Вывод">Прогрев идёт, но за 7 дней не дошло 18% сообщений при пороге 15%. Застряли 30 дней и дольше 137 клиентов, 41 касание уже по сроку.</hb-notice>
+<hb-notice tone="neutral" title="Вывод">Прогрев идёт, но за 7 дней не дошло 18% сообщений при пороге 15%. Застряли 30 дней и дольше 137 клиентов, 41 касание уже по сроку.</hb-notice>
 <hb-panel>
   <hb-sec-head id="h-sum" title="Сводка прямо сейчас" tip="Снимок на сейчас; период его не меняет, кроме плитки «Ушло в работу»."></hb-sec-head>
   <hb-kpi-grid data-show-if="ovp:defer.period=Неделя" cols="3">
@@ -105,6 +105,7 @@
   <hb-switch label="Только застрявшие" hint="Активные клиенты без касания и ответа 30 дней и больше" data-act-change="ovp:defer.stuck=@value; toast:Фильтр «Только застрявшие» переключён"></hb-switch>
 
   <hb-list-filter-bar search="Имя или телефон" for="cl-grid" label="Фильтры клиентов в прогреве" data-roles="admin fin rpo mpo mi"><hb-filter data-l-text label="Добавлен" all="За всё время"><hb-option value=" дек 2026">Декабрь</hb-option><hb-option value=" ноя 2026">Ноябрь</hb-option><hb-option value=" окт 2026">Октябрь</hb-option><hb-option value=" сен 2026|| авг 2026|| июл 2026">Раньше октября</hb-option></hb-filter><hb-filter data-l-text label="Источник" all="Все источники"><hb-option value="Avito">Avito</hb-option><hb-option value="Instagram">Instagram</hb-option><hb-option value="Telegram-канал">Telegram-канал</hb-option><hb-option value="Партнёрский">Партнёрский</hb-option><hb-option value="Сайт">Сайт</hb-option></hb-filter><hb-filter data-l-text label="Агент" all="Все агенты"><hb-option value="Денис Орлов">Денис Орлов</hb-option><hb-option value="Ирина Соколова">Ирина Соколова</hb-option><hb-option value="Марат Алиев">Марат Алиев</hb-option><hb-option value="Ольга Ким">Ольга Ким</hb-option></hb-filter><hb-filter data-l-text label="Страна" all="Все страны"><hb-option value="Испания">Испания</hb-option><hb-option value="Кипр">Кипр</hb-option><hb-option value="ОАЭ">ОАЭ</hb-option><hb-option value="Португалия">Португалия</hb-option><hb-option value="Таиланд">Таиланд</hb-option></hb-filter><hb-filter data-l-text label="Ответственный" all="Все ответственные"><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option></hb-filter></hb-list-filter-bar>
+  <div slot="filters" data-views="p04-cl-grid" data-views-for="cl-grid"></div>
   <hb-col-table id="cl-grid" data-roles="admin fin rpo mpo mi" label="Клиенты в прогреве" data-cols sortable>
     <hb-col key="client" label="Клиент" primary width="minmax(180px, 1.4fr)"></hb-col>
     <hb-col key="st" label="Состояние" width="150px"></hb-col>
@@ -129,7 +130,7 @@
   </hb-col-table>
 
   <div class="row--gap">
-    <hb-list-foot cursor text="Показано 30 из 918"></hb-list-foot>
+    <hb-list-foot cursor pager has-next text="1-30 из 918"></hb-list-foot>
     <button type="button" class="btn btn--s" data-roles="admin fin rpo mpo mi" data-act="toast:Показаны все клиенты, которых загрузила демо-версия: 6 из 918">Показать ещё</button>
   </div>
   <p class="note">Скрыто тестовых: 4</p>
@@ -172,7 +173,7 @@
   <div class="ov-grid">
     <hb-line-chart label="Вошло в прогрев по дням" name="Этот период" values="7,4,7,6,6,6,6" name2="Прошлый период" values2="5,6,5,6,6,5,4" labels="06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
-      <h3 class="h5">Итог периода <hb-info-tip text="Вошло, ушло в работу и потеряно - за период. Ещё греется - сейчас. За прошлый период вошло 37, рост 14%."></hb-info-tip></h3>
+      <h3 class="h5">Итог периода <hb-info-tip text="Вошло, ушло в работу и потеряно - за период, «ещё греется» - сейчас. За прошлый период вошло 37, рост 14%."></hb-info-tip></h3>
       <hb-bar-list label="Итог периода" name="Клиентов">
         <hb-option value="42">Вошло</hb-option>
         <hb-option value="15">Ушло в работу</hb-option>
@@ -187,7 +188,7 @@
   <div class="ov-grid">
     <hb-line-chart label="Вошло в прогрев по дням" name="Этот период" values="5,4,6,5,8,7,3,2,9,6,7,5,8,9,6,4,5,7,6,3,2,7,6,5,5,8,4,3,5,6,7" name2="Прошлый период" values2="4,5,5,6,7,6,3,2,6,5,6,5,7,8,5,4,5,6,5,3,2,7,6,5,4,8,5,3,5,5,5" labels="12.11|13.11|14.11|15.11|16.11|17.11|18.11|19.11|20.11|21.11|22.11|23.11|24.11|25.11|26.11|27.11|28.11|29.11|30.11|01.12|02.12|03.12|04.12|05.12|06.12|07.12|08.12|09.12|10.12|11.12|12.12"></hb-line-chart>
     <div class="stack">
-      <h3 class="h5">Итог периода <hb-info-tip text="Вошло, ушло в работу и потеряно - за период. Ещё греется - сейчас. За прошлый период вошло 158, рост 9%."></hb-info-tip></h3>
+      <h3 class="h5">Итог периода <hb-info-tip text="Вошло, ушло в работу и потеряно - за период, «ещё греется» - сейчас. За прошлый период вошло 158, рост 9%."></hb-info-tip></h3>
       <hb-bar-list label="Итог периода" name="Клиентов">
         <hb-option value="173">Вошло</hb-option>
         <hb-option value="64">Ушло в работу</hb-option>
@@ -202,7 +203,7 @@
   <div class="ov-grid">
     <hb-line-chart label="Вошло в прогрев по дням" name="Этот период" values="49,29,51,38,30,43,31,49,39,40,48,34,45" name2="Прошлый период" values2="36,44,43,26,43,31,47,32,39,24,28,36,32" labels="19.09|26.09|03.10|10.10|17.10|24.10|31.10|07.11|14.11|21.11|28.11|05.12|12.12"></hb-line-chart>
     <div class="stack">
-      <h3 class="h5">Итог периода <hb-info-tip text="Вошло, ушло в работу и потеряно - за период. Ещё греется - сейчас. За прошлый период вошло 461, рост 14%."></hb-info-tip></h3>
+      <h3 class="h5">Итог периода <hb-info-tip text="Вошло, ушло в работу и потеряно - за период, «ещё греется» - сейчас. За прошлый период вошло 461, рост 14%."></hb-info-tip></h3>
       <hb-bar-list label="Итог периода" name="Клиентов">
         <hb-option value="526">Вошло</hb-option>
         <hb-option value="190">Ушло в работу</hb-option>
@@ -217,7 +218,7 @@
   <div class="ov-grid">
     <hb-line-chart label="Вошло в прогрев по дням" name="Этот период" values="182,151,112,191,144,114,185,182,150,215,213,183" name2="Прошлый период" values2="155,152,156,166,143,196,150,161,206,115,217,146" labels="янв|фев|мар|апр|май|июн|июл|авг|сен|окт|ноя|дек"></hb-line-chart>
     <div class="stack">
-      <h3 class="h5">Итог периода <hb-info-tip text="Вошло, ушло в работу и потеряно - за период. Ещё греется - сейчас. За прошлый период вошло 1963, рост 3%."></hb-info-tip></h3>
+      <h3 class="h5">Итог периода <hb-info-tip text="Вошло, ушло в работу и потеряно - за период, «ещё греется» - сейчас. За прошлый период вошло 1963, рост 3%."></hb-info-tip></h3>
       <hb-bar-list label="Итог периода" name="Клиентов">
         <hb-option value="2022">Вошло</hb-option>
         <hb-option value="761">Ушло в работу</hb-option>
@@ -247,7 +248,7 @@
       <hb-fact label="Телефон"><a href="tel:+971500000031" data-f="$.phone" data-f-as="text">+971 50 000 00 31</a></hb-fact>
       <hb-fact label="Bitrix сейчас">Квалификация</hb-fact>
     </hb-card-head>
-    <hb-notice tone="warn" title="Планировщик отметил блокировку">Касание отложено: клиент написал «позже», пауза до 20.12.</hb-notice>
+    <hb-notice tone="neutral" title="Планировщик отметил блокировку">Касание отложено: клиент написал «позже», пауза до 20.12.</hb-notice>
 
     <hb-panel title="Что просил">
       <hb-kv>
@@ -339,7 +340,7 @@
 
 <hb-confirm id="cf-pause" title="Поставить прогрев на паузу?" confirm="На паузу" data-act="$.act=paused; $.changed=1; log:$|warm|pause|sys|Пауза 90 дней|Автокасания остановлены, снять паузу кнопкой нельзя; log:page:obzor-defer|warm|pause|sys|Пауза 90 дней|{$.name}, {$.deal}; toast:Прогрев клиента {$.name} на паузе 90 дней">Автокасания не пойдут 90 дней, снять паузу кнопкой нельзя.</hb-confirm>
 <hb-confirm id="cf-escalate" title="Эскалировать локальному партнёру?" confirm="Эскалировать" data-act="$.act=escalated; $.changed=1; log:$|warm|arrow-up-right|sys|Эскалировано партнёру|Автокасания остановлены, заявка и партнёр не назначаются; log:page:obzor-defer|warm|arrow-up-right|sys|Эскалация партнёру|{$.name}, {$.deal}; toast:Клиент {$.name} эскалирован локальному партнёру">Автокасания остановятся сразу, заявка и партнёр не назначаются.</hb-confirm>
-<hb-confirm id="cf-optout" title="Отписать клиента от рассылки?" tone="danger" confirm="Отписать" data-act="$.act=optout; $.changed=1; log:$|warm|user-x|bad|Отписан от рассылки|Касания остановлены навсегда; log:page:obzor-defer|warm|user-x|sys|Клиент отписан|{$.name}, {$.deal}; toast:Клиент {$.name} отписан от рассылки навсегда">Касания остановятся навсегда, вернуть клиента нельзя.</hb-confirm>
+<hb-confirm id="cf-optout" title="Отписать клиента от рассылки?" confirm="Отписать" data-act="$.act=optout; $.changed=1; log:$|warm|user-x|bad|Отписан от рассылки|Касания остановлены навсегда; log:page:obzor-defer|warm|user-x|sys|Клиент отписан|{$.name}, {$.deal}; toast:Клиент {$.name} отписан от рассылки навсегда">Касания остановятся навсегда, вернуть клиента нельзя.</hb-confirm>
 <hb-confirm id="cf-mode" title="Передать диалог живому менеджеру?" confirm="Передать" data-act="$.act=manager; $.changed=1; log:$|warm|user|sys|Диалог у менеджера|Чарли перестал писать, режим ушёл в поле Bitrix; log:page:obzor-defer|warm|user|sys|Диалог передан менеджеру|{$.name}, {$.deal}; toast:Диалог клиента {$.name} передан живому менеджеру">Чарли перестанет писать, режим уйдёт в поле Bitrix.</hb-confirm>
 <hb-confirm id="cf-mode-back" title="Вернуть диалог Чарли?" confirm="Вернуть" data-act="$.act=active; $.changed=1; log:$|warm|bot|ai|Диалог вернулся Чарли|Автокасания возобновлены; log:page:obzor-defer|warm|bot|sys|Диалог возвращён Чарли|{$.name}, {$.deal}; toast:Диалог клиента {$.name} возвращён Чарли">Автокасания возобновятся, автовозврата нет.</hb-confirm>
 

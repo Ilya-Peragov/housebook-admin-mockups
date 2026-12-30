@@ -5,10 +5,10 @@
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
-<p class="note">Правила проверяются сверху вниз, срабатывает первое подошедшее; провайдер определяется по меткам адреса; без метки поле провайдера остаётся пустым.<hb-info-tip text="Adjust Sources: правила, по которым заявка привязывается к источнику. Действуют только на новые заявки, старые не пересчитываются. Метка провайдера, например utm_provider. Провайдер не определён: заявка создаётся с пустым полем провайдера. Значения не придумываются. Отдел получает сообщение в Telegram о нераспознанной заявке с кнопками «Открыть» и «Правила»: по нему создают новое правило. Метки адреса и текст сообщения сохраняются в заявке как пришли. Провайдер по метке определяется независимо от текста сообщения и от лендинга."></hb-info-tip></p>
+<p class="note">Правила проверяются сверху вниз, срабатывает первое подошедшее; провайдер определяется по меткам адреса; без метки поле провайдера остаётся пустым.<hb-info-tip text="Правила привязывают новые заявки к источнику, провайдера определяют по метке (например utm_provider). Не определён - поле пустое, отдел получает сообщение в Telegram."></hb-info-tip></p>
 
 
-<hb-panel title="Провайдеры" tip="Ad Provider Mapping. Правила проверяются сверху вниз, срабатывает первое подходящее. Порядок меняется перетаскиванием за ручку или кнопками со стрелками. Провайдер - это карточка медиапартнёра из раздела «Маркетинг».">
+<hb-panel title="Провайдеры" tip="Правила проверяются сверху вниз, срабатывает первое подходящее. Провайдер - карточка медиапартнёра из раздела «Маркетинг».">
   <hb-switch slot="actions" label="Скрыть неактивные" data-act-change="scfg:srhide.on=@value; toast:-"></hb-switch>
   <button slot="actions" type="button" class="btn" data-open="prov-backfill" data-roles="admin rm mi"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Заполнить старые</button>
   <button slot="actions" type="button" class="btn btn--acc" data-open="prov-new" data-roles="admin rm mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
@@ -228,7 +228,7 @@
 
 <hb-modal id="prov-backfill" title="Провайдер в старых заявках" size="m">
   <div class="stack stack--s">
-    <hb-notice icon="info" title="Одноразовое действие">Сначала посмотрите, что изменится.<hb-info-tip text="Для старых заявок без провайдера, у которых сохранена метка utm_provider, провайдер проставится по активным правилам этой вкладки. Заявки с уже заполненным провайдером не меняются. Просмотр ничего не пишет."></hb-info-tip></hb-notice>
+    <hb-notice icon="info" title="Одноразовое действие">Сначала посмотрите, что изменится.<hb-info-tip text="Заявкам без провайдера с меткой utm_provider он проставится по активным правилам, заполненные не меняются. Просмотр ничего не пишет."></hb-info-tip></hb-notice>
     <hb-date-range label="Период заявок" all-time preset="all"></hb-date-range>
     <div>
       <button type="button" class="btn btn--s" data-roles="admin rm mi" data-keep data-act="toast:Посмотрели: определится 171 заявка, без правила 17"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Посмотреть</button>
@@ -244,7 +244,7 @@
   <button slot="foot" type="button" class="btn btn--acc" data-act="toast:Проверьте число заявок и подтвердите заполнение" data-open="prov-backfill-confirm" data-roles="admin rm mi">Заполнить</button>
 </hb-modal>
 
-<hb-confirm id="prov-backfill-confirm" title="Заполнить провайдера в 171 заявке?" tone="danger" confirm="Заполнить" word="ЗАПОЛНИТЬ" data-act="scfg:bfill.done=1; log:page:sistema-srlog|rule|history|ai|Заполнены старые заявки|Провайдер проставлен в 171 заявке; toast:Провайдер заполнен в 171 заявке">Массовая запись в 171 заявку.<hb-info-tip text="Действие выполняется один раз. Прежние значения останутся в истории заявок."></hb-info-tip></hb-confirm>
+<hb-confirm id="prov-backfill-confirm" title="Заполнить провайдера в 171 заявке?" tone="danger" confirm="Заполнить 171 заявку" word="ЗАПОЛНИТЬ" data-act="scfg:bfill.done=1; log:page:sistema-srlog|rule|history|ai|Заполнены старые заявки|Провайдер проставлен в 171 заявке; toast:Провайдер заполнен в 171 заявке">Массовая запись в 171 заявку.<hb-info-tip text="Действие выполняется один раз. Прежние значения останутся в истории заявок."></hb-info-tip></hb-confirm>
 
 <div data-mock-only>
 <hb-sec-head title="Состояния макета"></hb-sec-head>

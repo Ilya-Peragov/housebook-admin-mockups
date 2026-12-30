@@ -5,7 +5,7 @@
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
-<p class="note">Оценки сторон после покупок. <hb-info-tip text="Партнёры оценивают агентов, агенты оценивают партнёров. Нужны, чтобы разбирать качество работы сторон. Правок здесь нет: только фильтры, средние и переход к заявке."></hb-info-tip></p>
+<p class="note">Оценки сторон после покупок. <hb-info-tip text="Взаимные оценки партнёров и агентов для разбора качества. Правок нет: фильтры, средние и переход к заявке."></hb-info-tip></p>
 
 <hb-notice tone="warn" title="Низких оценок: 3 из 38">Ниже трёх звёзд. Отберите их фильтром «Звёзды».</hb-notice>
 <hb-disclose summary="Средняя оценка и оценка платформы">
@@ -29,10 +29,8 @@
 <hb-list-screen label="Оценки после покупок">
   <hb-option count="42" selected>Все оценки</hb-option>
 
+  <hb-seg slot="filters" label="Сторона"><hb-option selected>Все стороны</hb-option><hb-option>Партнёры</hb-option><hb-option>Агенты</hb-option></hb-seg>
   <hb-list-filter-bar slot="filters" search="Имя партнёра или агента" for="ratings-list" label="Поиск по оценкам">
-    <hb-filter label="Сторона" all="Все стороны">
-      <hb-option>Партнёры</hb-option><hb-option>Агенты</hb-option>
-    </hb-filter>
     <hb-filter label="Звёзды" all="Любые звёзды">
       <hb-option>5 звёзд</hb-option><hb-option>4 звезды</hb-option><hb-option>3 звезды</hb-option><hb-option>2 звезды</hb-option><hb-option>1 звезда</hb-option>
     </hb-filter>
@@ -40,13 +38,14 @@
       <hb-option>7 дней</hb-option><hb-option>30 дней</hb-option><hb-option>90 дней</hb-option>
     </hb-filter>
   </hb-list-filter-bar>
+  <div slot="filters" data-views="p41-ratings-list" data-views-for="ratings-list"></div>
 
   <hb-view key="list" label="Список" icon="list" selected>
     <hb-col-table id="ratings-list" label="Оценки после покупок" sortable min-width="984px">
       <hb-col key="from" label="Кто" primary width="minmax(160px, 1fr)"></hb-col>
       <hb-col key="to" label="Кого" width="minmax(184px, 1fr)"></hb-col>
       <hb-col key="stars" label="Звёзды" width="112px"></hb-col>
-      <hb-col key="platform" label="Платформе" width="104px" data-roles="admin"></hb-col>
+      <hb-col numeric key="platform" label="Платформе" width="104px" data-roles="admin"></hb-col>
       <hb-col key="comment" label="Комментарий" width="minmax(200px, 1.4fr)"></hb-col>
       <hb-col key="date" label="Дата" width="112px"></hb-col>
       <hb-col key="deal" label="Заявка" width="120px"></hb-col>

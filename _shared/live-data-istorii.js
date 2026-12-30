@@ -395,3 +395,45 @@
 })();
 /* «Сейчас» на карточке 23 у заявки без этапа: словами, а не прочерком. */
 HBLiveDefine({ types: { app: { fields: { stage: { values: { "-": { label: "Этап ещё не начат", tone: "neutral" } } } } }, prj: { fields: { stage: { values: { "-": { label: "Этап ещё не начат", tone: "neutral" } } } } } } });
+
+/* HBR-500: примеры заявок по источникам отчёта «Источники» (страница 02). Это лиды без страны: очереди заявок их не перечисляют,
+   отчёт, карточка клиента, карточка заявки и общий поиск берут их из одних и тех же данных. */
+(function () {
+  /* только там, где их открывают: отчёт и карточки. Сводка, календарь и очереди считают дела по своим заявкам */
+  if (!window.HBLiveDefine || !/\/(02|22|25)-[^\/]*$/.test(location.pathname)) return;
+  /* источник отчёта, категория, форма, сколько примеров (не больше числа в таблице отчёта) */
+  var SRC = [["TH-Denis", "Без классификации", "-", 3], ["Telegram-канал", "Social Media", "Telegram Channel", 3], ["Партнёрский", "Platform", "-", 3],
+    ["LP Tracker", "Landing Pages", "LP Tracker", 3], ["Marquiz", "Landing Pages", "Marquiz Quiz", 3], ["Partner Ads", "Social Media", "Partner Ads", 3],
+    ["Входящий звонок", "Без классификации", "-", 3], ["Avito", "Platform", "Avito", 3], ["Casas en Tailandia (ES)", "Landing Pages", "Casas en Tailandia (ES)", 3],
+    ["Личный клиент", "Без классификации", "-", 3], ["HouseSearch", "Platform", "HouseSearch", 3], ["Мероприятие", "Без классификации", "-", 3],
+    ["Thaiföldi Ingatlan (HU)", "Landing Pages", "Thaiföldi Ingatlan (HU)", 3], ["Poetry-Villa RUS", "Landing Pages", "Poetry-Villa RUS", 3],
+    ["Instagram", "Social Media", "Instagram Direct", 3], ["Facebook Ads", "Social Media", "Facebook Ads - Lead Form", 3], ["Google Ads", "Landing Pages", "Google Ads", 3],
+    ["YouTube", "Social Media", "YouTube", 3], ["Реферал", "Без классификации", "-", 3], ["Выставка", "Без классификации", "-", 2],
+    ["Email-рассылка", "Без классификации", "-", 2], ["Telegram Ads", "Social Media", "Telegram Ads", 2], ["Яндекс.Директ", "Landing Pages", "Яндекс.Директ", 1]];
+  var FIRST = ["Арсен", "Мадина", "Тихон", "Лейла", "Родион", "Злата", "Эльдар", "Нонна"], FIRSTF = /а$|я$/;
+  var LAST = ["Абенов", "Бессонов", "Воронцов", "Гайдаров", "Ерофеев", "Забелин", "Ильясов", "Калинин", "Мельников", "Сафаров"];
+  var MONTH = ["12.12", "09.12", "02.12"], ST = ["qualification", "new", "lost"], STEP = ["contact", "new", "lost"];
+  var seed = {}, n = 0;
+  SRC.forEach(function (s, i) {
+    for (var j = 0; j < s[3]; j++, n++) {
+      var first = FIRST[n % 8], female = FIRSTF.test(first), name = first + " " + LAST[(n + Math.floor(n / 40) * 3) % 10] + (female ? "а" : "");
+      var key = "src-" + (n + 1), num = "ld_7s" + (100 + n), po = "PO-" + (11201 + n), date = j === 0 ? (8 + i % 5 < 10 ? "0" : "") + (8 + i % 5) + ".12" : MONTH[j];
+      var time = (10 + n % 8) + ":" + (10 + n % 45), at = date + ".2026 " + time, st = ST[j], owner = st === "new" ? "-" : (n % 2 ? "Анна Петрова" : "Елена Ким");
+      var phone = "+971 58 000 07 " + (n < 10 ? "0" : "") + n, mail = "client" + (n + 1) + "@example.com";
+      var day = parseInt(date, 10) + (date.slice(3) === "12" ? " декабря" : " ноября");
+      seed["client:" + key] = { name: name, phone: phone, email: mail };
+      seed["req:" + num] = { kind: "lead", status: st, number: num, leadId: num, rid: num, counted: "0", client: "client:" + key, clientName: name, clientPhone: phone,
+        chan: "b2c", mode: "text-ai", po: po, created: at, createdLong: day + " 2026, " + time, sentLong: day + " 2026", dateText: day,
+        typeSource: "B2C", source: s[0], cat: s[1], form: s[2], srcLine: s[0], provider: "-", platform: "-", utm: "-", bitrix: "-",
+        path: "Default → " + ["Квалификация", "Новая", "Потеряна"][j], country: "не выбрана", title: num, sub: po + " · " + name + " · не выбрана",
+        step: STEP[j], pausedFrom: STEP[j], contactWith: "client", owner: owner, budget: "200 000 - 350 000 USD", criteria: "Апартаменты у моря", rooms: "2",
+        goal: "Для отдыха и аренды", agentComment: "-", developer: "-", transferCat: "Прямое обращение", typeLine: "Заявка до разбора", email: mail,
+        stReason: ["Квалификация: оператор связывается с клиентом", "Заявка получена, ждёт разбора", "Заявка потеряна"][j], stComment: "0",
+        stBy: st === "new" ? "-" : owner + ", " + date + ".2026", pauseUntil: "-", pauseReason: "-" };
+      if (st !== "lost") Object.assign(seed["req:" + num], { waitFrom: "-", nextText: "Позвонить клиенту", nextAt: "16.12.2026 12:00", due: "16.12.2026 12:00", nextOwner: owner });
+      if (st === "lost") seed["req:" + num].lostReason = "no-reply";
+      window.HB_ISTORII["client:" + key] = { t: [date + " " + time + "|cf|Новое обращение, источник: " + s[0] + "."], s: [], note: "" };
+    }
+  });
+  HBLiveDefine({ seed: seed });
+})();

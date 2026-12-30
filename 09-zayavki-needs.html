@@ -14,7 +14,7 @@
 <hb-notice icon="user-check" title="Сегодня дежурит Анна Петрова" data-roles="admin rpo mpo mi">Рядом: <a href="29-perepiski-orphan.html">переписки без хозяина</a>.<a slot="action" class="btn btn--s" href="39-agenty-distribution.html">Дежурства</a></hb-notice>
 
 <hb-panel data-roles="admin rpo mpo mi">
-  <hb-sec-head title="Очередь сейчас" tip="Считаются строки очереди, а не заявки: одна заявка может стоять и здесь, и в подразделе своего типа. Строка уходит, когда сотрудник ответил в любом канале или нажал «Разобрано», и других активных запросов на помощь нет. Как только режим связи меняется на Live Manager, заявка уходит из «Чарли AI» сюда."></hb-sec-head>
+  <hb-sec-head title="Очередь сейчас" tip="Считаются строки очереди: одна заявка может стоять и в подразделе типа. Строка уходит после ответа или «Разобрано», при режиме Live Manager - из «Чарли AI» сюда."></hb-sec-head>
   <hb-kpi-grid cols="4">
     <hb-kpi label="Ждут ответа" value="10" note="строк очереди" tip="Все строки списка: по заявкам и без заявки." data-cnt="chat.flagged=1"></hb-kpi>
     <hb-kpi label="Дольше часа" value="5" tone="warn" note="из 10" ring="50" tip="Ждут ответа сотрудника больше 60 минут." data-cnt="chat.flagged=1 & chat.late=1"></hb-kpi>
@@ -41,7 +41,7 @@
     </div>
   </div>
 </hb-panel>
-<p class="note">Сюда попадают заявки, где ждут человека. <hb-info-tip text="1. Sourcer написал: агент ждёт ответа по заявке (кабинет агента или бот агента). 2. Closer написал: локальный партнёр ждёт ответа (кабинет партнёра, бот партнёра, WhatsApp партнёрского номера, линия 20). 3. Нейросотрудник позвал: Чарли AI перевёл режим связи на Live Manager (Холодная база, Запрос, Подбор страны, Проект) либо пообещал передать менеджеру (бот застройщика)."></hb-info-tip> Заявки Text AI и Voice AI - в «Чарли AI» на вкладках <a href="11-zayavki-b2c.html">B2C</a> и <a href="12-zayavki-b2b.html">B2B агентов</a>.</p>
+<p class="note">Сюда попадают заявки, где ждут человека. <hb-info-tip text="«Sourcer написал» и «Closer написал»: ответа ждёт агент или локальный партнёр. «Нейросотрудник позвал»: Чарли AI перевёл диалог на человека или пообещал менеджера."></hb-info-tip> Заявки Text AI и Voice AI - в «Чарли AI» на вкладках <a href="11-zayavki-b2c.html">B2C</a> и <a href="12-zayavki-b2b.html">B2B агентов</a>.</p>
 
 </div>
 
@@ -53,11 +53,12 @@
   <hb-option count="4" data-cnt="chat.flagged=1 & chat.cause=ai" data-l-filter="needs-list|chat.cause=ai">Нейросотрудник позвал</hb-option>
   <hb-option count="3" data-roles="admin rpo mpo mi" data-cnt="chat.flagged=1 & chat.kind=noapp" data-l-filter="needs-list|chat.kind=noapp">Без заявки</hb-option>
 
-  <hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" data-roles="admin rpo mpo mi" search="Имя, телефон, ID заявки" for="needs-list" label="Фильтры очереди"><hb-filter data-l-field="dueState" label="Срок" all="Любой"><hb-option value="overdue">Просрочено</hb-option><hb-option value="soon">Скоро</hb-option><hb-option value="ok">В срок</hb-option></hb-filter><hb-filter data-l-field="hasNext" label="Следующий шаг" all="Все"><hb-option value="0">Без следующего шага</hb-option><hb-option value="1">Шаг записан</hb-option></hb-filter><hb-filter data-l-field="owner" data-l-own label="Ответственный" all="Все"><hb-option value="-">Не назначен</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option><hb-option value="Елена Ким">Елена Ким</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option><hb-option value="Мария Соколова">Мария Соколова</hb-option></hb-filter>
+  <hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" data-roles="admin rpo mpo mi" search="Имя, телефон, ID заявки" for="needs-list" label="Фильтры очереди"><hb-filter data-l-field="dueState" label="Срок" all="Любой"><hb-option value="overdue">Просрочено</hb-option><hb-option value="soon">Скоро</hb-option><hb-option value="ok">В срок</hb-option></hb-filter><hb-filter data-l-field="hasNext" label="Следующий шаг" all="Все"><hb-option value="0">Без следующего шага</hb-option><hb-option value="1">Шаг записан</hb-option></hb-filter><hb-filter data-l-field="owner" data-l-own label="Ответственный" all="Все"><hb-option value="-">Не назначен</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option><hb-option value="Елена Ким">Елена Ким</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Мария Соколова">Мария Соколова</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option></hb-filter>
     <hb-filter data-l-text label="Источник" all="Все источники"><hb-option value="WhatsApp линия 20">WhatsApp линия 20</hb-option><hb-option value="Бот агента">Бот агента</hb-option><hb-option value="Бот локального партнёра">Бот локального партнёра</hb-option><hb-option value="Бот застройщика">Бот застройщика</hb-option><hb-option value="Кабинет агента">Кабинет агента</hb-option><hb-option value="Кабинет партнёра">Кабинет партнёра</hb-option><hb-option value="Чарли AI">Режим «Сотрудник» (Чарли AI)</hb-option></hb-filter>
     <hb-filter data-l-text label="Роль" all="Все роли"><hb-option value="Агент написал">Агент</hb-option><hb-option value="Партнёр написал">Локальный партнёр</hb-option><hb-option value="Застройщик">Застройщик</hb-option><hb-option value="Нейросотрудник позвал">Клиент (через Чарли AI)</hb-option></hb-filter>
     <hb-filter data-l-text label="Тип заявки" all="Все типы"><hb-option value="Запрос">Заявка клиента</hb-option><hb-option value="Подбор страны">Подбор страны</hb-option><hb-option value="Проект">Проект</hb-option><hb-option value="Холодная база">Холодная база</hb-option><hb-option value="Без заявки">Без заявки</hb-option></hb-filter>
   </hb-list-filter-bar>
+  <div slot="filters" data-views="p09-needs-list" data-views-for="needs-list"></div>
 
   <hb-view key="list" label="Список" icon="list" selected>
     <hb-col-table data-pin data-cols sortable id="needs-list" label="Требуется сотрудник" min-width="1150px">

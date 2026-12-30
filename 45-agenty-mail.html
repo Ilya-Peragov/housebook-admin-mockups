@@ -5,7 +5,7 @@
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
-<p class="note">Дайджест и разовые письма агентам. <hb-info-tip text="Разовое письмо уходит всем агентам с переводом на язык каждого получателя. Дайджест-напоминание: расписание, содержание, очередь, ошибки и статистика. Отправленное письмо вернуть нельзя."></hb-info-tip></p>
+<p class="note">Дайджест и разовые письма агентам. <hb-info-tip text="Разовое письмо уходит всем агентам на языке получателя, отправленное не вернуть. Здесь же расписание, очередь, ошибки и статистика дайджеста."></hb-info-tip></p>
 
 <hb-tabs label="Рассылка и дайджест">
   <hb-tab panel="mail-digest" selected>Дайджест</hb-tab>
@@ -135,6 +135,7 @@
   <div id="dg-sends" class="stack" hidden>
     <hb-panel title="Последние отправки" tip="Показаны последние 50 отправок.">
       <hb-list-filter-bar search="Агент или тема" for="dg-sends-list" label="Поиск по отправкам"></hb-list-filter-bar>
+  <div data-views="p45-dg-sends-list" data-views-for="dg-sends-list"></div>
       <hb-col-table id="dg-sends-list" label="Лог отправок" sortable min-width="900px">
         <hb-col key="when" label="Когда" width="170px"></hb-col>
         <hb-col key="agent" label="Агент" primary width="minmax(180px, 1fr)"></hb-col>
@@ -155,6 +156,7 @@
     <div class="ov-grid">
     <hb-panel title="Последние события" tip="Показаны последние 200 событий.">
       <hb-list-filter-bar search="Агент или ссылка" for="dg-events-list" label="Поиск по событиям"></hb-list-filter-bar>
+  <div data-views="p45-dg-events-list" data-views-for="dg-events-list"></div>
       <hb-col-table id="dg-events-list" label="События дайджеста" sortable min-width="640px">
         <hb-col key="when" label="Когда" width="170px"></hb-col>
         <hb-col key="ev" label="Событие" width="190px"></hb-col>
@@ -183,6 +185,7 @@
       <hb-filter label="Статус" all="Любой статус"><hb-option>Открыли</hb-option><hb-option>Только автозагрузка</hb-option><hb-option>Не открыли</hb-option></hb-filter>
       <button slot="trail" type="button" class="btn" data-open="dg-csv" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button>
     </hb-list-filter-bar>
+  <div slot="filters" data-views="p45-dg-mail-list" data-views-for="dg-mail-list"></div>
     <hb-kpi-grid cols="4">
       <hb-kpi label="Отправлено" value="412" note="за 30 дней" data-cnt-sum="mail.sentN"></hb-kpi>
       <hb-kpi label="Открыто" value="186" note="45 % уникальных" ring="45"></hb-kpi>
@@ -307,13 +310,13 @@
 <div data-mock-only>
 <h2>Состояния макета</h2>
 <div class="stack">
-  <hb-empty kind="genuine" icon="mail" title="Очередь пуста" compact></hb-empty>
-  <hb-empty kind="genuine" icon="circle-check" title="Ошибок за последнее время нет" compact></hb-empty>
-  <hb-empty kind="genuine" icon="send" title="Отправок пока не было" compact></hb-empty>
-  <hb-empty kind="genuine" icon="activity" title="Событий пока не было" compact></hb-empty>
-  <hb-empty kind="filtered" icon="search-x" title="По фильтрам писем нет" compact></hb-empty>
-  <hb-empty kind="restricted" icon="lock" title="Рассылка недоступна вашей роли" compact></hb-empty>
-  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить данные дайджеста" compact></hb-empty>
+  <hb-empty kind="genuine" icon="mail" title="Очередь пуста" compact>Здесь появятся письма перед отправкой.</hb-empty>
+  <hb-empty kind="genuine" icon="circle-check" title="Ошибок за последнее время нет" compact>Здесь появятся письма, не дошедшие до адресата.</hb-empty>
+  <hb-empty kind="genuine" icon="send" title="Отправок пока не было" compact>Здесь появятся отправленные письма.</hb-empty>
+  <hb-empty kind="genuine" icon="activity" title="Событий пока не было" compact>Здесь появятся события доставки.</hb-empty>
+  <hb-empty kind="filtered" icon="search-x" title="По фильтрам писем нет" compact>Измените запрос или снимите фильтры.</hb-empty>
+  <hb-empty kind="restricted" icon="lock" title="Рассылка недоступна вашей роли" compact>Доступ даёт администратор.</hb-empty>
+  <hb-empty kind="error" icon="triangle-alert" title="Не удалось загрузить данные дайджеста" compact>Обновите страницу.</hb-empty>
   <hb-loading shape="table" rows="4"></hb-loading>
 </div>
 </div>

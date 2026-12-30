@@ -89,7 +89,7 @@
       var box = b.closest(".bub") || b.parentNode;
       b.remove(); box.style.outline = ""; box.style.color = "";
       var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), t;
-      while ((t = w.nextNode())) if (/не отправлено/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace("не отправлено", "отправлено");
+      while ((t = w.nextNode())) if (/не отправлено/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/не отправлено(: Битрикс не принял ответ)?/, "отправлено");
     });
     try { sessionStorage.setItem("hbmock-resent", "1"); } catch (e) { /* без хранилища пометка вернётся после перезагрузки */ }
     if (window.HBLive) HBLive.toast("Сообщение отправлено клиенту");
@@ -110,15 +110,20 @@
   function chanName(cs) { var c = cs.querySelector(".cs__value, [data-cs-value], .cs__btn"); return c ? c.textContent.trim().split("\n")[0] : ""; }
   function chanLine(b) {
     if (!b.cs) return;
-    var n = chanName(b.cs), who = (b.root.querySelector(".dh b, h2") || {}).textContent || "агенту", line = b.root.querySelector("[data-a501-to]");
+    var n = chanName(b.cs), line = b.root.querySelector("[data-a501-to]");
+    var head = Array.prototype.filter.call(b.root.querySelectorAll(".dh b, h2"), function (x) { return x.getClientRects().length && x.textContent.trim(); })[0];
+    var who = head ? head.textContent.trim() : "собеседнику";
+    var role = head && /Клиент/.test(b.root.textContent.split(who)[1].slice(0, 30)) ? "клиент" : "агент";
+    if (b.root.id === "ag-conv") role = "агент";
     var ta = Array.prototype.filter.call(b.root.querySelectorAll(".cc-chat textarea, #ag-reply"), function (x) { return x.getClientRects().length; });
     if (!line) { line = document.createElement("p"); line.className = "note"; line.setAttribute("data-a501-to", ""); b.cs.parentNode.appendChild(line); }
     var hid = document.getElementById("ag-chan"); if (hid) hid.value = n;
-    var t = "Уйдёт: " + who.trim() + ", " + n; if (line.textContent !== t) line.textContent = t;
+    var t = "Уйдёт: " + who + " (" + role + "), " + n; if (line.textContent !== t) line.textContent = t;
     ta.forEach(function (x) { x.placeholder = "Ответ в " + n; });
     /* окна нет: поле закрыто, названа причина и другой канал (HBR-501 №9) */
     var picked = Array.prototype.filter.call(b.cs.querySelectorAll(".cs__opt"), function (o) { return o.textContent.trim().indexOf(n) === 0 && /окна нет|окно закрыто/.test(o.textContent); })[0];
     var shut = !!picked, stop = b.root.querySelector("[data-a501-shut]");
+    line.hidden = shut; /* при закрытом окне причину называет строка ниже */
     ta.forEach(function (x) {
       x.disabled = shut;
       var send = x.closest(".mcomp") || x.closest(".stack");
@@ -148,6 +153,15 @@
     if (o) o.click();
     setTimeout(function () { chanLine(b); }, 100);
   });
+  /* строка получателя видна сразу, а не только после смены канала (HBR-501 №9) */
+  function chanAll() {
+    document.querySelectorAll("#pp-detail, #ag-conv[open]").forEach(function (d) {
+      var b = chanBox({ closest: function () { return d; } });
+      if (b.cs) chanLine(b);
+    });
+  }
+  document.addEventListener("click", function () { setTimeout(chanAll, 200); });
+  setTimeout(chanAll, 1200); setTimeout(chanAll, 3000);
   document.addEventListener("hb-send", function (e) {
     var b = chanBox(e.target); if (!b.cs) return;
     var th = e.target.closest(".cc-chat").querySelector(".thread");
@@ -197,6 +211,8 @@
     var text = (e.detail && e.detail.text) || "";
     if (!text) return;
     pending = { form: form, text: text };
+    /* поле очищается после отправки: до согласия в окне текст остаётся на месте */
+    setTimeout(function () { var ta = form.querySelector("textarea"); if (ta) { ta.value = text; ta.dispatchEvent(new Event("input", { bubbles: true })); } }, 0);
     var box = dlg.querySelector("[data-a501-text]");
     if (!box) { var h = dlg.querySelector("[data-live-only]"); box = document.createElement("span"); box.setAttribute("data-a501-text", ""); h.parentNode.appendChild(box); }
     box.textContent = " Текст: «" + text + "»";
@@ -206,8 +222,25 @@
     var b = e.target.closest && e.target.closest("#cl-send .btn--acc, [data-hb-confirm=cl-send] .btn--acc");
     if (!b || !pending) return;
     var p = pending; pending = null;
-    setTimeout(function () { p.form.__ok = true; p.form.dispatchEvent(new CustomEvent("hb-send", { bubbles: true, detail: { text: p.text, files: [] } })); }, 50);
+    setTimeout(function () {
+      p.form.__ok = true; p.form.dispatchEvent(new CustomEvent("hb-send", { bubbles: true, detail: { text: p.text, files: [] } }));
+      var ta = p.form.querySelector("textarea"); if (ta) { ta.value = ""; ta.dispatchEvent(new Event("input", { bubbles: true })); }
+    }, 50);
   }, true);
+  /* над полем ответа клиенту названы получатель и канал (HBR-501 №11) */
+  function clientTo() {
+    if (!/27-perepiski-clients/.test(location.pathname)) return;
+    document.querySelectorAll(".mcomp").forEach(function (f) {
+      if (!f.getClientRects().length) return;
+      var name = (f.closest(".cc-chat") || f.parentNode).querySelector("b");
+      var line = f.parentNode.querySelector(":scope > [data-a501-to]");
+      if (!line) { line = document.createElement("p"); line.className = "note"; line.setAttribute("data-a501-to", ""); f.parentNode.insertBefore(line, f); }
+      var t = "Уйдёт: " + (name ? name.textContent.trim() + " (клиент)" : "клиенту") + ", WhatsApp с линии страны";
+      if (line.textContent !== t) line.textContent = t;
+    });
+  }
+  document.addEventListener("click", function () { setTimeout(clientTo, 200); });
+  setTimeout(clientTo, 1200); setTimeout(clientTo, 3000);
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-a501-reply]");
     if (!b) return;
@@ -369,9 +402,25 @@
     var b = document.querySelector('[data-act="tab:cs-client"]');
     if (b) b.click();
   }, 1800);
+  /* уведомление о человеке открывает его диалог (?dlg=), а не общий список */
+  var dlg = /[?&]dlg=(\w+)/.exec(location.search);
+  if (dlg) setTimeout(function () { var r = document.querySelector('#pp-list > .hbct__row[data-ent="dlg:' + dlg[1] + '"]'); if (r) r.click(); }, 1200);
+  /* в сообщении о возврате из спама и одобрении есть «Открыть» (HBR-501 №6) */
+  var picked = "";
+  document.addEventListener("click", function (e) {
+    var own = e.target.closest && e.target.closest("[data-ent]");
+    if (own && /^(req|app):/.test(own.getAttribute("data-ent"))) picked = own.getAttribute("data-ent");
+    var ent = picked;
+    /* действие идёт после окна подтверждения, поэтому сообщение ищется после каждого нажатия */
+    if (ent) [300, 900, 1800].forEach(function (ms) { setTimeout(function () {
+      var t = [].slice.call(document.querySelectorAll(".hbl-toasts .toast")).pop();
+      if (t && /снова в работе|вернулась в|одобрен/i.test(t.textContent) && !t.querySelector("[data-card]"))
+        t.querySelector(".toast__t").insertAdjacentHTML("afterend", ' <a class="btn btn--s" data-card="' + ent + '" href="22-zayavki-card-request.html?card=' + ent + '">Открыть</a>');
+    }, ms); });
+  }, true);
   /* колокольчик и личные пункты меню (HBR-501 №35) */
   var NEWS = {
-    admin: [["09:41", "Марат Алиев просит человека", "Ответить", "26-perepiski-all.html"], ["09:20", "Партнёр не принял заявку в срок: HB-30161", "Передать", "23-zayavki-card-cs.html?card=app:HB-30161"], ["08:55", "Вам назначена заявка HB-30141", "Открыть", "23-zayavki-card-cs.html?card=app:HB-30141"]],
+    admin: [["09:41", "Марат Алиев просит человека", "Ответить", "26-perepiski-all.html?dlg=d2"], ["09:20", "Партнёр не принял заявку в срок: HB-30161", "Передать", "23-zayavki-card-cs.html?card=app:HB-30161"], ["08:55", "Вам назначена заявка HB-30141", "Открыть", "23-zayavki-card-cs.html?card=app:HB-30141"]],
     rpo: [["08:20", "Партнёру закрыт вход, его заявки ждут другого партнёра", "Открыть", "30-partnery-list.html"], ["09:20", "Партнёр не принял заявку в срок: HB-30161", "Передать", "23-zayavki-card-cs.html?card=app:HB-30161"], ["08:40", "Запрос на переоткрытие ждёт решения", "Открыть", "18-zayavki-reopen.html"]],
     mpo: [["08:20", "Партнёру закрыт вход, его заявки ждут другого партнёра", "Открыть", "30-partnery-list.html"], ["09:05", "Андрей Морозов ждёт ответа по показу", "Ответить", "23-zayavki-card-cs.html?card=app:HB-30141&write=1"], ["08:55", "Вам назначена заявка HB-30160", "Открыть", "23-zayavki-card-cs.html?card=app:HB-30160"]],
     fin: [["09:30", "Заявки на выплату ждут проверки", "Открыть", "57-dengi-payouts-approval.html"], ["08:10", "Комиссия не оплачена в срок", "Открыть", "53-dengi-receipts.html"]],
@@ -394,7 +443,38 @@
       return text.indexOf(w) >= 0 && Object.keys(st.fields || {}).concat(Object.keys(st.events || {})).some(function (k) { return k.indexOf(DONE[w]) === 0; });
     });
   }
-  function news() { var done = seen(); return (NEWS[roleNow()] || []).filter(function (n) { return done.indexOf(roleNow() + n[1]) < 0 && !handled(n[1]); }); }
+  /* виды уведомлений: [слова из строки, название, почему нельзя отключить ("" - необязательное)] */
+  var KINDS = [
+    ["просит человека", "Клиент просит человека", "срочное: человек ждёт"], ["не принял", "Партнёр не принял заявку в срок", "срочное: идёт срок"],
+    ["закрыт вход", "Заявки партнёра без входа", "срочное: заявки без хозяина"], ["ждёт ответа", "Клиент ждёт ответа", "срочное: человек ждёт"],
+    ["выплат", "Выплаты ждут вас", "обязательное: деньги"], ["Комиссия", "Комиссия не оплачена", "обязательное: деньги"],
+    ["Реквизиты", "Реквизиты на проверке", "обязательное: деньги"], ["не отвечает", "Источник заявок не отвечает", "срочное: теряются заявки"],
+    ["ждут проверки", "Проекты на проверке", ""], ["вернули проект", "Проект вернули на правку", ""], ["на согласовании", "Материалы на согласовании", ""],
+    ["допуск", "Медиапартнёр просит допуск", ""], ["рекламной связке", "Ошибки рекламы", ""], ["разборы", "Новые разборы переписок", ""]
+  ];
+  function kind(text) { return KINDS.filter(function (k) { return text.indexOf(k[0]) >= 0; })[0]; }
+  function muted() { try { return JSON.parse(localStorage.getItem("hbmock-mute-" + roleNow()) || "[]"); } catch (e) { return []; /* silent-ok: без хранилища всё включено */ } }
+  function news() {
+    var done = seen(), off = muted();
+    return (NEWS[roleNow()] || []).filter(function (n) { var k = kind(n[1]); return done.indexOf(roleNow() + n[1]) < 0 && !handled(n[1]) && !(k && !k[2] && off.indexOf(k[1]) >= 0); });
+  }
+  function noticeSettings() {
+    var list = (NEWS[roleNow()] || []).map(function (n) { return kind(n[1]); }).filter(Boolean).concat([["", "Утренняя сводка", ""]]), off = muted(), names = {};
+    list = list.filter(function (k) { return names[k[1]] ? false : (names[k[1]] = true); });
+    return '<h3 class="h4">Уведомления</h3><ul class="notices">' + list.map(function (k) {
+      return '<li><label class="switch"><input type="checkbox" role="switch" data-a501-mute="' + k[1] + '"' + (k[2] || off.indexOf(k[1]) < 0 ? " checked" : "") + (k[2] ? " disabled" : "") + "><span>" + k[1] + "</span></label>" +
+        (k[2] ? '<span class="note">Всегда, ' + k[2] + "</span>" : "") + "</li>";
+    }).join("") + "</ul>";
+  }
+  document.addEventListener("change", function (e) {
+    var i = e.target;
+    if (!i.matches || !i.matches("[data-a501-mute]")) return;
+    var name = i.getAttribute("data-a501-mute"), off = muted().filter(function (x) { return x !== name; });
+    if (!i.checked) off.push(name);
+    localStorage.setItem("hbmock-mute-" + roleNow(), JSON.stringify(off));
+    bellCount();
+    if (window.HBLive) HBLive.toast(name + ": " + (i.checked ? "включено" : "выключено"));
+  });
   function bellCount() {
     var n = news().length;
     document.querySelectorAll("[data-shell-bell]").forEach(function (b) {
@@ -425,17 +505,34 @@
       e.preventDefault(); e.stopPropagation();
       var list = news();
       panel("Уведомления", list.length ? list.map(function (n) { return '<div class="stack stack--s"><p><span class="note">' + n[0] + "</span> " + n[1] + '</p><div><a class="btn btn--s" data-a501-news="' + n[1] + '" href="' + n[3] + '">' + n[2] + "</a></div></div>"; }).join("") : "<p>Новых уведомлений нет</p>");
+      document.querySelector("#a501-panel .row--gap:last-child").insertAdjacentHTML("beforeend", '<button type="button" class="btn btn--quiet" data-a501-setup>Настроить</button>');
       return;
     }
+    if (t.closest("[data-a501-setup]")) { panel("Настройка уведомлений", noticeSettings()); return; }
     var p = t.closest("[data-shell-personal], [data-shell-logout]");
     if (!p) return;
     e.preventDefault(); e.stopPropagation();
     var name = p.textContent.trim(), who = (window.HBShell && HBShell.ROLE_NAME[roleNow()]) || "";
     if (/Обратная/.test(name)) panel("Что не так", '<p class="note">Страница: ' + location.pathname.split("/").pop() + '</p><textarea class="textarea" rows="4" aria-label="Что не так"></textarea><div><button type="button" class="btn btn--acc" data-a501-fb>Отправить</button></div>');
-    else if (/аккаунт/.test(name)) panel("Мой аккаунт", "<p>" + (myName() || who) + "</p><p>" + MAIL[roleNow()] + "@example.com</p><p>" + who + '</p><div><button type="button" class="btn" data-a501-pass>Сменить пароль</button></div>');
-    else if (/Гид/.test(name)) panel("Гид по платформе", "<ol><li>Обзор и мои дела</li><li>Заявки и карточка</li><li>Переписки</li><li>Партнёры и агенты</li><li>Деньги и выплаты</li></ol>");
+    else if (/аккаунт/.test(name)) panel("Мой аккаунт", "<p>" + (myName() || who) + "</p><p>" + MAIL[roleNow()] + "@example.com</p><p>" + who + '</p><div><button type="button" class="btn" data-a501-pass>Сменить пароль</button></div>' + noticeSettings());
+    else if (/Гид/.test(name)) guide();
     else panel("Выйти", "<p>В макете вход не настоящий: вы остаётесь в системе.</p>");
   }, true);
+  /* гид: разделы из меню роли с поиском по названию раздела и вкладки */
+  function guide() {
+    var S = window.HBShell, r = S.role();
+    var items = S.visibleSections(r).map(function (sec) {
+      var tabs = S.openTabs(sec, r);
+      return '<li data-words="' + (sec.title + " " + tabs.map(function (t) { return t.title; }).join(" ")).toLowerCase() + '"><a href="' + tabs[0].file + '">' + sec.title + '</a> <span class="note">' + tabs.map(function (t) { return t.title; }).join(", ") + "</span></li>";
+    }).join("");
+    panel("Гид по платформе", '<input class="input" type="search" aria-label="Найти в гиде" placeholder="Найти раздел" data-a501-guide><ul>' + items + '</ul><p class="note" data-a501-none hidden>Ничего не найдено</p>');
+  }
+  document.addEventListener("input", function (e) {
+    if (!e.target.matches || !e.target.matches("[data-a501-guide]")) return;
+    var q = e.target.value.trim().toLowerCase(), any = false, box = e.target.closest("dialog");
+    box.querySelectorAll("li[data-words]").forEach(function (li) { li.hidden = li.getAttribute("data-words").indexOf(q) < 0; any = any || !li.hidden; });
+    box.querySelector("[data-a501-none]").hidden = any;
+  });
   function myName() { var d = window.HBLIVE_DATA; return (d && d.people && d.people[roleNow()]) || ""; }
   /* отчёты: совет можно поручить прямо из разбора и из «Заявок без дела» (HBR-501 №36) */
   var WHO = { admin: "Анна Петрова", rpo: "Илья Волков", mpo: "Сергей Ким" }, lastConv = "";

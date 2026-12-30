@@ -674,4 +674,164 @@
 
   window.HBMock = { ROLES: ROLES, role: role, applyRole: applyRole, applyRoleEls: applyRoleEls, card: CARD, embed: EMBED, syncHead: syncHead, closeCardOf: closeCardOf, slice: slice, openCard: openCard };
   document.addEventListener("DOMContentLoaded", function () { strip(); wire(); applyRole(); });
+
+  /* выбранная вкладка страницы пишется в адрес (?t=панель): «Назад» и перезагрузка открывают её же, читает shell.js */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest('.kab__page [role="tab"][aria-controls]');
+    if (!t || t.closest("dialog") || EMBED) return;
+    var u = new URL(location.href);
+    u.searchParams.set("t", t.getAttribute("aria-controls"));
+    history.replaceState(history.state, "", u);
+  });
+
+  /* при открытии видно, по чему упорядочен список (страницы 47-95): стрелка у колонки, по которой строки уже стоят
+     (сначала даты: новое сверху); ни по одной не стоят - сортируем по дате, иначе по названию */
+  function defaultSort() {
+    var n = /\/(\d\d)-/.exec(location.pathname);
+    if (!n) return;
+    var MONTHS = "янв фев мар апр мая июн июл авг сен окт ноя дек".split(" ");
+    document.querySelectorAll(".kab__page .hbct").forEach(function (t) {
+      var head = t.querySelector(":scope > .hbct__head");
+      if (!head || head.querySelector("[aria-sort]")) return;
+      var rows = Array.prototype.filter.call(t.querySelectorAll(":scope > .hbct__row"), function (r) { return !r.hidden; });
+      var cols = Array.prototype.map.call(head.children, function (h, i) { return { h: h, i: i, b: h.querySelector(".sort") }; }).filter(function (c) { return c.b; });
+      if (rows.length < 2 || !cols.length) return;
+      var val = function (r, i) {
+        var c = r.children[i];
+        if (!c) return "";
+        /* дата на экране важнее ключа сортировки: стрелка должна совпадать с тем, что видно */
+        var seen = c.textContent.replace(/(\d\d)\.(\d\d)\.(20\d\d)/g, "$3-$2-$1").replace(/(\d{1,2})\s(янв|фев|мар|апр|мая|июн|июл|авг|сен|окт|ноя|дек)\s(20\d\d)/g, function (m, d, mo, y) { return y + "-" + String(100 + MONTHS.indexOf(mo) + 1).slice(1) + "-" + String(100 + +d).slice(1); }).trim();
+        return /^20\d\d-/.test(seen) ? seen : (c.getAttribute("data-sort") || seen);
+      };
+      var ordered = function (c, sign) { return rows.every(function (r, k) { return !k || val(rows[k - 1], c.i).localeCompare(val(r, c.i), "ru", { numeric: true }) * sign <= 0; }); };
+      var varies = function (c) { return rows.some(function (r) { return val(r, c.i) !== val(rows[0], c.i); }); };
+      var date = cols.filter(function (c) { return /^20\d\d-/.test(val(rows[0], c.i)); });
+      var pick = null, dir = "";
+      date.concat(cols).some(function (c) {
+        if (!varies(c)) return false;
+        if (ordered(c, -1)) { pick = c; dir = "descending"; } else if (ordered(c, 1)) { pick = c; dir = "ascending"; }
+        return !!pick;
+      });
+      if (pick) { pick.h.setAttribute("aria-sort", dir); var u = pick.b.querySelector("use"); if (u) u.setAttribute("href", "#i-arrow-up"); return; } /* вниз стрелку переворачивает стиль кита */
+      t.__noSave = true;
+      var c = date[0] || cols[0];
+      c.b.click(); if (date[0]) c.b.click();
+      t.__noSave = false;
+    });
+  }
+  window.addEventListener("load", function () { setTimeout(defaultSort, 1200); });
+
+  /* поля источника: видно только поле выбранного «Из чего» (A42) */
+  function srcFields(seg) {
+    var box = seg.closest("dialog, form, .card") || document, on = seg.querySelector('[aria-pressed="true"]');
+    box.querySelectorAll("[data-src]").forEach(function (f) { f.hidden = !on || f.getAttribute("data-src") !== on.getAttribute("data-value"); });
+  }
+  function srcAll() { document.querySelectorAll('.seg[aria-label="Из чего"]').forEach(srcFields); }
+  document.addEventListener("click", function () { setTimeout(srcAll, 0); });
+  window.addEventListener("load", function () { setTimeout(srcAll, 300); });
+
+  /* клавиатура и автозамена по смыслу поля (A34), страницы 47-95 */
+  window.addEventListener("load", function () {
+    var n = /\/(\d\d)-/.exec(location.pathname);
+    if (!n || +n[1] < 47) return;
+    setTimeout(function () {
+      document.querySelectorAll(".field input").forEach(function (i) {
+        var l = ((i.closest(".field").querySelector("label") || {}).textContent || "").trim();
+        var code = /почта|^имя|фамилия|получатель|iban|swift|номер|кампания|адрес/i.test(l);
+        if (/телефон|whatsapp/i.test(l)) i.setAttribute("inputmode", "tel");
+        if (/почта/i.test(l)) { i.type = "email"; i.setAttribute("autocapitalize", "none"); }
+        if (/iban|swift/i.test(l)) i.setAttribute("autocapitalize", "characters");
+        if (code) { i.spellcheck = false; i.setAttribute("autocorrect", "off"); }
+      });
+    }, 300);
+  });
+
+  /* соседние флажки читаются как одна группа (A85), страницы 47-80 */
+  window.addEventListener("load", function () {
+    var n = /\/(\d\d)-/.exec(location.pathname);
+    if (!n || +n[1] < 47 || +n[1] > 80) return;
+    setTimeout(function () {
+      document.querySelectorAll("label.check").forEach(function (l) {
+        var box = l.parentElement;
+        if (box.closest("fieldset, [role=group]") || box.querySelectorAll(":scope > label.check").length < 2) return;
+        var head = box.closest("dialog, .card, section");
+        var name = head && head.querySelector("h2, h3, .panel__t");
+        box.setAttribute("role", "group");
+        if (name) box.setAttribute("aria-label", name.textContent.trim());
+      });
+    }, 300);
+  });
+
+  /* один статус, один цвет на всех страницах (A66): словарь «слово - тон» поверх разметки и данных */
+  var TONES = { "Активен": "ok", "Активна": "ok", "В работе": "ok", "Отправлена": "ok", "Готово": "ok", "Ожидает": "warn", "Отказ": "err", "Закрыт": "done", "На паузе": "muted" };
+  var toneQueued = false;
+  /* числовые даты в подписях и фразах пишем с месяцем словом (A75); поля ввода не трогаем */
+  var MON = "янв фев мар апр мая июн июл авг сен окт ноя дек".split(" ");
+  var NUMDATE = /(^|[^\d.,])(0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2])(\.(20\d\d))?(?![\d.,]*\d|\s?(?:%|USD|EUR|THB|м²|тыс|млн))/g;
+  function datesWords() {
+    var box = document.querySelector(".kab__page");
+    if (!box) return;
+    var w = document.createTreeWalker(box, 4), t, list = [];
+    while ((t = w.nextNode())) { NUMDATE.lastIndex = 0; if (NUMDATE.test(t.data) && !t.parentElement.closest(".mock-notes,textarea,script,style,.dpick,code")) list.push(t); }
+    list.forEach(function (n) {
+      n.data = n.data.replace(NUMDATE, function (m, pre, d, mo, y, year) { return pre + +d + " " + MON[mo - 1] + (year ? " " + year : ""); });
+    });
+  }
+  function toneAll() {
+    toneQueued = false;
+    datesWords();
+    /* обрезанный заголовок плитки читается по наведению (A98) */
+    document.querySelectorAll(".kab__page [class*=kpi] [class*=label], .kab__page .kpi__l").forEach(function (e) {
+      if (!e.title && e.scrollWidth > e.clientWidth + 1) e.title = e.textContent.trim();
+    });
+    /* значения-меню называют запись (A32) */
+    document.querySelectorAll(".kab__page .hbct__row button.hbval:not([data-named])").forEach(function (b) {
+      var name = b.closest(".hbct__row").querySelector(".hbct__l1"), al = b.getAttribute("aria-label");
+      if (!al || !name || !name.textContent.trim()) return;
+      b.setAttribute("aria-label", al + ", " + name.textContent.trim());
+      b.setAttribute("data-named", "");
+    });
+    /* почему стрелка порядка не нажимается (A109) */
+    document.querySelectorAll('button[disabled][aria-label^="Выше"], button[disabled][aria-label^="Ниже"]').forEach(function (b) {
+      if (!b.title) b.title = /^Выше/.test(b.getAttribute("aria-label")) ? "Уже первое" : "Уже последнее";
+    });
+    document.querySelectorAll(".kab__page .badge:not(.hbval):not(.badge--n), dialog .badge:not(.hbval):not(.badge--n)").forEach(function (b) {
+      var t = TONES[b.textContent.trim()];
+      if (!t || b.classList.contains("badge--" + t)) return;
+      ["ok", "warn", "err", "done", "muted", "info"].forEach(function (x) { b.classList.remove("badge--" + x); });
+      b.classList.add("badge--" + t);
+    });
+  }
+  window.addEventListener("load", function () {
+    setTimeout(toneAll, 300);
+    new MutationObserver(function () { if (!toneQueued) { toneQueued = true; setTimeout(toneAll, 100); } }).observe(document.body, { childList: true, subtree: true });
+  });
+
+  /* одинаковые подписи ссылок называют предмет (A53): «Открыть» читается как «Открыть: название строки» */
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      var by = {};
+      document.querySelectorAll(".kab__page a[href], dialog a[href]").forEach(function (a) {
+        var t = a.textContent.trim();
+        if (t && !a.getAttribute("aria-label")) (by[t] = by[t] || []).push(a);
+      });
+      Object.keys(by).forEach(function (t) {
+        var list = by[t];
+        if (list.length < 2 || list.every(function (a) { return a.getAttribute("href") === list[0].getAttribute("href"); })) return;
+        list.forEach(function (a) {
+          var row = a.closest(".hbct__row, tr, li, .kb__card");
+          var first = row && row.querySelector(".hbct__l1, b, h3, td");
+          var name = first && first !== a ? first.textContent.trim() : "";
+          if (!name && a.target === "_blank") name = "во внешней системе";
+          if (name && name !== t) a.setAttribute("aria-label", t + ": " + name);
+        });
+      });
+    }, 900);
+  });
+
+  /* подвал списка: в макете загружена только первая страница, стрелка говорит об этом (A80) */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest('.clfoot [aria-label="Вперёд"]');
+    if (b && window.HBLive && !/\/(06|79)-/.test(location.pathname)) window.HBLive.run("toast:В макете загружена только первая страница", b);
+  });
 })();

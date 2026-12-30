@@ -8,7 +8,7 @@
 <p class="note">Договорённости с партнёром по каждой стране. <hb-info-tip text="Состояние договора, роялти, маркетинговый бюджет, бесплатные аккаунты CRM и срок. Метка «Запрещено» означает, что искать в стране новых партнёров нельзя по договору со стратегическим партнёром, а не что мы этого не хотим."></hb-info-tip></p>
 
 <hb-panel title="Требует действия">
-  <hb-col-table id="terms-attn" label="Условия, где нужно действие" min-width="600px">
+  <hb-col-table id="terms-attn" sortable label="Условия, где нужно действие" min-width="600px">
     <hb-col key="c0" label="Страна" width="minmax(160px, 1fr)" primary></hb-col>
     <hb-col key="c1" label="Что случилось" width="minmax(240px, 2fr)"></hb-col>
     <hb-col key="c2" label="" width="220px"></hb-col>
@@ -20,7 +20,7 @@
 <p class="note">Открыто 4 из 8 стран. Договор подписан: <span data-cnt="terms.contract=signed">2</span> из 5 стран с условиями, не заведены условия у <span data-cnt="terms.created=0">3</span>.</p>
 
 
-<hb-notice tone="warn" icon="triangle-alert" title="Часть условий не показана" data-roles="admin fin rpo mpo">Не прочитаны записи стран ME и GE. <hb-info-tip text="В записи стоит значение, которого панель не знает. Это не значит, что условий нет: прочитать их не удалось. Передайте коды разработчику."></hb-info-tip></hb-notice>
+<hb-notice tone="warn" icon="triangle-alert" title="Часть условий не показана" data-roles="admin fin rpo mpo">Не прочитаны записи стран ME и GE. <hb-info-tip text="Значение в записи панели неизвестно, условия прочитать не удалось. Передайте коды разработчику."></hb-info-tip></hb-notice>
 
 <hb-panel title="Условия по странам" tip="Порядок строк: сначала то, что требует действия: истёкшие и расторгнутые договоры, затем требующие переподписания и истекающие, затем страны с договорным запретом">
   <hb-search-field placeholder="Поиск по стране" for="terms-table" data-roles="admin fin rpo mpo"></hb-search-field>
@@ -107,7 +107,7 @@
   </hb-col-table>
 </hb-panel>
 
-<hb-panel title="Условия не заведены" tip="Эти страны есть в справочнике коридоров, но условий по ним нет ни одной строки. Пустая строка означает «партнёра там пока нет», а не «работаем без ограничений». Для роли без права правки кнопки выключены.">
+<hb-panel title="Условия не заведены" tip="По этим странам справочника условий нет: партнёра там пока нет. Без права правки кнопки выключены.">
   <div class="row--gap">
     <button type="button" class="btn btn--s" data-open="terms-new" data-roles="admin rpo" data-ctx="terms:cy" data-show-if="terms:cy.created=0">Кипр</button>
     <button type="button" class="btn btn--s" data-open="terms-new" data-roles="admin rpo" data-ctx="terms:me" data-show-if="terms:me.created=0">Черногория</button>
@@ -122,9 +122,11 @@
   <p class="note">Статус «Подписан» включает автораздачу клиентов партнёру, любой другой передаёт клиентов отделу. Истёкший срок раздачу сам не останавливает.</p>
   <p class="note">Отмены нет: исправить можно только новой правкой. <hb-info-tip text="Письма, Telegram и Bitrix не затрагиваются. Если за время открытия окна условия изменил другой человек, сохранение откажет, список обновится, и правку нужно повторить."></hb-info-tip></p>
   <div class="hb-grid hb-grid--2">
-    <hb-select id="te-contract" label="Договор" data-f="$.contract" required><hb-option value="signed">Подписан</hb-option><hb-option value="sent">Отправлен</hb-option><hb-option value="resign" selected>Переподписать</hb-option><hb-option value="terminated">Расторгнут</hb-option></hb-select>
+    <h3 class="h4">Договор</h3>
+<hb-select id="te-contract" label="Договор" data-f="$.contract" required><hb-option value="signed">Подписан</hb-option><hb-option value="sent">Отправлен</hb-option><hb-option value="resign" selected>Переподписать</hb-option><hb-option value="terminated">Расторгнут</hb-option></hb-select>
     <hb-select id="te-search" label="Поиск партнёров" data-f="$.search" required><hb-option value="yes">Ищем</hb-option><hb-option value="careful" selected>Аккуратно</hb-option><hb-option value="no">Не ищем</hb-option><hb-option value="banned">Запрещено</hb-option></hb-select>
-    <hb-text-field id="te-royalty" label="Роялти" value="9% или 2 000 USD" data-f="$.royalty" data-f-as="value"></hb-text-field>
+    <h3 class="h4">Деньги</h3>
+<hb-text-field id="te-royalty" label="Роялти" value="9% или 2 000 USD" data-f="$.royalty" data-f-as="value"></hb-text-field>
     <hb-text-field id="te-mkt" label="Маркетинг" unit="в месяц" value="1 500 USD" data-f="$.marketing" data-f-as="value"></hb-text-field>
     <hb-number-field id="te-crm" label="Учётки CRM" hint="Бесплатные места" value="3" data-f="$.crm"></hb-number-field>
     <hb-date-pick id="te-signed" label="Дата подписания" value="2026-01-01" data-f="$.signed" past></hb-date-pick>
@@ -160,7 +162,7 @@
   <hb-loading shape="table" rows="4" label="Загружаем условия работы по странам."></hb-loading>
   <hb-notice tone="err" icon="circle-alert" title="Список не загружен">Это не значит, что условий нет.</hb-notice>
   <hb-empty kind="genuine" icon="inbox" title="Условий ещё нет"><span>Их заводит служебная загрузка или РПО. <hb-info-tip text="Условия заводит служебная загрузка либо руководитель партнёрского отдела из блока «Условия не заведены»."></hb-info-tip></span></hb-empty>
-  <hb-empty kind="filtered" title="Ничего не найдено"></hb-empty>
+  <hb-empty kind="filtered" title="Ничего не найдено">Измените запрос или снимите фильтры.</hb-empty>
   <hb-notice tone="ok" icon="check" title="Условия сохранены">Таиланд обновлён.</hb-notice>
   <hb-notice tone="warn" icon="triangle-alert" title="Условия изменил другой">Список обновлён, повторите правку.</hb-notice>
   <hb-notice tone="err" icon="circle-alert" title="Условия не сохранены">Ваша роль видит условия, но не меняет их.</hb-notice>

@@ -9,7 +9,7 @@
   <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42"></hb-fresh>
   <hb-info-tip text="Период по дате брони, страна, партнёр, договор, тег и показ отбирают строки списка; можно выбрать несколько стран и партнёров сразу."></hb-info-tip>
 </div>
-<p class="note">Реестр броней, только чтение. <hb-info-tip text="Одна строка - один договор проекта клиента с датой брони: кто что забронировал, до какого срока и какие документы приложены. Тег брони в учёте называется по-английски: Agreed to Paid Booking, Booking Agreement Signed, Booking Payment Completed, SPA (Main Agreement). Правки и выгрузки CSV здесь нет."></hb-info-tip></p>
+<p class="note">Реестр броней, только чтение. <hb-info-tip text="Строка - договор проекта с датой брони: кто, что, до какого срока и какие документы. Теги брони как в учёте, по-английски; правки и выгрузки здесь нет."></hb-info-tip></p>
 
 <hb-chips label="Отбор броней" data-roles="admin fin rpo mpo"><hb-option count="3" data-l-filter="bk-list|bk,prj,app,req.expiring=1&bk,prj,app,req.state=active" data-cnt="bk.expiring=1 & bk.state=active">Истекают за неделю</hb-option><hb-option count="1" data-l-filter="bk-list|bk,prj,app,req.noterm=1&bk,prj,app,req.state=active" data-cnt="bk.noterm=1 & bk.state=active">Без срока</hb-option></hb-chips>
 
@@ -17,11 +17,12 @@
   <hb-list-filter-bar slot="filters" data-roles="admin fin rpo mpo" search="Номер, клиент, проект" for="bk-list" label="Фильтры бронирований" data-l-search="client.name,number,title,sub">
     <hb-filter data-l-period="bdate" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
     <hb-filter data-l-field="cc" label="Страна" all="Все страны" multi><hb-option>ОАЭ</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option><hb-option>Португалия</hb-option><hb-option>Таиланд</hb-option><hb-option>Кипр</hb-option></hb-filter>
-    <hb-filter data-l-field="ptn" label="Партнёр" all="Все партнёры" multi><hb-option value="Emirates Homes LLC">Ахмед Рашид (Emirates Homes LLC)</hb-option><hb-option value="Costa Homes">Диего Руис (Costa Homes)</hb-option><hb-option value="Antalya Prime">Мехмет Языджи (Antalya Prime)</hb-option><hb-option value="Lisboa Homes">Жуан Силва (Lisboa Homes)</hb-option><hb-option value="Siam Estate Co.">Сомчай Вонг (Siam Estate Co.)</hb-option><hb-option value="Cyprus Prime">Андреас Георгиу (Cyprus Prime)</hb-option></hb-filter>
+    <hb-filter data-l-field="ptn" label="Партнёр" all="Все партнёры" multi><hb-option value="Cyprus Prime">Андреас Георгиу (Cyprus Prime)</hb-option><hb-option value="Emirates Homes LLC">Ахмед Рашид (Emirates Homes LLC)</hb-option><hb-option value="Costa Homes">Диего Руис (Costa Homes)</hb-option><hb-option value="Lisboa Homes">Жуан Силва (Lisboa Homes)</hb-option><hb-option value="Antalya Prime">Мехмет Языджи (Antalya Prime)</hb-option><hb-option value="Siam Estate Co.">Сомчай Вонг (Siam Estate Co.)</hb-option></hb-filter>
     <hb-filter data-l-field="contract" label="Договор" all="Любой договор"><hb-option value="draft">Черновик</hb-option><hb-option value="spa">Договор покупки (SPA)</hb-option><hb-option value="deal">Покупка</hb-option><hb-option value="lost">Отказ</hb-option></hb-filter>
     <hb-filter data-l-field="tag" label="Тег брони" all="Любой тег"><hb-option value="Agreed to Paid Booking">Согласен на платную бронь</hb-option><hb-option value="Booking Agreement Signed">Бронь подписана</hb-option><hb-option value="Booking Payment Completed">Платёж за бронь получен</hb-option><hb-option value="SPA (Main Agreement)">Основной договор покупки (SPA)</hb-option></hb-filter>
     <hb-filter data-l-field="viewing" label="Показ" all="Любой исход показа"><hb-option value="done">Показ состоялся</hb-option><hb-option value="cancel">Показ отменён</hb-option></hb-filter>
   </hb-list-filter-bar>
+  <div slot="filters" data-views="p20-bk-list" data-views-for="bk-list"></div>
 
   <hb-view key="list" label="Список" icon="list" selected>
     <hb-col-table data-cols data-pin id="bk-list" label="Бронирования" sortable min-width="1000px">

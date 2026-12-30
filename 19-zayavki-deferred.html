@@ -20,7 +20,7 @@
     <hb-option data-l-filter="df-list|" data-cnt="dconv,app,req,prj.status=waiting,work,postponed,pause,paused,deferred,closed,transferred" value="all" count="44" note="Разговоры и заявки на паузе">Всего</hb-option>
   </hb-stat-filters>
 
-  <hb-list-filter-bar slot="filters" search="Имя, телефон или номер заявки" for="df-list" label="Отбор строк" data-roles="admin fin rpo mpo mi"><hb-filter data-l-field="dueState" label="Срок" all="Любой"><hb-option value="overdue">Просрочено</hb-option><hb-option value="soon">Скоро</hb-option><hb-option value="ok">В срок</hb-option></hb-filter><hb-filter data-l-field="hasNext" label="Следующий шаг" all="Все"><hb-option value="0">Без следующего шага</hb-option><hb-option value="1">Шаг записан</hb-option></hb-filter><hb-filter data-l-field="owner" data-l-own label="Ответственный" all="Все"><hb-option value="-">Не назначен</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option><hb-option value="Елена Ким">Елена Ким</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option><hb-option value="Мария Соколова">Мария Соколова</hb-option></hb-filter>
+  <hb-list-filter-bar slot="filters" search="Имя, телефон или номер заявки" for="df-list" label="Отбор строк" data-roles="admin fin rpo mpo mi"><hb-filter data-l-field="dueState" label="Срок" all="Любой"><hb-option value="overdue">Просрочено</hb-option><hb-option value="soon">Скоро</hb-option><hb-option value="ok">В срок</hb-option></hb-filter><hb-filter data-l-field="hasNext" label="Следующий шаг" all="Все"><hb-option value="0">Без следующего шага</hb-option><hb-option value="1">Шаг записан</hb-option></hb-filter><hb-filter data-l-field="owner" data-l-own label="Ответственный" all="Все"><hb-option value="-">Не назначен</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option><hb-option value="Елена Ким">Елена Ким</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Мария Соколова">Мария Соколова</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option></hb-filter>
     <hb-filter data-l-text label="Откуда" all="Любая строка"><hb-option value="Разговор WhatsApp">Разговор WhatsApp</hb-option><hb-option value="Заявка на паузе">Заявка на паузе</hb-option></hb-filter>
     <hb-filter data-l-field="status" label="Состояние" all="Все состояния"><hb-option value="waiting">Ждёт нашего ответа</hb-option><hb-option value="work">В работе</hb-option><hb-option value="postponed||deferred">Отложил покупку</hb-option><hb-option value="pause||paused">Пауза</hb-option><hb-option value="closed">Закрыт</hb-option><hb-option value="transferred">Передан партнёру</hb-option></hb-filter>
     <hb-filter data-l-text label="Кто ведёт" all="Все исполнители"><hb-option value="Ведёт: Чарли">Чарли (AI-ассистент)</hb-option><hb-option value="Ведёт: Анна Петрова">Анна Петрова</hb-option><hb-option value="Ведёт: Илья Волков">Илья Волков</hb-option><hb-option value="Ведёт: Мария Соколова">Мария Соколова</hb-option><hb-option value="Ведёт: никто">Никто не назначен</hb-option></hb-filter>
@@ -30,6 +30,7 @@
     <hb-check slot="trail" label="Без ответа" data-l-check="noans=1"></hb-check>
     <hb-check slot="trail" label="Есть исключения" data-l-check="exception=1"></hb-check>
   </hb-list-filter-bar>
+  <div slot="filters" data-views="p19-df-list" data-views-for="df-list"></div>
   <p class="note" slot="notice"><b>Синхронизация неполная:</b> Без истории 2, с ошибкой связки 1, устаревших 3. Автопрогрев выключен. <hb-info-tip text="Платформа сама сообщений не отправляет."></hb-info-tip></p>
 
   <hb-col-table data-pin data-cols id="df-list" label="Отложили покупку" sortable min-width="1150px">
@@ -40,7 +41,7 @@
       <hb-col key="next" label="Следующий шаг" width="minmax(190px, 1fr)"></hb-col>
       <hb-col key="owner" label="Ответственный" data-narrow-off width="160px"></hb-col>
       <hb-col key="state" label="Состояние" width="minmax(220px, 1.2fr)"></hb-col>
-      <hb-col key="pause" label="Возврат и причина паузы" width="minmax(200px, 1.2fr)"></hb-col>
+      <hb-col key="pause" label="Возврат" width="minmax(200px, 1.2fr)"></hb-col>
       <hb-col key="from" label="Откуда" width="minmax(130px, 0.7fr)" data-off></hb-col>
       <hb-col key="ask" label="Обращение" width="minmax(260px, 1.6fr)" data-off></hb-col>
       <hb-col key="ready" label="Готовность" width="minmax(170px, 1fr)" data-off></hb-col>
@@ -88,7 +89,7 @@
         <button slot="action" type="button" class="btn btn--s" data-open="df-exc-resolve" data-roles="admin rpo mpo mi" data-view="fin">Разобрано</button>
       </hb-notice>
       <hb-notice tone="warn" icon="triangle-alert" title="Без ответа" data-ent="dconv:c3" data-show-if="$.exception=1">
-        Клиенту никто не ответил. <hb-info-tip text="Имя не получено. Ведёт: никто не назначен. Найдено недельным обходом 12.12.2026 09:55."></hb-info-tip>
+        Клиенту никто не ответил. <hb-info-tip text="Имя не получено, никто не назначен. Найдено недельным обходом 12.12.2026 09:55."></hb-info-tip>
         <button slot="action" type="button" class="btn btn--s" data-open="df-exc-resolve" data-roles="admin rpo mpo mi" data-view="fin">Разобрано</button>
       </hb-notice>
     </hb-disclose>
@@ -114,7 +115,7 @@
 
 <div data-roles="admin fin rpo mpo mi"><hb-disclose summary="Сводка по прогреву">
 <hb-panel>
-  <hb-sec-head title="Сводка по прогреву" tip="Только абсолютные числа, без процентов. Готовность и доступность автомату в сумме дают все 40 разговоров реестра. Движение считается за 7 дней."></hb-sec-head>
+  <hb-sec-head title="Сводка по прогреву" tip="Только абсолютные числа за 7 дней. Готовность и доступность автомату в сумме дают все 40 разговоров реестра."></hb-sec-head>
   <hb-kpi-grid cols="4">
     <p class="note">За 7 дней: новых обращений 12, разговоров с сообщениями клиента 19, передач партнёру 3.</p>
     
@@ -189,7 +190,7 @@
         <hb-fact label="Канал">WhatsApp</hb-fact>
         <hb-fact label="Удобные часы">после 18:00</hb-fact>
       </hb-kv>
-      <div class="row--gap"><button type="button" class="btn btn--s" data-open="df-dossier" data-roles="admin rpo mpo mi" data-view="fin">Править досье</button></div>
+      <div class="row--gap"><button type="button" class="btn btn--s" data-open="df-dossier" data-roles="admin rpo mpo mi" data-view="fin">Изменить досье</button></div>
     </div>
     <div id="df1-ready" class="stack" hidden>
       <hb-notice tone="err" icon="triangle-alert" title="Просит живого человека">Нужен разговор, а не анкета.</hb-notice>
@@ -269,7 +270,7 @@
         <hb-fact label="Канал">WhatsApp</hb-fact>
         <hb-fact label="Удобные часы">после 18:00</hb-fact>
       </hb-kv>
-      <div class="row--gap"><button type="button" class="btn btn--s" data-open="df-dossier" data-roles="admin rpo mpo mi" data-view="fin">Править досье</button></div>
+      <div class="row--gap"><button type="button" class="btn btn--s" data-open="df-dossier" data-roles="admin rpo mpo mi" data-view="fin">Изменить досье</button></div>
     </div>
     <div id="df2-ready" class="stack" hidden>
       <hb-notice tone="warn" icon="info" title="Отложил покупку">Стадию это не понижает. <hb-info-tip text="Клиент может быть готов и при этом просить подождать."></hb-info-tip></hb-notice>
@@ -314,8 +315,8 @@
 <hb-modal id="df-reply" title="Ответ своими словами" size="m" stack>
   <p class="note">Окно суток открыто: клиент писал 2 ч назад. <hb-info-tip text="WhatsApp пускает письмо своими словами только сутки после сообщения клиента."></hb-info-tip></p>
   <hb-textarea id="dr-msg" label="Сообщение" required rows="4" placeholder="например, добрый день! Цены на эти квартиры пришлю сегодня до вечера" hint="Эмодзи доступны, до 1000 знаков"></hb-textarea>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отправить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dr-msg; $.status=work; log:$|msg|message-square|in|Ответ отправлен клиенту|{#dr-msg}; toast:Ответ отправлен, разговор в работе">Отправить</button>
-  <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отправить</button><button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dr-msg; $.status=work; log:$|msg|message-square|in|Ответ отправлен клиенту|{#dr-msg}; toast:Ответ отправлен, разговор в работе">Отправить</button>
 </hb-modal>
 
 <hb-modal id="df-template" title="Написать шаблоном" size="m" stack>
@@ -323,8 +324,8 @@
     <hb-option meta="RU">Цены и планировки</hb-option><hb-option meta="RU">Возвращаемся к вопросу</hb-option><hb-option meta="EN">Price list</hb-option>
   </hb-select>
   <p class="note">Кому: +971 50 000 00 31, язык: русский. Предпросмотр: «Добрый день, Алексей! Возвращаемся к вашему вопросу о квартирах в Дубае.»</p>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отправить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dt-tpl; $.status=work; log:$|msg|message-square|in|Отправлен шаблон|{#dt-tpl}; toast:Шаблон отправлен: {#dt-tpl}">Отправить</button>
-  <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отправить</button><button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dt-tpl; $.status=work; log:$|msg|message-square|in|Отправлен шаблон|{#dt-tpl}; toast:Шаблон отправлен: {#dt-tpl}">Отправить</button>
 </hb-modal>
 
 <hb-modal id="df-assign" title="Назначить действие" size="m" stack>
@@ -332,30 +333,30 @@
   <hb-date-pick label="Срок" value="2026-12-14" past></hb-date-pick>
   <hb-select id="da-who" label="Исполнитель"><hb-option selected>Анна Петрова</hb-option><hb-option>Илья Волков</hb-option><hb-option>Мария Соколова</hb-option></hb-select>
   <hb-textarea id="da-note" label="Заметка" hint="По желанию" rows="2"></hb-textarea>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Назначить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="$.owner=#da-who; log:$|status|user|in|Действие назначено|{#da-what}, исполнитель: {#da-who}. {#da-note}; toast:Действие назначено: {#da-who}">Назначить</button>
-  <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Назначить</button><button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="$.owner=#da-who; log:$|status|user|in|Действие назначено|{#da-what}, исполнитель: {#da-who}. {#da-note}; toast:Действие назначено: {#da-who}">Назначить</button>
 </hb-modal>
 
 <hb-modal id="df-call" title="Отметить звонок" size="s" stack>
   <p class="note">Записывается со слов сотрудника. <hb-info-tip text="Платформа звонок не проверяет и сама не звонит."></hb-info-tip></p>
   <hb-textarea id="dcl-note" label="Заметка" hint="По желанию" rows="3"></hb-textarea>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отметить звонок</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="log:$|call|phone|in|Звонок отмечен|{#dcl-note}; toast:Звонок отмечен в истории">Отметить звонок</button>
-  <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отметить звонок</button><button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="log:$|call|phone|in|Звонок отмечен|{#dcl-note}; toast:Звонок отмечен в истории">Отметить звонок</button>
 </hb-modal>
 
 <hb-modal id="df-defer" title="Отложил покупку" size="s" stack>
   <p class="note">Клиент вернётся позже: дата контакта обязательна.</p>
   <hb-date-pick id="dd-date" label="Дата контакта" required value="2027-02-15" min="2026-12-13"></hb-date-pick>
   <hb-textarea id="dd-note" label="Заметка" hint="По желанию" rows="2"></hb-textarea>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отложить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="$.status=postponed; log:$|status|timer|wa|Отложил покупку|Дата контакта: {#dd-date}. {#dd-note}; toast:Покупка отложена до {#dd-date}">Отложить</button>
-  <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Отложить</button><button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="$.status=postponed; log:$|status|timer|wa|Отложил покупку|Дата контакта: {#dd-date}. {#dd-note}; toast:Покупка отложена до {#dd-date}">Отложить</button>
 </hb-modal>
 
 <hb-modal id="df-pause" title="Пауза до даты" size="s" stack>
-  <hb-date-pick id="dp-date" label="Пауза до" required value="2026-12-20" min="2026-12-13"></hb-date-pick>
+  <hb-date-pick id="dp-date" label="Пауза до" required value="2026-12-20" min="2026-12-15"></hb-date-pick>
   <hb-text-field id="dp-why" label="Чего ждём" required placeholder="например, ждём документы от клиента" hint="Причина обязательна"></hb-text-field>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Поставить паузу</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dp-why,#dp-date; $.status=pause; $.pauseUntil=#dp-date; $.pauseWhy=#dp-why; log:$|status|timer|wa|Пауза до даты|До {#dp-date}: {#dp-why}; toast:Пауза поставлена до {#dp-date}">Поставить паузу</button>
-  <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Поставить паузу</button><button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dp-why,#dp-date; $.status=pause; $.pauseUntil=#dp-date; $.pauseWhy=#dp-why; log:$|status|timer|wa|Пауза до даты|До {#dp-date}: {#dp-why}; toast:Пауза поставлена до {#dp-date}">Поставить паузу</button>
 </hb-modal>
 
 <hb-modal id="df-close" title="Закрыть разговор" size="s" stack>
@@ -364,8 +365,8 @@
   </hb-select>
   <hb-textarea id="dc-note" label="Заметка" hint="По желанию" rows="2"></hb-textarea>
   <button type="button" class="btn btn--link" data-open="df-close-ban">Вариант «Не писать»</button>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Закрыть разговор</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dc-why; $.status=closed; log:$|status|x|bad|Разговор закрыт|{#dc-why}. {#dc-note}; toast:Разговор закрыт: {#dc-why}">Закрыть разговор</button>
-  <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Закрыть разговор</button><button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dc-why; $.status=closed; log:$|status|x|bad|Разговор закрыт|{#dc-why}. {#dc-note}; toast:Разговор закрыт: {#dc-why}">Закрыть разговор</button>
 </hb-modal>
 
 <hb-modal id="df-close-ban" title="Закрыть разговор" size="s" stack>
@@ -377,13 +378,13 @@
 </hb-modal>
 
 <hb-modal id="df-transfer" title="Передать партнёру" size="m" stack>
-  <p class="note">Заведёт заявку страны, партнёра выберет распределение. <hb-info-tip text="Передача заводит заявку страны (Подбор страны) со своим ID, номером HB и статусом и отдаёт её назначению. Сама никого не назначает. Request создаётся в Bitrix, его номер - номер заявки Request."></hb-info-tip></p>
+  <p class="note">Заведёт заявку страны, партнёра выберет распределение. <hb-info-tip text="Заводит заявку страны со своим номером HB и отдаёт её назначению, сама никого не назначает. Номер заявки клиента - из Bitrix."></hb-info-tip></p>
   <hb-textarea id="dtr-note" label="Для исполнителя" rows="3"></hb-textarea>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Завести заявку</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="$.status=transferred; log:$|status|users|in|Передан партнёру|Заведена заявка страны. {#dtr-note}; toast:Заявка страны заведена, разговор передан партнёру">Завести заявку</button>
-  <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Завести заявку</button><button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="$.status=transferred; log:$|status|users|in|Передан партнёру|Заведена заявка страны. {#dtr-note}; toast:Заявка страны заведена, разговор передан партнёру">Завести заявку</button>
 </hb-modal>
 
-<hb-modal id="df-dossier" title="Править досье" size="w" stack>
+<hb-modal id="df-dossier" title="Изменить досье" size="w" stack>
   <hb-money-field label="Бюджет" currency="USD" value="300000"></hb-money-field>
   <hb-text-field id="dos-val" label="Валюта" placeholder="Валюта, например USD" value="USD"></hb-text-field>
   <hb-select label="Источник денег"><hb-option>Источник денег неизвестен</hb-option><hb-option selected>Свои деньги</hb-option><hb-option>Ипотека</hb-option><hb-option>Рассрочка</hb-option></hb-select>
@@ -394,14 +395,14 @@
   <hb-text-field label="Часовой пояс" placeholder="Часовой пояс, например Asia/Bangkok" value="Asia/Dubai"></hb-text-field>
   <hb-select label="Канал"><hb-option>Канал не назван</hb-option><hb-option selected>WhatsApp</hb-option><hb-option>Почта</hb-option><hb-option>Звонок</hb-option></hb-select>
   <hb-text-field label="Удобные часы" value="после 18:00"></hb-text-field>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Сохранить</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="log:$|status|pencil|in|Досье обновлено|Поля досье сохранены; toast:Досье сохранено">Сохранить</button>
-  <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Сохранить</button><button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="log:$|status|pencil|in|Досье обновлено|Поля досье сохранены; toast:Досье сохранено">Сохранить</button>
 </hb-modal>
 
 <hb-modal id="df-exc-resolve" title="Закрыть исключение" size="s" stack>
   <hb-textarea id="dx-why" label="Что сделали" required rows="3" placeholder="Например: ответил клиенту и назначил звонок на завтра" hint="Исключение закрывается только с причиной"></hb-textarea>
-  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Закрыть исключение</button><button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dx-why; $.exception=0; log:$|status|check|in|Исключение закрыто|{#dx-why}; toast:Исключение закрыто, строка убрана">Закрыть исключение</button>
-  <button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button data-mock-only slot="foot" type="button" class="btn btn--acc" data-hb-close>Закрыть исключение</button><button slot="foot" type="button" class="btn btn--quiet" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-act="need:#dx-why; $.exception=0; log:$|status|check|in|Исключение закрыто|{#dx-why}; toast:Исключение закрыто, строка убрана">Закрыть исключение</button>
 </hb-modal>
 
 <hb-confirm data-quick id="df-done" data-act="undo; log:$|status|check|in|Шаг отмечен сделанным|Действие по плану разговора; toast:Шаг отмечен сделанным" title="Отметить шаг сделанным?" confirm="Отметить" data-roles="admin rpo mpo mi">Шаг плана закроется с исходом «сделано», запись попадёт в журнал разговора.</hb-confirm>
@@ -427,7 +428,7 @@
   <hb-notice tone="warn" icon="triangle-alert" title="Исключения: не прочиталась">Очередь исключений не загрузилась.</hb-notice>
   <p class="note">Паузы по странам: пусто и отказ.</p>
   <hb-notice tone="ok" icon="check">Сейчас ни одна страна не стоит на паузе.</hb-notice>
-  <hb-empty kind="error" title="Паузы по странам не загрузились." compact><button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <hb-empty kind="error" title="Паузы по странам не загрузились." compact>Обновите страницу.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
   <p class="note">Страна клиента уже в работе по другой передаче: в паузах и при передаче она показывается серой строкой и в счёт не входит.</p>
   <hb-app-tree label="Пример серой строки">
     <hb-node title="Запрос" kind="request" number="58485" status="in-work" name="Алексей Иванов" data-card="req:58485">
@@ -436,7 +437,7 @@
   </hb-app-tree>
   <p class="note">Карточка разговора: загрузка и отказ.</p>
   <hb-loading shape="detail" label="Загружаем карточку разговора"></hb-loading>
-  <hb-empty kind="error" title="Карточка разговора не открылась." compact><button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
+  <hb-empty kind="error" title="Карточка разговора не открылась." compact>Обновите страницу.<button slot="action" type="button" class="btn btn--s">Повторить</button></hb-empty>
   <p class="note">Результат действий над разговором словами.</p>
   <hb-notice tone="ok" icon="check" title="Готово">Отложено до 15.02.2027. Запись добавлена в журнал разговора.</hb-notice>
   <hb-notice tone="ok" icon="check" title="Заявка заведена">Заявка страны передана на распределение. <hb-info-tip text="Подбор страны HB-30332 (co_5b9e4). Партнёр не выбран, назначение сделает распределение."></hb-info-tip></hb-notice>
@@ -456,7 +457,7 @@
   <li>Права: «Отложил покупку» (дата возврата обязательна) и «Пауза до даты» (причина обязательна) - окна df-defer и df-pause.</li>
   <li>Права: «Закрыть» с причиной - кнопка «Закрыть разговор» и окно df-close со списком причин; причина «Просил больше не писать» показана окном df-close-ban (реестр отказавшихся, кнопка «Запретить сообщения»).</li>
   <li>Права: «Передать партнёру» - окно df-transfer: заводит Country Selection со своим ID, HB-номером и статусом, никого не назначает; уже существующая заявка показана в состояниях.</li>
-  <li>Права: «Отметить действие выполненным, пересчитать план, поставить шаг плана в ожидание, править досье» - в шторке: «Отметить сделанным» (df-done), «В ожидание» (df-wait), «Пересчитать план» (df-recalc), «Править досье» (df-dossier) и «Назначить действие» (df-assign). Те же роли.</li>
+  <li>Права: «Отметить действие выполненным, пересчитать план, поставить шаг плана в ожидание, править досье» - в шторке: «Отметить сделанным» (df-done), «В ожидание» (df-wait), «Пересчитать план» (df-recalc), «Изменить досье» (df-dossier) и «Назначить действие» (df-assign). Те же роли.</li>
   <li>Права: «Разрешить» исключение - кнопка «Разобрано» в панели исключений и окно «Закрыть исключение» (df-exc-resolve) (причина обязательна); у ФИН выключено, а не рисуется всегда (расхождение закрыто в сторону сервера).</li>
   <li>Права: «Экспорт CSV» текущей вкладки - кнопка вверху, только admin и rpo.</li>
   <li>Что есть сейчас сохранено: подпись вкладки, четыре плитки-счётчика, переключатель «Все разговоры» и «Отложили покупку», панели исключений, сводки и пауз по странам, строки про автопрогрев и возраст реестра, предупреждения о неполной синхронизации и потолке чтения, поиск и пять списков с двумя флажками, семь колонок таблицы, три разных пустых состояния и отказ загрузки с датой снимка, шторка разговора (контакты, состояние, следующий шаг, досье, готовность, сигналы, действия, история, служебные события).</li>
