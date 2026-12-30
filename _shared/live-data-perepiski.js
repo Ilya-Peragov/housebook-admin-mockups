@@ -71,7 +71,7 @@
           finished: { label: "Завершён", tone: "ok" },
           bitrix: { label: "Закрыт в Bitrix", tone: "neutral" },
           refused: { label: "Закрыт по отказу", tone: "neutral" },
-          answered: { label: "Отвечено", tone: "ok" }
+          answered: { label: "Ждём агента", tone: "neutral" }
         } },
         owner: { values: staff },
         human: flag01({ label: "Позвали человека", tone: "err" }),
@@ -81,7 +81,7 @@
       /* Клиентская сессия по закрытой покупке (27) */
       cls: { fields: { state: { values: {
         waiting: { label: "Ждёт ответа", tone: "warn" },
-        answered: { label: "Отвечено", tone: "ok" },
+        answered: { label: "Ждём клиента", tone: "neutral" },
         buy: { label: "Покупка", status: "deal" },
         lost: { label: "Отказ", status: "lost" },
         other: { label: "Иное", tone: "neutral" }
@@ -134,7 +134,7 @@
       "dlg:d1": { lastAt: "14.12.2026 10:42", key: "d1", company: "Prime Realty", channels: "WhatsApp, Telegram, Кабинет", msgs: "9", reqText: "ОАЭ, Таиланд, Испания · 58210", state: "waiting", owner: "Анна Петрова", human: "1", unread: "1", bound: "0", title: "Ирина Соколова", sub: "Prime Realty · HB-30141", lastWho: "Ответил Анна Петрова", lastWhen: "вчера, 09:40", comment: "Агент ждёт подтверждения показа от партнёра." },
       "dlg:d2": { lastAt: "14.12.2026 10:15", key: "d2", company: "Alma Invest", channels: "Telegram", msgs: "2", reqText: "Заявка HB-30160", state: "waiting", owner: "-", human: "1", unread: "0", bound: "1", title: "Марат Алиев", sub: "Alma Invest · HB-30160", lastWho: "Комментарий Илья Волков", lastWhen: "вчера, 16:20", comment: "-" },
       "dlg:d3": { lastAt: "14.12.2026 09:58", key: "d3", company: "Номер без карточки", channels: "WhatsApp", msgs: "1", reqText: "Нет, номер без карточки", state: "waiting", owner: "-", human: "0", unread: "0", bound: "0", title: "+7 700 000 00 42", sub: "Номер без карточки", lastWho: "-", lastWhen: "-", comment: "-" },
-      "dlg:d4": { lastAt: "13.12.2026 17:30", key: "d4", company: "Kim Estate", channels: "Кабинет, WhatsApp Additional", msgs: "2", reqText: "Заявка HB-30194", state: "work", owner: "Анна Петрова", human: "0", unread: "0", bound: "0", title: "Ольга Ким", sub: "Kim Estate · HB-30194", lastWho: "Взял в работу Сергей Ким", lastWhen: "вчера, 12:05", comment: "-" },
+      "dlg:d4": { lastAt: "13.12.2026 17:30", key: "d4", company: "Kim Estate", channels: "Кабинет, WhatsApp Additional", msgs: "2", reqText: "Заявка HB-30194", state: "answered", owner: "Анна Петрова", human: "0", unread: "0", bound: "0", title: "Ольга Ким", sub: "Kim Estate · HB-30194", lastWho: "Взял в работу Сергей Ким", lastWhen: "вчера, 12:05", comment: "-" },
       "dlg:d5": { lastAt: "08.12.2026 12:00", key: "d5", company: "Orlov Estate", channels: "Кабинет", msgs: "2", reqText: "Заявка HB-30118", state: "toclose", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate · HB-30118", lastWho: "Ответил Анна Петрова", lastWhen: "8 дек, 15:10", comment: "-" },
       "dlg:d6": { lastAt: "05.12.2026 11:20", key: "d6", company: "Orlov Estate", channels: "WhatsApp Additional", msgs: "1", reqText: "Заявка HB-30152, покупка закрыта", state: "finished", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate · HB-30152", lastWho: "-", lastWhen: "-", comment: "-" },
       "dlg:d7": { lastAt: "03.12.2026 12:30", key: "d7", company: "Белов Недвижимость", channels: "Telegram", msgs: "2", reqText: "Заявка HB-30331, закрыта в Bitrix24", state: "bitrix", owner: "-", human: "0", unread: "0", bound: "0", title: "Артём Белов", sub: "Белов Недвижимость · HB-30331", lastWho: "-", lastWhen: "-", comment: "-" },
@@ -232,7 +232,7 @@
 /* Очередь диалогов (26-29): ожидание ответа, кто отвечает, «Отложить до даты», шаблоны, черновики */
 (function () {
   var snoozed = { label: "Отложен", tone: "neutral" };
-  var who = { fields: { state: { values: { snoozed: snoozed, waiting: { label: "Ждёт ответа", tone: "warn" }, answered: { label: "Отвечено", tone: "ok" } } } } };
+  function whoOf(name) { return { fields: { state: { values: { snoozed: snoozed, waiting: { label: "Ждёт ответа", tone: "warn" }, answered: { label: "Ждём " + name, tone: "neutral" } } } } }; }
   /* с какого времени ждут ответа (демо-«сейчас» 14.12.2026 12:00) и отвечает ли помощник AI */
   var wait = {
     "dlg:d1": "14.12.2026 10:42", "dlg:d2": "14.12.2026 10:15", "dlg:d3": "14.12.2026 09:58",
@@ -248,12 +248,12 @@
   seed["xcfg:aiag"] = { on: "0" };
   Object.keys(wait).forEach(function (e) { seed[e].waitFrom = wait[e]; });
   Object.keys(bot).forEach(function (e) { seed[e].bot = bot[e]; });
-  HBLiveDefine({ types: { dlg: who, cls: who, orph: who }, seed: seed });
+  HBLiveDefine({ types: { dlg: whoOf("агента"), cls: whoOf("клиента"), orph: whoOf("ответа") }, seed: seed });
 
   var FIELDS = ".mcomp textarea, #ag-reply, #orph-reason";
   var timer = null;
   function entOf(el) { return window.HBLive && HBLive.ctx(el); }
-  function isDialog(e) { return /^(dlg|cls|orph):/.test(e || ""); }
+  function isDialog(e) { return /^(dlg|cls|ppc|orph):/.test(e || ""); }
 
   /* черновик ответа у каждого диалога свой и переживает перезагрузку */
   function restore() {
@@ -294,7 +294,7 @@
     if (!isDialog(e)) return;
     clearTimeout(timer);
     HBLive.set(e, "draft", "-");
-    if (HBLive.get(e, "state") === "waiting") HBLive.set(e, "state", "answered");
+    if (/^(waiting|work|toclose)$/.test(HBLive.get(e, "state"))) HBLive.set(e, "state", "answered");
   });
 
   document.addEventListener("click", function (ev) {
@@ -313,7 +313,8 @@
 /* HBR-501 №32: в «Все переписки» и агенты, и клиенты */
 (function () {
   var s = window.HBLIVE_DATA.seed;
+  window.HBLiveDefine({ types: { ppc: window.HBLIVE_DATA.types.cls }, seed: {} });
   Object.keys(s).forEach(function (k) { if (k.indexOf("dlg:") === 0) s[k].kind = "agent"; if (/^cls:c[1-7]$/.test(k)) s[k].kind = "client"; });
-  s["ppc:1"] = { kind: "client", state: "waiting", unread: "1", lastAt: "14.12.2026 09:05", channels: "WhatsApp", name: "Андрей Морозов", req: "HB-30141 · можно показ в субботу?", ref: "app:HB-30141", time: "09:05" };
-  s["ppc:2"] = { kind: "client", state: "waiting", unread: "0", lastAt: "14.12.2026 08:40", channels: "WhatsApp", name: "Елизавета Тарасова", req: "HB-30180 · жду варианты", ref: "app:HB-30180", time: "08:40" };
+  s["ppc:1"] = { key: "p1", outcome: "-", owner: "-", bot: "0", title: "Андрей Морозов", phone: "+971 50 000 00 01", country: "ОАЭ", reqText: "Подбор страны HB-30141", sub: "HB-30141 · ОАЭ", card: "app:HB-30141", kind: "client", state: "waiting", unread: "1", lastAt: "14.12.2026 09:05", channels: "WhatsApp", name: "Андрей Морозов", req: "HB-30141 · можно показ в субботу?", ref: "app:HB-30141", time: "09:05" };
+  s["ppc:2"] = { key: "p2", outcome: "-", owner: "-", bot: "0", title: "Елизавета Тарасова", phone: "+971 55 000 00 06", country: "Таиланд", reqText: "Подбор страны HB-30180", sub: "HB-30180 · Таиланд", card: "app:HB-30180", kind: "client", state: "answered", unread: "0", lastAt: "14.12.2026 08:40", channels: "WhatsApp", name: "Елизавета Тарасова", req: "HB-30180 · отправили три варианта", ref: "app:HB-30180", time: "08:40" };
 })();

@@ -1,5 +1,5 @@
-/* «Переписки» как на сайте (26, 27; HBR-269): список во всю ширину, переписка открывается вместо него, назад - «К списку».
-   Поверх сайта: «Все / Клиенты / Агенты», закрытые скрыты и «Показать все беседы», поиск по фразе с «Открыть фрагмент»,
+/* «Переписки» (26, 27): список слева, беседа справа; на телефоне беседа вместо списка, назад - стрелка.
+   «Все / Клиенты / Агенты», закрытые скрыты и «С завершёнными», поиск по фразе с «Открыть фрагмент»,
    числа на кнопках отбора равны числу строк; порядок: новые сверху. */
 (function () {
   var CLOSED = /^(finished|bitrix|refused)$/, all = false, openOnly = false, q = "", hit = "", mine = true, kind = "all";
@@ -9,7 +9,10 @@
   function get(e, f) { var v = window.HBLive.get(e, f); return v && v !== "-" ? String(v) : ""; }
   function list() { return document.querySelector("[data-pp-list]"); }
   function rows() { return Array.prototype.slice.call(document.querySelectorAll("[data-pp-list] > li[data-ent]")); }
-  function conv() { return document.querySelector("[data-pp-conv]"); }
+  var cur = "";
+  function panelOf(ent) { return document.getElementById(ent.indexOf("dlg:") === 0 ? "pp-detail" : "cl-detail"); }
+  function conv() { return (cur && panelOf(cur)) || document.querySelector("[data-pp-conv]"); }
+  function initials(n) { return /^[+\d]/.test(n) || /^(Номер|Переписка)/.test(n) ? "#" : n.split(/\s+/).slice(0, 2).map(function (x) { return x.charAt(0); }).join(""); }
   function byName(type, name) {
     var S = window.HBLIVE_DATA.seed;
     return Object.keys(S).filter(function (k) { return k.indexOf(type + ":") === 0 && get(k, "name") === name; })[0] || "";
@@ -23,7 +26,7 @@
     var e = row.getAttribute("data-ent"), name = row.querySelector("b").textContent.trim();
     var person = byName("client", name) || byName("agent", name);
     var phone = get(e, "phone") || (person && get(person, "phone"));
-    var text = norm([row.textContent, e, get(e, "reqText"), get(e, "sub"), phone, thread(e)].join(" ")), d = digits(q);
+    var text = norm([row.textContent, row.querySelector("[data-pp-open]").title, e, get(e, "reqText"), get(e, "sub"), phone, thread(e)].join(" ")), d = digits(q);
     return text.indexOf(norm(q)) >= 0 || (d.length >= 3 && /^[\d\s+()-]+$/.test(q) && (digits(phone) + " " + digits(e + " " + get(e, "reqText") + " " + row.textContent)).indexOf(d) >= 0);
   }
   function holds(row, cond) {
@@ -41,16 +44,29 @@
     var v = get(row.getAttribute("data-ent"), "lastAt"), m = /(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)/.exec(v);
     return m ? +(m[3] + m[2] + m[1] + m[4] + m[5]) : 0;
   }
+  /* сколько мы ждём ответа: от последнего сообщения до «сейчас» макета, 14.12.2026 12:00 */
+  function since(e) {
+    var m = /(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)/.exec(get(e, "lastAt"));
+    var h = m ? Math.floor((Date.UTC(2026, 11, 14, 12, 0) - Date.UTC(+m[3], m[2] - 1, +m[1], +m[4], +m[5])) / 36e5) : 0;
+    return h < 1 ? "" : h < 24 ? " " + h + " ч" : " " + Math.floor(h / 24) + " дн";
+  }
   function toggle(el, cls, on) { if (el && el.classList.contains(cls) !== on) el.classList.toggle(cls, on); }
   function text(el, v) { if (el && el.textContent !== v) el.textContent = v; }
   /* строка: время, сколько ждут, подсветка ждущих и непрочитанных */
   function paint(row) {
     var e = row.getAttribute("data-ent"), state = get(e, "state"), v = get(e, "lastAt");
-    if (v) text(row.querySelector("[data-pp-time]"), v.replace(/\.\d{4} /, ", "));
+    if (v) text(row.querySelector("[data-pp-time]"), /^14\.12\.2026/.test(v) ? v.slice(11) : /^13\.12\.2026/.test(v) ? "вчера" : v.slice(0, 5));
     var w = state === "waiting" && window.HBWork ? window.HBWork.get(e, "wait") : null;
     var wait = row.querySelector("[data-pp-wait]");
-    if (wait) text(wait, w && w.sort ? "Ждёт " + w.text : state === "snoozed" ? "до " + get(e, "snoozeTo") : "");
-    toggle(row.querySelector(".lrow"), "is-new", !CLOSED.test(state) && (state === "waiting" || get(e, "unread") === "1"));
+    var human = get(e, "human") === "1" && state === "waiting", wd = window.HBLive.word && window.HBLive.word(e, "state");
+    if (wait) {
+      text(wait, human ? "Позвали человека" : w && w.sort ? "Ждёт " + w.text : state === "waiting" ? "Ждёт ответа" : state === "answered" ? "Ждём " + (e.indexOf("dlg:") === 0 ? "агента" : "клиента") + since(e) : state === "snoozed" ? "До " + get(e, "snoozeTo") : /^(buy|lost|other)$/.test(state) ? "" : typeof wd === "string" ? wd : (wd && wd.label) || "");
+      toggle(wait, "is-hot", human); toggle(wait, "is-wait", state === "waiting" && !human); toggle(wait, "is-our", state === "answered");
+    }
+    var isNew = get(e, "unread") === "1" && !CLOSED.test(state), dot = row.querySelector("[data-pp-new]");
+    if (dot && dot.hidden === isNew) dot.hidden = !isNew;
+    toggle(row, "is-unread", isNew); toggle(row, "is-cur", e === cur);
+    if (row.querySelector("[data-pp-ini]")) text(row.querySelector("[data-pp-ini]"), initials(row.querySelector("b").textContent.trim()));
   }
   function order() {
     var box = list(), now = rows();
@@ -58,21 +74,12 @@
     if (want.some(function (r, i) { return r !== now[i]; })) want.forEach(function (r) { box.appendChild(r); });
   }
   function off(r) { return r.matches(".is-pp-off, .is-scope-off, .is-live-off, .is-live-flt, .is-live-qf"); }
-  /* заголовок как на сайте: «Ждут ответа: N», подпись, «Обновить» */
+  /* в заголовке только «Обновить»: сколько ждут, видно на кнопках отбора */
   function head() {
     var main = document.querySelector("[data-shell-head] .phead__main");
     if (!main) return;
-    var badge = main.querySelector("[data-pp-awaiting]");
-    if (!badge) {
-      var clients = /27-/.test(location.pathname);
-      main.insertAdjacentHTML("beforeend", '<p><span class="badge badge--warn badge--txt" data-pp-awaiting></span></p><p class="note">' +
-        (clients ? "клиенты по закрытым заявкам: список, лента и ответ" : "все диалоги с агентами и клиентами по всем каналам: список, лента и ответ") + "</p>");
-      main.parentNode.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn--quiet" data-hb-proxy data-pp-refresh><svg class="ic ic--16" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>');
-      badge = main.querySelector("[data-pp-awaiting]");
-    }
-    var n = rows().filter(function (r) { return !r.classList.contains("is-live-off") && get(r.getAttribute("data-ent"), "state") === "waiting"; }).length;
-    text(badge, "Ждут ответа: " + n);
-    if (badge.hidden !== !n) badge.hidden = !n;
+    if (main.parentNode.querySelector("[data-pp-refresh]")) return;
+    main.parentNode.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn--quiet" data-hb-proxy data-pp-refresh><svg class="ic ic--16" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>');
   }
   function run() {
     if (!window.HBLive || !window.HBLIVE_DATA || !list()) return;
@@ -129,7 +136,23 @@
   function show(chat) {
     var box = document.querySelector("[data-pp-convo]");
     if (box) box.setAttribute("data-show", chat ? "chat" : "list");
+    document.body.classList.toggle("is-pp-chat", !!chat);
   }
+  /* беседа справа: видна панель выбранного диалога, в шапке буквы имени */
+  function pick(ent) {
+    cur = ent;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pp-conv]"), function (p) { p.classList.toggle("is-pp-other", p !== panelOf(ent)); });
+    var h = conv().querySelector("[data-pp-hav] [data-pp-ini]");
+    if (h) text(h, initials(get(ent, "title")));
+    first.ran = true;
+  }
+  /* на широком экране сразу открыта верхняя беседа списка */
+  function first() {
+    if (cur || !matchMedia("(min-width: 1200px)").matches) return;
+    var r = rows().filter(function (x) { return !off(x) && !x.querySelector("[data-open]"); })[0];
+    if (r) { quiet = true; r.querySelector("[data-pp-open]").click(); quiet = false; }
+  }
+  var quiet = false;
   function open(row) {
     var go = row.getAttribute("data-pp-go"), btn = row.querySelector("[data-pp-open]");
     if (go) { location.href = go; return; }
@@ -162,6 +185,7 @@
   window.addEventListener("click", function (e) {
     if (e.target.closest("[data-pp-frag]")) jump();
     if (e.target.closest("[data-pp-refresh]") && window.HBLive) window.HBLive.toast("Список обновлён");
+    if (e.target.closest("[data-pp-allscope]")) { var sb = [].filter.call(document.querySelectorAll("#pp-scope button"), function (x) { return /^Все/.test(x.textContent); })[0]; if (sb) sb.click(); }
     if (e.target.closest("[data-pp-back]")) {
       if (params.get("from") === "all") location.href = "26-perepiski-all.html"; else { show(false); window.scrollTo(0, 0); }
     }
@@ -181,19 +205,24 @@
     var row = btn.closest("li");
     if (row.hasAttribute("data-pp-go")) { e.preventDefault(); e.stopPropagation(); location.href = row.getAttribute("data-pp-go"); return; }
     if (btn.hasAttribute("data-open")) return;
-    show(true);
+    var ent = row.getAttribute("data-ent"), auto = quiet;
+    pick(ent);
+    if (!auto) show(true);
     setTimeout(function () {
-      var ent = row.getAttribute("data-ent");
-      if (get(ent, "unread") === "1") window.HBLive.set(ent, "unread", "0");
-      window.scrollTo(0, 0);
+      if (!auto && get(ent, "unread") === "1") window.HBLive.set(ent, "unread", "0");
+      if (!auto && !matchMedia("(min-width: 1200px)").matches) window.scrollTo(0, 0);
       Array.prototype.forEach.call(conv().querySelectorAll(".thread"), function (t) { t.scrollTop = t.scrollHeight; });
     }, 30);
   }, true);
-  /* ответ отправлен: беседа поднимается наверх */
+  /* ответ отправлен: беседа поднимается наверх, в строке наш текст и «Ждём» */
   document.addEventListener("hb-send", function (e) {
     if (!e.target.closest || !e.target.closest("[data-pp-conv]")) return;
     var ent = window.HBLive.ctx(e.target);
-    if (ent) window.HBLive.set(ent, "lastAt", "14.12.2026 12:00");
+    if (!ent) return;
+    window.HBLive.set(ent, "lastAt", "14.12.2026 12:00");
+    if (get(ent, "human") === "1") window.HBLive.set(ent, "human", "0");
+    var mine = rows().filter(function (r) { return r.getAttribute("data-ent") === ent; })[0], t = e.detail && e.detail.text;
+    if (mine && t) text(mine.querySelector(".ppr__s > span"), "Вы: " + t);
   });
   /* переход по ссылке: ?dlg=d2, ?who=Имя, ?kind=agent, ?f= (из сводки и меню) */
   function fromUrl() {
@@ -209,6 +238,6 @@
     })[0];
     if (row) open(row);
   }
-  document.addEventListener("hb-live-ready", function () { setTimeout(function () { run(); fromUrl(); }, 150); });
+  document.addEventListener("hb-live-ready", function () { setTimeout(function () { run(); fromUrl(); first(); run(); }, 150); });
   ["hb-live-applied", "hb-change", "click"].forEach(function (n) { document.addEventListener(n, function () { setTimeout(run, 30); }); });
 })();

@@ -775,7 +775,7 @@ body[data-section="zayavki"] section.stack:has(.hblbar) .admapp__bar > .seg > bu
 .hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__row > .hbct__acts { padding-inline: 4px; }
 .hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__row > .hbct__acts .btn { padding-inline: 6px; }
 .hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__row > .hbct__c, .hb[data-section="zayavki"] :is(#b2b-list, #unc-list) .hbct__head > * { padding-inline: 4px; }
-@media (min-width: 768px) { .hb[data-section="zayavki"] #b2b-list .hbct__c[data-label="Источник"] > .hbct__l2 { min-width: 7.8em; } .hb[data-section="zayavki"]  }
+@media (min-width: 768px) { .hb[data-section="zayavki"] #b2b-list .hbct__c[data-label="Источник"] > .hbct__l2 { min-width: 7.8em; } }
 /* п. 19: чтобы «Качество обработки» и «Агент» помещались, агент, партнёр и этап переносятся по словам */
 .hb[data-section="zayavki"] #b2b-list .hbct__row > .hbct__c:is([data-label="Агент"], [data-label="Партнёр"], [data-label="Этап и страна"]) :is(.hbct__l1, .hbct__l2) { white-space: normal !important; height: auto; }
 .hb[data-section="zayavki"] #unc-list .hbct__row > .hbct__c, .hb[data-section="zayavki"] #unc-list .hbct__head > * { padding-inline: 2px; }
@@ -1097,3 +1097,70 @@ html body.hb[data-tab] .zk-card .zk-page .zk-hr > .zk-hb { display: flex; flex-d
 }
 /* у карточки заявки своя нижняя панель «Написать» и «Действия», общая кнопка страницы не нужна */
 .hb[data-tab^="card-"] .shell-cta { display: none; }
+
+/* «Переписки» (26, 27): инструменты строкой, список слева, беседа справа */
+.hb .ppt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 16px; }
+.hb .ppt__r { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hb .ppt__r > .search { flex: 1 1 200px; max-width: 380px; }
+.hb .ppt__r > .hblbar { flex: none; }
+.hb .ppt__r > .hbviews { order: 9; margin-inline-start: auto; }
+.hb .ppc__who .note .sep { display: inline; visibility: visible; margin-inline: 4px; }
+.hb .ppt__r > .hbviews > :first-child:not(button) { display: none; }
+.hb .ppw > :is(.ppl, .ppc) { margin: 0 !important; }
+.hb .ppc > * { flex: none; margin: 0; }
+.hb .ppc__t .cc-chat > .dh, .hb .ppc__t .dh { display: none; }
+.hb .ppw { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 16px; height: max(600px, calc(100dvh - 330px)); }
+.hb .ppl { display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 1px solid var(--hb-line); border-radius: 16px; background: var(--hb-surface, #fff); }
+.hb .ppl__n { padding: 10px 16px; border-bottom: 1px solid var(--hb-line); }
+.hb .ppl__n .btn { min-height: 0; padding: 0; }
+.hb .pprs { flex: 1; min-height: 0; margin: 0; padding: 6px; overflow-y: auto; list-style: none; }
+.hb .ppr { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; width: 100%; padding: 10px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.hb .ppr:hover { background: var(--hb-page); }
+.hb .pprs[data-ctx-panel] > li[data-ent].is-selected { background: none; box-shadow: none; }
+.hb li.is-cur > .ppr { background: var(--hb-tint); }
+.hb .ppr:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: -2px; }
+.hb .ppr__av { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--hb-line); color: var(--hb-ink-2); font-size: 14px; font-weight: 600; }
+.hb .ppr__av > i { font-style: normal; }
+.hb .ppr__av > .ic { position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; padding: 2px; border-radius: 50%; background: var(--hb-surface, #fff); color: var(--hb-accent-text); }
+.hb .ppr__b { display: grid; gap: 2px; min-width: 0; }
+.hb :is(.ppr__t, .ppr__s, .ppr__m) { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.hb .ppr__t > b { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.hb .ppr__t > time { flex: none; color: var(--hb-ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.hb :is(.ppr__s, .ppr__m) > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb .ppr__s { color: var(--hb-ink-2); font-size: 14px; line-height: 20px; }
+.hb .ppr__m { color: var(--hb-ink-3); font-size: 12px; line-height: 18px; }
+.hb .ppr__m > em { flex: none; font-style: normal; }
+.hb .ppr__m > em.is-wait { color: #9A4B00; font-weight: 500; }
+.hb .ppr__m > em.is-hot { color: var(--hb-red); font-weight: 600; }
+.hb .is-unread .ppr__t > b { font-weight: 700; }
+.hb .is-unread .ppr__s { color: var(--hb-ink); font-weight: 500; }
+.hb .ppr__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--hb-accent); }
+.hb .ppr__dot > .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hb .ppc { display: flex; flex-direction: column; gap: 12px; min-height: 0; padding: 16px 20px; overflow-y: auto; border-radius: 16px; }
+.hb .ppc.is-pp-other, .hb .ppr__dot[hidden] { display: none; }
+.hb .ppc__h { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--hb-line); }
+.hb .ppc__who { flex: 1; min-width: 0; }
+.hb .ppc__n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.hb .ppc__n h2 { margin: 0; }
+.hb .ppc__a { display: flex; flex: none; align-items: center; gap: 8px; }
+.hb .ppc__back { display: none; }
+.hb .ppc__t .cc-chat { height: max(400px, calc(100dvh - 560px)); min-height: 0; }
+.hb .ppc__t .cc-chat .thread { flex: 1 1 auto; min-height: 0; max-height: none; }
+.hb .ppc__o .stack { gap: 8px; }
+.hb .ppc__d { border-top: 1px solid var(--hb-line); padding-top: 8px; }
+.hb .ppc__d > summary { padding: 6px 0; color: var(--hb-ink-2); cursor: pointer; }
+@media (max-width: 1199px) {
+  .hb .ppw { display: block; height: auto; }
+  .hb .ppw[data-show="list"] > .ppc, .hb .ppw[data-show="chat"] > .ppl { display: none; }
+  .hb .ppc__back { display: inline-flex; }
+  .hb.is-pp-chat .ppt, .hb.is-pp-chat [data-shell-head], .hb.is-pp-chat [data-shell-tabs] { display: none; }
+  .hb .ppt__r > .search { flex-basis: 100%; max-width: none; }
+  .hb .ppt__r > .hbviews { display: none; }
+  .hb .ppt__r > .seg { flex: none; }
+  .hb .ppt__r > :has(> .chips), .hb .ppt__r .chips { min-width: 0; }
+  .hb .ppt__r .chips { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .hb .ppt__r .chips > * { flex: none; }
+  .hb .ppc { padding: 12px; overflow: visible; }
+  .hb .ppc__h { flex-wrap: wrap; }
+  .hb .ppc__a { width: 100%; }
+}

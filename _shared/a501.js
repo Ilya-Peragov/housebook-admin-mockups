@@ -100,7 +100,7 @@
   /* один выбор канала: вкладка чата и «Ответить через» не расходятся (HBR-501 №9) */
   var CH = { wa: "WhatsApp", wa2: "WhatsApp Additional", tg: "Telegram", web: "Кабинет" };
   function chanBox(el) {
-    var d = el.closest("dialog, .drawer, #pp-detail, main") || document;
+    var d = el.closest("dialog, .drawer, #pp-detail, #cl-detail, main") || document;
     var cs = Array.prototype.filter.call(d.querySelectorAll(".cs"), function (c) {
       var btn = c.querySelector(".cs__btn"), id = btn && (btn.getAttribute("aria-labelledby") || "").split(" ")[0], l = id && document.getElementById(id);
       return l && /Ответить через/.test(l.textContent) && c.getClientRects().length;
@@ -121,7 +121,7 @@
     var t = "Уйдёт: " + who + " (" + role + "), " + n; if (line.textContent !== t) line.textContent = t;
     ta.forEach(function (x) { x.placeholder = "Ответ в " + n; });
     /* окна нет: поле закрыто, названа причина и другой канал (HBR-501 №9) */
-    var picked = Array.prototype.filter.call(b.cs.querySelectorAll(".cs__opt"), function (o) { return o.textContent.trim().indexOf(n) === 0 && /окна нет|окно закрыто/.test(o.textContent); })[0];
+    var picked = Array.prototype.filter.call(b.cs.querySelectorAll(".cs__opt"), function (o) { return o.textContent.trim().indexOf(n) === 0 && !(n === "WhatsApp" && /Additional/.test(o.textContent)) && /окна нет|окно закрыто/.test(o.textContent); })[0];
     var shut = !!picked, stop = b.root.querySelector("[data-a501-shut]");
     line.hidden = shut; /* при закрытом окне причину называет строка ниже */
     ta.forEach(function (x) {
@@ -204,7 +204,7 @@
   /* ответ клиенту уходит только написанный и после вопроса с его текстом (HBR-501 №11) */
   var pending = null;
   document.addEventListener("hb-send", function (e) {
-    if (!/27-perepiski-clients/.test(location.pathname)) return;
+    if (!e.target.closest || !e.target.closest("#cl-detail")) return;
     var form = e.target, dlg = document.getElementById("cl-send");
     if (form.__ok || !dlg) { form.__ok = false; return; }
     e.stopImmediatePropagation();
@@ -229,8 +229,7 @@
   }, true);
   /* над полем ответа клиенту названы получатель и канал (HBR-501 №11) */
   function clientTo() {
-    if (!/27-perepiski-clients/.test(location.pathname)) return;
-    document.querySelectorAll(".mcomp").forEach(function (f) {
+    document.querySelectorAll("#cl-detail .mcomp").forEach(function (f) {
       if (!f.getClientRects().length) return;
       var name = (f.closest(".cc-chat") || f.parentNode).querySelector("b");
       var line = f.parentNode.querySelector(":scope > [data-a501-to]");
@@ -250,10 +249,10 @@
   });
   document.addEventListener("click", function (e) {
     var o = e.target.closest && e.target.closest(".cs__opt");
-    if (!o || !/27-perepiski-clients/.test(location.pathname)) return;
+    if (!o || !o.closest("#cl-detail")) return;
     var cs = o.closest(".cs"), id = cs && (cs.querySelector(".cs__btn").getAttribute("aria-labelledby") || "").split(" ")[0];
     if (!id || !/Шаблон/.test((document.getElementById(id) || {}).textContent)) return;
-    var root = cs.closest("dialog, main") || document;
+    var root = cs.closest("dialog, #cl-detail, main") || document;
     var ta = Array.prototype.filter.call(root.querySelectorAll(".mcomp textarea"), function (x) { return x.getClientRects().length; })[0];
     var text = o.querySelector(".cs__txt, span") || o;
     var v = text.textContent.replace(/(русский|English)\s*$/, "").trim();
