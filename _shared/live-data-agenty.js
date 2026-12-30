@@ -6,6 +6,7 @@
       agent: { fields: {
         emailOk: { values: { "0": { label: "Не подтверждена", tone: "warn" }, "1": { label: "Подтверждена", tone: "ok" } } },
         resp: { values: {} },
+        contactWith: { values: { agent: { label: "Связь с агентом", tone: "info" }, client: { label: "Связь с клиентом", tone: "ok" } } },
         stage: { values: { reg: { label: "Зарегистрировался", tone: "neutral" }, signed: { label: "Подписал", tone: "ok" }, invited: { label: "Пригласил", tone: "info" }, lead: { label: "Передал клиента", tone: "ok" } } },
         account: { values: { company: { label: "Компания", tone: "neutral" }, staff: { label: "Сотрудник компании", tone: "neutral" } } },
         exempt: { values: { "0": { label: "не освобождён", tone: "neutral" }, "1": { label: "освобождён от подтверждения", tone: "ok" } } },
@@ -34,10 +35,10 @@
     },
     seed: {
       "page:agenty-list": { name: "Журнал страницы 37" },
-      "agent:usr_a1c9f2": { clients: "2", movedTo: "", movedN: "", resp: "Анна Мельник", email: "irina.sokolova@example.com", partner: "Emirates Homes LLC (Ахмед Рашид)", first: "Ирина", last: "Соколова", phone: "+971 50 000 00 11", account: "company", stage: "lead", exempt: "0", keyRevoked: "0" },
-      "agent:usr_b7e310": { clients: "3", movedTo: "", movedN: "", resp: "Не назначен", email: "marat.aliev@example.com", first: "Марат", last: "Алиев", phone: "+7 700 000 00 22", account: "company", stage: "signed" },
-      "agent:usr_c04d77": { clients: "2", movedTo: "", movedN: "", resp: "Анна Мельник", email: "olga.kim.agent@example.com", first: "Ольга", last: "Ким", phone: "+66 80 000 00 33", account: "company", stage: "invited" },
-      "agent:usr_d19a03": { clients: "0", movedTo: "", movedN: "", resp: "Марина Ли", email: "denis.orlov@example.com", first: "Денис", last: "Орлов", phone: "+34 600 00 00 44", account: "company", stage: "lead" },
+      "agent:usr_a1c9f2": { contactWith: "agent", clients: "2", movedTo: "", movedN: "", resp: "Анна Мельник", email: "irina.sokolova@example.com", partner: "Emirates Homes LLC (Ахмед Рашид)", first: "Ирина", last: "Соколова", phone: "+971 50 000 00 11", account: "company", stage: "lead", exempt: "0", keyRevoked: "0" },
+      "agent:usr_b7e310": { contactWith: "client", clients: "3", movedTo: "", movedN: "", resp: "Не назначен", email: "marat.aliev@example.com", first: "Марат", last: "Алиев", phone: "+7 700 000 00 22", account: "company", stage: "signed" },
+      "agent:usr_c04d77": { contactWith: "agent", clients: "2", movedTo: "", movedN: "", resp: "Анна Мельник", email: "olga.kim.agent@example.com", first: "Ольга", last: "Ким", phone: "+66 80 000 00 33", account: "company", stage: "invited" },
+      "agent:usr_d19a03": { contactWith: "agent", clients: "0", movedTo: "", movedN: "", resp: "Марина Ли", email: "denis.orlov@example.com", first: "Денис", last: "Орлов", phone: "+34 600 00 00 44", account: "company", stage: "lead" },
       "case:c1": { state: "frozen", prevState: "frozen", outcome: "", basis: "", by: "", pair: "" }, "case:c2": { state: "frozen", prevState: "frozen", outcome: "", basis: "", by: "", pair: "" }, "case:c3": { state: "voided", prevState: "voided", outcome: "", basis: "", by: "", pair: "" },
       "case:c4": { state: "frozen", prevState: "frozen", outcome: "", basis: "", by: "", pair: "" }, "case:c5": { state: "unchecked", prevState: "unchecked", outcome: "", basis: "", by: "", pair: "" }, "case:c6": { state: "frozen", prevState: "frozen", outcome: "", basis: "", by: "", pair: "" },
       "rev:r1": { state: "new" }, "rev:r2": { state: "new" }, "rev:r3": { state: "new" }, "rev:r4": { state: "new" }, "rev:r5": { state: "new" }, "rev:r6": { state: "new" },
@@ -57,19 +58,19 @@
       "mail:manual": { status: "draft", sentN: "0", n: "126", toText: "все агенты", testAt: "12:00", queuedAt: "0" },
       "legal:j1": { sent: "412", fail: "6" }, "legal:j2": { sent: "405", fail: "0" }, "legal:j3": { sent: "366", fail: "5" }, "legal:j4": { sent: "0", fail: "0" },
       "legal:j5": { exists: "0", sent: "0", fail: "0", ver: "-", doc: "offer", type: "worsening", brand: "housebook" },
-      "agent:usr_e55b19": { name: "Надежда Ершова", company: "Без компании", status: "pending", responsible: "-", blacklist: "0", onboarded: "0", resp: "Не назначен", email: "ershova.n@example.com", first: "Надежда", last: "Ершова", phone: "+7 701 000 00 55", account: "company", stage: "reg", clients: "0", movedTo: "", movedN: "" },
-      "agent:usr_g4m0v8": { name: "Пётр Громов", company: "Prime Realty", status: "active", responsible: "-", blacklist: "0", onboarded: "0", resp: "Анна Мельник", email: "petr.gromov@example.com", first: "Пётр", last: "Громов", phone: "+971 50 000 00 12", account: "staff", stage: "lead", clients: "1", movedTo: "", movedN: "" },
-      "agent:usr_8f21c4": { exists: "0", name: "Ахмед Рашид", company: "Emirates Homes LLC", status: "active", responsible: "-", blacklist: "0", onboarded: "0", resp: "Не назначен", email: "ahmed.rashid@example.com", first: "Ахмед", last: "Рашид", phone: "+971 50 000 01 31", account: "company", stage: "reg", exempt: "0", keyRevoked: "0", clients: "0", movedTo: "", movedN: "" }
+      "agent:usr_e55b19": { contactWith: "agent", name: "Надежда Ершова", company: "Без компании", status: "pending", responsible: "-", blacklist: "0", onboarded: "0", resp: "Не назначен", email: "ershova.n@example.com", first: "Надежда", last: "Ершова", phone: "+7 701 000 00 55", account: "company", stage: "reg", clients: "0", movedTo: "", movedN: "" },
+      "agent:usr_g4m0v8": { contactWith: "agent", name: "Пётр Громов", company: "Prime Realty", status: "active", responsible: "-", blacklist: "0", onboarded: "0", resp: "Анна Мельник", email: "petr.gromov@example.com", first: "Пётр", last: "Громов", phone: "+971 50 000 00 12", account: "staff", stage: "lead", clients: "1", movedTo: "", movedN: "" },
+      "agent:usr_8f21c4": { contactWith: "agent", exists: "0", name: "Ахмед Рашид", company: "Emirates Homes LLC", status: "active", responsible: "-", blacklist: "0", onboarded: "0", resp: "Не назначен", email: "ahmed.rashid@example.com", first: "Ахмед", last: "Рашид", phone: "+971 50 000 01 31", account: "company", stage: "reg", exempt: "0", keyRevoked: "0", clients: "0", movedTo: "", movedN: "" }
   } });
   /* касания, отметка «Разобрано», поля фильтров и сортировки списка 37 */
   HBLiveDefine({ seed: {
-      "agent:usr_a1c9f2": { touch: "2026-12-13T09:12", touchTxt: "13.12.2026 09:12", registered: "2026-09-01", login: "2026-12-13", act: "2026-12-13", onb: "done", country: "ОАЭ", nopwd: "0", emailOk: "1", parsed: "0", podb: "14", story: "0", video: "2", reqs: "3", refs: "2" },
-      "agent:usr_b7e310": { touch: "2026-12-11T16:20", touchTxt: "11.12.2026 16:20", registered: "2026-11-14", login: "2026-12-10", act: "2026-12-11", onb: "noclient", country: "Казахстан", nopwd: "0", emailOk: "0", parsed: "0", podb: "3", story: "1", video: "0", reqs: "0", refs: "0" },
-      "agent:usr_c04d77": { touch: "2026-12-09T12:05", touchTxt: "09.12.2026 12:05", registered: "2026-08-20", login: "2026-12-01", act: "2026-12-09", onb: "nosign", country: "Таиланд", nopwd: "0", emailOk: "0", parsed: "1", podb: "0", story: "0", video: "0", reqs: "0", refs: "1" },
-      "agent:usr_d19a03": { touch: "2026-12-12T11:00", touchTxt: "12.12.2026 11:00", registered: "2026-06-03", login: "2026-12-12", act: "2026-12-12", onb: "out", country: "Испания", nopwd: "0", emailOk: "1", parsed: "1", podb: "5", story: "0", video: "0", reqs: "12", refs: "0" },
-      "agent:usr_e55b19": { touch: "2026-12-10T18:40", touchTxt: "10.12.2026 18:40", registered: "2026-12-10", login: "2026-12-10", act: "2026-12-10", onb: "nosign", country: "Казахстан", nopwd: "1", emailOk: "0", parsed: "1", podb: "0", story: "0", video: "0", reqs: "0", refs: "0" },
-      "agent:usr_8f21c4": { touch: "2026-12-14T08:30", touchTxt: "14.12.2026 08:30", registered: "2026-12-14", login: "2026-12-14", act: "2026-12-14", onb: "out", country: "ОАЭ", nopwd: "0", emailOk: "0", parsed: "0", podb: "0", story: "0", video: "0", reqs: "0", refs: "0" },
-      "agent:usr_g4m0v8": { touch: "2026-12-08T10:15", touchTxt: "08.12.2026 10:15", registered: "2026-10-05", login: "2026-12-05", act: "2026-12-08", onb: "out", country: "ОАЭ", nopwd: "0", emailOk: "1", parsed: "1", podb: "1", story: "0", video: "0", reqs: "1", refs: "0" }
+      "agent:usr_a1c9f2": { contactWith: "agent", touch: "2026-12-13T09:12", touchTxt: "13.12.2026 09:12", registered: "2026-09-01", login: "2026-12-13", act: "2026-12-13", onb: "done", country: "ОАЭ", nopwd: "0", emailOk: "1", parsed: "0", podb: "14", story: "0", video: "2", reqs: "3", refs: "2" },
+      "agent:usr_b7e310": { contactWith: "client", touch: "2026-12-11T16:20", touchTxt: "11.12.2026 16:20", registered: "2026-11-14", login: "2026-12-10", act: "2026-12-11", onb: "noclient", country: "Казахстан", nopwd: "0", emailOk: "0", parsed: "0", podb: "3", story: "1", video: "0", reqs: "0", refs: "0" },
+      "agent:usr_c04d77": { contactWith: "agent", touch: "2026-12-09T12:05", touchTxt: "09.12.2026 12:05", registered: "2026-08-20", login: "2026-12-01", act: "2026-12-09", onb: "nosign", country: "Таиланд", nopwd: "0", emailOk: "0", parsed: "1", podb: "0", story: "0", video: "0", reqs: "0", refs: "1" },
+      "agent:usr_d19a03": { contactWith: "agent", touch: "2026-12-12T11:00", touchTxt: "12.12.2026 11:00", registered: "2026-06-03", login: "2026-12-12", act: "2026-12-12", onb: "out", country: "Испания", nopwd: "0", emailOk: "1", parsed: "1", podb: "5", story: "0", video: "0", reqs: "12", refs: "0" },
+      "agent:usr_e55b19": { contactWith: "agent", touch: "2026-12-10T18:40", touchTxt: "10.12.2026 18:40", registered: "2026-12-10", login: "2026-12-10", act: "2026-12-10", onb: "nosign", country: "Казахстан", nopwd: "1", emailOk: "0", parsed: "1", podb: "0", story: "0", video: "0", reqs: "0", refs: "0" },
+      "agent:usr_8f21c4": { contactWith: "agent", touch: "2026-12-14T08:30", touchTxt: "14.12.2026 08:30", registered: "2026-12-14", login: "2026-12-14", act: "2026-12-14", onb: "out", country: "ОАЭ", nopwd: "0", emailOk: "0", parsed: "0", podb: "0", story: "0", video: "0", reqs: "0", refs: "0" },
+      "agent:usr_g4m0v8": { contactWith: "agent", touch: "2026-12-08T10:15", touchTxt: "08.12.2026 10:15", registered: "2026-10-05", login: "2026-12-05", act: "2026-12-08", onb: "out", country: "ОАЭ", nopwd: "0", emailOk: "1", parsed: "1", podb: "1", story: "0", video: "0", reqs: "1", refs: "0" }
     
     }
   });
