@@ -1,12 +1,13 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Обзор · Сводка</title>
 <link rel="icon" type="image/svg+xml" href="_shared/favicon.svg"><link rel="stylesheet" href="_shared/fonts.css"><link rel="stylesheet" href="_shared/kit.css"></head>
-<body class="hb" data-section="obzor" data-tab="svodka" data-page-roles="admin fin rpo mpo rk mk rm mar mi">
+<body class="hb" data-section="obzor" data-tab="svodka" data-page-roles="admin fin rpo mpo rk mk rm mar mi smm compl utv okk">
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div id="ob-top" class="stack" data-live-only>
 <div id="ob-s1" class="kpis kpis--2 ob-s1" data-roles="rpo mpo"></div>
+<hb-panel id="ob-alert-tasks" title="Задачи из тревог" hidden><div class="stack stack--s" id="ob-alert-tasks-box"></div></hb-panel>
 <hb-panel id="ob-money" title="Деньги: что ждёт решения" hidden><div id="ob-money-box"></div></hb-panel>
 <hb-panel title="Моя работа сегодня">
   <button slot="actions" type="button" class="btn btn--s btn--acc" data-hb-rem-new="">Напомнить</button>
@@ -23,9 +24,9 @@
       <hb-col key="n" label="Сколько" width="minmax(120px, 1fr)"></hb-col>
       <hb-col key="go" label="" width="112px"></hb-col>
       <hb-row key="q-sort" data-roles="admin rpo mpo mi">
-        <hb-cell><span class="hbct__l1">Ждёт разбора</span><span class="hbct__l2">новые заявки</span></hb-cell>
-        <hb-cell><hb-badge tone="warn" data-cnt="req,app.r07=1">63</hb-badge></hb-cell>
-        <hb-cell><a class="btn btn--s" href="07-zayavki-sorting.html">Открыть</a></hb-cell>
+        <hb-cell><span class="hbct__l1">Ждёт разбора</span><span class="hbct__l2">чаще всего нет страны</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="req,app.r07=1 &amp; req,app.status=unclassified">5</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="07-zayavki-sorting.html?f=sorting-list|req,app.r07=1%20%26%20req,app.status=unclassified">Открыть</a></hb-cell>
       </hb-row>
       <hb-row key="q-orph" data-roles="admin rpo mpo mi">
         <hb-cell><span class="hbct__l1">Переписки без хозяина</span><span class="hbct__l2">ответить некому</span></hb-cell>
@@ -35,7 +36,22 @@
       <hb-row key="q-call" data-roles="admin rpo mpo mi">
         <hb-cell><span class="hbct__l1">Связаться сегодня</span><span class="hbct__l2">моя работа: просрочено и на сегодня</span></hb-cell>
         <hb-cell><hb-badge tone="err" data-my-today>11</hb-badge></hb-cell>
-        <hb-cell><a class="btn btn--s" href="91-obzor-calendar.html">Открыть</a></hb-cell>
+        <hb-cell><a class="btn btn--s" href="#ob-work" data-a501-jump="ob-work">Открыть</a></hb-cell>
+      </hb-row>
+      <hb-row key="q-needs" data-roles="admin rpo mpo mi">
+        <hb-cell><span class="hbct__l1">Требуется сотрудник</span><span class="hbct__l2">клиент ждёт человека</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt-now="chat.flagged=1">0</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="09-zayavki-needs.html">Открыть</a></hb-cell>
+      </hb-row>
+      <hb-row key="q-route" data-roles="admin rpo mpo mi">
+        <hb-cell><span class="hbct__l1">Распределение</span><span class="hbct__l2">просроченные решения</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt-now="route.state=none,timeout,refused &amp; route.dueState=overdue">0</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="17-zayavki-routing.html?f=ro-list|route.state=none,timeout,refused%20%26%20route.dueState=overdue">Открыть</a></hb-cell>
+      </hb-row>
+      <hb-row key="q-defer" data-roles="admin rpo mpo mi">
+        <hb-cell><span class="hbct__l1">Отложили покупку: нужен ответ</span><span class="hbct__l2">клиент написал, ответа нет</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt-now="dconv,app,req,prj.status=waiting">0</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="19-zayavki-deferred.html?f=df-list|dconv,app,req,prj.status=waiting">Открыть</a></hb-cell>
       </hb-row>
       <hb-row key="q-agents" data-roles="admin rpo mpo mi">
         <hb-cell><span class="hbct__l1">Агенты ждут ответа</span><span class="hbct__l2">переписки с агентами</span></hb-cell>
@@ -46,81 +62,92 @@
         <hb-cell><span class="hbct__l1">Связь с Bitrix24</span><span class="hbct__l2">сбои вебхука за 30 суток</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="err" data-cnt="bxq.state=error">сбоев: 1</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="85-sistema-integrations.html?f=bx-queue|bxq.state=error&amp;t=bx-p-queue" data-roles="admin mi">Открыть</a></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Связь с Bitrix24" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Связь с Bitrix24" data-live-only><hb-item icon="clock" data-hb-proxy data-defer="day">Убрать до завтра, 09:00</hb-item><hb-item icon="eye-off" data-hb-proxy data-defer="grow">Пока число не вырастет</hb-item></hb-menu>
       </hb-row>
       <hb-row key="notpub" data-ent="ovr:notpub" data-roles="admin rk mk">
         <hb-cell><span class="hbct__l1">Не попали на сайт</span><span class="hbct__l2">не прошли проверку загрузки или под замком</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="warn" data-cnt="cat.pub=0 & cat.exists=1">230 проектов</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="47-katalog-projects.html?f=pj-list|cat.pub=0" data-roles="admin rk mk rpo mpo mi">Открыть</a></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Не попали на сайт" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Не попали на сайт" data-live-only><hb-item icon="clock" data-hb-proxy data-defer="day">Убрать до завтра, 09:00</hb-item><hb-item icon="eye-off" data-hb-proxy data-defer="grow">Пока число не вырастет</hb-item></hb-menu>
       </hb-row>
       <hb-row key="apps" data-ent="ovr:apps" data-roles="admin rpo mpo mi">
         <hb-cell><span class="hbct__l1">Заявки на подключение</span><span class="hbct__l2">2 тестовые не в счёт</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="warn" data-cnt="appl.state=new,review">живых: 3</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="32-partnery-applications.html" data-roles="admin rpo mpo mi">Открыть</a></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Заявки на подключение" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Заявки на подключение" data-live-only><hb-item icon="clock" data-hb-proxy data-defer="day">Убрать до завтра, 09:00</hb-item><hb-item icon="eye-off" data-hb-proxy data-defer="grow">Пока число не вырастет</hb-item></hb-menu>
       </hb-row>
       <hb-row key="wait" data-ent="ovr:wait" data-roles="admin rpo mpo">
         <hb-cell><span class="hbct__l1">Лист ожидания</span><span class="hbct__l2">кандидаты не в работе</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
-        <hb-cell><hb-badge tone="muted" data-cnt="wait.state=pending">ждут разбора: 1</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="muted" data-cnt="wait.state=pending">ждут разбора: 4</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="31-partnery-waitlist.html?f=wl-list|wait.state=pending" data-roles="admin rpo mpo">Открыть</a></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Лист ожидания" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Лист ожидания" data-live-only><hb-item icon="clock" data-hb-proxy data-defer="day">Убрать до завтра, 09:00</hb-item><hb-item icon="eye-off" data-hb-proxy data-defer="grow">Пока число не вырастет</hb-item></hb-menu>
       </hb-row>
       <hb-row key="newapps" data-ent="ovr:newapps" data-roles="admin rpo mpo mi" data-live-only>
         <hb-cell><span class="hbct__l1">Новые заявки</span><span class="hbct__l2">ещё не взяты в работу</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
-        <hb-cell><hb-badge tone="warn" data-cnt="req,app.r07=1 &amp; req,app.kind=lead &amp; req,app.status=new">заявок: 13</hb-badge></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="req,app.r07=1 &amp; req,app.kind=lead &amp; req,app.status=new">заявок: 8</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="07-zayavki-sorting.html?f=sorting-list|req,app.r07=1%20%26%20req,app.kind=lead%20%26%20req,app.status=new" data-roles="admin rpo mpo mi">Открыть</a></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Новые заявки" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Новые заявки" data-live-only><hb-item icon="clock" data-hb-proxy data-defer="day">Убрать до завтра, 09:00</hb-item><hb-item icon="eye-off" data-hb-proxy data-defer="grow">Пока число не вырастет</hb-item></hb-menu>
       </hb-row>
       <hb-row key="accept" data-ent="ovr:accept" data-roles="admin rpo mpo mi" data-live-only>
         <hb-cell><span class="hbct__l1">Ждут принятия партнёром</span><span class="hbct__l2">таймер принятия идёт</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="warn" data-cnt="app.accept=waiting">заявок: 4</hb-badge></hb-cell>
         <hb-cell><button type="button" class="btn btn--s" data-open="q-accept" data-roles="admin rpo mpo mi">Открыть</button></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Ждут принятия партнёром" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        
       </hb-row>
       <hb-row key="unc" data-ent="ovr:unc" data-roles="admin rpo mpo mi" data-live-only>
         <hb-cell><span class="hbct__l1">Неразобранные обращения</span><span class="hbct__l2">новые и в работе</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="warn" data-cnt="unc.status=new,in-work">обращений: 5</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="08-zayavki-unclassified.html" data-roles="admin rpo mpo mi">Открыть</a></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Неразобранные обращения" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        
       </hb-row>
       <hb-row key="alerts" tone="err" data-ent="ovr:alerts" data-roles="admin" data-live-only>
         <hb-cell><span class="hbct__l1">Тревоги</span><span class="hbct__l2">открытые, никто не взял</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="err" data-cnt="alert.st=open">тревог: 2</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="87-sistema-alerts.html?f=alerts-list|alert.st=open" data-roles="admin">Открыть</a></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Тревоги" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        
+      </hb-row>
+      <hb-row key="reconn" tone="warn" data-ent="mkacct:a4" data-show-if="$.asked=1; $.status=reconnect" data-roles="admin" data-live-only>
+        <hb-cell><span class="hbct__l1">Войти в аккаунт соцсети</span><span class="hbct__l2">просит SMM: Telegram «Housebook Thai»</span></hb-cell>
+        <hb-cell><hb-badge tone="warn">аккаунт: 1</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="71-marketing-ops.html" data-roles="admin">Открыть</a></hb-cell>
+      </hb-row>
+      <hb-row key="blogwait" tone="warn" data-roles="admin" data-live-only data-blog-wait>
+        <hb-cell><span class="hbct__l1">Статьи ждут вашего одобрения</span><span class="hbct__l2" data-blog-oldest>старшая с 11.12</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-cnt="blog.status=pending">статей: 3</hb-badge></hb-cell>
+        <hb-cell><a class="btn btn--s" href="77-sayt-blog.html?f=blog-list|blog.status=pending" data-roles="admin">Открыть</a></hb-cell>
       </hb-row>
       <hb-row key="payouts" data-ent="ovr:payouts" data-roles="admin fin" data-live-only>
         <hb-cell><span class="hbct__l1">Выплаты на одобрение</span><span class="hbct__l2">заявки на выплату на проверке</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="warn" data-cnt="preq.status=work">заявок: 2</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="57-dengi-payouts-approval.html?f=po-requests|preq.status=work" data-roles="admin fin">Открыть</a></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Выплаты на одобрение" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Выплаты на одобрение" data-live-only><hb-item icon="clock" data-hb-proxy data-defer="day">Убрать до завтра, 09:00</hb-item><hb-item icon="eye-off" data-hb-proxy data-defer="grow">Пока число не вырастет</hb-item></hb-menu>
       </hb-row>
       <hb-row key="mats" data-ent="ovr:mats" data-roles="admin rm mar" data-live-only>
         <hb-cell><span class="hbct__l1">Материалы на согласовании</span><span class="hbct__l2">ждут решения маркетинга</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="warn" data-cnt="mat.stage=approval & mat.archived=0">материалов: 3</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="61-marketing-content.html?f=content-list|mat.stage=approval" data-roles="admin rm mar">Открыть</a></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Материалы на согласовании" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Материалы на согласовании" data-live-only><hb-item icon="clock" data-hb-proxy data-defer="day">Убрать до завтра, 09:00</hb-item><hb-item icon="eye-off" data-hb-proxy data-defer="grow">Пока число не вырастет</hb-item></hb-menu>
       </hb-row>
       <hb-row key="fbk" data-ent="ovr:fbk" data-roles="admin rpo mi" data-live-only>
         <hb-cell><span class="hbct__l1">Обращения сотрудников</span><span class="hbct__l2">новые в обратной связи</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="warn" data-cnt="fbk.st=new">обращений: 5</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="88-sistema-feedback.html?f=shell-page|fbk.st=new" data-roles="admin rpo mi">Открыть</a></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Обращения сотрудников" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Обращения сотрудников" data-live-only><hb-item icon="clock" data-hb-proxy data-defer="day">Убрать до завтра, 09:00</hb-item><hb-item icon="eye-off" data-hb-proxy data-defer="grow">Пока число не вырастет</hb-item></hb-menu>
       </hb-row>
       <hb-row key="dlg" data-ent="ovr:dlg" data-roles="admin rpo mpo mi" data-live-only>
         <hb-cell><span class="hbct__l1">Переписки</span><span class="hbct__l2">ждут ответа</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="warn" data-cnt="dlg.state=waiting">диалогов: 3</hb-badge></hb-cell>
         <hb-cell><a class="btn btn--s" href="26-perepiski-all.html?f=pp-list|dlg.state=waiting" data-roles="admin rpo mpo mi">Открыть</a></hb-cell>
       </hb-row>
-      <hb-row key="pq" data-ent="ovr:pq" data-roles="admin rpo mpo rk rm mar mi" data-live-only>
+      <hb-row key="pq" data-ent="ovr:pq" data-roles="admin rpo mpo rm mi" data-live-only>
         <hb-cell><span class="hbct__l1">Обращения партнёров</span><span class="hbct__l2">ждут ответа</span><hb-badge tone="muted" data-live-only data-show-if="$.read=1">прочитано</hb-badge></hb-cell>
         <hb-cell><hb-badge tone="warn" data-cnt="pq.state=wait">обращений: 2</hb-badge></hb-cell>
-        <hb-cell><a class="btn btn--s" href="30-partnery-list.html" data-roles="admin rpo mpo rk rm mar mi">Открыть</a></hb-cell>
-        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Обращения партнёров" data-live-only><hb-item icon="check" data-show-if="$.read=0" data-act="$.read=1; log:page:obzor-svodka|attn|check|sys|Отмечено прочитанным|{$.name}; toast:Отмечено прочитанным: {$.name}">Отметить прочитанным</hb-item><hb-item icon="rotate-ccw" data-show-if="$.read=1" data-act="$.read=0; log:page:obzor-svodka|attn|rotate-ccw|sys|Возвращено в непрочитанные|{$.name}; toast:Снова непрочитанное: {$.name}">Вернуть в непрочитанные</hb-item><hb-item icon="eye-off" data-act="$.exists=0; log:page:obzor-svodka|attn|eye-off|sys|Пункт скрыт|{$.name}; toast:Пункт скрыт: {$.name}. Вернуть можно кнопкой «Вернуть скрытые»">Скрыть пункт</hb-item></hb-menu>
+        <hb-cell><a class="btn btn--s" href="30-partnery-list.html?jump=pq" data-roles="admin rpo mpo rk rm mar mi">Открыть</a></hb-cell>
+        <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия по пункту: Обращения партнёров" data-live-only><hb-item icon="clock" data-hb-proxy data-defer="day">Убрать до завтра, 09:00</hb-item><hb-item icon="eye-off" data-hb-proxy data-defer="grow">Пока число не вырастет</hb-item></hb-menu>
       </hb-row>
     </hb-col-table>
-    <div class="row--gap" data-live-only><button type="button" class="btn btn--s" data-live-only data-act="ovr:bitrix.read=1; ovr:notpub.read=1; ovr:apps.read=1; ovr:wait.read=1; ovr:newapps.read=1; ovr:accept.read=1; ovr:unc.read=1; ovr:alerts.read=1; ovr:payouts.read=1; ovr:mats.read=1; ovr:fbk.read=1; ovr:pq.read=1; log:page:obzor-svodka|attn|check-check|sys|Всё отмечено прочитанным|Все пункты «Требует меня сейчас»; toast:Все пункты отмечены прочитанными">Всё прочитано</button><button type="button" class="btn btn--s" data-live-only data-act="ovr:bitrix.exists=1; ovr:notpub.exists=1; ovr:apps.exists=1; ovr:wait.exists=1; ovr:newapps.exists=1; ovr:accept.exists=1; ovr:unc.exists=1; ovr:alerts.exists=1; ovr:payouts.exists=1; ovr:mats.exists=1; ovr:fbk.exists=1; ovr:pq.exists=1; log:page:obzor-svodka|attn|eye|sys|Скрытые пункты возвращены|Все пункты «Требует меня сейчас» снова на месте; toast:Скрытые пункты возвращены">Вернуть скрытые</button></div>
+    <div id="ob-deferred" class="stack stack--s"></div>
+    <div class="row--gap" data-live-only></div>
   </hb-panel>
 
 <h2 class="h4">Показатели за период</h2>
@@ -133,7 +160,7 @@
     <hb-option selected>Все страны</hb-option><hb-option>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Испания</hb-option><hb-option>Турция</hb-option><hb-option>Кипр</hb-option>
   </hb-select>
   <button type="button" class="btn" data-act="log:page:obzor-svodka|refresh|refresh|sys|Сводка обновлена|Период {ovp:svodka.period}, страна {ovp:svodka.country}; toast:Сводка обновлена: {ovp:svodka.period}, {ovp:svodka.country}"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить</button>
-  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42"></hb-fresh>
   <hb-info-tip text="Период и страна попадают в адрес страницы, ссылку можно переслать. От них зависят заявки, пользователи и здоровье платформы. Сайты агентов страну не учитывают; очередь и каталог показывают состояние на сегодня. Ничего не записывается."></hb-info-tip>
 </div>
 
@@ -1918,6 +1945,7 @@
 </hb-panel>
 </div>
 
+<hb-panel title="Кому что приходит в уведомления" data-mock-only><ul><li><b>Администратор</b>: клиент просит человека; партнёр не принял заявку в срок; вам назначена заявка</li><li><b>Руководитель партнёрского отдела</b>: партнёру закрыт вход; партнёр не принял заявку; запрос на переоткрытие</li><li><b>Менеджер партнёрского отдела</b>: партнёру закрыт вход; клиент ждёт ответа; вам назначена заявка</li><li><b>Финансист</b>: заявки на выплату ждут проверки; комиссия не оплачена в срок</li><li><b>Комплаенс</b>: реквизиты получателя на проверке</li><li><b>Утверждение выплат</b>: партия выплат ждёт утверждения</li><li><b>Руководитель контента</b>: проекты ждут проверки</li><li><b>Менеджер контента</b>: вам вернули проект на правку</li><li><b>Руководитель маркетинга</b>: материалы на согласовании; медиапартнёр просит допуск</li><li><b>Маркетолог</b>: ошибка в рекламной связке</li><li><b>Менеджер интеграций</b>: источник заявок не отвечает</li><li><b>Отдел контроля качества</b>: новые разборы переписок с замечаниями</li><li><b>SMM</b>: колокольчика нет (решение владельца 03.12.2026)</li></ul><p class="note">Строка гаснет, когда дело сделано или когда её открыли.</p></hb-panel>
 <h2 class="h4" data-mock-only>Состояния макета</h2>
 <div class="stack" data-mock-only>
   <hb-notice tone="err" title="Обмен с Bitrix не работает: событий нет больше суток">Откройте «Интеграции» и проверьте подключение; пока обмен стоит, заявки не обновляются.<a slot="action" class="btn btn--s" href="85-sistema-integrations.html" data-roles="admin mi">Открыть</a></hb-notice>
@@ -1983,14 +2011,16 @@
 </section>
 
 </div></main></div>
+<hb-modal id="ob-list" title="Заявки сотрудника" size="m"><div id="ob-list-box"></div><button slot="foot" type="button" class="btn" data-hb-close>Закрыть</button></hb-modal>
 <hb-modal id="ob-step" title="Следующий шаг" size="s" data-roles="admin rpo mpo">
   <p class="note"></p>
+  <div id="ob-res"></div>
   <hb-text-field id="ob-step-text" label="Что сделать" required placeholder="например, отправить подборку"></hb-text-field>
   <hb-date-pick id="ob-step-date" label="Когда" required value="2026-12-15" min="2026-12-14"></hb-date-pick>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="button" class="btn btn--acc" data-ob-go="step" data-hb-proxy>Записать шаг</button>
 </hb-modal>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><script src="_shared/sayt-approve.js"></script><script src="_shared/alert-acts.js"></script>
 <script>
 /* «Моя работа сегодня», деньги и команда: считаются из тех же сущностей, что и списки, «сегодня» демо 14.12.2026 */
 (function () {
@@ -2020,10 +2050,9 @@
     if (/^Передать другому/.test(text)) return '<button type="button" class="btn btn--s" data-hb-proxy data-open="cs-swap" data-ent="' + esc(e) + '" data-hbr-extra="$.nextText=Проверить, принял ли партнёр заявку; $.nextAt=15.12.2026 12:00; $.due=15.12.2026 12:00; $.nextOwner={me}; $.waitFrom=-">Передать</button>';
     if (/^Назначить следующий шаг/.test(text)) return open("Назначить", "ob-step");
     if (/^Разобрать/.test(text)) return '<a class="btn btn--s" href="08-zayavki-unclassified.html">Разобрать</a>';
-    var label = /^Ответить/.test(text) ? "Ответил" : /^Подтвердить/.test(text) ? "Подтвердил" : /^Проверить/.test(text) ? "Проверил" : /^Отправить/.test(text) ? "Отправил" : /^Напомнить/.test(text) ? "Напомнил" : "Связался";
-    return '<button type="button" class="btn btn--s" data-act="' + esc(done) + '">' + label + "</button>";
+    return '<button type="button" class="btn btn--s" data-hb-proxy data-ob-open="ob-step" data-ob-ent="' + esc(e) + '" data-ob-done="' + esc(text) + '">Готово...</button>';
   }
-  var LIMIT = 7, showAll = false;
+  var LIMIT = window.matchMedia("(max-width: 767px)").matches ? 3 : 7, showAll = false;
   function work() {
     var r = role(), me = window.HBLIVE_DATA.people[r], items = [], next = [];
     ids("req|app|prj").forEach(function (e) {
@@ -2076,18 +2105,17 @@
   function team() {
     var by = {}, resp = window.HB_TEAM_RESP || {};
     ids("req|app|prj").forEach(function (e) {
-      if (g(e, "r07") !== "1" || CLOSED.test(g(e, "status"))) return;
+      if (CLOSED.test(g(e, "status"))) return;
       var o = g(e, "owner") || "-", t = by[o] = by[o] || { n: 0, over: 0, nonext: 0 };
       t.n++; if (g(e, "dueState") === "overdue") t.over++; if (g(e, "hasNext") === "0") t.nonext++;
     });
-    var names = Object.keys(by).sort(function (a, b) { return by[b].over - by[a].over || by[b].n - by[a].n; });
+    var names = Object.keys(by).sort(function (a, b) { return (b === "-") - (a === "-") || by[b].over - by[a].over || by[b].n - by[a].n; });
     function link(o, n, extra, tone) {
       if (!n) return '<span class="hbct__l2">нет</span>';
-      var T = "req,app,prj.", q = T + "r07=1 & " + T + "status!=lost,spam,deal,won & " + T + "owner=" + o + (extra ? " & " + T + extra : "");
-      var a = '<a class="hbct__l1" href="07-zayavki-sorting.html?f=' + esc(encodeURI("sorting-list|" + q).replace(/&/g, "%26")) + '">' + n + "</a>";
+      var a = '<button type="button" class="btn btn--s btn--quiet" data-hb-proxy data-ob-who="' + esc(o) + '" data-ob-f="' + (extra || "") + '">' + n + "</button>";
       return tone ? a + window.HB.badgeHtml(tone, "err") : a;
     }
-    return table("ob-team-tbl", "Команда", [["Сотрудник", "minmax(180px, 1fr)"], ["Открытых", "120px", 1], ["Просрочено", "150px", 1], ["Без следующего шага", "170px", 1], ["Первый ответ, норма 30 мин", "minmax(190px, 1fr)"]],
+    return '<p class="note">Считаются все открытые заявки: в разборе, у партнёров и по проектам.</p>' + table("ob-team-tbl", "Команда", [["Сотрудник", "minmax(180px, 1fr)"], ["Открытых", "120px", 1], ["Просрочено", "150px", 1], ["Без следующего шага", "170px", 1], ["Первый ответ, норма 30 мин", "minmax(190px, 1fr)"]],
       names.map(function (o) {
         var t = by[o], m = resp[o];
         return [two(o === "-" ? "Не назначен" : esc(o), ""), link(o, t.n), link(o, t.over, "dueState=overdue"), link(o, t.nonext, "hasNext=0"),
@@ -2105,13 +2133,28 @@
       rows.push([two(label, "декабрь, факт на 14.12"), two(fact.toLocaleString("ru-RU") + " USD", "из плана " + plan.toLocaleString("ru-RU") + " USD, " + Math.round(fact / plan * 100) + "%"), '<a class="btn btn--s" href="89-dengi-budget.html">Открыть</a>']);
     }
     var late = ids("rexp").filter(function (e) { return g(e, "debt") === "1" && g(e, "over") === "1"; });
-    if (late.length) rows.push([two("Просроченные комиссии", "застройщики не оплатили в срок"), two(late.reduce(function (s, e) { return s + Number(g(e, "usd") || 0); }, 0).toLocaleString("ru-RU") + " USD", "поступлений: " + late.length),
-      '<a class="btn btn--s" href="53-dengi-receipts.html?f=rc-await-table|rexp.debt=1&rexp.over=1">Открыть</a>']);
+    if (late.length && (r === "fin" || r === "admin")) rows.push([two("Просроченные комиссии", "застройщики не оплатили в срок"), two(late.reduce(function (s, e) { return s + Number(g(e, "usd") || 0); }, 0).toLocaleString("ru-RU") + " USD", "поступлений: " + late.length),
+      '<a class="btn btn--s" href="53-dengi-receipts.html?f=rc-await-table|rexp.debt=1%26rexp.over=1&t=rc-await&fl=Просроченные">Открыть</a>']);
+    /* роли без заявок: только то, что ждёт их решения (HBR-501 №15) */
+    var waits = {
+      utv: [["Партии выплат на проверке", count("batch", "status", ["built"]), "57-dengi-payouts-approval.html", "собраны, ждут утверждения"],
+        ["Заявки на выплату", count("preq", "status", ["work"]), "57-dengi-payouts-approval.html?f=po-requests|preq.status=work", "на проверке"],
+        ["Выплаты медиапартнёрам", count("mppo", "status", ["plan"]), "68-marketing-media.html", "ждут одобрения"]],
+      compl: [["Реквизиты на проверке", count("payee", "review", ["pending"]), "58-dengi-payees.html", "получатели выплат"]],
+      smm: [["Материалы на согласовании", count("mat", "stage", ["approval"]), "61-marketing-content.html?f=content-list|mat.stage=approval", "ждут решения"],
+        ["Ждут выхода", 2, "63-marketing-publish.html", "публикации в очереди"]],
+      okk: [["Проблемные диалоги", 13, "06-obzor-otchety-convo.html", "разобраны AI"], ["Нет следующего шага", 16, "06-obzor-otchety-convo.html", "в разговоре не договорились"]]
+    }[r];
+    if (waits) {
+      waits.forEach(function (w) { row(w[0], w[1], w[2], w[3]); });
+      return table("ob-money-tbl", "Ждёт вашего решения", [["Что", "minmax(220px, 1.2fr)"], ["Сколько", "minmax(120px, 1fr)"], ["", "120px"]], rows, "480px");
+    }
     if (r === "fin") {
       row("Выплаты на одобрение", count("preq", "status", ["work"]), "57-dengi-payouts-approval.html?f=po-requests|preq.status=work", "заявки на выплату");
       row("Пересчёты комиссий", count("rcl", "status", ["wait"]), "57-dengi-payouts-approval.html?f=rc-log|rcl.status=wait", "ждут одобрения");
       row("Поступления без подтверждения", count("rcpt", "status", ["wait", "fxwait"]), "53-dengi-receipts.html?f=rc-queue-table|rcpt.status=wait,fxwait", "деньги пришли, не сверены");
       row("Споры о доле и комиссии", count("sdisp", "status", ["open"]) + count("csd", "status", ["open"]), "56-dengi-payouts-disputes.html", "ждут разбора");
+      row("Выставить инвойс застройщику", ids("app|prj").filter(function (e) { return g(e, "nextText") === "Выставить инвойс застройщику"; }).length, "21-zayavki-deals.html", "сделка закрыта");
       spend("", "Расходы отделов");
     } else {
       spend("mkt", "Расходы маркетинга");
@@ -2128,7 +2171,7 @@
   }
   function render() {
     if (!window.HBLive || !window.HBWork) return;
-    var r = role(), isMoney = r === "fin" || r === "rm";
+    var r = role(), own = /^(utv|compl|smm|okk)$/.test(r), isMoney = r === "fin" || r === "rm" || own;
     document.getElementById("ob-money").hidden = !isMoney;
     if (isMoney) put("ob-money-box", money(r));
     var html = work(), box = document.getElementById("ob-work").closest(".panel");
@@ -2140,6 +2183,12 @@
     if (boss) put("ob-team-box", team());
     zeroRows();
     s1();
+    if (own) {
+      var head = document.querySelector("#ob-money h2, #ob-money .panel__t"); if (head) head.textContent = "Ждёт вашего решения";
+      for (var node = document.getElementById("ob-money"); node && node.tagName !== "MAIN"; node = node.parentNode) {
+        [].forEach.call(node.parentNode.children, function (el) { if (el !== node && !el.matches("script, dialog, h1, header, nav, .tabs, .tabs__list") && !el.querySelector("h1, .tabs__list, #ob-money")) el.style.display = "none"; });
+      }
+    }
   }
   /* плитки партнёрского отдела дублируются наверх из сводки за выбранные период и страну, внизу прячутся */
   function s1() {
@@ -2154,7 +2203,44 @@
     var html = (found["Пользователи"] || "") + (found["Заявки от агентов"] || "");
     if (html && last["ob-s1"] !== html) { last["ob-s1"] = html; box.innerHTML = html; }
   }
-  var target = "";
+  var target = "", doneText = null;
+  /* число в «Команде» открывает ровно эти заявки (HBR-501 №16) */
+  function showList(who, f) {
+    var rows = ids("req|app|prj").filter(function (e) {
+      return !CLOSED.test(g(e, "status")) && (g(e, "owner") || "-") === who && (f !== "dueState=overdue" || g(e, "dueState") === "overdue") && (f !== "hasNext=0" || g(e, "hasNext") === "0");
+    });
+    var d = document.getElementById("ob-list");
+    d.querySelector("#ob-list-box").innerHTML = '<p class="note">' + esc(who === "-" ? "Не назначен" : who) + ": " + rows.length + "</p><div class=\"stack stack--s\">" + rows.map(function (e) {
+      var hb = g(e, "hb"), num = e.slice(e.indexOf(":") + 1); if (hb && hb !== "-") num = hb;
+      var client = g(e, "clientName") || (g(e, "client") ? g(g(e, "client"), "name") : "");
+      return '<a data-ob-row href="' + (e.indexOf("req:") === 0 ? "22-zayavki-card-request.html" : "23-zayavki-card-cs.html") + "?card=" + e + '">' + esc(num + (client ? " · " + client : "") + (g(e, "nextText") && g(e, "nextText") !== "-" ? " · " + g(e, "nextText") : "")) + "</a>";
+    }).join("") + "</div>";
+    window.HB.open(d);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-ob-who]");
+    if (b) showList(b.getAttribute("data-ob-who"), b.getAttribute("data-ob-f"));
+  });
+  var asked = false;
+  document.addEventListener("hb-live-ready", function () {
+    var q = new URLSearchParams(location.search);
+    if (asked || !q.get("who")) return; asked = true;
+    setTimeout(function () { showList(q.get("who"), q.get("over") ? "dueState=overdue" : ""); }, 600);
+  });
+  /* «Готово...» спрашивает, чем кончилось дело (HBR-501 №13) */
+  var RES = {
+    deal: [["Договор в порядке", "Получить подписанный договор", 1], ["Есть замечания", "Передать замечания партнёру", 0], ["Договора ещё нет", "Запросить договор у партнёра", 0]],
+    show: [["Клиент придёт", "Подтвердить партнёру время показа", 1], ["Перенести", "Согласовать новое время показа", 0], ["Клиент отказался", "Узнать причину отказа", 0]],
+    talk: [["Поговорили", "Узнать решение клиента", 1], ["Не ответил", "Позвонить клиенту", 0], ["Просит позже", "Связаться с клиентом позже", 0]]
+  };
+  function setVal(id, v) { var f = document.querySelector("#" + id + " input, input#" + id); if (f) { f.value = v; f.dispatchEvent(new Event("input", { bubbles: true })); f.dispatchEvent(new Event("change", { bubbles: true })); } }
+  function resList() { return RES[/договор/i.test(doneText) ? "deal" : /показ/i.test(doneText) ? "show" : "talk"]; }
+  document.addEventListener("change", function (e) {
+    if (e.target.name !== "ob-res") return;
+    var o = resList()[+e.target.value];
+    setVal("ob-step-text", o[1]);
+    setVal("ob-step-date", o[0] === "Не ответил" ? "14.12.2026" : "15.12.2026");
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-ob-open],[data-ob-all],[data-ob-go]");
     if (!b) return;
@@ -2162,12 +2248,21 @@
     if (b.hasAttribute("data-ob-open")) {
       target = b.getAttribute("data-ob-ent");
       var d = document.getElementById(b.getAttribute("data-ob-open"));
-      d.querySelector(".note").textContent = b.closest(".hbct__row").querySelector("a.hbct__l1").textContent;
+      doneText = b.getAttribute("data-ob-done");
+      d.querySelector(".note").textContent = (doneText ? doneText + " · " : "") + b.closest(".hbct__row").querySelector("a.hbct__l1").textContent;
+      d.querySelector("#ob-res").innerHTML = doneText ? '<fieldset class="choices"><legend>Чем закончилось</legend>' + resList().map(function (o, i) { return '<label class="radio"><input type="radio" name="ob-res" value="' + i + '"><span>' + o[0] + "</span></label>"; }).join("") + "</fieldset>" : "";
+      setVal("ob-step-text", "");
       window.HB.open(d, b);
       return;
     }
     var act;
     act = "need:#ob-step-text; " + target + ".nextText=#ob-step-text; " + target + ".nextAt=#ob-step-date; " + target + ".due=#ob-step-date; " + target + ".nextOwner={me}; log:" + target + "|step|calendar|in|Назначен следующий шаг; clear:#ob-step-text; toast:Следующий шаг записан; undo";
+    if (doneText) {
+      var on = document.querySelector('input[name="ob-res"]:checked');
+      if (!on) { window.HBLive.toast("Выберите, чем закончилось"); return; }
+      var o = resList()[+on.value], what = /^Проверить/.test(doneText) ? "Проверено" : "Сделано";
+      act = "need:#ob-step-text; " + (o[2] ? target + ".waitFrom=-; " : "") + target + ".nextText=#ob-step-text; " + target + ".nextAt=#ob-step-date; " + target + ".due=#ob-step-date; " + target + ".nextOwner={me}; log:" + target + "|status|check|in|" + what + ": " + o[0].toLowerCase() + "|" + doneText.replace(/[;|]/g, ",") + "; clear:#ob-step-text; toast:" + what + ": " + o[0].toLowerCase() + "; undo";
+    }
     var res = window.HBLive.run(act, b);
     if (!res || res.ok !== false) window.HB.close(b.closest("dialog"));
     setTimeout(render, 0);
@@ -2186,5 +2281,58 @@ document.addEventListener("hb-live-ready", function () {
     if (m && el) (el.querySelector(".badge") || el).textContent = +m[1] + +m[2];
   }, 500);
 });
+</script>
+<script>
+/* №38: отложить пункт можно только себе и ненадолго; №37: на телефоне работа раньше показателей */
+(function () {
+  function role() { try { return localStorage.getItem("hbmock-role") || "admin"; } catch (e) { return "admin"; } }
+  function load() { try { return JSON.parse(localStorage.getItem("hbmock-defer") || "{}"); } catch (e) { return {}; } }
+  function save(v) { localStorage.setItem("hbmock-defer", JSON.stringify(v)); }
+  function info(row) { var b = row.querySelector("[data-cnt]"), m = b && /(\d+)/.exec(b.textContent); return { n: m ? +m[1] : 0, name: row.querySelector(".hbct__l1").textContent }; }
+  function paint() {
+    var all = load(), mine = all[role()] || {}, out = [], shown = 0;
+    document.querySelectorAll("#queue-tbl > .hbct__row").forEach(function (row) {
+      var key = row.getAttribute("data-ent") || info(row).name, d = mine[key], i = info(row);
+      /* «до завтра» кончается в 09:00; часы макета стоят на 14.12 12:00, подменяются ключом hbmock-now */
+      if (d && d.how === "day" && (localStorage.getItem("hbmock-now") || "2026-12-14T12:00") >= (d.until || "2026-12-15T09:00")) { delete mine[key]; all[role()] = mine; save(all); d = null; }
+      if (d && d.how === "grow" && i.n > d.n) { delete mine[key]; all[role()] = mine; save(all); d = null; }
+      row.classList.toggle("is-deferred", !!d);
+      /* прячет класс: общий пересчёт строк стиль перетирает */
+      
+      if (d) out.push('<p class="row--gap"><span>Отложено: ' + i.name + ", " + i.n + (d.how === "day" ? ", до завтра 09:00" : ", пока не вырастет") + '</span> <button type="button" class="btn btn--s" data-hb-proxy data-defer-back="' + key + '">Вернуть</button></p>');
+      else if (row.getClientRects().length) shown++;
+    });
+    var box = document.getElementById("ob-deferred"), html = out.join("") + (shown ? "" : "<p>Всё разобрано</p>");
+    if (box && box.__h !== html) { box.__h = html; box.innerHTML = html; }
+    var t = document.getElementById("queue-tbl"); if (t) t.style.display = shown ? "" : "none";
+  }
+  var last = null;
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var trig = t.closest("#queue-tbl [aria-haspopup]"); if (trig) last = trig.closest(".hbct__row");
+    var item = t.closest("[data-defer]"), back = t.closest("[data-defer-back]");
+    var all = load(), mine = all[role()] || {};
+    if (item && last) { mine[last.getAttribute("data-ent") || info(last).name] = { how: item.getAttribute("data-defer"), n: info(last).n, until: "2026-12-15T09:00" }; }
+    else if (back) delete mine[back.getAttribute("data-defer-back")];
+    else return;
+    all[role()] = mine; save(all); setTimeout(paint, 50);
+  }, true);
+  function order() {
+    var s1 = document.getElementById("ob-s1"), q = document.getElementById("queue-tbl");
+    if (s1 && q) { var panel = q.closest(".panel") || q.parentNode; if (panel.nextElementSibling !== s1) panel.parentNode.insertBefore(s1, panel.nextSibling); }
+    var team = document.getElementById("ob-team");
+    if (team && window.matchMedia("(max-width: 767px)").matches && !team.__fold) {
+      var rows = team.querySelectorAll(".hbct__row"), sum = 0;
+      rows.forEach(function (r) { var c = r.children[2], m = c && /\d+/.exec(c.textContent); if (m) sum += +m[0]; });
+      if (!rows.length) return;
+      team.__fold = true;
+      var d = document.createElement("details"), su = document.createElement("summary");
+      su.className = "btn btn--s"; su.textContent = "Просрочено у отдела: " + sum;
+      team.parentNode.insertBefore(d, team); d.appendChild(su); d.appendChild(team);
+    }
+  }
+  document.addEventListener("hb-live-applied", function () { setTimeout(paint, 80); });
+  [900, 2200, 4000].forEach(function (ms) { setTimeout(function () { order(); paint(); }, ms); });
+})();
 </script>
 </body></html>

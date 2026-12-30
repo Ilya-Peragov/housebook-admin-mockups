@@ -28,14 +28,14 @@
         <hb-filter data-l-period="lastAt" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
       </hb-list-filter-bar>
       <hb-chips label="Какие беседы показывать" data-roles="admin rpo mpo mi">
-        <hb-option selected data-l-filter="pp-list|" data-cnt="dlg.state=waiting,work,toclose,finished,bitrix,refused,answered,snoozed">Все (8)</hb-option><hb-option data-l-filter="pp-list|dlg.unread=1" data-cnt="dlg.unread=1">Непрочитанные (1)</hb-option><hb-option data-l-filter="pp-list|dlg.state=waiting" data-cnt="dlg.state=waiting">Нужен ответ (3)</hb-option><hb-option data-l-filter="pp-list|dlg.human=1" data-cnt="dlg.human=1">Позвали человека (2)</hb-option><hb-option data-l-filter="pp-list|dlg.state=toclose" data-cnt="dlg.state=toclose">Требуют закрытия (1)</hb-option><hb-option data-l-filter="pp-list|dlg.state=finished,bitrix,refused" data-cnt="dlg.state=finished,bitrix,refused">Завершённые (3)</hb-option>
+        <hb-option selected data-l-filter="pp-list|" data-cnt="dlg,cls,ppc.kind=agent,client">Все (17)</hb-option><hb-option data-l-filter="pp-list|dlg,cls,ppc.kind=client" data-cnt="dlg,cls,ppc.kind=client">Клиенты (9)</hb-option><hb-option data-l-filter="pp-list|dlg,cls,ppc.kind=agent" data-cnt="dlg,cls,ppc.kind=agent">Агенты (8)</hb-option><hb-option data-l-filter="pp-list|dlg.unread=1" data-cnt="dlg.unread=1">Непрочитанные (1)</hb-option><hb-option data-l-filter="pp-list|dlg,cls,ppc.state=waiting" data-cnt="dlg,cls,ppc.state=waiting">Нужен ответ (8)</hb-option><hb-option data-l-filter="pp-list|dlg.human=1" data-cnt="dlg.human=1">Позвали человека (2)</hb-option><hb-option data-l-filter="pp-list|dlg.state=toclose" data-cnt="dlg.state=toclose">Требуют закрытия (1)</hb-option><hb-option data-l-filter="pp-list|dlg.state=finished,bitrix,refused" data-cnt="dlg.state=finished,bitrix,refused">Завершённые (3)</hb-option>
       </hb-chips>
-      <hb-col-table id="pp-list" label="Диалоги с агентами" min-width="420px" data-roles="admin rpo mpo mi" data-ctx-panel="pp-detail">
-        <hb-col key="agent" label="Агент" primary width="minmax(200px, 1fr)"></hb-col>
+      <hb-col-table id="pp-list" label="Диалоги с клиентами и агентами" min-width="420px" data-roles="admin rpo mpo mi" data-ctx-panel="pp-detail">
+        <hb-col key="agent" label="Собеседник" primary width="minmax(200px, 1fr)"></hb-col>
         <hb-col key="state" label="Состояние" width="152px"></hb-col>
         <hb-col key="time" label="Время" width="104px"></hb-col>
         <hb-row key="d1" tone="warn" data-ent="dlg:d1">
-          <hb-cell><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">Prime Realty · HB-30141 · Подтвердите показ?</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Ирина Соколова</span><hb-badge tone="neutral">Агент</hb-badge><span class="hbct__l2">Prime Realty · HB-30141 · Подтвердите показ?</span></hb-cell>
           <hb-cell><hb-badge tone="warn" data-f="$.state">Ждёт ответа</hb-badge><hb-badge tone="ok" data-f="$.unread" data-show-if="$.unread=1">Непрочитано</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">10:42</span><span class="hbct__l2">WhatsApp</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Ирина Соколова" data-live-only>
@@ -46,7 +46,7 @@
           </hb-menu>
         </hb-row>
         <hb-row key="d2" data-ent="dlg:d2">
-          <hb-cell><span class="hbct__l1">Марат Алиев</span><span class="hbct__l2">Alma Invest · HB-30160 · Жду документы</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Марат Алиев</span><hb-badge tone="neutral">Агент</hb-badge><span class="hbct__l2">Alma Invest · HB-30160 · Жду документы</span></hb-cell>
           <hb-cell><hb-badge tone="warn" data-f="$.state">Ждёт ответа</hb-badge><hb-badge tone="err" data-f="$.human" data-show-if="$.human=1">Позвали человека</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">10:15</span><span class="hbct__l2">Telegram</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Марат Алиев" data-live-only>
@@ -57,7 +57,7 @@
           </hb-menu>
         </hb-row>
         <hb-row key="d3" data-ent="dlg:d3">
-          <hb-cell><span class="hbct__l1">+7 700 000 00 42</span><span class="hbct__l2">Номер без карточки · Хочу подключиться</span></hb-cell>
+          <hb-cell><span class="hbct__l1">+7 700 000 00 42</span><hb-badge tone="neutral">Агент</hb-badge><span class="hbct__l2">Номер без карточки · Хочу подключиться</span></hb-cell>
           <hb-cell><hb-badge tone="warn" data-f="$.state">Ждёт ответа</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">09:58</span><span class="hbct__l2">WhatsApp</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога +7 700 000 00 42" data-live-only>
@@ -68,7 +68,7 @@
           </hb-menu>
         </hb-row>
         <hb-row key="d4" data-ent="dlg:d4">
-          <hb-cell><span class="hbct__l1">Ольга Ким</span><span class="hbct__l2">Kim Estate · HB-30194 · Ведёт Анна Петрова</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Ольга Ким</span><hb-badge tone="neutral">Агент</hb-badge><span class="hbct__l2">Kim Estate · HB-30194 · Ведёт Анна Петрова</span></hb-cell>
           <hb-cell><hb-badge tone="muted" data-f="$.state">В работе</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">вчера</span><span class="hbct__l2">Кабинет</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Ольга Ким" data-live-only>
@@ -79,7 +79,7 @@
           </hb-menu>
         </hb-row>
         <hb-row key="d5" data-ent="dlg:d5">
-          <hb-cell><span class="hbct__l1">Денис Орлов</span><span class="hbct__l2">Orlov Estate · HB-30118 · Вопрос решён</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Денис Орлов</span><hb-badge tone="neutral">Агент</hb-badge><span class="hbct__l2">Orlov Estate · HB-30118 · Вопрос решён</span></hb-cell>
           <hb-cell><hb-badge tone="muted" data-f="$.state">Требует закрытия</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">8 дек</span><span class="hbct__l2">Кабинет</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Денис Орлов" data-live-only>
@@ -90,7 +90,7 @@
           </hb-menu>
         </hb-row>
         <hb-row key="d6" data-ent="dlg:d6">
-          <hb-cell><span class="hbct__l1">Денис Орлов</span><span class="hbct__l2">Orlov Estate · HB-30152 · Благодарю</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Денис Орлов</span><hb-badge tone="neutral">Агент</hb-badge><span class="hbct__l2">Orlov Estate · HB-30152 · Благодарю</span></hb-cell>
           <hb-cell><hb-badge status="deal" data-f="$.state">Завершён</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">5 дек</span><span class="hbct__l2">WhatsApp Additional</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Денис Орлов" data-live-only>
@@ -101,7 +101,7 @@
           </hb-menu>
         </hb-row>
         <hb-row key="d7" data-ent="dlg:d7">
-          <hb-cell><span class="hbct__l1">Артём Белов</span><span class="hbct__l2">Белов Недвижимость · HB-30331 · Закрыто в Bitrix</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Артём Белов</span><hb-badge tone="neutral">Агент</hb-badge><span class="hbct__l2">Белов Недвижимость · HB-30331 · Закрыто в Bitrix</span></hb-cell>
           <hb-cell><hb-badge tone="muted" data-f="$.state">Закрыт в Bitrix</hb-badge></hb-cell>
           <hb-cell><span class="hbct__l1">3 дек</span><span class="hbct__l2">Telegram</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Артём Белов" data-live-only>
@@ -112,7 +112,7 @@
           </hb-menu>
         </hb-row>
         <hb-row key="d8" data-ent="dlg:d8">
-          <hb-cell><span class="hbct__l1">Ирина Соколова</span><span class="hbct__l2">Prime Realty · HB-30119 · Отказ по заявке</span></hb-cell>
+          <hb-cell><span class="hbct__l1">Ирина Соколова</span><hb-badge tone="neutral">Агент</hb-badge><span class="hbct__l2">Prime Realty · HB-30119 · Отказ по заявке</span></hb-cell>
           <hb-cell><hb-badge tone="muted" data-f="$.state">Закрыт по отказу</hb-badge><hb-info-tip text="Заявка по заявке получила отказ, диалог закрылся сам. В истории беседы записано, что закрыла система. Открыть заново можно кнопкой в ленте."></hb-info-tip></hb-cell>
           <hb-cell><span class="hbct__l1">8 дек</span><span class="hbct__l2">Кабинет</span></hb-cell>
           <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия диалога Ирина Соколова" data-live-only>
@@ -122,8 +122,17 @@
             <hb-item icon="refresh" data-show-if="$.state=finished,bitrix,refused" data-act="$.state=waiting; log:$|state|refresh|ai|Открыта заново|Беседа снова ждёт ответа; toast:Беседа Ирина Соколова открыта заново">Открыть заново</hb-item>
           </hb-menu>
         </hb-row>
+              <hb-row key="c1" tone="warn" data-ent="ppc:1" data-pp-go="23-zayavki-card-cs.html?card=app:HB-30141"><hb-cell><span class="hbct__l1">Андрей Морозов</span><hb-badge tone="info">Клиент</hb-badge><span class="hbct__l2">HB-30141 · можно показ в субботу?</span></hb-cell><hb-cell><hb-badge tone="warn">Ждёт ответа</hb-badge></hb-cell><hb-cell><span class="hbct__l1">09:05</span><span class="hbct__l2">WhatsApp</span></hb-cell></hb-row>
+        <hb-row key="c2" tone="warn" data-ent="ppc:2" data-pp-go="23-zayavki-card-cs.html?card=app:HB-30180"><hb-cell><span class="hbct__l1">Елизавета Тарасова</span><hb-badge tone="info">Клиент</hb-badge><span class="hbct__l2">HB-30180 · жду варианты</span></hb-cell><hb-cell><hb-badge tone="warn">Ждёт ответа</hb-badge></hb-cell><hb-cell><span class="hbct__l1">08:40</span><span class="hbct__l2">WhatsApp</span></hb-cell></hb-row>
+        <hb-row key="c1" data-ent="cls:c1" data-pp-go="27-perepiski-clients.html"><hb-cell><span class="hbct__l1">Андрей Морозов</span><hb-badge tone="info">Клиент</hb-badge><span class="hbct__l2">HB-30141 · покупка закрыта</span></hb-cell><hb-cell><span data-f="$.state" data-f-as="label">Ждёт ответа</span></hb-cell><hb-cell><span class="hbct__l1">7 дек</span><span class="hbct__l2">WhatsApp</span></hb-cell></hb-row>
+        <hb-row key="c2" data-ent="cls:c2" data-pp-go="27-perepiski-clients.html"><hb-cell><span class="hbct__l1">Евгений Лебедев</span><hb-badge tone="info">Клиент</hb-badge><span class="hbct__l2">HB-30119 · покупка закрыта</span></hb-cell><hb-cell><span data-f="$.state" data-f-as="label">Ждёт ответа</span></hb-cell><hb-cell><span class="hbct__l1">6 дек</span><span class="hbct__l2">WhatsApp</span></hb-cell></hb-row>
+        <hb-row key="c3" data-ent="cls:c3" data-pp-go="27-perepiski-clients.html"><hb-cell><span class="hbct__l1">Бибигуль Ахметова</span><hb-badge tone="info">Клиент</hb-badge><span class="hbct__l2">HB-30088 · покупка закрыта</span></hb-cell><hb-cell><span data-f="$.state" data-f-as="label">Ждёт ответа</span></hb-cell><hb-cell><span class="hbct__l1">5 дек</span><span class="hbct__l2">WhatsApp</span></hb-cell></hb-row>
+        <hb-row key="c4" data-ent="cls:c4" data-pp-go="27-perepiski-clients.html"><hb-cell><span class="hbct__l1">Виктор Исаев</span><hb-badge tone="info">Клиент</hb-badge><span class="hbct__l2">HB-30012 · покупка закрыта</span></hb-cell><hb-cell><span data-f="$.state" data-f-as="label">Отвечено</span></hb-cell><hb-cell><span class="hbct__l1">4 дек</span><span class="hbct__l2">WhatsApp</span></hb-cell></hb-row>
+        <hb-row key="c5" data-ent="cls:c5" data-pp-go="27-perepiski-clients.html"><hb-cell><span class="hbct__l1">Диана Романова</span><hb-badge tone="info">Клиент</hb-badge><span class="hbct__l2">HB-29979 · отказ</span></hb-cell><hb-cell><span data-f="$.state" data-f-as="label">Отвечено</span></hb-cell><hb-cell><span class="hbct__l1">3 дек</span><span class="hbct__l2">WhatsApp</span></hb-cell></hb-row>
+        <hb-row key="c6" data-ent="cls:c6" data-pp-go="27-perepiski-clients.html"><hb-cell><span class="hbct__l1">Елена Петросян</span><hb-badge tone="info">Клиент</hb-badge><span class="hbct__l2">HB-29931 · иное</span></hb-cell><hb-cell><span data-f="$.state" data-f-as="label">Отвечено</span></hb-cell><hb-cell><span class="hbct__l1">2 дек</span><span class="hbct__l2">WhatsApp</span></hb-cell></hb-row>
+        <hb-row key="c7" data-ent="cls:c7" data-pp-go="27-perepiski-clients.html"><hb-cell><span class="hbct__l1">Жанар Ким</span><hb-badge tone="info">Клиент</hb-badge><span class="hbct__l2">HB-29902 · покупка закрыта</span></hb-cell><hb-cell><span data-f="$.state" data-f-as="label">Отвечено</span></hb-cell><hb-cell><span class="hbct__l1">1 дек</span><span class="hbct__l2">WhatsApp</span></hb-cell></hb-row>
       </hb-col-table>
-      <hb-list-foot data-foot-auto="pp-list" from="1" to="8" total="8" page="1" pages="1" data-roles="admin rpo mpo mi"></hb-list-foot>
+      <hb-list-foot data-foot-auto="pp-list" from="1" to="17" total="17" page="1" pages="1" data-roles="admin rpo mpo mi"></hb-list-foot>
     </div>
   </hb-panel>
 
@@ -163,7 +172,7 @@
 
       <div class="stack stack--s" data-roles="admin rpo mpo mi">
         <hb-textarea id="pp-comment" label="Комментарий отдела" hint="Виден только сотрудникам" data-f="$.comment" data-f-as="value"></hb-textarea>
-        <div class="row--gap"><button type="button" class="btn btn--s" data-keep data-act="$.comment=#pp-comment; log:$|note|pencil|in|Комментарий сохранён|{#pp-comment}; toast:Комментарий сохранён">Сохранить</button><button type="button" class="btn btn--s btn--quiet" data-keep data-act="$.comment=-; log:$|note|trash-2|in|Комментарий стёрт|Заметка сотрудника удалена; toast:Комментарий стёрт">Стереть</button></div>
+        <div class="row--gap"><button type="button" class="btn btn--s" data-keep data-act="$.comment=#pp-comment; log:$|note|pencil|in|Комментарий сохранён|{#pp-comment}; toast:Комментарий сохранён">Сохранить</button><button type="button" class="btn btn--s btn--quiet" data-keep data-act="$.comment=-; log:$|note|trash-2|in|Комментарий стёрт|Заметка сотрудника удалена; toast:Комментарий стёрт; undo">Стереть</button></div>
       </div>
       <div class="stack stack--s" data-live-only data-roles="admin rpo mpo mi" data-hb-dlg="pp">
 <div class="row--gap"><hb-badge tone="info" data-show-if="$.owner=-; $.bot=1">Отвечает помощник AI</hb-badge><hb-badge tone="warn" data-show-if="$.owner=-; $.bot=0">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="label">Анна Петрова</b></span><button type="button" class="btn btn--s" data-keep data-show-if="$.owner=-" data-act="$.owner={me}; $.bot=0; log:$|take|user-check|in|Взят на себя|Помощник AI больше не отвечает; toast:Диалог взят на себя; undo">Взять на себя</button></div>
@@ -293,7 +302,7 @@
   <div class="stack">
     <p class="note">Отметьте беседы для закрытия. <hb-info-tip text="Закрываются пакетом только беседы, которые требуют закрытия. Отметить можно только первые беседы списка."></hb-info-tip></p>
     <hb-col-table id="pp-bulk-list" label="Беседы, требующие закрытия" selectable min-width="460px">
-      <hb-col key="agent" label="Агент" primary></hb-col>
+      <hb-col key="agent" label="Собеседник" primary></hb-col>
       <hb-col key="last" label="Последнее" width="150px"></hb-col>
       <hb-row key="b1" data-ent="dlg:d5" data-show-if="$.state=toclose"><hb-cell><span class="hbct__l1">Денис Орлов</span><span class="hbct__l2">Orlov Estate</span></hb-cell><hb-cell><span class="hbct__l1">8 дек</span></hb-cell></hb-row>
       <hb-row key="b2" data-ent="dlg:b2" data-show-if="$.state=toclose"><hb-cell><span class="hbct__l1">Ольга Ким</span><span class="hbct__l2">Kim Estate</span></hb-cell><hb-cell><span class="hbct__l1">7 дек</span></hb-cell></hb-row>
@@ -372,7 +381,7 @@
     if (!window.HBLive || !window.HBLIVE_DATA) return;
     var me = window.HBLIVE_DATA.people[(window.HBShell && window.HBShell.role()) || "admin"], out = 0;
     [].forEach.call(document.querySelectorAll("#pp-list > .hbct__row"), function (r) {
-      var e = r.getAttribute("data-ent"), other = window.HBLive.get(e, "owner") !== me;
+      var e = r.getAttribute("data-ent"), other = e.indexOf("dlg:") === 0 && window.HBLive.get(e, "owner") !== me;
       if (other && window.HBLive.get(e, "state") === "waiting") out++;
       if (r.classList.contains("is-scope-off") !== (mine && other)) r.classList.toggle("is-scope-off", mine && other);
     });
@@ -403,4 +412,12 @@
 })();
 </script>
 <!-- CHECK: строк прав 8/8, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (расхождений не найдено; «Завершить несколько» у МПО скрыта по плану: было да, стало нет) ; нужны компоненты: реакции эмодзи на пузырях hb-thread ; не исправить: нет -->
+<script>
+/* строка клиента открывает его заявку или переписку (HBR-501 №32) */
+document.addEventListener("click", function (e) {
+  var r = e.target.closest && e.target.closest("[data-pp-go]");
+  if (!r || e.target.closest("button")) return;
+  e.stopPropagation(); e.preventDefault(); location.href = r.getAttribute("data-pp-go");
+}, true);
+</script>
 </body></html>

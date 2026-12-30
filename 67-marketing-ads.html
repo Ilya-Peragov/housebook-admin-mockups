@@ -46,7 +46,7 @@
       <hb-number-field id="ad-budget" label="Бюджет в день" value="1500" unit="THB" hint="От 100 до 20000" data-roles="admin rm mar mi"></hb-number-field>
       <hb-text-field label="Угол подачи" placeholder="Необязательно, например доходность аренды" data-roles="admin rm mar mi"></hb-text-field>
     </div>
-    <hb-check id="ad-now" label="Запустить сразу" data-roles="admin rm mar mi" data-act-change="mkcfg:ads.now=@value"></hb-check>
+    <hb-check id="ad-now" label="Запустить сразу" data-roles="admin rm mar mi" data-act-change="mkcfg:ads.now=@value; toast:-"></hb-check>
     <p class="note">Без флажка соберётся на паузе.<hb-info-tip text="Включить собранную кампанию можно кнопкой «Запустить» в списке запусков."></hb-info-tip></p>
     <div class="row--gap">
       <button type="button" data-show-if="mkcfg:ads.now=0" class="btn btn--acc" data-open="ads-build-ok" data-roles="admin rm mar mi" data-act="need:#ad-aud,#ad-market; adl:l7.exists=1; adl:l7.status=paused; adl:l7.aud=#ad-aud; adl:l7.market=#ad-market; adl:l7.route=Новая кампания; adl:l7.budget={#ad-budget} THB/день; log:adl:l7|launch|megaphone|sys|Кампания собрана|Собрана на паузе, бюджет {#ad-budget} THB в день; toast:Кампания собрана и стоит на паузе"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>Собрать кампанию</button>
@@ -77,23 +77,26 @@
       <hb-cell><hb-badge data-f="$.status" tone="warn">Сборка</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">2 000 THB/день</span></hb-cell>
       <hb-cell><span class="hbct__l1">Картинки: 2 из 8</span><hb-progress steps="8" value="25" label="Стадия сборки: 2 из 8"></hb-progress><span class="hbct__l2">идёт</span></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кампании" data-show-if="$.status=active,paused"><hb-item icon="list" open="ads-launch-card">Открыть запуск</hb-item><hb-item icon="x" open="ads-finish" data-roles="admin rm mar mi">Завершить</hb-item></hb-menu>
     </hb-row>
     <hb-row key="l3" open="ads-launch-card" data-ent="adl:l3">
       <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Сингапур</span><span class="hbct__l2">11.12.2026, 17:20</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.market" data-f-as="label">ОАЭ</span></hb-cell>
       <hb-cell><hb-badge data-f="$.status" tone="muted">На паузе</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 500 THB/день</span></hb-cell>
-      <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress><span class="hbct__l2">ждёт включения</span></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-mock-only><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Запустить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=paused" data-open="ads-go"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Запустить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=paused,active" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+      <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress><span class="hbct__l2" data-show-if="$.status!=finished">ждёт включения</span><span class="hbct__l2" data-show-if="$.status=finished" data-f="$.ended" data-f-as="text">Завершена</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-mock-only><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Запустить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=paused" data-open="ads-go"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Запустить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кампании" data-show-if="$.status=active,paused"><hb-item icon="list" open="ads-launch-card">Открыть запуск</hb-item><hb-item icon="x" open="ads-finish" data-roles="admin rm mar mi">Завершить</hb-item></hb-menu>
     </hb-row>
     <hb-row key="l4" open="ads-launch-card" data-ent="adl:l4">
       <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Великобритания</span><span class="hbct__l2">10.12.2026, 12:48</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.market" data-f-as="label">Испания</span></hb-cell>
       <hb-cell><hb-badge data-f="$.status" tone="ok">Активна</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 500 THB/день</span></hb-cell>
-      <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress><span class="hbct__l2">с 10.12.2026, 13:02</span></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+      <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress><span class="hbct__l2" data-show-if="$.status!=finished">с 10.12.2026, 13:02</span><span class="hbct__l2" data-show-if="$.status=finished" data-f="$.ended" data-f-as="text">Завершена</span></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кампании" data-show-if="$.status=active,paused"><hb-item icon="list" open="ads-launch-card">Открыть запуск</hb-item><hb-item icon="x" open="ads-finish" data-roles="admin rm mar mi">Завершить</hb-item></hb-menu>
     </hb-row>
     <hb-row key="l5" tone="err" open="ads-launch-card" data-ent="adl:l5">
       <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Италия</span><span class="hbct__l2">09.12.2026, 15:31</span></hb-cell>
@@ -101,7 +104,8 @@
       <hb-cell><hb-badge data-f="$.status" tone="err">Ошибка</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 200 THB/день</span></hb-cell>
       <hb-cell><span class="hbct__l1">Креативы: 3 из 8</span><hb-progress steps="8" value="37.5" label="Стадия сборки: 3 из 8"></hb-progress><span class="hbct__l2" data-show-if="$.status=error">Meta отклонила картинку: она слишком большая. Нажмите «Повторить», соберём новую</span></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=error" data-act="$.status=building; log:$|launch|refresh|sys|Сборка запущена повторно|После отказа Meta сборка пошла заново; toast:Сборка запущена повторно"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Повторить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=error" data-act="$.status=building; log:$|launch|refresh|sys|Сборка запущена повторно|После отказа Meta сборка пошла заново; toast:Сборка запущена повторно"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Повторить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кампании" data-show-if="$.status=active,paused"><hb-item icon="list" open="ads-launch-card">Открыть запуск</hb-item><hb-item icon="x" open="ads-finish" data-roles="admin rm mar mi">Завершить</hb-item></hb-menu>
     </hb-row>
     <hb-row key="l6" open="ads-launch-card" data-ent="adl:l6">
       <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Швейцария</span><span class="hbct__l2">22.08.2026, 11:10</span></hb-cell>
@@ -109,7 +113,8 @@
       <hb-cell><hb-badge data-f="$.status" tone="ok">Активна</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 000 THB/день</span></hb-cell>
       <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-live-only data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кампании" data-show-if="$.status=active,paused"><hb-item icon="list" open="ads-launch-card">Открыть запуск</hb-item><hb-item icon="x" open="ads-finish" data-roles="admin rm mar mi">Завершить</hb-item></hb-menu>
     </hb-row>
     <hb-row key="l7" open="ads-launch-card" data-ent="adl:l7" data-live-only>
       <hb-cell><span class="hbct__l1" data-f="$.aud" data-f-as="label">Сингапур</span><span class="hbct__l2">Сегодня</span></hb-cell>
@@ -117,7 +122,8 @@
       <hb-cell><hb-badge tone="muted" data-f="$.status">На паузе</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.budget" data-f-as="text">1 500 THB/день</span></hb-cell>
       <hb-cell><span class="hbct__l1">Готово: 8 из 8</span><hb-progress steps="8" value="100" label="Стадия сборки: 8 из 8"></hb-progress></hb-cell>
-      <hb-cell><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-show-if="$.status=paused" data-open="ads-go"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Запустить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button></hb-cell>
+      <hb-cell><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-show-if="$.status=paused" data-open="ads-go"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Запустить</button><button type="button" class="btn btn--s" data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button></hb-cell>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия кампании" data-show-if="$.status=active,paused"><hb-item icon="list" open="ads-launch-card">Открыть запуск</hb-item><hb-item icon="x" open="ads-finish" data-roles="admin rm mar mi">Завершить</hb-item></hb-menu>
     </hb-row>
   </hb-col-table>
 </hb-panel>
@@ -142,8 +148,17 @@
   </hb-kv>
   <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rm mar mi" data-show-if="$.status=paused" data-open="ads-go"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Запустить</button>
   <button slot="foot" type="button" class="btn" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена">Приостановить</button>
-  <button slot="foot" type="button" class="btn" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=active,paused" data-act="$.status=finished; log:$|launch|check|sys|Кампания завершена|Запуск закрыт, бюджет не тратится; toast:Кампания завершена">Завершить</button>
+  <button slot="foot" type="button" class="btn" data-roles="admin rm mar mi" data-live-only data-show-if="$.status=active,paused" data-open="ads-finish">Завершить</button>
 </hb-drawer>
+
+<hb-modal id="ads-finish" title="Завершить кампанию навсегда?" data-f-title="Завершить «{$.route}» навсегда?" size="s" stack data-roles="admin rm mar mi">
+  <p>Показы остановятся, включить эту кампанию снова нельзя: нужен новый запуск со сборкой с начала.</p>
+  <p class="note">Расход в день: <b data-f="$.budget" data-f-as="text">дневной бюджет</b></p>
+  <p class="note" data-show-if="$.status=active">Если нужно только остановить расход на время, приостановите.</p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-roles="admin rm mar mi" data-act="$.status=finished; $.ended=Завершена 14.12.2026; log:$|launch|check|sys|Кампания завершена|Запуск закрыт навсегда; toast:Кампания завершена">Завершить навсегда</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-roles="admin rm mar mi" data-show-if="$.status=active" data-act="$.status=paused; log:$|launch|pause|sys|Кампания приостановлена|Расход остановлен; toast:Кампания приостановлена; undo">Приостановить</button>
+</hb-modal>
 
 <hb-confirm id="ads-go" title="Запустить кампанию и начать тратить деньги?" data-f-title="Запустить и тратить {$.budget}?" confirm="Запустить кампанию" data-act="$.status=active; log:$|launch|play|in|Кампания запущена|Бюджет начал тратиться; toast:Кампания запущена">Расход начнётся сразу: <b data-f="$.budget" data-f-as="text">дневной бюджет</b> каждый день, пока кампанию не приостановят.</hb-confirm>
 

@@ -52,7 +52,7 @@
         <hb-cell><span class="hbct__l1">120,00 USD</span></hb-cell>
         <hb-cell><span class="hbct__l1">0,00 USD</span></hb-cell>
         <hb-cell><span class="hbct__l1">120,00 USD</span></hb-cell>
-        <hb-cell><hb-badge tone="err">Потолок исчерпан</hb-badge><hb-progress value="100" label="Расход против потолка"></hb-progress></hb-cell>
+        <hb-cell><hb-badge tone="err">Потолок</hb-badge><hb-progress value="100" label="Расход против потолка"></hb-progress></hb-cell>
       </hb-row>
       <hb-row key="voice">
         <hb-cell><span class="hbct__l1">Голос</span></hb-cell>
@@ -137,7 +137,7 @@
 </hb-panel>
 
 <hb-panel title="Подключения" tip="Состояние внешних сервисов, от которых зависят платные и публикующие задачи. Сторож проверяет их по расписанию, пробы бесплатные, внешним людям ничего не уходит." data-roles="admin rm mar">
-  <button slot="actions" type="button" class="btn" data-roles="admin" data-act="mkconn:publora.status=ok; mkconn:cut.status=ok; mkjob:j3.status=queued; log:mkconn:publora|ops|activity|in|Подключения проверены|Publora и сервис нарезки отвечают, ждавшие задачи вернулись из паузы; toast:Подключения проверены, ждавшие задачи вернулись из паузы"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg>Проверить</button>
+  <button data-show-if="mkops:main.checked!=1" slot="actions" type="button" class="btn" data-roles="admin" data-act="mkops:main.checked=1; mkconn:publora.status=ok; mkconn:cut.status=ok; mkjob:j3.status=queued; log:mkconn:publora|ops|activity|in|Подключения проверены|Publora и сервис нарезки отвечают, ждавшие задачи вернулись из паузы; toast:Подключения проверены, ждавшие задачи вернулись из паузы"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg>Проверить</button><button data-live-only data-show-if="mkops:main.checked=1" slot="actions" type="button" class="btn" data-roles="admin" data-act="toast:Проверено: всё отвечает, изменений нет"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg>Проверить</button>
   <div class="stack">
     <hb-fresh label="Сторож проверял" time="2026-12-12T10:30" age="12.12.2026, 10:30"></hb-fresh>
     <hb-kpi-grid cols="3">
@@ -188,13 +188,13 @@
       </hb-row>
       <hb-row key="eleven" data-ent="mkconn:eleven">
         <hb-cell><span class="hbct__l1">ElevenLabs</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.status" tone="muted">Ещё не проверялось</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="muted">Не проверен</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l2">проверок не было</span></hb-cell>
         <hb-cell><span class="hbct__l2">нет</span></hb-cell>
       </hb-row>
       <hb-row key="train" data-ent="mkconn:train">
         <hb-cell><span class="hbct__l1">Учебное</span><span class="hbct__l2">только на стенде</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.status" tone="muted">На стенде выключено</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.status" tone="muted">Выключено</hb-badge></hb-cell>
         <hb-cell><span class="hbct__l2">-</span></hb-cell>
         <hb-cell><span class="hbct__l2">нет</span></hb-cell>
       </hb-row>
@@ -204,7 +204,7 @@
 
 <hb-panel title="Публикации" tip="Аккаунты сервиса Publora, в которые уходят посты. Новые аккаунты после обновления списка выключены. LinkedIn, Bluesky и Mastodon пропускаются." data-roles="admin rm mar">
   <button slot="actions" type="button" class="btn btn--s" data-roles="admin rm mar" data-act="toast:Список аккаунтов перечитан"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Обновить</span></button>
-  <button slot="actions" type="button" class="btn" data-roles="admin" data-act="log:mkconn:publora|ops|download|sys|Список аккаунтов обновлён|Новых: 1, пропало: 1; toast:Список аккаунтов обновлён: новых 1, пропало 1"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Синхронизировать</button>
+  <button data-show-if="mkops:main.synced!=1" slot="actions" type="button" class="btn" data-roles="admin" data-act="mkops:main.synced=1; log:mkconn:publora|ops|download|sys|Список аккаунтов обновлён|Новых: 1, пропало: 1; toast:Список аккаунтов обновлён: новых 1, пропало 1"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Синхронизировать</button><button data-live-only data-show-if="mkops:main.synced=1" slot="actions" type="button" class="btn" data-roles="admin" data-act="toast:Список аккаунтов актуален, изменений нет"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Синхронизировать</button>
   <div class="stack">
     <hb-fresh label="Список обновлён" time="2026-12-12T08:00" age="12.12.2026, 08:00"></hb-fresh>
     <hb-col-table id="accounts" label="Аккаунты публикации" min-width="920px">
@@ -234,12 +234,40 @@
         <hb-cell><hb-badge data-f="$.on" tone="muted">Выключен</hb-badge></hb-cell>
         <hb-cell><hb-switch aria-label="Публиковать в Housebook Estate" data-act-change="$.on=@value; log:mkacct:a3|ops|send|sys|Публикация в аккаунт переключена|Аккаунт {$.on}; toast:Настройка аккаунта сохранена" data-roles="admin"></hb-switch></hb-cell>
       </hb-row>
+      <hb-row key="a6" data-ent="mkacct:a6">
+        <hb-cell><span class="hbct__l1">housebook.global</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Threads</span></hb-cell>
+        <hb-cell><hb-chips data-act-change="toast:Языки аккаунта сохранены" label="Языки аккаунта Threads" multiple data-roles="admin"><hb-option selected>Русский</hb-option><hb-option>Английский</hb-option></hb-chips><span class="hbct__l1" data-hb-except="admin">Русский</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.on" tone="ok">Включён</hb-badge></hb-cell>
+        <hb-cell><hb-switch aria-label="Публиковать в Threads" data-act-change="$.on=@value; log:mkacct:a6|ops|send|sys|Публикация в аккаунт переключена|Аккаунт {$.on}; toast:Настройка аккаунта сохранена" checked data-roles="admin"></hb-switch></hb-cell>
+      </hb-row>
+      <hb-row key="a7" data-ent="mkacct:a7">
+        <hb-cell><span class="hbct__l1">Housebook</span></hb-cell>
+        <hb-cell><span class="hbct__l1">TikTok</span></hb-cell>
+        <hb-cell><hb-chips data-act-change="toast:Языки аккаунта сохранены" label="Языки аккаунта TikTok" multiple data-roles="admin"><hb-option selected>Русский</hb-option><hb-option>Английский</hb-option></hb-chips><span class="hbct__l1" data-hb-except="admin">Русский</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.on" tone="ok">Включён</hb-badge></hb-cell>
+        <hb-cell><hb-switch aria-label="Публиковать в TikTok" data-act-change="$.on=@value; log:mkacct:a7|ops|send|sys|Публикация в аккаунт переключена|Аккаунт {$.on}; toast:Настройка аккаунта сохранена" checked data-roles="admin"></hb-switch></hb-cell>
+      </hb-row>
+      <hb-row key="a8" data-ent="mkacct:a8">
+        <hb-cell><span class="hbct__l1">Housebook</span></hb-cell>
+        <hb-cell><span class="hbct__l1">YouTube</span></hb-cell>
+        <hb-cell><hb-chips data-act-change="toast:Языки аккаунта сохранены" label="Языки аккаунта YouTube" multiple data-roles="admin"><hb-option selected>Русский</hb-option><hb-option>Английский</hb-option></hb-chips><span class="hbct__l1" data-hb-except="admin">Русский</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.on" tone="ok">Включён</hb-badge></hb-cell>
+        <hb-cell><hb-switch aria-label="Публиковать в YouTube" data-act-change="$.on=@value; log:mkacct:a8|ops|send|sys|Публикация в аккаунт переключена|Аккаунт {$.on}; toast:Настройка аккаунта сохранена" checked data-roles="admin"></hb-switch></hb-cell>
+      </hb-row>
+      <hb-row key="a9" data-ent="mkacct:a9">
+        <hb-cell><span class="hbct__l1">Housebook Global</span></hb-cell>
+        <hb-cell><span class="hbct__l1">X</span></hb-cell>
+        <hb-cell><hb-chips data-act-change="toast:Языки аккаунта сохранены" label="Языки аккаунта X" multiple data-roles="admin"><hb-option selected>Русский</hb-option><hb-option>Английский</hb-option></hb-chips><span class="hbct__l1" data-hb-except="admin">Русский</span></hb-cell>
+        <hb-cell><hb-badge data-f="$.on" tone="ok">Включён</hb-badge></hb-cell>
+        <hb-cell><hb-switch aria-label="Публиковать в X" data-act-change="$.on=@value; log:mkacct:a9|ops|send|sys|Публикация в аккаунт переключена|Аккаунт {$.on}; toast:Настройка аккаунта сохранена" checked data-roles="admin"></hb-switch></hb-cell>
+      </hb-row>
       <hb-row key="a4" tone="warn" data-ent="mkacct:a4">
         <hb-cell><span class="hbct__l1">Housebook Thai</span></hb-cell>
         <hb-cell><span class="hbct__l1">Telegram</span></hb-cell>
         <hb-cell><hb-chips data-act-change="toast:Языки аккаунта сохранены" label="Языки аккаунта Housebook Thai" multiple data-roles="admin"><hb-option>Русский</hb-option><hb-option selected>Английский</hb-option></hb-chips><span class="hbct__l1" data-hb-except="admin">Английский</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.status" tone="warn" icon="alert-triangle">Переподключить</hb-badge></hb-cell>
-        <hb-cell><hb-switch aria-label="Публиковать в Housebook Thai" disabled reason="Требует переподключения в Publora: включить нельзя, выключить можно" data-roles="admin"></hb-switch></hb-cell>
+        <hb-cell><span data-show-if="$.status=reconnect"><hb-badge data-f="$.status" tone="warn" icon="alert-triangle">Переподключить</hb-badge><span class="hbct__l2">войти в сервисе Publora</span><button type="button" class="btn btn--s" data-roles="admin" data-act="$.status=ok; log:$|ops|check|in|Аккаунт снова подключён|Вход в Publora выполнен; toast:Аккаунт Housebook Thai подключён">Проверить вход</button></span><span data-show-if="$.status=ok"><hb-badge tone="ok" icon="check">Подключён</hb-badge></span></hb-cell>
+        <hb-cell><span data-show-if="$.status=reconnect"><hb-switch aria-label="Публиковать в Housebook Thai" disabled reason="Требует переподключения в Publora: включить нельзя, выключить можно" data-roles="admin"></hb-switch></span><span data-show-if="$.status=ok"><hb-switch aria-label="Публиковать в Housebook Thai" data-act-change="$.on=@value; toast:Настройка аккаунта сохранена" data-roles="admin"></hb-switch></span></hb-cell>
       </hb-row>
       <hb-row key="a5" tone="err" data-ent="mkacct:a5">
         <hb-cell><span class="hbct__l1">Housebook Old</span></hb-cell>
@@ -263,17 +291,17 @@
       <hb-cell><span class="hbct__l1">Сборка материала</span><span class="hbct__l2">12.12.2026, 10:41 · Amberfold Estate</span></hb-cell>
       <hb-cell><hb-badge data-f="$.status" tone="inWork">Выполняется</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l1">2 из 4</span><hb-progress value="50" label="Ход задачи: 2 из 4"></hb-progress></hb-cell>
-      <hb-cell><span class="row--gap"><button data-act="$.status=done; mat:amberfold-launch-post.build=none; mkspl:r1.status=charged; mkspl:r1.fact=4,10 USD; log:$|ops|check|in|Сборка материала завершена|Пост о запуске Dubai Hills собран, резерв списан; toast:Сборка завершена: материал вышел из сборки, расход списан" type="button" class="btn btn--s" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="job-cancel" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+      <hb-cell><span class="row--gap"><button data-show-if="$.status!=done" data-act="$.status=done; mat:amberfold-launch-post.build=none; mkspl:r1.status=charged; mkspl:r1.fact=4,10 USD; log:$|ops|check|in|Сборка материала завершена|Пост о запуске Dubai Hills собран, резерв списан; toast:Сборка завершена: материал вышел из сборки, расход списан" type="button" class="btn btn--s" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="job-cancel" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
     </hb-row>
     <hb-row key="j2" data-ent="mkjob:j2">
       <hb-cell><span class="hbct__l1">План недели</span><span class="hbct__l2">12.12.2026, 10:20 · Неделя 51</span></hb-cell>
       <hb-cell><hb-badge data-f="$.status" tone="muted">В очереди</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l2">не начата</span></hb-cell>
-      <hb-cell><span class="row--gap"><button data-act="$.status=running; log:$|ops|refresh|sys|План недели взят в работу|Задача вышла из очереди; toast:Задача взята в работу" type="button" class="btn btn--s" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="job-cancel" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
+      <hb-cell><span class="row--gap"><button data-show-if="$.status=queued" data-act="$.status=running; log:$|ops|refresh|sys|План недели взят в работу|Задача вышла из очереди; toast:Задача взята в работу" type="button" class="btn btn--s" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Проверить</button><button type="button" class="btn btn--s" data-open="job-cancel" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span></hb-cell>
     </hb-row>
     <hb-row key="j3" tone="warn" data-ent="mkjob:j3">
       <hb-cell><span class="hbct__l1">Публикация</span><span class="hbct__l2">12.12.2026, 09:12 · Анталья, Telegram</span></hb-cell>
-      <hb-cell><hb-badge data-f="$.status" tone="warn" icon="alert-triangle">Ждёт подключения</hb-badge></hb-cell>
+      <hb-cell><hb-badge data-f="$.status" tone="warn" icon="alert-triangle">Ждёт</hb-badge></hb-cell>
       <hb-cell><span class="hbct__l2">пауза</span></hb-cell>
       <hb-cell><span class="row--gap"><button type="button" class="btn btn--s" data-open="job-cancel" data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отменить</button></span><span class="hbct__l2" data-hb-except="admin rm">нет права<hb-info-tip text="Публикациями управляют роли с правом публикации."></hb-info-tip></span></hb-cell>
     </hb-row>
@@ -281,7 +309,7 @@
       <hb-cell><span class="hbct__l1">Ролик по проекту</span><span class="hbct__l2">11.12.2026, 17:02 · Анталья</span></hb-cell>
       <hb-cell><hb-badge data-f="$.status" tone="err" icon="alert-triangle">Сбой</hb-badge><hb-info-tip text="Временный сбой: служба роликов не ответила."></hb-info-tip></hb-cell>
       <hb-cell><span class="hbct__l1">3 из 5</span></hb-cell>
-      <hb-cell><button data-act="$.status=running; log:$|ops|refresh|sys|Повтор задачи|Ролик поставлен в очередь заново; toast:Задача запущена заново" type="button" class="btn btn--s" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Повторить</button> <a class="btn btn--s" href="61-marketing-content.html">Открыть материал</a></hb-cell>
+      <hb-cell><button data-show-if="$.status=failed" data-act="$.status=running; log:$|ops|refresh|sys|Повтор задачи|Ролик поставлен в очередь заново; toast:Задача запущена заново" type="button" class="btn btn--s" data-roles="admin rm mar"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Повторить</button> <a class="btn btn--s" href="61-marketing-content.html">Открыть материал</a></hb-cell>
     </hb-row>
     <hb-row key="j5" tone="err" data-ent="mkjob:j5">
       <hb-cell><span class="hbct__l1">Расшифровка</span><span class="hbct__l2">11.12.2026, 14:48 · интервью агента</span></hb-cell>

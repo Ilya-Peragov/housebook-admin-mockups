@@ -17,6 +17,8 @@
     ["smm", "SMM"], ["mi", "Интеграции"], ["compl", "Комплаенс"], ["utv", "Утверждение выплат"], ["okk", "ОКК"]
   ];
   var NS = (function () { try { return sessionStorage.getItem("hb-ns") || ""; } catch (e) { return ""; } })(); /* своё пространство ключей для вкладки (параллельные проверки) */
+  /* перехват нажатий раньше движка: mock.js грузится первым, поэтому эти проверки успевают спросить до действия (HBR-501) */
+  if (!window.HBGuards) { window.HBGuards = []; window.addEventListener("click", function (e) { window.HBGuards.forEach(function (g) { g(e); }); }, true); }
   var KEY = "hbmock-role" + NS;
   var LIVE_KEY = "hblive-v1" + NS;
   /* страница-карточка: ?card=req:58210 (+ embed=1 во фрейме шторки, from=ID,ID - откуда пришли); карточка всегда живая и берёт то же хранилище */
@@ -65,6 +67,7 @@
     if (!EMBED) loadScript("search.js", function () {});
     loadScript("typeset.js", function () {});
     loadScript("req-actions.js", function () {});
+    loadScript("a501.js", function () {});
     loadScript("polish.js", function () {});
     if (document.querySelector(".hblbar, .kab__page")) loadScript("compact.js", function () {});
     var cols = !window.HBCols; /* таблицы некоторых страниц (89) строятся позже, поэтому колонки нужны всегда */
@@ -129,7 +132,12 @@
       el.hidden = !maySee || offTab || idle;
       var ro = maySee && !mayDo;
       el.classList.toggle("is-readonly", ro);
-      if ("disabled" in el) el.disabled = ro || el.hasAttribute("data-blocked"); /* data-blocked: действие временно нельзя, причина рядом */
+      /* выключенное разметкой или страницей остаётся выключенным: права снимают только своё выключение (data-role-off) */
+      if ("disabled" in el) {
+        var keep = el.hasAttribute("data-blocked") || (el.disabled && !el.hasAttribute("data-role-off")); /* data-blocked: действие временно нельзя, причина рядом */
+        el.disabled = ro || keep;
+        el.toggleAttribute("data-role-off", ro && !keep);
+      }
       /* без права переключатель не показывается (П9): вместо него плашка его состояния */
       if (el.matches("label.switch")) {
         var st = el.parentElement.querySelector(":scope > [data-ro-badge]"), txt = el.textContent.trim();
@@ -479,7 +487,7 @@
     if (!par) return;
     Array.prototype.forEach.call(par.children, function (el) {
       if (el === box || el.compareDocumentPosition(box) & 2) return; /* только то, что стоит до карточки */
-      if (el.matches && el.matches("hb-panel,.panel,hb-status-block,hb-col-table")) return; /* панели с полями (холодная база, распределение) остаются как есть */
+      if (el.matches && el.matches("hb-panel,.panel,hb-status-block,hb-col-table,[data-keep-acts]")) return; /* панели с полями (холодная база, распределение) остаются как есть */
       var bs = [];
       if (el.matches && el.matches("button.btn,a.btn")) bs.push(el);
       Array.prototype.forEach.call(el.querySelectorAll(".hbmenu"), function (mn) { mn.setAttribute("data-card-act-box", ""); Array.prototype.forEach.call(mn.querySelectorAll(".hbmenu__i"), function (i) { bs.push(i); }); });

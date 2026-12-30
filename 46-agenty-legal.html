@@ -9,12 +9,12 @@
 
 <hb-notice tone="warn" icon="lock" title="Рассылка вам недоступна" data-roles="mpo">Форма публикации и журнал закрыты для вашей роли.</hb-notice>
 
-<hb-notice tone="warn" title="Писем не дошло: 11">6 и 5 отказов в двух рассылках, из 1 194 писем ушло 1 183. Реферальная программа рассылки без писем. <a href="#legal-journal">Открыть журнал рассылок</a></hb-notice>
+<hb-notice tone="warn" title="Писем не дошло: 11">6 и 5 отказов в двух рассылках, из 1 194 писем ушло 1 183. Реферальная программа рассылки без писем. <a href="#legal-journal">Открыть журнал рассылок</a>, там же «Кому не дошло».</hb-notice>
 
 
 <div class="stack">
   <hb-panel title="Новая версия" tip="Публикация новой версии документа с рассылкой всем активным партнёрам бренда. Отменить рассылку нельзя." data-roles="admin rpo rm mi">
-    <button slot="actions" type="button" class="btn btn--acc" data-open="legal-publish-confirm" data-act="need:#lg-doc,#lg-ver,#lg-type; legal:j5.doc=#lg-doc; legal:j5.ver=#lg-ver; legal:j5.type=#lg-type; legal:j5.brand=#lg-brand" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button>
+    <button slot="actions" type="button" class="btn btn--acc" id="lg-go" data-hb-proxy data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать</button>
     <div class="stack">
       <hb-notice tone="warn" icon="triangle-alert" title="Сначала проверьте архив версий">Рассылку после публикации не отменить.<hb-info-tip text="Письмо партнёрам ведёт на страницу архива версий документа. Проверьте её до отправки."></hb-info-tip></hb-notice>
       <div class="hb-grid hb-grid--2">
@@ -28,15 +28,15 @@
           <hb-option value="commission">Положение о комиссии</hb-option>
           <hb-option value="referral">Реферальная программа</hb-option>
         </hb-select>
-        <hb-text-field id="lg-ver" label="Версия" placeholder="Например 2.6" required data-roles="admin rpo rm mi"></hb-text-field>
+        <div><hb-text-field id="lg-ver" label="Версия" placeholder="Например 2.6" required data-roles="admin rpo rm mi"></hb-text-field><p class="note" id="lg-now">Выберите документ, номер подставится сам.</p></div>
         <hb-radio-group id="lg-type" label="Тип изменения" tips data-roles="admin rpo rm mi">
-          <hb-option value="worsening" note="Через 30 суток">Ухудшающее</hb-option>
-          <hb-option value="other" note="Через 15 суток">Прочее</hb-option>
+          <hb-option value="worsening" note="Вступит через 30 суток">Условия стали хуже для партнёра</hb-option>
+          <hb-option value="other" note="Вступит через 15 суток">Остальное</hb-option>
         </hb-radio-group>
       </div>
       <div class="hb-grid hb-grid--2">
-        <hb-textarea label="Изменения, RU" rows="4" required hint="В письмо и ленту кабинета" placeholder="Что изменилось для партнёра" data-roles="admin rpo rm mi"></hb-textarea>
-        <hb-textarea label="Изменения, EN" rows="4" required hint="Для англоязычных партнёров" placeholder="Short summary of the change" data-roles="admin rpo rm mi"></hb-textarea>
+        <hb-textarea id="lg-ru" label="Изменения, RU" rows="4" required hint="В письмо и ленту кабинета" placeholder="Что изменилось для партнёра" data-roles="admin rpo rm mi"></hb-textarea>
+        <hb-textarea id="lg-en" label="Изменения, EN" rows="4" required hint="Для англоязычных партнёров" placeholder="Short summary of the change" data-roles="admin rpo rm mi"></hb-textarea>
       </div>
     </div>
   </hb-panel>
@@ -65,15 +65,15 @@
     <hb-cell sort="Новая версия"><span class="hbct__l1" data-f="$.doc">-</span><span class="hbct__l2" data-f="$.brand">Housebook</span></hb-cell>
     <hb-cell sort="9"><span class="hbct__l1" data-f="$.ver" data-f-as="text">-</span></hb-cell>
     <hb-cell><hb-badge tone="warn" data-f="$.type">Тип</hb-badge></hb-cell>
-    <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12.2026</span><span class="hbct__l2">вступает по сроку типа</span></hb-cell>
-    <hb-cell sort="420"><span class="hbct__l1">420 из 424</span><span class="hbct__l2">отказов: 0</span></hb-cell>
+    <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12.2026</span><span class="hbct__l2" data-show-if="$.type=worsening">вступает 13.01.2027</span><span class="hbct__l2" data-show-if="$.type=other">вступает 29.12.2026</span></hb-cell>
+    <hb-cell sort="420"><span class="hbct__l1"><span data-f="$.sent" data-f-as="text">0</span> из <span data-f="$.sent" data-f-as="text">0</span></span><span class="hbct__l2">отказов: 0</span></hb-cell>
   </hb-row>
   <hb-row key="j1" data-ent="legal:j1">
     <hb-cell sort="Оферта для партнёров"><span class="hbct__l1">Оферта для партнёров</span><span class="hbct__l2">Housebook</span></hb-cell>
     <hb-cell sort="2.6"><span class="hbct__l1">2.6</span></hb-cell>
     <hb-cell><hb-badge tone="warn">Ухудшающее</hb-badge></hb-cell>
     <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span><span class="hbct__l2">вступает 09.01.2027</span></hb-cell>
-    <hb-cell sort="412"><span class="hbct__l1">412 из 418</span><span class="hbct__l2">отказов: 6</span></hb-cell>
+    <hb-cell sort="412"><span class="hbct__l1">412 из 418</span><span class="hbct__l2">отказов: 6</span><button type="button" class="btn btn--s" data-fails="j1" data-hb-proxy data-roles="admin rpo rm mi">Кому не дошло</button></hb-cell>
   </hb-row>
   <hb-row key="j2" data-ent="legal:j2">
     <hb-cell sort="Политика конфиденциальности"><span class="hbct__l1">Политика конфиденциальности</span><span class="hbct__l2">Housebook</span></hb-cell>
@@ -87,7 +87,7 @@
     <hb-cell sort="1.4"><span class="hbct__l1">1.4</span></hb-cell>
     <hb-cell><hb-badge tone="warn">Ухудшающее</hb-badge></hb-cell>
     <hb-cell sort="2026-09-02"><span class="hbct__l1">02.09.2026</span><span class="hbct__l2">вступает 02.10.2026</span></hb-cell>
-    <hb-cell sort="371"><span class="hbct__l1">366 из 371</span><span class="hbct__l2">отказов: 5</span></hb-cell>
+    <hb-cell sort="371"><span class="hbct__l1">366 из 371</span><span class="hbct__l2">отказов: 5</span><button type="button" class="btn btn--s" data-fails="j3" data-hb-proxy data-roles="admin rpo rm mi">Кому не дошло</button></hb-cell>
   </hb-row>
   <hb-row key="j4" data-ent="legal:j4">
     <hb-cell sort="Условия реферальной программы"><span class="hbct__l1">Реферальная программа</span><span class="hbct__l2">Housebook</span></hb-cell>
@@ -100,7 +100,19 @@
 </hb-panel>
 <hb-panel title="Журнал публикаций" data-live-only><hb-day-timeline label="Журнал публикаций" data-events="legal:j5"></hb-day-timeline></hb-panel>
 
-<hb-confirm id="legal-publish-confirm" data-act="legal:j5.exists=1; legal:j5.doc=#lg-doc; legal:j5.ver=#lg-ver; legal:j5.type=#lg-type; legal:j5.brand=#lg-brand; legal:j5.sent=420; legal:j5.fail=0; legal:j5.lastLabel={legal:j5.doc} {#lg-ver}, сегодня; log:legal:j5|legal|send|in|Версия опубликована и разослана|{legal:j5.doc} {#lg-ver}, ушло 420 из 424; toast:Версия {#lg-ver} опубликована, рассылка ушла партнёрам" title="Опубликовать версию и разослать партнёрам?" tone="danger" confirm="Опубликовать">Версия <span data-f="legal:j5.ver" data-f-as="text">2.6</span> уйдёт всем активным партнёрам Housebook, <span data-hide-if="legal:j5.type=other">вступит через 30 суток</span><span data-live-only data-show-if="legal:j5.type=other">вступит через 15 суток</span>. Отменить нельзя.</hb-confirm>
+<hb-modal id="legal-publish-confirm" title="Опубликовать версию?" size="s" stack>
+  <p id="lg-text"></p>
+  <hb-kv><hb-fact label="Вступит"><span id="lg-from"></span></hb-fact><hb-fact label="Письмо получат"><span id="lg-n"></span></hb-fact></hb-kv>
+  <p class="note" id="lg-bad"></p>
+  <p class="note">Отменить нельзя.</p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" id="lg-send" data-hb-proxy>Опубликовать</button>
+</hb-modal>
+<hb-modal id="legal-fails" title="Кому не дошло" size="s" stack>
+  <div id="lg-fail-list"></div>
+  <button slot="foot" type="button" class="btn" data-hb-close>Закрыть</button>
+  <button slot="foot" type="button" class="btn btn--acc" id="lg-resend" data-hb-proxy>Отправить ещё раз этим</button>
+</hb-modal>
 
 <div data-mock-only>
 <hb-sec-head title="Состояния макета"></hb-sec-head>
@@ -132,4 +144,88 @@
 </div></main></div>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
 <!-- CHECK: строк прав 2/2, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего; нужны компоненты: нет; не исправить: плашка МПО (data-roles="mpo") не видна при штатных ролях, так как mpo нет в data-page-roles по таблице прав (там "·"), видна только при переключении роли в макете -->
+<script>
+/* новая версия документа: номер больше действующего, описание обязательно, до отправки виден текст, срок и число получателей */
+(function () {
+  var DOCS = { offer: ["Оферта для партнёров", "2.6", 418, "j1"], privacy: ["Политика конфиденциальности", "3.1", 405, "j2"], commission: ["Положение о комиссии", "1.4", 371, "j3"], referral: ["Реферальная программа", "1.1", 371, ""] };
+  var FAILS = {
+    j1: ["Алексей Тестов", "Жанна Примерова", "Руслан Образцов", "Карина Демидова", "Тимур Пробный", "Олеся Макетова"],
+    j3: ["Игорь Пробный", "Лейла Образцова", "Арман Тестов", "Юлия Макетова", "Фёдор Примеров"]
+  };
+  var fails = "";
+  function L() { return window.HBLive; }
+  function el(id) { return document.getElementById(id); }
+  function input(id) { var n = el(id); return n && (n.matches("input,textarea") ? n : n.querySelector("input,textarea")); }
+  function cs(id) { var n = el(id); if (!n) return null; return n.matches(".cs") ? n : n.querySelector(".cs") || n.closest(".cs"); }
+  function doc() { var c = cs("lg-doc") || document.querySelectorAll(".cs")[1]; return c ? String(window.HB.selectValue(c) || "") : ""; }
+  function type() { var r = document.querySelector("input[type=radio]:checked"); if (!r) return ""; var t = (r.closest("label") || r.parentNode).textContent; return /хуже/.test(t) ? "worsening" : "other"; }
+  function current(d) { var v = String(L().get("legal:j5", "exists")) === "1" && L().get("legal:j5", "doc") === d ? String(L().get("legal:j5", "ver")) : DOCS[d][1]; return v; }
+  function cmp(a, b) { var x = a.split("."), y = b.split("."); for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d; } return 0; }
+  function next(v) { var p = v.split("."); p[p.length - 1] = +p[p.length - 1] + 1; return p.join("."); }
+  function err(id, text) {
+    var i = input(id), box = i.closest(".field") || i.parentNode, e = box.querySelector("[data-err]");
+    if (!text) { if (e) e.remove(); i.removeAttribute("aria-invalid"); return; }
+    if (!e) { e = document.createElement("p"); e.className = "field__err"; e.setAttribute("data-err", ""); box.appendChild(e); }
+    e.textContent = text; i.setAttribute("aria-invalid", "true");
+  }
+  var shown = "";
+  function fill() {
+    var d = doc();
+    if (!d || !DOCS[d] || d === shown || !window.HBLive) return;
+    shown = d;
+    input("lg-ver").value = next(current(d));
+    el("lg-now").textContent = "Сейчас действует " + current(d) + ".";
+    err("lg-ver", "");
+  }
+  function check() {
+    var d = doc(), ok = true;
+    if (!d) { window.HBLive.toast("Выберите документ"); return false; }
+    var v = input("lg-ver").value.trim();
+    if (!/^\d+(\.\d+)*$/.test(v) || cmp(v, current(d)) <= 0) { err("lg-ver", "Нужен номер больше " + current(d)); ok = false; } else err("lg-ver", "");
+    ["lg-ru", "lg-en"].forEach(function (id) { if (!input(id).value.trim()) { err(id, "Напишите, что изменилось. Этот текст уйдёт в письмо"); ok = false; } else err(id, ""); });
+    if (!type()) { ok = false; window.HBLive.toast && window.HBLive.toast("Выберите тип изменения"); }
+    return ok;
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t.closest) return;
+    if (t.closest("#lg-go") && check()) {
+      var d = doc(), bad = DOCS[d][3] && FAILS[DOCS[d][3]] ? FAILS[DOCS[d][3]].length : 0;
+      if (!el("legal-publish-confirm").open) { var proxy = document.createElement("button"); proxy.type = "button"; proxy.hidden = true; proxy.setAttribute("data-open", "legal-publish-confirm"); proxy.setAttribute("data-hb-proxy", ""); document.body.appendChild(proxy); proxy.click(); proxy.remove(); }
+      setTimeout(function () {
+        var box = el("legal-publish-confirm"), h = box.querySelector("h2");
+        if (h) h.textContent = "Опубликовать «" + DOCS[d][0] + "» " + input("lg-ver").value.trim() + "?";
+        el("lg-text").textContent = input("lg-ru").value.trim();
+        el("lg-from").textContent = type() === "worsening" ? "13.01.2027, через 30 суток" : "29.12.2026, через 15 суток";
+        el("lg-n").textContent = "партнёров: " + DOCS[d][2];
+        el("lg-bad").innerHTML = bad ? "Адресов из прошлой рассылки, которые не принимают почту: " + bad + '. <button type="button" class="btn btn--s btn--link" data-fails="' + DOCS[d][3] + '" data-hb-proxy>Открыть список</button>' : "";
+        el("lg-send").textContent = "Опубликовать " + input("lg-ver").value.trim();
+      }, 60);
+    }
+    if (t.closest("#lg-send")) {
+      var k = doc(), ver = input("lg-ver").value.trim(), n = DOCS[k][2], brand = String(window.HB.selectValue(document.querySelectorAll(".cs")[0]) || "housebook");
+      var w = t.closest("dialog");
+      L().run("legal:j5.exists=1; legal:j5.doc=" + k + "; legal:j5.ver=" + ver + "; legal:j5.type=" + type() + "; legal:j5.brand=" + brand + "; legal:j5.sent=" + n + "; legal:j5.fail=0; legal:j5.lastLabel=" + DOCS[k][0] + " " + ver + ", сегодня; log:legal:j5|legal|send|in|Версия опубликована и разослана|" + DOCS[k][0] + " " + ver + ", писем: " + n + "; toast:Версия " + ver + " опубликована, писем: " + n, w);
+      if (w.open) w.close();
+      shown = ""; setTimeout(fill, 80);
+    }
+    var f = t.closest("[data-fails]");
+    if (f) {
+      ev.preventDefault();
+      fails = f.getAttribute("data-fails");
+      var open = document.createElement("button"); open.type = "button"; open.hidden = true; open.setAttribute("data-open", "legal-fails"); open.setAttribute("data-hb-proxy", ""); document.body.appendChild(open); open.click(); open.remove();
+      el("lg-fail-list").innerHTML = "<hb-kv>" + FAILS[fails].map(function (x, i) { return '<hb-fact label="' + x + '">partner' + (i + 1) + "." + fails + "@example.com</hb-fact>"; }).join("") + "</hb-kv>";
+      el("lg-resend").disabled = false;
+      el("lg-resend").textContent = "Отправить ещё раз этим";
+    }
+    if (t.closest("#lg-resend")) {
+      var b = el("lg-resend");
+      b.disabled = true; b.textContent = "Отправлено повторно: " + FAILS[fails].length;
+      window.HBLive.toast && window.HBLive.toast("Письмо отправлено повторно, адресатов: " + FAILS[fails].length);
+    }
+    setTimeout(fill, 60);
+  }, true);
+  document.addEventListener("change", function () { setTimeout(fill, 30); }, true);
+})();
+</script>
 </body></html>

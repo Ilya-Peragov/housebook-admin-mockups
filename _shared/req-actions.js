@@ -10,7 +10,7 @@
     "Таиланд": [["siam-estate", "СВ", "Siam Estate Co.", "Сомчай Вонг"]],
     "Испания": [["costa-sol", "КР", "Costa Sol Partners", "Карлос Руис"], ["costa-homes", "ДР", "Costa Homes", "Диего Руис"]],
     "Португалия": [["lisboa-homes", "ЖС", "Lisboa Homes", "Жуан Силва"]],
-    "Турция": [["antalya-prime", "МЯ", "Antalya Prime", "Мехмет Языджи"]],
+    "Турция": [], /* договор расторгнут: из выбора убран (HBR-501 №66) */
     "Кипр": [["cyprus-prime", "АГ", "Cyprus Prime", "Андреас Георгиу"]]
   };
   var BY = "$.stComment=0; $.stBy=Вы, только что; ";
@@ -20,7 +20,7 @@
     "hbr-spam": "need:#hbr-spam-r; $.stReason=#hbr-spam-r; " + BY + "$.prevSt={$.status:raw}; $.prevStep={$.step:raw}; $.status=spam; $.step=spam; log:$|status|ban|bad|Заявка отмечена как спам|Причина: {#hbr-spam-r}. Ушла во вкладку «Спам»; toast:Заявка отмечена как спам; clear:#hbr-spam-r",
     "hbr-deal": "need:#hbr-deal-r; $.stReason=#hbr-deal-r; " + BY + "$.status=deal; $.step=spa; $.refused=0; $.stage=draft; log:$|status|check|in|Договор покупки (SPA)|Причина: {#hbr-deal-r}; toast:Статус: договор покупки (SPA); clear:#hbr-deal-r",
     "hbr-won": "need:#hbr-won-r; $.stReason=#hbr-won-r; " + BY + "$.status=won; $.step=won; $.stage=spa-pay; log:$|status|check|in|Покупка закрыта|Причина: {#hbr-won-r}; toast:Покупка закрыта; clear:#hbr-won-r",
-    "hbr-reopen": "need:#hbr-reopen-s,#hbr-reopen-r; $.status={status}; $.step=#hbr-reopen-s; $.lostReason=-; $.refused=0; $.stage=-; $.stReason=#hbr-reopen-r; " + BY + "log:$|status|refresh|in|Заявка возвращена в работу|Стадия: {#hbr-reopen-s:label}. Причина: {#hbr-reopen-r}; toast:Заявка снова в работе; clear:#hbr-reopen-r"
+    "hbr-reopen": "need:#hbr-reopen-s,#hbr-reopen-r; $.due=14.12.2026 14:00; $.nextText=Позвонить клиенту: вернули в работу; $.nextAt=14.12.2026 14:00; $.owner={me}; $.status={status}; $.step=#hbr-reopen-s; $.lostReason=-; $.refused=0; $.stage=-; $.stReason=#hbr-reopen-r; " + BY + "log:$|status|refresh|in|Заявка возвращена в работу|Стадия: {#hbr-reopen-s:label}. Причина: {#hbr-reopen-r}; toast:Заявка снова в работе; clear:#hbr-reopen-r"
   };
   function modal(id, title, roles, body, ok, danger) {
     return '<hb-modal id="' + id + '" title="' + title + '" size="m" stack' + (roles ? ' data-roles="' + roles + '"' : "") + ">" + body +
@@ -47,6 +47,24 @@
   while (host.firstChild) document.body.appendChild(host.firstChild);
   if (window.HBMock) window.HBMock.applyRoleEls(); /* окна появились после прав роли: кнопки, которые их открывают, перепроверяются */
 
+  /* допущенный на «Подключении» партнёр сразу появляется в выборе по своим странам (HBR-501 №66) */
+  function admitted() {
+    var L = window.HBLive, ids = {};
+    if (!L || !L._t) return;
+    [window.HBLIVE_DATA.seed, L._t.store().fields].forEach(function (m) { Object.keys(m).forEach(function (k) { if (k.indexOf("puser:") === 0) ids[k] = 1; }); });
+    Object.keys(P).forEach(function (c) { P[c] = P[c].filter(function (p) { return p[0].indexOf("x-") !== 0; }); });
+    Object.keys(ids).forEach(function (u) {
+      if (L.get(u, "listed") !== "1" || L.get(u, "receives") !== "1" || L.get(u, "access") === "closed") return;
+      var id = "x-" + u.slice(6), name = L.get(u, "name"), firm = L.get(u, "brands") || L.get(u, "org") || name;
+      String(L.get(u, "countries") || "").split(",").map(function (c) { return c.trim(); }).forEach(function (c) {
+        if (!P[c] || P[c].some(function (p) { return p[2] === firm || p[3] === name; })) return;
+        P[c].push([id, name.split(" ").map(function (w) { return w.charAt(0); }).join("").slice(0, 2), firm, name]);
+        if (L.get("partner:" + id, "name") !== firm) { L.set("partner:" + id, "name", firm); L.set("partner:" + id, "closer", name); L.set("partner:" + id, "country", c); }
+      });
+    });
+  }
+  /* один список для всех окон и экранов выбора партнёра (HBR-501 №66) */
+  window.HBPartners = function () { admitted(); return P; };
   var $ = function (id) { return document.getElementById(id); };
   var extra = "";
   /* страны заявки: у заявки клиента их может быть несколько */
@@ -63,6 +81,7 @@
   }
   /* столбец «Партнёр» в списках берётся из данных: после передачи и её отмены в строке тот партнёр, что записан в заявке */
   function partnerCells() {
+    admitted();
     var byId = {}, firms = {};
     Object.keys(P).forEach(function (k) { P[k].forEach(function (p) { byId["partner:" + p[0]] = p; firms[p[2]] = 1; }); });
     document.querySelectorAll('.hbct__row[data-ent] > [data-label="Партнёр"]').forEach(function (c) {
@@ -74,6 +93,7 @@
   }
   document.addEventListener("hb-layout", partnerCells);
   function fill(d) {
+    admitted();
     var ent = d.__ctx, out = $("cs-swap-out"), cs = countries(ent), c = cs.join(", "), cur = window.HBLive.get(ent, "partner");
     var all = !!(out && (out.querySelector("input") || out).checked);
     $("cs-swap-why-box").hidden = !all;
@@ -137,6 +157,20 @@
       document.dispatchEvent(new CustomEvent("hbr-done", { detail: { id: id, ent: d.__ctx } }));
     }
   });
+  /* окно «Выбрать партнёра» в карточке: тот же список */
+  var CC = { ae: "ОАЭ", th: "Таиланд", es: "Испания", pt: "Португалия", tr: "Турция", cy: "Кипр" };
+  document.addEventListener("click", function (e) {
+    if (!(e.target.closest && e.target.closest('[data-open="cs-pick"]'))) return;
+    admitted();
+    Object.keys(CC).forEach(function (k) {
+      var el = $("cs-pick-p-" + k), box = el && (el.closest(".field") || el);
+      if (!box) return;
+      var t = document.createElement("template");
+      t.innerHTML = '<hb-select id="cs-pick-p-' + k + '" label="Партнёр" placeholder="' + (P[CC[k]].length ? "Партнёры с допуском: " + CC[k] : "Партнёров с допуском нет: " + CC[k]) + '">' + P[CC[k]].map(function (p) {
+        return '<hb-option value="partner:' + p[0] + '" mark="' + p[1] + '" meta="' + p[2] + '">' + p[3] + "</hb-option>"; }).join("") + "</hb-select>";
+      box.replaceWith(t.content);
+    });
+  }, true);
   window.HBReq = {
     partners: P,
     open: function (id, ent, ops) {

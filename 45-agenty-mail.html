@@ -83,7 +83,7 @@
               <hb-kpi label="Очередь" value="14" note="агентов готовы" tip="Готовы к отправке около 14 агентов."></hb-kpi>
               <hb-kpi label="Ошибки" value="2" tone="warn" note="за 7 дней"></hb-kpi>
             </hb-kpi-grid>
-            <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+            <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42"></hb-fresh>
           </div>
         </hb-panel>
 
@@ -217,7 +217,13 @@
 
 <div id="mail-manual" class="stack" hidden data-roles="admin rpo rm mi">
   <hb-panel title="Журнал рассылки" data-live-only><hb-day-timeline label="Журнал рассылки" data-events="mail:manual,cfg:digest"></hb-day-timeline></hb-panel>
-  <hb-notice tone="warn" title="Отправку нельзя отменить">Сначала проверьте предпросмотр.<hb-info-tip text="Письмо уходит по email всем активным агентам выбранного бренда, кроме отписавшихся."></hb-info-tip></hb-notice>
+  <hb-notice tone="warn" title="Ушедшее письмо не вернуть">Пришлите пробу себе. После запуска есть 5 минут, чтобы остановить отправку.<hb-info-tip text="Письмо уходит по email всем активным агентам выбранного бренда, кроме отписавшихся."></hb-info-tip></hb-notice>
+  <hb-panel title="Рассылка в очереди" data-live-only data-ent="mail:manual" data-show-if="$.status=queued">
+    <hb-notice tone="warn" icon="clock" title="Письма ещё не ушли">Получателей: <span data-f="$.n">126</span>. Уйдут через <span id="mm-left">5:00</span>.<button slot="action" type="button" class="btn btn--s" id="mm-stop" data-hb-proxy>Остановить</button></hb-notice>
+  </hb-panel>
+  <hb-panel title="Отправка остановлена" data-live-only data-ent="mail:manual" data-show-if="$.status=stopped">
+    <p class="note">Ни одно письмо не ушло.</p>
+  </hb-panel>
   <div class="ov-grid ov-grid--even">
   <hb-panel title="Новое письмо">
     <button slot="actions" type="button" class="btn" data-open="mail-ai-ok" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Составить с AI</button>
@@ -226,6 +232,7 @@
         <hb-option value="all" selected note="Кроме отписавшихся">Всем агентам</hb-option>
         <hb-option value="brand" note="Выбранного бренда">Агентам бренда</hb-option>
       </hb-radio-group>
+      <p class="note" id="mm-count" aria-live="polite">Получат 126 агентов: активных 149, из них отписались 23. Всего в реестре 212.</p>
       <div class="hb-grid hb-grid--2">
         <hb-select label="Бренд">
           <hb-option selected>Housebook</hb-option><hb-option>Housebook Thailand</hb-option><hb-option>Housebook Spain</hb-option>
@@ -240,7 +247,9 @@
 
   <hb-panel title="Готовое письмо" tip="Результат только предпросмотр: письмо ещё не отправлено.">
     <button slot="actions" type="button" class="btn" data-open="mail-preview"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Показать</button>
-    <button slot="actions" type="button" class="btn btn--acc" data-open="mail-send-confirm" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Отправить всем</button>
+    <button slot="actions" type="button" class="btn" id="mm-test" data-hb-proxy data-roles="admin rpo rm mi">Проба себе</button>
+    <button slot="actions" type="button" class="btn btn--acc" id="mm-go" data-hb-proxy data-roles="admin rpo rm mi" disabled><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span id="mm-go-t">Отправить 126 агентам</span></button>
+    <p class="note" id="mm-hint" data-roles="admin rpo rm mi">Сначала пришлите пробу себе.</p>
     <hb-col-table id="mail-subjects" label="Темы писем по брендам" min-width="400px">
       <hb-col key="brand" label="Бренд" primary width="minmax(140px, 1fr)"></hb-col>
       <hb-col key="subj" label="Тема" width="minmax(200px, 1.4fr)"></hb-col>
@@ -252,12 +261,11 @@
   </div>
 
   <hb-panel title="Итог отправки" tip="Показывается после отправки." data-ent="mail:manual" data-show-if="$.status=sent">
-    <hb-kpi-grid cols="4">
-      <hb-kpi label="Получателей" value="486" note="в рассылке"></hb-kpi>
-      <hb-kpi label="Отписались" value="23" note="не получат письмо"></hb-kpi>
-      <hb-kpi label="Отправлено" value="458" note="из 486 получателей" ring="94" tip="Ушло в почту."></hb-kpi>
-      <hb-kpi label="Не доставлено" value="5" tone="warn" note="адреса не приняли"></hb-kpi>
-    </hb-kpi-grid>
+    <hb-kv two-cols>
+      <hb-fact label="Получателей"><span data-f="$.n" data-f-as="text">126</span></hb-fact>
+      <hb-fact label="Отправлено"><span data-f="$.sentN" data-f-as="text">124</span></hb-fact>
+      <hb-fact label="Не доставлено">2</hb-fact>
+    </hb-kv>
     <hb-notice tone="warn" title="Первые ошибки">2 адреса не приняли письмо.<hb-info-tip text="Тимур Бек: почтовый ящик не принял письмо. Ольга Ким: превышено время ответа."></hb-info-tip></hb-notice>
   </hb-panel>
 </div>
@@ -277,7 +285,7 @@
   <p>Новый порядок выплаты комиссии с 20 декабря: выплаты проходят по понедельникам.</p>
 </hb-modal>
 
-<hb-confirm id="mail-send-confirm" title="Отправить письмо всем агентам?" tone="danger" confirm="Отправить" data-act="mail:manual.status=sent; mail:manual.sentN=458; log:mail:manual|send|send|in|Рассылка отправлена агентам: 486|Отписались 23, не доставлено 5; toast:Рассылка отправлена, итог показан ниже">Письмо получат 486 активных агентов, кроме 23 отписавшихся. Отправку отменить нельзя.</hb-confirm>
+<hb-confirm id="mail-send-confirm" title="Отправить письмо агентам?" tone="danger" confirm="Отправить" data-act="mail:manual.status=queued; log:mail:manual|send|send|in|Рассылка поставлена в очередь|Уйдёт через 5 минут; toast:Рассылка в очереди, 5 минут можно остановить"><span id="mm-body">Получатели: все агенты.</span></hb-confirm>
 <hb-confirm id="dg-sync" title="Синхронизировать статусы агентов?" tone="neutral" confirm="Синхронизировать" data-act="log:cfg:digest|sync|users-round|sys|Статусы агентов синхронизированы|Все активные агенты в очереди; toast:Все активные агенты в очереди">Все активные агенты встанут в очередь писем.</hb-confirm>
 <hb-confirm id="dg-save-ok" title="Сохранить настройки дайджеста?" tone="neutral" confirm="Сохранить" data-act="log:cfg:digest|cfg|save|in|Настройки дайджеста сохранены|Новые значения действуют с ближайшего запуска; toast:Настройки дайджеста сохранены">Новые значения повлияют на ближайший ежедневный запуск отправки.</hb-confirm>
 <hb-confirm id="dg-test-ok" title="Отправить тестовое письмо?" tone="neutral" confirm="Отправить" data-act="log:cfg:digest|send|send|in|Тестовое письмо отправлено|Ушло на почту текущего пользователя; toast:Тестовое письмо отправлено">Письмо уйдёт живой почтой платформы на введённый адрес.</hb-confirm>
@@ -317,4 +325,54 @@
 
 </div></main></div>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 6/6, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не требовалось ; нужны компоненты: нет ; не исправить: нет -->
+<script>
+/* получатели считаются по «Кому», бренду и отпискам; без пробы себе не отправить; 5 минут на отмену */
+(function () {
+  var ALL = 126, BRAND = { "Housebook": 88, "Housebook Thailand": 27, "Housebook Spain": 11 }, ACTIVE = { "": 149, "Housebook": 104, "Housebook Thailand": 31, "Housebook Spain": 14 };
+  var tested = "";
+  function el(id) { return document.getElementById(id); }
+  function word(n) { return n % 10 === 1 && n % 100 !== 11 ? "агенту" : "агентам"; }
+  function who() {
+    var root = el("mail-manual"), r = root.querySelector('input[type=radio]:checked'), cs = root.querySelectorAll(".cs"), b = "", lang = "";
+    if (window.HB.selectValue && cs.length) { b = String(window.HB.selectValue(cs[0])); lang = String(window.HB.selectValue(cs[1] || cs[0])); }
+    var brand = r && r.value === "brand" ? (b || "Housebook") : "";
+    var t = root.querySelector("textarea");
+    return { brand: brand, n: brand ? BRAND[brand] : ALL, key: brand + "|" + b + "|" + lang + "|" + (t ? t.value : "") };
+  }
+  function sync() {
+    if (!el("mail-manual") || !el("mm-go")) return;
+    var w = who(), act = ACTIVE[w.brand], ok = tested === w.key && window.HBLive.get("mail:manual", "status") !== "queued";
+    var line = "Получат " + w.n + " " + (w.n % 10 === 1 && w.n % 100 !== 11 ? "агент" : "агентов") + ": активных " + act + ", из них отписались " + (act - w.n) + ". Всего в реестре 212.";
+    if (el("mm-count").textContent !== line) el("mm-count").textContent = line;
+    var label = "Отправить " + w.n + " " + word(w.n);
+    if (el("mm-go-t").textContent !== label) el("mm-go-t").textContent = label;
+    el("mm-go").disabled = !ok;
+    el("mm-hint").hidden = tested === w.key;
+  }
+  function tick() {
+    var L = window.HBLive;
+    if (!L || L.get("mail:manual", "status") !== "queued") return;
+    var left = Math.max(0, Math.ceil((+L.get("mail:manual", "queuedAt") + 300000 - Date.now()) / 1000));
+    if (el("mm-left")) el("mm-left").textContent = Math.floor(left / 60) + ":" + ("0" + left % 60).slice(-2);
+    if (!left) { L.set("mail:manual", "sentN", String(+L.get("mail:manual", "n") - 2)); L.run("mail:manual.status=sent; log:mail:manual|send|send|in|Рассылка отправлена агентам|Получателей " + L.get("mail:manual", "n") + ", не доставлено 2; toast:Рассылка отправлена, итог показан ниже"); sync(); }
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("#mm-test, #mm-go, #mm-stop");
+    var L = window.HBLive;
+    if (t && t.id === "mm-test") { var w = who(); tested = w.key; L.set("mail:manual", "testAt", "12:00"); L.run("log:mail:manual|send|send|in|Проба отправлена себе; toast:Проба отправлена на Вашу почту"); }
+    if (t && t.id === "mm-go") {
+      var x = who();
+      L.set("mail:manual", "n", String(x.n)); L.set("mail:manual", "toText", x.brand ? "агенты бренда " + x.brand : "все агенты");
+      L.set("mail:manual", "queuedAt", "0");
+      L.run("open:mail-send-confirm", t);
+      setTimeout(function () { var h = document.querySelector("dialog[open] h2"); if (h) h.textContent = "Отправить письмо " + (x.brand ? "агентам " + x.brand : "всем агентам") + "?"; var bd = el("mm-body"); if (bd) bd.innerHTML = "Получатели: " + (x.brand ? "агенты бренда " + x.brand : "все агенты") + ", " + x.n + ", отписавшиеся вычтены.<br>Тема: «Новый порядок выплаты комиссии с 20 декабря».<br>Проба пришла Вам в 12:00.<br>Уйдёт через 5 минут, до этого отправку можно остановить."; }, 30);
+    }
+    if (t && t.id === "mm-stop") { L.run("mail:manual.status=stopped; log:mail:manual|send|x|bad|Отправка остановлена|Ни одно письмо не ушло; toast:Отправка остановлена, письма не ушли"); }
+    setTimeout(sync, 80);
+  }, true);
+  ["input", "change", "keyup"].forEach(function (n) { document.addEventListener(n, function () { setTimeout(sync, 0); }, true); });
+  document.addEventListener("hb-ent-changed", function (e) { if (e.detail === "mail:manual" && window.HBLive.get("mail:manual", "status") === "queued" && !+window.HBLive.get("mail:manual", "queuedAt")) window.HBLive.set("mail:manual", "queuedAt", String(Date.now())); });
+  document.addEventListener("hb-live-ready", function () { sync(); setInterval(tick, 1000); });
+})();
+</script>
 </body></html>

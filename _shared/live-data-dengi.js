@@ -340,7 +340,7 @@ var DATA = {
     "rcpt:PU-1951": {"code": "PU-1951", "exists": "0", "status": "wait", "delta": "match", "buy": "PU-1951, Marbella Heights, апартаменты 2A", "part": "Часть 1", "payer": "Costa Sol Partners SL", "sumText": "6 200,00 USD", "expected": "6 200,00 USD", "deltaText": "нет", "doc": "-", "date": "Сегодня"},
     "rexp:PU-1874": {"inv": "INV-2026-031", "invSt": "overdue", "debt": "1", "over": "1", "usd": 4150, "code": "PU-1874", "phase": "overdue", "status": "expect", "buy": "PU-1874, Aqua Residences, апартамент 2C", "part": "-", "payer": "Aqua Development", "sumText": "4 150,00 USD", "expected": "4 150,00 USD", "deltaText": "-", "doc": "-", "date": "20.08.2026"},
     "rcpt:PU-1874": {"code": "PU-1874", "exists": "0", "status": "wait", "delta": "match", "buy": "PU-1874, Aqua Residences, апартамент 2C", "part": "Часть 1", "payer": "Aqua Development", "sumText": "4 150,00 USD", "expected": "4 150,00 USD", "deltaText": "нет", "doc": "-", "date": "Сегодня"},
-    "rexp:PU-2044": {"inv": "INV-2026-121", "invSt": "paid", "debt": "0", "over": "0", "usd": 4200, "code": "PU-2044", "phase": "received", "status": "expect", "buy": "PU-2044, Aqua Residences, апартамент 5B", "part": "-", "payer": "Aqua Development", "sumText": "4 200,00 USD", "expected": "4 200,00 USD", "deltaText": "-", "doc": "-", "date": "11.12.2026"},
+    "rexp:PU-2044": {"inv": "-", "invSt": "none", "debt": "0", "over": "0", "usd": 0, "code": "PU-2044", "app": "HB-30288", "phase": "nosum", "status": "expect", "buy": "PU-2044, Aqua Residences, апартамент 5B", "part": "-", "payer": "Aqua Development", "sumText": "не известна", "expected": "-", "deltaText": "-", "doc": "-", "date": "28.12.2026"},
     "rcpt:PU-2044": {"code": "PU-2044", "exists": "0", "status": "wait", "delta": "match", "buy": "PU-2044, Aqua Residences, апартамент 5B", "part": "Часть 1", "payer": "Aqua Development", "sumText": "4 200,00 USD", "expected": "4 200,00 USD", "deltaText": "нет", "doc": "-", "date": "Сегодня"},
     "rexp:PU-2040": {"inv": "INV-2026-118", "invSt": "issued", "debt": "1", "over": "0", "usd": 15910, "code": "PU-2040", "phase": "srv", "status": "expect", "buy": "PU-2040, Marbella Heights, вилла 7", "part": "-", "payer": "Costa Homes S.L.", "sumText": "15 200,00 EUR", "expected": "15 200,00 EUR", "deltaText": "-", "doc": "-", "date": "15.12.2026"},
     "rcpt:PU-2040": {"code": "PU-2040", "exists": "0", "status": "wait", "delta": "match", "buy": "PU-2040, Marbella Heights, вилла 7", "part": "Часть 1", "payer": "Costa Homes S.L.", "sumText": "15 200,00 EUR", "expected": "15 200,00 EUR", "deltaText": "нет", "doc": "-", "date": "Сегодня"},
@@ -352,7 +352,7 @@ var DATA = {
     "rcpt:HB-30012": {"code": "HB-30012", "exists": "0", "status": "wait", "delta": "match", "buy": "HB-30012, Marbella Hills, апартамент 7A", "part": "Часть 1", "payer": "Costa Sol Partners SL", "sumText": "-", "expected": "-", "deltaText": "нет", "doc": "-", "date": "Сегодня"},
     "rexp:PU-NEW": {"invSt": "none", "debt": "0", "over": "0", "usd": 0, "code": "PU-2054", "exists": "0", "phase": "await", "status": "expect", "title": "Новое ожидание", "buy": "Новое ожидание", "part": "-", "payer": "-", "sumText": "-", "expected": "-", "deltaText": "-", "doc": "-", "date": "-", "sum": "-", "due": "-", "event": "-"},
     "rcpt:PU-NEWX": {"code": "PU-2053", "exists": "0", "status": "wait", "delta": "match", "buy": "Новое ожидание", "part": "Часть 1", "payer": "-", "sumText": "-", "expected": "-", "deltaText": "нет", "doc": "-", "date": "Сегодня"},
-    "batch:usd-2026-12-A": {"builtBy": "Финансист Р.", "status": "built", "currency": "USD", "recipients": 14, "total_usd": 48250, "rows": 39, "approvedAt": "ещё нет", "approvedBy": "-"},
+    "batch:usd-2026-12-A": {"builtBy": "Финансист Р.", "status": "built", "currency": "USD", "recipients": 14, "total_usd": 48250, "rows": 39, "approvedAt": "ещё нет", "approvedBy": "-", "comp": "", "totalText": "48 250", "fp": "a91f 3c7d 0be2 58aa 77d1", "addedText": "", "changed": "-", "resigned": "0"},
     "batch:aed-2026-12-A": {"builtBy": "Финансист Р.", "exists": "0", "status": "built", "currency": "AED", "recipients": 5, "total": 31000},
     "sess:stepup": {"ok": "0"},
     "binstr:i1": {"status": "wait", "tries": 0, "doneAt": "-"},
@@ -360,8 +360,8 @@ var DATA = {
     "preq:r1": {"account": "IBAN KZ00 0000 0000 0000 4821, Example Bank Kazakhstan", "partner": "Ирина С.", "code": "4F7A-0201", "amount": "7 400,00 USD", "cur": "USD", "usd": 7400, "filed": "12.12.2026, 09:42", "status": "new", "reason": "-", "decided": "-"},
     "preq:r2": {"account": "IBAN AE00 0000 0000 0000 0188, Emirates Example Bank", "partner": "Марат А.", "code": "4F7A-0188", "amount": "5 200,00 USD", "cur": "USD", "usd": 5200, "filed": "11.12.2026, 17:05", "status": "new", "reason": "-", "decided": "-"},
     "preq:r3": {"account": "счёт 000-0-00175-0, Example Bank Thailand", "partner": "Ольга К.", "code": "4F7A-0175", "amount": "148 000,00 THB", "cur": "THB", "usd": 4100, "filed": "10.12.2026, 11:20", "status": "new", "reason": "-", "decided": "-"},
-    "preq:r4": {"account": "IBAN AE00 0000 0000 0000 0162, Emirates Example Bank", "partner": "Денис О.", "code": "4F7A-0162", "amount": "3 850,00 USD", "cur": "USD", "usd": 3850, "filed": "09.12.2026, 14:12", "status": "work", "reason": "-", "decided": "-"},
-    "preq:r5": {"account": "IBAN KZ00 0000 0000 0000 0149, Example Bank Kazakhstan", "partner": "Сергей К.", "code": "4F7A-0149", "amount": "1 500,00 USD", "cur": "USD", "usd": 1500, "filed": "08.12.2026, 10:31", "status": "work", "reason": "-", "decided": "-"},
+    "preq:r4": {"dup": "1", "idok": "1", "dupText": "Уже есть выплата от 11.12.2026: PI-77120, USD", "account": "IBAN AE00 0000 0000 0000 0162, Emirates Example Bank", "partner": "Денис О.", "code": "4F7A-0162", "amount": "3 850,00 USD", "cur": "USD", "usd": 3850, "filed": "09.12.2026, 14:12", "status": "work", "reason": "-", "decided": "-"},
+    "preq:r5": {"idok": "0", "account": "IBAN KZ00 0000 0000 0000 0149, Example Bank Kazakhstan", "partner": "Сергей К.", "code": "4F7A-0149", "amount": "1 500,00 USD", "cur": "USD", "usd": 1500, "filed": "08.12.2026, 10:31", "status": "work", "reason": "-", "decided": "-"},
     "preq:r6": {"partner": "Анна П.", "code": "4F7A-0131", "amount": "2 100,00 EUR", "cur": "EUR", "usd": 2300, "filed": "05.12.2026, 12:00", "status": "done", "reason": "-", "decided": "08.12.2026, 15:30"},
     "preq:r7": {"partner": "Илья В.", "code": "4F7A-0117", "amount": "900,00 USD", "cur": "USD", "usd": 900, "filed": "03.12.2026, 16:48", "status": "rejected", "reason": "Не подтверждена личность. Подтвердите её в карточке и подайте заявку снова.", "decided": "04.12.2026, 11:02"},
     "preq:r8": {"partner": "Партнёр без имени", "code": "4F7A-0098", "amount": "600,00 AED", "cur": "AED", "usd": 163, "filed": "28.11.2026, 09:15", "status": "done", "reason": "-", "decided": "30.11.2026, 10:20"},
@@ -386,9 +386,9 @@ var DATA = {
     "catq:c2": {"status": "pending", "closer": "siam", "outcome": "-"},
     "csd:d1": {"status": "open", "outcome": "-", "partner": "Emirates Homes LLC", "reason": "Теплота клиента", "ask": "Проект, горячий: доля агента 55%", "cardApp": "HB-30141", "cardRef": "app:HB-30141", "desc": "Клиент назвал бюджет и срок и назначил показ, категория должна быть горячей."},
     "csd:d2": {"status": "open", "outcome": "-", "partner": "Siam Estate Co.", "reason": "Не мой клиент", "ask": "-", "cardApp": "HB-30142", "cardRef": "app:HB-30142", "desc": "Клиент не мой, по нему работал другой агент: прошу снять с меня категорию."},
-    "rcl:r6": {"status": "wait", "delta": 900, "note": "", "reason": "-", "app": "HB-30141"},
-    "rcl:r5": {"status": "wait", "delta": 350, "note": "", "reason": "-", "app": "HB-30142"},
-    "rcl:r4": {"status": "wait", "delta": 1860, "note": "", "reason": "-", "app": "HB-30088"},
+    "rcl:r6": {"appEnt": "app:HB-30141", "was": "2 400 USD", "now": "3 300 USD", "status": "wait", "delta": 900, "note": "", "reason": "-", "app": "HB-30141"},
+    "rcl:r5": {"appEnt": "app:HB-30142", "was": "1 050 USD", "now": "1 400 USD", "status": "wait", "delta": 350, "note": "", "reason": "-", "app": "HB-30142"},
+    "rcl:r4": {"appEnt": "app:HB-30088", "was": "4 960 USD", "now": "6 820 USD", "status": "wait", "delta": 1860, "note": "", "reason": "-", "app": "HB-30088"},
     "rcl:r3": {"status": "approved", "delta": 300, "note": "", "reason": "-", "app": "HB-30150"},
     "rcl:r2": {"status": "rejected", "delta": -500, "note": "", "reason": "тип сменили по ошибке", "app": "HB-30160"},
     "rcl:r1": {"status": "approved", "delta": 600, "note": "", "reason": "-", "app": "HB-30152"},
@@ -429,7 +429,126 @@ Object.keys(INV).forEach(function (code) {
   e.ageText = e.age === "-" ? "долга нет" : days <= 0 ? "не наступил срок" : "просрочен, " + days + " дн.";
   if (e.debt === "1" && days > 0) { e.phase = "overdue"; e.over = "1"; e.invSt = "overdue"; }
 });
+/* Числа записей поступлений: сверка при подтверждении идёт с ними. outTol - расхождение вне допуска (текст разницы). */
+var S = DATA.seed;
+function num(t) { var m = /^\s*([\d\s\u00a0]+(?:,\d+)?)\s*([A-Z]{3})/.exec(t || ""); return m ? [String(parseFloat(m[1].replace(/[\s\u00a0]/g, "").replace(",", "."))), m[2]] : ["", ""]; }
+S["rcpt:PU-2038"].outTol = "недоплата 1 500,00 USD";
+[["PU-2050", "HB-30202"], ["PU-2047", "HB-29850"], ["PU-2040", "HB-30144"]].forEach(function (x) { S["rexp:" + x[0]].app = x[1]; });
+S["rexp:PU-2032"].app = "HB-30088";
+Object.keys(S).forEach(function (k) {
+  if (k.indexOf("rcpt:") !== 0) return;
+  var r = S[k], e = S["rexp:" + k.slice(5)], n = num(r.sumText);
+  if (e && r.exists === "0") {
+    r.from = k.slice(5); r.inv = e.inv || "-"; r.due = e.date; n = num(e.sumText);
+    if (!n[1]) r.sumText = "-";
+  }
+  r.sumNum = n[0]; r.cur = n[1] || "AED";
+});
+/* Подтверждённые поступления (с них посчитаны доли и вознаграждения) */
+function done(code, o) { S["rcpt:" + code] = Object.assign({ code: code, status: "confirmed", delta: "match", part: "Часть 1", deltaText: "нет", confirmed: "1" }, o); }
+done("PU-1802", { app: "HB-29760", buy: "PU-1802, HB-29760, Juniper Row, юнит 514", payer: "Emirates Developments LLC", sumText: "8 100,00 USD", doc: "PP-882410", date: "05.11.2026", confirmedAt: "09.11.2026", confirmedBy: "Финансист Е." });
+done("PU-1896", { app: "HB-30244", buy: "PU-1896, HB-30244, Siam Beach Residences, кондо 7", payer: "Siam Estate Holding", sumText: "3 600,00 USD", doc: "PP-883102", date: "26.11.2026", confirmedAt: "27.11.2026", confirmedBy: "Финансист Р." });
+done("PU-2032", { app: "HB-30088", buy: "PU-2032, Jasmine Views, вилла 7", payer: "Siam Estate Holding", sumText: "12 400,00 USD", doc: "PP-883871", date: "10.12.2026", confirmedAt: "10.12.2026", confirmedBy: "Финансист Е." });
+done("PU-2039", { app: "HB-29760", buy: "PU-2039, HB-29760, Juniper Row, юнит 514", part: "Часть 2", payer: "Emirates Developments LLC", sumText: "4 200,00 USD", doc: "PP-884050", date: "11.12.2026", confirmedAt: "11.12.2026", confirmedBy: "Финансист Е." });
+/* Начисления долей по поступлениям (вымышленные суммы): появляются после подтверждения поступления */
+var ACR = {
+  "PU-2041": [["Ирина Соколова", "Агент", 4576], ["Emirates Homes LLC", "Локальный партнёр", 2288]],
+  "PU-2038": [["Марат Алиев", "Агент", 11400], ["Emirates Homes LLC", "Локальный партнёр", 5700]],
+  "PU-2036": [["Ольга Ким", "Агент", 6800], ["Siam Estate Co.", "Локальный партнёр", 3400]],
+  "PU-2033": [["Денис Орлов", "Агент", 8120], ["Costa Sol Partners", "Локальный партнёр", 4060]],
+  "PU-2050": [["Марат Алиев", "Агент", 12600], ["Emirates Homes LLC", "Локальный партнёр", 6300]],
+  "PU-2047": [["Ирина Соколова", "Агент", 9920], ["Emirates Homes LLC", "Локальный партнёр", 4960]],
+  "PU-1987": [["Ольга Ким", "Агент", 3440], ["Siam Estate Co.", "Локальный партнёр", 1720]],
+  "PU-1951": [["Денис Орлов", "Агент", 2480], ["Costa Sol Partners", "Локальный партнёр", 1240]],
+  "PU-1874": [["Сергей Климов", "Агент", 1660], ["Emirates Homes LLC", "Локальный партнёр", 830]],
+  "PU-2040": [["Марат Алиев", "Агент", 6364], ["Costa Homes", "Локальный партнёр", 3182]],
+  "PU-2044": [["Tavrel Media", "Медиапартнёр", 1240]],
+  "PU-2032": [["Ольга Ким", "Агент", 4960], ["Siam Estate Co.", "Локальный партнёр", 2480]],
+  "PU-1802": [["Tavrel Media", "Медиапартнёр", 2700]],
+  "PU-1896": [["Tavrel Media", "Медиапартнёр", 1100]],
+  "PU-2039": [["Tavrel Media", "Медиапартнёр", 1240]]
+};
+Object.keys(ACR).forEach(function (code) {
+  var r = S["rcpt:" + code], was = r && r.status === "confirmed";
+  if (r) r.acrN = String(ACR[code].length);
+  ACR[code].forEach(function (a, i) {
+    S["acr:" + code + "-" + i] = { rcpt: "rcpt:" + code, code: code, who: a[0], role: a[1], sumText: String(a[2]).replace(/\B(?=(\d{3})+$)/g, " ") + " USD", usd: a[2], exists: was ? "1" : "0" };
+  });
+});
+/* Закрытые покупки без записи о комиссии (стоят в «Без ожидания»); остальные закрытые в демо уже имеют поступления или ожидание */
+[["HB-30152", "Jasmine Views, вилла 11", "05.12.2026"], ["HB-29004", "Siam Beach Residences, кондо 2", "18.11.2026"], ["HB-29902", "Bosphorus Gate, квартира 14", "30.11.2026"], ["58490", "Seaside Residences, апартамент 807", "07.12.2026"]].forEach(function (x) {
+  S["rexp:" + x[0]] = { code: x[0], phase: "none", status: "expect", invSt: "none", debt: "0", over: "0", usd: 0, auto: "1", buy: x[0] + ", " + x[1], title: x[0] + ", " + x[1], prj: x[1], closed: x[2], app: x[0], payer: "-", sumText: "-", expected: "-", deltaText: "-", doc: "-", date: "-", sum: "-", due: "-", event: "-" };
+});
+/* Медиапартнёры: деньги только из подтверждённых поступлений; задачи и суммы считаются из самих выплат */
+[["po1", 1240], ["po2", 1100], ["po3", 2700], ["new", 1240]].forEach(function (x) { S["mppo:" + x[0]] = { usd: x[1] }; });
+S["mp:tavrel"] = { toApprove: "1240", toApproveText: "1 240 USD", approveN: "1", openPlan: "1" };
+["HB-30118", "HB-30331", "HB-30012"].forEach(function (c) { if (S["rexp:" + c]) S["rexp:" + c].app = c; });
 HBLiveDefine(DATA);
+/* Закрыли покупку - финансист начинает ждать комиссию; подтвердили поступление - долг гасится и появляются начисления долей */
+var KNOWN = { "HB-30244": 1, "HB-29760": 1, "HB-30088": 1 };
+Object.keys(S).forEach(function (k) { if (k.indexOf("rexp:") === 0 && S[k].app) KNOWN[S[k].app] = 1; });
+function role() { try { return localStorage.getItem("hbmock-role" + (sessionStorage.getItem("hb-ns") || "")) || "admin"; } catch (e) { return "admin"; } }
+function sync(ent) {
+  var L = window.HBLive; if (!L) return;
+  var g = L.get, set = function (e, o) { Object.keys(o).forEach(function (f) { if (g(e, f) !== String(o[f])) L.set(e, f, o[f]); }); };
+  if (/^mppo:/.test(ent)) {
+    var n = 0, sum = 0;
+    ["po1", "new"].forEach(function (i) { var e = "mppo:" + i; if (g(e, "exists") !== "0" && g(e, "status") === "plan") { n++; sum += +g(e, "usd"); } });
+    set("mp:tavrel", { approveN: n, toApprove: sum, toApproveText: String(sum).replace(/\B(?=(\d{3})+$)/g, " ") + " USD",
+      openPlan: g("mppo:po1", "status") !== "cancelled" || (g("mppo:new", "exists") === "1" && g("mppo:new", "status") !== "cancelled") ? "1" : "0" });
+    return;
+  }
+  if (/^(app|prj):/.test(ent)) {
+    var code = ent.slice(4);
+    if (KNOWN[code]) return;
+    var won = g(ent, "status") === "won" || g(ent, "step") === "won", x = "rexp:" + code;
+    if (!won) { if (g(x, "dyn") === "1" && g(x, "phase") !== "received") set(x, { exists: "0" }); return; }
+    var prj = g(ent, "projectName") || g(ent, "project") || "проект не записан в заявке", dev = g(ent, "developer");
+    if (!dev || dev === "нет" || dev === "-") dev = "Застройщик не записан в заявке";
+    var buy = code + ", " + prj;
+    set(x, { exists: "1", dyn: "1", code: code, app: code, buy: buy, title: buy, payer: dev, phase: "nosum", status: "expect", invSt: "none", inv: "-", debt: "0", over: "0", usd: 0, sumText: "не известна", expected: "-" });
+    set("rcpt:" + code, { dyn: "1", code: code, from: code, buy: buy, payer: dev, part: "Часть 1", sumText: "-", sumNum: "", cur: "AED", inv: "-", due: "-" });
+    if (g("rcpt:" + code, "status") !== "confirmed") set("rcpt:" + code, { exists: g("rcpt:" + code, "doc") ? "1" : "0" });
+  } else if (/^rcpt:/.test(ent)) {
+    var from = g(ent, "from"), e = from ? "rexp:" + from : "";
+    if (g(ent, "status") === "confirmed") {
+      if (g(ent, "confirmed") === "1") return;
+      set(ent, { confirmed: "1", confirmedAt: "14.12.2026", confirmedBy: (window.HBLIVE_DATA.people || {})[role()] || "Финансист" });
+      if (e) set(e, { phase: "received", debt: "0", over: "0", invSt: "paid", check: "0" });
+      var i = 0; while (g("acr:" + ent.slice(5) + "-" + i, "code")) { set("acr:" + ent.slice(5) + "-" + i, { exists: "1", fresh: "1" }); i++; }
+    } else if (e && g(ent, "exists") === "1" && g(e, "check") !== "1" && g(e, "phase") !== "received") set(e, { check: "1" });
+  }
+}
+document.addEventListener("hb-ent-changed", function (ev) { var ent = ev.detail; queueMicrotask(function () { sync(ent); }); });
+document.addEventListener("hb-live-ready", function () {
+  Object.keys(window.HBLive._t.store().fields).forEach(sync);
+});
+})();
+/* Состав партии: сумма, число, отпечаток и «что добавили после сборки» считаются из заявок в партии; изменение состава снимает подпись */
+(function () {
+var BATCH = "batch:usd-2026-12-A", BASE_N = 14, BASE_SUM = 48250, BASE_FP = "a91f 3c7d 0be2 58aa 77d1";
+function space(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, " "); }
+function hash(str) { var out = [], h = 2166136261; for (var k = 0; k < 5; k++) { for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i) + k; h = Math.imul(h, 16777619) >>> 0; } out.push(("000" + (h & 0xffff).toString(16)).slice(-4)); } return out.join(" "); }
+function added() {
+  var L = window.HBLive;
+  return Object.keys(window.HBLIVE_DATA.seed).filter(function (e) { return /^preq:/.test(e) && /^(inbatch|paid)$/.test(L.get(e, "status")); });
+}
+function sync() {
+  var L = window.HBLive, list = added(), key = list.join(","), was = String(L.get(BATCH, "comp") || "");
+  if (key === was) return;
+  var sum = BASE_SUM, names = list.map(function (e) { sum += +L.get(e, "usd"); return L.get(e, "partner") + ", " + space(+L.get(e, "usd")) + " USD"; });
+  var who = (window.HBLIVE_DATA.people || {})[localStorage.getItem("hbmock-role") || "fin"] || "Финансист";
+  var v = { comp: key, recipients: BASE_N + list.length, total_usd: sum, totalText: space(sum), fp: list.length ? hash(key) : BASE_FP,
+    addedText: list.length ? "Добавлено после сборки: " + list.length + ". " + names.join("; ") : "", changed: "Состав менял: " + who + ", 14.12.2026, 12:00" };
+  if (L.get(BATCH, "status") === "approved") { v.status = "built"; v.approvedAt = "ещё нет"; v.approvedBy = "-"; v.resigned = "1"; }
+  Object.keys(v).forEach(function (f) { L.set(BATCH, f, String(v[f])); });
+}
+window.HBBatch = { added: added, sync: sync };
+document.addEventListener("hb-ent-changed", function (ev) {
+  if (/^preq:/.test(ev.detail)) queueMicrotask(sync);
+  if (ev.detail === BATCH && window.HBLive.get(BATCH, "status") === "approved" && window.HBLive.get(BATCH, "resigned") === "1") window.HBLive.set(BATCH, "resigned", "0");
+});
+document.addEventListener("hb-live-ready", sync);
 })();
 /* Прогноз комиссии (страница 21). Вероятности этапов и пороги без движения - демо. Комиссия по сделкам без инвойса - оценка 4% цены в USD.
    rexp: сумма и ожидаемая дата берутся из инвойса на странице 53; iso - ожидаемая дата инвойса по сделке без инвойса. */

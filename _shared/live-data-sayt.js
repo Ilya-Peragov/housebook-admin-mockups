@@ -94,12 +94,13 @@ HBLiveDefine({
     "fields": {
      "status": {
       "values": {
+       "review": {"label": "На одобрении", "tone": "warning"},
        "found": {
         "label": "Найдено",
         "tone": "inWork"
        },
        "await-tr": {
-        "label": "Ожидает расшифровки",
+        "label": "Ожидает",
         "tone": "warning"
        },
        "error": {
@@ -107,7 +108,7 @@ HBLiveDefine({
         "tone": "err"
        },
        "generated": {
-        "label": "Статья сгенерирована",
+        "label": "Готова",
         "tone": "won"
        },
        "queued": {
@@ -115,15 +116,15 @@ HBLiveDefine({
         "tone": "neutral"
        },
        "series": {
-        "label": "Серия запланирована",
+        "label": "Серия",
         "tone": "inWork"
        },
        "sent-tr": {
-        "label": "Отправлено на расшифровку",
+        "label": "Отправлено",
         "tone": "warning"
        },
        "tr-ok": {
-        "label": "Расшифровка получена",
+        "label": "Получено",
         "tone": "inWork"
        },
        "cancelled": {
@@ -199,7 +200,7 @@ HBLiveDefine({
      "res": {
       "values": {
        "empty": {
-        "label": "ничего не найдено",
+        "label": "пусто",
         "tone": "err"
        },
        "found": {
@@ -608,6 +609,7 @@ HBLiveDefine({
    },
    "blog:a2": {
     "status": "pending",
+    "since": "12.12",
     "title": "Rental yields in Phuket: condos versus villas",
     "pubToday": "0",
     "updated": "",
@@ -616,6 +618,7 @@ HBLiveDefine({
    },
    "blog:a3": {
     "status": "pending",
+    "since": "12.12",
     "title": "Как купить квартиру в Испании нерезиденту",
     "pubToday": "0",
     "updated": "",
@@ -624,6 +627,7 @@ HBLiveDefine({
    },
    "blog:a4": {
     "status": "pending",
+    "since": "11.12",
     "title": "Налоги на аренду в Таиланде для иностранцев",
     "pubToday": "0",
     "updated": "",

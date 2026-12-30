@@ -9,7 +9,7 @@
   <button type="button" class="btn btn--acc" data-take-al data-roles="admin">Взять следующую тревогу</button>
 </div>
 
-<p class="note">Тревоги сторожей: одна строка на причину, повторы собраны в неё.<hb-info-tip text="Журнал тревог от сторожей и автоматических задач. Вернуть тревогу в «открыта» вручную нельзя: она откроется сама, если проблема повторится."></hb-info-tip></p>
+<p class="note">Тревоги сторожей: одна строка на причину, повторы собраны в неё.<hb-info-tip text="Журнал тревог от сторожей и автоматических задач. Разобранную тревогу вручную не открыть: она откроется сама, если проблема повторится. Отложить можно не дольше чем на сутки и только с причиной."></hb-info-tip></p>
 <hb-notice data-mock-only tone="warn" title="Показаны первые 1000" data-roles="admin">Разберите часть, чтобы увидеть остальные.</hb-notice>
 
 <hb-list-screen label="Технические тревоги">
@@ -17,13 +17,14 @@
   <hb-option count="5" data-l-filter="alerts-list|alert.st=open,taken" data-cnt="alert.st=open,taken">Требуют внимания</hb-option>
   <hb-option count="2" data-l-filter="alerts-list|alert.st=open" data-cnt="alert.st=open">Открытые</hb-option>
   <hb-option count="3" data-l-filter="alerts-list|alert.st=taken" data-cnt="alert.st=taken">Взятые</hb-option>
+  <hb-option count="0" data-l-filter="alerts-list|alert.st=deferred" data-cnt="alert.st=deferred">Отложенные</hb-option>
   <hb-option count="1" data-l-filter="alerts-list|alert.st=done" data-cnt="alert.st=done">Разобранные</hb-option>
   <hb-option count="2" data-l-filter="alerts-list|alert.urgent=1" data-cnt="alert.urgent=1 & alert.st=open,taken">Срочные</hb-option>
   <hb-option count="2" data-l-filter="alerts-list|alert.esc=1" data-cnt="alert.esc=1 & alert.st=open,taken">С эскалацией</hb-option>
 
   <hb-list-filter-bar slot="filters" search="Источник или текст" for="alerts-list" label="Фильтры тревог">
     <hb-filter label="Состояние" all="Любое">
-      <hb-option>Открыта</hb-option><hb-option>Взята</hb-option><hb-option>Разобрана</hb-option>
+      <hb-option>Открыта</hb-option><hb-option>Взята</hb-option><hb-option>Отложена</hb-option><hb-option>Разобрана</hb-option>
     </hb-filter>
     <hb-filter label="Источник" multi>
       <hb-option>Автоматизация рекламы</hb-option><hb-option>Очередь Bitrix24</hb-option><hb-option>Загрузка каталога из Core</hb-option><hb-option>Сторож проглоченных ошибок</hb-option>
@@ -46,83 +47,93 @@
       <hb-row key="a1" data-ent="alert:a1" open="al-card" tone="warn">
         <hb-cell sort="Срочная"><span class="hbct__l1"><hb-badge tone="warn">срочная</hb-badge> Расход рекламы выше лимита</span><span class="note">Реклама тратит деньги сверх лимита (на 12%). Что делать: остановить кампанию №4471 в кабинете Meta.</span></hb-cell>
         <hb-cell><span class="hbct__l1">Автоматизация рекламы</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.st" tone="warn">Открыта</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.st" tone="warn">Открыта</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.st=deferred" data-f="$.deferLine" data-f-as="text"></span><span class="hbct__l2" data-live-only data-show-if="$.passed!=,-" data-f="$.passedLine" data-f-as="text"></span></hb-cell>
         <hb-cell sort="7"><span class="hbct__l1">7</span></hb-cell>
         <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 06:10</span><span class="hbct__l2">висит 2 дня</span><span class="hbct__l2">повтор 12.12, 10:45</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Никто не взял</span><span class="hbct__l2" data-show-if="$.told=0">Владельцу не сказано</span><span class="hbct__l2" data-live-only data-show-if="$.told=1">Владельцу сказано</span></hb-cell>
-        <hb-cell><hb-badge tone="warn" data-show-if="$.st=open">Не взята 90 минут</hb-badge><hb-badge tone="ok" data-live-only data-show-if="$.st=taken,done">Взята</hb-badge><span class="hbct__l2" data-show-if="$.told=0">не дошла до владельца</span><span class="hbct__l2" data-live-only data-show-if="$.told=1">владельцу сообщили</span></hb-cell>
+        <hb-cell><hb-badge tone="warn" data-show-if="$.st=open">Не взята</hb-badge><span class="hbct__l2" data-show-if="$.st=open">90 минут</span><hb-badge tone="ok" data-live-only data-show-if="$.st=taken,done">Взята</hb-badge><span class="hbct__l2" data-show-if="$.told=0">не дошла до владельца</span><span class="hbct__l2" data-live-only data-show-if="$.told=1">владельцу сообщили</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с тревогой: расход рекламы">
-          <hb-item icon="user-check" open="al-take" data-roles="admin" data-show-if="$.human=0; $.st!=done,muted">Взять</hb-item>
+          <hb-item icon="user-check" open="al-take" data-roles="admin" data-show-if="$.human=0; $.st!=done,deferred">Взять</hb-item>
           <hb-item icon="check" disabled data-roles="admin" data-show-if="$.told=0">Разобрано: сначала владельцу</hb-item>
           <hb-item icon="send" data-roles="admin" data-live-only data-show-if="$.told=0" data-act="$.told=1; log:page:sistema-alerts|alert|send|ai|Владельцу сказано|{$.alert}: срочная тревога; toast:Владельцу сказано: срочная тревога передана">Сообщить владельцу</hb-item>
-          <hb-item icon="check" open="al-resolve" data-roles="admin" data-live-only data-show-if="$.told=1; $.st!=done,muted">Разобрано</hb-item>
-          <hb-item icon="eye-off" data-roles="admin" data-live-only data-show-if="$.st!=done,muted" data-act="$.st=muted; log:page:sistema-alerts|alert|eye-off|sys|Тревога заглушена|Повторы не будут беспокоить, пока не изменится причина; toast:Тревога заглушена">Заглушить</hb-item>
-          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,muted" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 7; toast:Разобраны все повторы: 7; undo">Разобрать все 7</hb-item>
+          <hb-item icon="check" open="al-resolve" data-roles="admin" data-live-only data-show-if="$.told=1; $.st!=done,deferred">Разобрано</hb-item>
+          <hb-item icon="clock" open="al-defer" data-roles="admin" data-live-only data-show-if="$.st!=done,deferred">Отложить</hb-item>
+          <hb-item icon="rotate-ccw" data-roles="admin" data-live-only data-show-if="$.st=deferred" data-act="$.st={$.deferPrev}; $.deferUntil=0; log:page:sistema-alerts|alert|rotate-ccw|sys|Тревога возвращена|{$.alert}: возвращена раньше срока; toast:Тревога снова в «Требуют внимания»">Вернуть сейчас</hb-item>
+          <hb-item icon="send" open="al-pass" data-roles="admin" data-live-only data-show-if="$.st!=done">Передать</hb-item>
+          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,deferred" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 7; toast:Разобраны все повторы: 7; undo">Разобрать все 7</hb-item>
         </hb-menu>
       </hb-row>
       <hb-row key="a2" data-ent="alert:a2" open="al-card">
-        <hb-cell sort="Обычная"><span class="hbct__l1">Очередь Bitrix24 не разбирается</span><span class="note">Заявки и статусы доходят в CRM с опозданием больше часа. Что делать: проверить подключение Bitrix24 в «Интеграциях».</span></hb-cell>
+        <hb-cell sort="Обычная"><span class="hbct__l1">Очередь Bitrix24 не разбирается</span><span class="note">Заявки и статусы доходят в CRM с опозданием больше часа. Что делать: <a href="85-sistema-integrations.html#bx-p-queue">открыть очередь Bitrix24</a>.</span></hb-cell>
         <hb-cell><span class="hbct__l1">Очередь Bitrix24</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.st" tone="warn">Открыта</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.st" tone="warn">Открыта</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.st=deferred" data-f="$.deferLine" data-f-as="text"></span><span class="hbct__l2" data-live-only data-show-if="$.passed!=,-" data-f="$.passedLine" data-f-as="text"></span></hb-cell>
         <hb-cell sort="3"><span class="hbct__l1">3</span></hb-cell>
         <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 09:02</span><span class="hbct__l2">висит 2 дня</span><span class="hbct__l2">повтор 12.12, 10:30</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Никто не взял</span></hb-cell>
         <hb-cell><span class="hbct__l1">Нет</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с тревогой: очередь Bitrix24">
-          <hb-item icon="user-check" open="al-take" data-roles="admin" data-show-if="$.human=0; $.st!=done,muted">Взять</hb-item>
-          <hb-item icon="check" open="al-resolve" data-roles="admin" data-show-if="$.st!=done,muted">Разобрано</hb-item>
-          <hb-item icon="eye-off" data-roles="admin" data-live-only data-show-if="$.st!=done,muted" data-act="$.st=muted; log:page:sistema-alerts|alert|eye-off|sys|Тревога заглушена|Повторы не будут беспокоить, пока не изменится причина; toast:Тревога заглушена">Заглушить</hb-item>
-          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,muted" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 3; toast:Разобраны все повторы: 3; undo">Разобрать все 3</hb-item>
+          <hb-item icon="user-check" open="al-take" data-roles="admin" data-show-if="$.human=0; $.st!=done,deferred">Взять</hb-item>
+          <hb-item icon="check" open="al-resolve" data-roles="admin" data-show-if="$.st!=done,deferred">Разобрано</hb-item>
+          <hb-item icon="clock" open="al-defer" data-roles="admin" data-live-only data-show-if="$.st!=done,deferred">Отложить</hb-item>
+          <hb-item icon="rotate-ccw" data-roles="admin" data-live-only data-show-if="$.st=deferred" data-act="$.st={$.deferPrev}; $.deferUntil=0; log:page:sistema-alerts|alert|rotate-ccw|sys|Тревога возвращена|{$.alert}: возвращена раньше срока; toast:Тревога снова в «Требуют внимания»">Вернуть сейчас</hb-item>
+          <hb-item icon="send" open="al-pass" data-roles="admin" data-live-only data-show-if="$.st!=done">Передать</hb-item>
+          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,deferred" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 3; toast:Разобраны все повторы: 3; undo">Разобрать все 3</hb-item>
         </hb-menu>
       </hb-row>
       <hb-row key="a3" data-ent="alert:a3" open="al-card">
         <hb-cell sort="Обычная"><span class="hbct__l1">Каталог из Core: проекты отсечены</span><span class="note">14 проектов без цены не видны агентам и клиентам. Что делать: добавить цены в карточках каталога.</span></hb-cell>
         <hb-cell><span class="hbct__l1">Загрузка каталога из Core</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.st=deferred" data-f="$.deferLine" data-f-as="text"></span><span class="hbct__l2" data-live-only data-show-if="$.passed!=,-" data-f="$.passedLine" data-f-as="text"></span></hb-cell>
         <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
         <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12, 03:00</span><span class="hbct__l2">висит 3 дня</span><span class="hbct__l2">взята 11.12, 04:20</span></hb-cell>
-        <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Claude, обход</span><span class="hbct__l2">человек не брал</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Claude, обход</span><span class="hbct__l2" data-show-if="$.human=0">автоматический разбор, человек не брал</span></hb-cell>
         <hb-cell><hb-badge tone="warn">Больше суток</hb-badge><hb-info-tip text="Разбор взял тревогу больше суток назад и не закончил."></hb-info-tip></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с тревогой: загрузка каталога">
-          <hb-item icon="user-check" open="al-take" data-roles="admin" data-show-if="$.human=0; $.st!=done,muted">Взять</hb-item>
-          <hb-item icon="check" open="al-resolve" data-roles="admin" data-show-if="$.st!=done,muted">Разобрано</hb-item>
-          <hb-item icon="eye-off" data-roles="admin" data-live-only data-show-if="$.st!=done,muted" data-act="$.st=muted; log:page:sistema-alerts|alert|eye-off|sys|Тревога заглушена|Повторы не будут беспокоить, пока не изменится причина; toast:Тревога заглушена">Заглушить</hb-item>
-          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,muted" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 2; toast:Разобраны все повторы: 2; undo">Разобрать все 2</hb-item>
+          <hb-item icon="user-check" open="al-take" data-roles="admin" data-show-if="$.human=0; $.st!=done,deferred">Взять</hb-item>
+          <hb-item icon="check" open="al-resolve" data-roles="admin" data-show-if="$.st!=done,deferred">Разобрано</hb-item>
+          <hb-item icon="clock" open="al-defer" data-roles="admin" data-live-only data-show-if="$.st!=done,deferred">Отложить</hb-item>
+          <hb-item icon="rotate-ccw" data-roles="admin" data-live-only data-show-if="$.st=deferred" data-act="$.st={$.deferPrev}; $.deferUntil=0; log:page:sistema-alerts|alert|rotate-ccw|sys|Тревога возвращена|{$.alert}: возвращена раньше срока; toast:Тревога снова в «Требуют внимания»">Вернуть сейчас</hb-item>
+          <hb-item icon="send" open="al-pass" data-roles="admin" data-live-only data-show-if="$.st!=done">Передать</hb-item>
+          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,deferred" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 2; toast:Разобраны все повторы: 2; undo">Разобрать все 2</hb-item>
         </hb-menu>
       </hb-row>
       <hb-row key="a4" data-ent="alert:a4" open="al-card">
         <hb-cell sort="Срочная"><span class="hbct__l1"><hb-badge tone="warn">срочная</hb-badge> Платёж партнёру завис</span><span class="note">Партнёр не получил деньги 2 дня. Что делать: финансисту проверить платёж в банке и ответить партнёру.</span></hb-cell>
         <hb-cell><span class="hbct__l1">Сторож выплат</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.st=deferred" data-f="$.deferLine" data-f-as="text"></span><span class="hbct__l2" data-live-only data-show-if="$.passed!=,-" data-f="$.passedLine" data-f-as="text"></span></hb-cell>
         <hb-cell sort="2"><span class="hbct__l1">2</span></hb-cell>
         <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 07:40</span><span class="hbct__l2">висит 2 дня</span><span class="hbct__l2">взята 12.12, 07:55</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Анна Петрова</span><span class="hbct__l2">владельцу сказано 12.12, 08:20</span></hb-cell>
         <hb-cell><span class="hbct__l1">Нет</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с тревогой: платёж партнёру">
           <hb-item icon="user-check" disabled data-roles="admin">Взять: уже взята</hb-item>
-          <hb-item icon="check" open="al-resolve" data-roles="admin" data-show-if="$.st!=done,muted">Разобрано</hb-item>
-          <hb-item icon="eye-off" data-roles="admin" data-live-only data-show-if="$.st!=done,muted" data-act="$.st=muted; log:page:sistema-alerts|alert|eye-off|sys|Тревога заглушена|Повторы не будут беспокоить, пока не изменится причина; toast:Тревога заглушена">Заглушить</hb-item>
-          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,muted" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 2; toast:Разобраны все повторы: 2; undo">Разобрать все 2</hb-item>
+          <hb-item icon="check" open="al-resolve" data-roles="admin" data-show-if="$.st!=done,deferred">Разобрано</hb-item>
+          <hb-item icon="clock" open="al-defer" data-roles="admin" data-live-only data-show-if="$.st!=done,deferred">Отложить</hb-item>
+          <hb-item icon="rotate-ccw" data-roles="admin" data-live-only data-show-if="$.st=deferred" data-act="$.st={$.deferPrev}; $.deferUntil=0; log:page:sistema-alerts|alert|rotate-ccw|sys|Тревога возвращена|{$.alert}: возвращена раньше срока; toast:Тревога снова в «Требуют внимания»">Вернуть сейчас</hb-item>
+          <hb-item icon="send" open="al-pass" data-roles="admin" data-live-only data-show-if="$.st!=done">Передать</hb-item>
+          <hb-item icon="check-check" data-roles="admin" data-show-if="$.told!=0; $.st!=done,deferred" data-act="$.st=done; log:page:sistema-alerts|alert|check|sys|Разобраны все повторы|{$.alert}: 2; toast:Разобраны все повторы: 2; undo">Разобрать все 2</hb-item>
         </hb-menu>
       </hb-row>
       <hb-row key="a5" data-ent="alert:a5" open="al-card">
         <hb-cell sort="Обычная"><span class="hbct__l1">Проглоченная ошибка записи</span><span class="note">Если запись не сохранится, сотрудник об этом не узнает. Что делать: передать разработчикам.</span></hb-cell>
         <hb-cell><span class="hbct__l1">Сторож проглоченных ошибок</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.st" tone="done">Взята</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.st=deferred" data-f="$.deferLine" data-f-as="text"></span><span class="hbct__l2" data-live-only data-show-if="$.passed!=,-" data-f="$.passedLine" data-f-as="text"></span></hb-cell>
         <hb-cell sort="1"><span class="hbct__l1">1</span></hb-cell>
         <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12, 08:15</span><span class="hbct__l2">висит 2 дня</span><span class="hbct__l2">взята 12.12, 08:30</span></hb-cell>
-        <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Claude, сессия</span><span class="hbct__l2">человек не брал</span></hb-cell>
+        <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Claude, сессия</span><span class="hbct__l2" data-show-if="$.human=0">автоматический разбор, человек не брал</span></hb-cell>
         <hb-cell><span class="hbct__l1">Нет</span></hb-cell>
         <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия с тревогой: проглоченная ошибка">
-          <hb-item icon="user-check" open="al-take" data-roles="admin" data-show-if="$.human=0; $.st!=done,muted">Взять</hb-item>
-          <hb-item icon="check" open="al-resolve" data-roles="admin" data-show-if="$.st!=done,muted">Разобрано</hb-item>
-          <hb-item icon="eye-off" data-roles="admin" data-live-only data-show-if="$.st!=done,muted" data-act="$.st=muted; log:page:sistema-alerts|alert|eye-off|sys|Тревога заглушена|Повторы не будут беспокоить, пока не изменится причина; toast:Тревога заглушена">Заглушить</hb-item>
+          <hb-item icon="user-check" open="al-take" data-roles="admin" data-show-if="$.human=0; $.st!=done,deferred">Взять</hb-item>
+          <hb-item icon="check" open="al-resolve" data-roles="admin" data-show-if="$.st!=done,deferred">Разобрано</hb-item>
+          <hb-item icon="clock" open="al-defer" data-roles="admin" data-live-only data-show-if="$.st!=done,deferred">Отложить</hb-item>
+          <hb-item icon="rotate-ccw" data-roles="admin" data-live-only data-show-if="$.st=deferred" data-act="$.st={$.deferPrev}; $.deferUntil=0; log:page:sistema-alerts|alert|rotate-ccw|sys|Тревога возвращена|{$.alert}: возвращена раньше срока; toast:Тревога снова в «Требуют внимания»">Вернуть сейчас</hb-item>
+          <hb-item icon="send" open="al-pass" data-roles="admin" data-live-only data-show-if="$.st!=done">Передать</hb-item>
         </hb-menu>
       </hb-row>
       <hb-row key="a6" data-ent="alert:a6" open="al-card" tone="muted">
         <hb-cell sort="Обычная"><span class="hbct__l1">Письмо агентам не ушло</span><span class="note">Письмо агентам задержалось, повтором ушло. Что делать: ничего.</span></hb-cell>
         <hb-cell><span class="hbct__l1">Рассылки</span></hb-cell>
-        <hb-cell><hb-badge data-f="$.st" tone="ok">Разобрана</hb-badge></hb-cell>
+        <hb-cell><hb-badge data-f="$.st" tone="ok">Разобрана</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.st=deferred" data-f="$.deferLine" data-f-as="text"></span><span class="hbct__l2" data-live-only data-show-if="$.passed!=,-" data-f="$.passedLine" data-f-as="text"></span></hb-cell>
         <hb-cell sort="4"><span class="hbct__l1">4</span></hb-cell>
         <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12, 14:00</span><span class="hbct__l2">висит 4 дня</span><span class="hbct__l2">разобрана 10.12, 16:35</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.by" data-f-as="text">Анна Петрова</span><span class="hbct__l2">владельцу не нужно</span></hb-cell>
@@ -164,12 +175,29 @@
     <hb-fact label="Взял человек"><span data-f="$.by" data-f-as="text">Нет</span></hb-fact>
     <hb-fact label="Разобрана"><span data-live-only data-show-if="$.st=done">Да</span><span data-hide-if="$.st=done">Нет</span></hb-fact>
     <hb-fact label="Владельцу сказано"><span data-live-only data-show-if="$.told=1">Да</span><span data-hide-if="$.told=1">Нет</span></hb-fact>
+    <hb-fact label="Отложена" full data-live-only data-show-if="$.st=deferred"><span data-f="$.deferWhy" data-f-as="text"></span></hb-fact>
     <hb-fact label="Эскалация" full data-show-if="$.esc=1">Разбор не взял за 90 минут; срочная не дошла до владельца</hb-fact>
     <hb-fact label="Текст" full><span data-f="$.text" data-f-as="text">Кампания Meta №4471: расход выше лимита на 12%, пауза не прошла.</span></hb-fact>
     <hb-fact label="Заметка разбора" full>Пока нет.</hb-fact>
   </hb-kv>
+  <a slot="foot" class="btn" href="85-sistema-integrations.html#bx-p-queue" data-show-if="$.queue=1">Открыть очередь Bitrix24</a>
   <button slot="foot" type="submit" class="btn" data-live-only>Отметить просмотренной</button>
 </hb-drawer>
+
+<hb-modal id="al-defer" title="Отложить тревогу" size="s" stack data-roles="admin">
+  <p class="note" data-show-if="$.urgent=1; $.told=0">Владельцу ещё не сказано: сообщение уйдёт сейчас.</p>
+  <hb-radio-group label="Не напоминать" name="al-term"><hb-option value="1h" selected>1 час</hb-option><hb-option value="morning">До утра</hb-option><hb-option value="day">На сутки</hb-option></hb-radio-group>
+  <hb-textarea id="al-why" label="Причина" rows="2" required></hb-textarea>
+  <div data-live-need><p class="field__err" data-al-err role="alert" hidden>Напишите причину: без неё тревогу отложить нельзя.</p></div>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-al-defer data-hb-quiet>Отложить на 1 час</button>
+</hb-modal>
+<hb-modal id="al-pass" title="Передать тревогу" size="s" stack data-roles="admin">
+  <p class="note">Сотрудник получит задачу с текстом тревоги на Сводке. Раздел тревог ему не откроется.</p>
+  <hb-select id="al-who" label="Кому"><hb-option value="fin" selected>Дарья Лебедева, финансист</hb-option><hb-option value="mi">Роман Исаев, интеграции</hb-option><hb-option value="mar">Тимур Беков, маркетолог</hb-option><hb-option value="rm">Елена Орлова, руководитель маркетинга</hb-option><hb-option value="rpo">Илья Волков, руководитель партнёрского отдела</hb-option></hb-select>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-al-pass data-hb-quiet>Передать</button>
+</hb-modal>
 
 <hb-confirm data-quick id="al-take" title="Взять тревогу?" confirm="Взять" data-act="undo; $.st=taken; $.human=1; $.by=Анна Петрова; log:page:sistema-alerts|alert|user-check|in|Тревога взята|Взял человек: Анна Петрова; toast:Тревога взята: вы разбираете">Тревога получит отметку «взял человек».<hb-info-tip text="Отметка ставится с вашим идентификатором. После этого кнопка «Взять» неактивна."></hb-info-tip></hb-confirm>
 <hb-confirm id="al-resolve" title="Отметить разобранной?" tone="danger" confirm="Разобрано" data-act="$.st=done; log:page:sistema-alerts|alert|check|ai|Тревога разобрана|Вручную не открыть, откроется при повторе; toast:Тревога отмечена разобранной">Вручную не открыть, откроется при повторе.<hb-info-tip text="Сервер откажет, если нарушение ещё живо в последнем прогоне сторожа."></hb-info-tip></hb-confirm>
@@ -189,7 +217,7 @@
 </ul></section>
 
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><script src="_shared/alert-acts.js"></script>
 <script>
 /* берёт верхнюю открытую тревогу: сначала срочные, порядок как в списке */
 document.addEventListener("click", function (e) {

@@ -220,10 +220,10 @@ Dubai remains one of the most transparent markets for non-residents. This guide 
       </hb-panel>
     </div>
     </hb-panel>
-    <hb-switch id="bn-pub" label="Опубликовано" hint="Сразу, без суточного предела"  data-roles="admin" data-act-change="blog:new.status=@value"></hb-switch>
+    <hb-switch id="bn-pub" label="Опубликовано" hint="Сразу, без суточного предела"  data-roles="admin" data-act-change="blog:new.status=@value; toast:-"></hb-switch>
   </div>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="blog-warn-check" data-roles="admin rk mk rm mar mi" data-act="need:#bn-slug,#bn-title; blog:new.slug=#bn-slug; blog:new.title=#bn-title; blog:new.status=draft; blog:new.updated=Сегодня; blog:new.exists=1; log:page:sayt-blog|status|plus|in|Статья создана|{#bn-title}; toast:Статья создана черновиком: {#bn-title}">Создать</button></hb-drawer>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="blog-warn-check" data-roles="admin rk mk rm mar mi" data-act="need:#bn-slug,#bn-title" data-blog-acts="blog:new.slug=#bn-slug; blog:new.title=#bn-title; blog:new.status=draft; blog:new.updated=Сегодня; blog:new.exists=1; log:page:sayt-blog|status|plus|in|Статья создана|{#bn-title}; toast:Статья создана черновиком: {#bn-title}">Создать</button></hb-drawer>
 <hb-drawer id="blog-edit" title="Редактировать пост" width="800">
   <div class="stack">
     <p class="note" data-live-only><b data-f="$.title" data-f-as="text">Статья</b></p>
@@ -298,7 +298,7 @@ Dubai remains one of the most transparent markets for non-residents. This guide 
     <hb-switch label="Опубликовано" hint="Сразу, без суточного предела"  data-roles="admin"></hb-switch>
   </div>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="blog-warn-check" data-roles="admin rk mk rm mar mi" data-act="$.updated=Сегодня; log:page:sayt-blog|status|pencil|in|Правка сохранена|{$.title}; toast:Правка сохранена: {$.title}">Обновить</button></hb-drawer>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="blog-warn-check" data-roles="admin rk mk rm mar mi" data-blog-acts="$.updated=Сегодня; log:page:sayt-blog|status|pencil|in|Правка сохранена|{$.title}; toast:Правка сохранена: {$.title}">Обновить</button></hb-drawer>
 <hb-drawer id="blog-edit-live" data-f-title="Редактировать: {$.title}" title="Редактировать пост" width="800">
   <div class="stack">
     
@@ -372,7 +372,7 @@ Dubai remains one of the most transparent markets for non-residents. This guide 
     <hb-switch label="Опубликовано" hint="Снять значит убрать с сайта" checked data-roles="admin"></hb-switch>
   </div>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="blog-warn-check" data-roles="admin" data-act="$.title=#bl-title-ru; $.slug=#bl-slug; $.updated=Сегодня; log:page:sayt-blog|status|pencil|in|Правка вышедшей статьи сохранена|{$.title}; toast:Правка сохранена: {$.title}">Обновить</button></hb-drawer>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="blog-warn-check" data-roles="admin" data-blog-acts="$.title=#bl-title-ru; $.slug=#bl-slug; $.updated=Сегодня; log:page:sayt-blog|status|pencil|in|Правка вышедшей статьи сохранена|{$.title}; toast:Правка сохранена: {$.title}">Обновить</button></hb-drawer>
 
 <hb-drawer id="blog-view" data-f-title="$.title" title="Rental yields in Phuket: condos versus villas" eyebrow="Статья, только просмотр" width="560" data-roles="rk mk rm mar smm mi">
   <div class="stack">
@@ -408,12 +408,12 @@ Dubai remains one of the most transparent markets for non-residents. This guide 
 <hb-modal id="blog-warn-check" title="Чеклист не заполнен" size="s">
   <p>Стоят не все отметки, сохранить можно.</p>
   <button slot="foot" type="button" class="btn" data-hb-close>Вернуться</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="blog-warn-table" data-act="toast:Чеклист не заполнен, сохраняем как есть">Продолжить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="blog-warn-table">Продолжить</button>
 </hb-modal>
 <hb-modal id="blog-warn-table" title="Таблица не в pipe-формате" size="s">
   <p>Таблица может отобразиться неверно, сохранить можно.</p>
   <button slot="foot" type="button" class="btn" data-hb-close>Исправить</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-hb-save="blog-article" data-act="toast:Статья сохранена">Сохранить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-hb-save="blog-article" data-blog-save>Сохранить</button>
 </hb-modal>
 
 <div data-mock-only>
@@ -458,5 +458,18 @@ Dubai remains one of the most transparent markets for non-residents. This guide 
 
 </div></main></div>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+/* статья записывается только после предупреждений, кнопкой «Сохранить»: «Вернуться» и «Исправить» ничего не меняют */
+(function () {
+  var pending = null;
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-blog-acts], [data-blog-save]");
+    if (!b || !window.HBLive) return;
+    if (b.hasAttribute("data-blog-acts")) { pending = b; return; }
+    if (pending) HBLive.run(pending.getAttribute("data-blog-acts"), pending); else HBLive.toast("Статья сохранена", "ok");
+    pending = null;
+  });
+})();
+</script>
 <!-- CHECK: строк прав 5/5, пунктов BIT-145 0/0, самописного: 0, исправлено: вышедшие и архивные статьи (Смотреть: да) были без открытия для РК, МК, РМ, МАР, МИ (кнопка просмотра была только у SMM), теперь заголовок и пункт меню «Открыть на просмотр» открывают шторку просмотра и у них, с плашкой про правку только админом ; нужны компоненты: редактор текста с режимами Редактор/Markdown/Просмотр и панелью форматирования; сетка превью картинок для выбора обложки; предпросмотр обложки с подписью автора ; не исправить: нет -->
 </body></html>

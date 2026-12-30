@@ -169,7 +169,7 @@
       agent: { fields: {
         status: { values: {
           active: { label: "Активен", tone: "ok" },
-          blocked: { label: "Заблокирован", tone: "err" },
+          blocked: { label: "Вход закрыт", tone: "err" },
           suspended: { label: "Приостановлен", tone: "warn" },
           pending: { label: "Ожидает", tone: "neutral" },
           off: { label: "Отключён", tone: "neutral" }
@@ -466,7 +466,7 @@
 
       /* ===== Переоткрытие (18): запросы и их карточки (id по странице 18, переименованы каноном) ===== */
       "reopen:r-58486": { atype: "request", sourcer: "Ирина Соколова", cause: "none", by: "none", created: "11.12.2026 16:20", state: "review", tgt: "t1", title: "Переоткрытие · 58486", sub: "Обращение FB-2041" }, "reopen:r-30142": { atype: "country", sourcer: "Марат Алиев", cause: "none", by: "none", created: "11.12.2026 11:05", state: "review", tgt: "t2", title: "Переоткрытие · HB-30324", sub: "Обращение FB-2038" }, "reopen:r-30144": { atype: "project", sourcer: "Ирина Соколова", cause: "none", by: "none", created: "10.12.2026 18:40", state: "review", tgt: "t3", title: "Переоткрытие · HB-30326", sub: "Обращение FB-2036" },
-      "reopen:r-rq-k2m91": { atype: "request", sourcer: "Ольга Ким", cause: "none", by: "none", created: "10.12.2026 09:12", state: "review", tgt: "t4", title: "Переоткрытие · r-rq-k2m91", sub: "Обращение " }, "reopen:r-30119": { atype: "country", sourcer: "Денис Орлов", cause: "Клиент снова готов", by: "Анна Петрова", created: "08.12.2026 14:30", state: "approved", tgt: "t5", title: "Переоткрытие · HB-30327", sub: "Обращение FB-2019" }, "reopen:r-58487": { atype: "request", sourcer: "Марат Алиев", cause: "Ошибка менеджера", by: "Илья Волков", created: "05.12.2026 12:00", state: "partial", tgt: "t6", title: "Переоткрытие · 58487", sub: "Обращение FB-2012" },
+      "reopen:r-rq-k2m91": { atype: "request", sourcer: "Ольга Ким", cause: "none", by: "none", created: "10.12.2026 09:12", state: "review", tgt: "t4", title: "Переоткрытие · Всеволод Соколов", sub: "Заявка HB-31036" }, "reopen:r-30119": { atype: "country", sourcer: "Денис Орлов", cause: "Клиент снова готов", by: "Анна Петрова", created: "08.12.2026 14:30", state: "approved", tgt: "t5", title: "Переоткрытие · HB-30327", sub: "Обращение FB-2019" }, "reopen:r-58487": { atype: "request", sourcer: "Марат Алиев", cause: "Ошибка менеджера", by: "Илья Волков", created: "05.12.2026 12:00", state: "partial", tgt: "t6", title: "Переоткрытие · 58487", sub: "Обращение FB-2012" },
       "reopen:r-30133": { atype: "project", sourcer: "Ирина Соколова", cause: "Ошибка менеджера", by: "Сергей Ким", created: "03.12.2026 10:15", state: "approved", tgt: "t7", title: "Переоткрытие · HB-30328", sub: "Обращение FB-2004" }, "reopen:r-30127": { atype: "country", sourcer: "Ольга Ким", cause: "Клиент снова готов", by: "Анна Петрова", created: "02.12.2026 17:50", state: "rejected", tgt: "t8", title: "Переоткрытие · HB-30329", sub: "Обращение FB-1998" },
       "req:58486": { kind: "request", status: "lost", chan: "b2b", client: "client:zaitsev", sourcer: "agent:usr_a1c9f2", po: "PO-10631", counted: "0", country: "3 закрытые страны", created: "08.12.2026 10:00" },
       "app:HB-30324": { kind: "country", status: "lost", chan: "b2b", partner: "partner:siam-estate", accept: "-", client: "client:ahmetova", sourcer: "agent:usr_b7e310", po: "PO-10633", country: "Таиланд, Пхукет", counted: "1" },
@@ -698,7 +698,15 @@
       if (!item || !label) return;
       var text = item.textContent.trim();
       if (btn.classList.contains("hbval--badge")) {
-        if (btn.__v !== v) { btn.__v = v; btn.innerHTML = window.HB.valueBadgeHtml(text, v); }
+        /* статус показывается одним из восьми слов, в меню выбирается этап */
+        var w = box.getAttribute("data-q") === "status" && window.HBLive.word(ent), key = v + (w ? w.label + w.stage : "");
+        if (btn.__v !== key || btn.textContent.trim() !== (w ? w.label : text)) { btn.__v = key; btn.innerHTML = window.HB.valueBadgeHtml(w ? w.label : text, w ? w.tone : v); }
+        if (w) {
+          var note = box.nextElementSibling && box.nextElementSibling.hasAttribute("data-stage") ? box.nextElementSibling : null;
+          if (!note) { note = document.createElement("span"); note.className = "hbct__l2"; note.setAttribute("data-stage", ""); box.parentNode.insertBefore(note, box.nextSibling); }
+          if (note.textContent !== w.stage) note.textContent = w.stage;
+          note.hidden = !w.stage;
+        }
         return;
       }
       if (btn.classList.contains("hbval")) btn.classList.toggle("is-none", v === "-");
@@ -737,3 +745,10 @@
 
 /* партии загрузок клиентов: отмена помечает партию */
 HBLiveDefine({ seed: { "upl:i1": { off: "0" }, "upl:i2": { off: "0" }, "upl:g1": { off: "0" }, "upl:g2": { off: "0" } } });
+
+/* заявки страны, которые создаёт окно «Страны интереса» (HBR-501 №61): пустые места до создания */
+HBLiveDefine({ seed: {
+  "app:HB-30351": { exists: "0", kind: "country", status: "new", step: "new", chan: "b2c", partner: "-", accept: "-", number: "HB-30351", hb: "HB-30351", title: "HB-30351", country: "-", counted: "1" },
+  "app:HB-30352": { exists: "0", kind: "country", status: "new", step: "new", chan: "b2c", partner: "-", accept: "-", number: "HB-30352", hb: "HB-30352", title: "HB-30352", country: "-", counted: "1" },
+  "app:HB-30353": { exists: "0", kind: "country", status: "new", step: "new", chan: "b2c", partner: "-", accept: "-", number: "HB-30353", hb: "HB-30353", title: "HB-30353", country: "-", counted: "1" }
+} });

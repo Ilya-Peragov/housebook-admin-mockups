@@ -29,13 +29,14 @@ HBLiveDefine({
         "tone": "err"
        },
        "nopass": {
-        "label": "Пароль не задан",
+        "label": "Без пароля",
         "tone": "warn"
        }
       }
      },
      "subrole": {
       "values": {
+       "okk": {"label": "Отдел контроля качества (ОКК)", "tone": "muted"},
        "full": {
         "label": "Полные права",
         "tone": "done"
@@ -175,7 +176,7 @@ HBLiveDefine({
         "tone": "muted"
        },
        "Локальный партнёр": {
-        "label": "Локальный партнёр",
+        "label": "Партнёр",
         "tone": "muted"
        },
        "Застройщик": {
@@ -202,9 +203,9 @@ HBLiveDefine({
         "label": "Разобрана",
         "tone": "ok"
        },
-       "muted": {
-        "label": "Заглушена",
-        "tone": "muted"
+       "deferred": {
+        "label": "Отложена",
+        "tone": "neutral"
        }
       }
      }
@@ -833,6 +834,86 @@ HBLiveDefine({
     "edited": "0",
     "group": "msg"
    },
+   "srule:m15b": {
+    "channel": "Instagram",
+    "line": "@housebook_global",
+    "number": "",
+    "cond": "реклама в Direct",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Social Media",
+    "lead": "Instagram",
+    "form": "Instagram Ads - Direct",
+    "prov": "Tavrel Media",
+    "route": "1",
+    "to": "closer",
+    "funnel": "cs",
+    "name": "Новое правило",
+    "on": "1",
+    "exists": "0",
+    "edited": "0",
+    "group": "msg"
+   },
+   "srule:m15c": {
+    "channel": "Instagram",
+    "line": "@housebook_global",
+    "number": "",
+    "cond": "реклама в Direct",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Social Media",
+    "lead": "Instagram",
+    "form": "Instagram Ads - Direct",
+    "prov": "Tavrel Media",
+    "route": "1",
+    "to": "closer",
+    "funnel": "cs",
+    "name": "Новое правило",
+    "on": "1",
+    "exists": "0",
+    "edited": "0",
+    "group": "msg"
+   },
+   "srule:m15d": {
+    "channel": "Instagram",
+    "line": "@housebook_global",
+    "number": "",
+    "cond": "реклама в Direct",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Social Media",
+    "lead": "Instagram",
+    "form": "Instagram Ads - Direct",
+    "prov": "Tavrel Media",
+    "route": "1",
+    "to": "closer",
+    "funnel": "cs",
+    "name": "Новое правило",
+    "on": "1",
+    "exists": "0",
+    "edited": "0",
+    "group": "msg"
+   },
+   "srule:m15e": {
+    "channel": "Instagram",
+    "line": "@housebook_global",
+    "number": "",
+    "cond": "реклама в Direct",
+    "value": "",
+    "typesrc": "B2C",
+    "cat": "Social Media",
+    "lead": "Instagram",
+    "form": "Instagram Ads - Direct",
+    "prov": "Tavrel Media",
+    "route": "1",
+    "to": "closer",
+    "funnel": "cs",
+    "name": "Новое правило",
+    "on": "1",
+    "exists": "0",
+    "edited": "0",
+    "group": "msg"
+   },
    "srule:p1": {
     "group": "prov",
     "name": "Провайдер Мераб",
@@ -904,6 +985,50 @@ HBLiveDefine({
     "prov": "Clarus Ads"
    },
    "srule:p7": {
+    "group": "prov",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "param": "utm_provider",
+    "cond": "содержит",
+    "value": "",
+    "prov": "Tavrel Media"
+   },
+   "srule:p7b": {
+    "group": "prov",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "param": "utm_provider",
+    "cond": "содержит",
+    "value": "",
+    "prov": "Tavrel Media"
+   },
+   "srule:p7c": {
+    "group": "prov",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "param": "utm_provider",
+    "cond": "содержит",
+    "value": "",
+    "prov": "Tavrel Media"
+   },
+   "srule:p7d": {
+    "group": "prov",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "param": "utm_provider",
+    "cond": "содержит",
+    "value": "",
+    "prov": "Tavrel Media"
+   },
+   "srule:p7e": {
     "group": "prov",
     "name": "Новое правило",
     "on": "1",
@@ -992,6 +1117,50 @@ HBLiveDefine({
     "plat": "Facebook"
    },
    "srule:pl8": {
+    "group": "plat",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "param": "utm_source",
+    "cond": "равно",
+    "value": "pinterest",
+    "plat": "Facebook"
+   },
+   "srule:pl8b": {
+    "group": "plat",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "param": "utm_source",
+    "cond": "равно",
+    "value": "pinterest",
+    "plat": "Facebook"
+   },
+   "srule:pl8c": {
+    "group": "plat",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "param": "utm_source",
+    "cond": "равно",
+    "value": "pinterest",
+    "plat": "Facebook"
+   },
+   "srule:pl8d": {
+    "group": "plat",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "param": "utm_source",
+    "cond": "равно",
+    "value": "pinterest",
+    "plat": "Facebook"
+   },
+   "srule:pl8e": {
     "group": "plat",
     "name": "Новое правило",
     "on": "1",
@@ -1116,6 +1285,82 @@ HBLiveDefine({
     "prov": "",
     "funnel": "cs"
    },
+   "srule:l6b": {
+    "group": "land",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "host": "",
+    "form1": "",
+    "form2": "",
+    "source": "",
+    "urlpart": "",
+    "referrer": "",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Blue Marina",
+    "form": "Blue Marina Quiz",
+    "prov": "",
+    "funnel": "cs"
+   },
+   "srule:l6c": {
+    "group": "land",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "host": "",
+    "form1": "",
+    "form2": "",
+    "source": "",
+    "urlpart": "",
+    "referrer": "",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Blue Marina",
+    "form": "Blue Marina Quiz",
+    "prov": "",
+    "funnel": "cs"
+   },
+   "srule:l6d": {
+    "group": "land",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "host": "",
+    "form1": "",
+    "form2": "",
+    "source": "",
+    "urlpart": "",
+    "referrer": "",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Blue Marina",
+    "form": "Blue Marina Quiz",
+    "prov": "",
+    "funnel": "cs"
+   },
+   "srule:l6e": {
+    "group": "land",
+    "name": "Новое правило",
+    "on": "1",
+    "edited": "0",
+    "exists": "0",
+    "host": "",
+    "form1": "",
+    "form2": "",
+    "source": "",
+    "urlpart": "",
+    "referrer": "",
+    "typesrc": "B2C",
+    "cat": "Landing Pages",
+    "lead": "Blue Marina",
+    "form": "Blue Marina Quiz",
+    "prov": "",
+    "funnel": "cs"
+   },
    "page:sistema-srlog": {},
    "scfg:srhide": {
     "on": "0"
@@ -1139,6 +1384,10 @@ HBLiveDefine({
    },
    "bx:main": {
     "qclear": "0",
+    "enabled": "1",
+    "old": "38",
+    "failed": "1",
+    "err": "2",
     "on": "1",
     "checked": "12.12.2026 09:14",
     "diag": "12.12.2026 09:20"
@@ -1371,7 +1620,8 @@ HBLiveDefine({
     "opened": "12.12.2026, 09:02",
     "last": "12.12.2026, 10:30",
     "taken": "Нет",
-    "text": "В очереди 38 событий старше часа."
+    "text": "В очереди 38 событий старше часа.",
+    "queue": "1"
    },
    "alert:a3": {
     "alert": "Каталог из Core: проекты отсечены",
@@ -2012,7 +2262,15 @@ HBLiveDefine({
   }
 });
 /* получатели уведомлений (86), страны правил (81, 84), схемы по странам (17), рабочее время (36), обращения с сайтов агентов (42) */
-HBLiveDefine({"seed":{"srule:m1":{"country":"ОАЭ"},"srule:m2":{"country":"Без страны"},"srule:m3":{"country":"Без страны"},"srule:m4":{"country":"Без страны"},"srule:m5":{"country":"Без страны"},"srule:m6":{"country":"Без страны"},"srule:m7":{"country":"Таиланд"},"srule:m8":{"country":"Без страны"},"srule:m9":{"country":"Без страны"},"srule:m10":{"country":"Без страны"},"srule:m11":{"country":"Таиланд"},"srule:m12":{"country":"ОАЭ"},"srule:m13":{"country":"Без страны"},"srule:m14":{"country":"Без страны"},"srule:m15":{"country":"Без страны"},"srule:l1":{"country":"ОАЭ"},"srule:l2":{"country":"Таиланд"},"srule:l3":{"country":"ОАЭ"},"srule:l4":{"country":"Без страны"},"srule:l5":{"country":"Без страны"},"srule:l6":{"country":"Без страны"},"tgr:anna":{"on":"1","name":"Анна Петрова","exists":"1"},"tgr:ilya":{"on":"1","name":"Илья Волков","exists":"1"},"tgr:sergey":{"on":"1","name":"Сергей Ким","exists":"1"},"tgr:daria":{"on":"0","name":"Дарья Лебедева","exists":"1"},"tgr:elena":{"on":"0","name":"Елена Орлова","exists":"1"},"tgr:roman":{"on":"0","name":"Роман Исаев","exists":"1"},"tgr:kirill":{"on":"0","name":"Кирилл Назаров","exists":"1"},"worktime:rule":{"skip":"0","exists":"1"},"rsch:ae":{"s":"4","exists":"1"},"rsch:th":{"s":"4","exists":"1"},"rsch:es":{"s":"4","exists":"1"},"rsch:tr":{"s":"4","exists":"1"},"rsch:pt":{"s":"4","exists":"1"},"srq:s1-1":{"site":"site:s1","date":"11.12.2026","name":"Антон Морозов","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-2":{"site":"site:s1","date":"11.12.2026","name":"Мария Юдина","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-3":{"site":"site:s1","date":"11.12.2026","name":"Игорь Панин","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-4":{"site":"site:s1","date":"11.12.2026","name":"Елена Ковач","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-5":{"site":"site:s1","date":"11.12.2026","name":"Роман Белов","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-6":{"site":"site:s1","date":"10.12.2026","name":"Дарина Левина","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-7":{"site":"site:s1","date":"10.12.2026","name":"Степан Исаев","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-8":{"site":"site:s1","date":"10.12.2026","name":"Полина Носкова","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-9":{"site":"site:s1","date":"10.12.2026","name":"Артём Гусев","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-10":{"site":"site:s1","date":"10.12.2026","name":"Лидия Соболева","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-11":{"site":"site:s1","date":"09.12.2026","name":"Георгий Лыков","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-12":{"site":"site:s1","date":"09.12.2026","name":"Яна Морозова","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-13":{"site":"site:s1","date":"09.12.2026","name":"Виктор Юдин","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-14":{"site":"site:s1","date":"09.12.2026","name":"Антон Панин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-15":{"site":"site:s1","date":"09.12.2026","name":"Мария Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-16":{"site":"site:s1","date":"08.12.2026","name":"Игорь Белов","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-17":{"site":"site:s1","date":"08.12.2026","name":"Елена Левина","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-18":{"site":"site:s1","date":"08.12.2026","name":"Роман Исаев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-19":{"site":"site:s1","date":"08.12.2026","name":"Дарина Носкова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-20":{"site":"site:s1","date":"08.12.2026","name":"Степан Гусев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-21":{"site":"site:s1","date":"07.12.2026","name":"Полина Соболева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-22":{"site":"site:s1","date":"07.12.2026","name":"Артём Лыков","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-23":{"site":"site:s1","date":"07.12.2026","name":"Лидия Морозова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-24":{"site":"site:s1","date":"07.12.2026","name":"Георгий Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-25":{"site":"site:s1","date":"07.12.2026","name":"Яна Панина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-26":{"site":"site:s1","date":"06.12.2026","name":"Виктор Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-27":{"site":"site:s1","date":"06.12.2026","name":"Антон Белов","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-28":{"site":"site:s1","date":"06.12.2026","name":"Мария Левина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-29":{"site":"site:s1","date":"06.12.2026","name":"Игорь Исаев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-30":{"site":"site:s1","date":"06.12.2026","name":"Елена Носкова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-31":{"site":"site:s1","date":"05.12.2026","name":"Роман Гусев","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-32":{"site":"site:s1","date":"05.12.2026","name":"Дарина Соболева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-33":{"site":"site:s1","date":"05.12.2026","name":"Степан Лыков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-34":{"site":"site:s1","date":"05.12.2026","name":"Полина Морозова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s2-1":{"site":"site:s2","date":"12.12.2026","name":"Артём Юдин","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-2":{"site":"site:s2","date":"12.12.2026","name":"Лидия Панина","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-3":{"site":"site:s2","date":"12.12.2026","name":"Георгий Ковач","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-4":{"site":"site:s2","date":"12.12.2026","name":"Яна Белова","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-5":{"site":"site:s2","date":"11.12.2026","name":"Виктор Левин","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-6":{"site":"site:s2","date":"11.12.2026","name":"Антон Исаев","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-7":{"site":"site:s2","date":"11.12.2026","name":"Мария Носкова","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-8":{"site":"site:s2","date":"10.12.2026","name":"Игорь Гусев","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-9":{"site":"site:s2","date":"10.12.2026","name":"Елена Соболева","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-10":{"site":"site:s2","date":"10.12.2026","name":"Роман Лыков","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-11":{"site":"site:s2","date":"10.12.2026","name":"Дарина Морозова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-12":{"site":"site:s2","date":"09.12.2026","name":"Степан Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-13":{"site":"site:s2","date":"09.12.2026","name":"Полина Панина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-14":{"site":"site:s2","date":"09.12.2026","name":"Артём Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-15":{"site":"site:s2","date":"08.12.2026","name":"Лидия Белова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-16":{"site":"site:s2","date":"08.12.2026","name":"Георгий Левин","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-17":{"site":"site:s2","date":"08.12.2026","name":"Яна Исаева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-18":{"site":"site:s2","date":"07.12.2026","name":"Виктор Носков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-19":{"site":"site:s2","date":"07.12.2026","name":"Антон Гусев","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-20":{"site":"site:s2","date":"07.12.2026","name":"Мария Соболева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-21":{"site":"site:s2","date":"07.12.2026","name":"Игорь Лыков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-22":{"site":"site:s2","date":"06.12.2026","name":"Елена Морозова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-23":{"site":"site:s2","date":"06.12.2026","name":"Роман Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-24":{"site":"site:s2","date":"06.12.2026","name":"Дарина Панина","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-25":{"site":"site:s2","date":"05.12.2026","name":"Степан Ковач","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-26":{"site":"site:s2","date":"05.12.2026","name":"Полина Белова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-27":{"site":"site:s2","date":"05.12.2026","name":"Артём Левин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s3-1":{"site":"site:s3","date":"10.12.2026","name":"Лидия Исаева","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-2":{"site":"site:s3","date":"10.12.2026","name":"Георгий Носков","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-3":{"site":"site:s3","date":"10.12.2026","name":"Яна Гусева","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-4":{"site":"site:s3","date":"09.12.2026","name":"Виктор Соболев","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-5":{"site":"site:s3","date":"09.12.2026","name":"Антон Лыков","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-6":{"site":"site:s3","date":"08.12.2026","name":"Мария Морозова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-7":{"site":"site:s3","date":"08.12.2026","name":"Игорь Юдин","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-8":{"site":"site:s3","date":"08.12.2026","name":"Елена Панина","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-9":{"site":"site:s3","date":"07.12.2026","name":"Роман Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-10":{"site":"site:s3","date":"07.12.2026","name":"Дарина Белова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-11":{"site":"site:s3","date":"06.12.2026","name":"Степан Левин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-12":{"site":"site:s3","date":"06.12.2026","name":"Полина Исаева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-13":{"site":"site:s3","date":"06.12.2026","name":"Артём Носков","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-14":{"site":"site:s3","date":"05.12.2026","name":"Лидия Гусева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-15":{"site":"site:s3","date":"05.12.2026","name":"Георгий Соболев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s4-1":{"site":"site:s4","date":"07.12.2026","name":"Яна Лыкова","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Денис Орлов","exists":"1"},"srq:s4-2":{"site":"site:s4","date":"07.12.2026","name":"Виктор Морозов","src":"Форма сайта","client":"1","kind":"Клиент","who":"Денис Орлов","exists":"1"},"srq:s4-3":{"site":"site:s4","date":"06.12.2026","name":"Антон Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s4-4":{"site":"site:s4","date":"06.12.2026","name":"Мария Панина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s4-5":{"site":"site:s4","date":"05.12.2026","name":"Игорь Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s4-6":{"site":"site:s4","date":"05.12.2026","name":"Елена Белова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s5-1":{"site":"site:s5","date":"05.12.2026","name":"Роман Левин","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Анна Петрова","exists":"1"},"srq:s5-2":{"site":"site:s5","date":"05.12.2026","name":"Дарина Исаева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Анна Петрова","exists":"1"},"srq:s5-3":{"site":"site:s5","date":"05.12.2026","name":"Степан Носков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Анна Петрова","exists":"1"}}});
+HBLiveDefine({"seed":{"srule:m1":{"country":"ОАЭ"},"srule:m2":{"country":"Без страны"},"srule:m3":{"country":"Без страны"},"srule:m4":{"country":"Без страны"},"srule:m5":{"country":"Без страны"},"srule:m6":{"country":"Без страны"},"srule:m7":{"country":"Таиланд"},"srule:m8":{"country":"Без страны"},"srule:m9":{"country":"Без страны"},"srule:m10":{"country":"Без страны"},"srule:m11":{"country":"Таиланд"},"srule:m12":{"country":"ОАЭ"},"srule:m13":{"country":"Без страны"},"srule:m14":{"country":"Без страны"},"srule:m15":{"country":"Без страны"},
+   "srule:m15b":{"country":"Без страны"},
+   "srule:m15c":{"country":"Без страны"},
+   "srule:m15d":{"country":"Без страны"},
+   "srule:m15e":{"country":"Без страны"},"srule:l1":{"country":"ОАЭ"},"srule:l2":{"country":"Таиланд"},"srule:l3":{"country":"ОАЭ"},"srule:l4":{"country":"Без страны"},"srule:l5":{"country":"Без страны"},"srule:l6":{"country":"Без страны"},
+   "srule:l6b":{"country":"Без страны"},
+   "srule:l6c":{"country":"Без страны"},
+   "srule:l6d":{"country":"Без страны"},
+   "srule:l6e":{"country":"Без страны"},"tgr:anna":{"on":"1","name":"Анна Петрова","exists":"1"},"tgr:ilya":{"on":"1","name":"Илья Волков","exists":"1"},"tgr:sergey":{"on":"1","name":"Сергей Ким","exists":"1"},"tgr:daria":{"on":"0","name":"Дарья Лебедева","exists":"1"},"tgr:elena":{"on":"0","name":"Елена Орлова","exists":"1"},"tgr:roman":{"on":"0","name":"Роман Исаев","exists":"1"},"tgr:kirill":{"on":"0","name":"Кирилл Назаров","exists":"1"},"worktime:rule":{"skip":"0","exists":"1"},"rsch:ae":{"s":"4","exists":"1"},"rsch:th":{"s":"4","exists":"1"},"rsch:es":{"s":"4","exists":"1"},"rsch:tr":{"s":"4","exists":"1"},"rsch:pt":{"s":"4","exists":"1"},"srq:s1-1":{"site":"site:s1","date":"11.12.2026","name":"Антон Морозов","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-2":{"site":"site:s1","date":"11.12.2026","name":"Мария Юдина","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-3":{"site":"site:s1","date":"11.12.2026","name":"Игорь Панин","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-4":{"site":"site:s1","date":"11.12.2026","name":"Елена Ковач","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-5":{"site":"site:s1","date":"11.12.2026","name":"Роман Белов","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-6":{"site":"site:s1","date":"10.12.2026","name":"Дарина Левина","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-7":{"site":"site:s1","date":"10.12.2026","name":"Степан Исаев","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-8":{"site":"site:s1","date":"10.12.2026","name":"Полина Носкова","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-9":{"site":"site:s1","date":"10.12.2026","name":"Артём Гусев","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-10":{"site":"site:s1","date":"10.12.2026","name":"Лидия Соболева","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-11":{"site":"site:s1","date":"09.12.2026","name":"Георгий Лыков","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-12":{"site":"site:s1","date":"09.12.2026","name":"Яна Морозова","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ирина Соколова","exists":"1"},"srq:s1-13":{"site":"site:s1","date":"09.12.2026","name":"Виктор Юдин","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-14":{"site":"site:s1","date":"09.12.2026","name":"Антон Панин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-15":{"site":"site:s1","date":"09.12.2026","name":"Мария Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-16":{"site":"site:s1","date":"08.12.2026","name":"Игорь Белов","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-17":{"site":"site:s1","date":"08.12.2026","name":"Елена Левина","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-18":{"site":"site:s1","date":"08.12.2026","name":"Роман Исаев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-19":{"site":"site:s1","date":"08.12.2026","name":"Дарина Носкова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-20":{"site":"site:s1","date":"08.12.2026","name":"Степан Гусев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-21":{"site":"site:s1","date":"07.12.2026","name":"Полина Соболева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-22":{"site":"site:s1","date":"07.12.2026","name":"Артём Лыков","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-23":{"site":"site:s1","date":"07.12.2026","name":"Лидия Морозова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-24":{"site":"site:s1","date":"07.12.2026","name":"Георгий Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-25":{"site":"site:s1","date":"07.12.2026","name":"Яна Панина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-26":{"site":"site:s1","date":"06.12.2026","name":"Виктор Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-27":{"site":"site:s1","date":"06.12.2026","name":"Антон Белов","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-28":{"site":"site:s1","date":"06.12.2026","name":"Мария Левина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-29":{"site":"site:s1","date":"06.12.2026","name":"Игорь Исаев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-30":{"site":"site:s1","date":"06.12.2026","name":"Елена Носкова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-31":{"site":"site:s1","date":"05.12.2026","name":"Роман Гусев","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-32":{"site":"site:s1","date":"05.12.2026","name":"Дарина Соболева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-33":{"site":"site:s1","date":"05.12.2026","name":"Степан Лыков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s1-34":{"site":"site:s1","date":"05.12.2026","name":"Полина Морозова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ирина Соколова","exists":"1"},"srq:s2-1":{"site":"site:s2","date":"12.12.2026","name":"Артём Юдин","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-2":{"site":"site:s2","date":"12.12.2026","name":"Лидия Панина","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-3":{"site":"site:s2","date":"12.12.2026","name":"Георгий Ковач","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-4":{"site":"site:s2","date":"12.12.2026","name":"Яна Белова","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-5":{"site":"site:s2","date":"11.12.2026","name":"Виктор Левин","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-6":{"site":"site:s2","date":"11.12.2026","name":"Антон Исаев","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-7":{"site":"site:s2","date":"11.12.2026","name":"Мария Носкова","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-8":{"site":"site:s2","date":"10.12.2026","name":"Игорь Гусев","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-9":{"site":"site:s2","date":"10.12.2026","name":"Елена Соболева","src":"Форма сайта","client":"1","kind":"Клиент","who":"Марат Алиев","exists":"1"},"srq:s2-10":{"site":"site:s2","date":"10.12.2026","name":"Роман Лыков","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-11":{"site":"site:s2","date":"10.12.2026","name":"Дарина Морозова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-12":{"site":"site:s2","date":"09.12.2026","name":"Степан Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-13":{"site":"site:s2","date":"09.12.2026","name":"Полина Панина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-14":{"site":"site:s2","date":"09.12.2026","name":"Артём Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-15":{"site":"site:s2","date":"08.12.2026","name":"Лидия Белова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-16":{"site":"site:s2","date":"08.12.2026","name":"Георгий Левин","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-17":{"site":"site:s2","date":"08.12.2026","name":"Яна Исаева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-18":{"site":"site:s2","date":"07.12.2026","name":"Виктор Носков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-19":{"site":"site:s2","date":"07.12.2026","name":"Антон Гусев","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-20":{"site":"site:s2","date":"07.12.2026","name":"Мария Соболева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-21":{"site":"site:s2","date":"07.12.2026","name":"Игорь Лыков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-22":{"site":"site:s2","date":"06.12.2026","name":"Елена Морозова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-23":{"site":"site:s2","date":"06.12.2026","name":"Роман Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-24":{"site":"site:s2","date":"06.12.2026","name":"Дарина Панина","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-25":{"site":"site:s2","date":"05.12.2026","name":"Степан Ковач","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-26":{"site":"site:s2","date":"05.12.2026","name":"Полина Белова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s2-27":{"site":"site:s2","date":"05.12.2026","name":"Артём Левин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Марат Алиев","exists":"1"},"srq:s3-1":{"site":"site:s3","date":"10.12.2026","name":"Лидия Исаева","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-2":{"site":"site:s3","date":"10.12.2026","name":"Георгий Носков","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-3":{"site":"site:s3","date":"10.12.2026","name":"Яна Гусева","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-4":{"site":"site:s3","date":"09.12.2026","name":"Виктор Соболев","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-5":{"site":"site:s3","date":"09.12.2026","name":"Антон Лыков","src":"Форма сайта","client":"1","kind":"Клиент","who":"Ольга Ким","exists":"1"},"srq:s3-6":{"site":"site:s3","date":"08.12.2026","name":"Мария Морозова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-7":{"site":"site:s3","date":"08.12.2026","name":"Игорь Юдин","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-8":{"site":"site:s3","date":"08.12.2026","name":"Елена Панина","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-9":{"site":"site:s3","date":"07.12.2026","name":"Роман Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-10":{"site":"site:s3","date":"07.12.2026","name":"Дарина Белова","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-11":{"site":"site:s3","date":"06.12.2026","name":"Степан Левин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-12":{"site":"site:s3","date":"06.12.2026","name":"Полина Исаева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-13":{"site":"site:s3","date":"06.12.2026","name":"Артём Носков","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-14":{"site":"site:s3","date":"05.12.2026","name":"Лидия Гусева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s3-15":{"site":"site:s3","date":"05.12.2026","name":"Георгий Соболев","src":"Форма сайта","client":"0","kind":"Обращение","who":"Ольга Ким","exists":"1"},"srq:s4-1":{"site":"site:s4","date":"07.12.2026","name":"Яна Лыкова","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Денис Орлов","exists":"1"},"srq:s4-2":{"site":"site:s4","date":"07.12.2026","name":"Виктор Морозов","src":"Форма сайта","client":"1","kind":"Клиент","who":"Денис Орлов","exists":"1"},"srq:s4-3":{"site":"site:s4","date":"06.12.2026","name":"Антон Юдин","src":"Форма сайта","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s4-4":{"site":"site:s4","date":"06.12.2026","name":"Мария Панина","src":"Бот из подбора","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s4-5":{"site":"site:s4","date":"05.12.2026","name":"Игорь Ковач","src":"Форма сайта","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s4-6":{"site":"site:s4","date":"05.12.2026","name":"Елена Белова","src":"Форма сайта","client":"0","kind":"Обращение","who":"Денис Орлов","exists":"1"},"srq:s5-1":{"site":"site:s5","date":"05.12.2026","name":"Роман Левин","src":"Бот из подбора","client":"1","kind":"Клиент","who":"Анна Петрова","exists":"1"},"srq:s5-2":{"site":"site:s5","date":"05.12.2026","name":"Дарина Исаева","src":"Форма сайта","client":"0","kind":"Обращение","who":"Анна Петрова","exists":"1"},"srq:s5-3":{"site":"site:s5","date":"05.12.2026","name":"Степан Носков","src":"Форма сайта","client":"0","kind":"Обращение","who":"Анна Петрова","exists":"1"}}});
 
 /* Страницы 81-84: «Проверка на образце» считает по правилам из списка сверху вниз и называет сработавшее */
 (function () {

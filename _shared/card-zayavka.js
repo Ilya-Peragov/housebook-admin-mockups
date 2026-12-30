@@ -65,9 +65,9 @@
 
   var run = manage && manage.querySelector("hb-disclose > div");
   if (run) run.appendChild(frag('<div class="stack stack--s" data-zk="steps" data-roles="admin rpo mpo" data-view="fin">' +
-    '<div data-show-if="$.sourcer; $.sourcer!=-"><p class="eyebrow">Проверка перед передачей партнёру</p><p class="note" data-zk-ok>Ждёт подтверждения сотрудника Housebook</p><div class="row--gap"><button type="button" class="btn btn--s btn--acc" data-zk-confirm data-act="log:$|status|check|in|Заявка подтверждена|Сотрудник подтвердил заявку перед передачей локальному партнёру; toast:Заявка подтверждена, уходит локальному партнёру">Подтвердить заявку</button></div></div>' +
+    '<div data-show-if="$.sourcer; $.sourcer!=-"><p class="eyebrow">Проверка перед передачей партнёру</p><p class="note" data-zk-ok data-show-if="$.confirmed!=1">Ждёт подтверждения сотрудника Housebook</p><p class="note" data-show-if="$.confirmed=1">Заявка подтверждена</p><div class="row--gap"><button type="button" class="btn btn--s btn--acc" data-zk-confirm data-show-if="$.confirmed!=1" data-act="$.confirmed=1; log:$|status|check|in|Заявка подтверждена|Сотрудник подтвердил заявку перед передачей локальному партнёру; toast:Заявка подтверждена, уходит локальному партнёру">Подтвердить заявку</button></div></div>' +
     '<hb-textarea id="zk-closer-note" label="Комментарий для клоузера" rows="2" hint="Уходит в карточку заявки локального партнёра. Видят сотрудники Housebook и партнёр."></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#zk-closer-note; log:$|note|message-circle|in|Комментарий для клоузера|{#zk-closer-note}; toast:Комментарий передан клоузеру">Передать клоузеру</button></div>' +
-    '<div class="row--gap"><button type="button" class="btn btn--s" data-act="$.mode=text-ai; toast:Клиент возвращён нейросотруднику">Вернуть нейросотруднику</button>' +
+    '<div class="row--gap"><button type="button" class="btn btn--s" data-show-if="$.mode!=text-ai" data-act="$.mode=text-ai; toast:Клиент возвращён нейросотруднику; undo">Вернуть нейросотруднику</button>' +
     '<button type="button" class="btn btn--s" data-act="log:$|status|send|in|Передана в оркестратор|Задача первого касания поставлена в оркестратор; toast:Заявка передана в оркестратор">В оркестратор</button></div></div>'));
 
   /* 2. внутренние комментарии: поле ввода уходит из «Ленты» в свой блок */
@@ -104,7 +104,7 @@
     var cl = tab("closer"), so = tab("sourcer");
     if (cl) { cl.textContent = "С локальным партнёром"; tabs.appendChild(cl); }
     if (so) { so.textContent = "С сорсером"; tabs.appendChild(so); }
-    chat.appendChild(frag('<div class="row--gap" data-roles="admin rpo mpo" data-view="fin"><button type="button" class="btn btn--s" data-act="toast:Переписка по второму номеру привязана к этой заявке">Привязать переписку по другому номеру</button></div>'));
+    chat.appendChild(frag('<div class="row--gap" data-roles="admin rpo mpo" data-view="fin"><button type="button" class="btn btn--s" data-hb-proxy data-a501-bind>Привязать переписку по другому номеру</button></div>'));
   }
 
   /* 4. Д29 теплота лида и Д30 качество обработки: только у заявок агентов */

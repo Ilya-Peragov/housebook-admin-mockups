@@ -220,7 +220,7 @@
 </div>
 
 <hb-modal id="m-new" title="Новый источник" size="xl" stack data-roles="admin rk mk rm mar mi" data-act="need:#n-name; ssrc:new.name=#n-name; ssrc:new.type=#n-type; ssrc:new.ref=#n-ref; ssrc:new.mode=Каждые {#n-int} ч; ssrc:new.status=active; ssrc:new.pub=0; ssrc:new.last=-; ssrc:new.exists=1; log:page:sayt-seo-sources|status|plus|in|Источник добавлен|{#n-name}; toast:Источник добавлен: {#n-name}">
-  <hb-chips id="n-type" label="Тип источника" data-act-change="scfg:srcform.type=@value"><hb-option selected>YouTube</hb-option><hb-option>Telegram-канал</hb-option><hb-option>Кластер ключей</hb-option><hb-option>Новости</hb-option><hb-option>Exa-кластер</hb-option><hb-option>Банк тем</hb-option></hb-chips>
+  <hb-chips id="n-type" label="Тип источника" data-act-change="scfg:srcform.type=@value; toast:-"><hb-option selected>YouTube</hb-option><hb-option>Telegram-канал</hb-option><hb-option>Кластер ключей</hb-option><hb-option>Новости</hb-option><hb-option>Exa-кластер</hb-option><hb-option>Банк тем</hb-option></hb-chips>
   <hb-text-field id="n-name" label="Название" required></hb-text-field>
   <div data-show-if="scfg:srcform.type=YouTube">
   <hb-sec-head title="YouTube" tip="Поля меняются по выбранному типу источника. Показан набор для типа YouTube."></hb-sec-head>
@@ -270,7 +270,7 @@
     <hb-field label="Как публиковать серию" hint="Только YouTube и Telegram"><hb-seg label="Как публиковать серию"><hb-option selected>По одному</hb-option><hb-option>Всю сразу</hb-option></hb-seg></hb-field>
   </div>
   <hb-textarea label="Указания к статьям" rows="4" hint="Необязательно, до 2000 знаков"></hb-textarea>
-  <div class="row--gap"><button type="button" class="btn" data-roles="admin rk mk rm mar mi" data-act="toast:Указания сформулированы по типу источника"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Сформулировать</button></div>
+  <div class="row--gap"><button type="button" class="btn" data-roles="admin rk mk rm mar mi" data-keep data-act="toast:Указания сформулированы по типу источника"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Сформулировать</button></div>
   <hb-chips label="Бренды" multiple><hb-option selected>housebook</hb-option><hb-option selected>en</hb-option></hb-chips>
   <hb-notice tone="warn" icon="info">Источник создаётся активным.<hb-info-tip text="Если обязательные поля выбранного типа не заполнены, окно напишет «Заполните обязательные поля для выбранного типа.» и ничего не отправит. Указания не отменяют правила безопасности."></hb-info-tip></hb-notice>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
@@ -286,7 +286,7 @@
 
 <hb-modal id="m-instr" title="Инструкции для статей" size="m" stack data-roles="admin rk mk rm mar mi" data-act="$.instr=#i-text; log:page:sayt-seo-sources|config|pencil|in|Инструкции изменены|{$.name}; toast:Инструкции сохранены">
   <hb-textarea id="i-text" label="Указания к статьям" rows="6" hint="До 2000 знаков, пусто очищает"></hb-textarea>
-  <div class="row--gap"><button type="button" class="btn" data-roles="admin rk mk rm mar mi" data-act="toast:Указания сформулированы по типу источника"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Сформулировать</button></div>
+  <div class="row--gap"><button type="button" class="btn" data-roles="admin rk mk rm mar mi" data-keep data-act="toast:Указания сформулированы по типу источника"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>Сформулировать</button></div>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="submit" class="btn btn--acc">Сохранить</button>
 </hb-modal>
@@ -307,7 +307,7 @@
 </hb-modal>
 
 <hb-confirm id="cf-pause" title="Поставить источник на паузу?" confirm="Пауза" data-act="$.status=paused; log:page:sayt-seo-sources|status|pause|sys|Источник на паузе|{$.name}; toast:Источник на паузе: {$.name}">Вернуть можно пунктом «Активировать».</hb-confirm>
-<hb-confirm id="cf-run" title="Запустить источник сейчас?" confirm="Запустить" data-act="$.ran=1; $.pub={$.pubNext}; $.last=Сегодня; sh:h8.source={$.name}; sh:h8.title=Новый материал источника {$.name}; sh:h8.exists=1; blog:a9.title=Материал источника {$.name}; blog:a9.exists=1; log:page:sayt-seo-sources|status|play|ai|Запуск выполнен|{$.name}: опубликована 1 статья, она ждёт одобрения в блоге; toast:Запуск выполнен: статья ушла в блог со статусом «На одобрении»">Платная генерация, отменить нельзя.<hb-info-tip text="Русская статья, английские адаптации, обложка и запись в блог, 60-180 секунд. Главный выключатель и суточный потолок продолжают действовать."></hb-info-tip></hb-confirm>
+<hb-confirm id="cf-run" title="Запустить источник сейчас?" confirm="Запустить" data-act="$.ran=1; $.pub={$.pubNext}; $.last=Сегодня; sh:h8.source={$.name}; sh:h8.title=Новый материал источника {$.name}; blog:a9.since=14.12; blog:a9.title=Материал источника {$.name}; blog:a9.exists=1; log:page:sayt-seo-sources|status|play|ai|Запуск выполнен|{$.name}: создана 1 статья, она ждёт одобрения в блоге; toast:Запуск выполнен: статья ушла в блог со статусом «На одобрении»">Платная генерация, отменить нельзя.<hb-info-tip text="Русская статья, английские адаптации, обложка и запись в блог, 60-180 секунд. Главный выключатель и суточный потолок продолжают действовать."></hb-info-tip></hb-confirm>
 <hb-confirm id="cf-archive" title="Убрать источник в архив?" tone="danger" confirm="В архив" data-act="$.status=archived; $.exists=0; log:page:sayt-seo-sources|status|trash-2|bad|Источник в архиве|{$.name}; toast:Источник убран в архив: {$.name}"><span data-mock-only>«Phuket Property Show»</span><span data-live-only data-show-if="$.k=yt1">«Phuket Property Show»</span><span data-live-only data-show-if="$.k=yt2">«Dubai Market Talks»</span><span data-live-only data-show-if="$.k=tg1">«Новости рынка Пхукета»</span><span data-live-only data-show-if="$.k=kw1">«Пхукет: ипотека и налоги»</span><span data-live-only data-show-if="$.k=nw1">«Новости Пхукета»</span><span data-live-only data-show-if="$.k=ex1">«Exa A: новости Пхукета»</span><span data-live-only data-show-if="$.k=tb1">«Банк тем контент-стратегии»</span><span data-live-only data-show-if="$.k=new">«Новый источник»</span> будет скрыт, история сохранится. Вернуть источник с экрана нельзя.</hb-confirm>
 <hb-confirm id="cf-master" title="Выключить автопубликацию SEO?" tone="danger" confirm="Выключить" data-act="scfg:seo-auto.on=0; log:page:sayt-seo-sources|config|settings|bad|Автопубликация SEO выключена|Публикация остановлена по всем источникам; toast:Публикация остановлена по всем источникам">Остановится публикация по всем источникам, включая «Запустить сейчас».</hb-confirm>
 

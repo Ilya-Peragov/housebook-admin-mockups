@@ -6,7 +6,7 @@
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap" data-roles="admin fin rpo mpo">
-  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42"></hb-fresh>
   <hb-info-tip text="Период по дате договора покупки, страна, партнёр, договор и показ отбирают строки списка; страну и партнёра можно выбрать несколько сразу."></hb-info-tip>
 </div>
 
@@ -807,6 +807,7 @@
   function ru(i) { return i.split("-").reverse().join("."); }
   function items() {
     return F().deals.map(function (d) {
+      if (window.HBLive.get("app:" + d.id, "status") === "lost" || window.HBLive.get("bk:" + d.id, "state") === "cancelled" || window.HBLive.get("deal:" + d.id, "state") === "refused") return null;
       var x = { id: d.id, who: d.who, stage: d.stage, usd: d.usd, iso: d.iso, moved: d.moved };
       if (d.rexp) {
         var e = "rexp:" + d.rexp, g = function (f) { return window.HBLive.get(e, f); };

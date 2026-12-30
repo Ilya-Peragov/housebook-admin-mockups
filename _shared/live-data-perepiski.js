@@ -197,7 +197,7 @@
 
       /* ===== 25: связать заявку с клиентом ===== */
       "lnk:rq_u9a11": { linked: "0", merge: "1", title: "HB-31040" },
-      "lnk:rq_u9a27": { linked: "0", merge: "0", title: "HB-31041" },
+      "lnk:rq_u9a27": { linked: "0", merge: "0", title: "HB-31073" },
 
       /* ===== 24: ленты переписки карточек (сообщения сохраняются как события этих сущностей) ===== */
       "thr:b2b-client": { title: "С клиентом" }, "thr:b2b-tg": { title: "Telegram" }, "thr:b2b-pc": { title: "Партнёр и клиент" },
@@ -347,4 +347,12 @@
     ta.dispatchEvent(new Event("input", { bubbles: true }));
     ta.focus();
   });
+})();
+
+/* HBR-501 №32: в «Все переписки» и агенты, и клиенты */
+(function () {
+  var s = window.HBLIVE_DATA.seed;
+  Object.keys(s).forEach(function (k) { if (k.indexOf("dlg:") === 0) s[k].kind = "agent"; if (/^cls:c[1-7]$/.test(k)) s[k].kind = "client"; });
+  s["ppc:1"] = { kind: "client", state: "waiting", unread: "1", name: "Андрей Морозов", req: "HB-30141 · можно показ в субботу?", ref: "app:HB-30141", time: "09:05" };
+  s["ppc:2"] = { kind: "client", state: "waiting", unread: "0", name: "Елизавета Тарасова", req: "HB-30180 · жду варианты", ref: "app:HB-30180", time: "08:40" };
 })();

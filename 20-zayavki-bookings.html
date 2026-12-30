@@ -6,7 +6,7 @@
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
 <div class="row--gap" data-roles="admin fin rpo mpo">
-  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42"></hb-fresh>
   <hb-info-tip text="Период по дате брони, страна, партнёр, договор, тег и показ отбирают строки списка; можно выбрать несколько стран и партнёров сразу."></hb-info-tip>
 </div>
 <p class="note">Реестр броней, только чтение. <hb-info-tip text="Одна строка - один договор проекта клиента с датой брони: кто что забронировал, до какого срока и какие документы приложены. Тег брони в учёте называется по-английски: Agreed to Paid Booking, Booking Agreement Signed, Booking Payment Completed, SPA (Main Agreement). Правки и выгрузки CSV здесь нет."></hb-info-tip></p>
@@ -185,7 +185,7 @@
 <!-- Общая шторка карточки заявки: ширина 1080 (движок строит 1200, если её нет на странице) -->
 <hb-drawer id="hb-card-drawer" title="Карточка заявки" width="1080"><div class="cardframe" data-card-gen></div></hb-drawer>
 
-<hb-modal id="bk-cancel" title="Отменить бронь?" size="m" stack data-f-title="Отменить бронь {$.title}?" data-live-only><p>Договор брони закроется с отказом, бронь выйдет из счётчиков «Брони» и «Истекают». Восстановить можно из меню строки.</p><hb-textarea id="bk-cancel-why" label="Причина отказа" required rows="2" hint="Попадёт в «Историю»."></hb-textarea><button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--danger" data-act="need:#bk-cancel-why; $.state=cancelled; $.status=lost; $.contract=lost; $.phase=lost; $.expiring=0; $.tag=отказ по договору; log:$|booking|x|bad|Бронь отменена|Причина: {#bk-cancel-why}. Договор бронирования закрыт отказом; toast:Бронь {$.title} отменена, договор с отказом; clear:#bk-cancel-why; close">Отменить бронь</button></hb-modal>
+<hb-modal id="bk-cancel" title="Отменить бронь?" size="m" stack data-f-title="Отменить бронь {$.title}?" data-live-only><p>Договор брони закроется с отказом, бронь выйдет из счётчиков «Брони» и «Истекают». Восстановить можно из меню строки.</p><hb-select id="bk-cancel-how" label="Что с клиентом"><hb-option value="lost" data-opt-act="$.again=0" selected>Клиент отказался</hb-option><hb-option value="again" data-opt-act="$.again=1">Ищет другой объект</hb-option></hb-select><hb-textarea id="bk-cancel-why" label="Причина отказа" required rows="2" hint="Попадёт в «Историю»."></hb-textarea><button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--danger" data-act="need:#bk-cancel-why; opt:#bk-cancel-how; $.state=cancelled; $.status=lost; $.contract=lost; $.phase=lost; $.expiring=0; $.tag=отказ по договору; log:$|booking|x|bad|Бронь отменена|Причина: {#bk-cancel-why}. Договор бронирования закрыт отказом; toast:Бронь {$.title} отменена, договор с отказом; clear:#bk-cancel-why; close">Отменить бронь</button></hb-modal>
 
 <hb-modal id="bk-cancel-app" title="Отменить бронь" size="m" stack data-live-only data-act="need:#bka-reason; $.status=lost; $.step=lost; $.stage=-; $.lostReason=#bka-reason; $.stReason=Бронь отменена; $.stComment=0; $.stBy=Вы, только что; log:$|status|x|bad|Housebook изменил статус: Потеряна|Бронь отменена. Причина: {$.lostReason}; toast:Бронь отменена, заявка потеряна: {$.lostReason}">
   <hb-select id="bka-reason" label="Причина" required placeholder="Выберите причину">

@@ -64,7 +64,30 @@
     var i = s.lastIndexOf(".");
     return i < 0 ? null : { ent: s.slice(0, i).trim(), field: s.slice(i + 1).trim() };
   }
+  /* Одна запись клиента на все очереди: «Неразобранные», «Холодная база», «Спам», «Распределение» берут срок, ответственного
+     и следующий шаг из самой заявки (поле card). У очереди своё только то, почему заявка в неё попала. */
+  var WORKF = /^(waitFrom|due|owner|nextText|nextAt|nextOwner|lastAt|lastBy|lastChannel)$/;
+  var QUEUE_ENT = /^(unc|cold|spam|route):/;
+  function home(ent, field) {
+    if (!WORKF.test(field) || !QUEUE_ENT.test(ent)) return ent;
+    var q = data().seed[ent], c = q && q.card;
+    return c && data().seed[c] ? c : ent;
+  }
+  /* исходные значения макета: очередь знала о деле больше, чем заявка, поэтому переносим их в заявку один раз */
+  function mergeQueues() {
+    var seed = data().seed;
+    ["route", "spam", "cold", "unc"].forEach(function (type) {
+      Object.keys(seed).forEach(function (k) {
+        var q = seed[k], c = q.card && seed[q.card];
+        if (typeOf(k) !== type || !c || q.exists === "0") return;
+        Object.keys(q).forEach(function (f) { if (WORKF.test(f) && !(type === "route" && q.state !== "none")) c[f] = q[f]; });
+        /* кому звонят по холодной базе, тот уже в квалификации; отказ и закрытие звонка - потеря */
+        if (type === "cold" && c.status === "new") c.status = /^(calling|answered)$/.test(q.status) ? "qualification" : /^(lost|closed)$/.test(q.status) ? "lost" : "new";
+      });
+    });
+  }
   function seedOf(ent, field) {
+    ent = home(ent, field);
     if (DERIVED[field] && !seedHas(ent, field)) return derive(ent, field, seedOf);
     var s = data().seed[ent];
     var v = s && Object.prototype.hasOwnProperty.call(s, field) ? s[field] : undefined;
@@ -74,6 +97,7 @@
   function seedHas(ent, field) { var m = data().seed[ent]; return !!(m && Object.prototype.hasOwnProperty.call(m, field)); }
   function changed(ent, field) { return !!(store.fields[ent] && Object.prototype.hasOwnProperty.call(store.fields[ent], field)); }
   function get(ent, field) {
+    ent = home(ent, field);
     if (changed(ent, field)) return str(store.fields[ent][field]);
     if (DERIVED[field] && !seedHas(ent, field)) return derive(ent, field, get);
     return seedOf(ent, field);
@@ -101,11 +125,40 @@
     return !!(f && f.values);
   }
   function setField(ent, field, value) {
+    /* пауза: возврат на прежний этап, дата и причина видны в «Отложили покупку» (HBR-501 №12) */
+    if (value === "@back") { var was = get(ent, "pausedFrom"); value = !was || was === "-" || was === "paused" ? (field === "step" ? "selection" : "in-work") : was; }
+    if (field === "pauseUntil" && /\d/.test(String(value))) setField(ent, "backDate", /^\d{4}-/.test(String(value)) ? String(value).slice(0, 10).split("-").reverse().join(".") : String(value).slice(0, 10));
+    if (field === "pauseReason") setField(ent, "backWhy", value);
     if (!ent || !field) return;
+    ent = home(ent, field);
+    if (moved && /^(req|app|prj):/.test(ent)) {
+      if (/^(status|partner)$/.test(field) && str(value) !== get(ent, field)) (moved[ent] = moved[ent] || { from: get(ent, "status"), own: changed(ent, "nextText") ? get(ent, "nextText") : "" })[field] = 1;
+      if (field === "nextText" && moved) explicit[ent] = 1;
+    }
     if (journal) journal.f.push({ ent: ent, field: field, had: changed(ent, field), prev: changed(ent, field) ? store.fields[ent][field] : "" });
     if (!store.fields[ent]) store.fields[ent] = {};
     store.fields[ent][field] = str(value);
+    if (field === "state" && /^(bk|deal):/.test(ent)) toCard(ent, str(value));
     doc.dispatchEvent(new CustomEvent("hb-ent-changed", { detail: ent })); /* строку подсветит polish.js */
+  }
+
+  /* бронь и покупка - та же заявка: отмена, отказ и закрытие пишутся в неё, брони и прогноз читают оттуда (HBR-501 №62) */
+  function toCard(ent, state) {
+    var card = get(ent, "card");
+    if (!/^app:/.test(card)) return;
+    var to = state === "cancelled" || state === "refused" ? (get(ent, "again") === "1" ? "selection" : "lost") : state === "closed" ? "won" : "";
+    if (!to) {
+      var back = get(card, "prevStatus");
+      if ((state === "active" || state === "paid") && back && back !== "-") { setField(card, "status", back); setField(card, "step", back); setField(card, "prevStatus", "-"); }
+      return;
+    }
+    if (get(card, "status") === to) return;
+    setField(card, "prevStatus", get(card, "status"));
+    setField(card, "status", to);
+    setField(card, "step", to);
+    if (to === "lost") setField(card, "lostReason", "Отказ по брони или договору");
+    var bk = ent.replace(/^deal:/, "bk:");
+    if (to === "won" && bk !== ent && get(bk, "card") === card) { setField(bk, "phase", "won"); setField(bk, "tag", "покупка закрыта"); setField(bk, "status", "won"); setField(bk, "contract", "deal"); setField(bk, "expiring", "0"); }
   }
 
   /* ---------- рабочие данные заявки: «Ждёт», «Срок», «Последнее касание», «Следующий шаг» ----------
@@ -114,7 +167,57 @@
      waitState none|ok|warn|err, dueState none|ok|soon|overdue, hasNext 1|0|- (у закрытой заявки «-»). Расчёт от демо-«сейчас». */
   var NOW = new Date(2026, 11, 14, 12, 0);
   var CLOSED = /^(lost|spam|deal|won)$/;
-  var DERIVED = { waitState: 1, dueState: 1, hasNext: 1 };
+  var DERIVED = { waitState: 1, dueState: 1, hasNext: 1, uword: 1 };
+  /* Восемь слов статуса (решение владельца 18.12.2026, unified-status.ts): одни и те же в строке, на плитке и в отборе */
+  var UWORD = { "new": ["Новая", "new"], qual: ["В квалификации", "qualification"], done: ["Передана", "done"], work: ["В работе", "inWork"],
+    potential: ["Потенциальная покупка", "booking"], postponed: ["Отложена", "paused"], won: ["Покупка", "won"], lost: ["Потеря", "lost"] };
+  var STAGE = { "new": "Новая", unclassified: "Новая", qualification: "Контакт", selection: "Подбор", showing: "Показ", booking: "Бронь", deal: "Договор", won: "Покупка" };
+  function uword(ent, read) {
+    var s = read(ent, "status"), lead = read(ent, "kind") === "lead" || /^(cl_|PO-)/.test(ent.split(":")[1] || "");
+    if (s === "lost" || s === "spam") return "lost";
+    if (s === "won" || s === "deal") return "won";
+    if (s === "booking") return "potential";
+    if (s === "paused" || s === "deferred") return "postponed";
+    /* неразобранную уже взял сотрудник: она в квалификации, пометка «Неразобранная» остаётся до передачи в страну */
+    if (s === "unclassified" && filled(read(ent, "owner"))) return "qual";
+    if (lead) return s === "new" || s === "unclassified" ? "new" : "qual";
+    if (read(ent, "kind") === "request") return s === "new" || s === "unclassified" ? "done" : s === "qualification" ? "qual" : "work";
+    return s === "new" || s === "unclassified" ? "done" : "work";
+  }
+  /* этап карточки страны второй строкой со словом «этап»; у спама и неразобранной вместо него пометка */
+  function stageLine(ent) {
+    var s = get(ent, "status"), w = uword(ent, get);
+    if (s === "spam") return "отмечена как спам";
+    if (s === "unclassified") return "Неразобранная";
+    if (w === "lost" || w === "won" || w === "new") return "";
+    var at = s === "paused" || s === "deferred" ? STAGE[get(ent, "pausedFrom")] : STAGE[get(ent, "step") === "contact" && s === "new" ? "qualification" : s];
+    return at ? "этап: " + at : "";
+  }
+  /* что делать на этапе: текст, через сколько часов, чьё дело */
+  var STEP = { "new": ["Связаться с клиентом", 2], qualification: ["Уточнить бюджет и сроки", 24], "in-work": ["Узнать решение клиента", 24],
+    selection: ["Отправить подборку", 24], showing: ["Подтвердить показ", 24], booking: ["Проверить договор брони", 30],
+    deal: ["Проверить оплату по договору", 48], won: ["Выставить инвойс застройщику", 24, "fin"], lost: ["-"], spam: ["-"] };
+  function stageStep(ent, m) {
+    var st = get(ent, "status"), owner = get(ent, "owner"), step = STEP[st], text, at = "-", who;
+    if (m.partner && /^partner:/.test(get(ent, "partner")) && get(ent, "accept") === "waiting") {
+      step = ["Ждём принятия партнёром", 0.25]; if (!parseAt(get(ent, "due"))) setField(ent, "due", fmtAt(new Date(NOW.getTime() + 15 * 60000)));
+    } else if (st === "paused") {
+      var till = parseAt(get(ent, "pauseUntil")); text = "Вернуться к клиенту"; at = till ? fmtAt(new Date(till.getFullYear(), till.getMonth(), till.getDate(), 12, 0)) : "-";
+    } else if (!m.status) return null;
+    if (step) { text = step[0]; at = step[1] ? fmtAt(new Date(NOW.getTime() + step[1] * 3600000)) : "-"; }
+    if (!text) return null;
+    who = text === "-" ? "-" : step && step[2] ? data().people[step[2]] || "-" : filled(owner) ? owner : author();
+    return { nextText: text, nextAt: at, nextOwner: who, due: /^(Ждём принятия партнёром)$/.test(text) ? get(ent, "due") : at };
+  }
+  function putStep(ent, w) { Object.keys(w).forEach(function (f) { setField(ent, f, w[f]); }); pauseRem(ent); }
+  /* возврат с паузы виден в «Календаре»; сняли паузу - напоминание уходит (HBR-501 №67) */
+  function pauseRem(ent) {
+    var id = "rem:pause-" + ent.replace(/:/g, "-"), till = get(ent, "status") === "paused" ? parseAt(get(ent, "pauseUntil")) : null;
+    if (!till) { if (get(id, "exists") === "1") setField(id, "exists", "0"); return; }
+    var role = "admin"; try { role = localStorage.getItem("hbmock-role") || "admin"; } catch (e) { /* без хранилища */ }
+    var p2 = function (n) { return ("0" + n).slice(-2); };
+    [["exists", "1"], ["owner", role], ["to", filled(get(ent, "owner")) ? get(ent, "owner") : author()], ["date", till.getFullYear() + "-" + p2(till.getMonth() + 1) + "-" + p2(till.getDate())], ["time", "12:00"], ["text", "Вернуться к клиенту"], ["ref", ent], ["done", "0"], ["repeat", ""]].forEach(function (f) { setField(id, f[0], f[1]); });
+  }
   function parseAt(v) {
     v = str(v); var m = /(\d{4})-(\d{2})-(\d{2})(?:[ T,]+(\d{1,2}):(\d{2}))?/.exec(v);
     if (m) return new Date(+m[1], +m[2] - 1, +m[3], m[4] ? +m[4] : 18, m[5] ? +m[5] : 0);
@@ -136,6 +239,7 @@
   }
   function filled(v) { return v !== "" && v !== "-"; }
   function derive(ent, field, read) {
+    if (field === "uword") return uword(ent, read);
     var closed = CLOSED.test(read(ent, "status"));
     if (field === "hasNext") return closed ? "-" : filled(read(ent, "nextText")) ? "1" : "0";
     var d = closed ? null : parseAt(read(ent, field === "waitState" ? "waitFrom" : "due"));
@@ -195,7 +299,8 @@
   }
   /* мои просроченные: заявки клиентов (req), где owner = имя */
   function mine(name) {
-    return entitiesOf("req").filter(function (e) { return exists(e) && get(e, "owner") === name && get(e, "dueState") === "overdue"; });
+    /* все открытые заявки сотрудника: в разборе, у партнёров и по проектам (HBR-501 №16) */
+    return ["req", "app", "prj"].reduce(function (all, t) { return all.concat(entitiesOf(t)); }, []).filter(function (e) { return exists(e) && get(e, "owner") === name && !/^(lost|spam|deal|won)$/.test(get(e, "status")) && get(e, "dueState") === "overdue"; });
   }
   /* демо-значения рабочих полей для заявок, у которых их нет в данных: постоянные, выводятся из id */
   var NEXT_TEXT = { unclassified: "Разобрать обращение", new: "Связаться с клиентом", qualification: "Уточнить бюджет и сроки", selection: "Отправить подборку",
@@ -334,7 +439,12 @@
   }
   function readVal(id) {
     var el = doc && doc.getElementById(id);
-    if (!el) { warn("нет поля с id «" + id + "»"); return ""; }
+    if (!el) {
+      /* hb-when рисует два поля: id-d (дата) и id-t (время); значение есть, только когда заполнены оба */
+      var d = doc && doc.getElementById(id + "-d"), t = d && doc.getElementById(id + "-t");
+      if (t) { var day = valueOf(d), at = valueOf(t); return day && /^([01]?\d|2[0-3]):[0-5]\d$/.test(at) ? day + ", " + at : ""; }
+      warn("нет поля с id «" + id + "»"); return "";
+    }
     return valueOf(el);
   }
 
@@ -602,11 +712,28 @@
   }
   function viewOnly() { return document.documentElement.getAttribute("data-mock-role") === "okk"; }
   /* журнал отмены: пишется, пока выполняется data-act с операцией undo (и его вложенные each:) */
-  var journal = null;
+  var journal = null, moved = null, explicit = {};
   function run(acts, ctxEl, extra) {
-    var own = !journal && splitOps(acts).indexOf("undo") >= 0;
+    var own = !journal && splitOps(acts).indexOf("undo") >= 0, top = !moved;
     if (own) journal = { f: [], e: [], v: [] };
-    try { return run0(acts, ctxEl, extra); } finally { if (own) journal = null; }
+    if (top) { moved = {}; explicit = {}; }
+    try { return run0(acts, ctxEl, extra); } finally { if (own) journal = null; if (top) moved = null; }
+  }
+  /* дела по новому этапу; свой текст сотрудника молча не закрываем, а спрашиваем (hb-own-step слушает a501.js) */
+  function settle(res) {
+    var list = moved || {}, said = [], ask = [];
+    moved = {};
+    Object.keys(list).forEach(function (ent) {
+      if (explicit[ent]) return;
+      var w = stageStep(ent, list[ent]);
+      if (!w) return;
+      if (list[ent].own && list[ent].own !== "-" && w.nextText !== "-" && list[ent].own !== w.nextText && !/^(Ждём|Вернуться|Подтвердить|Уточнить|Отправить|Связаться|Проверить|Узнать|Выставить)/.test(list[ent].own)) { ask.push({ ent: ent, keep: list[ent].own, next: w }); return; }
+      putStep(ent, w);
+      if (w.nextText !== "-" && !said.length) said.push("Новое дело: " + w.nextText);
+    });
+    moved = null;
+    if (ask.length) setTimeout(function () { doc.dispatchEvent(new CustomEvent("hb-own-step", { detail: ask[0] })); }, 0);
+    if (said.length) res.toast = (res.toast ? res.toast + ". " : "") + said[0];
   }
   /* вернуть всё, что сделала операция: прежние значения полей, без добавленных записей журнала, текст очищенных полей */
   function undo(j) {
@@ -650,9 +777,9 @@
         (readVal(id) ? needOk : needBad).push(id);
       });
     });
-    needOk.forEach(function (id) { var e = doc.getElementById(id); if (e) clearErr(e); });
+    needOk.forEach(function (id) { var e = doc.getElementById(id) || doc.getElementById(id + "-t"); if (e) clearErr(e); });
     if (needBad.length) {
-      needBad.forEach(function (id) { var e = doc.getElementById(id); if (e) markErr(e); });
+      needBad.forEach(function (id) { var e = doc.getElementById(id) || doc.getElementById(id + "-t"); if (e) markErr(e); });
       res.ok = false;
       return res;
     }
@@ -747,7 +874,9 @@
         continue;
       }
     }
-    if (res.nav || (extra && extra.nested)) return res;
+    if (extra && extra.nested) return res;
+    settle(res);
+    if (res.nav) { save(); return res; }
     save();
     apply();
     var back = journal && (journal.f.length || journal.e.length) ? journal : null;
@@ -756,12 +885,15 @@
     return res;
   }
 
+  /* первая буква в строчную, но сокращения (CSV, PDF) не трогаем */
+  function lowerFirst(t) { return /^[A-ZА-ЯЁ]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
+
   /* действие только с сообщением ничего не меняет в демо: так и сказано (отказы и подсказки идут как есть) */
   function quietDemo(text, ops, el) {
     var quiet = ops.every(function (o) { var k = typeof o === "string" ? o.split(":")[0].trim() : o.k; return /^(toast|close|need|clear)$/.test(k); });
     if (!quiet || (el && el.closest && (el.closest("[data-hb-save],[data-hb-reset],[data-hb-field]") || el.matches("[data-open]")))) return text;
     if (/демо|скопирован|^(Недоступно|Нужен|Проверка не|Публикация закрыта|Нет|Больше|Предыдущей|Материал уже|Автопубликация выключена|Номер без|Чеклист|Сторис|Изменения не)/i.test(text)) return text;
-    return "В демо: " + text.charAt(0).toLowerCase() + text.slice(1);
+    return "В демо: " + lowerFirst(text);
   }
   /* «скопировано»: действительно кладём в буфер: значение из сообщения или первую строку записи */
   doc.addEventListener("click", function (e) {
@@ -948,6 +1080,7 @@
         return;
       }
       var asAttr = el.getAttribute("data-f-as");
+      if (ref.field === "status" && /^(req|app|prj):/.test(ent) && el.closest(".hbct__row,.zk-tree,.zk-hi,article.panel--s")) return;
       /* data-f на поле ввода кита: значение ставится в само поле (value / выбранный пункт / checked), а не в текст */
       if ((!asAttr || asAttr === "value") && isCtl(el) && setControl(el, val)) return;
       var as = asAttr || (hasDict(ent, ref.field) ? "badge" : "text");
@@ -967,6 +1100,43 @@
         if (el.__orig === undefined && !el.children.length) el.__orig = el.textContent;
         el.textContent = val === "-" && el.hasAttribute("data-f-empty") ? el.getAttribute("data-f-empty") : val;
       }
+    });
+  }
+
+  /* статус в списках и деревьях: одно из восьми слов, этап под ним */
+  var TONES = { "new": "neutral", qualification: "neutral", done: "done", inWork: "inWork", booking: "inWork", paused: "neutral", won: "won", lost: "lost" };
+  function word(ent) { var w = UWORD[uword(ent, get)]; return { label: w[0], tone: TONES[w[1]], stage: stageLine(ent) }; }
+  function paintWords() {
+    var HB = window.HB;
+    if (!HB || !HB.badgeHtml) return;
+    var put = function (ent, badge, after) {
+      var w = UWORD[uword(ent, get)], html = HB.badgeHtml(w[0], TONES[w[1]]), line = stageLine(ent);
+      if (badge.__word !== html || badge.textContent !== w[0]) {
+        var tpl = doc.createElement("template"); tpl.innerHTML = html;
+        var nb = tpl.content.firstElementChild;
+        if (badge.className !== nb.className) badge.className = nb.className;
+        var tn = Array.prototype.filter.call(badge.childNodes, function (x) { return x.nodeType === 3; })[0];
+        if (!tn) badge.insertBefore(tn = doc.createTextNode(""), badge.firstChild);
+        if (tn.nodeValue !== w[0]) tn.nodeValue = w[0];
+        badge.removeAttribute("title");
+        badge.__word = html;
+      }
+      badge.setAttribute("data-word", "");
+      var note = after.nextElementSibling && after.nextElementSibling.hasAttribute("data-stage") ? after.nextElementSibling : null;
+      if (!note && line) { note = doc.createElement("span"); note.className = "hbct__l2"; note.setAttribute("data-stage", ""); after.parentNode.insertBefore(note, after.nextSibling); }
+      if (note) { if (note.textContent !== line) note.textContent = line; note.hidden = !line; }
+    };
+    doc.querySelectorAll('.hbct__row [data-f="$.status"], .hbct__row [data-f="$.card.status"], .hbct__row [data-label="Статус"] > .badge').forEach(function (el) {
+      var ent = el.getAttribute("data-f") === "$.card.status" ? get(ctxEnt(el), "card") : ctxEnt(el);
+      if (!/^(req|app|prj):/.test(ent)) return;
+      var badge = el.matches(".badge") ? el : el.querySelector(".badge");
+      if (badge) put(ent, badge, el.closest(".admapp__stack") || el);
+    });
+    doc.querySelectorAll('.zk-tree[data-f="$.status"], .zk-hi[data-f="$.status"], article.panel--s[data-f="$.status"]').forEach(function (el) {
+      var ent = ctxEnt(el);
+      if (!/^(req|app|prj):/.test(ent)) return;
+      var badge = el.querySelector(el.matches(".zk-hi") ? ":scope > .zk-hr .zk-hs > .badge" : el.matches(".zk-tree") ? ":scope > .zk-h .zk-hh > .badge" : ".badge");
+      if (badge) put(ent, badge, badge);
     });
   }
 
@@ -1343,7 +1513,14 @@
           h.querySelectorAll(".nw-code,.sep").forEach(function (s) { s.replaceWith(doc.createTextNode(s.textContent)); });
           h.normalize();
           var last = h.lastChild;
-          if (last && last.nodeType === 3) last.nodeValue = txt;
+          /* оформление текста режет заголовок на куски вокруг «·» (span.sep): переписываем все куски, а не только последний */
+          if (h.querySelector(":scope > .sep")) {
+            if (h.textContent.replace(/\s+/g, " ").indexOf(txt.replace(/\s+/g, " ")) < 0 || h.querySelectorAll(":scope > .sep").length > txt.split("·").length - 1) {
+              Array.prototype.slice.call(h.childNodes).forEach(function (n) { if (n.nodeType === 3 || (n.classList && n.classList.contains("sep"))) h.removeChild(n); });
+              h.appendChild(doc.createTextNode(txt));
+            }
+          }
+          else if (last && last.nodeType === 3) last.nodeValue = txt;
           else if (!h.children.length) h.textContent = txt;
           else h.appendChild(doc.createTextNode(txt));
         }
@@ -1751,9 +1928,11 @@
     if (!rp.types) return [];
     var needCtx = rp.conds.some(function (c) { return c.sub; });
     if (needCtx && !ctxEnt(tpl)) return [];
-    return entitiesOf(rp.types).filter(function (e) {
+    var ids = entitiesOf(rp.types).filter(function (e) {
       return exists(e) && rp.conds.every(function (c) { return condHolds(c, get(e, c.field), tpl); });
     });
+    var by = tpl.getAttribute("data-repeat-sort"); /* порядок копий по полю (время выхода) */
+    return by ? ids.sort(function (a, b) { return get(a, by).localeCompare(get(b, by)); }) : ids;
   }
   /* копия шаблона для сущности id: элементы-корни получают data-ent (или элементы с data-ent="$"); вложенные шаблоны разворачиваются */
   function repeatCopy(tpl, id, depth) {
@@ -1777,7 +1956,8 @@
   function substCopy(w) {
     Array.prototype.forEach.call(w.querySelectorAll("*"), function (el) {
       Array.prototype.slice.call(el.attributes).forEach(function (a) {
-        if (a.value.indexOf("{$") >= 0 && !SUBST_SKIP.test(a.name)) el.setAttribute(a.name, substText(a.value, el));
+        /* свой data-ctx/data-ent с {$...} читается из контекста родителя, иначе элемент ссылается сам на себя и код пуст */
+        if (a.value.indexOf("{$") >= 0 && !SUBST_SKIP.test(a.name)) el.setAttribute(a.name, substText(a.value, /^data-(ctx|ent)$/.test(a.name) ? el.parentNode : el));
       });
     });
     var tw = doc.createTreeWalker(w, 4, null), n, list = [];
@@ -1880,7 +2060,7 @@
   /* ---------- общий проход ---------- */
   function apply() {
     if (!doc || !isLive()) return;
-    [applyRepeats, applyPanels, applyFields, applyWork, applyManagers, applyTitles, applyControls, applyVisibility, applyCounters, applySums, applyFootCounters, applyEvents, applyFilters, applyForm, applyAutoFoot, markSelfNode].forEach(function (step) {
+    [applyRepeats, applyPanels, applyFields, paintWords, applyWork, applyManagers, applyTitles, applyControls, applyVisibility, applyCounters, applySums, applyFootCounters, applyEvents, applyFilters, applyForm, applyAutoFoot, markSelfNode].forEach(function (step) {
       try { step(); } catch (e) { warn("ошибка применения привязок (" + step.name + "): " + (e && e.message)); }
     });
     /* элементы, нарисованные шаблонами data-repeat уже после загрузки, получают права роли (data-roles, data-view) как остальные */
@@ -1957,7 +2137,7 @@
       var dlg = dlgOf(holder);
       var res = run(actsOf(holder), holder);
       if (!res.ok) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-      if (!res.toast && res.changed && !res.nav && !res.opened && !holder.hasAttribute("data-open")) toast("Готово: " + label(holder), "ok");
+      if (!res.toast && res.changed && !res.nav && !res.opened && !holder.hasAttribute("data-open") && !/^ui:/.test(holder.getAttribute("data-act") || "")) toast("Готово: " + label(holder), "ok");
       if (holder.matches("a")) { var h = holder.getAttribute("href"); if (!h || h === "#" || res.nav) e.preventDefault(); }
       /* шторка (hb-drawer) после действия кнопки остаётся открытой и перерисовывается на месте; окна и подтверждения закрываются */
       if (dlg && !res.opened && !res.nav && !res.closed && !holder.hasAttribute("data-keep") && !holder.matches("[type=submit]") && !dlg.classList.contains("drawer")) closeDlg(dlg);
@@ -1975,7 +2155,7 @@
       if (btn && !blocked(btn) && isMute(btn)) {
         if (btn.matches("a")) e.preventDefault();
         var lb = label(btn), ex = exportToast(lb);
-        if (ex) toast("В демо: " + ex.charAt(0).toLowerCase() + ex.slice(1), "info"); else toast("В демо: " + (lb || "действие"), "info");
+        if (ex) toast("В демо: " + lowerFirst(ex), "info"); else toast("В демо: " + (lb || "действие"), "info");
       }
     }
     /* 4. плитка-фильтр */
@@ -2093,6 +2273,7 @@
     if (!isLive()) return;
     data();
     seedWork();
+    mergeQueues();
     hideMockStates();
     setupCard();
     window.addEventListener("click", onClientLink, true);
@@ -2121,6 +2302,7 @@
 
   window.HBLive = {
     version: "1.0",
+    word: word,
     get: function (ent, field) { return get(ent, field); },
     set: function (ent, field, value) { setField(ent, field, value); save(); apply(); },
     apply: apply,

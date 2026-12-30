@@ -181,12 +181,12 @@
         var d = m.target;
         if (!d.matches || !d.matches("dialog.drawer")) return;
         if (d.open && !mine()) { try { history.pushState({ hbDrawer: 1 }, ""); } catch (e) { /* silent-ok: файл открыт с диска, «Назад» работает по-старому */ } }
-        else if (!d.open && mine() && !document.querySelector("dialog.drawer[open]")) setTimeout(function () { if (mine() && !leaving && !document.querySelector("dialog.drawer[open]")) history.back(); }, 120);
+        else if (!d.open && mine() && !document.querySelector("dialog.drawer[open]")) setTimeout(function () { if (mine() && !leaving && !going && !document.querySelector("dialog.drawer[open]")) { going = true; history.back(); } }, 120);
       });
     }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
-    var leaving = false;
+    var leaving = false, going = false; /* два закрытия подряд не должны шагать назад дважды */
     addEventListener("beforeunload", function () { leaving = true; });
-    addEventListener("popstate", function () { if (mine()) return; var o = all("dialog.drawer[open]").pop(); if (o) window.HB.ask(o); if (o && o.open) history.pushState({ hbDrawer: 1 }, ""); });
+    addEventListener("popstate", function () { going = false; if (mine()) return; var o = all("dialog.drawer[open]").pop(); if (o) window.HB.ask(o); if (o && o.open) history.pushState({ hbDrawer: 1 }, ""); });
   }
 
   /* ---------- «До 155 знаков: 120 из 155» считает по мере ввода ---------- */

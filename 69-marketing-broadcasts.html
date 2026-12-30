@@ -5,7 +5,7 @@
 <div id="sprite"></div>
 <div class="kab"><main class="kab__main"><div class="kab__page">
 
-<p class="note" data-roles="admin rm">Раздел не рассылает письма, а считает отклики по метке.<hb-info-tip text="Раздел ничего никому не рассылает: он считает отклики по метке utm_campaign в ссылках рассылок и хранит вписанное вручную число отправленных писем. Рассылают из внешнего сервиса."></hb-info-tip></p>
+<p class="note" data-roles="admin rm">Письма уходят из Unisender. Здесь только отметка об отправке и отклики по метке.<hb-info-tip text="Раздел ничего никому не рассылает: он считает отклики по метке utm_campaign в ссылках рассылок и хранит вписанное вручную число отправленных писем. Рассылают из внешнего сервиса."></hb-info-tip></p>
 
 
 
@@ -19,7 +19,7 @@
 
 <hb-panel title="Кампании" tip="Источники откликов: лист ожидания, заявки на роль, клиентские заявки и регистрации партнёров; число отправленных вписывается вручную. Строка открывает отклики кампании." data-roles="admin rm">
     <button slot="actions" type="button" class="btn btn--acc" data-open="bc-send" data-mock-only data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Отметить отправку</button>
-    <button slot="actions" type="button" class="btn btn--acc" data-open="bc-new" data-live-only data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Создать рассылку</button>
+    <button slot="actions" type="button" class="btn btn--acc" data-open="bc-new" data-live-only data-roles="admin rm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Записать отправку</button>
   
   <button slot="actions" type="button" class="btn" data-roles="admin rm" data-act="toast:Выгрузка кампаний в CSV собрана"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать CSV</button>
   <div class="seg seg--s" role="group" aria-label="Вид кампании" id="bc-kind"><button type="button" aria-pressed="true" data-hb-proxy data-bc="mail">Письма <b>5</b></button><button type="button" aria-pressed="false" data-hb-proxy data-bc="ad">Реклама <b>2</b></button><button type="button" aria-pressed="false" data-hb-proxy data-bc="">Все <b>7</b></button></div>
@@ -42,7 +42,7 @@
       <hb-cell><span class="hbct__l1">08.12 - 12.12.2026</span></hb-cell>
       <hb-cell><span class="hbct__l1">5 дн., 96</span></hb-cell>
       <hb-cell><span class="hbct__l1">Unisender</span><span class="hbct__l2">подписчики</span></hb-cell>
-      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.state=planned">письмо ещё не отправлено в почтовом сервисе</span><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Отправка отмечена|Число писем в плитке «Отправлено» обновлено; toast:Отправка отмечена: {$.sent} писем; undo">Отметить отправку</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
     </hb-row>
     <hb-row key="agents-nov" data-kind="mail" open="bc-resp" data-ent="bc:agents-nov">
       <hb-cell sort="agents-nov"><span class="hbct__l1">Письмо агентам за ноябрь</span><span class="hbct__l2">agents-november</span></hb-cell>
@@ -53,7 +53,7 @@
       <hb-cell><span class="hbct__l1">20.11 - 04.12.2026</span></hb-cell>
       <hb-cell><span class="hbct__l1">9 дн., 51</span></hb-cell>
       <hb-cell><span class="hbct__l1">-</span></hb-cell>
-      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.state=planned">письмо ещё не отправлено в почтовом сервисе</span><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Отправка отмечена|Число писем в плитке «Отправлено» обновлено; toast:Отправка отмечена: {$.sent} писем; undo">Отметить отправку</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
     </hb-row>
     <hb-row key="dev-digest" data-kind="mail" open="bc-resp" data-ent="bc:dev-digest">
       <hb-cell sort="dev-digest"><span class="hbct__l1">Дайджест застройщика</span><span class="hbct__l2">developers-digest</span></hb-cell>
@@ -64,7 +64,7 @@
       <hb-cell><span class="hbct__l1">01.12 - 11.12.2026</span></hb-cell>
       <hb-cell><span class="hbct__l1">7 дн., 28</span></hb-cell>
       <hb-cell><span class="hbct__l1">Только застройщики</span></hb-cell>
-      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.state=planned">письмо ещё не отправлено в почтовом сервисе</span><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Отправка отмечена|Число писем в плитке «Отправлено» обновлено; toast:Отправка отмечена: {$.sent} писем; undo">Отметить отправку</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
     </hb-row>
     <hb-row key="webinar" data-kind="mail" open="bc-resp" data-ent="bc:webinar">
       <hb-cell sort="webinar"><span class="hbct__l1">Приглашение на вебинар</span><span class="hbct__l2">webinar-ai-dec</span></hb-cell>
@@ -75,7 +75,7 @@
       <hb-cell><span class="hbct__l1">09.12 - 12.12.2026</span></hb-cell>
       <hb-cell><span class="hbct__l1">4 дн., 12</span></hb-cell>
       <hb-cell><span class="hbct__l1">-</span></hb-cell>
-      <hb-cell><hb-badge tone="muted" data-live-only data-f="$.state">Нет числа</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Вписать</button></hb-cell>
+      <hb-cell><hb-badge tone="muted" data-live-only data-f="$.state">Нет числа</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.state=planned">письмо ещё не отправлено в почтовом сервисе</span><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Отправка отмечена|Число писем в плитке «Отправлено» обновлено; toast:Отправка отмечена: {$.sent} писем; undo">Отметить отправку</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Вписать</button></hb-cell>
     </hb-row>
     <hb-row key="oldbase" data-kind="ad" data-ent="bc:oldbase">
       <hb-cell sort="oldbase"><span class="hbct__l1">Старая база</span><span class="hbct__l2">old-base-reactivation</span></hb-cell>
@@ -86,7 +86,7 @@
       <hb-cell><span class="note">откликов не было</span></hb-cell>
       <hb-cell><span class="note">нет откликов</span></hb-cell>
       <hb-cell><span class="hbct__l1">-</span></hb-cell>
-      <hb-cell><hb-badge tone="muted" data-live-only data-f="$.state">Нет числа</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Вписать</button></hb-cell>
+      <hb-cell><hb-badge tone="muted" data-live-only data-f="$.state">Нет числа</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.state=planned">письмо ещё не отправлено в почтовом сервисе</span><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Отправка отмечена|Число писем в плитке «Отправлено» обновлено; toast:Отправка отмечена: {$.sent} писем; undo">Отметить отправку</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Вписать</button></hb-cell>
     </hb-row>
     <hb-row key="promo-dec" data-kind="ad" open="bc-resp-empty" data-ent="bc:promo-dec" data-act="toast:Откликов по кампании пока нет">
       <hb-cell sort="promo-dec"><span class="hbct__l1">Декабрьская акция</span><span class="hbct__l2">promo-december</span></hb-cell>
@@ -97,7 +97,7 @@
       <hb-cell><span class="note">откликов не было</span></hb-cell>
       <hb-cell><span class="note">нет откликов</span></hb-cell>
       <hb-cell><span class="hbct__l1">Ушла, ждём</span></hb-cell>
-      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Число писем в плитке «Отправлено» обновлено; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-live-only data-f="$.state">Отправлена</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.state=planned">письмо ещё не отправлено в почтовом сервисе</span><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Отправка отмечена|Число писем в плитке «Отправлено» обновлено; toast:Отправка отмечена: {$.sent} писем; undo">Отметить отправку</button><button type="button" class="btn btn--s" data-live-only data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button><button type="button" class="btn btn--s" data-open="bc-send" data-roles="admin rm">Изменить</button></hb-cell>
     </hb-row>
     <hb-row key="new" data-kind="mail" open="bc-resp-empty" data-ent="bc:new" data-live-only data-act="toast:Откликов по новой кампании пока нет">
       <hb-cell sort="new"><span class="hbct__l1" data-f="$.utm" data-f-as="text">new-campaign</span></hb-cell>
@@ -108,7 +108,7 @@
       <hb-cell><span class="note">откликов не было</span></hb-cell>
       <hb-cell><span class="note">нет откликов</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.note" data-f-as="text">-</span></hb-cell>
-      <hb-cell><hb-badge tone="warn" data-f="$.state">Запланирована</hb-badge><button type="button" class="btn btn--s" data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Рассылка отправлена|Новая кампания отмечена отправленной; toast:Рассылка отправлена">Отправить</button><button type="button" class="btn btn--s" data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button></hb-cell>
+      <hb-cell><hb-badge tone="warn" data-f="$.state">Запланирована</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.state=planned">письмо ещё не отправлено в почтовом сервисе</span><button type="button" class="btn btn--s" data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=sent; log:$|bc|mail|in|Отправка отмечена|Новая кампания отмечена отправленной; toast:Отправка отмечена: {$.sent} писем; undo">Отметить отправку</button><button type="button" class="btn btn--s" data-roles="admin rm" data-show-if="$.state=planned" data-act="$.state=cancelled; log:$|bc|x|bad|Рассылка отменена|Запланированная отправка снята; toast:Рассылка отменена">Отменить</button></hb-cell>
     </hb-row>
   </hb-col-table>
 </hb-panel>
@@ -151,7 +151,7 @@
   <hb-empty kind="genuine" icon="inbox" title="Откликов пока нет" compact>Отправку отметили вручную, откликов с меткой ещё не было.</hb-empty>
 </hb-drawer>
 
-<hb-confirm id="bc-new-go" title="Создать рассылку?" confirm="Создать рассылку" data-act="bc:new.exists=1; bc:new.utm=#bn-utm; bc:new.sent=#bn-sent; bc:new.note=#bn-note; bc:new.state=#bn-state; log:bc:new|bc|plus|sys|Рассылка создана|Метка {#bn-utm}, тираж {#bn-sent}; toast:Рассылка создана"><span id="bc-new-sum">Проверьте число получателей.</span></hb-confirm>
+<hb-confirm id="bc-new-go" title="Записать отправку?" confirm="Записать" data-act="bc:new.exists=1; bc:new.utm=#bn-utm; bc:new.sent=#bn-sent; bc:new.note=#bn-note; bc:new.state=#bn-state; log:bc:new|bc|plus|sys|Отправка записана|Метка {#bn-utm}, тираж {#bn-sent}; toast:Отправка записана"><span id="bc-new-sum">Проверьте число получателей.</span></hb-confirm>
 
 <hb-drawer id="bc-send" title="Отметить отправку" width="520" data-roles="admin rm">
   <div class="stack">
@@ -165,7 +165,7 @@
   <button slot="foot" type="button" class="btn" data-open="bc-discard">Отмена</button>
   <button slot="foot" type="button" class="btn btn--acc" data-act="$.sent=#be-sent; $.state=#be-state; $.note=#be-note; log:$|bc|pencil|sys|Отправка отмечена|Число писем {#be-sent}, состояние обновлено; toast:Отправка записана">Сохранить</button>
 </hb-drawer>
-<hb-drawer id="bc-new" data-live-only title="Новая рассылка" width="520" data-roles="admin rm">
+<hb-drawer id="bc-new" data-live-only title="Записать отправку" width="520" data-roles="admin rm">
   <div class="stack">
     <p>Число писем знает только сервис рассылки.<hb-info-tip text="Поэтому число вписывается руками. Пока оно не вписано, клетка остаётся пустой, а конверсия по кампании не считается. Пустое поле «Отправлено» снимает отметку и возвращает кампанию в это состояние."></hb-info-tip></p>
     <hb-text-field id="bn-utm" label="Метка utm_campaign" placeholder="например, spring-2027" hint="Латиница и дефис" required></hb-text-field>
@@ -175,7 +175,7 @@
     <hb-select id="bn-state" label="Состояние рассылки"><hb-option value="planned" selected>Запланирована</hb-option><hb-option value="sent">Отправлена</hb-option></hb-select>
   </div>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="bc-new-go" data-act="need:#bn-utm,#bn-sent">Создать рассылку</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="bc-new-go" data-act="need:#bn-utm,#bn-sent">Записать</button>
 </hb-drawer>
 
 <hb-confirm id="bc-discard" title="Закрыть без сохранения?" tone="discard" confirm="Не сохранять" data-act="toast:Изменения не сохранены">В форме есть несохранённые изменения.</hb-confirm>

@@ -351,5 +351,16 @@
 
 </div></main></div>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
+<script>
+/* «Проверить» с пустым примером: текст ошибки виден, а не под нижней кромкой */
+window.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("button");
+  if (!b || b.textContent.trim() !== "Проверить") return;
+  setTimeout(function () {
+    var err = Array.prototype.filter.call(document.querySelectorAll("main .field__err"), function (x) { return x.getClientRects().length; })[0];
+    if (err) window.scrollBy(0, err.getBoundingClientRect().top - window.innerHeight / 2);
+  }, 150);
+}, true);
+</script>
 <!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (расхождений не найдено) ; нужны компоненты: поле только для чтения у hb-textarea и чипы только для чтения; строка таблицы с правкой у одних ролей и чтением у других ; не исправить: нет -->
 </body></html>

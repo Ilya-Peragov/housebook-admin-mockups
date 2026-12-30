@@ -14,6 +14,7 @@
 </div>
 <div class="hbdisc">
 <hb-disclose summary="Затихли: 2 агента не передавали клиентов больше 7 дней">
+<div id="ag-moved" hidden></div>
 <hb-notice tone="warn" title="Затихли: 2 агента не передавали клиентов больше 7 дней"><span data-ent="agent:usr_g4m0v8" class="row--gap"><span>Пётр Громов, последняя передача 18.10.2026 (57 дн.)</span><button type="button" class="btn btn--s" data-open="a-write" data-roles="admin rpo mpo rm mi">Написать</button></span><span data-ent="agent:usr_d19a03" class="row--gap"><span>Денис Орлов, последняя передача 05.12.2026 (9 дн.)</span><button type="button" class="btn btn--s" data-open="a-write" data-roles="admin rpo mpo rm mi">Написать</button></span></hb-notice>
 </hb-disclose>
 <hb-disclose summary="Воронка агентов, статусы и онбординг">
@@ -30,11 +31,11 @@
       <hb-share-bar label="Статус агентов" total="212">
         <hb-option value="149" tone="ok" data-cnt="agent.status=active">Активен</hb-option>
         <hb-option value="48" tone="warn" data-cnt="agent.status=pending">Ожидает</hb-option>
-        <hb-option value="9" tone="err" data-cnt="agent.status=blocked">Заблокирован</hb-option>
+        <hb-option value="9" tone="err" data-cnt="agent.status=blocked">Вход закрыт</hb-option>
         <hb-option value="5" tone="muted" data-cnt="agent.status=off">Отключён</hb-option>
         <hb-option value="1" tone="1" data-cnt="agent.status=suspended">Приостановлен</hb-option>
       </hb-share-bar>
-      <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+      <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42"></hb-fresh>
     </div>
   </hb-panel>
   <hb-panel title="Онбординг" tip="Этап онбординга по счётчикам фильтра «Онбординг», всего 212.">
@@ -64,7 +65,7 @@
       <hb-option>Prime Realty</hb-option><hb-option>Alma Invest</hb-option><hb-option>Kim Estate</hb-option><hb-option>Orlov Estate</hb-option><hb-option>Emirates Homes LLC</hb-option><hb-option>Без компании</hb-option>
     </hb-filter>
     <hb-filter label="Статус" all="Любой статус" multi data-l-field="status">
-      <hb-option count="149" value="active">Активен</hb-option><hb-option count="9" value="blocked">Заблокирован</hb-option><hb-option count="5" value="off">Отключён</hb-option><hb-option count="48" value="pending">Ожидает</hb-option><hb-option count="1" value="suspended">Приостановлен</hb-option>
+      <hb-option count="149" value="active">Активен</hb-option><hb-option count="9" value="blocked">Вход закрыт</hb-option><hb-option count="5" value="off">Отключён</hb-option><hb-option count="48" value="pending">Ожидает</hb-option><hb-option count="1" value="suspended">Приостановлен</hb-option>
     </hb-filter>
     <hb-filter label="Ответственный" all="Все ответственные" data-l-field="resp">
       <hb-option>Не назначен</hb-option><hb-option>Анна Мельник</hb-option><hb-option>Марина Ли</hb-option><hb-option>Тимур Сайфуллин</hb-option>
@@ -96,7 +97,7 @@
     <hb-col key="reg" label="Регистрация" width="110px" data-off></hb-col>
     <hb-row key="a1" data-ent="agent:usr_a1c9f2" open="a-card-1">
       <hb-cell sort="Ирина Соколова"><span class="hbct__l1" data-f="$.name" data-f-as="text">Ирина Соколова</span><span class="hbct__l2">Prime Realty · Руководитель</span></hb-cell>
-      <hb-cell><hb-badge tone="ok" data-f="$.status">Активен</hb-badge></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.status">Активен</hb-badge><span class="hbct__l2" data-show-if="$.status=blocked; $.clients!=0">клиентов без агента: <span data-ag-left></span></span></hb-cell>
       <hb-cell sort="2026-12-12"><span class="hbct__l1">12.12.2026</span><span class="hbct__l2">2 дн. назад</span></hb-cell>
       <hb-cell><span class="hbct__l1">2 из 3 в работе</span><span class="hbct__l2">1 дубль</span></hb-cell>
       <hb-cell sort="2026-12-13T09:12"><span class="hbct__l1" data-f="$.touchTxt" data-f-as="text">13.12.2026 09:12</span><hb-badge tone="ok" data-show-if="$.parsed=1">Разобрано</hb-badge><button type="button" class="btn btn--s" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed!=1" data-act="$.parsed=1; log:$|note|check|sys|Разобрано|Отмечено разобранным; toast:Разобрано: {$.name}">Отметить разобранным</button></hb-cell>
@@ -108,16 +109,16 @@
       <hb-cell sort="2026-09-01"><span class="hbct__l1">01.09.2026</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Ирина Соколова"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" open="a-write" data-roles="admin rpo mpo rm mi">Написать</hb-item>
-        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Заблокировать</hb-item>
+        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
         <hb-item icon="mail" open="a-pwd" data-roles="admin rpo mpo rm mi">Письмо для пароля</hb-item>
         <hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item>
         <hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item>
-        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Восстановить</hb-item>
+        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
       </hb-menu>
     </hb-row>
     <hb-row key="a2" data-ent="agent:usr_b7e310" open="a-card-2">
       <hb-cell sort="Марат Алиев"><span class="hbct__l1" data-f="$.name" data-f-as="text">Марат Алиев</span><span class="hbct__l2">Alma Invest</span></hb-cell>
-      <hb-cell><hb-badge tone="ok" data-f="$.status">Активен</hb-badge></hb-cell>
+      <hb-cell><hb-badge tone="ok" data-f="$.status">Активен</hb-badge><span class="hbct__l2" data-show-if="$.status=blocked; $.clients!=0">клиентов без агента: <span data-ag-left></span></span></hb-cell>
       <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12.2026</span><span class="hbct__l2">3 дн. назад</span></hb-cell>
       <hb-cell><span class="hbct__l1">3 из 3 в работе</span><span class="hbct__l2">отказов нет</span></hb-cell>
       <hb-cell sort="2026-12-11T16:20"><span class="hbct__l1" data-f="$.touchTxt" data-f-as="text">11.12.2026 16:20</span><hb-badge tone="ok" data-show-if="$.parsed=1">Разобрано</hb-badge><button type="button" class="btn btn--s" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed!=1" data-act="$.parsed=1; log:$|note|check|sys|Разобрано|Отмечено разобранным; toast:Разобрано: {$.name}">Отметить разобранным</button></hb-cell>
@@ -129,16 +130,16 @@
       <hb-cell sort="2026-11-14"><span class="hbct__l1">14.11.2026</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Марат Алиев"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" open="a-write" data-roles="admin rpo mpo rm mi">Написать</hb-item>
-        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Заблокировать</hb-item>
+        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
         <hb-item icon="mail" open="a-pwd" data-roles="admin rpo mpo rm mi">Письмо для пароля</hb-item>
         <hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item>
         <hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item>
-        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Восстановить</hb-item>
+        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
       </hb-menu>
     </hb-row>
     <hb-row key="a3" data-ent="agent:usr_c04d77" tone="warn" open="a-card-3">
       <hb-cell sort="Ольга Ким"><span class="hbct__l1" data-f="$.name" data-f-as="text">Ольга Ким</span><span class="hbct__l2">Kim Estate</span></hb-cell>
-      <hb-cell><hb-badge tone="err" data-f="$.status">Заблокирован</hb-badge></hb-cell>
+      <hb-cell><hb-badge tone="err" data-f="$.status">Вход закрыт</hb-badge><span class="hbct__l2" data-show-if="$.status=blocked; $.clients!=0">клиентов без агента: <span data-ag-left></span></span></hb-cell>
       <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span><span class="hbct__l2">4 дн. назад</span></hb-cell>
       <hb-cell><span class="hbct__l1">2 из 2 в работе</span><span class="hbct__l2">отказов нет</span></hb-cell>
       <hb-cell sort="2026-12-09T12:05"><span class="hbct__l1" data-f="$.touchTxt" data-f-as="text">09.12.2026 12:05</span><hb-badge tone="ok" data-show-if="$.parsed=1">Разобрано</hb-badge><button type="button" class="btn btn--s" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed!=1" data-act="$.parsed=1; log:$|note|check|sys|Разобрано|Отмечено разобранным; toast:Разобрано: {$.name}">Отметить разобранным</button></hb-cell>
@@ -150,7 +151,7 @@
       <hb-cell sort="2026-08-20"><span class="hbct__l1">20.08.2026</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Ольга Ким"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" open="a-write" data-roles="admin rpo mpo rm mi">Написать</hb-item>
-        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended">Восстановить</hb-item>
+        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
         <hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item>
         <hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item>
       </hb-menu>
@@ -169,11 +170,11 @@
       <hb-cell sort="2026-06-03"><span class="hbct__l1">03.06.2026</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Денис Орлов"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" open="a-write" data-roles="admin rpo mpo rm mi">Написать</hb-item>
-        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Заблокировать</hb-item>
+        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
         <hb-item icon="mail" open="a-pwd" data-roles="admin rpo mpo rm mi">Письмо для пароля</hb-item>
         <hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item>
         <hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item>
-        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Восстановить</hb-item>
+        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
       </hb-menu>
     </hb-row>
     <hb-row key="a5" data-ent="agent:usr_e55b19" open="a-card-5">
@@ -190,32 +191,32 @@
       <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12.2026</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Надежда Ершова"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" open="a-write" data-roles="admin rpo mpo rm mi">Написать</hb-item>
-        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Заблокировать</hb-item>
+        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
         <hb-item icon="mail" open="a-pwd" data-roles="admin rpo mpo rm mi">Письмо для пароля</hb-item>
         <hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item>
         <hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item>
-        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Восстановить</hb-item>
+        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
       </hb-menu>
     </hb-row>
     <hb-row key="a7" data-ent="agent:usr_8f21c4" data-live-only open="a-card-6">
-      <hb-cell sort="Анна Петрова"><span class="hbct__l1" data-f="$.name" data-f-as="text">Анна Петрова</span><span class="hbct__l2">Emirates Homes LLC · бывший партнёр</span><span class="hbct__l2"><a href="30-partnery-list.html">Также локальный партнёр</a></span></hb-cell>
+      <hb-cell sort="Ахмед Рашид"><span class="hbct__l1" data-f="$.name" data-f-as="text">Ахмед Рашид</span><span class="hbct__l2">Emirates Homes LLC · бывший партнёр</span><span class="hbct__l2"><a href="30-partnery-list.html">Также локальный партнёр</a></span></hb-cell>
       <hb-cell><hb-badge tone="ok" data-f="$.status">Активен</hb-badge></hb-cell>
       <hb-cell sort="2026-11-02"><span class="hbct__l1">02.11.2026</span><span class="hbct__l2">42 дн. назад</span></hb-cell>
       <hb-cell><span class="hbct__l1">0 из 1 в работе</span><span class="hbct__l2">клиент не на связи</span></hb-cell>
       <hb-cell sort="2026-12-14T08:30"><span class="hbct__l1" data-f="$.touchTxt" data-f-as="text">14.12.2026 08:30</span><hb-badge tone="ok" data-show-if="$.parsed=1">Разобрано</hb-badge><button type="button" class="btn btn--s" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed!=1" data-act="$.parsed=1; log:$|note|check|sys|Разобрано|Отмечено разобранным; toast:Разобрано: {$.name}">Отметить разобранным</button></hb-cell>
-      <hb-cell><span class="hbct__l1" data-f="$.phone" data-f-as="text">+971 50 000 00 31</span><span class="hbct__l2" data-f="$.email" data-f-as="text">anna.petrova@example.com</span></hb-cell>
+      <hb-cell><span class="hbct__l1" data-f="$.phone" data-f-as="text">+971 50 000 01 31</span><span class="hbct__l2" data-f="$.email" data-f-as="text">ahmed.rashid@example.com</span></hb-cell>
       <hb-cell><span class="hbct__l1">Зарегистрировался</span><span class="hbct__l2">нет договора</span></hb-cell>
       <hb-cell><span class="hbct__l1">Активности нет</span></hb-cell>
       <hb-cell><span class="hbct__l1">Вне онбординга</span><span class="hbct__l2">Переведён из партнёров</span></hb-cell>
       <hb-cell><span class="hbct__l1" data-f="$.resp" data-f-as="text">Не назначен</span></hb-cell>
       <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12.2026</span></hb-cell>
-      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Анна Петрова"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
+      <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Ахмед Рашид"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" open="a-write" data-roles="admin rpo mpo rm mi">Написать</hb-item>
-        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Заблокировать</hb-item>
+        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
         <hb-item icon="mail" open="a-pwd" data-roles="admin rpo mpo rm mi">Письмо для пароля</hb-item>
         <hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item>
         <hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item>
-        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended">Восстановить</hb-item>
+        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
       </hb-menu>
     </hb-row>
     <hb-row key="a6" data-ent="agent:usr_g4m0v8" open="a-card-staff">
@@ -232,10 +233,10 @@
       <hb-cell sort="2026-10-05"><span class="hbct__l1">05.10.2026</span></hb-cell>
       <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия агента Пётр Громов"><hb-item icon="rotate-ccw" data-roles="admin rpo mpo rm mi" data-show-if="$.parsed=1" data-act="$.parsed=0; log:$|note|rotate-ccw|sys|Возвращён в неразобранные|Отметка снята; toast:Возвращён в неразобранные: {$.name}">Вернуть в неразобранные</hb-item>
         <hb-item icon="message-circle" open="a-write" data-roles="admin rpo mpo rm mi">Написать</hb-item>
-        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Заблокировать</hb-item>
+        <hb-item icon="ban" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item>
         <hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item>
         <hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item>
-        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Восстановить</hb-item>
+        <hb-item icon="lock-open" open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended">Вернуть вход</hb-item>
       </hb-menu>
     </hb-row>
   </hb-col-table>
@@ -276,7 +277,7 @@
       <button slot="actions" type="button" class="btn btn--s" data-open="a-resp" data-roles="admin rpo mpo"><svg class="ic" aria-hidden="true"><use href="#i-user-cog"/></svg>Назначить ответственного</button>
     </hb-panel>
     <hb-panel title="Локальный партнёр" tip="Закреплённый партнёр: все заявки агента назначаются ему в Bitrix">
-      <hb-kv><hb-fact label="Партнёр" data-f="$.partner">Emirates Homes LLC (Анна Петрова)</hb-fact></hb-kv>
+      <hb-kv><hb-fact label="Партнёр" data-f="$.partner">Emirates Homes LLC (Ахмед Рашид)</hb-fact></hb-kv>
       <button slot="actions" type="button" class="btn btn--s" data-open="a-pin" data-roles="admin rpo mpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg>Закрепить партнёра</button>
     </hb-panel>
     <hb-panel title="Заявка за агента" tip="Записывает заявку клиента от имени агента; агенту уходит сообщение в его бота, если он подключён" data-roles="admin rpo mpo">
@@ -397,8 +398,8 @@
     <hb-panel title="История касаний" data-live-only><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="13 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="09:12"></hb-event></hb-day><hb-day label="8 декабря 2026"><hb-event type="key" icon="key-round" tone="in" title="Выдан ключ API" meta="Для выгрузки заявок" time="15:40"></hb-event></hb-day><hb-day label="20 ноября 2026"><hb-event type="bot" icon="send" tone="in" title="Подключён Telegram-бот" meta="Уведомления о заявках" time="11:05"></hb-event></hb-day><hb-day label="1 сентября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="10:30"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Письмо для пароля ушло на почту" time="10:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-write" data-roles="admin rpo mpo rm mi" data-show-if="$.status!=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Восстановить</button>
-  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="shield-check" open="a-unsuspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=suspended">Снять приостановку</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: irina.sokolova@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Заблокировать</hb-item></hb-menu>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
+  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="shield-check" open="a-unsuspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=suspended">Снять приостановку</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: irina.sokolova@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-bl" data-roles="admin rpo rm mi">В чёрный список</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
 </hb-drawer>
 
 <hb-drawer id="a-card-2" data-ent="agent:usr_b7e310" data-f-title="$.name" title="Марат Алиев" eyebrow="Агент" width="760">
@@ -479,18 +480,18 @@
     </hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-write" data-roles="admin rpo mpo rm mi" data-show-if="$.status!=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Восстановить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-live-only data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
   <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Скопировано: marat.aliev@example.com"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать почту</button>
 </hb-drawer>
 
 <hb-drawer id="a-card-3" data-ent="agent:usr_c04d77" data-f-title="$.name" title="Ольга Ким" eyebrow="Агент" width="760">
   <div class="stack">
     <hb-card-head bare>
-      <hb-badge slot="badges" tone="err" data-f="$.status">Заблокирован</hb-badge>
+      <hb-badge slot="badges" tone="err" data-f="$.status">Вход закрыт</hb-badge>
       <hb-fact label="Housebook User ID">usr_c04d77</hb-fact>
       <hb-fact label="Компания">Kim Estate</hb-fact>
     </hb-card-head>
-    <hb-notice tone="err" icon="ban" title="Агент заблокирован">Вход закрыт до восстановления. <hb-info-tip text="Восстановление возвращает вход в кабинет и пишется в журнал"></hb-info-tip></hb-notice>
+    <hb-notice tone="err" icon="ban" title="Вход закрыт">Открыть можно кнопкой «Вернуть вход». <hb-info-tip text="Восстановление возвращает вход в кабинет и пишется в журнал"></hb-info-tip></hb-notice>
     <hb-panel title="Личность" tip="Подтверждение финансистом. Ставит и снимает отметку только финансист и «Утверждение выплат» во вкладке «Деньги, Выплаты, Одобрение». Здесь отметка только показывается, кнопки нет ни у кого, включая полного администратора (сервер ему откажет)">
       <hb-kv><hb-fact label="Состояние">Не подтверждена</hb-fact></hb-kv>
     </hb-panel>
@@ -512,7 +513,7 @@
       <div class="stack stack--s"><p class="eyebrow">Кого пригласил</p><ul class="reftree"><li><div class="reftree__row"><span class="reftree__who"><span class="reftree__name">Артур Галиев</span><span class="note">Galiev Homes · карточки в демо нет</span></span></div></li></ul></div>
     </hb-panel>
   </div>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Восстановить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
   <button slot="foot" type="button" class="btn btn--danger" data-open="a-del" data-roles="admin rpo rm mi"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg>Удалить</button>
   <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Скопировано: olga.kim.agent@example.com"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать почту</button>
 </hb-drawer>
@@ -546,8 +547,8 @@
       <div class="stack stack--s"><p class="eyebrow">Кого пригласил</p><p class="note">Никого</p></div>
     </hb-panel>
   </div>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Восстановить</button>
-  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="shield-check" open="a-unsuspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=suspended">Снять приостановку</hb-item><hb-item icon="key-round" open="a-revoke" data-roles="admin rpo mpo rm mi">Отозвать ключ</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: denis.orlov@example.com">Скопировать почту</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Заблокировать</hb-item></hb-menu>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
+  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="shield-check" open="a-unsuspend" data-roles="admin rpo mpo rm mi" data-show-if="$.status=suspended">Снять приостановку</hb-item><hb-item icon="key-round" open="a-revoke" data-roles="admin rpo mpo rm mi">Отозвать ключ</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: denis.orlov@example.com">Скопировать почту</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
 </hb-drawer>
 
 <hb-drawer id="a-card-5" data-ent="agent:usr_e55b19" data-f-title="$.name" title="Надежда Ершова" eyebrow="Агент" width="760">
@@ -580,23 +581,23 @@
     </hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-write" data-roles="admin rpo mpo rm mi" data-show-if="$.status!=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Восстановить</button>
-  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="mail" open="a-pwd" data-roles="admin rpo mpo rm mi">Письмо для пароля</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: ershova.n@example.com">Скопировать почту</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Заблокировать</hb-item></hb-menu>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
+  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="mail" open="a-pwd" data-roles="admin rpo mpo rm mi">Письмо для пароля</hb-item><hb-item icon="copy" data-live-only data-act="toast:Скопировано: ershova.n@example.com">Скопировать почту</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
 </hb-drawer>
 
-<hb-drawer id="a-card-6" data-live-only data-ent="agent:usr_8f21c4" data-f-title="$.name" title="Анна Петрова" eyebrow="Агент" width="760">
+<hb-drawer id="a-card-6" data-live-only data-ent="agent:usr_8f21c4" data-f-title="$.name" title="Ахмед Рашид" eyebrow="Агент" width="760">
   <div class="stack">
     <hb-card-head bare>
       <hb-badge slot="badges" tone="ok" data-f="$.status">Активен</hb-badge>
       <hb-fact label="Housebook User ID">usr_8f21c4</hb-fact>
       <hb-fact label="Компания" data-f="$.company">Emirates Homes LLC</hb-fact>
-      <hb-fact label="Почта" data-f="$.email">anna.petrova@example.com</hb-fact>
+      <hb-fact label="Почта" data-f="$.email">ahmed.rashid@example.com</hb-fact>
       <hb-fact label="Соглашение">Не подписано</hb-fact>
     </hb-card-head>
     <hb-notice tone="ok" icon="user-cog" title="Переведена из локальных партнёров">Доступ партнёра закрыт, теперь это самостоятельный агент.</hb-notice>
     <hb-panel title="Профиль">
       <hb-kv two-cols>
-        <hb-fact label="Телефон" data-f="$.phone">+971 50 000 00 31</hb-fact><hb-fact label="Ответственный" data-f="$.resp">Не назначен</hb-fact>
+        <hb-fact label="Телефон" data-f="$.phone">+971 50 000 01 31</hb-fact><hb-fact label="Ответственный" data-f="$.resp">Не назначен</hb-fact>
       </hb-kv>
     </hb-panel>
     <hb-panel title="Личность" tip="Подтверждение финансистом. Здесь отметка только показывается.">
@@ -617,8 +618,8 @@
     <hb-panel title="История касаний"><hb-day-timeline label="История касаний" empty="Действий пока не было" data-events="$"><hb-day label="14 декабря 2026"><hb-event type="login" icon="log-in" tone="sys" title="Вход в кабинет" meta="Кабинет агента" time="07:58"></hb-event></hb-day><hb-day label="30 ноября 2026"><hb-event type="bot" icon="send" tone="in" title="Подключён Telegram-бот" meta="Уведомления о заявках" time="14:20"></hb-event></hb-day><hb-day label="2 сентября 2026"><hb-event type="contract" icon="file-text" tone="in" title="Подписан договор" meta="Соглашение с агентом" time="10:05"></hb-event><hb-event type="create" icon="plus" tone="in" title="Агент зарегистрирован" meta="Партнёр добавлен в список агентов" time="10:00"></hb-event></hb-day></hb-day-timeline></hb-panel>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-open="a-write" data-roles="admin rpo mpo rm mi" data-show-if="$.status!=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Восстановить</button>
-  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="copy" data-live-only data-act="toast:Скопировано: anna.petrova@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Заблокировать</hb-item></hb-menu>
+  <button slot="foot" type="button" class="btn btn--acc" data-open="a-restore" data-roles="admin rpo mpo rm mi" data-show-if="$.status=blocked,suspended"><svg class="ic" aria-hidden="true"><use href="#i-lock-open"/></svg>Вернуть вход</button>
+  <hb-menu slot="foot" icon-only label="Ещё действия" aria-label="Ещё действия: агент"><hb-item icon="copy" data-live-only data-act="toast:Скопировано: ahmed.rashid@example.com">Скопировать почту</hb-item><hb-item icon="trash-2" tone="danger" open="a-del" data-roles="admin rpo rm mi">Удалить</hb-item><hb-item icon="ban" tone="danger" open="a-block" data-roles="admin rpo mpo rm mi" data-show-if="$.status=active,pending,suspended">Закрыть вход</hb-item></hb-menu>
 </hb-drawer>
 
 <hb-drawer id="a-card-staff" data-ent="agent:usr_g4m0v8" data-f-title="$.name" title="Пётр Громов" eyebrow="Сотрудник компании" width="640">
@@ -650,9 +651,16 @@
   <button slot="foot" type="button" class="btn" data-live-only data-act="toast:Скопировано: petr.gromov@example.com"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать почту</button>
 </hb-drawer>
 
-<hb-confirm id="a-block" title="Заблокировать агента?" data-f-title="Заблокировать: {$.name}?" tone="danger" confirm="Заблокировать" data-roles="admin rpo mpo rm mi" data-act="$.status=blocked; log:$|status|ban|bad|Агент заблокирован|Вход закрыт; toast:Агент {$.name} заблокирован, статус в списке изменился"><p class="note">Если человек также локальный партнёр, эта роль останется: приостановите её в «Локальных партнёрах».</p>Агент потеряет вход, вернуть можно кнопкой «Восстановить». <hb-info-tip text="Статус запишется в журнал"></hb-info-tip></hb-confirm>
-<hb-confirm id="a-restore" title="Восстановить агента?" data-f-title="Восстановить: {$.name}?" confirm="Восстановить" data-roles="admin rpo mpo rm mi" data-act="$.status=active; log:$|status|lock-open|in|Агент восстановлен|Вход открыт, API работает; toast:Агент {$.name} восстановлен">Агент снова сможет входить в кабинет. Действие пишется в журнал.</hb-confirm>
-<hb-confirm id="a-suspend" title="Приостановить агента?" data-f-title="Приостановить: {$.name}?" tone="danger" confirm="Приостановить" data-roles="admin rpo mpo rm mi" data-act="$.status=suspended; log:$|status|pause|bad|Агент приостановлен|Агент и его API приостановлены; toast:Агент {$.name} приостановлен">Агент и его API будут приостановлены. Обратимо кнопкой «Восстановить».</hb-confirm>
+<hb-modal id="a-block" title="Закрыть вход?" data-f-title="Закрыть вход: {$.name}?" size="s" stack data-roles="admin rpo mpo rm mi">
+  <p class="note">Агент не сможет войти. <span data-ag-keep></span></p>
+  <div data-ag-box data-label="Передать на время" data-optional></div>
+  <hb-textarea id="ab-why" label="Причина" rows="3" required></hb-textarea>
+  <p class="note">Если человек также локальный партнёр, эта роль останется: закрыть её можно в «Локальных партнёрах».</p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-ag-go="block" data-hb-proxy disabled>Закрыть вход</button>
+</hb-modal>
+<hb-confirm id="a-restore" title="Вернуть вход?" data-f-title="Вернуть вход: {$.name}?" confirm="Вернуть вход" data-roles="admin rpo mpo rm mi" data-act="$.status=active; log:$|status|lock-open|in|Вход возвращён|Вход открыт, API работает; toast:Вход агента {$.name} открыт">Агент снова сможет входить в кабинет. Действие пишется в журнал.</hb-confirm>
+<hb-confirm id="a-suspend" title="Приостановить агента?" data-f-title="Приостановить: {$.name}?" tone="danger" confirm="Приостановить" data-roles="admin rpo mpo rm mi" data-act="$.status=suspended; log:$|status|pause|bad|Агент приостановлен|Агент и его API приостановлены; toast:Агент {$.name} приостановлен">Агент и его API будут приостановлены. Обратимо кнопкой «Вернуть вход».</hb-confirm>
 <hb-confirm id="a-unsuspend" title="Снять приостановку API?" confirm="Снять" data-roles="admin rpo mpo rm mi" data-act="$.status=active; log:$|status|lock-open|in|Приостановка снята|Приём заявок по API возобновлён; toast:Приостановка снята у {$.name}">Приём заявок по API возобновится сразу. <hb-info-tip text="Приостановку поставила система за превышение лимита приёма"></hb-info-tip></hb-confirm>
 <hb-modal id="a-revoke" title="Отозвать ключ API" size="s" stack data-roles="admin rpo mpo rm mi">
   <hb-notice tone="err" icon="triangle-alert" title="Необратимо">Ключ перестанет работать сразу, без замены. <hb-info-tip text="Новый ключ выдаётся только заново. Действие пишется в журнал"></hb-info-tip></hb-notice>
@@ -661,13 +669,25 @@
   <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-act="$.keyRevoked=1; log:$|api|key-round|bad|Ключ API отозван|Ключ не работает, замены нет; toast:Ключ API отозван">Отозвать ключ</button>
 </hb-modal>
 
-<hb-confirm id="a-del" title="Удалить агента?" data-f-title="Удалить: {$.name}?" tone="danger" confirm="Удалить агента" word="УДАЛИТЬ" data-roles="admin rpo rm mi" data-act="$.status=off; $.deleted=1; $.exists=0; log:$|status|trash-2|bad|Агент удалён|Каскадное удаление записано в журнал; toast:Агент удалён">
-  <hb-notice tone="err" icon="trash-2" title="Необратимо">Агент удаляется вместе со всем связанным. <hb-info-tip text="Каскадом удаляются: карточка агента, его заявки, подборки, документ пользователя, учётная запись входа и карточки брокера; B2B-заявка в воронке закрывается. Штатного сотрудника и организацию кабинета локального партнёра удалить нельзя: это делается в «Система, Сотрудники и роли»"></hb-info-tip></hb-notice>
-</hb-confirm>
+<hb-modal id="a-del" title="Удалить агента?" data-f-title="Удалить: {$.name}?" size="s" stack data-roles="admin rpo rm mi">
+  <hb-notice tone="err" icon="trash-2" title="Вернуть нельзя">Сотрутся карточка агента, его заявки, подборки, учётная запись и вход в кабинет. <span data-ag-have></span></hb-notice>
+  <div data-ag-box data-label="Кому передать клиентов"></div>
+  <hb-textarea id="a-del-why" label="Причина" rows="3" required></hb-textarea>
+  <hb-text-field id="a-del-word" label="Напишите УДАЛИТЬ" required></hb-text-field>
+  <p class="note" data-ag-soft>Нужно только закрыть вход? <button type="button" class="btn btn--s btn--link" data-hb-close data-open="a-block">Закрыть вход</button>, клиенты останутся за агентом.</p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-ag-go="del" data-hb-proxy disabled>Удалить агента</button>
+</hb-modal>
 
-<hb-confirm id="a-bl" title="Удалить агента и внести в чёрный список?" data-f-title="Удалить и внести в чёрный список: {$.name}?" tone="danger" confirm="Удалить и внести" word="УДАЛИТЬ" data-roles="admin rpo rm mi" data-act="$.status=off; $.blacklist=1; $.deleted=1; $.exists=0; log:$|status|ban|bad|Агент в чёрном списке|Повторная регистрация закрыта; toast:Агент {$.name} внесён в чёрный список">
-  <hb-notice tone="err" icon="ban" title="Необратимо">Агент удаляется, повторная регистрация с этими данными закрыта. <hb-info-tip text="То же, что обычное удаление, плюс запись в чёрный список"></hb-info-tip></hb-notice>
-</hb-confirm>
+<hb-modal id="a-bl" title="Удалить агента и внести в чёрный список?" data-f-title="Удалить и внести в чёрный список: {$.name}?" size="s" stack data-roles="admin rpo rm mi">
+  <hb-notice tone="err" icon="trash-2" title="Вернуть нельзя">Сотрутся карточка агента, его заявки, подборки и вход в кабинет. Повторная регистрация с этими данными закроется. <span data-ag-have></span></hb-notice>
+  <div data-ag-box data-label="Кому передать клиентов"></div>
+  <hb-textarea id="a-bl-why" label="Причина" rows="3" required></hb-textarea>
+  <hb-text-field id="a-bl-word" label="Напишите УДАЛИТЬ" required></hb-text-field>
+  <p class="note" data-ag-soft>Нужно только закрыть вход? <button type="button" class="btn btn--s btn--link" data-hb-close data-open="a-block">Закрыть вход</button>, клиенты останутся за агентом.</p>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-ag-go="bl" data-hb-proxy disabled>Удалить агента</button>
+</hb-modal>
 
 <hb-modal id="a-edit-name" title="ФИО агента" size="s" stack data-roles="admin rpo mpo rm mi">
   <hb-text-field id="ae-name" label="ФИО" data-f="$.name" required></hb-text-field>
@@ -707,7 +727,7 @@
 </hb-modal>
 
 <hb-modal id="a-pin" title="Закрепить партнёра" size="s" stack data-roles="admin rpo mpo rm mi">
-  <hb-select id="ap-partner" label="Локальный партнёр" data-f="$.partner" required placeholder="Выберите партнёра"><hb-option>Анна Петрова (ОАЭ)</hb-option><hb-option>Сергей Ким (Таиланд)</hb-option><hb-option>Ольга Ким (Испания)</hb-option></hb-select>
+  <hb-select id="ap-partner" label="Локальный партнёр" data-f="$.partner" required placeholder="Выберите партнёра"><hb-option>Ахмед Рашид (ОАЭ)</hb-option><hb-option>Сомчай Вонг (Таиланд)</hb-option><hb-option>Карлос Руис (Испания)</hb-option></hb-select>
   <hb-notice tone="ok" icon="info">Заявки агента пойдут этому партнёру в Bitrix. <hb-info-tip text="Закрепление можно снять"></hb-info-tip></hb-notice>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#ap-partner; $.partner={#ap-partner}; log:$|partner|map-pin|in|Партнёр закреплён|{#ap-partner}; toast:Партнёр закреплён: {#ap-partner}">Закрепить</button>
@@ -812,7 +832,7 @@
   <hb-notice tone="warn" icon="triangle-alert" title="Сводка активности не загрузилась">Чипы активности и воронка могут быть неточными.</hb-notice>
   <hb-notice tone="warn" icon="triangle-alert" title="Сотрудники компаний не прочитались">В списке только компании, строки сотрудников не показаны.</hb-notice>
   <p class="note">Результаты действий.</p>
-  <hb-notice tone="ok" icon="check" title="Агент заблокирован">Вернуть можно кнопкой «Восстановить».</hb-notice>
+  <hb-notice tone="ok" icon="check" title="Вход закрыт">Вернуть можно кнопкой «Вернуть вход».</hb-notice>
   <hb-notice tone="err" icon="circle-alert" title="Нет права">Сервер отказал в действии. <hb-info-tip text="Право выдаёт руководитель партнёрского отдела"></hb-info-tip></hb-notice>
   <hb-notice tone="err" icon="circle-alert" title="Агента удалить нельзя">Это штатный сотрудник или кабинет партнёра. <hb-info-tip text="Штатного сотрудника и организацию кабинета локального партнёра удаляют в «Система, Сотрудники и роли»"></hb-info-tip></hb-notice>
 </div>
@@ -822,7 +842,7 @@
 <h2>Что на макете</h2>
 <ul>
   <li>Права: смотреть список, фильтры, карточку агента и карточку сотрудника компании - страница и шторки a-card-*, a-card-staff, admin rpo mpo rm mar mi; у МАР всё только на просмотр, кнопок действий нет, профиль без правки (data-view mar).</li>
-  <li>Права: Заблокировать / Восстановить - пункты меню строки, кнопки шторки, окна a-block и a-restore, admin rpo mpo rm mi.</li>
+  <li>Права: Закрыть вход / Вернуть вход - пункты меню строки, кнопки шторки, окна a-block и a-restore, admin rpo mpo rm mi.</li>
   <li>Права: Приостановить / Восстановить, Снять приостановку API, Отозвать ключ API (необратимо, окно a-revoke с предупреждением) - окна a-suspend, a-unsuspend, a-revoke, admin rpo mpo rm mi.</li>
   <li>Права: Изменить контакты агента - окно a-contacts, admin rpo mpo rm mi; служебный перечень partner_contact_editors назван в подсказке «i» блока «Профиль», сервер отказывает не из перечня.</li>
   <li>Права: показать код договора или дополнения с обязательной причиной и записью в журнал - окно a-otp, admin rpo mpo rm mi.</li>
@@ -953,6 +973,77 @@ document.addEventListener("hb-live-ready", function () {
   if (!row && name) row = Array.prototype.filter.call(document.querySelectorAll('.hbct__row[data-open^="a-card"]'), function (r) { return r.textContent.indexOf(name) >= 0; })[0];
   if (row) setTimeout(function () { (row.querySelector(".hbct__l1") || row).click(); }, 200);
 });
+</script>
+<script>
+/* закрытие входа и удаление агента: видно, сколько клиентов на нём, и кому они уходят */
+(function () {
+  var MODS = { "a-block": "block", "a-del": "del", "a-bl": "bl" };
+  function L() { return window.HBLive; }
+  function g(e, f) { var v = L().get(e, f); return v == null ? "" : String(v); }
+  function open_() { var list = [].slice.call(document.querySelectorAll("dialog[open]")).filter(function (d) { return MODS[d.id]; }); return list[list.length - 1]; }
+  function field(d, sel) { var n = d.querySelector(sel); return n && (n.matches("input,textarea") ? n : n.querySelector("input,textarea")); }
+  function who() { return Object.keys(window.HBLIVE_DATA.seed).filter(function (e) { return /^staff:/.test(e) && /^(rpo|mpo|full)$/.test(g(e, "subrole")) && g(e, "exists") !== "0" && g(e, "status") === "active"; }).map(function (e) { return g(e, "name"); }); }
+  function chosen(d) { var cs = d.querySelector("[data-ag-box] .cs"); return cs ? String(window.HB.selectValue(cs) || "") : ""; }
+  function count(d) { return +g(d.getAttribute("data-live-ctx"), "clients") || 0; }
+  function sync() {
+    var d = open_();
+    if (!d) return;
+    var mode = MODS[d.id], n = count(d), go = d.querySelector("[data-ag-go]"), why = field(d, "hb-textarea, textarea").value.trim();
+    var ok = !!why;
+    if (mode !== "block") ok = ok && (!n || !!chosen(d)) && field(d, "#" + d.id + "-word").value.trim() === "УДАЛИТЬ";
+    var label = mode === "block" ? "Закрыть вход" : (n && chosen(d) !== null ? "Передать " + n + " и удалить" : "Удалить агента");
+    if (mode === "bl") label = n ? "Передать " + n + " и удалить в чёрный список" : "Удалить и внести в список";
+    if (go.textContent !== label) go.textContent = label;
+    go.disabled = !ok;
+  }
+  function show() {
+    var d = open_();
+    if (!d) return;
+    var n = count(d), box = d.querySelector("[data-ag-box]"), keep = d.querySelector("[data-ag-keep]"), have = d.querySelector("[data-ag-have]");
+    if (keep) keep.textContent = n ? "Клиентов в работе: " + n + ", они останутся за агентом." : "Клиентов в работе нет.";
+    if (have) have.textContent = n ? "Клиентов в работе: " + n + "." : "Клиентов в работе нет.";
+    var opt = box.hasAttribute("data-optional");
+    box.innerHTML = n ? '<hb-select label="' + box.getAttribute("data-label") + '" placeholder="' + (opt ? "Не передавать" : "Выберите сотрудника") + '"' + (opt ? "" : " required") + ">" + who().map(function (x) { return '<hb-option value="' + x + '">' + x + "</hb-option>"; }).join("") + "</hb-select>" : "";
+    var soft = d.querySelector("[data-ag-soft]"); if (soft) soft.hidden = !n;
+    [].forEach.call(d.querySelectorAll("textarea, input[type=text]"), function (i) { i.value = ""; });
+    setTimeout(sync, 60);
+  }
+  function moved() {
+    var box = document.getElementById("ag-moved");
+    if (!box || !window.HBLive) return;
+    document.querySelectorAll("[data-ag-left]").forEach(function (n) { var r = n.closest("[data-ent]"), v = r ? g(r.getAttribute("data-ent"), "clients") : ""; if (n.textContent !== v) n.textContent = v; });
+    var list = Object.keys(window.HBLIVE_DATA.seed).filter(function (e) { return /^agent:/.test(e) && g(e, "movedTo"); });
+    var html = list.map(function (e) { return '<hb-notice tone="ok" icon="check" title="Клиенты переданы: ' + window.HB.esc(g(e, "movedTo")) + '">От агента ' + window.HB.esc(g(e, "name") || (g(e, "first") + " " + g(e, "last"))) + ", клиентов: " + window.HB.esc(g(e, "movedN")) + ".</hb-notice>"; }).join("");
+    box.hidden = !list.length;
+    if (box.getAttribute("data-html") !== html) { box.setAttribute("data-html", html); box.innerHTML = html; }
+  }
+  document.addEventListener("hb-live-ready", moved);
+  document.addEventListener("hb-live-applied", moved);
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t.closest) return;
+    if (t.closest('[open="a-block"], [open="a-del"], [open="a-bl"], [data-open="a-block"], [data-open="a-del"], [data-open="a-bl"], [role=menuitem]')) setTimeout(show, 90);
+    var go = t.closest("[data-ag-go]");
+    if (go && !go.disabled) {
+      var d = go.closest("dialog"), e = d.getAttribute("data-live-ctx"), mode = go.getAttribute("data-ag-go"), n = count(d), to = chosen(d);
+      var why = field(d, "hb-textarea, textarea").value.trim().replace(/[;|{}]/g, ",");
+      var meta = "Причина: " + why + (to ? ". Клиенты (" + n + ") переданы: " + to : n ? ". Клиенты (" + n + ") остались за агентом" : "");
+      var ops = [];
+      if (to) ops.push(e + ".movedTo=" + to, e + ".movedN=" + n, e + ".clients=0");
+      if (mode === "block") ops.push(e + ".status=blocked", "log:" + e + "|status|ban|bad|Вход закрыт|" + meta, "toast:Вход агента закрыт");
+      else {
+        ops.push(e + ".status=off", e + ".deleted=1", e + ".exists=0");
+        if (mode === "bl") ops.push(e + ".blacklist=1");
+        ops.push("log:" + e + "|status|trash-2|bad|" + (mode === "bl" ? "Агент удалён и внесён в чёрный список" : "Агент удалён") + "|" + meta, "toast:Агент удалён" + (to ? ", клиенты переданы: " + to : ""));
+      }
+      L().run(ops.join("; "), d);
+      if (d.open) d.close();
+      setTimeout(moved, 80);
+    }
+    setTimeout(sync, 60);
+  }, true);
+  ["input", "change", "keyup"].forEach(function (n) { document.addEventListener(n, function () { setTimeout(sync, 20); }, true); });
+})();
 </script>
 </body>
 </html>

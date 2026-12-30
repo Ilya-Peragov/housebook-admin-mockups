@@ -9,7 +9,28 @@
   <button type="button" class="btn btn--acc" data-open="new-material" data-roles="admin rm mar smm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Создать материал</button>
 </div>
 
-<hb-notice tone="err" icon="alert-triangle" title="Publora не отвечает с 09:12" data-roles="admin rm mar" data-show-if="mkconn:publora.status=down">Публикации в соцсети ждут восстановления сервиса.<a slot="action" class="btn btn--s" href="71-marketing-ops.html" data-roles="admin rm mar">Подключения</a></hb-notice>
+<hb-panel title="Сегодня выходит" tip="Публикации через сервис и ручные выходы на сегодня, по времени." data-roles="admin rm mar smm">
+  <hb-badge slot="actions" tone="muted" data-cnt-now="mat.outDay=today&mat.pub!=done">3</hb-badge>
+  <hb-col-table id="today-out" label="Выходит сегодня" min-width="320px">
+    <hb-col key="what" label="Материал" primary width="minmax(200px, 1.4fr)"></hb-col>
+    <hb-col key="state" label="" width="200px"></hb-col>
+    <hb-col key="go" label="" width="250px"></hb-col>
+    <template data-repeat="mat|outDay=today&pub!=done" data-repeat-sort="outAt"><hb-row data-ent="$" key="{$}">
+      <hb-cell><a class="hbct__l1" href="63-marketing-publish.html" data-f="$.title" data-f-as="text">-</a><span class="hbct__l2"><b data-f="$.outAt" data-f-as="text">-</b> <span data-f="$.where" data-f-as="text">-</span></span></hb-cell>
+      <hb-cell><span data-show-if="$.route=auto"><hb-badge tone="muted" icon="send">Выйдет само</hb-badge></span><span data-show-if="$.route=manual"><hb-badge tone="info" icon="smartphone">Вручную</hb-badge><span class="hbct__l2">выложить с телефона</span></span><span data-show-if="$.route=thai; mkacct:a4.status=reconnect"><hb-badge tone="warn" icon="alert-triangle">Нет входа</hb-badge><span class="hbct__l2">аккаунт просит войти</span></span><span data-show-if="$.route=thai; mkacct:a4.status!=reconnect"><hb-badge tone="muted" icon="send">Выйдет само</hb-badge></span></hb-cell>
+      <hb-cell><span class="row--gap" data-show-if="$.route=manual" data-roles="admin rm smm"><button type="button" class="btn btn--s" data-act="toast:Слайды скачаны"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Скачать</button><button type="button" class="btn btn--s" data-act="$.pub=done; $.stage=result; $.label=0; $.changed=Сегодня; log:$|publish|check|in|Выход отмечен|Выложено вручную; toast:Выход отмечен; undo">Отметить выход</button></span></hb-cell>
+    </hb-row></template>
+  </hb-col-table>
+  <p class="note" data-today-none hidden></p>
+  <div hidden><template data-repeat="mat|outDay=tomorrow,later"><span data-today-next="{$}"></span></template></div>
+  <p class="note">Завтра: <span data-cnt-now="mat.outDay=tomorrow&mat.pub!=done">0</span>. Позже: <span data-cnt-now="mat.outDay=later&mat.pub!=done">0</span>. <a href="62-marketing-plan.html">План</a></p>
+</hb-panel>
+
+<hb-notice tone="err" icon="alert-triangle" title="Publora не отвечает с 09:12" data-roles="admin rm mar smm" data-show-if="mkconn:publora.status=down">Публикации в соцсети ждут восстановления сервиса.<a slot="action" class="btn btn--s" href="71-marketing-ops.html" data-roles="admin rm mar">Подключения</a></hb-notice>
+<hb-notice tone="warn" icon="alert-triangle" title="Telegram «Housebook Thai» просит войти заново" data-roles="admin rm mar smm" data-show-if="mkacct:a4.status=reconnect">
+  <span data-show-if="mat:pub-s5.pub=planned">Не выйдет пост «<span data-f="mat:pub-s5.title" data-f-as="text">Пхукет: виллы у пляжа Банг Тао</span>», <span data-f="mat:pub-s5.outDate" data-f-as="text">14.12</span> в <span data-f="mat:pub-s5.outAt" data-f-as="text">19:00</span>. </span><span data-roles="rm mar smm">Войти может администратор Анна Петрова. </span><span data-roles="admin">Вход - в сервисе Publora. </span><span data-show-if="mkacct:a4.asked=1">Просьба отправлена.</span>
+  <span slot="action" class="row--gap"><button type="button" class="btn btn--s" data-roles="rm mar smm" data-show-if="mkacct:a4.asked!=1" data-act="mkacct:a4.asked=1; log:mkacct:a4|ops|send|sys|Просьба войти в аккаунт|Telegram Housebook Thai; toast:Просьба отправлена: дело появилось на Сводке у администратора">Попросить войти</button><a class="btn btn--s" data-roles="admin" href="71-marketing-ops.html">Где войти</a><a class="btn btn--s" data-show-if="mat:pub-s5.pub=planned" href="63-marketing-publish.html#show-send">Показать пост</a></span>
+</hb-notice>
 <hb-notice tone="warn" icon="alert-triangle" title="Израсходовано больше 80% потолка" data-roles="admin rm mar" data-show-if="mkcfg:spend.over=1">Сборки идут до потолка месяца.<a slot="action" class="btn btn--s" href="71-marketing-ops.html" data-roles="admin rm mar">Расходы</a></hb-notice>
 
 <hb-panel title="Что ждёт меня" tip="Строка с нулём не рисуется. 200 и больше показывается как «200+»." data-roles="admin rm mar smm">
@@ -232,5 +253,5 @@
 </section>
 
 </div></main></div>
-<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (расхождений не найдено) ; нужны компоненты: HbProgress (ход сборки), HbTile (плитки материалов и разделов), HbDisclose («Куда и когда») ; не исправить: нет -->
+<script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><script src="_shared/mkt-out.js"></script><!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего (расхождений не найдено) ; нужны компоненты: HbProgress (ход сборки), HbTile (плитки материалов и разделов), HbDisclose («Куда и когда») ; не исправить: нет -->
 </body></html>

@@ -76,6 +76,7 @@
   <hb-panel title="Что проверяем">
     <p class="note">Сверьте имя, страну банка и шлюз. <hb-info-tip text="Имя владельца счёта с документом личности, страну банка с каналом коридора, назначение шлюза с основанием шлюзового порядка."></hb-info-tip></p>
     <hb-notice tone="warn" title="Счёт есть у других участников" icon="triangle-alert">Совпадение с PT-1077 и AG-2234. <hb-info-tip text="Совпадение бывает честным (семья, один офис), поэтому оно не запрет, а требование разобрать и отметить разбор."></hb-info-tip></hb-notice>
+    <hb-notice tone="warn" icon="phone" title="Счёт сменился">Позвоните партнёру по прежнему телефону, потом подтверждайте.</hb-notice>
     <hb-kv>
       <hb-fact label="Участник"><span data-f="$.name" data-f-as="text">Emirates Homes LLC (PT-1042)</span></hb-fact>
       <hb-fact label="Коридор"><span data-f="$.corridor" data-f-as="text">ОАЭ</span></hb-fact>
@@ -85,14 +86,16 @@
       <hb-fact label="Кто получатель">юридическое лицо</hb-fact>
       <hb-fact label="Что изменилось"><span data-f="$.changed" data-f-as="text">затронуты имя, банк или страна: нужна повторная сверка личности</span></hb-fact>
       <hb-fact label="Владелец счёта"><span data-f="$.holder" data-f-as="text">Emirates Homes LLC</span></hb-fact>
-      <hb-fact label="Банк"><span data-f="$.bank" data-f-as="text">Emirates Example Bank</span></hb-fact>
+      <hb-fact label="Банк"><span data-f="$.bank" data-f-as="text">Emirates Example Bank</span><span class="hbct__l2"><s>Gulf Example Bank</s>, прежний</span></hb-fact>
       <hb-fact label="Страна банка"><span data-f="$.country" data-f-as="text">AE</span></hb-fact>
       <hb-fact label="Адрес получателя">Office 12, Example Tower, Dubai</hb-fact>
-      <hb-fact label="IBAN">AE00 0000 0000 0000 0000 000</hb-fact>
+      <hb-fact label="IBAN">AE00 0000 0000 0000 0000 000<span class="hbct__l2"><s>AE00 0000 0000 0000 0000 119</s>, прежний</span></hb-fact>
+      <hb-fact label="Кто сменил счёт">сам партнёр, 11.12.2026, 17:20</hb-fact>
+      <hb-fact label="Телефон до смены"><a href="tel:+971 50 000 00 42">+971 50 000 00 42</a></hb-fact>
       <hb-fact label="SWIFT или BIC">EXAMAEAD</hb-fact>
       <hb-fact label="Номер счёта">не указан</hb-fact>
       <hb-fact label="Юридическое лицо">Emirates Homes LLC</hb-fact>
-      <hb-fact label="Свидетельство счёта">https://docs.example.com/own/pt1042.pdf</hb-fact>
+      <hb-fact label="Справка банка по новому счёту">https://docs.example.com/own/pt1042.pdf</hb-fact>
     </hb-kv>
   </hb-panel>
   <hb-notice tone="ok" icon="circle-check" title="Версия решена" data-live-only data-show-if="$.review=verified,rejected">Решение: <span data-f="$.review" data-f-as="label">-</span>. Основание: <span data-f="$.basis" data-f-as="text">-</span>.</hb-notice>
@@ -105,9 +108,10 @@
         <hb-check label="ОАЭ: через лицензированного брокера" checked data-roles="admin fin compl"></hb-check>
         <hb-check label="Таиланд: через шлюз" checked data-roles="admin fin compl"></hb-check>
         <hb-check label="Турция: прямая выплата" checked data-roles="admin fin compl"></hb-check></fieldset>
-      <hb-check label="Совпадение счёта разобрано" data-roles="admin fin compl"></hb-check>
+      <hb-check label="Совпадение счёта разобрано" data-need data-roles="admin fin compl"></hb-check>
+      <hb-check label="Партнёр подтвердил смену по прежнему телефону" data-need data-roles="admin fin compl"></hb-check>
       <div class="row--gap">
-        <button type="button" class="btn btn--acc" data-open="pa-ask-verify" data-roles="admin fin compl" data-act="need:#pv-why,#pv-link; $.basis=#pv-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить</button>
+        <button type="button" class="btn btn--acc" data-open="pa-ask-verify" data-roles="admin fin compl" data-gate data-act="need:#pv-why,#pv-link; $.basis=#pv-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить</button>
         <button type="button" class="btn btn--danger" data-open="pa-ask-reject" data-roles="admin fin compl" data-act="need:#pv-why; $.basis=#pv-why"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отклонить</button>
       </div>
     </div>
@@ -124,14 +128,15 @@
   </hb-panel>
   <hb-switch label="Открыть следующую" hint="Не откроется, если аудит дал предупреждение." checked></hb-switch>
   </div>
-  <button slot="foot" type="button" class="btn" data-open="pa-view" data-act="toast:Предыдущей записи в очереди нет">Предыдущая</button>
-  <button slot="foot" type="button" class="btn" data-open="pa-view" data-act="toast:Следующая запись очереди открыта">Следующая</button>
+  <button slot="foot" type="button" class="btn" data-hb-proxy data-pa-nav="-1">Предыдущая</button>
+  <button slot="foot" type="button" class="btn" data-hb-proxy data-pa-nav="1">Следующая</button>
 </hb-drawer>
 
 <hb-drawer id="pa-acc" title="Проверка реквизитов" eyebrow="Ирина Соколова" width="640">
   <div class="stack">
   <hb-panel title="Что проверяем">
     <p class="note">Сверьте имя, страну банка и шлюз. <hb-info-tip text="Имя владельца счёта с документом личности, страну банка с каналом коридора, назначение шлюза с основанием шлюзового порядка."></hb-info-tip></p>
+    <hb-notice tone="warn" icon="phone" title="Счёт сменился">Позвоните партнёру по прежнему телефону, потом подтверждайте.</hb-notice>
     <hb-kv>
       <hb-fact label="Участник"><span data-f="$.name" data-f-as="text">Ирина Соколова (AG-2210)</span></hb-fact>
       <hb-fact label="Коридор"><span data-f="$.corridor" data-f-as="text">Казахстан</span></hb-fact>
@@ -144,21 +149,25 @@
       <hb-fact label="Банк"><span data-f="$.bank" data-f-as="text">Example Bank Kazakhstan</span></hb-fact>
       <hb-fact label="Страна банка"><span data-f="$.country" data-f-as="text">KZ</span></hb-fact>
       <hb-fact label="Адрес получателя">Алматы, ул. Примерная, 1</hb-fact>
-      <hb-fact label="IBAN">KZ00 0000 0000 0000 4821</hb-fact>
+      <hb-fact label="IBAN">KZ00 0000 0000 0000 4821<span class="hbct__l2"><s>KZ00 0000 0000 0000 1150</s>, прежний</span></hb-fact>
       <hb-fact label="SWIFT или BIC">EXMPKZKA</hb-fact>
       <hb-fact label="Номер счёта">не указан</hb-fact>
       <hb-fact label="Юридическое лицо">не указано</hb-fact>
-      <hb-fact label="Свидетельство счёта">не приложено</hb-fact>
+      <hb-fact label="Кто сменил счёт">сам партнёр, 12.12.2026, 08:50</hb-fact>
+      <hb-fact label="Телефон до смены"><a href="tel:+7 700 000 00 31">+7 700 000 00 31</a></hb-fact>
+      <hb-fact label="Свидетельство счёта"><span data-hide-if="$.asked=1">не приложено</span><span data-live-only data-show-if="$.asked=1">запрошено у партнёра 14.12.2026</span></hb-fact>
     </hb-kv>
+    <div data-hide-if="$.asked=1" data-show-if="$.review=pending"><button type="button" class="btn btn--s" data-roles="admin fin compl" data-act="$.asked=1; log:$|payee|mail|in|Запрошена справка банка|Партнёру ушёл запрос; toast:Запрос справки отправлен партнёру">Запросить у партнёра</button></div>
   </hb-panel>
   <hb-notice tone="ok" icon="circle-check" title="Версия решена" data-live-only data-show-if="$.review=verified,rejected">Решение: <span data-f="$.review" data-f-as="label">-</span>. Основание: <span data-f="$.basis" data-f-as="text">-</span>.</hb-notice>
   <hb-panel title="Решение по версии" data-show-if="$.review=pending">
     <p class="note">Основание обязательно. <hb-info-tip text="Ссылка на свидетельство сверки личности обязательна там, где изменение затрагивает имя, банк или страну."></hb-info-tip></p>
     <div class="stack">
       <hb-text-field id="pc-why" label="Основание решения" required data-roles="admin fin compl"></hb-text-field>
-      <hb-link-field id="pc-link" label="Сверка личности" placeholder="https://" hint="Не нужна: сменился только счёт." data-roles="admin fin compl"></hb-link-field>
+      <hb-link-field id="pc-link" label="Справка банка по новому счёту" placeholder="https://" hint="Ссылка на полученную справку" required data-need data-roles="admin fin compl"></hb-link-field>
+      <hb-check label="Партнёр подтвердил смену по прежнему телефону" data-need data-roles="admin fin compl"></hb-check>
       <div class="row--gap">
-        <button type="button" class="btn btn--acc" data-open="pa-ask-verify" data-roles="admin fin compl" data-act="need:#pc-why; $.basis=#pc-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить</button>
+        <button type="button" class="btn btn--acc" data-open="pa-ask-verify" data-roles="admin fin compl" data-gate data-act="need:#pc-why,#pc-link; $.basis=#pc-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить</button>
         <button type="button" class="btn btn--danger" data-open="pa-ask-reject" data-roles="admin fin compl" data-act="need:#pc-why; $.basis=#pc-why"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отклонить</button>
       </div>
     </div>
@@ -175,8 +184,8 @@
   </hb-panel>
   <hb-switch label="Открыть следующую" hint="Не откроется, если аудит дал предупреждение." checked></hb-switch>
   </div>
-  <button slot="foot" type="button" class="btn" data-open="pa-acc" data-act="toast:Предыдущей записи в очереди нет">Предыдущая</button>
-  <button slot="foot" type="button" class="btn" data-open="pa-acc" data-act="toast:Следующая запись очереди открыта">Следующая</button>
+  <button slot="foot" type="button" class="btn" data-hb-proxy data-pa-nav="-1">Предыдущая</button>
+  <button slot="foot" type="button" class="btn" data-hb-proxy data-pa-nav="1">Следующая</button>
 </hb-drawer>
 
 <hb-drawer id="pa-hold" title="Проверка реквизитов" eyebrow="Siam Estate Co." width="640">
@@ -209,9 +218,9 @@
     <div class="stack">
       <hb-text-field id="ph-why" label="Основание решения" required data-roles="admin fin compl"></hb-text-field>
       <hb-link-field id="ph-link" label="Сверка личности" placeholder="https://" hint="Ссылка на документ проверки" required data-roles="admin fin compl"></hb-link-field>
-      <hb-check label="Совпадение счёта разобрано" data-roles="admin fin compl"></hb-check>
+      <hb-check label="Совпадение счёта разобрано" data-need data-roles="admin fin compl"></hb-check>
       <div class="row--gap">
-        <button type="button" class="btn btn--acc" data-open="pa-ask-verify" data-roles="admin fin compl" data-act="need:#ph-why,#ph-link; $.basis=#ph-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить</button>
+        <button type="button" data-gate class="btn btn--acc" data-open="pa-ask-verify" data-roles="admin fin compl" data-act="need:#ph-why,#ph-link; $.basis=#ph-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить</button>
         <button type="button" class="btn btn--danger" data-open="pa-ask-reject" data-roles="admin fin compl" data-act="need:#ph-why; $.basis=#ph-why"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Отклонить</button>
       </div>
     </div>
@@ -228,8 +237,8 @@
   </hb-panel>
   <hb-switch label="Открыть следующую" hint="Не откроется, если аудит дал предупреждение." checked></hb-switch>
   </div>
-  <button slot="foot" type="button" class="btn" data-open="pa-hold" data-act="toast:Предыдущей записи в очереди нет">Предыдущая</button>
-  <button slot="foot" type="button" class="btn" data-open="pa-hold" data-act="toast:Следующая запись очереди открыта">Следующая</button>
+  <button slot="foot" type="button" class="btn" data-hb-proxy data-pa-nav="-1">Предыдущая</button>
+  <button slot="foot" type="button" class="btn" data-hb-proxy data-pa-nav="1">Следующая</button>
 </hb-drawer>
 
 <hb-confirm id="pa-ask-verify" title="Подтвердить реквизиты?" data-f-title="Подтвердить реквизиты: {$.name}?" confirm="Подтвердить реквизиты" data-act="$.review=verified; log:$|payee|shield|in|Реквизиты подтверждены|Основание: {$.basis}; toast:Реквизиты подтверждены: по ним можно формировать выплату"><p>Получатель: <b data-f="$.holder" data-f-as="text">получатель</b>. Счёт: <b data-f="$.acct" data-f-as="text">счёт</b>, <span data-f="$.bank" data-f-as="text">банк</span>, валюта <span data-f="$.cur" data-f-as="text">USD</span>.</p><p>Последствие: по этим реквизитам можно будет платить (суммы берутся из начислений), запишется строка аудита.</p><hb-info-tip text="Подтверждать не может сам владелец записи и тот, кто её завёл."></hb-info-tip></hb-confirm>
@@ -280,4 +289,45 @@
 </div></main></div>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
 <!-- CHECK: строк прав 4/4, пунктов BIT-145 0/0, самописного: 0, исправлено: тон бейджа «error» (нет в библиотеке, рисовался зелёным) заменён на «err»; у плашки «Денежный контур не включён» убран несуществующий тон «neutral» ; нужны компоненты: нет ; не исправить: нет -->
+<script>
+/* «Подтвердить» открывается, когда отмечены звонок и разбор совпадения и есть справка банка */
+(function () {
+  function sync() {
+    document.querySelectorAll("#pa-acc, #pa-view, #pa-hold").forEach(function (host) {
+      var btn = host.querySelector("[data-gate]");
+      if (!btn) return;
+      var ok = [].every.call(host.querySelectorAll('input[type="checkbox"]'), function (c) {
+        var w = c.closest(".check"); return !w || !/разобрано|подтвердил смену/.test(w.textContent) || c.checked; });
+      var link = host.querySelector("#pc-link"), i = link && (link.matches("input") ? link : link.querySelector("input"));
+      if (i && !/^https:\/\/\S+/.test(i.value.trim())) ok = false;
+      if (btn.disabled === ok) btn.disabled = !ok;
+    });
+  }
+  ["input", "change", "click", "keyup"].forEach(function (n) { document.addEventListener(n, function () { setTimeout(sync, 30); }, true); });
+  document.addEventListener("hb-live-ready", sync);
+  document.addEventListener("hb-live-applied", sync);
+})();
+</script>
+<script>
+/* «Следующая» и «Предыдущая» ходят по очереди ждущих решения, в порядке строк таблицы */
+(function () {
+  var Q = [["pa-view", "payee:PT-1042"], ["pa-acc", "payee:AG-2210"], ["pa-hold", "payee:PT-1077"]];
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-pa-nav]");
+    if (!b || !window.HBLive) return;
+    var d = b.closest("dialog"), step = +b.getAttribute("data-pa-nav"), i = -1, j;
+    Q.forEach(function (q, n) { if (d && (d.id === q[0] || d.closest("#" + q[0]))) i = n; });
+    if (i < 0) return;
+    for (j = i + step; j >= 0 && j < Q.length; j += step) if (window.HBLive.get(Q[j][1], "review") === "pending") break;
+    if (j < 0 || j >= Q.length) { window.HBLive.toast(step > 0 ? "Это последняя запись в очереди" : "Это первая запись в очереди"); return; }
+    var close = d.querySelector(".drawer__head > .x");
+    if (close) close.click();
+    var go = document.createElement("button");
+    go.type = "button"; go.hidden = true; go.setAttribute("data-open", Q[j][0]); go.setAttribute("data-hb-proxy", "");
+    document.body.appendChild(go);
+    /* если набрано основание, панель сначала спросит про закрытие: тогда следующую не открываем поверх */
+    setTimeout(function () { if (!d.open || d.classList.contains("is-closing")) go.click(); go.remove(); }, 450);
+  });
+})();
+</script>
 </body></html>

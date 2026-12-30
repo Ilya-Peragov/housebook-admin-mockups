@@ -14,10 +14,10 @@
 
 <hb-list-screen label="Отложили покупку">
   <hb-stat-filters slot="stats" label="Счётчики разговоров">
-    <hb-option data-l-filter="df-list|dconv,app,req,prj.status=waiting" data-cnt="dconv,app,req,prj.status=waiting" value="needs-answer" count="7" note="Клиент написал, мы ещё не ответили" tone="warn">Нужен наш ответ</hb-option>
+    <hb-option data-l-filter="df-list|dconv,app,req,prj.status=waiting" data-cnt="dconv,app,req,prj.status=waiting" value="needs-answer" count="7" note="Клиент написал, мы ещё не ответили" tone="warn" selected>Нужен наш ответ</hb-option>
     <hb-option data-l-filter="df-list|dconv,app,req,prj.today=1" data-cnt="dconv,app,req,prj.today=1" value="today" count="5" note="Назначенные действия на сегодня и просроченные">Связаться сегодня</hb-option>
     <hb-option data-l-filter="df-list|dconv,app,req,prj.status=postponed,pause,paused,deferred" data-cnt="dconv,app,req,prj.status=postponed,pause,paused,deferred" value="deferred" count="16" note="Клиент вернётся позже; в том числе заявки на паузе">Отложили покупку</hb-option>
-    <hb-option data-l-filter="df-list|" data-cnt="dconv,app,req,prj.status=waiting,work,postponed,pause,paused,deferred,closed,transferred" value="all" count="44" note="Разговоры и заявки на паузе" selected>Всего</hb-option>
+    <hb-option data-l-filter="df-list|" data-cnt="dconv,app,req,prj.status=waiting,work,postponed,pause,paused,deferred,closed,transferred" value="all" count="44" note="Разговоры и заявки на паузе">Всего</hb-option>
   </hb-stat-filters>
 
   <hb-list-filter-bar slot="filters" search="Имя, телефон или номер заявки" for="df-list" label="Отбор строк" data-roles="admin fin rpo mpo mi"><hb-filter data-l-field="dueState" label="Срок" all="Любой"><hb-option value="overdue">Просрочено</hb-option><hb-option value="soon">Скоро</hb-option><hb-option value="ok">В срок</hb-option></hb-filter><hb-filter data-l-field="hasNext" label="Следующий шаг" all="Все"><hb-option value="0">Без следующего шага</hb-option><hb-option value="1">Шаг записан</hb-option></hb-filter><hb-filter data-l-field="owner" data-l-own label="Ответственный" all="Все"><hb-option value="-">Не назначен</hb-option><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Дмитрий Орлов">Дмитрий Орлов</hb-option><hb-option value="Елена Ким">Елена Ким</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option><hb-option value="Мария Соколова">Мария Соколова</hb-option></hb-filter>
@@ -479,4 +479,33 @@
 </div></main></div>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script>
 <!-- CHECK: строк прав 10/10, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего; нужны компоненты: раскрывашка HbDisclose для панелей, строка плана с кнопками, вкладки или секции в шторке разговора, ряд мелких пар название-число ; не исправить: нет -->
+<script>
+/* шаг в карточке разговора - из той же записи, что строка списка; после звонка срок становится датой возврата */
+(function () {
+  var ent = "";
+  var g = function (f) { var v = window.HBLive.get(ent, f); return v && v !== "-" ? v : ""; };
+  function paint() {
+    document.querySelectorAll("dialog[open]").forEach(function (dlg) {
+      var w = document.createTreeWalker(dlg, 4, null), n;
+      while ((n = w.nextNode())) {
+        if (/Позвонить клиенту\. Срок: 12\.12\.2026|^Шаг разговора:/.test(n.nodeValue.trim())) n.nodeValue = "Шаг разговора: " + (g("nextText") || "не назначен") + ". Срок: " + (g("due").split(" ")[0] || "не назначен") + (g("backDate") ? ", потом вернуться " + g("backDate") : "") + ".";
+        else if (/^срок (12\.12\.2026|\d\d\.\d\d\.\d{4})\s*$/.test(n.nodeValue)) n.nodeValue = "срок " + (g("due").split(" ")[0] || "не назначен") + " ";
+      }
+    });
+  }
+  window.addEventListener("click", function (e) {
+    var row = e.target.closest && e.target.closest('.hbct__row[data-ent^="dconv:"]');
+    if (row) { ent = row.getAttribute("data-ent"); setTimeout(paint, 250); return; }
+    var b = e.target.closest && e.target.closest("button");
+    if (!ent || !b || b.getAttribute("data-open") !== "df-done") return;
+    setTimeout(function () {
+      var back = g("backDate");
+      if (!back) return;
+      [["status", "postponed"], ["due", back + " 18:00"], ["nextText", "Вернуться к разговору"], ["nextAt", back + " 18:00"]].forEach(function (x) { window.HBLive.set(ent, x[0], x[1]); });
+      paint();
+      window.HBLive.toast("Звонок отмечен, вернёмся " + back, "ok");
+    }, 300);
+  }, true);
+})();
+</script>
 </body></html>

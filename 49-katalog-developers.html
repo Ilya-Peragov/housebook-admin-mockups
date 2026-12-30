@@ -343,7 +343,7 @@
     <hb-panel title="Допуск и проверки" tip="Допуск подтверждают двое разных сотрудников: первая подпись пишет «ждём вторую», повтор той же подписью отклоняется. Отказ действует с одной подписи. У уже допущенной организации пересмотра нет.">
       <hb-notice tone="ok" icon="check" title="Проекты публикуем" data-show-if="$.adm=yes">Две подписи, документы в сроке.</hb-notice>
       <hb-notice tone="warn" icon="triangle-alert" title="Допуска нет, а на сайте проектов: 1" data-f-title="Допуска нет, а на сайте проектов: {$.onSite}" data-live-only data-show-if="$.adm=no">Проекты открыты покупателям. <a href="47-katalog-projects.html" data-roles="admin rpo mpo rk mk mi">Открыть «Проекты»</a></hb-notice>
-      <hb-notice tone="neutral" icon="clock" title="Ждём вторую подпись" data-live-only data-show-if="$.adm=wait">Первая подпись записана, допуск вступит после второй.</hb-notice>
+      <hb-notice tone="neutral" icon="clock" title="Ждём вторую подпись" data-live-only data-show-if="$.adm=wait">Подписей 1 из 2. Первая: <span data-f="$.sig1By" data-f-as="text">-</span>. Нужна подпись другого сотрудника, до неё проектов закрыто: <span data-f="$.cardNo" data-f-as="text">0</span>.</hb-notice>
       <h3 class="h4">Документы</h3>
       <hb-col-table id="dev-docs" label="Документы организации" min-width="760px">
         <hb-col key="d" label="Документ" primary width="minmax(160px, 1fr)"></hb-col>
@@ -360,14 +360,18 @@
         <hb-col key="w" label="Когда" width="150px"></hb-col>
         <hb-col key="b" label="Подпись" width="minmax(150px, 1fr)"></hb-col>
         <hb-col key="n" label="Заметка" nosort width="minmax(220px, 1.4fr)"></hb-col>
-        <hb-row key="s1"><hb-cell><hb-badge tone="ok">Проверку прошла</hb-badge></hb-cell><hb-cell><span class="hbct__l1">02.12.2026 12:10</span></hb-cell><hb-cell><span class="hbct__l1">Сотрудник Б.</span><span class="hbct__l2">вторая подпись</span></hb-cell><hb-cell><span class="hbct__l1">Сверено с реестром</span><a class="hbct__l2" href="https://registry.example/dev/884201">registry.example/dev/884201</a></hb-cell></hb-row>
-        <hb-row key="s2"><hb-cell><hb-badge tone="muted">Ждём вторую подпись</hb-badge></hb-cell><hb-cell><span class="hbct__l1">01.12.2026 17:45</span></hb-cell><hb-cell><span class="hbct__l1">Сотрудник А.</span><span class="hbct__l2">первая подпись</span></hb-cell><hb-cell><span class="hbct__l1">Реестр проверен</span></hb-cell></hb-row>
+        <hb-row key="s1" data-show-if="$.adm=yes; $.sig1By="><hb-cell><hb-badge tone="ok">Проверку прошла</hb-badge></hb-cell><hb-cell><span class="hbct__l1">02.12.2026 12:10</span></hb-cell><hb-cell><span class="hbct__l1">Сотрудник Б.</span><span class="hbct__l2">вторая подпись</span></hb-cell><hb-cell><span class="hbct__l1">Сверено с реестром</span><a class="hbct__l2" href="https://registry.example/dev/884201">registry.example/dev/884201</a></hb-cell></hb-row>
+        <hb-row key="s2" data-show-if="$.adm=yes; $.sig1By="><hb-cell><hb-badge tone="muted">Ждём вторую подпись</hb-badge></hb-cell><hb-cell><span class="hbct__l1">01.12.2026 17:45</span></hb-cell><hb-cell><span class="hbct__l1">Сотрудник А.</span><span class="hbct__l2">первая подпись</span></hb-cell><hb-cell><span class="hbct__l1">Реестр проверен</span></hb-cell></hb-row>
+        <hb-row key="s3" data-live-only data-show-if="$.sig2By!="><hb-cell><hb-badge tone="ok">Проверку прошла</hb-badge></hb-cell><hb-cell><span class="hbct__l1">14.12.2026 12:00</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sig2By" data-f-as="text">-</span><span class="hbct__l2">вторая подпись</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sig2Why" data-f-as="text">-</span></hb-cell></hb-row>
+        <hb-row key="s4" data-live-only data-show-if="$.sig1By!="><hb-cell><hb-badge tone="muted">Ждём вторую подпись</hb-badge></hb-cell><hb-cell><span class="hbct__l1">14.12.2026 11:55</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sig1By" data-f-as="text">-</span><span class="hbct__l2">первая подпись</span></hb-cell><hb-cell><span class="hbct__l1" data-f="$.sig1Why" data-f-as="text">-</span></hb-cell></hb-row>
       </hb-col-table>
       <div class="stack" data-roles="admin rk mk mi compl">
         <hb-textarea id="dk-why" label="Основание" required></hb-textarea>
         <hb-textarea label="Доказательства" hint="Ссылки по одной в строке, только http и https"></hb-textarea>
         <div class="row--gap">
-          <button type="button" class="btn btn--acc" data-open="dev-kyb-ok" data-roles="admin rk mk mi compl" data-act="need:#dk-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Проверка пройдена</button>
+          <button type="button" class="btn btn--acc" data-open="dev-kyb-ok" data-roles="admin rk mk mi compl" data-show-if="$.adm!=yes; $.sig1By=" data-act="need:#dk-why"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Проверка пройдена</button>
+          <button type="button" class="btn btn--acc" data-live-only data-open="dev-kyb-2" data-roles="admin rk mk mi compl" data-show-if="$.adm=wait; $.sig1By!=; $.sig1By!={me}" data-act="need:#dk-why">Проверка пройдена</button>
+          <button type="button" class="btn" data-live-only data-roles="admin rk mk mi compl" data-show-if="$.adm=wait; $.sig1By={me}" disabled data-blocked>Ждём другого сотрудника</button>
           <button type="button" class="btn btn--danger" data-open="dev-kyb-no" data-roles="admin rk mk mi compl" data-act="need:#dk-why">Отказать</button>
         </div>
       </div>
@@ -439,8 +443,9 @@
   </div>
 </hb-drawer>
 
-<hb-confirm id="dev-kyb-ok" title="Организация проверку прошла?" confirm="Подписать" data-act="$.adm=yes; $.admRow=yes; log:$|dev|shield|in|Проверка пройдена, допуск подтверждён|{#dk-why}; toast:Подпись записана: организация допущена, проекты публикуются">Ваша подпись первая, допуск подтвердит второй сотрудник.</hb-confirm>
-<hb-confirm id="dev-kyb-no" title="Отказать организации?" tone="danger" confirm="Отказать" data-act="$.adm=no; $.admRow=no; log:$|dev|shield|bad|Допуск отказан|{#dk-why}; toast:Отказ записан. Проекты организации на сайте не скрываются сами">Отказ действует с одной подписи. Проекты, уже открытые на сайте, останутся: их скрывают в «Проектах».</hb-confirm>
+<hb-confirm id="dev-kyb-ok" title="Организация проверку прошла?" confirm="Подписать" data-act="$.adm=wait; $.admRow=wait; $.sig1By={me}; $.sig1Why=#dk-why; log:$|dev|shield|in|Первая подпись проверки, ждём вторую|{#dk-why}; toast:Подписей 1 из 2, нужна подпись другого сотрудника">Ваша подпись первая, допуск подтвердит второй сотрудник. До этого проекты закрыты.</hb-confirm>
+<hb-confirm id="dev-kyb-2" title="Подписать вторым?" confirm="Подписать" data-act="deny:$.sig1By={me}|Первая подпись ваша, вторую ставит другой сотрудник; $.adm=yes; $.admRow=yes; $.sig2By={me}; $.sig2Why=#dk-why; log:$|dev|shield|in|Вторая подпись, допуск подтверждён|{#dk-why}; toast:Две подписи есть: организация допущена, проекты публикуются"><p>Первая подпись есть. Ваша откроет проектов: <span data-f="$.cardNo" data-f-as="text">0</span>.</p></hb-confirm>
+<hb-confirm id="dev-kyb-no" title="Отказать организации?" tone="danger" confirm="Отказать" data-act="$.adm=no; $.admRow=no; $.sig1By=; $.sig2By=; log:$|dev|shield|bad|Допуск отказан|{#dk-why}; toast:Отказ записан. Проекты организации на сайте не скрываются сами">Отказ действует с одной подписи. Проекты, уже открытые на сайте, останутся: их скрывают в «Проектах».</hb-confirm>
 
 <hb-modal id="dev-rate" title="Ставка вознаграждения" size="xs" stack>
   <hb-number-field id="dr-rate" label="Ставка" value="6" unit="%" hint="Только этого дома"></hb-number-field>

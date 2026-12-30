@@ -11,7 +11,7 @@
     <hb-option>Неделя</hb-option><hb-option selected>Месяц</hb-option><hb-option>Квартал</hb-option><hb-option>Год</hb-option><hb-option>Свои даты</hb-option>
   </hb-select>
   <hb-date-range label="Период" preset="last30" compact></hb-date-range>
-  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42 по Москве"></hb-fresh>
+  <hb-fresh label="Обновлено" time="2026-12-12T09:42" age="в 09:42"></hb-fresh>
   <hb-info-tip text="Период действует на сводку, плитки и список. Страны здесь нет: у большей части входящих она ещё не выбрана."></hb-info-tip>
 </div>
 
@@ -45,11 +45,15 @@
   <hb-stat-filters slot="stats" label="Статусы">
     <hb-option value="all" count="63" note="заявки сайта и передачи агентов" selected data-cnt-now="req,app.r07=1" data-l-filter="sorting-list|">Все</hb-option>
     <hb-option value="unclassified" count="5" note="нужен человек: чаще всего нет страны" tone="warn" data-cnt="req,app.r07=1 & req,app.status=unclassified" data-l-filter="sorting-list|req,app.r07=1 & req,app.status=unclassified">Ждёт разбора</hb-option>
-    <hb-option value="new" count="13" note="не взяты" data-cnt="req,app.r07=1 & req,app.kind=lead & req,app.status=new" data-l-filter="sorting-list|req,app.r07=1 & req,app.kind=lead & req,app.status=new">Новая</hb-option>
-    <hb-option value="progress" count="2" note="у квалификатора" data-cnt="req,app.r07=1 & req,app.kind=lead & req,app.status=qualification,in-work,selection,showing,booking,deal,won,paused,overdue,deferred" data-l-filter="sorting-list|req,app.r07=1 & req,app.kind=lead & req,app.status=qualification,in-work,selection,showing,booking,deal,won,paused,overdue,deferred">В квалификации</hb-option>
-    <hb-option value="done" count="36" note="после квалификации" tone="ok" data-cnt="req,app.r07=1 & req,app.kind=request,country" data-l-filter="sorting-list|req,app.r07=1 & req,app.kind=request,country">Передана дальше</hb-option>
-    <hb-option value="lost" count="7" note="отказ или спам" tone="err" data-cnt="req,app.r07=1 & req,app.kind=lead & req,app.status=lost,spam" data-l-filter="sorting-list|req,app.r07=1 & req,app.kind=lead & req,app.status=lost,spam">Потеря</hb-option>
-    <hb-option value="unc" count="5" note="вкладка «Неразобранные»" data-cnt="req.r10=1 &amp; req.tstat=new,in-work &amp; req.status!=spam,deleted" data-act="go:08-zayavki-unclassified.html">Не определён источник</hb-option>
+        <hb-option value="new" count="0" note="не взяты" data-cnt-now="req,app.r07=1 & req,app.uword=new" data-l-filter="sorting-list|req,app.r07=1 & req,app.uword=new">Новая</hb-option>
+      <hb-option value="qual" count="0" note="у квалификатора" data-cnt-now="req,app.r07=1 & req,app.uword=qual" data-l-filter="sorting-list|req,app.r07=1 & req,app.uword=qual">В квалификации</hb-option>
+      <hb-option value="done" count="0" note="ждёт партнёра" data-cnt-now="req,app.r07=1 & req,app.uword=done" data-l-filter="sorting-list|req,app.r07=1 & req,app.uword=done">Передана</hb-option>
+      <hb-option value="work" count="0" note="у партнёра" data-cnt-now="req,app.r07=1 & req,app.uword=work" data-l-filter="sorting-list|req,app.r07=1 & req,app.uword=work">В работе</hb-option>
+      <hb-option value="potential" count="0" note="бронь" data-cnt-now="req,app.r07=1 & req,app.uword=potential" data-l-filter="sorting-list|req,app.r07=1 & req,app.uword=potential">Потенциальная покупка</hb-option>
+    <hb-option value="postponed" count="0" note="пауза" data-cnt-now="req,app.r07=1 & req,app.uword=postponed" data-l-filter="sorting-list|req,app.r07=1 & req,app.uword=postponed">Отложена</hb-option>
+    <hb-option value="won" count="0" note="договор" data-cnt-now="req,app.r07=1 & req,app.uword=won" data-l-filter="sorting-list|req,app.r07=1 & req,app.uword=won">Покупка</hb-option>
+    <hb-option value="lost" count="0" note="отказы и спам" tone="err" data-cnt-now="req,app.r07=1 & req,app.uword=lost" data-l-filter="sorting-list|req,app.r07=1 & req,app.uword=lost">Потеря</hb-option>
+  <hb-option value="unc" count="5" note="вкладка «Неразобранные»" data-cnt="req.r10=1 &amp; req.tstat=new,in-work &amp; req.status!=spam,deleted" data-act="go:08-zayavki-unclassified.html">Не определён источник</hb-option>
   </hb-stat-filters>
 
   <hb-list-filter-bar data-l-search="hb,client.name,client.phone,client.email,number,name,phone,who,po,clientName,clientPhone" slot="filters" search="Имя, телефон, ID заявки" for="sorting-list" label="Фильтры Сортировки"><hb-filter data-l-field="dueState" label="Срок" all="Любой"><hb-option value="overdue">Просрочено</hb-option><hb-option value="soon">Скоро</hb-option><hb-option value="ok">В срок</hb-option></hb-filter><hb-filter data-l-field="hasNext" label="Следующий шаг" all="Все"><hb-option value="0">Без следующего шага</hb-option><hb-option value="1">Шаг записан</hb-option></hb-filter>

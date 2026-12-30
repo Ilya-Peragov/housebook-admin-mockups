@@ -495,6 +495,7 @@ html[data-head-moved][data-card-embed] body.hb .zk-page:has(> [data-card-head]) 
 /* карточки строк на телефоне: текст и плашки переносятся, а не обрезаются краем (что сделать и кому читается целиком) */
 @media (max-width: 767px) {
   html .hb .hbct .hbct__row :is(.hbct__l1, .hbct__l2) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }
+  html .hb .hbct .hbct__row .hbct__c:has(.badge) { grid-column: 1 / -1; } /* плашке состояния вся ширина карточки: она в одну строку */
   html .hb .hbct .hbct__row .hbct__c > .btn { white-space: normal; max-width: 100%; height: auto; }
   html .hb .hbct .hbct__row .hbct__c > .note:has(+ .btn--icon) { -webkit-line-clamp: 4; }
 }
@@ -839,3 +840,57 @@ body[data-section="zayavki"] section.stack:has(.hblbar) .admapp__bar > .seg > bu
 html .hb .kv > div > dd:has(> .kv-edit) { flex: 0 1 auto; margin-inline-start: auto; text-align: right; }
 .hb .kv-edit { display: inline-flex; align-items: center; gap: 4px; }
 .hb .kv-edit > .btn--icon { flex: none; width: 24px; height: 24px; min-width: 24px; min-height: 24px; }
+
+/* HBR-501 №28, №29: просроченные у вкладки красным; на телефоне первый клиент виден на первом экране */
+.badge[data-a501-over] { background: var(--hb-err, #b3261e); color: #fff; }
+@media (max-width: 600px) {
+  body[data-section="zayavki"] .tabs__list { flex-wrap: nowrap; overflow-x: auto; }
+  body[data-section="zayavki"] .tabs__list > * { flex: 0 0 auto; }
+  body[data-section="zayavki"] .stats.admapp__tiles, body[data-section="zayavki"] [data-zl-tiles] .stats { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; }
+  body[data-section="zayavki"] .stats.admapp__tiles > *, body[data-section="zayavki"] [data-zl-tiles] .stats > * { flex: 0 0 auto; min-height: 0; padding-block: 4px; }
+  body[data-section="zayavki"] .stats.admapp__tiles small, body[data-section="zayavki"] .stats.admapp__tiles .stat__note { display: none; }
+  body[data-section="zayavki"] form.hblbar.a501-shut { display: none; }
+  body[data-section="zayavki"] .secthead p, body[data-section="zayavki"] .sechead p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (min-width: 601px) { [data-a501-filters] { display: none; } }
+
+/* HBR-501 №33: сообщения сотрудников в админке справа и зелёные, как только что отправленные */
+.agm .bub--staff { align-self: flex-end; border-color: var(--hb-tint); background: var(--hb-tint); border-inline-start-width: 1px; }
+.agm .bub--staff.bub--last { border-end-start-radius: var(--hb-r-l); border-end-end-radius: var(--hb-r-xs); }
+
+/* HBR-501 №37: Сводка на телефоне, без повторяющихся подписей */
+@media (max-width: 767px) {
+  body[data-tab="svodka"] :is(#ob-work-tbl, #queue-tbl) .hbct__row [data-label]::before, body[data-tab="svodka"] :is(#ob-work-tbl, #queue-tbl) .hbct__row .hbct__lbl { display: none; }
+  body[data-tab="svodka"] #queue-tbl .hbct__row { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-height: 56px; padding-block: 6px; }
+  body[data-tab="svodka"] #queue-tbl .hbct__row > :first-child { flex: 1 1 auto; min-width: 0; }
+}
+#queue-tbl > .hbct__row.is-deferred { display: none !important; }
+@media (max-width: 767px) {
+  body[data-tab="svodka"] #queue-tbl .hbct__row > .hbct__c { flex: 0 0 auto; display: block; padding: 0; margin: 0; width: auto; grid-column: auto; }
+  body[data-tab="svodka"] #queue-tbl .hbct__row > .hbct__c:first-child { flex: 1 1 auto; }
+  body[data-tab="svodka"] #queue-tbl .hbct__c::before, body[data-tab="svodka"] #queue-tbl .hbct__l2 { display: none; }
+  body[data-tab="svodka"] #queue-tbl .badge { font-size: 13px; }
+}
+@media (max-width: 767px) { body[data-tab="svodka"] #queue-tbl .badge { white-space: nowrap; } body[data-tab="svodka"] #queue-tbl .hbct__c:first-child .badge { display: none; } }
+@media (max-width: 767px) {
+  body[data-tab="svodka"] #queue-tbl .hbct__row > .hbct__c { min-width: 0; }
+  body[data-tab="svodka"] #queue-tbl .hbct__row > .hbct__c:first-child { flex: 1 1 0; }
+  body[data-tab="svodka"] #queue-tbl .hbct__row > .hbct__c .btn { font-size: 0; width: 44px; min-width: 44px; padding: 0; }
+  body[data-tab="svodka"] #queue-tbl .hbct__row > .hbct__c .btn::after { content: "›"; font-size: 22px; }
+}
+@media (max-width: 767px) {
+  body[data-tab="svodka"] #ob-work-tbl .hbct__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding-block: 8px; min-height: 0; }
+  body[data-tab="svodka"] #ob-work-tbl .hbct__row > .hbct__c { display: block; padding: 0; margin: 0; width: auto; grid-column: 1; }
+  body[data-tab="svodka"] #ob-work-tbl .hbct__row > .hbct__c::before { display: none; }
+  body[data-tab="svodka"] #ob-work-tbl .hbct__row > .hbct__c:first-child .hbct__l2 { display: inline; margin-inline-start: 8px; }
+  body[data-tab="svodka"] #ob-work-tbl .hbct__row > .hbct__c:nth-child(4) { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+}
+
+/* HBR-501 №31: свёрнутый раздел карточки клиента на телефоне */
+.a501-shut > :not(h2):not(.a501-more) { display: none !important; }
+/* HBR-501 №36: отбор «Не поручено» */
+.a501-hide { display: none !important; }
+
+/* курсор-рука только у строк, которые что-то открывают */
+.hb .hbct__row:not([data-open], [data-act], [data-card-row], [data-card]) { cursor: default; }
+.hb :is([data-ctx-panel], #content-list) .hbct__row { cursor: pointer; }

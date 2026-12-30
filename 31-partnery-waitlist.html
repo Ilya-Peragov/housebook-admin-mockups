@@ -15,11 +15,11 @@
 
 
 <hb-notice tone="warn" title="Панама: поиск партнёров запрещён договором" data-roles="admin rpo mpo">Решение по кандидату из Панамы принимайте после проверки условий.<a slot="action" class="btn btn--s" href="34-partnery-terms.html">Условия по стране</a></hb-notice>
-<hb-chips label="Отбор по разбору"><hb-option data-l-filter="wl-list|" selected>Все</hb-option><hb-option data-l-filter="wl-list|wait.state=pending" data-cnt="wait.state=pending" count="4">Не разобрано</hb-option><hb-option data-l-filter="wl-list|wait.state=taken" data-cnt="wait.state=taken" count="4">В работе</hb-option><hb-option data-l-filter="wl-list|wait.state=closed" data-cnt="wait.state=closed" count="0">Закрыто</hb-option></hb-chips>
+<hb-chips label="Отбор по разбору"><hb-option data-l-filter="wl-list|" selected>Все</hb-option><hb-option data-l-filter="wl-list|wait.state=pending" data-cnt="wait.state=pending" count="4">Не разобрано</hb-option><hb-option data-l-filter="wl-list|wait.state=taken" data-cnt="wait.state=taken" count="4">В работе</hb-option><hb-option data-l-filter="wl-list|wait.state=closed" data-cnt="wait.state=closed" count="0">Отказано</hb-option></hb-chips>
 <hb-list-screen label="Лист ожидания">
   <hb-option count="7" selected>Все заявки</hb-option>
 
-  <hb-notice slot="notice" tone="warn" icon="triangle-alert" title="Показаны не все заявки" data-roles="admin rpo mpo">Поиск и сортировка - только по загруженным. <hb-info-tip text="Список слишком длинный. Роль и страна уходят на сервер и учитывают весь список; поиск и сортировка работают только по уже загруженной части, а полный список пока выгрузить нечем."></hb-info-tip></hb-notice>
+  <hb-notice slot="notice" data-mock-only tone="warn" icon="triangle-alert" title="Показаны не все заявки" data-roles="admin rpo mpo">Поиск и сортировка - только по загруженным. <hb-info-tip text="Список слишком длинный. Роль и страна уходят на сервер и учитывают весь список; поиск и сортировка работают только по уже загруженной части, а полный список пока выгрузить нечем."></hb-info-tip></hb-notice>
 
   <hb-list-filter-bar slot="filters" data-roles="admin rpo mpo" data-l-search="name,email,phone,country" search="Имя, почта, телефон, страна" for="wl-list" label="Фильтры листа ожидания">
     <hb-filter data-l-field="role" label="Роль" all="Все роли"><hb-option>Локальный партнёр</hb-option><hb-option>Агент</hb-option><hb-option>Застройщик</hb-option></hb-filter>
@@ -37,94 +37,94 @@
       <hb-col key="about" label="О себе" nosort width="minmax(240px, 1.3fr)" data-off></hb-col>
       <hb-col key="review" label="Разбор" nosort width="200px"></hb-col>
       <hb-row key="w7" data-ent="wait:w7">
-        <hb-cell sort="2026-11-12"><span class="hbct__l1">12.11 10:20</span><span class="hbct__l2" data-show-if="$.state=pending">ждёт 32 дн.</span></hb-cell>
+        <hb-cell sort="2026-11-12"><span class="hbct__l1">12.11 10:20</span><span class="hbct__l2" data-show-if="$.state=pending"><hb-badge tone="err">ждёт 32 дн.</hb-badge> норма 2 дня</span></hb-cell>
         <hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell>
         <hb-cell><span class="hbct__l1">Рустам Н.</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+7 700 000 00 29">+7 700 000 00 29</a><a class="hbct__l2" href="mailto:rustam.n@example.com">rustam.n@example.com</a></hb-cell>
         <hb-cell><span class="hbct__l1">Казахстан</span><span class="hbct__l2">Алматы</span></hb-cell>
         <hb-cell><span class="hbct__l1">Лендинг /pro/closer</span><span class="hbct__l2">прямой заход</span></hb-cell>
         <hb-cell><span class="hbct__l1">Брокер 5 лет</span></hb-cell>
-        <hb-cell><button type="button" class="btn btn--s" data-open="wl-take-w7" data-roles="admin rpo mpo" data-show-if="$.state=pending">Взять в работу</button> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w7" data-roles="admin rpo mpo" data-show-if="$.state=pending">Закрыть</button><span class="hbct__l2" data-show-if="$.state=taken">взята в работу</span><span class="hbct__l2" data-show-if="$.state=closed">закрыта: <span data-f="$.why" data-f-as="text">-</span></span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-open="wl-take-w7" data-roles="admin rpo mpo" data-show-if="$.state=pending">Взять в работу</button> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w7" data-roles="admin rpo mpo" data-show-if="$.state=pending">Отказать</button><span class="hbct__l2" data-show-if="$.state=taken">взята в работу</span><span class="hbct__l2" data-show-if="$.state=closed">отказано: <span data-f="$.why" data-f-as="text">-</span></span></hb-cell>
       </hb-row>
       <hb-row key="w8" data-ent="wait:w8">
-        <hb-cell sort="2026-11-20"><span class="hbct__l1">20.11 16:40</span><span class="hbct__l2" data-show-if="$.state=pending">ждёт 24 дн.</span></hb-cell>
+        <hb-cell sort="2026-11-20"><span class="hbct__l1">20.11 16:40</span><span class="hbct__l2" data-show-if="$.state=pending"><hb-badge tone="err">ждёт 24 дн.</hb-badge> норма 2 дня</span></hb-cell>
         <hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell>
         <hb-cell><span class="hbct__l1">Хорхе Р.</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+507 6000 0007">+507 6000 0007</a><a class="hbct__l2" href="mailto:jorge.r@example.com">jorge.r@example.com</a></hb-cell>
         <hb-cell><span class="hbct__l1">Панама</span><span class="hbct__l2">Панама-Сити</span></hb-cell>
         <hb-cell><span class="hbct__l1">Лендинг /pro/closer</span><span class="hbct__l2">прямой заход</span></hb-cell>
         <hb-cell><span class="hbct__l1">Агентство 4 года</span></hb-cell>
-        <hb-cell><button type="button" class="btn btn--s" data-open="wl-take-w8" data-roles="admin rpo mpo" data-show-if="$.state=pending">Взять в работу</button> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w8" data-roles="admin rpo mpo" data-show-if="$.state=pending">Закрыть</button><span class="hbct__l2" data-show-if="$.state=taken">взята в работу</span><span class="hbct__l2" data-show-if="$.state=closed">закрыта: <span data-f="$.why" data-f-as="text">-</span></span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-open="wl-take-w8" data-roles="admin rpo mpo" data-show-if="$.state=pending">Взять в работу</button> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w8" data-roles="admin rpo mpo" data-show-if="$.state=pending">Отказать</button><span class="hbct__l2" data-show-if="$.state=taken">взята в работу</span><span class="hbct__l2" data-show-if="$.state=closed">отказано: <span data-f="$.why" data-f-as="text">-</span></span></hb-cell>
       </hb-row>
       <hb-row key="w5" data-ent="wait:w5">
-        <hb-cell sort="2026-11-23"><span class="hbct__l1">23.11 13:31</span><span class="hbct__l2" data-show-if="$.state=pending">ждёт 21 дн.</span></hb-cell>
+        <hb-cell sort="2026-11-23"><span class="hbct__l1">23.11 13:31</span><span class="hbct__l2" data-show-if="$.state=pending"><hb-badge tone="err">ждёт 21 дн.</hb-badge> норма 2 дня</span></hb-cell>
         <hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell>
         <hb-cell><span class="hbct__l1">Ёлдаш А.</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+90 500 000 00 16">+90 500 000 00 16</a><a class="hbct__l2" href="mailto:yoldash.a@example.com">yoldash.a@example.com</a></hb-cell>
         <hb-cell><span class="hbct__l1">Турция</span><span class="hbct__l2">Анталья</span></hb-cell>
         <hb-cell><span class="hbct__l1">Лендинг /pro/closer</span><span class="hbct__l2">facebook / cpc / tr-partners</span></hb-cell>
         <hb-cell><span class="hbct__l1">Продаю 5 лет, лицензия</span></hb-cell>
-        <hb-cell><button type="button" class="btn btn--s" data-live-only data-open="wl-take-5" data-roles="admin rpo mpo" data-show-if="$.state=pending"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Взять в работу</button><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-show-if="$.state=taken">уже в работе</a> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w5" data-roles="admin rpo mpo" data-show-if="$.state=pending">Закрыть</button><span class="hbct__l2" data-show-if="$.state=closed">закрыта: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-live-only data-open="wl-take-5" data-roles="admin rpo mpo" data-show-if="$.state=pending"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Взять в работу</button><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-show-if="$.state=taken" data-appl="appl:ra_7q4b18">уже в работе</a> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w5" data-roles="admin rpo mpo" data-show-if="$.state=pending">Отказать</button><span class="hbct__l2" data-show-if="$.state=closed">отказано: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
       </hb-row>
       <hb-row key="w4" data-ent="wait:w4">
-        <hb-cell sort="2026-11-24"><span class="hbct__l1">24.11 20:47</span><span class="hbct__l2">обращений: 2</span><span class="hbct__l2" data-show-if="$.state=pending">ждёт 20 дн.</span></hb-cell>
+        <hb-cell sort="2026-11-24"><span class="hbct__l1">24.11 20:47</span><span class="hbct__l2">обращений: 2</span><span class="hbct__l2" data-show-if="$.state=pending"><hb-badge tone="err">ждёт 20 дн.</hb-badge> норма 2 дня</span></hb-cell>
         <hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell>
         <hb-cell><span class="hbct__l1">Сомчай П.</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+66 80 000 0015">+66 80 000 0015</a><a class="hbct__l2" href="mailto:somchai.p@example.com">somchai.p@example.com</a></hb-cell>
         <hb-cell><span class="hbct__l1">Таиланд</span><span class="hbct__l2">Пхукет</span></hb-cell>
         <hb-cell><span class="hbct__l1">Лендинг /pro/closer</span><span class="hbct__l2">прямой заход</span></hb-cell>
         <hb-cell><span class="hbct__l1">С 2019 года, команда 8</span></hb-cell>
-        <hb-cell><button type="button" class="btn btn--s" data-live-only data-open="wl-take-4" data-roles="admin rpo mpo" data-show-if="$.state=pending"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Взять в работу</button><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-show-if="$.state=taken">уже в работе</a> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w4" data-roles="admin rpo mpo" data-show-if="$.state=pending">Закрыть</button><span class="hbct__l2" data-show-if="$.state=closed">закрыта: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-live-only data-open="wl-take-4" data-roles="admin rpo mpo" data-show-if="$.state=pending"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Взять в работу</button><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-show-if="$.state=taken" data-appl="appl:ra_5t1c90">уже в работе</a> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w4" data-roles="admin rpo mpo" data-show-if="$.state=pending">Отказать</button><span class="hbct__l2" data-show-if="$.state=closed">отказано: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
       </hb-row>
       <hb-row key="w2" data-ent="wait:w2">
-        <hb-cell sort="2026-11-25"><span class="hbct__l1">25.11 18:22</span><span class="hbct__l2" data-show-if="$.state=pending">ждёт 19 дн.</span></hb-cell>
+        <hb-cell sort="2026-11-25"><span class="hbct__l1">25.11 18:22</span><span class="hbct__l2" data-show-if="$.state=pending"><hb-badge tone="err">ждёт 19 дн.</hb-badge> норма 2 дня</span></hb-cell>
         <hb-cell><span class="hbct__l1">Агент</span></hb-cell>
         <hb-cell><span class="hbct__l1">Дмитрий К.</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+7 700 000 00 13">+7 700 000 00 13</a><a class="hbct__l2" href="mailto:dmitry.k@example.com">dmitry.k@example.com</a></hb-cell>
         <hb-cell><span class="hbct__l1">Казахстан</span><span class="hbct__l2">Алматы</span></hb-cell>
         <hb-cell><span class="hbct__l1">Лендинг /pro/sourcer</span><span class="hbct__l2">прямой заход</span></hb-cell>
         <hb-cell><span class="hbct__l1">Брокер, 10 клиентов в год</span></hb-cell>
-        <hb-cell><span class="hbct__l2">не требуется</span> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w2" data-roles="admin rpo mpo" data-show-if="$.state=pending">Закрыть</button><span class="hbct__l2" data-show-if="$.state=closed">закрыта: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
+        <hb-cell><span class="hbct__l2">не требуется</span> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w2" data-roles="admin rpo mpo" data-show-if="$.state=pending">Отказать</button><span class="hbct__l2" data-show-if="$.state=closed">отказано: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
       </hb-row>
       <hb-row key="w3" data-ent="wait:w3">
-        <hb-cell sort="2026-11-25"><span class="hbct__l1">25.11 11:10</span><span class="hbct__l2" data-show-if="$.state=pending">ждёт 19 дн.</span></hb-cell>
+        <hb-cell sort="2026-11-25"><span class="hbct__l1">25.11 11:10</span><span class="hbct__l2" data-show-if="$.state=pending"><hb-badge tone="err">ждёт 19 дн.</hb-badge> норма 2 дня</span></hb-cell>
         <hb-cell><span class="hbct__l1">Застройщик</span></hb-cell>
         <hb-cell><span class="hbct__l1">Reef Development</span></hb-cell>
-        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 00 14">+971 50 000 00 14</a><a class="hbct__l2" href="mailto:info@reef-dev.example">info@reef-dev.example</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 01 18">+971 50 000 01 18</a><a class="hbct__l2" href="mailto:info@reef-dev.example">info@reef-dev.example</a></hb-cell>
         <hb-cell><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">Абу-Даби</span></hb-cell>
         <hb-cell><span class="hbct__l1">Лендинг /pro/developer</span><span class="hbct__l2">email / newsletter / dev-q4</span></hb-cell>
         <hb-cell><span class="hbct__l1">Три проекта в продаже</span></hb-cell>
-        <hb-cell><span class="hbct__l2">не требуется</span> <button type="button" class="btn btn--s" data-roles="admin rpo mpo" data-show-if="$.state=pending" data-act="$.state=called; log:$|wait|phone|in|Связались|Застройщику позвонили; toast:Отмечено: связались; undo">Связались</button> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w3" data-roles="admin rpo mpo" data-show-if="$.state=pending">Закрыть</button><span class="hbct__l2" data-show-if="$.state=closed">закрыта: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
+        <hb-cell><span class="hbct__l2">не требуется</span> <button type="button" class="btn btn--s" data-roles="admin rpo mpo" data-show-if="$.state=pending" data-act="$.state=called; log:$|wait|phone|in|Связались|Застройщику позвонили; toast:Отмечено: связались; undo">Связались</button> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w3" data-roles="admin rpo mpo" data-show-if="$.state=pending">Отказать</button><span class="hbct__l2" data-show-if="$.state=closed">отказано: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
       </hb-row>
       <hb-row key="w1" data-ent="wait:w1">
-        <hb-cell sort="2026-11-26"><span class="hbct__l1">26.11 09:40</span><span class="hbct__l2">обращений: 3</span><span class="hbct__l2" data-show-if="$.state=pending">ждёт 18 дн.</span></hb-cell>
+        <hb-cell sort="2026-11-26"><span class="hbct__l1">26.11 09:40</span><span class="hbct__l2">обращений: 3</span><span class="hbct__l2" data-show-if="$.state=pending"><hb-badge tone="err">ждёт 18 дн.</hb-badge> норма 2 дня</span></hb-cell>
         <hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell>
         <hb-cell><span class="hbct__l1">Ана М.</span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+34 600 000 012">+34 600 000 012</a><a class="hbct__l2" href="mailto:ana.m@example.com">ana.m@example.com</a></hb-cell>
         <hb-cell><span class="hbct__l1">Испания</span><span class="hbct__l2">Марбелья</span></hb-cell>
         <hb-cell><span class="hbct__l1">Лендинг /pro/closer</span><span class="hbct__l2">telegram / post / es-launch</span><span class="hbct__l2">ссылка ref-4821</span></hb-cell>
         <hb-cell><span class="hbct__l1">Русскоязычные клиенты, 3 года</span></hb-cell>
-        <hb-cell><a class="btn btn--link btn--t" href="32-partnery-applications.html">уже в работе</a> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w1" data-roles="admin rpo mpo" data-show-if="$.state=pending">Закрыть</button><span class="hbct__l2" data-show-if="$.state=closed">закрыта: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
+        <hb-cell><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-appl="appl:ra_2m9d77">уже в работе</a> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w1" data-roles="admin rpo mpo" data-show-if="$.state=pending">Отказать</button><span class="hbct__l2" data-show-if="$.state=closed">отказано: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
       </hb-row>
       <hb-row key="w0" data-ent="wait:w0">
-        <hb-cell sort="2026-11-27"><span class="hbct__l1">27.11 14:05</span><span class="hbct__l2" data-show-if="$.state=pending">ждёт 17 дн.</span></hb-cell>
+        <hb-cell sort="2026-11-27"><span class="hbct__l1">27.11 14:05</span><span class="hbct__l2" data-show-if="$.state=pending"><hb-badge tone="err">ждёт 17 дн.</hb-badge> норма 2 дня</span></hb-cell>
         <hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell>
         <hb-cell><span class="hbct__l1">Тимур Р.</span></hb-cell>
-        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 00 11">+971 50 000 00 11</a><a class="hbct__l2" href="mailto:timur.r@example.com">timur.r@example.com</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 01 19">+971 50 000 01 19</a><a class="hbct__l2" href="mailto:timur.r@example.com">timur.r@example.com</a></hb-cell>
         <hb-cell><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">Дубай</span></hb-cell>
         <hb-cell><span class="hbct__l1">Лендинг /pro/closer</span><span class="hbct__l2">google / cpc / uae-partners</span></hb-cell>
         <hb-cell><span class="hbct__l1">Агентство 6 лет, RERA</span></hb-cell>
-        <hb-cell><button type="button" class="btn btn--s" data-live-only data-open="wl-take" data-roles="admin rpo mpo" data-show-if="$.state=pending"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Взять в работу</button><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-show-if="$.state=taken">уже в работе</a> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w0" data-roles="admin rpo mpo" data-show-if="$.state=pending">Закрыть</button><span class="hbct__l2" data-show-if="$.state=closed">закрыта: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-live-only data-open="wl-take" data-roles="admin rpo mpo" data-show-if="$.state=pending"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Взять в работу</button><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-show-if="$.state=taken" data-appl="appl:ra_8f3k21">уже в работе</a> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w0" data-roles="admin rpo mpo" data-show-if="$.state=pending">Отказать</button><span class="hbct__l2" data-show-if="$.state=closed">отказано: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
       </hb-row>
       <hb-row key="w6" data-ent="wait:w6">
-        <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12 09:20</span><span class="hbct__l2" data-show-if="$.state=pending">ждёт 0 дн.</span></hb-cell>
+        <hb-cell sort="2026-12-14"><span class="hbct__l1">14.12 09:20</span><span class="hbct__l2" data-show-if="$.state=pending">ждёт 0 дн., норма 2 дня</span></hb-cell>
         <hb-cell><span class="hbct__l1">Локальный партнёр</span></hb-cell>
         <hb-cell><span class="hbct__l1">Карим Л.</span></hb-cell>
-        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 00 21">+971 50 000 00 21</a><a class="hbct__l2" href="mailto:karim.l@example.com">karim.l@example.com</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 01 21">+971 50 000 01 21</a><a class="hbct__l2" href="mailto:karim.l@example.com">karim.l@example.com</a></hb-cell>
         <hb-cell><span class="hbct__l1">ОАЭ</span><span class="hbct__l2">Дубай</span></hb-cell>
         <hb-cell><span class="hbct__l1">Лендинг /pro/closer</span><span class="hbct__l2">прямой заход</span></hb-cell>
         <hb-cell><span class="hbct__l1">Marina Bay Realty, 4 года</span></hb-cell>
-        <hb-cell><button type="button" class="btn btn--s" data-open="wl-take-6" data-roles="admin rpo mpo" data-show-if="$.state=pending"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Взять в работу</button><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-show-if="$.state=taken">уже в работе</a> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w6" data-roles="admin rpo mpo" data-show-if="$.state=pending">Закрыть</button><span class="hbct__l2" data-show-if="$.state=closed">закрыта: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
+        <hb-cell><button type="button" class="btn btn--s" data-open="wl-take-6" data-roles="admin rpo mpo" data-show-if="$.state=pending"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>Взять в работу</button><a class="btn btn--link btn--t" href="32-partnery-applications.html" data-show-if="$.state=taken">уже в работе</a> <button type="button" class="btn btn--s btn--quiet" data-open="wl-close" data-ctx="wait:w6" data-roles="admin rpo mpo" data-show-if="$.state=pending">Отказать</button><span class="hbct__l2" data-show-if="$.state=closed">отказано: <span data-f="$.why" data-f-as="text">-</span></span><span class="hbct__l2" data-show-if="$.state=called">связались</span></hb-cell>
       </hb-row>
     </hb-col-table>
   </hb-view>
@@ -132,11 +132,11 @@
   <hb-list-foot slot="foot" from="1" to="9" total="9" page="1" pages="1"></hb-list-foot>
 </hb-list-screen>
 
-<hb-modal id="wl-close" title="Закрыть заявку" size="s" stack data-roles="admin rpo mpo">
+<hb-modal id="wl-close" title="Отказать кандидату?" size="s" stack data-roles="admin rpo mpo">
   <hb-textarea id="wl-why" label="Причина" rows="2" required></hb-textarea>
-  <p class="note">Письмо человеку не отправляется.</p>
+  <hb-textarea id="wl-mail" label="Письмо кандидату" rows="4" required>Здравствуйте! Спасибо за заявку. Сейчас мы не готовы начать сотрудничество, вернёмся к вам, если это изменится.</hb-textarea>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#wl-why; $.state=closed; $.why=#wl-why; log:$|wait|x|bad|Заявка закрыта|{#wl-why}; toast:Заявка закрыта; undo">Закрыть заявку</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-act="need:#wl-why,#wl-mail; $.state=closed; $.why=#wl-why; log:$|wait|x|bad|Отказано, письмо отправлено|{#wl-why}; toast:Отказ записан, письмо кандидату отправлено; clear:#wl-why">Отказать и отправить письмо</button>
 </hb-modal>
 <hb-confirm data-quick id="wl-take-w7" title="Взять в работу?" confirm="Взять" data-ctx="wait:w7" data-act="undo; wait:w7.state=taken; toast:Заявка взята в работу">Кандидат: Рустам Н.</hb-confirm>
 <hb-confirm data-quick id="wl-take-w8" title="Взять в работу?" confirm="Взять" data-ctx="wait:w8" data-act="undo; wait:w8.state=taken; toast:Заявка взята в работу">Кандидат: Хорхе Р.</hb-confirm>
@@ -173,4 +173,19 @@
 
 </div></main></div>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: плашка «Показаны не все заявки» перенесена в слот notice списка; нужны компоненты: нет; не исправить: нет -->
+<script>
+/* итог заявки кандидата берётся из заявки на подключение: партнёр, отказано или ещё в работе */
+(function () {
+  function render() {
+    if (!window.HBLive) return;
+    document.querySelectorAll("a[data-appl]").forEach(function (a) {
+      var st = String(window.HBLive.get(a.getAttribute("data-appl"), "state") || "");
+      var t = st === "done" ? "партнёр" : st === "rejected" ? "отказано" : "уже в работе";
+      if (a.textContent !== t) a.textContent = t;
+    });
+  }
+  document.addEventListener("hb-live-ready", render);
+  document.addEventListener("hb-live-applied", render);
+})();
+</script>
 </body></html>

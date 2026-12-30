@@ -271,7 +271,7 @@
     });
   }
   /* ---------- значения из данных демо ---------- */
-  function g(e, f) { var v = window.HBLive.get(e, f); return v === undefined || v === null ? "" : String(v); }
+  function g(e, f) { var v = window.HBLive ? window.HBLive.get(e, f) : ""; /* движок может ещё грузиться */ return v === undefined || v === null ? "" : String(v); }
   function val(v) { return v && v !== "-" && v !== "не рекламная заявка" ? v : ""; }
   function request(ent) {
     if (/^(req|app|prj):/.test(ent)) return ent;
@@ -465,7 +465,7 @@
     var n = {}, total = 0, t = mainList(), kp = [];
     var rows = t ? rowsOf(t).filter(passes) : [];
     rows.forEach(function (r) { var s = statusText(r); total++; if (s && s !== "-") n[s] = (n[s] || 0) + 1; });
-    if (t && TILES[t.id]) kp = TILES[t.id].map(function (d) { return [d[0], d[1], d[2] ? rows.filter(function (r) { return d[2](r.getAttribute("data-ent")); }).length : rows.length]; });
+    if (t && TILES[t.id]) kp = TILES[t.id].map(function (d) { var pick = function (r) { return d[2](r.getAttribute("data-ent")); }, got = d[2] ? rows.filter(pick).length : rows.length, total = t.id === "closer-list" && d[2] ? rowsOf(t).filter(pick).length : got; return [d[0], d[1], got, total > got ? "всего " + total : ""]; });
     var names = Object.keys(n).sort(function (a, b) { var i = ORDER.indexOf(a), j = ORDER.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || a.localeCompare(b, "ru"); });
     return { n: n, names: names, total: total, id: t ? t.id : "", kpi: kp };
   }
@@ -481,7 +481,7 @@
     var names = s.names.slice(); if (chosen && names.indexOf(chosen) < 0) names.push(chosen);
     all("[data-zl-tiles],[data-zl-filter]").forEach(function (x) { x.remove(); });
     if (ownTiles) {
-      var list = s.kpi.length ? s.kpi.map(function (d) { return '<hb-option value="' + d[0] + '" count="' + d[2] + '"' + (tile === d[0] ? " selected" : "") + ">" + d[1] + "</hb-option>"; })
+      var list = s.kpi.length ? s.kpi.map(function (d) { return '<hb-option value="' + d[0] + '" count="' + d[2] + '"' + (tile === d[0] ? " selected" : "") + (d[3] ? ' note="' + d[3] + '"' : "") + ">" + d[1] + "</hb-option>"; })
         : ['<hb-option value="" count="' + s.total + '"' + (chosen ? "" : " selected") + ">Все</hb-option>"].concat(names.map(function (k) { return '<hb-option value="' + esc(k) + '" count="' + (s.n[k] || 0) + '"' + (chosen === k ? " selected" : "") + ">" + esc(k) + "</hb-option>"; }));
       var wrap = document.createElement("div"); wrap.setAttribute("data-zl-tiles", ""); wrap.appendChild(frag('<hb-stat-filters label="Показатели">' + list.join("") + "</hb-stat-filters>"));
       anchor.parentElement.insertBefore(wrap, anchor);

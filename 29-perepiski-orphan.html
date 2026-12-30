@@ -109,31 +109,24 @@
 <div class="row--gap">
       <a class="btn" href="25-zayavki-card-client.html"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Досье клиента</a>
     </div>
-    <hb-thread label="Вся переписка">
-      <hb-tab key="all" label="Переписка" count="3" selected readonly>
-        <hb-msg from="in" who="клиент" time="Открытая линия · 09:10" day="8 дек">Подскажите, что с моей заявкой?</hb-msg>
-        <hb-msg from="bot" who="Помощник AI" time="09:10" day="8 дек">Передаю ваш вопрос менеджеру.</hb-msg>
-        <hb-msg from="staff" who="сотрудник" time="09:45" day="8 дек">Здравствуйте! Уточните, пожалуйста, ваше имя.</hb-msg>
-      </hb-tab>
-    </hb-thread>
+    <div data-show-if="$.code=OL-5120"><hb-thread label="Вся переписка OL-5120"><hb-tab key="all" label="Переписка" count="3" selected readonly><hb-msg from="in" who="клиент" time="Открытая линия · 09:10" day="8 дек">Подскажите, что с моей заявкой?</hb-msg><hb-msg from="bot" who="Помощник AI" time="09:10" day="8 дек">Передаю ваш вопрос менеджеру.</hb-msg><hb-msg from="staff" who="сотрудник" time="09:45" day="8 дек">Здравствуйте! Уточните, пожалуйста, ваше имя.</hb-msg></hb-tab></hb-thread></div>
+    <div data-show-if="$.code=WA-7688"><hb-thread label="Вся переписка WA-7688"><hb-tab key="all" label="Переписка" count="4" selected readonly><hb-msg from="in" who="клиент" time="WhatsApp · 13:40" day="11 дек">Добрый день, это Елизавета. Можно посмотреть квартиру на этой неделе?</hb-msg><hb-msg from="bot" who="Помощник AI" time="13:40" day="11 дек">Подскажу менеджеру. Какой день удобен?</hb-msg><hb-msg from="in" who="клиент" time="13:52" day="11 дек">Четверг после обеда.</hb-msg><hb-msg from="in" who="клиент" time="13:53" day="11 дек">Да, давайте на четверг.</hb-msg></hb-tab></hb-thread></div>
+    <div data-show-if="$.code=WA-7702"><hb-thread label="Вся переписка WA-7702"><hb-tab key="all" label="Переписка" count="3" selected readonly><hb-msg from="in" who="клиент" time="WhatsApp партнёров · 15:05" day="10 дек">Мне дали этот номер, чтобы уточнить по брони.</hb-msg><hb-msg from="bot" who="Помощник AI" time="15:05" day="10 дек">Напишите, пожалуйста, номер заявки.</hb-msg><hb-msg from="in" who="клиент" time="15:20" day="10 дек">Номера у меня нет.</hb-msg></hb-tab></hb-thread></div>
     <hb-panel title="Кандидаты по телефону">
-      <hb-notice icon="info">Найдено по совпадению телефона. Скрыто тестовых совпадений: 1.</hb-notice>
-      <hb-radio-group id="orph-cand" label="Кандидат">
-        <hb-option note="HB-30141 · телефон, имя" selected>Андрей Морозов</hb-option>
-        <hb-option note="HB-30361 · телефон, старая карточка">Андрей Морозов</hb-option>
-      </hb-radio-group>
+      <div data-show-if="$.code=OL-5120"><hb-radio-group id="orph-cand-ol" required label="Кандидат"><hb-option value="Андрей Морозов" note="HB-30141 · +971 50 000 00 01 · телефон совпал">Андрей Морозов</hb-option><hb-option value="Андрей Морозов, старая карточка" note="HB-30361 · +971 50 000 00 01 · телефон совпал">Андрей Морозов, старая карточка</hb-option></hb-radio-group></div>
+      <div data-show-if="$.code=WA-7688"><hb-radio-group id="orph-cand-88" required label="Кандидат"><hb-option value="Елизавета Тарасова" note="HB-30180 · +971 55 000 00 06 · телефон совпал">Елизавета Тарасова</hb-option></hb-radio-group></div>
+      <p class="note" data-show-if="$.code=WA-7702">Телефона нет. Найдите клиента по номеру заявки.</p>
     </hb-panel>
-    <hb-remote-select label="Найти клиента" source="/api/admin/conversation-triage/clients" placeholder="HB-номер или идентификатор"></hb-remote-select>
+    <hb-remote-select id="orph-find" label="Найти клиента" source="/api/admin/conversation-triage/clients" placeholder="HB-номер или идентификатор"></hb-remote-select>
     <hb-chips label="Готовые причины" none>
       <hb-option>Совпал телефон</hb-option><hb-option>Клиент назвал себя</hb-option><hb-option>По истории переписки</hb-option><hb-option>Подтвердил агент</hb-option>
     </hb-chips>
-    <hb-textarea id="orph-reason" label="Причина" required hint="Обязательна, по ней разбирают спор." placeholder="Почему именно этот клиент" value="Совпал телефон, клиент назвал имя."></hb-textarea>
-    <hb-notice tone="err" icon="alert-triangle" title="Напишите причину">Без неё решение не сохранится.</hb-notice>
+    <hb-textarea id="orph-reason" label="Причина" required hint="Обязательна, по ней разбирают спор." placeholder="Почему именно этот клиент"></hb-textarea>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-mock-only data-open="orph-confirm" data-act="need:#orph-reason" data-roles="admin rpo mpo mi">Отнести к клиенту</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=OL-5120" data-roles="admin rpo mpo mi" data-act="need:#orph-reason; $.bound=1; $.target={#orph-cand}; ornote:last.done=1; cls:c8.exists=1; cls:c8.target={#orph-cand}; ornote:last.target={#orph-cand}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand}; close">Отнести к клиенту</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=WA-7702" data-roles="admin rpo mpo mi" data-act="need:#orph-reason; $.bound=1; $.target={#orph-cand}; ornote:last.done=1; cls:c9.exists=1; cls:c9.target={#orph-cand}; ornote:last.target={#orph-cand}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand}; close">Отнести к клиенту</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=WA-7688" data-roles="admin rpo mpo mi" data-act="need:#orph-reason; $.bound=1; $.target={#orph-cand}; ornote:last.done=1; cls:c10.exists=1; cls:c10.target={#orph-cand}; ornote:last.target={#orph-cand}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand}; close">Отнести к клиенту</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=OL-5120" data-roles="admin rpo mpo mi" data-pick="orph-cand-ol" data-act="undo; need:#orph-cand-ol,#orph-reason; $.bound=1; $.target={#orph-cand-ol}; ornote:last.done=1; cls:c8.exists=1; cls:c8.target={#orph-cand-ol}; ornote:last.target={#orph-cand-ol}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand-ol}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand-ol}; close">Отнести к клиенту</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=WA-7702" data-roles="admin rpo mpo mi" data-pick="orph-find" data-act="undo; need:#orph-find,#orph-reason; $.bound=1; $.target={#orph-find}; ornote:last.done=1; cls:c9.exists=1; cls:c9.target={#orph-find}; ornote:last.target={#orph-find}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-find}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-find}; close">Отнести к клиенту</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-live-only data-show-if="$.code=WA-7688" data-roles="admin rpo mpo mi" data-pick="orph-cand-88" data-act="undo; need:#orph-cand-88,#orph-reason; $.bound=1; $.target={#orph-cand-88}; ornote:last.done=1; cls:c10.exists=1; cls:c10.target={#orph-cand-88}; ornote:last.target={#orph-cand-88}; log:$|bind|link|in|Переписка отнесена к клиенту|{#orph-cand-88}. Причина: {#orph-reason}; toast:Переписка {$.code} отнесена: {#orph-cand-88}; close">Отнести к клиенту</button>
 </hb-drawer>
 
 <hb-drawer id="orph-partner-drawer" title="Переписка WA-7731" eyebrow="Партнёрский канал" width="560" data-roles="admin rpo mpo mi">
@@ -201,4 +194,23 @@
 
 </div></main></div>
 <script src="_shared/hb.js"></script><script src="_shared/shell.js"></script><script src="_shared/mock.js"></script><!-- CHECK: строк прав 3/3, пунктов BIT-145 0/0, самописного: 0, исправлено: счётчики сегмента и подвала приведены к числу строк (4, 2, 2); нужны компоненты: нет; не исправить: нет -->
+<script>
+/* кнопка называет выбранного клиента и не нажимается без выбора и причины (HBR-501 №7) */
+(function () {
+  function paint() {
+    document.querySelectorAll("[data-pick]").forEach(function (b) {
+      var box = document.getElementById(b.getAttribute("data-pick")), who = "";
+      if (!box || !b.getClientRects().length) return;
+      var on = box.querySelector("input:checked"), cs = box.closest(".cs") || box.querySelector(".cs");
+      who = on ? on.value : cs && window.HB ? window.HB.selectValue(cs) || "" : "";
+      if (who === "-") who = "";
+      var why = document.getElementById("orph-reason"), txt = why && (why.value !== undefined ? why.value : (why.querySelector("textarea") || {}).value) || "";
+      var t = who ? "Отнести: " + who : "Выберите клиента";
+      if (b.textContent !== t) b.textContent = t;
+      b.disabled = !(who && String(txt).trim());
+    });
+  }
+  ["click", "input", "change"].forEach(function (n) { document.addEventListener(n, function () { setTimeout(paint, 60); }, true); });
+})();
+</script>
 </body></html>

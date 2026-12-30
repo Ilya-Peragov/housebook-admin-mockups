@@ -14,7 +14,7 @@
   <hb-kpi href="#adm-list" label="Одобрены" value="6" note="заявок дошли до допуска" data-cnt="puser.appId"></hb-kpi>
   <hb-kpi href="#adm-list" label="В допуске" value="4" note="норма: допуск за 7 дней" ring="67" data-cnt="puser.kind=candidate"></hb-kpi>
   <hb-kpi href="#adm-list" label="Допущены" value="2" tone="ok" note="из 6 одобренных" ring="33" data-cnt="puser.listed=1"></hb-kpi>
-  <hb-kpi href="#adm-list" label="Шагов осталось" value="10" tone="warn" note="у кандидатов в допуске" tip="Личность, документы, обучение, список страны." data-cnt-sum="puser.stepsLeft"></hb-kpi>
+  <hb-kpi href="#adm-list" label="Шагов осталось" value="10" tone="warn" note="у кандидатов в допуске" tip="Личность, документы, обучение, список страны." data-cnt-sum="puser.stepsLeft&puser.kind=candidate"></hb-kpi>
 </hb-kpi-grid>
 
 <hb-notice tone="warn" title="Панама: поиск партнёров запрещён договором" data-roles="admin rpo mpo">Решение по кандидату из Панамы принимайте после проверки условий.<a slot="action" class="btn btn--s" href="34-partnery-terms.html">Условия по стране</a></hb-notice>
@@ -35,7 +35,7 @@
       <hb-col key="date" label="Одобрена" width="140px"></hb-col>
       <hb-row key="r6" open="adm-2" data-ent="puser:adm-r6">
         <hb-cell><span class="hbct__l1">Нурлан С.</span><a class="hbct__l2" href="mailto:nurlan.s@example.com">nurlan.s@example.com</a></hb-cell>
-        <hb-cell><hb-badge tone="won" data-f="$.stepsLeft">допущен</hb-badge></hb-cell>
+        <hb-cell><span data-hide-if="$.kind=denied"><hb-badge tone="won" data-f="$.stepsLeft">допущен</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.decision=escalated">ждёт решения старшего комплаенса</span></span><span data-live-only data-show-if="$.kind=denied"><hb-badge tone="err">отказано</hb-badge><span class="hbct__l2" data-f="$.denyWhen" data-f-as="text"></span><span class="hbct__l2" data-f="$.denyReason" data-f-as="text"></span></span></hb-cell>
         <hb-cell><span class="hbct__l1" data-whose></span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+7 700 000 00 18">+7 700 000 00 18</a></hb-cell>
         <hb-cell><span class="hbct__l1">Казахстан</span></hb-cell>
@@ -43,31 +43,31 @@
       </hb-row>
       <hb-row key="r4" open="adm-1" data-ent="puser:adm-r4">
         <hb-cell><span class="hbct__l1">Мария К.</span><a class="hbct__l2" href="mailto:maria.k@example.com">maria.k@example.com</a></hb-cell>
-        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 1</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">список страны</span></hb-cell>
+        <hb-cell><span data-hide-if="$.kind=denied"><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 1</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">список страны</span><span class="hbct__l2" data-live-only data-show-if="$.decision=escalated">ждёт решения старшего комплаенса</span></span><span data-live-only data-show-if="$.kind=denied"><hb-badge tone="err">отказано</hb-badge><span class="hbct__l2" data-f="$.denyWhen" data-f-as="text"></span><span class="hbct__l2" data-f="$.denyReason" data-f-as="text"></span></span></hb-cell>
         <hb-cell><span class="hbct__l1" data-whose></span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+971 50 000 00 17">+971 50 000 00 17</a></hb-cell>
         <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
-        <hb-cell sort="2026-11-30"><span class="hbct__l1">30.11</span><span class="hbct__l2">ждёт 14 дн.</span></hb-cell>
+        <hb-cell sort="2026-11-30"><span class="hbct__l1">30.11</span><span class="hbct__l2"><hb-badge tone="err">ждёт 14 дн.</hb-badge> норма 7</span></hb-cell>
       </hb-row>
       <hb-row key="r3" open="adm-1" data-ent="puser:adm-r3">
         <hb-cell><span class="hbct__l1">Ёлдаш А.</span><a class="hbct__l2" href="mailto:yoldash.a@example.com">yoldash.a@example.com</a></hb-cell>
-        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 2</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">обучение, список страны</span></hb-cell>
+        <hb-cell><span data-hide-if="$.kind=denied"><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 2</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">обучение, список страны</span><span class="hbct__l2" data-live-only data-show-if="$.decision=escalated">ждёт решения старшего комплаенса</span></span><span data-live-only data-show-if="$.kind=denied"><hb-badge tone="err">отказано</hb-badge><span class="hbct__l2" data-f="$.denyWhen" data-f-as="text"></span><span class="hbct__l2" data-f="$.denyReason" data-f-as="text"></span></span></hb-cell>
         <hb-cell><span class="hbct__l1" data-whose></span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+90 500 000 00 16">+90 500 000 00 16</a></hb-cell>
         <hb-cell><span class="hbct__l1">Турция</span></hb-cell>
-        <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12</span><span class="hbct__l2">ждёт 5 дн.</span></hb-cell>
+        <hb-cell sort="2026-12-09"><span class="hbct__l1">09.12</span><span class="hbct__l2">ждёт 5 дн., норма 7</span></hb-cell>
       </hb-row>
       <hb-row key="r2" open="adm-1" data-ent="puser:adm-r2">
         <hb-cell><span class="hbct__l1">Сомчай П.</span><a class="hbct__l2" href="mailto:somchai.p@example.com">somchai.p@example.com</a></hb-cell>
-        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 3</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">документы, обучение</span><span class="hbct__l2" data-f="$.leftB" data-f-as="text">список страны</span></hb-cell>
+        <hb-cell><span data-hide-if="$.kind=denied"><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 3</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">документы, обучение</span><span class="hbct__l2" data-f="$.leftB" data-f-as="text">список страны</span><span class="hbct__l2" data-live-only data-show-if="$.decision=escalated">ждёт решения старшего комплаенса</span></span><span data-live-only data-show-if="$.kind=denied"><hb-badge tone="err">отказано</hb-badge><span class="hbct__l2" data-f="$.denyWhen" data-f-as="text"></span><span class="hbct__l2" data-f="$.denyReason" data-f-as="text"></span></span></hb-cell>
         <hb-cell><span class="hbct__l1" data-whose></span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+66 80 000 0015">+66 80 000 0015</a></hb-cell>
         <hb-cell><span class="hbct__l1">Таиланд</span></hb-cell>
-        <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12</span><span class="hbct__l2">ждёт 4 дн.</span></hb-cell>
+        <hb-cell sort="2026-12-10"><span class="hbct__l1">10.12</span><span class="hbct__l2">ждёт 4 дн., норма 7</span></hb-cell>
       </hb-row>
       <hb-row key="n1" open="adm-1" data-ent="puser:adm-n1" data-live-only data-show-if="$.exists=1">
         <hb-cell><span class="hbct__l1">Клиент-партнёр Д.</span><a class="hbct__l2" href="mailto:d.partner@example.com">d.partner@example.com</a></hb-cell>
-        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 4</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">личность, документы</span><span class="hbct__l2" data-f="$.leftB" data-f-as="text">обучение, список страны</span></hb-cell>
+        <hb-cell><span data-hide-if="$.kind=denied"><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 4</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">личность, документы</span><span class="hbct__l2" data-f="$.leftB" data-f-as="text">обучение, список страны</span><span class="hbct__l2" data-live-only data-show-if="$.decision=escalated">ждёт решения старшего комплаенса</span></span><span data-live-only data-show-if="$.kind=denied"><hb-badge tone="err">отказано</hb-badge><span class="hbct__l2" data-f="$.denyWhen" data-f-as="text"></span><span class="hbct__l2" data-f="$.denyReason" data-f-as="text"></span></span></hb-cell>
         <hb-cell><span class="hbct__l1" data-whose></span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+7 701 000 00 19">+7 701 000 00 19</a></hb-cell>
         <hb-cell><span class="hbct__l1">Панама</span></hb-cell>
@@ -75,15 +75,15 @@
       </hb-row>
       <hb-row key="r1" open="adm-1" data-ent="puser:adm-r1">
         <hb-cell><span class="hbct__l1">Тимур Р.</span><a class="hbct__l2" href="mailto:timur.r@example.com">timur.r@example.com</a></hb-cell>
-        <hb-cell><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 4</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">личность, документы</span><span class="hbct__l2" data-f="$.leftB" data-f-as="text">обучение, список страны</span></hb-cell>
+        <hb-cell><span data-hide-if="$.kind=denied"><hb-badge tone="warning" data-f="$.stepsLeft">шагов: 4</hb-badge><span class="hbct__l2" data-f="$.leftA" data-f-as="text">личность, документы</span><span class="hbct__l2" data-f="$.leftB" data-f-as="text">обучение, список страны</span><span class="hbct__l2" data-live-only data-show-if="$.decision=escalated">ждёт решения старшего комплаенса</span></span><span data-live-only data-show-if="$.kind=denied"><hb-badge tone="err">отказано</hb-badge><span class="hbct__l2" data-f="$.denyWhen" data-f-as="text"></span><span class="hbct__l2" data-f="$.denyReason" data-f-as="text"></span></span></hb-cell>
         <hb-cell><span class="hbct__l1" data-whose></span></hb-cell>
-        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 00 11">+971 50 000 00 11</a></hb-cell>
+        <hb-cell><a class="hbct__l1" href="tel:+971 50 000 01 19">+971 50 000 01 19</a></hb-cell>
         <hb-cell><span class="hbct__l1">ОАЭ</span></hb-cell>
-        <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12</span><span class="hbct__l2">ждёт 3 дн.</span></hb-cell>
+        <hb-cell sort="2026-12-11"><span class="hbct__l1">11.12</span><span class="hbct__l2">ждёт 3 дн., норма 7</span></hb-cell>
       </hb-row>
       <hb-row key="r5" open="adm-2" data-ent="puser:adm-r5">
         <hb-cell><span class="hbct__l1">Ана М.</span><a class="hbct__l2" href="mailto:ana.m@example.com">ana.m@example.com</a></hb-cell>
-        <hb-cell><hb-badge tone="won" data-f="$.stepsLeft">допущен</hb-badge></hb-cell>
+        <hb-cell><span data-hide-if="$.kind=denied"><hb-badge tone="won" data-f="$.stepsLeft">допущен</hb-badge><span class="hbct__l2" data-live-only data-show-if="$.decision=escalated">ждёт решения старшего комплаенса</span></span><span data-live-only data-show-if="$.kind=denied"><hb-badge tone="err">отказано</hb-badge><span class="hbct__l2" data-f="$.denyWhen" data-f-as="text"></span><span class="hbct__l2" data-f="$.denyReason" data-f-as="text"></span></span></hb-cell>
         <hb-cell><span class="hbct__l1" data-whose></span></hb-cell>
         <hb-cell><a class="hbct__l1" href="tel:+34 600 000 012">+34 600 000 012</a></hb-cell>
         <hb-cell><span class="hbct__l1">Испания</span></hb-cell>
@@ -105,7 +105,8 @@
       <hb-fact label="Заявка" data-f="$.appId">ap_7c21e4</hb-fact>
     </hb-card-head>
     <p class="note" data-hide-if="$.receives=1">Нужны все четыре шага сразу. <hb-info-tip text="Проверенная личность, действующие документы, подтверждённое обучение и запись в списке локальных партнёров страны. Допуск собирается разными руками намеренно."></hb-info-tip></p>
-    <hb-notice tone="warn" icon="triangle-alert" title="Телефон не опознаёт человека" data-hide-if="$.receives=1">Заводить нельзя, пока телефон не исправлен в заявке.<a slot="action" class="btn btn--s" href="32-partnery-applications.html" data-roles="admin rpo mpo mi">Исправить</a></hb-notice>
+    <hb-notice tone="warn" icon="triangle-alert" title="Телефон не опознаёт человека" data-show-if="$.receives!=1; $.phoneOk!=1">Заводить нельзя, пока телефон не исправлен в заявке.<button slot="action" type="button" class="btn btn--s" data-open="adm-phone" data-roles="admin rpo mpo mi">Исправить</button></hb-notice>
+    <hb-notice tone="err" icon="circle-alert" title="Отказано: дело закрыто" data-live-only data-show-if="$.kind=denied">Проверка личности, <span data-f="$.denyWhen" data-f-as="text"></span>. Причина: <span data-f="$.denyReason" data-f-as="text"></span><button slot="action" type="button" class="btn btn--s" data-open="adm-reopen" data-roles="compl">Открыть дело снова</button></hb-notice>
     <hb-panel title="Получает клиентов?">
       <hb-badge tone="warning" data-f="$.receives">Клиентов не получает</hb-badge>
       <p class="note">Отвечает система распределения ОАЭ. <hb-info-tip text="Ответ даёт та же система, которая раздаёт клиентов по стране. Страница его не пересчитывает: свой подсчёт однажды разошёлся бы с настоящим распределением, и никто бы этого не заметил. Без записи в списке ОАЭ три отметки клиентов не дают."></hb-info-tip></p>
@@ -120,7 +121,7 @@
       <p class="note">Что человек написал в заявке и знаем ли мы его</p>
       <hb-kv two-cols>
         <hb-fact label="Почта"><a href="mailto:timur.r@example.com" data-f="$.email" data-f-as="text">timur.r@example.com</a></hb-fact>
-        <hb-fact label="Телефон"><a href="tel:+971 50 000 00 11" data-f="$.phone" data-f-as="text">+971 50 000 00 11</a></hb-fact>
+        <hb-fact label="Телефон"><a href="tel:+971 50 000 01 19" data-f="$.phone" data-f-as="text">+971 50 000 01 19</a></hb-fact>
         <hb-fact label="Компания"><span data-f="$.brands" data-f-as="text">Reef Estate Consulting</span></hb-fact>
         <hb-fact label="Как пришёл">Обычная</hb-fact>
         <hb-fact label="Страна работы"><span data-f="$.countries" data-f-as="text">ОАЭ</span></hb-fact>
@@ -145,7 +146,7 @@
         <hb-fact label="Область работы">не назначена</hb-fact>
         <hb-fact label="Вход разрешён">да</hb-fact>
       </hb-kv>
-      <button type="button" class="btn btn--s" data-hb-proxy data-cab data-roles="admin">Завести кабинет</button>
+      <div data-hide-if="$.kind=denied"><button type="button" class="btn btn--s" data-hb-proxy data-cab data-roles="admin">Завести кабинет</button></div>
     </hb-panel>
     <hb-panel title="4. Проверка личности">
       <p class="note">Ответ сервиса и решение сотрудника.</p>
@@ -159,8 +160,9 @@
       <h3 class="h4">Решение сотрудника</h3>
       <hb-kv two-cols>
         <hb-fact label="Решение"><span data-f="$.decision" data-f-as="label">решения пока нет</span></hb-fact>
+        <hb-fact label="Причина"><span data-f="$.denyReason" data-f-as="text">-</span></hb-fact>
       </hb-kv>
-      <button type="button" class="btn btn--s" data-open="adm-clear" data-roles="admin rpo mpo mi compl" data-show-if="$.idok=0"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Записать решение</button>
+      <button type="button" class="btn btn--s" data-open="adm-clear" data-roles="admin rpo mpo mi compl" data-show-if="$.idok=0; $.kind!=denied"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Записать решение</button>
       <p class="note">Свою проверку подтвердить нельзя. <hb-info-tip text="Решение записывается от Вашего имени."></hb-info-tip></p>
     </hb-panel>
     <hb-panel title="5. Компания и проверка">
@@ -179,6 +181,7 @@
       <button type="button" class="btn btn--s" data-open="adm-company" data-roles="admin rpo mpo mi compl"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Сохранить реквизиты</button>
     </hb-panel>
     <hb-panel title="6. Документы">
+      <hb-notice tone="err" icon="lock" data-live-only data-show-if="$.kind=denied">Закрыто: по проверке личности отказано.</hb-notice>
       <p class="note">Без даты окончания документ прав не даёт.</p>
       <hb-col-table id="adm1-docs" label="Документы допуска" min-width="700px">
         <hb-col key="d" label="Документ" primary width="minmax(140px, 1fr)"></hb-col>
@@ -189,19 +192,21 @@
         <hb-col key="s" label="Состояние" width="140px"></hb-col>
         <hb-row key="d1"><hb-cell><span class="hbct__l1">Лицензия</span></hb-cell><hb-cell><span class="hbct__l1">01.03.2026</span></hb-cell><hb-cell><span class="hbct__l1">28.02.2027</span></hb-cell><hb-cell><span class="hbct__l1">01.02.2027</span></hb-cell><hb-cell><span class="hbct__l1">никто</span></hb-cell><hb-cell><hb-badge tone="warning" data-f="$.docs">Не подтверждён</hb-badge></hb-cell></hb-row>
       </hb-col-table>
-      <button type="button" class="btn btn--s" data-open="adm-doc" data-roles="admin" data-show-if="$.idok=1; $.docs=0"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Записать документ</button>
+      <button type="button" class="btn btn--s" data-open="adm-doc" data-roles="admin" data-show-if="$.idok=1; $.docs=0; $.kind!=denied"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Записать документ</button>
       <hb-notice tone="warn" icon="lock" data-hb-except="admin">Документы допуска записывает администратор, ведущий допуск.</hb-notice>
     </hb-panel>
     <hb-panel title="7. Обучение">
+      <hb-notice tone="err" icon="lock" data-live-only data-show-if="$.kind=denied">Закрыто: по проверке личности отказано.</hb-notice>
       <hb-notice tone="warn" icon="triangle-alert" title="Обучение не подтверждено" data-hide-if="$.training=1">Пока его нет, клиентов не назначают.</hb-notice>
-      <button type="button" class="btn btn--s" data-open="adm-training" data-roles="admin" data-show-if="$.docs=1; $.training=0"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить обучение</button>
+      <button type="button" class="btn btn--s" data-open="adm-training" data-roles="admin" data-show-if="$.docs=1; $.training=0; $.kind!=denied"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подтвердить обучение</button>
       <p class="note" data-roles="admin">Своё обучение не подтверждают сами. <hb-info-tip text="Подтверждение записывается от Вашего имени."></hb-info-tip></p>
       <hb-notice tone="warn" icon="lock" data-hb-except="admin">Обучение подтверждает администратор, ведущий допуск.</hb-notice>
     </hb-panel>
     <hb-panel title="8. Список страны">
+      <hb-notice tone="err" icon="lock" data-live-only data-show-if="$.kind=denied">Закрыто: по проверке личности отказано.</hb-notice>
       <p><hb-badge tone="warning" data-f="$.listed">Нет в списке ОАЭ</hb-badge></p>
       <p class="note">Право проверяется при каждом назначении. <hb-info-tip text="Клиенты раздаются по списку страны. Запись в списке локальных партнёров страны сама по себе клиентов не даёт."></hb-info-tip></p>
-      <div class="row--gap"><button type="button" class="btn btn--s btn--acc" data-open="adm-enroll" data-roles="admin" data-show-if="$.training=1; $.listed=0"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Завести в список</button></div>
+      <div class="row--gap"><button type="button" class="btn btn--s btn--acc" data-open="adm-enroll" data-roles="admin" data-show-if="$.training=1; $.listed=0; $.kind!=denied"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Завести в список</button></div>
       <hb-notice tone="warn" icon="lock" data-hb-except="admin">Заведение в список партнёров выполняет администратор.</hb-notice>
     </hb-panel>
     <hb-panel title="История допуска" data-live-only><hb-day-timeline label="История допуска" data-events="$"></hb-day-timeline></hb-panel>
@@ -336,12 +341,31 @@
   </div>
 </hb-drawer>
 
+<hb-modal id="adm-phone" title="Исправить телефон" size="xs" stack data-roles="admin rpo mpo mi">
+  <hb-text-field id="ap-phone" label="Телефон" data-f="$.phone" data-f-as="value" required></hb-text-field>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#ap-phone; $.phone=#ap-phone; $.phoneOk=1; log:$|step|phone|in|Телефон исправлен|{#ap-phone}; toast:Телефон сохранён в досье">Сохранить</button>
+</hb-modal>
+
 <hb-modal id="adm-clear" title="Решение по проверке" size="s" stack>
-  <hb-select id="ac-dec" label="Решение" required><hb-option value="cleared" selected>Допущен</hb-option><hb-option value="denied">Отказано</hb-option><hb-option value="escalated">Передано выше</hb-option></hb-select>
-  <hb-textarea id="ac-why" label="Причина" hint="Обязательна при отказе"></hb-textarea>
+  <div id="ac-box"><hb-select id="ac-dec" label="Решение" placeholder="Выберите решение" required><hb-option value="cleared">Допущен</hb-option><hb-option value="denied">Отказано</hb-option><hb-option value="escalated">Передано выше</hb-option></hb-select></div>
+  <hb-textarea id="ac-why" label="Причина" hint="Обязательна при отказе и передаче выше"></hb-textarea>
+  <p class="field__err" id="ac-err" hidden>Напишите причину: без неё решение не записывается.</p>
+  <p class="note" id="ac-deny-note" hidden>Подключение остановится. Документы, обучение и список страны закроются. Кандидату уйдёт письмо с этой причиной.</p>
+  <p class="note" id="ac-esc-note" hidden>Шаг остаётся открытым: ждёт решения старшего комплаенса.</p>
   <p class="note">Свою проверку подтвердить нельзя. <hb-info-tip text="Решение записывается от Вашего имени."></hb-info-tip></p>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
-  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#ac-dec; $.decision=#ac-dec; $.idok=1; $.stepsLeft=3; $.leftA=документы, обучение; $.leftB=список страны; log:$|step|shield-check|in|Решение по проверке записано|{$.decision}. {#ac-why}; toast:Решение записано: {$.decision}. Осталось шагов: 3">Записать</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-ac="none" disabled>Записать</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-ac="cleared" hidden data-act="$.decision=cleared; $.denyReason=; $.idok=1; $.stepsLeft=3; $.leftA=документы, обучение; $.leftB=список страны; log:$|step|shield-check|in|Личность подтверждена|{#ac-why}; toast:Решение записано: допущен. Осталось шагов: 3">Записать</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-hb-close data-ac="denied" hidden data-act="need:#ac-why; $.decision=denied; $.kind=denied; $.denyReason=#ac-why; $.denyWhen=14.12.2026; log:$|step|x|bad|Отказано по проверке личности|{#ac-why}. Письмо с причиной отправлено кандидату; toast:Отказ записан, подключение остановлено">Отказать и остановить</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-ac="escalated" hidden data-act="need:#ac-why; $.decision=escalated; $.denyReason=#ac-why; log:$|step|shield-check|in|Проверка передана старшему комплаенсу|{#ac-why}; toast:Передано выше, шаг остаётся открытым">Передать выше</button>
+</hb-modal>
+
+<hb-modal id="adm-reopen" title="Открыть дело снова" size="s" stack data-roles="compl">
+  <p class="note">Дело вернётся на шаг проверки личности, решение нужно записать заново.</p>
+  <hb-textarea id="ao-why" label="Причина" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-act="need:#ao-why; $.kind=candidate; $.decision=none; $.denyReason=; log:$|step|rotate-ccw|in|Дело открыто снова|{#ao-why}; toast:Дело открыто снова">Открыть</button>
 </hb-modal>
 
 <hb-modal id="adm-company" title="Реквизиты компании" size="m" stack>
@@ -499,6 +523,8 @@
   function render() {
     document.querySelectorAll("#adm-list [data-whose]").forEach(function (el) {
       var cell = el.closest("[data-ent]"), b = cell && cell.querySelector("[data-f='$.stepsLeft']"), a = cell && cell.querySelector("[data-f='$.leftA']");
+      var ent = cell && cell.getAttribute("data-ent"), L = window.HBLive;
+      if (ent && L && (L.get(ent, "kind") === "denied" || L.get(ent, "decision") === "escalated")) { var tx = L.get(ent, "kind") === "denied" ? "Дело закрыто, открыть снова: комплаенс" : "Старший комплаенс: принять решение"; if (el.textContent !== tx) el.textContent = tx; return; }
       var left = a ? a.textContent.trim() : "", done = !b || /допущен/.test(b.textContent);
       var t = done ? "Ничего, клиентов получает" : /^личность/.test(left) ? "Кандидат: личность и документы" : /^документы/.test(left) ? "Кандидат: прислать документы" :
         /^обучение/.test(left) ? "Кандидат: пройти обучение" : /^список/.test(left) ? "Администратор: внести в список" : "Администратор: проверить допуск";
@@ -511,6 +537,30 @@
 </script>
 <!-- CHECK: строк прав 7/7, пунктов BIT-145 0/0, самописного: 0, исправлено: ничего не потребовалось; нужны компоненты: нет; не исправить: нет -->
 <script>
+/* окно решения: кнопка следует за выбранным исходом, отказ и передача выше без причины не нажимаются */
+(function () {
+  function sync() {
+    var m = document.getElementById("adm-clear"), sel = document.getElementById("ac-dec"), why = document.getElementById("ac-why");
+    if (!m || !sel || !why) return;
+    var cs = sel.matches(".cs") ? sel : sel.querySelector(".cs") || sel.closest(".cs"), v = (window.HB.selectValue ? window.HB.selectValue(cs) : "") || "";
+    var w = why.matches("textarea") ? why : why.querySelector("textarea"), empty = !w.value.trim(), need = v === "denied" || v === "escalated";
+    m.querySelectorAll("[data-ac]").forEach(function (b) { var on = b.getAttribute("data-ac") === (v || "none"); b.hidden = !on; if (on && v) b.disabled = need && empty; });
+    document.getElementById("ac-err").hidden = !(need && empty);
+    document.getElementById("ac-deny-note").hidden = v !== "denied";
+    document.getElementById("ac-esc-note").hidden = v !== "escalated";
+  }
+  ["input", "change", "click", "keyup"].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target.closest && e.target.closest("dialog")) setTimeout(sync, 0); }, true); });
+  /* каждое открытие начинается пустым: прошлый выбор и причина не переносятся */
+  document.addEventListener("click", function (e) {
+    if (!(e.target.closest && e.target.closest('[data-open="adm-clear"]'))) return;
+    var box = document.getElementById("ac-box"), why = document.getElementById("ac-why");
+    box.innerHTML = '<hb-select id="ac-dec" label="Решение" placeholder="Выберите решение" required><hb-option value="cleared">Допущен</hb-option><hb-option value="denied">Отказано</hb-option><hb-option value="escalated">Передано выше</hb-option></hb-select>';
+    var w = why.matches("textarea") ? why : why.querySelector("textarea"); w.value = "";
+    setTimeout(sync, 60);
+  }, true);
+})();
+</script>
+<script>
 /* «Завести кабинет»: форма в «Локальных партнёрах» с именем, почтой и телефоном из досье */
 document.addEventListener("click", function (e) {
   var b = e.target.closest && e.target.closest("[data-cab]");
@@ -518,5 +568,21 @@ document.addEventListener("click", function (e) {
   var d = b.closest("dialog"), mail = d.querySelector('a[href^="mailto:"]'), tel = d.querySelector('a[href^="tel:"]'), t = d.querySelector(".drawer__head h2, .drawer__title, h2");
   location.href = "30-partnery-list.html?" + new URLSearchParams({ add: t ? t.textContent.replace(/\u00a0/g, " ").split("·").pop().trim() : "", email: mail ? mail.textContent.trim() : "", phone: tel ? tel.textContent.trim() : "" }) ;
 });
+</script>
+<script>
+/* ссылка «Открыть шаг» ведёт прямо в досье кандидата */
+(function () {
+  var done = false;
+  document.addEventListener("hb-live-ready", open_);
+  setTimeout(open_, 900);
+  function open_() {
+    var id = location.hash.slice(1);
+    if (done || !/^adm-[a-z]\d$/.test(id)) return;
+    var row = document.querySelector('#adm-list [data-ent="puser:' + id + '"]');
+    if (!row) return;
+    done = true;
+    setTimeout(function () { (row.querySelector(".hbct__l1") || row).click(); }, 150);
+  }
+})();
 </script>
 </body></html>

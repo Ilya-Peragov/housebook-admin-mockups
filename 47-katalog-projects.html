@@ -616,7 +616,14 @@
   <button slot="foot" type="button" class="btn btn--acc" data-roles="admin rk mk" data-act="need:#pdr-url; imp:i3.exists=1; imp:i3.url=#pdr-url; toast:Импорт из Drive запущен: он в истории импортов">Запустить</button>
 </hb-modal>
 
-<hb-confirm id="pj-hide" title="Скрыть проект Marbella Hills?" data-f-title="Скрыть проект {$.name}?" confirm="Скрыть" data-act="$.pub=0; $.maybe=0; log:$|cat|eye-off|wa|Проект скрыт|Скрыт как возможно распроданный; toast:Проект скрыт с витрины">Уйдёт с витрины, вернуть можно переключателем.</hb-confirm>
+<hb-modal id="pj-hide" title="Снять проект с сайта?" data-f-title="Снять с сайта {$.name}?" size="s" stack>
+  <p>Страница закроется для покупателей.</p>
+  <p class="note" id="pj-use"></p>
+  <hb-textarea id="pj-why" label="Причина" rows="3" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--danger" data-act="need:#pj-why; $.pub=0; $.maybe=0; log:$|cat|eye-off|wa|Проект снят с сайта|{#pj-why}; toast:Снят с сайта: {$.name}; clear:#pj-why; close:; undo">Снять с сайта</button>
+</hb-modal>
+<hb-confirm id="pj-show" title="Вернуть проект на сайт?" data-f-title="Вернуть на сайт {$.name}?" confirm="Вернуть на сайт" data-act="$.pub=1; log:$|cat|eye|in|Проект снова на сайте|Рассылка в Telegram ушла; toast:Снова на сайте: {$.name}; undo">Страница откроется для покупателей, уйдёт рассылка в Telegram.</hb-confirm>
 <hb-confirm id="pj-del" title="Скрыть проект Juniper Row Residences с витрины?" data-f-title="Скрыть с витрины: {$.name}?" tone="danger" confirm="Скрыть с витрины" data-act="$.pub=0; log:$|cat|trash|wa|Проект скрыт с витрины|Карточка осталась со статусом «Скрыт»; toast:Проект скрыт с витрины: карточка осталась в каталоге">Карточка не сотрётся: строка останется со статусом «Скрыт».</hb-confirm>
 
 <hb-modal id="pj-img" title="Изображение" size="m">
@@ -871,4 +878,48 @@
   window.addEventListener("storage", later);
   document.addEventListener("hb-live-ready", function () { thumbs(); render(); });
 })();
-</script></body></html>
+</script><script>
+/* переключатель публикации спрашивает до действия; подпись повторяет состояние */
+(function () {
+  var USE = { "cat:p1": [4, 2], "cat:p3": [1, 0], "cat:p5": [2, 1] };
+  function L() { return window.HBLive; }
+  function g(e, f) { var v = L().get(e, f); return v == null ? "" : String(v); }
+  function entOf(n) { var h = n.closest("[data-ent]"); if (h) return h.getAttribute("data-ent"); var d = n.closest("dialog"); return d ? d.getAttribute("data-live-ctx") || "" : ""; }
+  function isPub(n) { var h = n.closest("hb-switch, .switch") || n.parentNode; var x = n.closest("[data-f]"); return !!(x && x.getAttribute("data-f") === "$.pub"); }
+  function open_(id, ent) {
+    var b = document.createElement("button"); b.type = "button"; b.hidden = true; b.setAttribute("data-open", id); b.setAttribute("data-ctx", ent); b.setAttribute("data-hb-proxy", "");
+    var host = document.querySelector('[data-ent="' + ent + '"]') || document.body; host.appendChild(b); b.click(); b.remove();
+    setTimeout(function () {
+      var d = document.getElementById(id), u = USE[ent] || [0, 0], p = document.getElementById("pj-use");
+      if (d) { d.__ctx = ent; d.setAttribute("data-live-ctx", ent); }
+      var h = d && d.querySelector("h2"); if (h) h.textContent = (id === "pj-hide" ? "Снять с сайта " : "Вернуть на сайт ") + g(ent, "name") + "?";
+      if (p) p.textContent = u[0] || u[1] ? "Сейчас проект в работе: подборок у агентов " + u[0] + ", открытых заявок " + u[1] + "." : "Подборок и открытых заявок с этим проектом нет.";
+    }, 90);
+  }
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (!t || t.type !== "checkbox" || !isPub(t)) return;
+    ev.stopImmediatePropagation();
+    var ent = entOf(t), on = t.checked;
+    t.checked = !on;
+    if (ent) open_(on ? "pj-show" : "pj-hide", ent);
+  }, true);
+  function labels() {
+    if (!window.HBLive) return;
+    document.querySelectorAll('input[type="checkbox"]').forEach(function (i) {
+      if (!isPub(i)) return;
+      var ent = entOf(i), w = i.closest("label") || i.parentNode;
+      if (!ent || /На сайте/.test(w.textContent)) return;
+      var want = g(ent, "pub") === "1" ? "Активен" : "Скрыт";
+      if (i.checked !== (g(ent, "pub") === "1")) i.checked = g(ent, "pub") === "1";
+      var walker = document.createTreeWalker(w, NodeFilter.SHOW_TEXT), n;
+      while ((n = walker.nextNode())) if (/^\s*(Активен|Скрыт)\s*$/.test(n.nodeValue) && n.nodeValue.trim() !== want) n.nodeValue = want;
+    });
+    var u = document.querySelector("[data-hb-undo]"); if (u && u.textContent !== "Вернуть") u.textContent = "Вернуть";
+  }
+  document.addEventListener("hb-live-ready", labels);
+  document.addEventListener("hb-live-applied", labels);
+  document.addEventListener("click", function () { setTimeout(labels, 150); setTimeout(labels, 600); }, true);
+})();
+</script>
+</body></html>

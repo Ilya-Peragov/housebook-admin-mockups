@@ -46,6 +46,7 @@
 
   function build(x) {
     var L = window.HBLive, data = window.HBLIVE_DATA, out = [], all = pages();
+    if (!L || !data) return out;
     var label = function (ent, f) {
       var v = L.get(ent, f), t = data.types[ent.split(":")[0]], d = t && t.fields && t.fields[f] && t.fields[f].values && t.fields[f].values[v];
       return d && d.label ? d.label : v;
