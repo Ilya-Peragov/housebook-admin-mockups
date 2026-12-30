@@ -1037,9 +1037,8 @@
       nodes.forEach(function (x) { var a = x.getAttribute("data-ent"), q = a && partnerOf(a); if (q) p[q.name] = 1; });
       return nodes.length ? join([plural(nodes.length, "страна", "страны", "стран"), plural(Object.keys(p).length, "партнёр", "партнёра", "партнёров")]) : "";
     }
-    if (kind === "agent") return join([of("Агент"), of("Компания")]);
     if (kind === "closer") { var n = g.querySelectorAll(".eyebrow").length + (of("Комментарий для партнёра") ? 1 : 0); return n ? plural(n, "заметка", "заметки", "заметок") : "заметок нет"; }
-    if (kind === "src") return join([of("Код заявки"), of("Источник")]);
+    if (kind === "src") return of("Lead Source");
     if (kind === "score") return of("Балл и доля") || join([of("Балл") && "балл " + of("Балл"), of("Доля") && "доля " + of("Доля")]) || "не рассчитаны";
     return "";
   }

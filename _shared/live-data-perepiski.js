@@ -144,19 +144,19 @@
       "dlg:a5": { lastAt: "08.12.2026 15:10", key: "a5", state: "answered", owner: "-", human: "0", unread: "0", bound: "0", title: "Денис Орлов", sub: "Orlov Estate", lastWho: "Ответил Анна Петрова", lastWhen: "8 дек, 15:10", comment: "-" },
 
       /* ===== 27: клиентские сессии ===== */
-      "cls:c1": { key: "c1", outcome: "Покупка", country: "ОАЭ", reqText: "Подбор страны HB-30141", phone: "+971 50 000 00 01", state: "waiting", title: "Андрей Морозов", sub: "HB-30141 · ОАЭ" },
-      "cls:c2": { key: "c2", outcome: "Покупка", country: "Турция", reqText: "Подбор страны HB-30119", phone: "+90 530 000 00 02", state: "waiting", title: "Евгений Лебедев", sub: "HB-30119 · Турция" },
-      "cls:c3": { key: "c3", outcome: "Покупка", country: "Таиланд", reqText: "Подбор страны HB-30088", phone: "+66 80 000 00 03", state: "waiting", title: "Бибигуль Ахметова", sub: "HB-30088 · Таиланд" },
-      "cls:c4": { key: "c4", outcome: "Покупка", country: "Испания", reqText: "Подбор страны HB-30012", phone: "+34 600 00 00 04", state: "buy", title: "Виктор Исаев", sub: "HB-30012 · Испания" },
-      "cls:c5": { key: "c5", outcome: "Отказ", country: "ОАЭ", reqText: "Подбор страны HB-29979", phone: "+971 50 000 00 05", state: "lost", title: "Диана Романова", sub: "HB-29979 · ОАЭ" },
-      "cls:c6": { key: "c6", outcome: "Иное", country: "Кипр", reqText: "Подбор страны HB-29931", phone: "+357 99 00 00 06", state: "other", title: "Елена Петросян", sub: "HB-29931 · Кипр" },
-      "cls:c7": { key: "c7", outcome: "Покупка", country: "Турция", reqText: "Подбор страны HB-29902", phone: "+90 530 000 00 07", state: "buy", title: "Жанар Ким", sub: "HB-29902 · Турция" },
+      "cls:c1": { lastAt: "14.12.2026 10:31", channels: "WhatsApp", key: "c1", outcome: "Покупка", country: "ОАЭ", reqText: "Подбор страны HB-30141", phone: "+971 50 000 00 01", state: "waiting", title: "Андрей Морозов", sub: "HB-30141 · ОАЭ" },
+      "cls:c2": { lastAt: "14.12.2026 09:50", channels: "WhatsApp", key: "c2", outcome: "Покупка", country: "Турция", reqText: "Подбор страны HB-30119", phone: "+90 530 000 00 02", state: "waiting", title: "Евгений Лебедев", sub: "HB-30119 · Турция" },
+      "cls:c3": { lastAt: "13.12.2026 18:12", channels: "WhatsApp", key: "c3", outcome: "Покупка", country: "Таиланд", reqText: "Подбор страны HB-30088", phone: "+66 80 000 00 03", state: "waiting", title: "Бибигуль Ахметова", sub: "HB-30088 · Таиланд" },
+      "cls:c4": { lastAt: "09.12.2026 12:20", channels: "WhatsApp", key: "c4", outcome: "Покупка", country: "Испания", reqText: "Подбор страны HB-30012", phone: "+34 600 00 00 04", state: "buy", title: "Виктор Исаев", sub: "HB-30012 · Испания" },
+      "cls:c5": { lastAt: "08.12.2026 10:05", channels: "WhatsApp", key: "c5", outcome: "Отказ", country: "ОАЭ", reqText: "Подбор страны HB-29979", phone: "+971 50 000 00 05", state: "lost", title: "Диана Романова", sub: "HB-29979 · ОАЭ" },
+      "cls:c6": { lastAt: "06.12.2026 15:00", channels: "WhatsApp", key: "c6", outcome: "Иное", country: "Кипр", reqText: "Подбор страны HB-29931", phone: "+357 99 00 00 06", state: "other", title: "Елена Петросян", sub: "HB-29931 · Кипр" },
+      "cls:c7": { lastAt: "04.12.2026 14:00", channels: "WhatsApp", key: "c7", outcome: "Покупка", country: "Турция", reqText: "Подбор страны HB-29902", phone: "+90 530 000 00 07", state: "buy", title: "Жанар Ким", sub: "HB-29902 · Турция" },
 
       /* ===== 29: переписки без хозяина ===== */
       /* Сессии клиентов, которые появляются на 27, когда переписку без хозяина на 29 относят к клиенту */
-      "cls:c8": { exists: "0", key: "c8", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка OL-5120", phone: "+971 50 000 00 01", title: "Переписка OL-5120", target: "Андрей Морозов", sub: "OL-5120" },
-      "cls:c9": { exists: "0", key: "c9", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка WA-7702", phone: "без телефона", title: "Переписка WA-7702", target: "Андрей Морозов", sub: "WA-7702" },
-      "cls:c10": { exists: "0", key: "c10", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка WA-7688", phone: "+971 55 000 00 06", title: "Переписка WA-7688", target: "Елизавета Тарасова", sub: "WA-7688" },
+      "cls:c8": { lastAt: "14.12.2026 09:10", channels: "WhatsApp", exists: "0", key: "c8", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка OL-5120", phone: "+971 50 000 00 01", title: "Переписка OL-5120", target: "Андрей Морозов", sub: "OL-5120" },
+      "cls:c9": { lastAt: "13.12.2026 15:05", channels: "WhatsApp", exists: "0", key: "c9", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка WA-7702", phone: "без телефона", title: "Переписка WA-7702", target: "Андрей Морозов", sub: "WA-7702" },
+      "cls:c10": { lastAt: "13.12.2026 13:40", channels: "WhatsApp", exists: "0", key: "c10", state: "waiting", outcome: "Привязана вручную", country: "-", reqText: "Переписка WA-7688", phone: "+971 55 000 00 06", title: "Переписка WA-7688", target: "Елизавета Тарасова", sub: "WA-7688" },
       "orph:p1": { bound: "0", channel: "partner", code: "WA-7731", basis: "Клиент не определён", wait: "9 дек, 11:20", replies: "6", line: "WhatsApp партнёров", phone: "+7 700 000 00 42", title: "Переписка WA-7731", sub: "Партнёрский канал" },
       "orph:p2": { bound: "0", channel: "partner", code: "WA-7702", basis: "По последней активности", wait: "10 дек, 15:05", replies: "3", line: "WhatsApp партнёров", phone: "без телефона", title: "Переписка WA-7702", sub: "Партнёрский канал" },
       "orph:r1": { bound: "0", channel: "rest", code: "OL-5120", basis: "Клиент не определён", wait: "8 дек, 09:10", replies: "9", line: "Открытая линия", phone: "+971 50 000 00 01", title: "Переписка OL-5120", sub: "Разбор переписки" },
@@ -255,45 +255,6 @@
   function entOf(el) { return window.HBLive && HBLive.ctx(el); }
   function isDialog(e) { return /^(dlg|cls|orph):/.test(e || ""); }
 
-  function line(cell, key, text) {
-    var el = cell.querySelector("[data-hb-" + key + "]");
-    if (!el) {
-      el = document.createElement("span");
-      el.className = "hbct__l2";
-      el.setAttribute("data-hb-" + key, "");
-      cell.appendChild(el);
-    }
-    if (el.textContent !== text) el.textContent = text;
-    el.hidden = !text;
-  }
-
-  function queue(table) {
-    if (!table) return;
-    var rows = [].slice.call(table.querySelectorAll("[data-ent]")).filter(function (r) {
-      return isDialog(r.getAttribute("data-ent")) && !r.parentElement.closest("[data-ent]");
-    });
-    var list = rows.map(function (r, i) {
-      var e = r.getAttribute("data-ent");
-      var state = HBLive.get(e, "state");
-      var w = state === "waiting" ? HBWork.get(e, "wait") : null;
-      var badge = r.querySelector('[data-f="$.state"]');
-      if (badge) {
-        var owner = HBLive.get(e, "owner");
-        line(badge.parentElement, "wait", w && w.sort ? "Ждёт " + w.text : state === "snoozed" ? "до " + HBLive.get(e, "snoozeTo") : "");
-        line(badge.parentElement, "who", owner && owner !== "-" ? "Взял: " + owner : HBLive.get(e, "bot") === "1" ? "Отвечает помощник AI" : "Никто не взял");
-      }
-      if (!r.hasAttribute("data-hb-order")) r.setAttribute("data-hb-order", i);
-      return { row: r, sort: w && w.sort ? w.sort : 0, order: +r.getAttribute("data-hb-order") };
-    });
-    /* свою сортировку по заголовку пользователя не перебиваем */
-    if (table.querySelector('[aria-sort="ascending"], [aria-sort="descending"]')) return;
-    var want = list.slice().sort(function (a, b) { return b.sort - a.sort || a.order - b.order; }).map(function (x) { return x.row; });
-    var changed = want.some(function (r, i) { return r !== rows[i]; });
-    if (changed && want.every(function (r) { return r.parentElement === want[0].parentElement; })) {
-      want.forEach(function (r) { r.parentElement.appendChild(r); });
-    }
-  }
-
   /* черновик ответа у каждого диалога свой и переживает перезагрузку */
   function restore() {
     [].forEach.call(document.querySelectorAll(FIELDS), function (ta) {
@@ -311,7 +272,6 @@
 
   function render() {
     if (!window.HBLive || !window.HBWork || !document.body || document.body.getAttribute("data-section") !== "perepiski") return;
-    ["pp-list", "ag-list", "cl-list"].forEach(function (id) { queue(document.getElementById(id)); });
     restore();
   }
   document.addEventListener("hb-live-applied", render);
@@ -354,6 +314,6 @@
 (function () {
   var s = window.HBLIVE_DATA.seed;
   Object.keys(s).forEach(function (k) { if (k.indexOf("dlg:") === 0) s[k].kind = "agent"; if (/^cls:c[1-7]$/.test(k)) s[k].kind = "client"; });
-  s["ppc:1"] = { kind: "client", state: "waiting", unread: "1", name: "Андрей Морозов", req: "HB-30141 · можно показ в субботу?", ref: "app:HB-30141", time: "09:05" };
-  s["ppc:2"] = { kind: "client", state: "waiting", unread: "0", name: "Елизавета Тарасова", req: "HB-30180 · жду варианты", ref: "app:HB-30180", time: "08:40" };
+  s["ppc:1"] = { kind: "client", state: "waiting", unread: "1", lastAt: "14.12.2026 09:05", channels: "WhatsApp", name: "Андрей Морозов", req: "HB-30141 · можно показ в субботу?", ref: "app:HB-30141", time: "09:05" };
+  s["ppc:2"] = { kind: "client", state: "waiting", unread: "0", lastAt: "14.12.2026 08:40", channels: "WhatsApp", name: "Елизавета Тарасова", req: "HB-30180 · жду варианты", ref: "app:HB-30180", time: "08:40" };
 })();

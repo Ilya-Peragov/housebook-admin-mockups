@@ -197,7 +197,7 @@
     if (box.getAttribute("data-section-id") === cur.section) return; /* шапка уже есть: в ней стоят кнопки страницы (compact.js), смена роли их не стирает */
     var sec = sectionById(cur.section), tab = sec && pageTab(sec);
     var lead = cur.section === "zayavki" ? Z_LEAD[cur.tab] : "";
-    var title = lead ? "Заявки" : tab ? tab.title : sec ? sec.title : (document.body.getAttribute("data-section-title") || "Оболочка админки");
+    var title = lead ? "Заявки" : cur.section === "perepiski" ? "Переписки" : tab ? tab.title : sec ? sec.title : (document.body.getAttribute("data-section-title") || "Оболочка админки");
     box.innerHTML = '<section class="phead phead--kab"><div class="wrap"><div class="phead__row"><div class="phead__main">' +
       (/-card-/.test(location.pathname) && !window.frameElement ? '<p class="eyebrow"><a href="07-zayavki-sorting.html">Заявки</a></p>' : tab && !lead && sec.title !== title ? '<p class="eyebrow">' + esc(sec.title) + "</p>" : "") + "<h1>" + esc(title) + "</h1>" + (lead ? '<p class="note">' + esc(lead) + "</p>" : "") + "</div>" + (lead ? zTools(cur.tab) : "") + "</div></div></section>";
     if (tab) document.title = lead ? tab.title + " · Заявки" : tab.title === sec.title ? tab.title : tab.title + " · " + sec.title;

@@ -69,9 +69,7 @@
               <hb-msg from="in" who="Андрей Морозов" time="18:05" day="9 декабря">До 1,2 млн USD, рассрочка.</hb-msg>
               <hb-msg from="staff" who="Анна Петрова" time="11:40 · доставлено" day="Сегодня">Здравствуйте, я из Housebook. Партнёр свяжется с вами сегодня.</hb-msg>
             </hb-thread></details>
-            <p class="note" data-show-if="$.hist!=full">Чат клиента: <span data-f="$.client.name" data-f-as="text">-</span>, <span data-roles="admin fin rpo mpo mi" data-f="$.client.phone" data-f-as="text">-</span></p>
             <hb-thread data-show-if="$.hist!=full" label="Переписка с клиентом" title="Клиент" subtitle="WhatsApp" empty="Сообщений от клиента пока нет" voice attach></hb-thread>
-            <div class="row--gap"><a class="btn btn--s" href="25-zayavki-card-client.html" data-card="$.client" data-roles="admin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Досье клиента</a><span class="note">Вся переписка клиента, в том числе WhatsApp.</span></div>
             </div>
           </div></div></div>
           <div id="rq-sourcer" class="stack"><div data-roles="admin rpo mpo mi"><div class="stack">
@@ -159,14 +157,8 @@
       <section class="panel" data-card-group="client"><hb-disclose summary="Клиент и запрос"><div class="stack stack--s">
         <div class="stack stack--s">
           <hb-kv>
-          <hb-fact label="Клиент"><a href="25-zayavki-card-client.html" data-card="$.client" data-roles="admin fin rpo mpo mi" data-f="$.client.name" data-f-as="text">-</a><span data-hb-except="admin fin rpo mpo mi" data-f="$.client.name" data-f-as="text">-</span></hb-fact>
-          <hb-fact label="Телефон"><span data-roles="admin fin rpo mpo mi" data-f="$.client.phone" data-f-as="text">-</span><span data-hb-except="admin fin rpo mpo mi">-</span></hb-fact>
-          <hb-fact label="Email"><span data-roles="admin fin rpo mpo mi" data-show-if="$.email" data-f="$.email" data-f-as="text">-</span><span data-roles="admin fin rpo mpo mi" data-hide-if="$.email" data-f="$.client.email" data-f-as="text">-</span><span data-hb-except="admin fin rpo mpo mi">-</span></hb-fact>
-          <hb-fact label="WhatsApp"><span data-roles="admin fin rpo mpo mi" data-f="$.client.wa" data-f-as="text">не указан</span><span data-hb-except="admin fin rpo mpo mi">-</span></hb-fact>
-          <hb-fact label="Telegram клиента"><span data-roles="admin fin rpo mpo mi" data-f="$.client.tg" data-f-as="text">не указан</span><span data-hb-except="admin fin rpo mpo mi">-</span></hb-fact>
           <hb-fact label="Тип заявки" data-show-if="$.kind=request,lead"><span data-f="$.typeLine" data-f-as="text">-</span></hb-fact>
           <hb-fact label="Тип заявки" data-hide-if="$.kind=request,lead"><span data-f="$.kind" data-f-as="label">-</span></hb-fact>
-          <hb-fact label="Этап"><span data-f="$.status" data-f-as="label">-</span><span data-show-if="$.kind=country">, <span data-f="$.cc" data-f-as="text">-</span></span></hb-fact>
           <hb-fact label="Бюджет" data-show-if="$.budget; $.budget!=-" data-f="$.budget">-</hb-fact>
           <hb-fact label="Комнаты" data-show-if="$.rooms; $.rooms!=-" data-f="$.rooms">-</hb-fact>
           <hb-fact label="Цель покупки" data-show-if="$.goal; $.goal!=-" data-f="$.goal">-</hb-fact>
@@ -176,7 +168,7 @@
           <hb-fact label="Квиз: объект" data-show-if="$.quizObject; $.quizObject!=-" data-f="$.quizObject">-</hb-fact>
           <hb-fact label="Квиз: срок" data-show-if="$.quizTerm; $.quizTerm!=-" data-f="$.quizTerm">-</hb-fact>
           </hb-kv>
-          <hb-field label="С кем партнёру держать связь" hint="Раньше поле называлось Contact With" data-roles="admin rpo mpo mi" data-view="fin"><hb-seg id="rq-cw" label="С кем партнёру держать связь" data-roles="admin rpo mpo mi" data-view="fin" data-f="$.contactWith" data-act-change="$.contactWith=@value; log:$|partner|users|in|С кем партнёру держать связь: @label|Раньше поле называлось Contact With; toast:Партнёр держит связь: @label"><hb-option value="client">Напрямую с клиентом</hb-option><hb-option value="agent">Через агента</hb-option></hb-seg></hb-field>
+          <hb-field label="С кем партнёру держать связь" data-roles="admin rpo mpo mi" data-view="fin"><hb-seg id="rq-cw" label="С кем партнёру держать связь" data-roles="admin rpo mpo mi" data-view="fin" data-f="$.contactWith" data-act-change="$.contactWith=@value; log:$|partner|users|in|С кем партнёру держать связь: @label|Раньше поле называлось Contact With; toast:Партнёр держит связь: @label"><hb-option value="client">Напрямую с клиентом</hb-option><hb-option value="agent">Через агента</hb-option></hb-seg></hb-field>
           <div class="stack stack--s" data-roles="admin fin rpo mpo mi" data-show-if="$.addAt; $.addAt!=-">
           <p class="eyebrow">Дополнение от агента <hb-info-tip text="Дополнение агента сохраняется в заявке и уходит тем, кто её ведёт. Нет локального и живого менеджера - идёт ответственному сотруднику Housebook."></hb-info-tip></p>
           <hb-kv>
@@ -196,18 +188,18 @@
           <hb-item icon="plus" data-show-if="app:HB-30341.exists=0" data-act="app:HB-30341.exists=1; log:$|project|plus|in|Добавлена страна Португалия|Создана заявка страны HB-30341; toast:Страна Португалия добавлена">Португалия</hb-item>
           <hb-item icon="plus" data-show-if="app:HB-30342.exists=0" data-act="app:HB-30342.exists=1; log:$|project|plus|in|Добавлена страна Греция|Создана заявка страны HB-30342; toast:Страна Греция добавлена">Греция</hb-item>
         </hb-menu>
-        <button slot="actions" type="button" class="btn btn--s btn--acc" data-show-if="$.addCountry!=1; $.country!=не выбрана,без страны" data-open="m-countries" data-roles="admin rpo mpo mi" data-view="fin"><svg class="ic" aria-hidden="true"><use href="#i-map-pin-plus"/></svg>Добавить страну</button>
+        <button slot="actions" type="button" class="btn btn--s" data-show-if="$.addCountry!=1; $.country!=не выбрана,без страны" data-open="m-countries" data-roles="admin rpo mpo mi" data-view="fin"><svg class="ic" aria-hidden="true"><use href="#i-map-pin-plus"/></svg>Добавить страну</button>
         <button slot="actions" type="button" class="btn btn--s btn--acc" data-show-if="$.addCountry=1; $.ad=1; app:HB-30344.exists=0" data-act="app:HB-30344.exists=1; app:HB-30344.country=Португалия; $.country=Португалия; log:$|project|plus|in|Добавлена страна Португалия|Создана заявка страны HB-30344; toast:Страна Португалия добавлена, заявка создана" data-roles="admin rpo mpo mi" data-view="fin"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Указать страну: Португалия</button>
         <div class="stack stack--s">
           <hb-notice tone="neutral" icon="info" title="Страна не выбрана" data-show-if="$.addCountry=1; $.ad=1; app:HB-30344.exists=0">Укажите страну: появится заявка Подбор страны.</hb-notice>
           <hb-app-tree>
             <template data-repeat="req|po={$.po} & client={$.client}">
-              <hb-node title="{$.placeTitle}" meta="{$.hb}" kind="request" data-ent="$" data-f="$.status" number="{$.number}" po="{$.po}" status="{$.status}" name="{$.client.name}" date="{$.dateText}" no-open>
+              <hb-node title="{$.placeTitle}" kind="request" data-ent="$" data-f="$.status" status="{$.status}" date="{$.dateText}" no-open>
                 <template data-repeat="app|parent={$}">
-                  <hb-node title="Подбор страны" kind="country" data-ent="$" data-f="$.status" number="{$.number}" po="{$.po}" status="{$.status}" subtitle="{$.head}" partner="{$.partnerFull}" date="{$.dateText}" partner-roles="admin rpo mpo mi" data-card="$">
+                  <hb-node title="Подбор страны" kind="country" data-ent="$" data-f="$.status" number="{$.number}" status="{$.status}" subtitle="{$.head}" partner="{$.partnerFull}" partner-roles="admin rpo mpo mi" data-card="$">
                     <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo" data-open="m-cardnote" aria-label="Стадия и заметка" data-tip="Стадия и заметка"><svg class="ic" aria-hidden="true"><use href="#i-scroll-text"/></svg><span>Заметка</span></button>
                     <template data-repeat="prj|parent={$}">
-                      <hb-node title="Проект" kind="project" data-ent="$" data-f="$.status" number="{$.number}" po="{$.po}" status="{$.status}" subtitle="{$.head}" partner="{$.partnerFull}" date="{$.dateText}" partner-roles="admin rpo mpo mi" data-card="$"></hb-node>
+                      <hb-node title="Проект" kind="project" data-ent="$" data-f="$.status" number="{$.number}" status="{$.status}" subtitle="{$.head}" partner="{$.partnerFull}" partner-roles="admin rpo mpo mi" data-card="$"></hb-node>
                     </template>
                   </hb-node>
                 </template>
@@ -218,15 +210,6 @@
           <hb-notice tone="ok" icon="info" data-roles="admin rpo mpo mi" data-show-if="$.addCountry=1; $.ad!=1">Страна без партнёра пойдёт на распределение.</hb-notice>
         </div>
       </div></hb-disclose></section>
-      <section class="panel" data-roles="admin fin rpo mpo mi" data-show-if="$.sourcer; $.sourcer!=-" data-card-group="agent"><hb-disclose summary="Агент"><div class="stack stack--s">
-        <button slot="actions" type="button" class="btn btn--s" data-roles="admin rpo mpo mi" data-act="tab:rq-sourcer"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Написать</button>
-        <hb-kv>
-          <hb-fact label="Агент"><a href="37-agenty-list.html" data-roles="admin rpo mpo mi" data-f="$.sourcer.name" data-f-as="text">-</a><span data-hb-except="admin rpo mpo mi" data-f="$.sourcer.name" data-f-as="text">-</span></hb-fact>
-          <hb-fact label="Компания"><span data-f="$.sourcer.company" data-f-as="text">-</span></hb-fact>
-          <hb-fact label="Телефон агента" data-roles="admin rpo mpo mi"><span data-f="$.sourcer.phone" data-f-as="text">-</span></hb-fact>
-          <hb-fact label="Telegram агента" data-roles="admin rpo mpo mi"><span data-f="$.sourcer.tg" data-f-as="text">не указан</span></hb-fact>
-        </hb-kv>
-      </div></hb-disclose></section>
       <section class="panel" data-roles="admin fin rpo mpo mi" data-show-if="$.hasCloser=1" data-card-group="closer"><hb-disclose summary="Локальный партнёр: о клиенте и по этапам"><div class="stack stack--s">
         <div class="stack stack--s">
           <hb-kv data-show-if="$.closerNote; $.closerNote!=-"><hb-fact label="Комментарий для партнёра"><span data-f="$.closerNote" data-f-as="text">-</span></hb-fact></hb-kv>
@@ -236,22 +219,15 @@
       </div></hb-disclose></section>
       <section class="panel" data-card-group="src"><hb-disclose summary="Источник и номера"><div class="stack stack--s">
         <hb-kv>
-          <hb-fact label="Код заявки" data-f="$.po">-</hb-fact>
-          <hb-fact label="Номер" data-f="$.leadNo">-</hb-fact>
-          <hb-fact label="ID в Bitrix"><a data-bx data-f="$.bitrix" data-f-as="text" target="_blank" rel="noopener">-</a></hb-fact>
           <hb-fact label="ID медиапартнёра" data-f="$.mpId">-</hb-fact>
-          <hb-fact label="Медиапартнёр" data-f="$.provider">-</hb-fact>
-          <hb-fact label="Площадка" data-f="$.platform">-</hb-fact>
-          <hb-fact label="Тип источника" data-f="$.typeSource">-</hb-fact>
-          <hb-fact label="Категория" data-f="$.cat" data-f-as="label">-</hb-fact>
-          <hb-fact label="Источник" data-f="$.source">-</hb-fact>
-          <hb-fact label="Форма" data-f="$.form">-</hb-fact>
+          <hb-fact label="AD Provider" data-f="$.provider">-</hb-fact>
+          <hb-fact label="AD Platform ID" data-f="$.platform">-</hb-fact>
+          <hb-fact label="Type Source" data-f="$.typeSource">-</hb-fact>
+          <hb-fact label="Source Category" data-f="$.cat" data-f-as="label">-</hb-fact>
+          <hb-fact label="Lead Source" data-f="$.source">-</hb-fact>
+          <hb-fact label="Form Name" data-f="$.form">-</hb-fact>
           <hb-fact label="Метки" data-f="$.utm">-</hb-fact>
           <hb-fact label="Кампания" data-show-if="$.campaign; $.campaign!=-" data-f="$.campaign">-</hb-fact>
-          <hb-fact label="Создана" data-f="$.created">-</hb-fact>
-          <hb-fact label="Ответственный" data-show-if="$.kind=request,lead"><span data-f="$.owner" data-f-as="text">-</span></hb-fact>
-          <hb-fact label="Ответственный" data-hide-if="$.kind=request,lead"><span data-f="$.partner.closer" data-f-as="text">-</span></hb-fact>
-          <hb-fact label="Родитель" data-show-if="$.parent; $.parent!=-"><a href="22-zayavki-card-request.html" data-card="$.parent" data-f="$.parent.number" data-f-as="text">-</a> · <span data-f="$.parent.po" data-f-as="text">-</span></hb-fact>
           <hb-fact label="Создана из" data-show-if="$.createdFrom" data-f="$.createdFrom">-</hb-fact>
         </hb-kv>
       </div></hb-disclose></section>

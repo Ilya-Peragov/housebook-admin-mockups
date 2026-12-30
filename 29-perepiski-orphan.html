@@ -18,64 +18,20 @@
 
 <hb-notice tone="ok" icon="check" title="Переписка отнесена" data-roles="admin rpo mpo mi" data-show-if="ornote:last.done=1"><span data-f="ornote:last.target" data-f-as="text">HB-30141, Андрей Морозов</span>: переписка в ленте исполнителя. <hb-info-tip text="Решение записано с Вашим именем и причиной."></hb-info-tip></hb-notice>
 
-<hb-panel title="Партнёрский канал" data-roles="admin rpo mpo mi" data-hide-if="ui:orph.view=rest">
-<hb-col-table id="orph-partner" sortable label="Партнёрский канал" min-width="960px">
-  <hb-col key="sess" label="Переписка" primary width="minmax(200px, 1.2fr)"></hb-col>
-  <hb-col key="basis" label="Основание" width="minmax(200px, 1.2fr)"></hb-col>
-  <hb-col key="wait" label="Ждёт с" width="120px"></hb-col>
-  <hb-col key="line" label="Канал" width="minmax(168px, 1fr)"></hb-col>
-  <hb-col key="last" label="Реплика" tip="Последняя реплика человека. Служебные строки программы сюда не попадают." width="minmax(168px, 1fr)"></hb-col>
-  <hb-row key="p1" open="orph-partner-drawer" tone="warn" data-ent="orph:p1" data-hide-if="$.bound=1">
-    <hb-cell sort="WA-7731"><span class="hbct__l1">Переписка WA-7731</span><span class="hbct__l2">реплик: 6</span><hb-badge tone="info">Партнёрский канал</hb-badge></hb-cell>
-    <hb-cell><span class="hbct__l1">Клиент не определён</span><hb-badge tone="err">никому не видна</hb-badge></hb-cell>
-    <hb-cell sort="2026-12-09T11:20"><span class="hbct__l1">9 дек, 11:20</span><span class="hbct__l2">3 дня</span><span class="hbct__l2" data-show-if="$.owner=-">Никто не взял</span><span class="hbct__l2" data-hide-if="$.owner=-">Взял: <span data-f="$.owner" data-f-as="label">-</span></span><span class="hbct__l2" data-show-if="$.state=snoozed">Отложено</span></hb-cell>
-    <hb-cell><span class="hbct__l1">WhatsApp партнёров</span><span class="hbct__l2" data-roles="admin rpo mpo mi"><a href="tel:+77000000042">+7 700 000 00 42</a></span></hb-cell>
-    <hb-cell><span class="hbct__l1">Хочу подключиться</span><span class="hbct__l2">агент · 9 дек</span></hb-cell>
-    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия переписки WA-7731">
-      <hb-item icon="send" href="28-perepiski-agents.html">Ответить агенту</hb-item>
-    </hb-menu>
-  </hb-row>
-  <hb-row key="p2" open="orph-conv-drawer" data-ent="orph:p2" data-hide-if="$.bound=1">
-    <hb-cell sort="WA-7702"><span class="hbct__l1">Переписка WA-7702</span><span class="hbct__l2">реплик: 3</span><hb-badge tone="info">Партнёрский канал</hb-badge></hb-cell>
-    <hb-cell><span class="hbct__l1">По последней активности</span><hb-badge tone="warn">видна по догадке</hb-badge></hb-cell>
-    <hb-cell sort="2026-12-10T15:05"><span class="hbct__l1">10 дек, 15:05</span><span class="hbct__l2">2 дня</span><span class="hbct__l2" data-show-if="$.owner=-">Никто не взял</span><span class="hbct__l2" data-hide-if="$.owner=-">Взял: <span data-f="$.owner" data-f-as="label">-</span></span><span class="hbct__l2" data-show-if="$.state=snoozed">Отложено</span></hb-cell>
-    <hb-cell><span class="hbct__l1">WhatsApp партнёров</span><span class="hbct__l2">без телефона</span></hb-cell>
-    <hb-cell><span class="hbct__l1">Отправил список объектов</span><span class="hbct__l2">агент · 10 дек</span></hb-cell>
-  </hb-row>
-</hb-col-table>
-</hb-panel>
+<div class="stack">
+<section class="stack stack--s" data-roles="admin rpo mpo mi" data-hide-if="ui:orph.view=rest"><h2 class="h4">Партнёрский канал</h2>
+<ul class="lrows" id="orph-partner" aria-label="Партнёрский канал">
+  <li data-ent="orph:p1" data-hide-if="$.bound=1"><button type="button" class="lrow" data-pp-open data-open="orph-partner-drawer"><span class="avatar avatar--s" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="lrow__b"><b>Переписка WA-7731</b><span class="badges"><hb-badge tone="err">никому не видна</hb-badge><span class="badge badge--muted badge--txt">Клиент не определён</span><span class="badge badge--muted badge--txt" data-hide-if="$.owner=-">Ведёт <span data-f="$.owner" data-f-as="text">-</span></span></span><span>WhatsApp партнёров · <span data-roles="admin rpo mpo mi">+7 700 000 00 42</span> · реплик: 6 · Хочу подключиться</span></span><span class="lrow__m"><time data-pp-time>9 дек, 11:20</time><span>3 дня</span></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></li>
+  <li data-ent="orph:p2" data-hide-if="$.bound=1"><button type="button" class="lrow" data-pp-open data-open="orph-conv-drawer"><span class="avatar avatar--s" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="lrow__b"><b>Переписка WA-7702</b><span class="badges"><hb-badge tone="warn">видна по догадке</hb-badge><span class="badge badge--muted badge--txt">По последней активности</span><span class="badge badge--muted badge--txt" data-hide-if="$.owner=-">Ведёт <span data-f="$.owner" data-f-as="text">-</span></span></span><span>WhatsApp партнёров · <span data-roles="admin rpo mpo mi">без телефона</span> · реплик: 3 · Отправил список объектов</span></span><span class="lrow__m"><time data-pp-time>10 дек, 15:05</time><span>2 дня</span></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></li>
+</ul></section>
 
-<hb-panel title="Остальные переписки" data-roles="admin rpo mpo mi" data-hide-if="ui:orph.view=partner">
-<hb-col-table id="orph-rest" sortable label="Остальные переписки" min-width="960px">
-  <hb-col key="sess" label="Переписка" primary width="minmax(200px, 1.2fr)"></hb-col>
-  <hb-col key="basis" label="Основание" width="minmax(200px, 1.2fr)"></hb-col>
-  <hb-col key="wait" label="Ждёт с" width="120px"></hb-col>
-  <hb-col key="line" label="Канал" width="minmax(168px, 1fr)"></hb-col>
-  <hb-col key="last" label="Реплика" tip="Последняя реплика человека. Служебные строки программы сюда не попадают." width="minmax(168px, 1fr)"></hb-col>
-  <hb-row key="r1" open="orph-conv-drawer" tone="warn" data-ent="orph:r1" data-hide-if="$.bound=1">
-    <hb-cell sort="OL-5120"><span class="hbct__l1">Переписка OL-5120</span><span class="hbct__l2">реплик: 9</span></hb-cell>
-    <hb-cell><span class="hbct__l1">Клиент не определён</span><hb-badge tone="err">никому не видна</hb-badge></hb-cell>
-    <hb-cell sort="2026-12-08T09:10"><span class="hbct__l1">8 дек, 09:10</span><span class="hbct__l2">4 дня</span><span class="hbct__l2" data-show-if="$.owner=-">Никто не взял</span><span class="hbct__l2" data-hide-if="$.owner=-">Взял: <span data-f="$.owner" data-f-as="label">-</span></span><span class="hbct__l2" data-show-if="$.state=snoozed">Отложено</span></hb-cell>
-    <hb-cell><span class="hbct__l1">Открытая линия</span><span class="hbct__l2" data-roles="admin rpo mpo mi"><a href="tel:+971500000001">+971 50 000 00 01</a></span></hb-cell>
-    <hb-cell><span class="hbct__l1">Что с моей заявкой?</span><span class="hbct__l2">клиент · 8 дек</span></hb-cell>
-    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия переписки OL-5120">
-      <hb-item icon="user" href="25-zayavki-card-client.html">Досье клиента</hb-item>
-    </hb-menu>
-  </hb-row>
-  <hb-row key="r2" open="orph-conv-drawer" data-ent="orph:r2" data-hide-if="$.bound=1">
-    <hb-cell sort="WA-7688"><span class="hbct__l1">Переписка WA-7688</span><span class="hbct__l2">реплик: 4</span></hb-cell>
-    <hb-cell><span class="hbct__l1">По последней активности</span><hb-badge tone="warn">видна по догадке</hb-badge><span class="hbct__l2">сейчас у HB-30180</span></hb-cell>
-    <hb-cell sort="2026-12-11T13:40"><span class="hbct__l1">11 дек, 13:40</span><span class="hbct__l2">вчера</span><span class="hbct__l2" data-show-if="$.owner=-">Никто не взял</span><span class="hbct__l2" data-hide-if="$.owner=-">Взял: <span data-f="$.owner" data-f-as="label">-</span></span><span class="hbct__l2" data-show-if="$.state=snoozed">Отложено</span></hb-cell>
-    <hb-cell><span class="hbct__l1">WhatsApp</span><span class="hbct__l2" data-roles="admin rpo mpo mi"><a href="tel:+971550000006">+971 55 000 00 06</a></span></hb-cell>
-    <hb-cell><span class="hbct__l1">Да, давайте на четверг</span><span class="hbct__l2">клиент · 11 дек</span></hb-cell>
-    <hb-menu slot="actions" icon-only label="Действия" aria-label="Действия переписки WA-7688">
-      <hb-item icon="user" href="25-zayavki-card-client.html">Досье клиента</hb-item>
-    </hb-menu>
-  </hb-row>
-</hb-col-table>
-</hb-panel>
+<section class="stack stack--s" data-roles="admin rpo mpo mi" data-hide-if="ui:orph.view=partner"><h2 class="h4">Остальные переписки</h2>
+<ul class="lrows" id="orph-rest" aria-label="Остальные переписки">
+  <li data-ent="orph:r1" data-hide-if="$.bound=1"><button type="button" class="lrow" data-pp-open data-open="orph-conv-drawer"><span class="avatar avatar--s" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg></span><span class="lrow__b"><b>Переписка OL-5120</b><span class="badges"><hb-badge tone="err">никому не видна</hb-badge><span class="badge badge--muted badge--txt">Клиент не определён</span><span class="badge badge--muted badge--txt" data-hide-if="$.owner=-">Ведёт <span data-f="$.owner" data-f-as="text">-</span></span></span><span>Открытая линия · <span data-roles="admin rpo mpo mi">+971 50 000 00 01</span> · реплик: 9 · Что с моей заявкой?</span></span><span class="lrow__m"><time data-pp-time>8 дек, 09:10</time><span>4 дня</span></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></li>
+  <li data-ent="orph:r2" data-hide-if="$.bound=1"><button type="button" class="lrow" data-pp-open data-open="orph-conv-drawer"><span class="avatar avatar--s" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="lrow__b"><b>Переписка WA-7688</b><span class="badges"><hb-badge tone="warn">видна по догадке</hb-badge><span class="badge badge--muted badge--txt">По последней активности</span><span class="badge badge--muted badge--txt" data-hide-if="$.owner=-">Ведёт <span data-f="$.owner" data-f-as="text">-</span></span></span><span>WhatsApp · <span data-roles="admin rpo mpo mi">+971 55 000 00 06</span> · реплик: 4 · Да, давайте на четверг</span></span><span class="lrow__m"><time data-pp-time>11 дек, 13:40</time><span>вчера</span></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></li>
+</ul></section>
 
-<hb-list-foot data-foot-auto="orph-partner,orph-rest" from="1" to="4" total="4" page="1" pages="1" page-size="20" data-roles="admin rpo mpo mi"></hb-list-foot>
+</div>
 
 <hb-drawer id="orph-conv-drawer" title="Переписка OL-5120" eyebrow="Разбор переписки" width="620" data-roles="admin rpo mpo mi" data-f-title="$.title">
 <p class="note">Служебные события: 2. <hb-info-tip text="Закрытие и переоткрытие сессии. В списке вместо слов клиента не показываются."></hb-info-tip></p>
@@ -101,7 +57,7 @@
       <hb-fact label="Телефон"><span data-f="$.phone" data-f-as="text">+971 50 000 00 01</span></hb-fact>
     </hb-card-head>
     <div class="stack stack--s" data-live-only data-roles="admin rpo mpo mi" data-hb-dlg="orph">
-<div class="row--gap"><hb-badge tone="info" data-show-if="$.owner=-; $.bot=1">Отвечает помощник AI</hb-badge><hb-badge tone="warn" data-show-if="$.owner=-; $.bot=0">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="label">Анна Петрова</b></span><button type="button" class="btn btn--s" data-keep data-show-if="$.owner=-" data-act="$.owner={me}; $.bot=0; log:$|take|user-check|in|Взят на себя|Помощник AI больше не отвечает; toast:Диалог взят на себя; undo">Взять на себя</button></div>
+<div class="row--gap"><hb-badge tone="info" data-show-if="$.owner=-; $.bot=1">Отвечает помощник AI</hb-badge><hb-badge tone="warn" data-show-if="$.owner=-; $.bot=0">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="text">Анна Петрова</b></span><button type="button" class="btn btn--s" data-keep data-show-if="$.owner=-" data-act="$.owner={me}; $.bot=0; log:$|take|user-check|in|Взят на себя|Помощник AI больше не отвечает; toast:Диалог взят на себя; undo">Взять на себя</button></div>
 <div class="stack stack--s" data-hide-if="$.state=snoozed"><hb-date-pick id="orph-sn-date" label="Отложить до" value="2026-12-16" min="2026-12-15"></hb-date-pick><hb-check id="orph-sn-back" label="Вернуть, если ответит"></hb-check><div class="row--gap"><button type="button" class="btn" data-keep data-act="need:#orph-sn-date; $.snoozeFrom={$.state}; $.state=snoozed; $.snoozeTo=#orph-sn-date; $.snoozeBack=#orph-sn-back; log:$|state|clock|in|Отложен|до {#orph-sn-date}; toast:Диалог отложен; undo">Отложить до даты</button></div></div>
 <hb-notice icon="clock" data-show-if="$.state=snoozed">Отложено до <span data-f="$.snoozeTo" data-f-as="text">16.12.2026</span>. <span data-show-if="$.snoozeBack=1">Если ответят раньше, диалог вернётся в очередь.</span><span data-show-if="$.snoozeBack=0">До даты не вернётся, даже если ответят.</span></hb-notice>
 <div class="row--gap" data-show-if="$.state=snoozed"><button type="button" class="btn" data-keep data-act="$.state=waiting; log:$|state|refresh|in|Возвращён в очередь|Отсрочка снята; toast:Диалог снова в очереди; undo">Вернуть сейчас</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=1" data-act="$.state=waiting; $.waitFrom={now}; $.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог вернулся в очередь; toast:Пришёл ответ, диалог вернулся в очередь">Демо: пришёл ответ</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=0" data-act="$.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог остаётся отложенным; toast:Ответ пришёл, диалог остаётся отложенным">Демо: пришёл ответ</button></div>
@@ -148,7 +104,7 @@
       <hb-fact label="Телефон"><a href="tel:+77000000042">+7 700 000 00 42</a></hb-fact>
     </hb-card-head>
     <div class="stack stack--s" data-live-only data-roles="admin rpo mpo mi" data-hb-dlg="orphp">
-<div class="row--gap"><hb-badge tone="info" data-show-if="$.owner=-; $.bot=1">Отвечает помощник AI</hb-badge><hb-badge tone="warn" data-show-if="$.owner=-; $.bot=0">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="label">Анна Петрова</b></span><button type="button" class="btn btn--s" data-keep data-show-if="$.owner=-" data-act="$.owner={me}; $.bot=0; log:$|take|user-check|in|Взят на себя|Помощник AI больше не отвечает; toast:Диалог взят на себя; undo">Взять на себя</button></div>
+<div class="row--gap"><hb-badge tone="info" data-show-if="$.owner=-; $.bot=1">Отвечает помощник AI</hb-badge><hb-badge tone="warn" data-show-if="$.owner=-; $.bot=0">Никто не взял</hb-badge><span class="row--gap" data-hide-if="$.owner=-"><hb-badge tone="ok">Отвечает сотрудник</hb-badge><b data-f="$.owner" data-f-as="text">Анна Петрова</b></span><button type="button" class="btn btn--s" data-keep data-show-if="$.owner=-" data-act="$.owner={me}; $.bot=0; log:$|take|user-check|in|Взят на себя|Помощник AI больше не отвечает; toast:Диалог взят на себя; undo">Взять на себя</button></div>
 <div class="stack stack--s" data-hide-if="$.state=snoozed"><hb-date-pick id="orphp-sn-date" label="Отложить до" value="2026-12-16" min="2026-12-15"></hb-date-pick><hb-check id="orphp-sn-back" label="Вернуть, если ответит"></hb-check><div class="row--gap"><button type="button" class="btn" data-keep data-act="need:#orphp-sn-date; $.snoozeFrom={$.state}; $.state=snoozed; $.snoozeTo=#orphp-sn-date; $.snoozeBack=#orphp-sn-back; log:$|state|clock|in|Отложен|до {#orphp-sn-date}; toast:Диалог отложен; undo">Отложить до даты</button></div></div>
 <hb-notice icon="clock" data-show-if="$.state=snoozed">Отложено до <span data-f="$.snoozeTo" data-f-as="text">16.12.2026</span>. <span data-show-if="$.snoozeBack=1">Если ответят раньше, диалог вернётся в очередь.</span><span data-show-if="$.snoozeBack=0">До даты не вернётся, даже если ответят.</span></hb-notice>
 <div class="row--gap" data-show-if="$.state=snoozed"><button type="button" class="btn" data-keep data-act="$.state=waiting; log:$|state|refresh|in|Возвращён в очередь|Отсрочка снята; toast:Диалог снова в очереди; undo">Вернуть сейчас</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=1" data-act="$.state=waiting; $.waitFrom={now}; $.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог вернулся в очередь; toast:Пришёл ответ, диалог вернулся в очередь">Демо: пришёл ответ</button><button type="button" class="btn btn--quiet" data-keep data-show-if="$.snoozeBack=0" data-act="$.unread=1; log:$|msg|message-circle|in|Пришёл ответ|Диалог остаётся отложенным; toast:Ответ пришёл, диалог остаётся отложенным">Демо: пришёл ответ</button></div>
@@ -159,7 +115,7 @@
         <hb-msg from="in" who="агент" time="WhatsApp · 11:21" day="9 дек">Есть клиенты на Таиланд</hb-msg>
       </hb-tab>
     </hb-thread>
-    <hb-notice icon="info" title="Формы разбора здесь нет">Агенту отвечают в «Сообщениях агентов». <hb-info-tip text="У партнёрской строки без карточки нет клиента, к которому можно отнести переписку."></hb-info-tip><a slot="action" class="btn" href="28-perepiski-agents.html">Сообщения агентов</a></hb-notice>
+    <hb-notice icon="info" title="Формы разбора здесь нет">Агенту отвечают в «Сообщениях агентов». <hb-info-tip text="У партнёрской строки без карточки нет клиента, к которому можно отнести переписку."></hb-info-tip><a slot="action" class="btn" href="26-perepiski-all.html?kind=agent">Сообщения агентов</a></hb-notice>
   </div>
   <button slot="foot" type="button" class="btn btn--acc" data-live-only data-ent="orph:p1" data-act="$.bound=1; $.toAgents=1; $.who=Агент; log:$|bind|link|in|Передана в «Сообщения агентов»|Агенту отвечает отдел партнёров; toast:Переписка WA-7731 передана в «Сообщения агентов»; close">Передать в «Сообщения агентов»</button>
 </hb-drawer>

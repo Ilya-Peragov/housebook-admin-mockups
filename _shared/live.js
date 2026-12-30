@@ -311,6 +311,11 @@
     var seed = data().seed, ch = ["WhatsApp", "Telegram", "Звонок", "Email"];
     Object.keys(seed).forEach(function (ent) {
       var r = seed[ent];
+      /* карточки клиента ещё нет: имя и контакты записаны в самой заявке, отсюда их берут шапка и окна */
+      if (/^req:/.test(ent) && !filled(str(r.client)) && filled(str(r.clientName))) {
+        r.client = "kl:" + ent.split(":")[1];
+        seed[r.client] = { name: r.clientName, phone: str(r.clientPhone) || "-", email: str(r.email) || "-" };
+      }
       if (!/^(req|app|prj):/.test(ent) || r.exists === "0" || CLOSED.test(str(r.status))) return;
       var h = 0, i;
       for (i = 0; i < ent.length; i++) h = (h * 31 + ent.charCodeAt(i)) % 9973;
@@ -893,7 +898,7 @@
       }
       if (op.k === "close") { var cd = op.arg ? doc.getElementById(op.arg.replace(/^#/, "")) : dlgOf(ctxEl); if (cd) { closeDlg(cd); if (!op.arg) res.closed = true; } continue; }
       if (op.k === "go") {
-        var parts2 = op.arg.split("#"), file = parts2[0].trim(), hash = parts2.slice(1).join("#").trim();
+        var parts2 = op.arg.split("#"), file = parts2[0].trim().replace(/\{(\$[^{}]*)\}/g, function (m, x) { return resolveEnt(x, ctxEl); }), hash = parts2.slice(1).join("#").trim();
         var here = (location.pathname.split("/").pop() || "");
         if (!file || file === here) { if (hash) res.opened = openDlg(hash, ent, ctxEl) || res.opened; }
         else {
@@ -1179,6 +1184,7 @@
       }
       badge.setAttribute("data-word", "");
       var note = after.nextElementSibling && after.nextElementSibling.hasAttribute("data-stage") ? after.nextElementSibling : null;
+      if (badge.closest("[data-card-head]")) return;
       if (!note && line) { note = doc.createElement("span"); note.className = "hbct__l2"; note.setAttribute("data-stage", ""); after.parentNode.insertBefore(note, after.nextSibling); }
       if (note) { if (note.textContent !== line) note.textContent = line; note.hidden = !line; }
     };
@@ -1187,6 +1193,11 @@
       if (!/^(req|app|prj):/.test(ent)) return;
       var badge = el.matches(".badge") ? el : el.querySelector(".badge");
       if (badge) put(ent, badge, el.closest(".admapp__stack") || el);
+    });
+    /* шапка карточки: то же слово, что в строке списка */
+    doc.querySelectorAll('[data-card-head] .tbar__end > .badge').forEach(function (badge) {
+      var ent = ctxEnt(badge);
+      if (/^(req|app|prj):/.test(ent)) put(ent, badge, badge);
     });
     doc.querySelectorAll('.zk-tree[data-f="$.status"], .zk-hi[data-f="$.status"], article.panel--s[data-f="$.status"]').forEach(function (el) {
       var ent = ctxEnt(el);

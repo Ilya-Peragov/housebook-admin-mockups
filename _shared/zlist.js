@@ -746,3 +746,16 @@
     all(".hblbar__row > .hblbar__reset").forEach(function (b) { b.classList.add("a501-more"); b.closest(".hblbar").appendChild(b); });
   });
 })();
+/* «Сортировка»: по умолчанию новые сверху, как на сайте; после щелчка по шапке порядок выбирает человек */
+(function () {
+  function newest() {
+    var t = document.getElementById("sorting-list"), L = window.HBLive;
+    if (!t || !L || t.querySelector(".hbct__head [aria-sort]")) return;
+    var at = function (r) { return String(L.get(r.getAttribute("data-ent"), "created") || "").replace(/^(\d\d)\.(\d\d)\.(\d{4})/, "$3-$2-$1"); };
+    var rows = Array.prototype.filter.call(t.querySelectorAll(".hbct__row"), function (r) { return r.parentNode === t; });
+    var want = rows.slice().sort(function (a, b) { return at(b).localeCompare(at(a)); });
+    if (want.some(function (r, i) { return r !== rows[i]; })) want.forEach(function (r) { t.appendChild(r); });
+  }
+  document.addEventListener("hb-live-ready", function () { setTimeout(newest, 0); });
+  document.addEventListener("hb-live-applied", newest);
+})();

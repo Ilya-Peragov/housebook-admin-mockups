@@ -260,12 +260,6 @@
     if (ta) { ta.value = v; ta.dispatchEvent(new Event("input", { bubbles: true })); ta.focus(); }
   });
   /* счётчик дел в меню у ролей без заявок и замечание ОКК (HBR-501 №15) */
-  /* переход к переписке названного агента */
-  var whom = new URLSearchParams(location.search).get("who");
-  if (whom && /26-perepiski/.test(location.pathname)) setTimeout(function () {
-    var row = Array.prototype.filter.call(document.querySelectorAll(".hbct__row"), function (r) { return r.getClientRects().length && r.textContent.indexOf(whom) >= 0; })[0];
-    if (row) row.click();
-  }, 2200);
   function roleNow() { try { return localStorage.getItem("hbmock-role") || "admin"; } catch (e) { return "admin"; } }
   function menuCount() {
     var r = roleNow(), want = { utv: ["-dengi-", "batch:status=built", "preq:status=work", "mppo:status=plan"], compl: ["-dengi-", "payee:review=pending"], smm: ["-marketing-", "mat:stage=approval"] }[r];
@@ -402,9 +396,6 @@
     var b = document.querySelector('[data-act="tab:cs-client"]');
     if (b) b.click();
   }, 1800);
-  /* уведомление о человеке открывает его диалог (?dlg=), а не общий список */
-  var dlg = /[?&]dlg=(\w+)/.exec(location.search);
-  if (dlg) setTimeout(function () { var r = document.querySelector('#pp-list > .hbct__row[data-ent="dlg:' + dlg[1] + '"]'); if (r) r.click(); }, 1200);
   /* в сообщении о возврате из спама и одобрении есть «Открыть» (HBR-501 №6) */
   var picked = "";
   document.addEventListener("click", function (e) {

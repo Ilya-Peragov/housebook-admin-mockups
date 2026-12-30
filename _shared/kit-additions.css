@@ -765,12 +765,6 @@ body[data-section="zayavki"] section.stack:has(.hblbar) .admapp__bar > .seg > bu
 .hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); justify-content: start; align-items: baseline; column-gap: 12px; padding: 6px 0; }
 .hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv dt { grid-column: 1; }
 .hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv dd { grid-column: 2; margin: 0; text-align: start; overflow-wrap: anywhere; }
-.hb [data-zk="head"] .zk-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: 28px 24px; align-items: start; }
-.hb [data-zk="head"] .zk-col > .eyebrow { margin-block-end: 6px; }
-.hb [data-zk="head"] .zk-col .kv > div { grid-template-columns: 120px minmax(0, 1fr); }
-.hb [data-zk="head"] .zk-col--client .kv > div { grid-template-columns: 76px minmax(0, 1fr); }
-.hb [data-zk="head"] .zk-col .btn { min-height: 28px; padding-block: 2px; padding-inline: 8px; }
-@media (max-width: 900px) { .hb [data-zk="head"] .zk-cols { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) { .hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv > div { grid-template-columns: 120px minmax(0, 1fr); } }
 .hb[data-section] .hbct__row > .hbct__c[data-label="Телефон"] :is(.hbct__l1, .hbval) { white-space: nowrap; }
 @media (min-width: 768px) {
@@ -799,9 +793,6 @@ body[data-section="zayavki"] section.stack:has(.hblbar) .admapp__bar > .seg > bu
 .hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv.zk-kv2 > div { grid-template-columns: 120px minmax(0, 1fr); }
 .hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv.zk-kv2 > div[data-stack] { grid-template-columns: minmax(0, 1fr); }
 .hb :is([data-card-tpl], [data-zk], [data-card-group]) .kv.zk-kv2 > div[data-stack] > * { grid-column: 1; }
-.hb [data-zk="head"] { container-type: inline-size; }
-@container (max-width: 1040px) { .hb [data-zk="head"] .zk-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container (max-width: 640px) { .hb [data-zk="head"] .zk-cols { grid-template-columns: minmax(0, 1fr); } }
 /* B2B: плитки в одну строку, чтобы на 1440x900 было видно четыре заявки */
 @media (min-width: 1200px) {
   .hb[data-section="zayavki"] #b2b-screen [data-zl-tiles] button { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding-block: 6px; min-height: 0; }
@@ -813,7 +804,6 @@ body[data-section="zayavki"] section.stack:has(.hblbar) .admapp__bar > .seg > bu
 @media (min-width: 768px) { .hb[data-section="zayavki"] .hbct__head > * { align-self: stretch; align-content: start; align-items: flex-start; padding-block: 6px !important; } }
 .hb[data-section="zayavki"] .hbct__row .zl-tel { margin: 0; line-height: 20px; }
 .hb[data-section="zayavki"] .hbct__row .zl-tel > button.hbval { min-height: 0; height: 20px; padding-block: 0; margin-block: 0; }
-.hb [data-zk="head"].panel { border: 0; box-shadow: none; }
 @media (min-width: 768px) { .hb[data-section="zayavki"] .hbct__head { padding-block: 0; } .hb[data-section="zayavki"] .hbct__head > * .sort { min-height: 0; height: auto; padding-block: 0; line-height: 18px; align-items: flex-start; } .hb[data-section="zayavki"] .hbct__head > * > .check { min-height: 0; margin: 0; } }
 @media (min-width: 768px) { .hb[data-section="zayavki"] .hbct__head > * { margin-block: 0 !important; } }
 .hb[data-section="zayavki"] #b2b-list [data-zl="quality"] .note { max-width: 112px; }
@@ -897,7 +887,13 @@ html .hb .btn > .badge[data-a501-over][hidden] { display: none; }
 .hb #a-merge .tbl { table-layout: fixed; width: 100%; }
 .hb #a-merge .tbl :is(td, th) { white-space: normal; overflow-wrap: anywhere; }
 /* №3: скрытое отбором беседы и найденный фрагмент */
-.hb #pp-list .hbct__row.is-pp-off { display: none !important; }
+/* «Переписки» как на сайте (26, 27, 29): строки .lrow кита, скрытые отбором уходят вместе с li */
+.hb [data-pp-list] > li.is-pp-off { display: none !important; }
+.hb [data-pp-list].is-pp-empty { display: none; }
+.hb .lrows .lrow__b > span.badges { display: flex; flex-wrap: wrap; overflow: visible; }
+.hb .lrows button.lrow:not(:has(> .avatar)) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.hb [data-pp-conv] .kv dd { min-width: 0; }
+.hb [data-pp-conv] > [data-convo-back] { justify-self: start; }
 .hb #pp-detail .pp-hit { outline: 2px solid var(--hb-acc, #0a7a3b); outline-offset: 2px; border-radius: 8px; }
 .hb #pp-detail .is-pp-nowa { display: none !important; }
 /* №11: ячейки строки начинаются на одном уровне */
@@ -907,7 +903,7 @@ html .hb .btn > .badge[data-a501-over][hidden] { display: none; }
 /* все разделы меню видны на 900 px по высоте; почта и выход одной строкой; черта перед справочными разделами (A59, A62) */
 @media (min-width: 768px) {
   .hb .kab__side .knav:not(.knav--pin) ul { gap: 0; }
-  .hb .kab__side .knav a { min-height: 36px; height: 36px; padding-block: 6px; }
+  .hb .kab__side .knav a { min-height: 36px; padding-block: 6px; }
   .hb .kab__side .kab__foot .knav a { min-height: 32px; height: 32px; }
   .hb .kab__side .kab__foot .knav ul { gap: 0; }
 }
@@ -1057,3 +1053,47 @@ html:has(dialog:modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
 /* число просроченных стоит рядом со словом кнопки, а не поверх него */
 .hb a.btn > .badge[data-a501-over] { position: static; margin-inline-start: 4px; }
 @media (min-width: 601px) { .hb .stats.admapp__tiles:has(> :nth-child(8)):not(:has(> :nth-child(9))) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Карточка заявки как на сайте (ApplicationCardDrawer): шапка, «Сейчас», два столбца 40/60; на телефоне один столбец по data-o. */
+.hb .zk-card, .hb .zk-col, .hb .zk-grid [data-o] { display: flex; flex-direction: column; gap: var(--hb-sp-4); min-width: 0; }
+.hb .zk-grid [data-o] { gap: 0; }
+.hb .zk-grid [data-o]:not(:has(> :not([hidden], .is-live-off, [data-live-hide]))) { display: none; }
+.hb .zk-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--hb-sp-3); padding-bottom: var(--hb-sp-3); border-bottom: 1px solid var(--hb-line); }
+.hb .zk-now[hidden], .hb .zk-now [hidden] { display: none; }
+.hb .zk-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--hb-sp-4); align-items: start; }
+.hb .zk-line { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.hb .zk-line > :first-child { flex: 1 1 260px; min-width: 0; }
+.hb .zk-card .zk-grid .kv > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; }
+.hb .zk-card .zk-grid .kv dd { margin-inline-start: auto; text-align: end; }
+.hb .zk-card .zk-grid h2.h4 { font-size: 22px; line-height: 28px; }
+.hb .zk-sub { font-size: var(--hb-fs-body, 16px); margin: 8px 0 0; }
+.hb .zk-line textarea { min-height: 44px; height: 44px; }
+/* дерево стран в левом столбце строками, как на сайте: название, страна и даты в строку; статус, партнёр и кнопки под ними */
+html body.hb[data-tab] .zk-card .zk-page .zk-hr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; height: auto; min-height: 0; padding-block: 6px; }
+html body.hb[data-tab] .zk-card .zk-page .zk-hr > * { margin: 0; padding: 0; border: 0; }
+html body.hb[data-tab] .zk-card .zk-page .zk-hr > .zk-hcell { flex: 1 0 100%; }
+html body.hb[data-tab] .zk-card .zk-page .zk-hcell > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
+html body.hb[data-tab] .zk-card .zk-page .zk-hcell p { margin: 0; }
+html body.hb[data-tab] .zk-card .zk-page .zk-hr > :is(.zk-hs, .zk-hg):empty { display: none; }
+html body.hb[data-tab] .zk-card .zk-page .zk-hr > :is(.zk-hs, .zk-hg) { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-inline-start: 40px; }
+html body.hb[data-tab] .zk-card .zk-page .zk-hr > .zk-hg { margin-inline-start: 40px; flex: 1 0 calc(100% - 40px); order: 9; }
+html body.hb[data-tab] .zk-card .zk-page .zk-hr > .zk-hb { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin-inline-start: auto; }
+.hb .zk-grid .zk-line > [data-hide-if] { flex: 1 1 260px; }
+.hb .zk-care { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.hb .zk-care > :first-child { flex: 1 1 260px; }
+.hb .zk-grid .stack > .panel[data-card-group] { margin-block: -1px 0; }
+.hb .zk-card .disclose .panel { border: 0; padding: 0; box-shadow: none; background: none; }
+/* крестик шторки всегда у правого края */
+.hb .drawer__head > .x { margin-inline-start: auto; }
+@media (max-width: 899px) {
+  .hb .zk-grid { display: flex; flex-direction: column; align-items: stretch; }
+  .hb .zk-grid > .zk-col { display: contents; }
+  .hb .zk-grid [data-o="1"] { order: 1; } .hb .zk-grid [data-o="2"] { order: 2; } .hb .zk-grid [data-o="3"] { order: 3; } .hb .zk-grid [data-o="4"] { order: 4; }
+  .hb .zk-grid [data-o="5"] { order: 5; } .hb .zk-grid [data-o="6"] { order: 6; } .hb .zk-grid [data-o="7"] { order: 7; }
+}
+@media (max-width: 767px) {
+  .hb .zk-acts { position: fixed; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 30; justify-content: center; padding: 8px 12px; background: var(--hb-paper); border-top: 1px solid var(--hb-line); }
+  html[data-card-embed] body.hb .zk-acts { bottom: var(--cf-bot, 0px); }
+  .hb .zk-acts > [data-open] { display: none; }
+}
+/* у карточки заявки своя нижняя панель «Написать» и «Действия», общая кнопка страницы не нужна */
+.hb[data-tab^="card-"] .shell-cta { display: none; }
