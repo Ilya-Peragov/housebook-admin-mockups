@@ -7,7 +7,7 @@
   var NAV = [
     {"id":"obzor","title":"Обзор","icon":"layout-dashboard","groups":[{"title":"","tabs":[{"id":"svodka","title":"Сводка","file":"01-obzor-svodka.html","roles":["admin","fin","rpo","mpo","rk","mk","rm","mar","mi","smm","compl","utv","okk"]}]},{"title":"","tabs":[{"id":"calendar","title":"Календарь","file":"91-obzor-calendar.html","roles":["admin","fin","rpo","mpo","rk","mk","rm","mar","smm","mi","compl","utv"]}]},{"title":"Отчёты","tabs":[{"id":"otchety-ist","title":"Источники","file":"02-obzor-otchety-ist.html","roles":["admin","fin","rpo","mpo","rk","mk","rm","mar","mi"]},{"id":"otchety-speed","title":"Скорость ответа","file":"03-obzor-otchety-speed.html","roles":["admin","fin","rpo","mpo","rk","mk","rm","mar","mi","okk"]},{"id":"otchety-defer","title":"Отложили покупку","file":"04-obzor-otchety-defer.html","roles":["admin","fin","rpo","mpo","mi"]},{"id":"otchety-nums","title":"Номера","file":"05-obzor-otchety-nums.html","roles":["admin","fin","rpo","mpo","rk","mk","rm","mar","mi"]},{"id":"otchety-convo","title":"Разбор переписок","file":"06-obzor-otchety-convo.html","roles":["admin","fin","rpo","mpo","rk","mi","okk"]},{"id":"otchety-media","title":"Медиапартнёры","file":"90-obzor-otchety-media.html","roles":["admin","fin","rm","mar"]}]}]},
     {"id":"klienty","title":"Клиенты","icon":"id-card","nobar":1,"groups":[{"title":"","tabs":[{"id":"card-client","title":"Клиенты","file":"25-zayavki-card-client.html","roles":["admin","rpo","mpo","mi","okk"]}]}]},
-    {"id":"zayavki","title":"Заявки","icon":"inbox","groups":[{"title":"","tabs":[{"id":"sorting","title":"Сортировка","file":"07-zayavki-sorting.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"63","now":1,"cnt":"req,app.r07=1"}]},{"title":"","tabs":[{"id":"unclassified","title":"Неразобранные","file":"08-zayavki-unclassified.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"5","cnt":"req.r10=1 & req.tstat=new,in-work & req.status!=spam,deleted"}]},{"title":"","tabs":[{"id":"b2c","title":"B2C","file":"11-zayavki-b2c.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"12","now":1,"cnt":"req,app,prj.v11=1"}]},{"title":"","tabs":[{"id":"b2b","title":"B2B агентов","file":"12-zayavki-b2b.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"14","now":1,"cnt":"req,app,prj.v12=1"}]},{"title":"","tabs":[{"id":"closer","title":"Партнёры","file":"16-zayavki-closer.html","roles":["admin","fin","rpo","mpo","mi","okk"],"now":1,"cnt":"app,prj.v16=1"}]},{"title":"","tabs":[{"id":"media","title":"Медиапартнёры","file":"15-zayavki-media.html","roles":["admin","fin","rpo","mpo","rm","mar","mi","okk"],"now":1,"cnt":"req,app,prj.v15=1"}]}],"sub":[{"id":"spam","title":"Спам","file":"10-zayavki-spam.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"sorting"},{"id":"b2b-cold","title":"Холодная база","file":"13-zayavki-b2b-cold.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"b2b-clients","title":"Клиенты B2B","file":"14-zayavki-b2b-clients.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"b2b-referral","title":"Referral Leads","file":"95-zayavki-referral.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"card-request","title":"Заявка клиента","file":"22-zayavki-card-request.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":""},{"id":"card-cs","title":"Подбор страны","file":"23-zayavki-card-cs.html","roles":["admin","fin","rpo","mpo","rm","mar","mi","okk"],"parent":""},{"id":"card-comms","title":"Общение","file":"24-zayavki-card-comms.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":""},{"id":"needs","title":"Требуется сотрудник","file":"09-zayavki-needs.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"reopen","title":"Переоткрытие","file":"18-zayavki-reopen.html","roles":["admin","rpo","mpo"],"parent":"sorting"},{"id":"deferred","title":"Отложили покупку","file":"19-zayavki-deferred.html","roles":["admin","fin","rpo","mpo","mi"],"parent":"sorting"},{"id":"types","title":"Смены Application Type","file":"94-zayavki-smeny-tipa.html","roles":["admin","rpo","mpo"],"parent":"sorting"}]},
+    {"id":"zayavki","title":"Заявки","icon":"inbox","groups":[{"title":"","tabs":[{"id":"sorting","title":"Сортировка","file":"07-zayavki-sorting.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"63","now":1,"cnt":"req,app.r07=1"}]},{"title":"","tabs":[{"id":"unclassified","title":"Неразобранные","file":"08-zayavki-unclassified.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"5","cnt":"req.r10=1 & req.tstat=new,in-work & req.status!=spam,deleted"}]},{"title":"","tabs":[{"id":"b2c","title":"B2C","file":"11-zayavki-b2c.html","roles":["admin","fin","rpo","mpo","mi","okk"],"count":"12","now":1,"cnt":"req,app,prj.v11=1"}]},{"title":"","tabs":[{"id":"b2b","title":"B2B агентов","file":"12-zayavki-b2b.html","roles":["admin","fin","rpo","mpo","mi","okk"],"now":1,"cnt":"req,app,prj.v12=1"}]},{"title":"","tabs":[{"id":"closer","title":"Партнёры","file":"16-zayavki-closer.html","roles":["admin","fin","rpo","mpo","mi","okk"],"now":1,"cnt":"app,prj.v16=1"}]},{"title":"","tabs":[{"id":"media","title":"Медиапартнёры","file":"15-zayavki-media.html","roles":["admin","fin","rpo","mpo","rm","mar","mi","okk"],"now":1,"cnt":"req,app,prj.v15=1"}]}],"sub":[{"id":"spam","title":"Спам","file":"10-zayavki-spam.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"sorting"},{"id":"b2b-cold","title":"Холодная база","file":"13-zayavki-b2b-cold.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"b2b-clients","title":"Клиенты B2B","file":"14-zayavki-b2b-clients.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"b2b-referral","title":"Referral Leads","file":"95-zayavki-referral.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"card-request","title":"Заявка клиента","file":"22-zayavki-card-request.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":""},{"id":"card-cs","title":"Подбор страны","file":"23-zayavki-card-cs.html","roles":["admin","fin","rpo","mpo","rm","mar","mi","okk"],"parent":""},{"id":"card-comms","title":"Общение","file":"24-zayavki-card-comms.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":""},{"id":"needs","title":"Требуется сотрудник","file":"09-zayavki-needs.html","roles":["admin","fin","rpo","mpo","mi","okk"],"parent":"b2b"},{"id":"reopen","title":"Переоткрытие","file":"18-zayavki-reopen.html","roles":["admin","rpo","mpo"],"parent":"sorting"},{"id":"deferred","title":"Отложили покупку","file":"19-zayavki-deferred.html","roles":["admin","fin","rpo","mpo","mi"],"parent":"sorting"},{"id":"types","title":"Смены типа заявки","file":"94-zayavki-smeny-tipa.html","roles":["admin","rpo","mpo"],"parent":"sorting"}]},
     {"id":"broni","title":"Бронирования","icon":"calendar","nobar":1,"groups":[{"title":"","tabs":[{"id":"bookings","title":"Бронирования","file":"20-zayavki-bookings.html","roles":["admin","fin","rpo","mpo"]}]}]},
     {"id":"sdelki","title":"Сделки","icon":"handshake","nobar":1,"groups":[{"title":"","tabs":[{"id":"deals","title":"Сделки","file":"21-zayavki-deals.html","roles":["admin","fin","rpo","mpo"]}]}]},
     {"id":"orkestrator","title":"Оркестратор","icon":"bot","nobar":1,"groups":[{"title":"","tabs":[{"id":"orchestrator","title":"Оркестратор","file":"92-zayavki-orchestrator.html","roles":["admin","rpo"]}]}]},
@@ -34,15 +34,15 @@
     closer: "Заявки по локальным партнёрам",
     media: "Заявки по рекламе медиапартнёров"
   };
-  /* кнопки раздела «Заявки» справа от заголовка: «Смены типа» и «Обновить» как в живой админке, остальные входы в очереди раздела */
+  /* кнопки раздела «Заявки» справа от заголовка, как на проде: «Смены типа» и «Обновить», у «Партнёров» и «Медиапартнёров» только «Смены типа».
+     «Отчёт» и «CSV» страницы встают следом (compact.js, data-top) */
   function zTools(tab) {
-    function link(file, title, roles, over) { return '<a class="btn btn--s" href="' + file + '" data-roles="' + roles + '">' + title + (over ? overBadge(over) : "") + "</a>"; }
-    var html = link("94-zayavki-smeny-tipa.html", "Смены типа", "admin rpo mpo");
-    if (tab !== "media") html += link("18-zayavki-reopen.html", "Переоткрытие", "admin rpo mpo") + link("19-zayavki-deferred.html", "Отложили покупку", "admin fin rpo mpo mi", "dconv,app,req,prj.status=waiting,work,postponed,pause,paused,deferred,closed,transferred & dconv,app,req,prj.dueState=overdue" + overMine("dconv,app,req,prj")) +
-      link("09-zayavki-needs.html", "Требуется сотрудник", "admin fin rpo mpo mi okk", "chat.flagged=1 & chat.late=1") +
-      link("10-zayavki-spam.html", "Спам", "admin fin rpo mpo mi okk");
-    return '<div class="row--gap hbtop">' + html + '<button type="button" class="btn btn--s btn--quiet" data-act="toast:Список обновлён">Обновить</button></div>';
+    var html = '<a class="btn" href="94-zayavki-smeny-tipa.html" data-roles="admin rpo mpo">Смены типа</a>';
+    if (tab !== "closer" && tab !== "media") html += '<button type="button" class="btn" data-act="toast:Список обновлён">' + ic("refresh") + "<span>Обновить</span></button>";
+    return '<div class="row--gap hbtop">' + html + "</div>";
   }
+  /* очереди без своей вкладки ходят между собой второй строкой */
+  var QUEUES = ["types", "reopen", "deferred", "spam"];
   var ROLE_NAME = {
     admin: "Администратор", fin: "Финансист", rpo: "Руководитель партнёрского отдела", mpo: "Менеджер партнёрского отдела",
     rk: "Руководитель контента", mk: "Менеджер контента", rm: "Руководитель маркетинга", mar: "Маркетолог",
@@ -115,39 +115,17 @@
   }
   /* счётчик раздела (count и cnt у раздела в NAV): в боковом меню, нижней панели и шторке «Ещё» */
   function secCount(sec) { return sec.count && (!sec.cntRoles || sec.cntRoles.indexOf(window.HBShell ? window.HBShell.role() : "admin") >= 0) ? '<span class="badge badge--n" data-cnt="' + esc(sec.cnt) + '">' + esc(sec.count) + "</span>" : ""; }
-  /* мои просроченные заявки: число ставит applyMine, щелчок по нему ведёт в отобранный список */
-  function myCount(sec, r) {
-    return sec.id === "zayavki" && openTabs(sec, r).some(function (t) { return t.id === "sorting"; }) ? '<span class="badge badge--n" data-my-overdue hidden></span>' : "";
-  }
   function itemLink(sec, r) {
     var on = sec.id === cur.section;
-    return '<a href="' + esc(firstFile(sec, r)) + '"' + (on ? ' aria-current="page"' : "") + ">" + ic(sec.icon) + "<span>" + esc(sec.title) + "</span>" + secCount(sec) + myCount(sec, r) + "</a>";
+    return '<a href="' + esc(firstFile(sec, r)) + '"' + (on ? ' aria-current="page"' : "") + ">" + ic(sec.icon) + "<span>" + esc(sec.title) + "</span>" + secCount(sec) + "</a>";
   }
-  function myName() { var d = window.HBLIVE_DATA; return (d && d.people && d.people[role()]) || ""; }
-  function applyMine() {
+  function capCounts() {
     document.querySelectorAll(".knav .badge[data-cnt], .kab__bar .badge[data-cnt], [data-shell-sheet] .badge[data-cnt]").forEach(function (b) { if (Number(b.textContent) > 99) b.textContent = "99+"; });
-    var W = window.HBWork, n = W ? W.mine(myName()).length : 0;
-    document.querySelectorAll("[data-my-overdue]").forEach(function (b) {
-      b.hidden = !n; b.textContent = n || "";
-      b.setAttribute("title", "Мои просроченные заявки: " + n); b.setAttribute("aria-label", "Мои просроченные заявки: " + n);
-    });
-  }
-  function myUrl() {
-    return "01-obzor-svodka.html?who=" + encodeURIComponent(myName()) + "&over=1";
   }
 
   /* ---------- вкладки раздела: первая строка группы и одиночные вкладки, вторая строка вкладки группы ---------- */
   /* счётчик на строке вкладки (count в NAV): разметка счётчика HbTabs кита */
-  /* у очереди «Заявок» красным только просроченные (HBR-501 №28) */
-  var OVER = { sorting: ["req,app", "r07=1"], unclassified: ["req", "r10=1"], b2c: ["req,app,prj", "v11=1"], b2b: ["req,app,prj", "v12=1"], closer: ["app,prj", "v16=1"], media: ["req,app,prj", "v15=1"] };
-  /* менеджер видит свои и ничьи просрочки, руководитель и администратор все */
-  function overMine(kind) { var r = ""; try { r = localStorage.getItem("hbmock-role") || ""; } catch (e) { /* без хранилища считаем всё */ } return r === "mpo" ? " & " + kind + ".owner=Сергей Ким,-" : ""; }
-  function overBadge(expr) { return ' <span class="badge badge--n" data-a501-over data-cnt-now="' + esc(expr) + '" title="Просрочено" hidden>0</span>'; }
-  function tabOver(t) {
-    var o = OVER[t.id];
-    return o ? overBadge(o[0] + "." + o[1] + " & " + o[0] + ".dueState=overdue & " + o[0] + ".status!=lost,spam,deal,won,deleted" + overMine(o[0])) : "";
-  }
-  function tabCount(t) { return tabOver(t) + (t.count ? ' <span class="badge badge--n badge--muted" data-tab-badge="' + esc(t.id) + '"' + (t.cnt ? (t.now ? ' data-cnt-now="' : ' data-cnt="') + esc(t.cnt) + '"' : "") + ">" + esc(t.count) + "</span>" : ""); }
+  function tabCount(t) { return t.count ? ' <span class="badge badge--n badge--muted" data-tab-badge="' + esc(t.id) + '"' + (t.cnt ? (t.now ? ' data-cnt-now="' : ' data-cnt="') + esc(t.cnt) + '"' : "") + ">" + esc(t.count) + "</span>" : ""; }
   /* счётчик группы = сумма счётчиков её видимых вкладок; live.js пересчитывает его по data-cnt-of после счётчиков вкладок */
   function groupCount(vis) {
     var with_ = vis.filter(function (t) { return t.count; });
@@ -177,13 +155,18 @@
       }
     });
     if (!rows.length) return "";
-    return '<div class="tabs" data-shell-tabbox><nav class="tabs__list" aria-label="Вкладки раздела ' + esc(sec.title) + '" data-shell-tabs1>' + rows.join("") + "</nav>" + second + "</div>";
+    if (sec.id === "zayavki" && QUEUES.indexOf(cur.tab) >= 0) second += '<nav class="tabs__list" aria-label="Очереди" data-shell-tabs2>' + QUEUES.map(function (id) { return (sec.sub || []).filter(function (t) { return t.id === id && canSee(t, r); })[0]; }).filter(Boolean).map(function (t) {
+      return '<a href="' + esc(t.file) + '"' + (t.id === cur.tab ? ' aria-current="page"' : "") + ">" + esc(t.id === "types" ? "Смены типа" : t.title) + "</a>";
+    }).join("") + "</nav>";
+    return '<div class="tabs" data-shell-tabbox><nav class="tabs__list" aria-label="Вкладки раздела ' + esc(sec.title) + '" data-shell-tabs1' + (cur.tab === "types" ? " hidden" : "") + '>' + rows.join("") + "</nav>" + second + "</div>";
   }
 
   /* вкладка или sub-страница по data-tab: даёт название страницы (h1 и document.title) */
   function pageTab(sec) {
     return (sec.sub || []).concat.apply(sec.sub || [], sec.groups.map(function (g) { return g.tabs; })).filter(function (t) { return t.id === cur.tab; })[0] || null;
   }
+
+  function bareCard() { return /(22|23|25)-zayavki-card-/.test(location.pathname); }
 
   function renderHead() {
     var page = document.querySelector(".kab__page");
@@ -198,8 +181,10 @@
     var sec = sectionById(cur.section), tab = sec && pageTab(sec);
     var lead = cur.section === "zayavki" ? Z_LEAD[cur.tab] : "";
     var title = lead ? "Заявки" : cur.section === "perepiski" ? "Переписки" : tab ? tab.title : sec ? sec.title : (document.body.getAttribute("data-section-title") || "Оболочка админки");
-    box.innerHTML = '<section class="phead phead--kab"><div class="wrap"><div class="phead__row"><div class="phead__main">' +
-      (/-card-/.test(location.pathname) && !window.frameElement ? '<p class="eyebrow"><a href="07-zayavki-sorting.html">Заявки</a></p>' : tab && !lead && sec.title !== title ? '<p class="eyebrow">' + esc(sec.title) + "</p>" : "") + "<h1>" + esc(title) + "</h1>" + (lead ? '<p class="note">' + esc(lead) + "</p>" : "") + "</div>" + (lead ? zTools(cur.tab) : "") + "</div></div></section>";
+    /* карточка по прямой ссылке: только ссылка назад и сама карточка */
+    if (bareCard()) box.innerHTML = window.frameElement ? "" : '<p class="eyebrow"><a href="07-zayavki-sorting.html">Заявки</a></p>';
+    else box.innerHTML = '<section class="phead phead--kab"><div class="wrap"><div class="phead__row"><div class="phead__main">' +
+      ((/-card-/.test(location.pathname) && !window.frameElement) || cur.tab === "types" ? '<p class="eyebrow"><a href="07-zayavki-sorting.html">Заявки</a></p>' : tab && !lead && sec.title !== title ? '<p class="eyebrow">' + esc(sec.title) + "</p>" : "") + "<h1>" + esc(title) + "</h1>" + (lead ? '<p class="note">' + esc(lead) + "</p>" : "") + "</div>" + (lead ? zTools(cur.tab) : "") + "</div></div></section>";
     if (tab) document.title = lead ? tab.title + " · Заявки" : tab.title === sec.title ? tab.title : tab.title + " · " + sec.title;
     box.setAttribute("data-section-id", cur.section);
   }
@@ -218,7 +203,7 @@
     var moreCur = more.some(function (s) { return s.id === cur.section; });
     el.bar.innerHTML = bar.map(function (s) {
       var on = s.id === cur.section;
-      return '<a href="' + esc(firstFile(s, r)) + '"' + (on ? ' aria-current="page"' : "") + ' data-tip="' + esc(s.title) + '">' + ic(s.icon) + "<span>" + esc(s.short || s.title) + "</span>" + secCount(s) + myCount(s, r) + "</a>";
+      return '<a href="' + esc(firstFile(s, r)) + '"' + (on ? ' aria-current="page"' : "") + ' data-tip="' + esc(s.title) + '">' + ic(s.icon) + "<span>" + esc(s.short || s.title) + "</span>" + secCount(s) + "</a>";
     }).join("") + '<button type="button" data-shell-more aria-haspopup="dialog"' + (moreCur ? ' aria-current="page"' : "") + ">" + ic("ellipsis") + "<span>Ещё</span></button>";
     // шторка «Ещё»: остальные разделы, личное меню, выход
     el.sheet.innerHTML = more.map(function (s) { return "<li>" + itemLink(s, r) + "</li>"; }).join("") +
@@ -231,13 +216,13 @@
       var old = box.querySelector("[data-shell-tabbox]");
       if (old) old.remove();
       var sec = sectionById(cur.section);
-      if (sec) box.insertAdjacentHTML("beforeend", buildTabs(sec, r));
+      if (sec && !bareCard()) box.insertAdjacentHTML("beforeend", buildTabs(sec, r));
     }
     /* телефон: вкладки одной прокручиваемой строкой, выбранная видна */
     document.querySelectorAll(".tabs__list [aria-current]").forEach(function (t) { t.parentElement.scrollLeft = t.offsetLeft - t.parentElement.offsetLeft - 16; });
     /* меню перерисовано заново: счётчики пересчитываются по состоянию демо */
     if (window.HBLive) window.HBLive.apply();
-    applyMine();
+    capCounts();
   }
 
   function applyRole(r) { r = r || role(); if (el.menu) render(r); }
@@ -267,10 +252,9 @@
 
     try { if (localStorage.getItem(RAIL) === "1") setRail(true); } catch (e) { /* хранилище закрыто */ }
 
-    document.addEventListener("hb-live-applied", applyMine);
+    document.addEventListener("hb-live-applied", capCounts);
     document.addEventListener("click", function (e) {
       var t = e.target;
-      if (t.closest("[data-my-overdue]")) { e.preventDefault(); location.href = myUrl(); return; }
       if (t.closest("[data-shell-search]")) { if (more.open) more.close(); if (window.HBSearch) window.HBSearch.open(); return; }
       if (t.closest("[data-shell-rail]")) { setRail(!kab.classList.contains("kab--rail")); return; }
       if (t.closest("[data-shell-more]")) { if (more.showModal && !more.open) more.showModal(); else more.setAttribute("open", ""); return; }

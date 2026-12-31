@@ -40,10 +40,10 @@
       var rank = function (x) { var i = prime.indexOf(x.getAttribute("data-l-field")); return i < 0 ? prime.length : i; };
       /* «Заявки» (как на проде): редкие фильтры помечены data-more, остальные всегда в строке */
       var fixed = !!row.querySelector(":scope > [data-more]");
+      /* списки «Заявок» как на проде: главные фильтры переносятся по строкам, под кнопкой только редкие */
+      var zay = /^(sorting|unc|b2c|b2b|cold|cl|media|closer)-list$/.test(bar.getAttribute("data-for") || "");
       var main = fixed ? list.filter(function (x) { return !x.hasAttribute("data-more"); }) : list.slice().sort(function (a, b) { return rank(a) - rank(b); }).slice(0, list.length > max + 1 ? max : list.length);
-      if (innerWidth < 768) main = []; /* на телефоне в строке только поиск, все фильтры под «Ещё фильтры» */
-      /* выбор порядка «Иерархии» и «Доски» всегда в строке */
-      list.forEach(function (x) { if (x.hasAttribute("data-zl-order") && main.indexOf(x) < 0) main.push(x); });
+      if (innerWidth < 768 && !zay) main = []; /* на телефоне в строке только поиск, все фильтры под «Ещё фильтры» */
       var chips = !!scopeOf(bar, "[data-views]"), hidden = 0;
       /* пересчёт только когда изменилось то, от чего он зависит: иначе снятие и возврат is-more будят columns.js без конца */
       var sig = [row.clientWidth, innerWidth, bar.classList.contains("is-all")].concat(all(":scope > *", row).map(function (x) { return x.matches("[data-more-filters]") ? "" : x.hidden + ":" + x.classList.contains("is-live-off") + ":" + x.textContent + ":" + active(x); })).join("|");
@@ -55,21 +55,21 @@
         if (x.classList.contains("is-more") !== more) x.classList.toggle("is-more", more);
       });
       var btn = row.querySelector(":scope > [data-more-filters]");
-      if (!hidden && !(innerWidth >= 1280 && !bar.classList.contains("is-all") && wraps(row))) { if (btn) btn.remove(); return; }
+      if (!hidden && (zay || !(innerWidth >= 1280 && !bar.classList.contains("is-all") && wraps(row)))) { if (btn) btn.remove(); return; }
       if (!btn) {
         btn = document.createElement("button");
         btn.type = "button"; btn.className = "btn btn--quiet"; btn.setAttribute("data-more-filters", ""); btn.setAttribute("data-hb-proxy", "");
         btn.setAttribute("aria-expanded", "false");
-        row.insertBefore(btn, row.querySelector(":scope > .hblbar__reset"));
+        row.insertBefore(btn, (zay && row.querySelector(":scope > [data-more]")) || row.querySelector(":scope > .hblbar__reset"));
         btn.addEventListener("click", function () { var open = bar.classList.toggle("is-all"); btn.setAttribute("aria-expanded", open); run(); });
       }
       /* фильтры в одну строку: не помещаются - последние невключённые уходят под «Ещё фильтры» */
-      if (innerWidth >= 768 && !bar.classList.contains("is-all")) main.slice().reverse().forEach(function (x) {
-        if (x.classList.contains("is-more") || x.hasAttribute("data-zl-order") || active(x) || !wraps(row)) return;
+      if (!zay && innerWidth >= 768 && !bar.classList.contains("is-all")) main.slice().reverse().forEach(function (x) {
+        if (x.classList.contains("is-more") || active(x) || !wraps(row)) return;
         x.classList.add("is-more"); hidden++;
       });
       if (!hidden) { btn.remove(); return; }
-      var text = bar.classList.contains("is-all") ? "Свернуть фильтры" : fixed ? "Ещё фильтры" : "Ещё фильтры (" + hidden + ")";
+      var text = fixed ? "Ещё фильтры" : bar.classList.contains("is-all") ? "Свернуть фильтры" : "Ещё фильтры (" + hidden + ")";
       if (btn.textContent !== text) btn.textContent = text;
     });
   }

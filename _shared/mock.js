@@ -451,6 +451,31 @@
       li.appendChild(it); l.appendChild(li);
     });
   }
+  function foldIntoCard(d, doc) {
+    if (document.body.getAttribute("data-section") !== "zayavki") return false;
+    var l = doc.querySelector("[data-zk-acts] .hbmenu__l, [data-card-head] .hbmenu__l");
+    if (!l) return false;
+    var fill = function () {
+      var own = {};
+      Array.prototype.forEach.call(l.querySelectorAll(".hbmenu__i"), function (b) { if (!b.closest("[data-from-drawer]")) own[canonLabel(labelOfBtn(b))] = 1; });
+      var src = headSources(d).filter(function (b) { return b.ownerDocument === d.ownerDocument && !own[canonLabel(labelOfBtn(b))]; });
+      Array.prototype.forEach.call(l.querySelectorAll("[data-from-drawer]"), function (x) { x.remove(); });
+      src.forEach(function (b) {
+        var li = doc.createElement("li"); li.setAttribute("role", "none"); li.setAttribute("data-from-drawer", "");
+        var it = doc.createElement("button"); it.type = "button"; it.setAttribute("role", "menuitem"); it.setAttribute("data-hb-proxy", "");
+        it.className = "hbmenu__i" + (/hbmenu__i--danger|btn--danger/.test(b.className) ? " hbmenu__i--danger" : "");
+        var ic = iconOf(b), use = ic ? '<svg class="ic" aria-hidden="true"><use href="#i-' + ic + '"/></svg>' : "";
+        it.innerHTML = use + "<span></span>"; it.querySelector("span").textContent = labelOfBtn(b);
+        it.addEventListener("click", function () { try { l.hidePopover(); } catch (e) { /* уже закрыт */ } b.click(); });
+        li.appendChild(it); l.appendChild(li);
+      });
+    };
+    var btn = doc.querySelector('[popovertarget="' + l.id + '"]');
+    if (btn && !btn.__fold) { btn.__fold = true; btn.addEventListener("click", fill, true); }
+    dropHeadMenu(d);
+    fill();
+    return true;
+  }
   function syncHead(fr) {
     var d = fr && fr.closest ? fr.closest("dialog.drawer") : null, doc;
     try { doc = fr.contentDocument; } catch (e) { return; }
@@ -460,7 +485,8 @@
     var eb = (eb0 && eb0.textContent || "").trim(), title = (t0 && t0.textContent || "").trim();
     if (!title) return;
     setHead(d, eb, title, b0);
-    ensureHeadMenu(d);
+    /* в «Заявках» второго меню у крестика нет: действия шторки списка встают в «Действия» карточки */
+    if (!foldIntoCard(d, doc)) ensureHeadMenu(d);
     doc.documentElement.setAttribute("data-head-moved", ""); /* строка с меню во фрейме больше не рисуется: меню в шапке шторки */
   }
   /* карточка во фрейме просит закрыть свою шторку (заявка удалена): закрывается окно, в котором лежит фрейм */
@@ -770,7 +796,8 @@
   var NUMDATE = /(^|[^\d.,])(0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2])(\.(20\d\d))?(?![\d.,]*\d|\s?(?:%|USD|EUR|THB|м²|тыс|млн))/g;
   function datesWords() {
     var box = document.querySelector(".kab__page");
-    if (!box) return;
+    /* в «Заявках» даты числами «29.12 15:29», как на проде */
+    if (!box || document.body.getAttribute("data-section") === "zayavki") return;
     var w = document.createTreeWalker(box, 4), t, list = [];
     while ((t = w.nextNode())) { NUMDATE.lastIndex = 0; if (NUMDATE.test(t.data) && !t.parentElement.closest(".mock-notes,textarea,script,style,.dpick,code")) list.push(t); }
     list.forEach(function (n) {

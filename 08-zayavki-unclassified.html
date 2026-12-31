@@ -150,18 +150,16 @@
 </div>
 
 <hb-list-screen label="Заявки: Неразобранные" sub-label="Подразделы">
-  <div slot="head" class="row--gap" data-top><button type="button" class="btn btn--acc" id="qk-start" data-open="quick" data-roles="admin rpo mpo mi" data-view="fin">Разобрать по очереди</button></div>
   <hb-option selected data-act="page:unc-list.tab=open; toast:Подраздел: Открытые">Открытые</hb-option>
   <hb-option count="0" data-cnt-now="req.r10=1 & req.tstat=new & req.status!=spam,deleted" data-act="page:unc-list.tab=new; toast:Подраздел: Новые">Новые</hb-option>
   <hb-option count="0" data-cnt-now="req.r10=1 & req.tstat=in-work & req.status!=spam,deleted" data-act="page:unc-list.tab=work; toast:Подраздел: В работе">В работе</hb-option>
   <hb-option count="2" data-cnt="req.r10=1 & req.tstat=done & req.status!=spam,deleted" data-act="page:unc-list.tab=done; toast:Подраздел: Разобранные">Разобранные</hb-option>
 
-  <hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки" for="unc-list" label="Фильтры неразобранных">
+  <hb-list-filter-bar data-l-search="client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки, номер сделки Bitrix" for="unc-list" label="Фильтры неразобранных">
     <hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
     <hb-filter data-l-field="modeIn" label="Режим связи" all="Все"><hb-option value="Текст AI">Текст AI</hb-option><hb-option value="Голос AI">Голос AI</hb-option><hb-option value="Сотрудник">Сотрудник</hb-option></hb-filter>
     <hb-filter data-l-field="owner" label="Ответственный" all="Все"><hb-option value="Анна Петрова">Анна Петрова</hb-option><hb-option value="Илья Волков">Илья Волков</hb-option><hb-option value="Сергей Ким">Сергей Ким</hb-option><hb-option value="-">Не назначен</hb-option></hb-filter>
   </hb-list-filter-bar>
-  <div slot="filters" data-views="p08-unc-list" data-views-for="unc-list"></div>
 
   <hb-view key="list" label="Список" icon="list" selected>
     <hb-col-table data-pin data-cols sortable id="unc-list" label="Неразобранные заявки" min-width="1150px">

@@ -169,6 +169,16 @@
       if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("pp-hit"); }
     }, 300);
   }
+  /* пустая выдача: сбросить поиск и отбор */
+  document.addEventListener("click", function (e) {
+    if (!(e.target.closest && e.target.closest("[data-pp-reset]"))) return;
+    var box = document.getElementById("pp-search"), every = document.querySelector('#pp-kind [data-value="all"]'), chip = document.querySelector("[data-pp-chip]");
+    q = ""; if (box) box.value = "";
+    if (every && every.getAttribute("aria-pressed") !== "true") every.click();
+    if (chip && chip.getAttribute("aria-pressed") !== "true") chip.click();
+    run();
+    if (box) box.focus();
+  });
   document.addEventListener("input", function (e) {
     if (e.target.closest && e.target.closest("#pp-search")) { q = e.target.value.trim(); run(); }
   });

@@ -4,6 +4,7 @@
   var N = "\u00a0";
   var MON = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
   function words(s) {
+    if (document.body.getAttribute("data-section") === "zayavki") return s; /* в «Заявках» даты числами «29.12 15:29», как на проде */
     return s.replace(/(^|[^\d.\/\-])(0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2])\.(20\d\d)(?![\d.])/g, function (m, p, d, mo, y) { return p + +d + N + MON[mo - 1] + N + y; })
       .replace(/(^|[^\d.\/\-])(0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2]),?[ \u00a0](?=\d{1,2}:\d\d)/g, function (m, p, d, mo) { return p + +d + N + MON[mo - 1] + ", "; });
   }

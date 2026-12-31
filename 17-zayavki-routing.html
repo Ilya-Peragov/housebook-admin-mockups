@@ -17,6 +17,7 @@
 <hb-notice icon="timer" data-roles="admin rpo mpo mi" data-show-if="worktime:rule.skip=1">В нерабочее время сотрудники и локальные партнёры исключены из распределения. <a class="btn btn--link btn--t" href="36-partnery-hours.html" data-roles="admin rpo">Рабочее время</a></hb-notice>
 
 <p class="note" data-roles="admin"><a href="80-sistema-staff.html#st-sched">График работы сотрудников: отпуска, больничные и замена</a></p>
+<div class="row--gap" data-b2c-auto data-roles="admin rpo mpo mi"><b>Без квалификации</b><hb-badge tone="neutral" data-show-if="page:b2c.auto!=1">Выкл</hb-badge><hb-badge tone="ok" data-show-if="page:b2c.auto=1">Вкл до 15.12.2026</hb-badge><hb-info-tip text="Когда включено, рекламные заявки с одной страной подтверждаются сами и уходят менеджерам без обзвона."></hb-info-tip><button type="button" class="btn btn--s btn--quiet" data-roles="admin" data-open="b2c-auto-on" data-show-if="page:b2c.auto!=1">Включить</button><button type="button" class="btn btn--s btn--quiet" data-roles="admin" data-open="b2c-auto-off" data-show-if="page:b2c.auto=1">Выключить</button></div>
 <hb-tabs label="Разделы распределения">
   <hb-tab panel="ro-decisions" selected data-roles="admin rpo mpo mi">Решения</hb-tab>
   <hb-tab panel="ro-conflicts" count="3" data-roles="admin rpo mpo mi">Конфликты</hb-tab>
@@ -495,4 +496,14 @@ document.addEventListener("click", function (e) {
   }, 0);
 }, true);
 </script>
+<hb-modal id="b2c-auto-on" title="Включить автоподтверждение" size="m" stack>
+  <hb-notice tone="warn" title="Заявки пойдут без обзвона" icon="triangle-alert">Заявки с одной страной сразу уйдут менеджерам. <hb-info-tip text="Пока режим включён, новые рекламные заявки с одной страной подтверждаются сами и сразу уходят менеджерам заявок."></hb-info-tip></hb-notice>
+  <hb-date-pick label="Действует до" hint="По Москве" value="2026-12-15" min="2026-12-12"></hb-date-pick>
+  <hb-multi-select hint="Можно несколько" label="Страны" placeholder="Все страны"><hb-option selected>ОАЭ</hb-option><hb-option>Таиланд</hb-option><hb-option>Турция</hb-option><hb-option>Испания</hb-option></hb-multi-select>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="button" class="btn btn--acc" data-hb-close data-roles="admin" data-act="page:b2c.auto=1; toast:Автоподтверждение включено до 15.12.2026">Включить</button>
+</hb-modal>
+<hb-confirm id="b2c-auto-off" title="Выключить автоподтверждение?" tone="neutral" confirm="Выключить" data-act="page:b2c.auto=0; toast:Автоподтверждение выключено, заявки ждут «Подтвердить»">Заявки снова будут ждать подтверждения вручную.</hb-confirm>
+<hb-confirm id="b2c-del" title="Удалить заявку?" tone="danger" confirm="Удалить навсегда" data-act="$.exists=0; log:$|status|trash-2|bad|Заявка удалена|Удалена без возврата; toast:Заявка удалена, из списка ушла" word="УДАЛИТЬ"><div>Заявка <b data-f="$.client.name" data-f-as="text" style="display:inline">клиента</b>, <b data-f="$.number" data-f-as="text" style="display:inline">номер в карточке</b>. Она уйдёт из всех списков, заметки партнёров сотрутся, запись в Bitrix24 удалится. Вернуть нельзя. <br>Это реклама или ошибка? Нажмите «Отметить как спам»: это можно отменить.</div></hb-confirm>
+
 </body></html>

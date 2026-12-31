@@ -764,7 +764,7 @@
   var journal = null, moved = null, explicit = {};
   function run(acts, ctxEl, extra) {
     var own = !journal && (splitOps(acts).indexOf("undo") >= 0 || reversible(acts, ctxEl)), top = !moved;
-    if (own) journal = { f: [], e: [], v: [], c: extra && extra.was ? [extra.was] : [] };
+    if (own) journal = { f: [], e: [], v: [], c: extra && extra.was ? [extra.was] : [], o: Array.prototype.map.call(doc.querySelectorAll(".kab__page .hbct, .kab__page tbody"), function (l) { return { list: l, rows: Array.prototype.slice.call(l.children) }; }) };
     if (top) { moved = {}; explicit = {}; }
     try { return run0(acts, ctxEl, extra); } finally { if (own) journal = null; if (top) moved = null; }
   }
@@ -811,6 +811,13 @@
       if (f && !f.matches("textarea,input")) f = f.querySelector("textarea,input:not([type=hidden])");
       if (f) { f.value = x.value; f.dispatchEvent(new Event("input", { bubbles: true })); }
     });
+    /* списки, переставленные самим действием, возвращаются в прежний порядок (после перерисовки страницы) */
+    setTimeout(function () {
+      (j.o || []).forEach(function (o) {
+        var now = Array.prototype.filter.call(o.list.children, function (k) { return o.rows.indexOf(k) >= 0; });
+        if (now.some(function (k, i) { return k !== o.rows.filter(function (r) { return r.parentNode === o.list; })[i]; })) o.rows.forEach(function (k) { if (k.parentNode === o.list) o.list.appendChild(k); });
+      });
+    }, 200);
     toast("Отменено", "info");
   }
   function run0(acts, ctxEl, extra) {

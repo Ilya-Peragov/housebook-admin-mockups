@@ -291,7 +291,7 @@
         <hb-menu slot="actions" icon-only label="Ещё" aria-label="Действия блока Сведения" data-roles="admin fin rpo mpo mi">
           <hb-item icon="info" data-roles="admin fin rpo mpo mi" open="cs-why">Почему столько</hb-item>
           <hb-item icon="pencil" data-roles="admin rpo mpo mi" data-view="fin" open="cs-fix-share">Поправить долю</hb-item>
-          <hb-item icon="history" data-roles="admin mi">Журнал Bitrix24</hb-item>
+          <hb-item icon="history" data-roles="admin mi" open="m-bitrix-log">Журнал Bitrix24</hb-item>
         </hb-menu>
         <div class="stack stack--s">
           <hb-kv>
@@ -442,6 +442,15 @@
   <hb-textarea id="cs-unspam-r" label="Причина" required rows="2" hint="Попадёт в «Историю»."></hb-textarea>
   <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
   <button slot="foot" type="submit" class="btn btn--acc">Восстановить</button>
+</hb-modal>
+
+<hb-modal id="m-bitrix-log" title="Журнал Bitrix24" size="w" stack>
+  <hb-col-table id="bx-log" label="Записи в Bitrix24" min-width="620px">
+    <hb-col key="t" label="Когда" width="140px"></hb-col><hb-col key="w" label="Что записано" primary width="minmax(200px, 1fr)"></hb-col><hb-col key="r" label="Результат" width="140px"></hb-col>
+    <hb-row key="b1"><hb-cell><span class="hbct__l1">12.12 09:40</span></hb-cell><hb-cell><span class="hbct__l1">Ответственный: Анна Петрова</span></hb-cell><hb-cell><hb-badge tone="refused">Ошибка</hb-badge></hb-cell></hb-row>
+    <hb-row key="b2"><hb-cell><span class="hbct__l1">11.12 21:16</span></hb-cell><hb-cell><span class="hbct__l1">Создана заявка клиента</span></hb-cell><hb-cell><hb-badge tone="won">Записано</hb-badge></hb-cell></hb-row>
+  </hb-col-table>
+  <button type="button" class="btn btn--s" data-act="toast:Записи Bitrix24 подтянуты"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Подтянуть записи</button>
 </hb-modal>
 <hb-confirm id="cs-unassign" title="Снять исполнителя?" confirm="Снять" data-act="$.partner=-; $.accept=-; log:$|partner|users|bad|Исполнитель снят|Заявка вернулась на стандартное распределение; toast:Исполнитель снят">Заявка вернётся на стандартное распределение.</hb-confirm>
 <hb-confirm id="cs-del" title="Удалить заявку?" confirm="Удалить навсегда" tone="danger" word="УДАЛИТЬ" data-act="$.exists=0; log:$|status|trash-2|bad|Заявка удалена|Удалена без возврата; toast:Заявка удалена, вернуть её нельзя"><div><span class="note">Кнопка включится после ввода слова УДАЛИТЬ.</span> Заявка <b data-f="$.client.name" data-f-as="text" style="display:inline">клиента</b>, <b data-f="$.number" data-f-as="text" style="display:inline">номер в карточке</b>. Она уйдёт из всех списков, заметки партнёров сотрутся, запись в Bitrix24 удалится. Вернуть нельзя. <br>Это реклама или ошибка? Нажмите «Отметить как спам»: это можно отменить.</div></hb-confirm>

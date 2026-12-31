@@ -65,19 +65,10 @@
 </hb-panel>
 
 </div>
-<hb-disclose summary="Загрузки из файлов: 2" data-roles="admin rpo">
-  <hb-col-table id="imp-list" sortable label="Загрузки клиентов" min-width="520px">
-    <hb-col key="f" label="Файл" primary width="minmax(200px, 1fr)"></hb-col>
-    <hb-col key="n" label="Заявок" width="90px" numeric></hb-col>
-    <hb-col key="a" label="" width="170px"></hb-col>
-    <hb-row key="i1" data-ent="upl:i1"><hb-cell><span class="hbct__l1">clients-december.xlsx</span><span class="hbct__l2">11.12.2026 14:20, Ирина Соколова</span></hb-cell><hb-cell><span class="hbct__l1">28</span></hb-cell><hb-cell><span data-show-if="$.off=1"><hb-badge tone="muted">Отменена</hb-badge></span><button type="button" class="btn btn--s btn--quiet" data-hide-if="$.off=1" data-act="$.off=1; toast:Загрузка отменена, заявок убрано: 28; undo">Отменить загрузку</button></hb-cell></hb-row>
-    <hb-row key="i2" data-ent="upl:i2"><hb-cell><span class="hbct__l1">alma-november.csv</span><span class="hbct__l2">28.11.2026 10:05, Марат Алиев</span></hb-cell><hb-cell><span class="hbct__l1">48</span></hb-cell><hb-cell><span data-show-if="$.off=1"><hb-badge tone="muted">Отменена</hb-badge></span><button type="button" class="btn btn--s btn--quiet" data-hide-if="$.off=1" data-act="$.off=1; toast:Загрузка отменена, заявок убрано: 48; undo">Отменить загрузку</button></hb-cell></hb-row>
-  </hb-col-table>
-</hb-disclose>
 <hb-list-screen id="cl-screen" label="Клиенты B2B" sub-label="Подразделы B2B">
-<hb-option data-act="go:12-zayavki-b2b.html">Все</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Request</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Country Selection</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Project</hb-option><hb-option data-act="go:13-zayavki-b2b-cold.html">Холодная база</hb-option><hb-option selected>Клиенты</hb-option><hb-option data-act="go:95-zayavki-referral.html">Referral Leads</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Charlie AI</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Требуется сотрудник</hb-option>
-<div slot="head" class="row--gap" data-top><button type="button" class="btn" data-open="cl-report" data-roles="admin fin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Отчёт</button><button type="button" class="btn" data-open="b2b-upload" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Загрузить клиентов</button><span class="note">Клиенты B2B: заявки склеены по телефону клиента</span></div>
-<hb-list-filter-bar data-l-search="hb,client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки" for="cl-list" label="Фильтры заявок">
+<hb-option data-act="go:12-zayavki-b2b.html">Все</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Request</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Country Selection</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Project</hb-option><hb-option data-act="go:13-zayavki-b2b-cold.html">Холодная база</hb-option><hb-option selected>Клиенты</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Charlie AI</hb-option><hb-option data-act="go:12-zayavki-b2b.html">Требуется сотрудник</hb-option>
+<div slot="head" class="row--gap" data-top><button type="button" class="btn" data-open="cl-report" data-roles="admin fin rpo mpo mi"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Отчёт</button></div>
+<hb-list-filter-bar data-l-search="hb,client.name,client.phone,client.email,number,name,phone,who" slot="filters" search="Имя, телефон, ID заявки, номер сделки Bitrix" for="cl-list" label="Фильтры заявок">
     <hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
     <hb-filter data-l-field="source" label="Источник" all="Все"><hb-option value="Catalog">Catalog</hb-option><hb-option value="Facebook">Facebook</hb-option><hb-option value="Google">Google</hb-option><hb-option value="Homepage">Homepage</hb-option><hb-option value="Instagram">Instagram</hb-option><hb-option value="Sourcer Portal">Sourcer Portal</hb-option><hb-option value="Telegram">Telegram</hb-option><hb-option value="WhatsApp">WhatsApp</hb-option><hb-option value="Сайт||Форма сайта||Лендинг">Сайт</hb-option><hb-option value="-||">Не определён</hb-option></hb-filter>
     <hb-filter data-l-field="cat" label="Категория" all="Все"><hb-option value="Messengers">Мессенджеры</hb-option><hb-option value="Social Media">Соцсети</hb-option><hb-option value="Platform">Платформа</hb-option><hb-option value="Landing Pages">Лендинги</hb-option><hb-option value="-||||Без классификации">Не определён</hb-option></hb-filter>
@@ -90,7 +81,6 @@
     <hb-filter data-l-field="platform" data-more label="Площадка" all="Все"><hb-option value="FB-8812 (Facebook Ads)||Facebook">Facebook Ads</hb-option><hb-option value="IG-5520 (Instagram Ads)">Instagram Ads</hb-option><hb-option value="GG-3304 (Google Ads)">Google Ads</hb-option><hb-option value="YD-2150 (Яндекс Директ)">Яндекс Директ</hb-option><hb-option value="-||||не рекламная заявка">Не определён</hb-option></hb-filter>
     <hb-filter data-l-field="sourcer" data-more label="Агент" all="Все"><hb-option value="agent:usr_w4b2n9">Артём Белов</hb-option><hb-option value="agent:usr_d19a03">Денис Орлов</hb-option><hb-option value="agent:usr_a1c9f2">Ирина Соколова</hb-option><hb-option value="agent:usr_b7e310">Марат Алиев</hb-option><hb-option value="agent:usr_c04d77">Ольга Ким</hb-option></hb-filter>
   </hb-list-filter-bar>
-  <div slot="filters" data-views="p14-cl-list" data-views-for="cl-list"></div>
 <hb-view key="list" label="Список" icon="list" selected>
 <hb-col-table data-pin data-cols id="cl-list" label="Клиенты B2B" sortable min-width="1150px">
 
@@ -110,6 +100,17 @@
 </hb-view>
 <hb-list-foot data-foot-auto="cl-list" slot="foot" cursor pager text="Показано 11 из 11" page="1" page-size="50"></hb-list-foot>
 </hb-list-screen>
+
+<hb-disclose summary="Загрузки из файлов: 2" data-roles="admin rpo">
+  <hb-col-table id="imp-list" sortable label="Загрузки клиентов" min-width="520px">
+    <hb-col key="f" label="Файл" primary width="minmax(200px, 1fr)"></hb-col>
+    <hb-col key="n" label="Заявок" width="90px" numeric></hb-col>
+    <hb-col key="a" label="" width="170px"></hb-col>
+    <hb-row key="i1" data-ent="upl:i1"><hb-cell><span class="hbct__l1">clients-december.xlsx</span><span class="hbct__l2">11.12.2026 14:20, Ирина Соколова</span></hb-cell><hb-cell><span class="hbct__l1">28</span></hb-cell><hb-cell><span data-show-if="$.off=1"><hb-badge tone="muted">Отменена</hb-badge></span><button type="button" class="btn btn--s btn--quiet" data-hide-if="$.off=1" data-act="$.off=1; toast:Загрузка отменена, заявок убрано: 28; undo">Отменить загрузку</button></hb-cell></hb-row>
+    <hb-row key="i2" data-ent="upl:i2"><hb-cell><span class="hbct__l1">alma-november.csv</span><span class="hbct__l2">28.11.2026 10:05, Марат Алиев</span></hb-cell><hb-cell><span class="hbct__l1">48</span></hb-cell><hb-cell><span data-show-if="$.off=1"><hb-badge tone="muted">Отменена</hb-badge></span><button type="button" class="btn btn--s btn--quiet" data-hide-if="$.off=1" data-act="$.off=1; toast:Загрузка отменена, заявок убрано: 48; undo">Отменить загрузку</button></hb-cell></hb-row>
+  </hb-col-table>
+  <p class="row--gap"><button type="button" class="btn btn--s" data-open="b2b-upload" data-roles="admin rpo"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Загрузить клиентов</button></p>
+</hb-disclose>
 
 <!-- Переписка по заявке -->
 <hb-modal id="lv-status" title="Сменить статус" size="m" stack data-live-only><p class="note"><b data-f="$.title" data-f-as="text"></b></p><hb-select id="lv-st" label="Новый статус" required data-act-change="$.pendSt=@value"><hb-option value="new">Новая</hb-option><hb-option value="qualification">В работе, этап: Контакт</hb-option><hb-option value="selection">В работе, этап: Подбор</hb-option><hb-option value="showing">В работе, этап: Показ</hb-option><hb-option value="booking">Потенциальная покупка, этап: Бронь</hb-option><hb-option value="deal">Покупка, этап: Договор</hb-option><hb-option value="won">Покупка</hb-option><hb-option value="lost">Потеря</hb-option></hb-select><hb-textarea id="lv-st-why" label="Причина смены" rows="3" placeholder="Коротко: почему меняем статус"></hb-textarea><button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="button" class="btn btn--acc" data-show-if="$.pendSt!=lost,deal,won" data-act="need:#lv-st; $.status=#lv-st; log:$|status|refresh|in|Статус изменён|Новый статус: {$.status}. Причина: {#lv-st-why}; toast:Статус заявки изменён: {$.status}">Сохранить</button><button slot="foot" type="button" class="btn btn--acc" data-show-if="$.pendSt=lost" data-act="close; open:hbr-lost">Дальше</button><button slot="foot" type="button" class="btn btn--acc" data-show-if="$.pendSt=deal" data-act="close; open:hbr-deal">Дальше</button><button slot="foot" type="button" class="btn btn--acc" data-show-if="$.pendSt=won" data-act="close; open:hbr-won">Дальше</button></hb-modal>
@@ -326,7 +327,7 @@
 <li>Строка «Колонки коридора»: в виде «Список» колонки «Локальный партнёр», «Теплота», «Качество обработки», «Последнее действие» видят Админ, РПО, МПО, МИ; у ФИН они скрыты целиком (hb-col с data-roles). Колонка «Sourcer» тоже скрыта у ФИН.</li>
 <li>Строка «Искать и фильтровать»: поиск и фильтры Агент, Источник, Форма, Статус, Исполнитель, Качество обработки, Связь, Стадия карточки, Канал; период «с - по» и страна стоят в верхней строке страницы, как на Сводке.</li>
 <li>Строка «Написать» / «Написать агенту»: кнопка у каждого Request в иерархии, пункт меню строки списка, шторка переписки с Sourcer по заявке.</li>
-<li>Строка «Загрузить клиентов»: кнопка в шапке, окна выбора агента и файла с шаблоном, предпросмотра (дубль по телефону склеивается с существующим клиентом) и применения.</li>
+<li>Строка «Загрузить клиентов»: кнопка в «Загрузках из файлов» под списком, окна выбора агента и файла с шаблоном, предпросмотра (дубль по телефону склеивается с существующим клиентом) и применения.</li>
 <li>Строка «Взять себе»: кнопка в иерархии и в колонке «Ответственный отдела» (в меню строки не повторяется), только у Заявка клиента без страны (HB-31008 и HB-31024, решение 5), подтверждение.</li>
 <li>Строка «Удалить» агентскую заявку: пункт меню строки списка и карточки Request, подтверждение (Админ, РПО, МИ).</li>
 <li>Строка «Сводка по исполнителю»: кнопка «Исполнители» в шапке сводки и окно «Сводка исполнителей» с таблицей качества за период и выгрузкой в Excel (Админ, РПО). Числа окна сходятся со списком: 15 заявок, вовремя 8, просрочено 1, без ответа 1, пять новых без исполнителя.</li>

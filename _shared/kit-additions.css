@@ -832,17 +832,15 @@ html .hb .kv > div > dd:has(> .kv-edit) { flex: 0 1 auto; margin-inline-start: a
 .hb .kv-edit > .btn--icon { flex: none; width: 24px; height: 24px; min-width: 24px; min-height: 24px; }
 
 /* HBR-501 №28, №29: просроченные у вкладки красным; на телефоне первый клиент виден на первом экране */
-.badge[data-a501-over] { background: var(--hb-err, #b3261e); color: #fff; }
 /* счётчик на кнопке шапки стоит после названия, а не поверх его последних букв */
-html .hb .btn > .badge[data-a501-over] { position: static; transform: none; margin-inline-start: 6px; flex: none; overflow: visible; }
-html .hb .btn > .badge[data-a501-over][hidden] { display: none; }
 @media (max-width: 600px) {
   body[data-section="zayavki"] .tabs__list { flex-wrap: nowrap; overflow-x: auto; }
   body[data-section="zayavki"] .tabs__list > * { flex: 0 0 auto; }
   body[data-section="zayavki"] .stats.admapp__tiles, body[data-section="zayavki"] [data-zl-tiles] .stats { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; }
   body[data-section="zayavki"] .stats.admapp__tiles > *, body[data-section="zayavki"] [data-zl-tiles] .stats > * { flex: 0 0 auto; min-height: 0; padding-block: 4px; }
   body[data-section="zayavki"] .stats.admapp__tiles small, body[data-section="zayavki"] .stats.admapp__tiles .stat__note { display: none; }
-  body[data-section="zayavki"] form.hblbar.a501-shut { display: none; }
+  body[data-section="zayavki"] form.hblbar.a501-shut:not(:has(.hblbar__q)) { display: none; }
+  body[data-section="zayavki"] form.hblbar.a501-shut > :not(.hblbar__q):not(:has(.hblbar__q)) { display: none; }
   body[data-section="zayavki"] .secthead p, body[data-section="zayavki"] .sechead p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (min-width: 601px) { [data-a501-filters] { display: none; } }
@@ -1055,7 +1053,6 @@ html:has(dialog:modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
 @media (min-width: 601px) and (max-width: 1099px) { .hb .stats.admapp__tiles:has(> :nth-child(12)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .hb .stats.admapp__tiles > .stat.stat--filter { margin: 0; border-radius: var(--hb-r-m); width: max-content; min-width: 104px; } }
 /* число просроченных стоит рядом со словом кнопки, а не поверх него */
-.hb a.btn > .badge[data-a501-over] { position: static; margin-inline-start: 4px; }
 @media (min-width: 601px) { .hb .stats.admapp__tiles:has(> :nth-child(8)):not(:has(> :nth-child(9))) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* Карточка заявки как на сайте (ApplicationCardDrawer): шапка, «Сейчас», два столбца 40/60; на телефоне один столбец по data-o. */
 .hb .zk-card, .hb .zk-col, .hb .zk-grid [data-o] { display: flex; flex-direction: column; gap: var(--hb-sp-4); min-width: 0; }
@@ -1084,7 +1081,12 @@ html body.hb[data-tab] .zk-card .zk-page .zk-hr > .zk-hb { display: flex; flex-d
 .hb .zk-grid .zk-line > [data-hide-if] { flex: 1 1 260px; }
 .hb .zk-care { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
 .hb .zk-care > :first-child { flex: 1 1 260px; }
-.hb .zk-grid .stack > .panel[data-card-group] { margin-block: -1px 0; }
+/* свёрнутые блоки как на проде: отдельные карточки, подпись под названием */
+.hb .zk-card .zk-grid .stack:has(> .panel[data-card-group]) { gap: var(--hb-sp-4); border: 0; border-radius: 0; background: none; }
+.hb .zk-card .zk-grid .stack > .panel[data-card-group] { margin: 0; padding: 4px 20px; border: 1px solid var(--hb-line); border-radius: var(--hb-r-l); background: var(--hb-paper); }
+.hb .zk-card .panel[data-card-group] > .disclose > summary { flex-wrap: wrap; align-content: center; column-gap: 8px; row-gap: 0; padding-block: 8px; }
+.hb .zk-card .panel[data-card-group] > .disclose > summary > .ic { margin-inline-start: 0; }
+.hb .zk-card .panel[data-card-group] > .disclose > summary > .disclose-sum { order: 4; flex: 1 0 100%; width: auto; text-align: start; }
 .hb .zk-card .disclose .panel { border: 0; padding: 0; box-shadow: none; background: none; }
 /* крестик шторки всегда у правого края */
 .hb .drawer__head > .x { margin-inline-start: auto; }
@@ -1224,3 +1226,74 @@ html .hb .kv > div:has(.cardedit) > dd { grid-column: 1 / -1; flex: 1 0 100%; ma
 .hb [aria-label^="Скопировать"].btn--icon { vertical-align: middle; }
 /* сквозь нижнее меню телефона не просвечивает текст страницы */
 .hb .kab__bar { background: var(--surface, #fff); backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* телефон: уведомление с «Отменить» стоит над кнопками карточки, а не на них */
+@media (max-width: 899px) { .hb:has(.zk-acts) .toasts.hbl-toasts { inset: auto 16px calc(152px + env(safe-area-inset-bottom)) auto; } }
+/* «Колонки» вне строки фильтров того же размера, что в ней */
+@media (min-width: 768px) { html .hb [data-cols-for] > .cs > .cs__btn { min-height: 32px; height: 32px; font-size: 14px; } }
+/* период: «С» и «По» по центру своего поля, а не над ним */
+.hb .period .note { align-self: center; }
+/* доска разбора обращений на средней ширине переносит колонки, а не прокручивается */
+@media (min-width: 640px) and (max-width: 1279px) { body[data-tab="feedback"] .kab__page .board { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+/* блоки разделены заметнее, чем содержимое внутри них */
+body:is([data-section="partnery"][data-tab="rules"], [data-section="katalog"][data-tab="prices"], [data-section="sistema"][data-tab="settings"]) .kab__page .stack:has(> .ov-grid, > .stack > .panel, > .panel) { row-gap: 24px; }
+body[data-section="sayt"]:is([data-tab="seo-sources"], [data-tab="seo-queue"]) .kab__page > .panel + .stack { margin-top: 8px; }
+/* цели нажатия не меньше 24px */
+.hb .kab__page .hbval { min-height: 24px; }
+.hb .kab__page .infotip { min-width: 24px; min-height: 24px; }
+/* телефон: крупнее текст, пальцу есть куда нажать, длинный текст карточки во всю ширину */
+@media (max-width: 599px) {
+  body.hb, body .hb { --hb-fs-small: 16px; --hb-fs-cap: 14px; }
+  .hb .kab__page :is(.btn:not(.btn--link), .hbval, .pill, .hbct__lnk) { min-height: 44px; }
+  .hb .kab__page .hbct__lnk { display: inline-flex; align-items: center; }
+  /* значок внутри подписи флажка не растёт: крупный значок перехватывал бы нажатие по самой подписи */
+  .hb .kab__page .infotip:not(label .infotip) { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: -10px; }
+  .hb .kab__page .hbct__row > .hbct__c.is-wide { grid-column: 1 / -1 !important; min-width: 0; }
+  .hb .kab__page .hbct__row .row--gap { flex-wrap: wrap; max-width: 100%; }
+  .hb .kab__page .hbct__row:has(> .is-wide) { flex-wrap: wrap !important; }
+  .hb .kab__page .hbct__c.is-wide { flex-wrap: wrap; flex-basis: 100% !important; }
+  .hb .kab__page .hbct__c .note { min-width: min(200px, 100%); }
+  .hb .kab__page .hbct__c :has(> .note) { flex-wrap: wrap; }
+  .hb .kab__page .hbct__row .btn--t { margin-inline: 0 !important; }
+}
+
+/* «Заявки» как на проде: поиск отдельной строкой во всю ширину, значки статусов прямоугольные и без точки */
+body[data-section="zayavki"] form.hblbar { flex-wrap: wrap; }
+html body[data-section="zayavki"] form.hblbar > .hblbar__q { flex: 1 0 100%; width: 100%; max-width: none; }
+body[data-section="zayavki"] form.hblbar > .hblbar__row { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }
+html body[data-section="zayavki"] .badge.badge:not(.badge--n):not(.badge--dot) { padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+html body[data-section="zayavki"] .badge.badge:not(.badge--n):not(.badge--dot)::before { content: none; }
+html body[data-section="zayavki"] .badge.badge.badge--done:not(.badge--n):not(.badge--dot) { background: var(--hb-accent); color: var(--hb-paper); }
+html body[data-section="zayavki"] .badge.badge.badge--err:not(.badge--n):not(.badge--dot) { background: var(--hb-paper); color: var(--hb-err); box-shadow: inset 0 0 0 1px var(--hb-err); }
+html body[data-section="zayavki"] .badge.badge.badge--muted:not(.badge--n):not(.badge--dot) { background: var(--hb-sunken); color: var(--hb-ink); }
+body[data-section="zayavki"] .hbct__row > .hbct__c { overflow-wrap: anywhere; }
+html body[data-section="zayavki"] .hbct__row .hbct__l2[data-zl="more"]:not([hidden]) { white-space: normal !important; max-width: 100%; }
+body[data-section="zayavki"] .zl-name { text-decoration: underline; text-underline-offset: 3px; }
+/* «Написать» в карточке зелёная, как на проде; поле выбора партнёра шириной прода */
+html body[data-section="zayavki"] .zk-top [data-zk-acts] > .btn[data-acc-off] { background: var(--hb-accent); color: var(--hb-paper); border-color: var(--hb-accent); }
+body[data-section="zayavki"] [data-zl-pick] > .field, body[data-section="zayavki"] [data-zl-pick] > hb-select, body[data-section="zayavki"] [data-zl-pick] > .cs { max-width: 462px; }
+/* шторка заявки: содержимое на всю ширину, поля слева и справа равные; поле в строке не шире самой строки */
+html[data-card-embed] body.hb[data-section="zayavki"] .kab--agent .kab__main { padding-inline: 0; }
+.hb .zk-card .zk-line > *, .hb .zk-card .zk-grid .panel { min-width: 0; max-width: 100%; }
+.hb .zk-card .zk-grid :is(.stack, .field, .panel) { grid-template-columns: minmax(0, 1fr); }
+/* «Показать в строке» на телефоне прод не выводит */
+@media (max-width: 767px) { body[data-section="zayavki"] [data-zl-fields] { display: none; } }
+/* неразобранные: одиннадцать колонок помещаются в 1440 без прокрутки вбок */
+@media (min-width: 768px) {
+  body[data-section="zayavki"] #unc-list :is(.hbct__row, .hbct__head) { column-gap: 6px; padding-inline: 16px; }
+  body[data-section="zayavki"] #unc-list .hbct__head > * { white-space: normal; }
+  body[data-section="zayavki"] #unc-list .hbct__c[data-label="Дата"] :is(*, .hbct__l1) { white-space: normal; }
+}
+.hbct__c.is-zl-lost > :not([data-zl-lost]) { display: none; }
+/* дерево: колонка кнопок вмещает «Написать партнёру» целиком */
+@container (min-width: 641px) { .hb body[data-section="zayavki"] .zk-page .zk-hr, body.hb[data-section="zayavki"] .zk-page .zk-hr { grid-template-columns: minmax(0, 1fr) 240px 188px 196px; } }
+/* включённое поле строки видно целиком, строка растёт под него */
+.hb body[data-section="zayavki"] .hbct__row .hbct__l2[data-zl-x], body.hb[data-section="zayavki"] .hbct__row .hbct__l2[data-zl-x]:not([hidden]) { display: block; height: auto; min-height: 0; max-height: none; -webkit-line-clamp: none; white-space: normal; flex: none; }
+body.hb[data-section="zayavki"] .hbct__row:has([data-zl-x]:not([hidden])), body.hb[data-section="zayavki"] .hbct__row:has([data-zl-x]:not([hidden])) > .hbct__c { height: auto; min-height: max-content; }
+/* телефон: поиск и отборы строками во всю ширину (без прокрутки вбок), «Фильтры» открывают все отборы сразу, как шторка прода */
+@media (max-width: 600px) {
+  body.hb[data-section="zayavki"] form.hblbar.tbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; height: auto; overflow: visible; }
+  body.hb[data-section="zayavki"] form.hblbar.tbar > * { min-width: 0; max-width: 100%; }
+  body.hb[data-section="zayavki"] form.hblbar.tbar:not(.a501-shut) .hblbar__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; overflow: visible; min-width: 0; }
+  body.hb[data-section="zayavki"] form.hblbar:not(.a501-shut) .hblbar__row > .is-more { display: inline-flex; }
+  body.hb[data-section="zayavki"] form.hblbar:not(.a501-shut) .hblbar__row > button.btn--quiet { display: none; }
+}

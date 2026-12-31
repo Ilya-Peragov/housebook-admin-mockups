@@ -368,3 +368,12 @@ HBLiveDefine({ seed: {
   "dconv:c12": { due: "13.12.2026 11:00", nextAt: "13.12.2026 11:00", nextText: "Позвонить клиенту", backDate: "10.01.2027" },
   "dconv:c27": { due: "12.12.2026 18:00", nextAt: "12.12.2026 18:00", nextText: "Позвонить клиенту", backDate: "15.02.2027" }
 } });
+
+/* свободные места для заявок, переданных из карточки («Передать в оркестратор», просьба Дарьи от 29.12) */
+(function () {
+  var seed = {};
+  [1, 2, 3, 4].forEach(function (i) {
+    seed["orc:n" + i] = { exists: "0", deal: "-", name: "Клиент", phone: "-", country: "-", place: "за рубежом", tpl: "a02r", pick: "a02r", status: "dry_run", night: "0", mark: "0", owner: "-", waitFrom: "-", due: "-", nextText: "Одобрить шаг", nextAt: "-", nextOwner: "-", lastAt: "-" };
+  });
+  HBLiveDefine({ seed: seed });
+})();

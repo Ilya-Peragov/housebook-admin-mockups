@@ -12,19 +12,6 @@
     var req = /^(req|app|prj):/.test(ent) ? ent : H(ent, "card"), cl = req ? H(req, "client") : "";
     return { req: req, phone: String((cl && H(cl, "phone")) || H(ent, "phone") || "").replace(/\D/g, ""), mail: String((cl && H(cl, "email")) || H(ent, "email") || "") };
   }
-  /* «Сортировка»: одно нажатие до спама, где лежат похожие на живых (HBR-501 №6) */
-  function alive() {
-    var sec = document.body.getAttribute("data-section") === "zayavki" && /07-zayavki-sorting/.test(location.pathname), bar = sec && document.querySelector("[data-zl-tiles], .admapp__tiles, hb-stat-filters, .stats");
-    if (!bar) return;
-    var n = Object.keys(seed()).filter(function (k) { return /^spam:\d/.test(k) && /^spam:[145]$/.test(k) && H(H(k, "card"), "status") === "spam"; }).length;
-    var line = document.getElementById("a501-alive");
-    if (!line) { line = document.createElement("p"); line.id = "a501-alive"; line.className = "note"; bar.parentNode.insertBefore(line, bar.nextSibling); }
-    var html = n ? '<a class="btn btn--s" href="10-zayavki-spam.html">В спаме похожи на живых: ' + n + "</a>" : "";
-    if (line.innerHTML !== html) line.innerHTML = html;
-  }
-  document.addEventListener("hb-live-ready", function () { setTimeout(alive, 300); });
-  document.addEventListener("hb-live-applied", alive);
-  setTimeout(alive, 1500); setTimeout(alive, 3500);
   /* чаты: открытая вкладка стоит на последнем сообщении, курсор в поле ответа (HBR-501 №8) */
   function toEnd(root) { root.querySelectorAll(".thread").forEach(function (t) { if (t.getClientRects().length) t.scrollTop = t.scrollHeight; }); }
   document.addEventListener("click", function (e) {
@@ -66,7 +53,6 @@
         x.style.color = late ? "var(--hb-err, #b3261e)" : ""; x.style.fontWeight = late ? "600" : "";
       });
     });
-    document.querySelectorAll("[data-a501-over]").forEach(function (b) { b.title = "Просрочено: " + b.textContent; });
   }
   setTimeout(lateRows, 1500); setTimeout(lateRows, 3500);
   document.addEventListener("click", function () { setTimeout(lateRows, 900); });
@@ -339,20 +325,20 @@
       });
     }, 300);
   });
-  function overShow() { document.querySelectorAll("[data-a501-over]").forEach(function (b) { var v = !(+b.textContent > 0); if (b.hidden !== v) b.hidden = v; }); }
-  document.addEventListener("hb-live-applied", function () { setTimeout(overShow, 50); });
-  setTimeout(overShow, 1500); setTimeout(overShow, 3500);
   /* телефон: отборы за кнопкой «Фильтры», включённые названы на ней (HBR-501 №29) */
   function phoneFilters() {
     if (document.body.getAttribute("data-section") !== "zayavki") return;
     document.querySelectorAll("main form.hblbar").forEach(function (f) {
       if (f.__a501 || !f.getClientRects().length) return; f.__a501 = true;
       var b = document.createElement("button"); b.type = "button"; b.className = "btn btn--s"; b.setAttribute("data-a501-filters", ""); b.setAttribute("data-hb-proxy", ""); b.textContent = "Фильтры";
-      f.parentNode.insertBefore(b, f); f.classList.add("a501-shut");
+      /* поиск на телефоне виден всегда и стоит над «Фильтры», как на проде */
+      f.parentNode.insertBefore(b, f.querySelector(".hblbar__q") ? f.nextSibling : f); f.classList.add("a501-shut");
       b.addEventListener("click", function () { f.classList.toggle("a501-shut"); });
     });
   }
   setTimeout(phoneFilters, 1200); setTimeout(phoneFilters, 3000);
+  /* у «Партнёров» и «Медиапартнёров» отборы появляются после выбора */
+  document.addEventListener("hb-change", function () { setTimeout(phoneFilters, 300); });
   /* карточка клиента: длинные блоки по три строки, «Написать клиенту» сразу в чат (HBR-501 №31) */
   function fold() {
     document.querySelectorAll('[data-cc="cold"],[data-cc="colls"],[data-cc="owners"],[data-cc="notes"],[data-cc="events"]').forEach(function (box) {

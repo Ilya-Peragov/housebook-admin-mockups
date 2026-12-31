@@ -176,6 +176,70 @@
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (b && dirty && dirty.contains(b) && /^(Сохранить|Опубликовать|Разослать|Отмен|Сбросить)/.test(b.textContent.trim())) dirty = null; }, true);
   addEventListener("beforeunload", function (e) { if (dirty && dirty.isConnected) { e.preventDefault(); e.returnValue = ""; } });
 
+  /* ---------- одна главная кнопка на экран и на окно ---------- */
+  var shown = function (b) { return b.getClientRects().length > 0 && getComputedStyle(b).visibility !== "hidden"; };
+  function onePrimary() {
+    var scopes = all("dialog[open]");
+    var page = document.querySelector(".kab__page");
+    if (page) scopes.push(page);
+    scopes.forEach(function (sc) {
+      var list = all(".btn--acc, .btn[data-acc-off]", sc).filter(function (b) { return shown(b) && !b.closest(".cardedit,.shell-cta") && (sc.localName === "dialog" || !b.closest("dialog")); });
+      if (!list.length) return;
+      /* на карточке главное то, что зовёт блок «Сейчас»; в окне - кнопка подвала */
+      var live = list.filter(function (b) { return !b.disabled; });
+      var from = live.length ? live : list;
+      var pick = from.filter(function (b) { return b.closest('[data-zk="now"]'); })[0]
+        || (sc.localName === "dialog" && from.filter(function (b) { return b.closest(".modal__foot,.drawer__foot"); }).pop()) || from[0];
+      list.forEach(function (b) {
+        var main = b === pick;
+        if (b.classList.contains("btn--acc") !== main) b.classList.toggle("btn--acc", main);
+        if (b.hasAttribute("data-acc-off") === main) { if (main) b.removeAttribute("data-acc-off"); else b.setAttribute("data-acc-off", ""); }
+      });
+    });
+  }
+  /* ---------- одинаковые ссылки различаются именем объекта ---------- */
+  function nameLinks() {
+    all(".kab__page a, .kab__page button").forEach(function (a) {
+      var t = a.textContent.trim();
+      if (a.hasAttribute("aria-label") || !/^(Открыть|Открыть шаг|источник)$/i.test(t)) return;
+      var box = a.closest("li,tr,.hbct__row,article,.notice,.nstep,.panel"), name = "";
+      for (; box && !name; box = box.parentElement && box.parentElement.closest("li,tr,article,.panel")) {
+        var h = box.querySelector("b,.hbct__l1,h2,h3,h4,.notice__t,.nstep__t,p,td");
+        name = h && h !== a && !h.contains(a) ? h.textContent.trim().replace(/\s+/g, " ").slice(0, 60) : "";
+      }
+      if (name) a.setAttribute("aria-label", t + ": " + name);
+    });
+    all('.kab__page input[placeholder]:not([aria-label]):not([aria-labelledby])').forEach(function (i) { if (!(i.labels && i.labels.length)) i.setAttribute("aria-label", i.placeholder); });
+  }
+  /* телефон: в карточке строки длинный текст занимает всю ширину, а не столбик в половину экрана */
+  function wideCells() {
+    if (!matchMedia("(max-width: 599px)").matches) return;
+    all(".kab__page .hbct__row > .hbct__c").forEach(function (c) {
+      /* строка со своей раскладкой (кнопка сбоку на несколько рядов) остаётся как есть */
+      if (Array.prototype.some.call(c.parentElement.children, function (x) { return /span/.test(getComputedStyle(x).gridRowEnd); })) return;
+      var long = c.classList.contains("hbct__c--client") || [c].concat(all("span,p,a,b,button", c)).some(function (x) {
+        return Array.prototype.some.call(x.childNodes, function (t) { return t.nodeType === 3 && t.textContent.trim().length > 16; });
+      });
+      if (c.classList.contains("is-wide") !== long) c.classList.toggle("is-wide", long);
+    });
+  }
+  var tidyTimer = 0;
+  /* не чаще раза в 120 мс, но и не откладывается без конца на странице, где разметка всё время меняется */
+  function tidy() { if (!tidyTimer) tidyTimer = setTimeout(function () { tidyTimer = 0; onePrimary(); nameLinks(); wideCells(); }, 120); }
+  new MutationObserver(tidy).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "open", "class", "disabled", "style"] });
+  tidy();
+
+  /* ---------- после окна, открытого щелчком по строке, фокус возвращается к строке ---------- */
+  var lastRow = null;
+  document.addEventListener("click", function (e) { if (!e.target.closest("dialog")) lastRow = e.target.closest(".hbct__row, tr") || null; }, true);
+  document.addEventListener("close", function () {
+    setTimeout(function () {
+      if (document.activeElement !== document.body || !lastRow || !lastRow.isConnected) return;
+      var to = lastRow.querySelector("a[href], button");
+      if (to) to.focus({ preventScroll: true });
+    }, 50);
+  }, true);
+
   /* ---------- кнопка в пустой выдаче ---------- */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-hb-emptyreset]");
@@ -340,7 +404,9 @@
         more.addEventListener("click", function () { t.__max = (t.__max || 25) + 25; portions(); });
         t.parentNode.insertBefore(more, t.nextSibling);
       }
-      more.textContent = "Показать ещё " + Math.min(25, shown.length - max);
+      /* тот же текст не переписывается: запись узла будит columns.js, а тот снова зовёт порции */
+      var label = "Показать ещё " + Math.min(25, shown.length - max);
+      if (more.textContent !== label) more.textContent = label;
     });
   }
 

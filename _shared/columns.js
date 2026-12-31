@@ -5,7 +5,8 @@
 (function () {
   "use strict";
   if (window.HBCols) return;
-  var TABLES = ["sorting-list", "b2c-list", "b2b-list", "cl-list", "media-list"];
+  /* таблицы разделов «Заявок» повторяют прод (zlist.js): без выбора колонок и без подгонки, на узком экране прокрутка вбок */
+  var PROD = /^(sorting-list|unc-list|b2c-list|b2b-list|cold-list|cl-list|media-list|closer-list|closer-list-ro)$/;
   var TIPS = {
     "Номер заявки": "Номер HB есть у каждой заявки. Ниже номер в Bitrix или временный код и дата создания.",
     "Код (PO ID)": "PO ID (Platform Opportunity ID): код обращения клиента на платформе. По нему заявку ищут в Bitrix."
@@ -115,7 +116,7 @@
     var box = document.createElement("div");
     box.className = "row--gap";
     box.setAttribute("data-cols-for", t.id);
-    if (auto && !t.hasAttribute("data-cols") && TABLES.indexOf(t.id) < 0) box.setAttribute("data-auto", "");
+    if (auto && !t.hasAttribute("data-cols")) box.setAttribute("data-auto", "");
     box.appendChild(m);
     box.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn--s btn--quiet btn--icon" data-cols-order data-hb-proxy aria-label="Порядок колонок" title="Порядок колонок">' + window.HB.ic("arrow-up-down") + "</button>");
     box.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn--s btn--quiet" data-cols-reset data-hb-proxy hidden>Вернуть как было</button>');
@@ -393,8 +394,10 @@
     /* до готовности данных (первый resize на телефоне) читать их нечем */
     if (window.HBLive) { countries(); counts(); }
     all(".hbct").forEach(function (t) {
-      if (t.hasAttribute("data-cols") || TABLES.indexOf(t.id) >= 0) picker(t);
-      if (t.id) layout(t);
+      /* таблицы «как на проде» (zlist.js): выбора колонок у них нет */
+      var prod = PROD.test(t.id);
+      if (!prod && t.hasAttribute("data-cols")) picker(t);
+      if (t.id && !(prod && innerWidth >= 768)) layout(t);
     });
     /* обрезанный после третьей строки текст целиком виден в подсказке */
     all(".hbct.is-fit :is(.hbct__l1, .hbct__l2)").forEach(function (x) { if (!x.title && x.scrollHeight > x.clientHeight + 1) x.title = x.textContent.trim(); });

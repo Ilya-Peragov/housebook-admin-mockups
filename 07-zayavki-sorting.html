@@ -43,9 +43,9 @@
 
 <hb-list-screen label="Заявки: Сортировка">
   <hb-stat-filters slot="stats" label="Статусы">
-    <hb-option value="all" count="0" note="сайт и агенты" selected data-cnt-now="req,app.r07=1" data-l-filter="sorting-list|">Все</hb-option>
+    <hb-option value="all" count="0" note="заявки сайта и передачи агентов" selected data-cnt-now="req,app.r07=1" data-l-filter="sorting-list|">Все</hb-option>
     <hb-option value="mine" count="0" note="вы ответственный" data-mine data-cnt-now="req,app.r07=1 & req,app.owner=__me" data-l-filter="sorting-list|req,app.r07=1 & req,app.owner=__me">Мои заявки</hb-option>
-    <hb-option value="unclassified" count="0" note="нужен человек" tone="warn" data-cnt-now="req,app.r07=1 & req,app.status=unclassified" data-l-filter="sorting-list|req,app.r07=1 & req,app.status=unclassified">Ждёт разбора</hb-option>
+    <hb-option value="unclassified" count="0" note="нужен человек: чаще всего нет страны" tone="warn" data-cnt-now="req,app.r07=1 & req,app.status=unclassified" data-l-filter="sorting-list|req,app.r07=1 & req,app.status=unclassified">Ждёт разбора</hb-option>
     <hb-option value="new" count="0" note="не взяты" data-cnt-now="req,app.r07=1 & req,app.uword=new" data-l-filter="sorting-list|req,app.r07=1 & req,app.uword=new">Новая</hb-option>
     <hb-option value="qual" count="0" note="у квалификатора" data-cnt-now="req,app.r07=1 & req,app.uword=qual" data-l-filter="sorting-list|req,app.r07=1 & req,app.uword=qual">В квалификации</hb-option>
     <hb-option value="done" count="0" note="после квалификации" tone="ok" data-cnt-now="req,app.r07=1 & req,app.uword=done,work,potential,postponed,won" data-l-filter="sorting-list|req,app.r07=1 & req,app.uword=done,work,potential,postponed,won">Передана дальше</hb-option>
@@ -53,7 +53,7 @@
     <hb-option value="unc" count="5" note="вкладка «Неразобранные»" tone="warn" data-cnt="req.r10=1 &amp; req.tstat=new,in-work &amp; req.status!=spam,deleted" data-act="go:08-zayavki-unclassified.html">Не определён источник</hb-option>
   </hb-stat-filters>
 
-  <hb-list-filter-bar data-l-search="hb,client.name,client.phone,client.email,number,name,phone,who,po,clientName,clientPhone" slot="filters" search="Имя, телефон, ID заявки" for="sorting-list" label="Фильтры Сортировки">
+  <hb-list-filter-bar data-l-search="hb,client.name,client.phone,client.email,number,name,phone,who,po,clientName,clientPhone" slot="filters" search="Имя, телефон, ID заявки, номер сделки Bitrix" for="sorting-list" label="Фильтры Сортировки">
     <hb-filter data-l-period="created" label="Период" all="Все"><hb-option value="7">7 дней</hb-option><hb-option value="30">30 дней</hb-option><hb-option value="90">90 дней</hb-option><hb-option value="365">Год</hb-option></hb-filter>
     <hb-filter data-l-field="source" label="Источник" all="Все"><hb-option value="Catalog">Catalog</hb-option><hb-option value="Facebook">Facebook</hb-option><hb-option value="Google">Google</hb-option><hb-option value="Homepage">Homepage</hb-option><hb-option value="Instagram">Instagram</hb-option><hb-option value="Sourcer Portal">Sourcer Portal</hb-option><hb-option value="Telegram">Telegram</hb-option><hb-option value="WhatsApp">WhatsApp</hb-option><hb-option value="Сайт||Форма сайта||Лендинг">Сайт</hb-option><hb-option value="-||">Не определён</hb-option></hb-filter>
     <hb-filter data-l-field="cat" label="Категория" all="Все"><hb-option value="Messengers">Мессенджеры</hb-option><hb-option value="Social Media">Соцсети</hb-option><hb-option value="Platform">Платформа</hb-option><hb-option value="Landing Pages">Лендинги</hb-option><hb-option value="-||||Без классификации">Не определён</hb-option></hb-filter>
@@ -66,7 +66,6 @@
     <hb-filter data-l-field="platform" data-more label="Площадка" all="Все"><hb-option value="FB-8812 (Facebook Ads)||Facebook">Facebook Ads</hb-option><hb-option value="IG-5520 (Instagram Ads)">Instagram Ads</hb-option><hb-option value="GG-3304 (Google Ads)">Google Ads</hb-option><hb-option value="YD-2150 (Яндекс Директ)">Яндекс Директ</hb-option><hb-option value="-||||не рекламная заявка">Не определён</hb-option></hb-filter>
     <hb-filter data-l-field="sourcer" data-more label="Агент" all="Все"><hb-option value="agent:usr_w4b2n9">Артём Белов</hb-option><hb-option value="agent:usr_d19a03">Денис Орлов</hb-option><hb-option value="agent:usr_a1c9f2">Ирина Соколова</hb-option><hb-option value="agent:usr_b7e310">Марат Алиев</hb-option><hb-option value="agent:usr_c04d77">Ольга Ким</hb-option></hb-filter>
   </hb-list-filter-bar>
-  <div slot="filters" data-views="p07-sorting-list" data-views-for="sorting-list"></div>
 
   <p slot="notice" class="note" id="bk-result" role="status" hidden></p>
 
