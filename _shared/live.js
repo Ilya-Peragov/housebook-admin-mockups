@@ -167,17 +167,29 @@
      waitState none|ok|warn|err, dueState none|ok|soon|overdue, hasNext 1|0|- (у закрытой заявки «-»). Расчёт от демо-«сейчас». */
   var NOW = new Date(2026, 11, 14, 12, 0);
   var CLOSED = /^(lost|spam|deal|won)$/;
-  var DERIVED = { waitState: 1, dueState: 1, hasNext: 1, uword: 1 };
+  var DERIVED = { waitState: 1, dueState: 1, hasNext: 1, uword: 1, agentWait: 1 };
   /* Восемь слов статуса (решение владельца 18.12.2026, unified-status.ts): одни и те же в строке, на плитке и в отборе */
   var UWORD = { "new": ["Новая", "new"], qual: ["В квалификации", "qualification"], done: ["Передана", "done"], work: ["В работе", "inWork"],
     potential: ["Потенциальная покупка", "booking"], postponed: ["Отложена", "paused"], won: ["Покупка", "won"], lost: ["Потеря", "lost"] };
   var STAGE = { "new": "Новая", unclassified: "Новая", qualification: "Контакт", selection: "Подбор", showing: "Показ", booking: "Бронь", deal: "Договор", won: "Покупка" };
+  /* заявка агента до подтверждения сотрудником (п. 47): партнёра нет ни у неё, ни у её стран и проектов, и сама она не подтверждена */
+  function agentWait(ent, read) {
+    if (!/^(req|app|prj):/.test(ent) || !/^agent:/.test(read(ent, "sourcer"))) return false;
+    if (/^(lost|spam|won|deal|booking|paused|deferred)$/.test(read(ent, "status")) || read(ent, "confirmed") === "1") return false;
+    var up = read(ent, "parent");
+    if (filled(up) && read(up, "confirmed") === "1") return false;
+    return !filled(read(ent, "partner")) && !Object.keys(data().seed).some(function (k) {
+      var p = /^(app|prj):/.test(k) ? read(k, "parent") : "";
+      return (p === ent || (filled(p) && read(p, "parent") === ent)) && read(k, "exists") !== "0" && filled(read(k, "partner"));
+    });
+  }
   function uword(ent, read) {
     var s = read(ent, "status"), lead = read(ent, "kind") === "lead" || /^(cl_|PO-)/.test(ent.split(":")[1] || "");
     if (s === "lost" || s === "spam") return "lost";
     if (s === "won" || s === "deal") return "won";
     if (s === "booking") return "potential";
     if (s === "paused" || s === "deferred") return "postponed";
+    if (agentWait(ent, read)) return "qual";
     /* неразобранную уже взял сотрудник: она в квалификации, пометка «Неразобранная» остаётся до передачи в страну */
     if (s === "unclassified" && filled(read(ent, "owner"))) return "qual";
     if (lead) return s === "new" || s === "unclassified" ? "new" : "qual";
@@ -241,6 +253,7 @@
   function filled(v) { return v !== "" && v !== "-"; }
   function derive(ent, field, read) {
     if (field === "uword") return uword(ent, read);
+    if (field === "agentWait") return agentWait(ent, read) ? "1" : "0";
     var closed = CLOSED.test(read(ent, "status"));
     if (field === "hasNext") return closed ? "-" : filled(read(ent, "nextText")) ? "1" : "0";
     var d = closed ? null : parseAt(read(ent, field === "waitState" ? "waitFrom" : "due"));
@@ -750,10 +763,17 @@
   /* журнал отмены: пишется, пока выполняется data-act с операцией undo (и его вложенные each:) */
   var journal = null, moved = null, explicit = {};
   function run(acts, ctxEl, extra) {
-    var own = !journal && splitOps(acts).indexOf("undo") >= 0, top = !moved;
-    if (own) journal = { f: [], e: [], v: [] };
+    var own = !journal && (splitOps(acts).indexOf("undo") >= 0 || reversible(acts, ctxEl)), top = !moved;
+    if (own) journal = { f: [], e: [], v: [], c: extra && extra.was ? [extra.was] : [] };
     if (top) { moved = {}; explicit = {}; }
     try { return run0(acts, ctxEl, extra); } finally { if (own) journal = null; if (top) moved = null; }
+  }
+  /* «Отменить» есть после любой смены состояния, кроме необратимой: ушедшее сообщение, деньги, удаление. У необратимого остаётся подтверждение */
+  var FINAL = /exists=0|\|msg\||(сообщени|письм|рассылк|приглашени|уведомлени)[а-яё]*[^;|]{0,40}(отправ|разосл|ушл)|(отправлен|отправлено|ушло)[^;|]{0,40}(клиенту|агенту|партн[её]ру|автору|на почту|в telegram|в whatsapp)|выплач|выплата проведена|оплачен|удал[её]н/i;
+  function reversible(acts, ctxEl) {
+    var d = ctxEl && ctxEl.closest && dlgOf(ctxEl);
+    if (FINAL.test(String(acts)) || ctxEl && ctxEl.hasAttribute && ctxEl.hasAttribute("data-quiet")) return false;
+    return !(d && /(удалить|выплат|разосл|отправить)/i.test((d.querySelector(".modal__title, .drawer__title, h2") || {}).textContent || "") && d.querySelector(".btn--danger, .btn--acc"));
   }
   /* дела по новому этапу; свой текст сотрудника молча не закрываем, а спрашиваем (hb-own-step слушает a501.js) */
   function settle(res) {
@@ -784,6 +804,8 @@
       for (var i = 0; i < list.length; i++) if (list[i].ts === x.ts && list[i].title === x.title) { list.splice(i, 1); break; }
     });
     save(); apply();
+    /* переключатель, чьё поле не имеет исходного значения, apply сам не вернёт */
+    (j.c || []).forEach(function (x) { if (x.el.isConnected) x.el.checked = x.checked; });
     j.v.forEach(function (x) {
       var f = doc.getElementById(x.id);
       if (f && !f.matches("textarea,input")) f = f.querySelector("textarea,input:not([type=hidden])");
@@ -918,7 +940,8 @@
     save();
     apply();
     var back = journal && (journal.f.length || journal.e.length) ? journal : null;
-    if (back && !res.toast) res.toast = "Изменено";
+    if (back && !res.toast) res.toast = "Изменения сохранены";
+    if (res.toast && extra && extra.about) res.toast += ": " + extra.about;
     if (res.toast) toast(quietDemo(res.toast, ops, ctxEl), "ok", back);
     return res;
   }
@@ -1694,8 +1717,10 @@
         found++;
         Array.prototype.forEach.call(tb.querySelectorAll(".hbct__row"), function (r) {
           var hid = false, p = r;
-          while (p && p !== tb) { if (p.matches(".is-live-off,.is-live-flt,.is-live-qf,.is-scope-off,[hidden],[data-live-hide]")) { hid = true; break; } p = p.parentElement; }
+          while (p && p !== tb) { if (p.matches(".is-live-off,.is-live-flt,.is-live-qf,.is-scope-off,.is-zl-off,.is-zl-pick,[hidden],[data-live-hide]")) { hid = true; break; } p = p.parentElement; }
           if (!hid && tb.closest(".is-live-off,[data-live-hide]")) hid = true;
+          /* холодная база и приглушённые строки B2B скрыты стилями zlist.js */
+          if (!hid && /^b2b-list$/.test(tb.id) && (r.classList.contains("is-live-dim") || r.classList.contains("zl-cold") && !tb.classList.contains("zl-cold-on"))) hid = true;
           if (!hid && !r.classList.contains("hbct__row--foreign") && !r.querySelector(".hbct__fgn")) kept++;
         });
       });
@@ -2262,7 +2287,7 @@
         var dres = run(dh.getAttribute("data-act"), dh);
         if (!dres.ok) { e.preventDefault(); e.stopImmediatePropagation(); return; }
         e.preventDefault();
-        if (!dres.toast && dres.changed && !dres.nav) toast("Готово: " + label(mb), "ok");
+        if (!dres.toast && dres.changed && !dres.nav) toast("Изменения сохранены", "ok");
         if (!dres.opened && !dres.nav && !dres.closed) closeDlg(dh);
         return;
       }
@@ -2272,7 +2297,7 @@
       var dlg = dlgOf(holder);
       var res = run(actsOf(holder), holder);
       if (!res.ok) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-      if (!res.toast && res.changed && !res.nav && !res.opened && !holder.hasAttribute("data-open") && !/^ui:/.test(holder.getAttribute("data-act") || "")) toast("Готово: " + label(holder), "ok");
+      if (!res.toast && res.changed && !res.nav && !res.opened && !holder.hasAttribute("data-open") && !/^ui:/.test(holder.getAttribute("data-act") || "")) toast("Изменения сохранены", "ok");
       if (holder.matches("a")) { var h = holder.getAttribute("href"); if (!h || h === "#" || res.nav) e.preventDefault(); }
       /* шторка (hb-drawer) после действия кнопки остаётся открытой и перерисовывается на месте; окна и подтверждения закрываются */
       if (dlg && !res.opened && !res.nav && !res.closed && !holder.hasAttribute("data-keep") && !holder.matches("[type=submit]") && !dlg.classList.contains("drawer")) closeDlg(dlg);
@@ -2307,8 +2332,7 @@
     if (!res.ok) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     dlg.__liveRanAt = Date.now();
     if (!res.toast && res.changed && !res.nav) {
-      var sb = e.submitter || dlg.querySelector('[type="submit"]');
-      toast("Готово: " + (sb ? label(sb) : "действие"), "ok");
+      toast("Изменения сохранены", "ok");
     }
   }
   function onHbSubmit(e) {
@@ -2317,7 +2341,7 @@
     if (!dlg || !dlg.hasAttribute("data-act")) return;
     if (dlg.__liveRanAt && Date.now() - dlg.__liveRanAt < 300) { dlg.__liveRanAt = 0; return; }
     var res = run(dlg.getAttribute("data-act"), dlg);
-    if (res.ok && !res.toast && res.changed && !res.nav) toast("Готово", "ok");
+    if (res.ok && !res.toast && res.changed && !res.nav) toast("Изменения сохранены", "ok");
   }
   function onChange(e) {
     if (!isLive()) return;
@@ -2341,8 +2365,10 @@
       else if (t.matches("input,select,textarea")) v = t.value;
       else return;
       var lbo = t.querySelector ? (t.querySelector('.cs__opt[aria-selected="true"]') || t.querySelector('.pill[aria-pressed="true"],button[aria-pressed="true"]')) : null;
-      var res = run(h.getAttribute("data-act-change"), h, { value: v, label: lbo ? lbo.textContent.trim() : v });
-      if (res.ok && !res.toast && res.changed && !res.nav) toast("Готово: " + (label(h.closest("label") || h) || "изменено"), "ok");
+      /* переключатель в строке таблицы: в сообщении названо, чья это запись, отмена возвращает и сам переключатель */
+      var box = t.matches("input[type=checkbox]") ? t : null, row = box && t.closest(".hbct__row"), who = row && row.querySelector(".hbct__lnk, .hbct__l1");
+      var res = run(h.getAttribute("data-act-change"), h, { value: v, label: lbo ? lbo.textContent.trim() : v, was: box && { el: box, checked: !box.checked }, about: who ? who.textContent.trim() : "" });
+      if (res.ok && !res.toast && res.changed && !res.nav && !h.hasAttribute("data-quiet")) toast("Изменения сохранены", "ok");
     }
     clearErr(t);
   }
@@ -2450,6 +2476,7 @@
     cardId: cardIdOf,
     ctx: function (el) { return ctxEnt(el); },
     reset: reset,
+    foot: applyAutoFoot,
     run: function (acts, ctxEl) { return run(acts, ctxEl || (doc && doc.body)); },
     toast: toast,
     /* открыть окно с id на странице file (или здесь же) с сущностью ent в контексте */

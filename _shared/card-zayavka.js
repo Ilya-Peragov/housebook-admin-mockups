@@ -36,7 +36,6 @@
 
   var run = manage && manage.querySelector("hb-disclose > div");
   if (run) run.appendChild(frag('<div class="stack stack--s" data-zk="steps" data-roles="admin rpo mpo" data-view="fin">' +
-    '<div data-show-if="$.sourcer; $.sourcer!=-"><p class="eyebrow">Проверка перед передачей партнёру</p><p class="note" data-zk-ok data-show-if="$.confirmed!=1">Ждёт подтверждения сотрудника Housebook</p><p class="note" data-show-if="$.confirmed=1">Заявка подтверждена</p><div class="row--gap"><button type="button" class="btn btn--s" data-zk-confirm data-show-if="$.confirmed!=1" data-act="$.confirmed=1; log:$|status|check|in|Заявка подтверждена|Сотрудник подтвердил заявку перед передачей локальному партнёру; toast:Заявка подтверждена, уходит локальному партнёру">Подтвердить заявку</button></div></div>' +
     '<hb-textarea id="zk-closer-note" label="Комментарий для клоузера" rows="2" hint="Уходит в карточку заявки локального партнёра. Видят сотрудники Housebook и партнёр."></hb-textarea><div class="row--gap"><button type="button" class="btn btn--s" data-act="need:#zk-closer-note; log:$|note|message-circle|in|Комментарий для клоузера|{#zk-closer-note}; toast:Комментарий передан клоузеру">Передать клоузеру</button></div>' +
     '<div class="row--gap"><button type="button" class="btn btn--s" data-show-if="$.mode!=text-ai" data-act="$.mode=text-ai; toast:Клиент возвращён нейросотруднику; undo">Вернуть нейросотруднику</button>' +
     '<button type="button" class="btn btn--s" data-act="log:$|status|send|in|Передана в оркестратор|Задача первого касания поставлена в оркестратор; toast:Заявка передана в оркестратор">В оркестратор</button></div></div>'));
@@ -56,15 +55,16 @@
 
   /* п. 79, Д8-Д10: записи с автором, кабинетом и номером попытки */
   comments.appendChild(frag('<hb-disclose summary="Записи команды (5)"><div class="stack stack--s" data-zk="log">' + [["10.12.2026 09:19", "Ахмед Рашид", "Локальный партнёр", "Заявку принял 10.12.2026 в 09:19"],
-    ["10.12.2026 11:20", "Анна Петрова", "HB Global", "Попытка 1. 10.12.2026 11:20. Сообщение WhatsApp"], ["11.12.2026 15:05", "Анна Петрова", "HB Global", "Попытка 2. 11.12.2026 15:05. Звонок, не ответил"],
-    ["12.12.2026 10:30", "Анна Петрова", "HB Global", "Закрыл оркестратор: попытка связи по прошлому шагу"], ["12.12.2026 16:40", "Анна Петрова", "HB Global", "Жалоба разобрана: извинились, повторных сообщений не шлём"]]
-    .map(function (x) { return '<p class="note">' + x[0] + "<br>Housebook Employee: " + x[1] + " | Cabinet: " + x[2] + " | Comment: " + x[3] + "</p>"; }).join("") + "</div></hb-disclose>"));
+    ["10.12.2026 11:20", "Анна Петрова", "HB Global", "Попытка 1: сообщение WhatsApp"], ["11.12.2026 15:05", "Анна Петрова", "HB Global", "Попытка 2: звонок, не ответил"],
+    ["12.12.2026 10:30", "Анна Петрова", "HB Global", "Закрыл оркестратор: шаг «Связаться с клиентом»"], ["12.12.2026 16:40", "Анна Петрова", "HB Global", "Жалоба клиента: извинились, повторных сообщений не шлём", "Разобрано"]]
+    .map(function (x) { return '<p class="note">' + x[0] + "<br>Housebook Employee: " + x[1] + " | Cabinet: " + x[2] + " | Comment: " + x[3] + (x[4] ? '<br><span class="badge badge--muted">' + x[4] + "</span> видно только в админке" : "") + "</p>"; }).join("") + "</div></hb-disclose>"));
 
   /* 3. история: бывшая «Лента»; переписка: с клиентом, с локальным партнёром, с сорсером */
   var chat = q("hb-panel[title='Общение']"), history = null;
   if (chat) {
     var feed = chat.querySelector("#" + p + "-feed");
     history = frag('<hb-panel title="История действий" data-roles="admin fin rpo mpo mi" data-zk="history"></hb-panel>');
+    history.appendChild(frag('<div class="row--gap" data-zk="first"><p class="note">Первый контакт <b data-zk-first></b></p><button type="button" class="btn btn--s" data-keep data-act="toast:Файл {$.number}.xlsx сформирован: история заявки и время первого контакта">Выгрузить в Excel</button></div>'));
     if (feed) history.appendChild(feed);
     chat.setAttribute("title", "Переписка");
     chat.setAttribute("data-roles", "admin rpo mpo mi");
@@ -82,7 +82,7 @@
       wa.appendChild(from);
       pick.appendChild(chan); pick.appendChild(wa);
     }
-    chat.appendChild(frag('<div class="row--gap" data-roles="admin rpo mpo" data-view="fin"><button type="button" class="btn btn--s" data-hb-proxy data-a501-bind>Привязать переписку по другому номеру</button></div>'));
+    chat.appendChild(frag('<div class="row--gap" data-roles="admin rpo mpo" data-view="fin"><button type="button" class="btn btn--s" data-hb-proxy data-a501-bind>Привязать переписку по другому номеру</button><span class="note" data-show-if="$.phone2; $.phone2!=-">Привязан второй номер: <span data-f="$.phone2" data-f-as="text"></span></span></div>'));
   }
 
   /* 4. Д29 теплота лида и Д30 качество обработки: только у заявок агентов */
@@ -133,9 +133,9 @@
     fact("Доля агента", "По типу заявки") + fact("Статус расчёта", "На согласовании") + fact("Сумма", "Не рассчитана") + fact("Примечание", "Пересчитывается после смены типа заявки") +
     '</hb-kv><div class="row--gap"><button type="button" class="btn btn--s" data-act="toast:Оспаривание комиссии появится позже">Оспорить</button></div></div></hb-disclose></section>');
 
-  var deal = frag('<section class="panel" data-roles="admin fin rpo mpo mi" data-zk="deal" data-card-group="more" data-show-if="$.status=booking,deal,won"><hb-disclose summary="Бронирование и SPA"><div class="stack stack--s"><hb-kv>' +
+  var deal = frag('<section class="panel" data-roles="admin fin rpo mpo mi" data-zk="deal" data-card-group="more" data-show-if="$.status=booking,deal,won"><hb-disclose summary="Бронирование и SPA" open><div class="stack stack--s"><hb-kv>' +
     ["Agreed to Paid Booking", "Booking Agreement Signed", "Booking Payment Completed", "Booking Registration", "SPA", "SPA подписан", "Первый платёж по SPA выполнен", "Сделка полностью оплачена"]
-      .map(function (n) { return fact(n, "Нет"); }).join("") +
+      .map(function (n, i) { return fact(n, '<span data-zk-spa="' + i + '">Нет</span>'); }).join("") +
     '</hb-kv><p class="note">Статусы отмечает локальный партнёр в своём кабинете, документы остаются там и в Bitrix.</p></div></hb-disclose></section>');
 
 
@@ -186,13 +186,14 @@
   }
 
   /* шапка: телефон и связь, строка заявки, справа главные кнопки; имя и статус в заголовке */
+  var idCopy = function (key, what) { return ' <button type="button" class="btn btn--icon btn--quiet btn--s" aria-label="Скопировать ' + what + '" title="Скопировать" data-zk-id="' + key + '" data-rid-copy="">' + ic("copy") + "</button>"; };
   var bar = frag('<header class="zk-top" data-zk="top" data-roles="admin fin rpo mpo mi"><div class="stack stack--s"><div class="row--gap">' +
     '<span><b>' + f("client.phone") + '</b> <button type="button" class="btn btn--icon btn--quiet btn--s" aria-label="Скопировать телефон" data-act="toast:Телефон скопирован">' + ic("copy") + "</button></span>" +
     '<a class="more" href="#" data-act="toast:Звонок на телефон клиента">Позвонить</a>' +
     '<a class="more" href="#" data-act="toast:Открывается WhatsApp клиента">WhatsApp</a>' +
     '<a class="more" href="#" data-act="toast:Открывается Telegram клиента" data-show-if="$.client.tg; $.client.tg!=-">' + f("client.tg") + "</a>" +
     '<a class="more" href="#" data-act="toast:Открывается письмо клиенту" data-show-if="$.client.email; $.client.email!=-">' + f("client.email") + "</a></div>" +
-    '<p class="note">' + f(numField) + " · создана " + f("created") + " · " + f("source") + "</p></div>" +
+    '<p class="note">' + f(numField) + idCopy(numField, "номер заявки") + " · создана " + f("created") + " · " + f("source") + "</p></div>" +
     '<div class="row--gap zk-acts" data-zk-acts><button type="button" class="btn btn--acc" data-roles="admin rpo mpo mi" data-act="tab:' + pf + '-client">' + ic("send") + "Написать</button>" +
     '<button type="button" class="btn" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.' + stF + "=" + openSt + '" data-open="zk-status">Сменить статус</button>' +
     '<button type="button" class="btn" data-roles="admin rpo mpo mi" data-view="fin" data-show-if="$.' + stF + '=lost" data-open="hbr-reopen">Вернуть в работу</button></div></header>');
@@ -203,7 +204,7 @@
   var now = frag('<section class="nstep nstep--warn zk-now" data-zk="now">' + ic("clock") + '<p class="nstep__l">Сейчас</p><p class="nstep__t" data-zk-say></p><div class="nstep__act row--gap" data-roles="admin rpo mpo mi" data-view="fin">' +
     nowBtn("take", "Взять в квалификацию", 'data-open="m-take"') + nowBtn("land", "Добавить страну", 'data-open="m-countries"') +
     nowBtn("kid", "Назначить партнёра", 'data-card=""') + nowBtn("assign", "Назначить партнёра", 'data-open="' + (cs ? "cs-pick" : "m-transfer") + '"') +
-    nowBtn("unspam", "Вернуть из спама", 'data-open="' + (cs ? "cs-unspam" : "m-unspam") + '"') + nowBtn("reopen", "Вернуть в работу", 'data-open="hbr-reopen"') +
+    nowBtn("confirm", "Подтвердить и передать партнёру", 'data-open="zk-confirm"') + nowBtn("unspam", "Вернуть из спама", 'data-open="' + (cs ? "cs-unspam" : "m-unspam") + '"') + nowBtn("reopen", "Вернуть в работу", 'data-open="hbr-reopen"') +
     nowBtn("done", "Сделано, дальше", 'data-open="card-done"') +
     nowBtn("ask", "Запросить статус", 'data-open="' + (cs ? "cs-status-req" : "m-status-ask") + '"') + "</div></section>");
 
@@ -341,11 +342,17 @@
   var top = card.querySelector("[data-card-top]");
   if (top) bxBody.appendChild(top);
   var consent = closed("Согласие и подписки", "<hb-kv>" + fact("Согласие на обработку", "Получено") + fact("Подписка на рассылку", "Нет") + "</hb-kv>");
-  var foot = frag('<p class="note" data-zk="foot"><span data-show-if="$.rid; $.rid!=-">ID ' + f("rid") + '</span> <span data-show-if="$.lastAt; $.lastAt!=-">Обновлена ' + f("lastAt") + "</span></p>");
+  var foot = frag('<p class="note" data-zk="foot"><span data-show-if="$.rid; $.rid!=-">ID ' + f("rid") + idCopy("rid", "ID заявки") + '</span> <span data-show-if="$.lastAt; $.lastAt!=-">Обновлена ' + f("lastAt") + "</span></p>");
 
   var nameModal = frag('<hb-modal id="zk-name" title="Изменить имя и почту" size="m" stack data-act="need:#zk-nm; $.client.name=#zk-nm; $.client.email=#zk-em; $.email=#zk-em; log:$|client|pencil|in|Изменены имя и почта|{#zk-nm}; toast:Сохранено">' +
     '<hb-field label="Имя" required><input class="input" id="zk-nm"></hb-field><hb-field label="Почта"><input class="input" id="zk-em" type="email"></hb-field>' +
     '<button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="submit" class="btn btn--acc">Изменить имя и почту</button></hb-modal>');
+
+  /* п. 47: заявку агента до передачи партнёру подтверждает сотрудник Housebook */
+  var confirmModal = frag('<hb-modal id="zk-confirm" title="Подтвердить и передать партнёру" size="m" stack><p class="note">Партнёр получит заявку и контакты клиента только после подтверждения.</p>' +
+    '<hb-select id="zk-pt" label="Локальный партнёр" placeholder="Выберите партнёра" required>' + [["emirates-homes", "Emirates Homes LLC · ОАЭ"], ["siam-estate", "Siam Estate Co. · Таиланд"], ["costa-sol", "Costa Sol Partners · Испания"], ["antalya-prime", "Antalya Prime · Турция"], ["lisboa-homes", "Lisboa Homes · Португалия"]]
+      .map(function (x) { return '<hb-option value="partner:' + x[0] + '">' + x[1] + "</hb-option>"; }).join("") +
+    '</hb-select><button slot="foot" type="button" class="btn" data-hb-close>Отмена</button><button slot="foot" type="submit" class="btn btn--acc">Подтвердить и передать</button></hb-modal>');
 
   /* 5. порядок: шапка, «Сейчас», слева 40%, справа 60%; на телефоне один столбец по data-o (порядок сайта) */
   [[manage, "Ведение"], [client, "Запрос клиента"], [tree, "Страны и партнёры"]].forEach(function (x) {
@@ -369,7 +376,7 @@
   var box = frag('<div class="zk-card"></div>'), cols = frag('<div class="zk-grid"></div>');
   cols.appendChild(column("zk-col", [[3, client], [4, tree], [5, manage], [6, folded], [6, foot]]));
   cols.appendChild(column("zk-col", [[1, chat], [2, comments], [7, history]]));
-  [bar, now, cols, addprj, stModal, nameModal].forEach(function (x) { box.appendChild(x); });
+  [bar, now, cols, addprj, stModal, nameModal, confirmModal].forEach(function (x) { box.appendChild(x); });
   grid.parentElement.insertBefore(box, grid);
   grid.remove();
   /* в заголовке имя клиента, над ним «Заявка · B2C/B2B», рядом статус тем же словом, что в списке */
@@ -381,11 +388,20 @@
     var L = window.HBLive, say = card.querySelector("[data-zk-say]");
     if (!L || !L._t || !say) return;
     var e = card.getAttribute("data-ent"), st = get(e, "status"), land = get(e, "country"), next = get(e, "nextText"), at = get(e, "nextAt"), text = "", btn = "", kid = "";
+    var open = !/^(lost|spam|won|deal|booking)$/.test(st);
+    var unconfirmed = get(e, "agentWait") === "1";
     var then = next ? next + (at ? ", до " + at : "") + "." : "", noLand = !cs && /^(не выбрана|без страны)?$/.test(land);
     if (!cs) Object.keys(window.HBLIVE_DATA.seed).forEach(function (k) {
       if (!kid && k.indexOf("app:") === 0 && get(k, "parent") === e && get(k, "exists") !== "0" && !get(k, "partner") && !/^(lost|spam|won|deal)$/.test(get(k, "status"))) kid = k;
     });
-    if (st === "spam") { text = "Заявка в спаме, работать по ней не нужно."; btn = "unspam"; }
+    var dlg = document.getElementById("zk-confirm");
+    if (dlg && unconfirmed) {
+      var to = kid || e;
+      dlg.setAttribute("data-act", "need:#zk-pt; $.confirmed=1; " + (to === e ? "$" : to) + ".partner=#zk-pt; " + (to === e && !cs ? "$.hasCloser=1; " : "") + "log:$|status|check|in|Заявка подтверждена и передана|Подтвердил сотрудник Housebook, партнёр: {#zk-pt:label}; close; toast:Заявка подтверждена и передана партнёру");
+    }
+    Array.prototype.forEach.call(card.querySelectorAll(".hbmenu__i, [role=menuitem]"), function (i) { if (i.textContent.trim() === "Назначить партнёра") (i.closest("li") || i).hidden = unconfirmed; });
+    if (unconfirmed && st !== "spam") { text = "Партнёру не передана: заявку агента подтверждает сотрудник Housebook."; btn = "confirm"; }
+    else if (st === "spam") { text = "Заявка в спаме, работать по ней не нужно."; btn = "unspam"; }
     else if (st === "lost") { text = "Заявка закрыта как потеря."; btn = "reopen"; }
     else if (st === "won") text = "Покупка закрыта.";
     else if (!cs && get(e, "uword") === "new") { text = "Заявка не взята в квалификацию. Ход за нами."; btn = "take"; }
@@ -400,17 +416,46 @@
       b.hidden = b.getAttribute("data-zk-b") !== btn;
       if (kid && b.getAttribute("data-zk-b") === "kid") b.setAttribute("data-card", kid);
     });
+    Array.prototype.forEach.call(card.querySelectorAll("[data-zk-id]"), function (b) { b.setAttribute("data-rid-copy", get(e, b.getAttribute("data-zk-id"))); });
+    var first = card.querySelector("[data-zk-first]");
+    if (first) first.textContent = get(e, "firstIn") && get(e, "firstIn") !== "-" ? get(e, "firstIn") : "ещё не было";
     var badge = card.querySelector("[data-card-head] .tbar__end > .badge");
     Array.prototype.forEach.call(card.querySelectorAll("[data-zk-word]"), function (x) { if (badge && x.textContent !== badge.textContent) x.textContent = badge.textContent; });
     var terms = card.querySelector("[data-zk=terms]");
     if (terms) terms.hidden = !get(e, "sourcer") || !(get(e, "agentComment") || get(e, "addAt"));
     if (score) score.hidden = get(e, "hasInfo") !== "1" && !get(e, "sourcer");
   }
+  /* п. 132: сообщения с привязанного второго номера видны в переписке с клиентом */
+  function paintSecond() {
+    var num = window.HBLive && window.HBLive._t && get(card.getAttribute("data-ent"), "phone2");
+    Array.prototype.forEach.call(document.querySelectorAll("#" + pf + "-client .thread"), function (thread) {
+      var was = thread.querySelector("[data-zk-phone2]");
+      if (was && was.getAttribute("data-zk-phone2") === num) return;
+      if (was) was.remove();
+      if (!num) return;
+      var empty = thread.querySelector(":scope > .empty"); if (empty) empty.hidden = true;
+      thread.appendChild(frag('<div class="bub bub--last" data-zk-phone2="' + window.HB.esc(num) + '"><p class="bub__who">Клиент, второй номер ' + window.HB.esc(num) + '</p><div class="md"><p>Это мой второй номер, пишите и сюда.</p></div><div class="bub__f"><time>сейчас</time></div></div>'));
+      thread.scrollTop = thread.scrollHeight;
+    });
+  }
+  document.addEventListener("hb-live-ready", function () { setTimeout(paintSecond, 150); });
+  document.addEventListener("hb-live-applied", paintSecond);
   document.addEventListener("hb-live-ready", function () { setTimeout(paintNow, 100); });
   document.addEventListener("hb-live-applied", paintNow);
 
   /* флаги качества из данных демо: у этой заявки и её стран */
   var FLAG = { nocontact: 0, fewtries: 1, idle: 2 };
+  /* п. 142: что из бронирования и SPA партнёр уже отметил, по статусу заявки */
+  var DONE = { booking: 3, deal: 6, won: 8 };
+  function paintDeal() {
+    var n = window.HBLive && window.HBLive._t ? DONE[get(card.getAttribute("data-ent"), "status")] || 0 : 0;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-zk-spa]"), function (el) {
+      var text = +el.getAttribute("data-zk-spa") < n ? "Да" : "Нет";
+      if (el.textContent !== text) el.textContent = text;
+    });
+  }
+  document.addEventListener("hb-live-ready", function () { setTimeout(paintDeal, 100); });
+  document.addEventListener("hb-live-applied", paintDeal);
   function paintQuality() {
     var ent = card.getAttribute("data-ent"), seed = (window.HBLIVE_DATA || {}).seed || {};
     var on = {};

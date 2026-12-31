@@ -353,7 +353,8 @@
     var list = [].concat(Array.from(page.querySelectorAll("[data-cta]")), Array.from(page.querySelectorAll(".btn--acc"))), main = null;
     for (var i = 0; i < list.length; i++) {
       var b = list[i];
-      if (!b.offsetHeight || !b.textContent.trim() || b.disabled || b.closest("dialog")) continue;
+      /* кнопка строки списка не становится общей нижней: она действует на одну запись и закрывала бы первую карточку */
+      if (!b.offsetHeight || !b.textContent.trim() || b.disabled || b.closest("dialog, .hbct__row, .zk-tree, .zk-hi, td")) continue;
       if (!b.hasAttribute("data-cta") && /^(Сохранить|Применить)/.test(b.textContent.trim())) continue;
       main = b; break;
     }

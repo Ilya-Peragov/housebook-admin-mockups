@@ -21,12 +21,18 @@
       if (row) { seg.classList.add("seg--ic"); all("button", seg).forEach(function (x) { x.title = x.textContent.trim(); }); row.insertBefore(seg, row.firstChild); b.hidden = true; }
     });
   }
+  function active(x) { return x.classList.contains("cs") ? on(x) : !!x.querySelector("input:checked"); }
+  function wraps(row) {
+    var mids = all(":scope > *", row).filter(function (x) { return x.getClientRects().length; }).map(function (x) { var r = x.getBoundingClientRect(); return r.top + r.height / 2; });
+    return mids.length > 1 && Math.max.apply(null, mids) - Math.min.apply(null, mids) > 20;
+  }
+  window.addEventListener("resize", function () { soon(); });
   function run() {
     top(); tiles(); single(); resets(); viewSwitch();
     all(".hblbar").forEach(function (bar) {
       var row = bar.querySelector(".hblbar__row");
       if (!row) return;
-      var box = bar.querySelector("[data-cols-for]") || scopeOf(bar, "[data-cols-for]");
+      var box = bar.querySelector("[data-cols-for]:not([data-auto])") || scopeOf(bar, "[data-cols-for]:not([data-auto])");
       if (box && box.parentElement !== row) row.appendChild(box);
       var list = all(":scope > .cs, :scope > .check", row).filter(function (x) { return !x.hidden && !x.classList.contains("is-live-off"); });
       var max = row.querySelector(":scope > .period") ? 2 : box ? 3 : 4;
@@ -35,14 +41,21 @@
       /* «Заявки» (как на проде): редкие фильтры помечены data-more, остальные всегда в строке */
       var fixed = !!row.querySelector(":scope > [data-more]");
       var main = fixed ? list.filter(function (x) { return !x.hasAttribute("data-more"); }) : list.slice().sort(function (a, b) { return rank(a) - rank(b); }).slice(0, list.length > max + 1 ? max : list.length);
+      if (innerWidth < 768) main = []; /* на телефоне в строке только поиск, все фильтры под «Ещё фильтры» */
+      /* выбор порядка «Иерархии» и «Доски» всегда в строке */
+      list.forEach(function (x) { if (x.hasAttribute("data-zl-order") && main.indexOf(x) < 0) main.push(x); });
       var chips = !!scopeOf(bar, "[data-views]"), hidden = 0;
+      /* пересчёт только когда изменилось то, от чего он зависит: иначе снятие и возврат is-more будят columns.js без конца */
+      var sig = [row.clientWidth, innerWidth, bar.classList.contains("is-all")].concat(all(":scope > *", row).map(function (x) { return x.matches("[data-more-filters]") ? "" : x.hidden + ":" + x.classList.contains("is-live-off") + ":" + x.textContent + ":" + active(x); })).join("|");
+      if (row.__sig === sig && row.querySelector(":scope > [data-more-filters]")) return;
+      row.__sig = sig;
       list.forEach(function (x) {
         var more = main.indexOf(x) < 0 && !(!chips && (x.classList.contains("cs") ? (x.hasAttribute("data-l-field") || x.hasAttribute("data-l-period") || x.hasAttribute("data-l-text")) && on(x) : x.querySelector("input:checked")));
         if (main.indexOf(x) < 0) hidden++;
         if (x.classList.contains("is-more") !== more) x.classList.toggle("is-more", more);
       });
       var btn = row.querySelector(":scope > [data-more-filters]");
-      if (!hidden) { if (btn) btn.remove(); return; }
+      if (!hidden && !(innerWidth >= 1280 && !bar.classList.contains("is-all") && wraps(row))) { if (btn) btn.remove(); return; }
       if (!btn) {
         btn = document.createElement("button");
         btn.type = "button"; btn.className = "btn btn--quiet"; btn.setAttribute("data-more-filters", ""); btn.setAttribute("data-hb-proxy", "");
@@ -50,6 +63,12 @@
         row.insertBefore(btn, row.querySelector(":scope > .hblbar__reset"));
         btn.addEventListener("click", function () { var open = bar.classList.toggle("is-all"); btn.setAttribute("aria-expanded", open); run(); });
       }
+      /* фильтры в одну строку: не помещаются - последние невключённые уходят под «Ещё фильтры» */
+      if (innerWidth >= 768 && !bar.classList.contains("is-all")) main.slice().reverse().forEach(function (x) {
+        if (x.classList.contains("is-more") || x.hasAttribute("data-zl-order") || active(x) || !wraps(row)) return;
+        x.classList.add("is-more"); hidden++;
+      });
+      if (!hidden) { btn.remove(); return; }
       var text = bar.classList.contains("is-all") ? "Свернуть фильтры" : fixed ? "Ещё фильтры" : "Ещё фильтры (" + hidden + ")";
       if (btn.textContent !== text) btn.textContent = text;
     });

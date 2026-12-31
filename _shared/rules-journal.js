@@ -1,6 +1,7 @@
 /* Правила распределения (решение владельца №1): меняют администраторы и Ирина Князева, остальные смотрят; журнал «кто, когда, было, стало».
    Подключается в конце разметки страницы, до hb.js: права правятся в атрибутах до отрисовки. */
 (function () {
+  if (location.hash === "#ro-rules") document.addEventListener("hb-live-ready", function () { var t = document.querySelector('[role="tab"][aria-controls="ro-rules"]'); if (t) t.click(); });
   var ROOT = document.getElementById("ro-rules"), KEY = "hbmock-rules-journal", IRINA = "hbmock-irina";
   function read(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { console.warn("хранилище демо недоступно", e); return d; } }
   var role = read("hbmock-role", "admin"), irina = role === "rpo" && read(IRINA, "") === "1";

@@ -67,14 +67,14 @@
         var cl = g("client"), name = g("clientName") || (cl && L.get(cl, "name")) || g("title") || id;
         var hb = x.hb[ent] || (/^HB-/.test(id) ? id : g("hb"));
         add("Заявки", (hb || g("number") || id) + " · " + name, [label(ent, "status"), g("country"), g("po")],
-          [hb, id, g("number"), g("po"), g("bitrix"), name], phones.concat(cl ? [L.get(cl, "phone")] : []), card);
+          [hb, id, g("number"), g("po"), g("bitrix"), g("rid"), name], phones.concat(cl ? [L.get(cl, "phone")] : []), card);
       } else if (type === "agent" && can("37-agenty-list.html")) {
-        add("Агенты", g("name"), [g("company"), g("phone")], [g("name"), g("company"), g("email"), g("tg")], phones,
+        add("Агенты", g("name"), [g("company"), g("phone")], [g("name"), g("company"), g("email"), g("tg"), id], phones,
           function () { if (x.card[ent]) L.go("37-agenty-list.html", x.card[ent], ent); else location.href = "37-agenty-list.html"; });
       } else if ((type === "partner" || type === "puser") && can("30-partnery-list.html")) {
         if (type === "puser" && g("kind") !== "partner") return;
         var co = g("company"), coName = co.indexOf("partner:") === 0 ? L.get(co, "name") : co;
-        add("Партнёры", g("name"), [type === "partner" ? g("closer") : coName, g("country")], [g("name"), g("closer"), coName, g("email")], phones,
+        add("Партнёры", g("name"), [type === "partner" ? g("closer") : coName, g("country")], [g("name"), g("closer"), coName, g("email"), id], phones,
           function () { if (x.card[ent]) L.go("30-partnery-list.html", x.card[ent], ent); else location.href = "30-partnery-list.html"; });
       } else if (type === "cat" && can("47-katalog-projects.html")) {
         add("Проекты", g("name"), [g("dev"), g("city"), g("country")], [g("name"), g("nameRu"), g("dev"), g("city")], [],

@@ -9,9 +9,9 @@
   /* свои колонки страницы, без которых на ней нечего делать или которых требует ТЗ: остаются включёнными */
   var KEEP = {
     "unc-done": ["utm", "camp"], "unc-done-live": ["email", "mode", "utm", "camp", "cont", "owner"],
-    "needs-list": ["reason"], "spam-list": ["reasons"], "orc-list": ["msg"], "b2b-list": ["quality"], "closer-lost": ["reason"], "sub-platform-tbl": ["sourcer"], "sub-needs-tbl": ["why"]
+    "needs-list": ["reason"], "spam-list": ["reasons"], "orc-list": ["msg"], "b2b-list": ["quality", "note"], "closer-lost": ["reason"], "sub-platform-tbl": ["sourcer"], "sub-needs-tbl": ["why"]
   };
-  var ORDER = ["Ждёт разбора", "Неразобранная", "Новая", "Новый", "Не взята", "Установление контакта", "Контакт", "Квалификация", "В квалификации", "В работе", "Обзванивают", "Дозвонились", "Подбор", "Показ", "Показы", "Бронь", "Договор", "Договор SPA", "Передана дальше", "Покупка закрыта", "Обработана", "Пауза", "Отложили покупку", "Отказ", "Потеряна", "Потеря", "Спам"];
+  var ORDER = ["Ждёт разбора", "Неразобранная", "Новая", "Новый", "Не взята", "Передана", "Установление контакта", "Контакт", "Квалификация", "В квалификации", "В работе", "Обзванивают", "Дозвонились", "Подбор", "Показ", "Показы", "Бронь", "Договор", "Договор SPA", "Потенциальная покупка", "Передана дальше", "Покупка", "Покупка закрыта", "Обработана", "Отложена", "Пауза", "Отложили покупку", "Отказ", "Потеряна", "Потеря", "Спам"];
   var CAT = { "Messengers": "Мессенджеры", "Social Media": "Соцсети", "Platform": "Платформа", "Landing Pages": "Лендинги" };
   var KIND = { request: "Request", country: "Country Selection", project: "Project" };
   var COLD = [["cl_8f31k2", "Аркадий Лебедев", "+971 50 000 01 12"], ["cl_bd0c93", "Бауыржан Нурпеисов", "+7 700 000 01 12"], ["cl_b078e3", "Виталий Сидоров", "+971 55 000 00 13"], ["cl_53d0f0", "Глеб Ковалёв", "+971 50 000 00 14"],
@@ -99,7 +99,7 @@
     var has = function (label) { return cols.some(function (c) { return c.getAttribute("label") === label; }); };
     /* состав и порядок колонок живой админки по каждому списку */
     var st = status || "status";
-    var head = /^unc-/.test(t.id) ? ["date", "idn", client, "country", "phone", "email", "mode", "usrc", "cont", st, "owner"] : t.id === "cold-list" ? ["app", client, "passed", st, "sourcer", "kind"]
+    var head = t.id === "unc-list" ? ["date", "idn", client, "phone", "email", "mode", "usrc", st, "owner"] : /^unc-/.test(t.id) ? ["date", "idn", client, "country", "phone", "email", "mode", "usrc", "cont", st, "owner"] : t.id === "cold-list" ? ["app", client, "passed", st, "sourcer", "kind"]
       : t.id === "b2b-list" ? ["app", client, "sourcer", "stage", "partner", st] : ["app", client, "source", "stage", "partner", st];
     head = head.filter(function (k) { return keys.indexOf(k) >= 0 || NEW[k]; });
     var own = keys.filter(function (k) { return head.indexOf(k) < 0 && !DROP.test(k) && !(/^unc-/.test(t.id) && /^(app|source|origin|src|date)$/.test(k)); });
@@ -155,13 +155,21 @@
       /* «В спам» в меню строки: пункт называется тем, что делает */
       if (t.id === "unc-list") {
         var more0 = kids(r, "hb-menu")[0] || r.appendChild(frag('<hb-menu slot="actions" icon-only label="Ещё" data-roles="admin rpo mpo mi"></hb-menu>'));
+        /* в строке остаются «Подробнее» и меню: «Взять» уходит в меню, иначе кнопки накрывают «Статус» */
+        kids(r, "button").forEach(function (b) {
+          var item = frag('<hb-item icon="user-check"></hb-item>');
+          Array.prototype.forEach.call(b.attributes, function (a) { if (/^data-(roles|view|act)$/.test(a.name)) item.setAttribute(a.name, a.value); });
+          item.textContent = b.textContent.trim();
+          more0.appendChild(item); b.remove();
+        });
         more0.appendChild(frag('<hb-item icon="copy" data-act="toast:Телефон скопирован">Скопировать телефон</hb-item>'));
         more0.appendChild(frag('<hb-item icon="trash-2" tone="danger" data-roles="admin rpo mpo mi" data-view="fin" data-act="$.card.status=spam; toast:Заявка убрана из списка как спам; undo">В спам</hb-item>'));
+        more0.appendChild(frag('<hb-item icon="trash-2" tone="danger" data-roles="admin rpo mi" data-view="fin" open="unc-del">Удалить</hb-item>'));
       }
       if (!r.hasAttribute("foreign") && r.getAttribute("open") !== null || r.hasAttribute("data-card-row"))
         r.insertBefore(frag('<button slot="actions" type="button" class="btn btn--s" data-hb-proxy data-zl-more>Подробнее</button>'), t.id === "unc-list" && r.querySelector(':scope > button[slot="actions"]') || kids(r, "hb-menu")[0] || null);
       if (CHAT[t.id] && (r.hasAttribute("data-card-row"))) r.insertBefore(frag(CHAT[t.id]), kids(r, "hb-menu")[0] || null);
-      if (t.id === "b2b-list" && r.hasAttribute("data-card-row") && !r.hasAttribute("data-zl-cold")) r.insertBefore(frag('<button slot="actions" type="button" class="btn btn--s btn--acc zl-no" data-roles="admin rpo mpo" data-view="fin" data-zl-ok title="Подтвердить заявку перед передачей партнёру" data-act="toast:Заявка подтверждена, уходит локальному партнёру">Подтвердить</button>'), kids(r, "hb-menu")[0] || null);
+      if (t.id === "b2b-list" && r.hasAttribute("data-card-row") && !r.hasAttribute("data-zl-cold")) r.insertBefore(frag('<button slot="actions" type="button" class="btn btn--s btn--acc zl-no" data-roles="admin rpo mpo" data-view="fin" data-zl-ok title="Подтвердить заявку перед передачей партнёру" data-act="$.confirmed=1; toast:Заявка подтверждена, уходит локальному партнёру">Подтвердить</button>'), kids(r, "hb-menu")[0] || null);
     });
     cols.forEach(function (c) { c.remove(); });
     var first = t.firstElementChild;
@@ -197,6 +205,7 @@
         if (/^(wait|due|next)$/.test(k)) return '<span data-work="' + k + '"></span>';
         if (k === "sourcer") return NEW.sourcer[2];
         if (k === "owner") return '<span class="hbct__l1" data-q-text="owner">-</span>';
+        if (k === "note") return '<span class="hbct__l1" data-zl="note">-</span>';
         return '<span class="hbct__l1">-</span>';
       });
       var row = frag('<hb-row data-ent="' + ent + '" key="' + ent.split(":")[1] + '" data-act="open:' + card + '" data-card-row="' + ent + '"><hb-cell>' + cells.join("</hb-cell><hb-cell>") + "</hb-cell></hb-row>");
@@ -274,15 +283,15 @@
       var iso = function (d) { return d.split(/[ .]/).slice(0, 3).reverse().join(""); };
       var cell = function (label, v) { return '<td data-label="' + label + '">' + v + "</td>"; };
       box.innerHTML = '<div class="row--gap"><p class="eyebrow">Клиенты: ' + Object.keys(by).length + '</p><label class="check"><input type="checkbox" data-zl-clcold' + (withCold ? " checked" : "") + "><span>Показывать холодную базу</span></label></div>" +
-        '<table class="tbl tbl--stack"><thead><tr>' + ["Клиент", "Телефон", "Первая передача", "Всего заявок"].concat(GROUPS.map(function (x) { return x[0]; })).map(function (x) { return "<th>" + x + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        '<div style="overflow-x:auto;min-width:0"><table class="tbl tbl--stack"><thead><tr>' + ["Клиент", "Телефон", "Первая передача", "Всего заявок"].concat(GROUPS.map(function (x) { return x[0]; })).map(function (x) { return "<th>" + x + "</th>"; }).join("") + "</tr></thead><tbody>" +
         Object.keys(by).map(function (id, i) {
           var ks = by[id], first = ks.map(function (k) { return String(seed[k].created || "").split(" ")[0]; }).filter(Boolean).sort(function (a, b) { return iso(a) > iso(b) ? 1 : -1; })[0] || "-";
-          return "<tr>" + cell("Клиент", '<button type="button" class="btn btn--s btn--quiet" aria-expanded="false" title="Показать заявки клиента" data-zl-exp="' + i + '">' + esc(g(id, "name")) + "</button>") + cell("Телефон", esc(g(id, "phone"))) + cell("Первая передача", esc(first)) + cell("Всего заявок", ks.length) +
+          return "<tr>" + cell("Клиент", '<button type="button" class="btn btn--s btn--quiet" aria-expanded="false" title="Показать заявки клиента" data-zl-exp="' + i + '">' + esc(g(id, "name")) + "</button>") + cell("Телефон", esc(g(id, "phone")) + (val(g(id, "tg")) ? '<span class="hbct__l2">' + esc(g(id, "tg")) + "</span>" : "")) + cell("Первая передача", esc(first)) + cell("Всего заявок", ks.length) +
             GROUPS.map(function (gr) { var n = ks.filter(function (k) { return gr[1].test(g(k, "status")); }).length; return cell(gr[0], n || ""); }).join("") +
             "</tr>" +
             '<tr data-zl-sub="' + i + '" hidden><td colspan="10"><div class="stack stack--s">' +
             ks.map(function (k) { return '<p class="row--gap"><span>' + esc([g(k, "hb") || g(k, "number"), KIND[g(k, "kind")] || "Request", g(k, "country") || "-", val(g(k, "status")) ? (window.HBLive.get(k, "status") || "") : "", g(k, "created"), g(k, "lastAt")].filter(Boolean).join(" · ")) + '</span> <a class="btn btn--s" href="' + (/^req:/.test(k) ? "22-zayavki-card-request.html" : "23-zayavki-card-cs.html") + '" data-card="' + k + '">Подробнее</a></p>'; }).join("") + "</div></td></tr>";
-        }).join("") + "</tbody></table>";
+        }).join("") + "</tbody></table></div>";
       all('td[data-label="Телефон"]', box).forEach(function (td) { phoneMenu(null, td); });
     }
     box.addEventListener("click", function (e) {
@@ -323,7 +332,7 @@
   function statusText(row) {
     var c = row.querySelector(':scope > .hbct__c[data-label="Статус"]');
     if (!c) return "";
-    var x = all(".hbmenu > .btn > span, .badge, .hbct__l1, button", c).filter(function (n) { return n.textContent.trim() && !n.closest("[hidden],.is-live-off,[data-live-hide] .hbmenu__list,.hbmenu__list") && (n.offsetParent !== null || !c.offsetParent); })[0];
+    var x = all(".hbmenu > .btn > span, .badge, .hbct__l1, button", c).filter(function (n) { var off = n.closest("[hidden],.is-live-off,[data-live-hide] .hbmenu__list,.hbmenu__list"); /* скрытый вид «Список» целиком не в счёт: смотрим только внутри ячейки */ return n.textContent.trim() && !(off && c.contains(off)) && (n.offsetParent !== null || !c.offsetParent); })[0];
     return x ? x.textContent.replace(/\s+/g, " ").trim() : "";
   }
   function children(R) {
@@ -364,12 +373,15 @@
     var num = o("hb") || o("number") || own("deal") || own("po") || ent.split(":")[1];
     var created = o("created") || own("created"), m = /^(\d\d)\.(\d\d)\.(\d{4})\D+(\d\d:\d\d)/.exec(created);
     set(row, "num", num);
+    set(row, "note", val(g(ent, "lastNote")) || "-");
     set(row, "uform", form || lead || "-");
     set(row, "uutm", val(own("utmLine")) || val(o("utm")) || val(own("utm")) || "метки не пришли");
     /* где номер под именем рисуют данные, а не разметка: убираем повтор */
     var who = row.querySelector(':scope > .hbct__c[data-label="Клиент"] .hbct__l2');
-    if (who && !who.children.length && who.textContent.indexOf(num + " · ") === 0) who.textContent = who.textContent.slice(num.length + 3);
-    all(".hbct__l2", row).forEach(function (x) { var t = x.textContent; if (!x.children.length && t.indexOf(num + " · ") === 0) x.textContent = t.slice(num.length + 3); });
+    /* разделитель мог уже стать переносом строки (typeset.js) */
+    var rest = function (t) { return t.indexOf(num + " · ") === 0 ? t.slice(num.length + 3) : t.indexOf(num + "\n") === 0 ? t.slice(num.length + 1) : null; };
+    if (who && !who.children.length && rest(who.textContent) != null) who.textContent = rest(who.textContent);
+    all(".hbct__l2", row).forEach(function (x) { if (!x.children.length && rest(x.textContent) != null) x.textContent = rest(x.textContent); });
     set(row, "date", m ? m[1] + "." + m[2] + " " + m[4] : /^unc:/.test(ent) ? String(own("when") || "") : "");
     set(row, "bx", o("bitrix") && o("bitrix") !== "none" ? "Bitrix: " + o("bitrix") : own("deal") ? "Bitrix: " + own("deal") : "");
     set(row, "cat", cat || (row.closest("#unc-list, #unc-done") ? "" : "Не указан"));
@@ -448,7 +460,7 @@
       }
     }
     var st = row.querySelector('[data-zl="st"]');
-    if (st) set(row, "st", { dry_run: "Ждёт одобрения", sent: "Отправлено", replied: "Клиент ответил", skipped: "Пропущено", stopped: "Остановлено", blocked: "Заблокировано", done: "Выполнено" }[g(ent, "status")] || (R && g(R, "status") === "spam" || /^spam/.test(row.closest(".hbct").id) ? "Спам" : g(ent, "status") || "-"));
+    if (st) set(row, "st", { dry_run: "Ждёт одобрения", sent: "Отправлено", replied: "Клиент ответил", skipped: "Пропущено", stopped: "Остановлено", blocked: "Заблокировано", done: "Выполнено", sched: "Уйдёт в 09:00" }[g(ent, "status")] || (R && g(R, "status") === "spam" || /^spam/.test(row.closest(".hbct").id) ? "Спам" : g(ent, "status") || "-"));
     sortKey(row, "Заявка", m ? m[3] + m[2] + m[1] + m[4] : num);
     sortKey(row, "Источник", (cat || "яя") + " " + lead);
     sortKey(row, "Партнёр", partner || "-");
@@ -458,7 +470,7 @@
     var cell = row.querySelector(':scope > .hbct__c[data-label="Статус"]');
     if (cell) {
       var due = /^(\d\d)\.(\d\d)\.(\d{4})\D+(\d\d):(\d\d)/.exec(g(ent, "due"));
-      var late = !!due && new Date(+due[3], due[2] - 1, +due[1], +due[4], +due[5]) < new Date(2026, 11, 14, 12, 0) && !/^(lost|won|spam|processed)$/.test(g(ent, "status"));
+      var late = !!due && new Date(+due[3], due[2] - 1, +due[1], +due[4], +due[5]) < new Date(2026, 11, 14, 12, 0) && !/^(lost|won|spam|processed|done|sched)$/.test(g(ent, "status"));
       var mark = cell.querySelector("[data-zl-late]");
       if (late && !mark) { mark = frag('<span class="hbct__l2 zl-late" data-zl-late>просрочено</span>'); cell.appendChild(mark); }
       if (!late && mark) mark.remove();
@@ -470,7 +482,7 @@
     if (!cell || cell.querySelector("[data-zl-ch]")) return;
     var add = function (cls, text) { cell.insertBefore(frag('<span class="' + cls + '" data-zl-ch>' + text + "</span>"), cell.firstChild); };
     if (ent === "orc:t8") { add("hbct__l2 zl-late", "Устаревшая задача: собрана 3 дня назад, на одобрении не висит"); row.setAttribute("data-zl-stale", ""); }
-    add("hbct__l2", "Уйдёт с: " + (ent === "orc:t4" ? "Telegram Housebook" : "Housebook Global"));
+    add("hbct__l2", "Уйдёт с: " + (ent === "orc:t4" ? "Telegram Housebook" : "Housebook Global, +44 20 0000 0000"));
   }
   /* в строке списка одно значение на строку, служебные коды не показываются */
   var CODE = /(^|\s)(-|(ld|cl|rq|co|pr|tg|wa|lead)_[0-9a-z]+|PO-\d+)\s*·\s*/g;
@@ -513,7 +525,7 @@
   function shownTables() { return zt().filter(function (t) { return t.getClientRects().length; }); }
   function rowsOf(t) { return all(":scope > .hbct__row", t); }
   function mainList() { return zt().filter(function (t) { return TILES[t.id]; })[0] || shownTables()[0] || zt()[0]; }
-  function passes(r) { return !r.matches("[hidden],.is-live-off,.is-live-flt,.is-live-qf,[data-live-hide],.hbct__row--foreign") && (cold || !r.classList.contains("zl-cold")); }
+  function passes(r) { return !r.matches("[hidden],.is-live-off,.is-live-flt,.is-live-qf,.is-zl-pick,[data-live-hide],.hbct__row--foreign") && (cold || !r.classList.contains("zl-cold")); }
   function hit(id, ent) {
     var d = (TILES[id] || []).filter(function (x) { return x[0] === tile; })[0];
     return !d || !d[2] || d[2](ent);
@@ -550,7 +562,7 @@
     var n = {}, total = 0, t = mainList(), kp = [];
     var rows = t ? rowsOf(t).filter(passes) : [];
     rows.forEach(function (r) { var s = statusText(r); total++; if (s && s !== "-") n[s] = (n[s] || 0) + 1; });
-    if (t && TILES[t.id]) kp = TILES[t.id].map(function (d) { var pick = function (r) { return d[2](r.getAttribute("data-ent")); }, got = d[2] ? rows.filter(pick).length : rows.length, total = t.id === "closer-list" && d[2] ? rowsOf(t).filter(pick).length : got; return [d[0], d[1], got, total > got ? "всего " + total : ""]; });
+    if (t && TILES[t.id]) kp = TILES[t.id].map(function (d) { var pick = function (r) { return d[2](r.getAttribute("data-ent")); }, got = d[2] ? rows.filter(pick).length : rows.length, total = t.id === "closer-list" && d[2] ? rowsOf(t).filter(function (r) { return !r.classList.contains("is-zl-pick") && pick(r); }).length : got; return [d[0], d[1], got, total > got ? "всего " + total : ""]; });
     var names = Object.keys(n).sort(function (a, b) { var i = ORDER.indexOf(a), j = ORDER.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || a.localeCompare(b, "ru"); });
     return { n: n, names: names, total: total, id: t ? t.id : "", kpi: kp };
   }
@@ -594,12 +606,33 @@
     var pick = picker(); waiting(pick);
     units.forEach(function (r) {
       var e = r.getAttribute("data-ent") || "";
+      /* «Потерянные»: партнёр, у которого заявку забрали, а не нынешний */
+      var other = !!pick && !!picked && !!e && (r.closest("#closer-lost") && g(e, "lostBy") || pick.of(e)).indexOf(picked) < 0;
+      if (r.classList.contains("is-zl-pick") !== other) r.classList.toggle("is-zl-pick", other);
       var off = (feed === "act" && id === "orc-list" && r.hasAttribute("data-zl-stale")) || (feed === "act" && chosen !== "Выполнено" && id === "orc-list" && r.classList.contains("hbct__row") && !/^(Ждёт одобрения|Заблокировано|Клиент ответил)$/.test(statusText(r))) || (!!chosen && r.classList.contains("hbct__row") && statusText(r) !== chosen) || !hit(id, e) ||
         (!!quality && id === "b2b-list" && !flags(e).some(function (f) { return quality === "any" || f.id === quality; })) ||
-        (!!pick && !!picked && !!e && pick.of(e).indexOf(picked) < 0);
+        other;
       /* узел дерева не прячем, пока под ним есть подходящая заявка */
       if (off && !r.classList.contains("hbct__row") && all("[data-ent]", r).some(function (c) { return hit(id, c.getAttribute("data-ent")); })) off = false;
       if (r.classList.contains("is-zl-off") !== off) r.classList.toggle("is-zl-off", off);
+    });
+  }
+  /* у выбранного партнёра в списке ничего нет: вместо пустой шапки таблицы пустое состояние; подвал считает только его строки */
+  function pickEmpty() {
+    if (!document.querySelector("[data-zl-pick]")) return;
+    zt().forEach(function (t) {
+      var none = !!picked && !rowsOf(t).some(function (r) { return !r.matches("[hidden],.is-live-off,.is-live-flt,.is-live-qf,.is-zl-off,.is-zl-pick"); });
+      if (t.classList.contains("is-zl-void") !== none) t.classList.toggle("is-zl-void", none);
+      var note = t.previousElementSibling;
+      if (note && !note.hasAttribute("data-zl-void")) note = null;
+      if (none && !note) {
+        var box = document.createElement("div");
+        box.setAttribute("data-zl-void", "");
+        box.appendChild(frag('<hb-empty kind="filtered" icon="search-x" title="' + (t.id === "closer-lost" ? "Потерянных у партнёра нет" : "Ничего не найдено") + '" compact><p>Выберите другого партнёра или сбросьте фильтры.</p></hb-empty>'));
+        t.parentElement.insertBefore(box, t);
+      }
+      if (!none && note) note.remove();
+      all('[data-foot-auto*="' + t.id + '"]').forEach(function (f) { if (f.hidden !== none) f.hidden = none; });
     });
   }
   var timer = 0;
@@ -607,6 +640,8 @@
     if (!window.HBLive) return;
     zrows().forEach(paintRow);
     filter();
+    pickEmpty();
+    if (window.HBLive.foot) window.HBLive.foot();
     moreOnPage();
     board(); treeWords(); emptyWords();
     controls();
@@ -688,8 +723,10 @@
   });
   function soon() { clearTimeout(timer); timer = setTimeout(paint, 120); }
   function choose(v) { chosen = v; lastSig = ""; paint(); }
+  /* оркестратор: колонки перестраиваются без остановки, и отложенная перерисовка не доходит; после действия красим строки сразу */
+  document.addEventListener("hb-live-applied", function () { if (document.getElementById("orc-list")) setTimeout(paint, 50); });
   var css = document.createElement("style");
-  css.textContent = "@media (max-width:767px){.zl-phone-seg{display:none!important}}.zk-page [data-stage],.hbct__row [data-stage]:empty{display:none!important}#sorting-list [data-stage],#b2c-list [data-stage],#b2b-list [data-stage],#media-list [data-stage],#sorting-list [data-zl-late],#b2c-list [data-zl-late],#b2b-list [data-zl-late],#media-list [data-zl-late],#cold-list [data-zl-late],#unc-list [data-zl-late],#closer-list [data-zl-late],#closer-list [data-stage],body[data-section=zayavki] [data-cols-order]{display:none!important}.zl-pick-wait>.hblbar,.zl-pick-wait>.hblbar~*,.zl-pick-wait>.admapp__bar{display:none!important}.hbct__acts>.zl-no{display:none!important}#b2b-list:not(.zl-cold-on)>.hbct__row.zl-cold,.is-zl-off,#b2b-list>.hbct__row.is-live-dim,#b2c-list>.hbct__row.is-live-dim,#media-list>.hbct__row.is-live-dim{display:none!important}.zl-late{color:var(--hb-danger,#b3261e)}[data-zl-tiles] .stat small{display:block!important}@media (max-width:600px){.mockbar{flex-wrap:nowrap!important;overflow-x:auto}.mockbar>*{flex:none;white-space:nowrap}.phead__row>:not(:first-child):has(>.btn){flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;max-width:100%;width:100%;min-width:0}.phead__row{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.phead__row>*{min-width:0;max-width:100%}.kab__page>*,.phead,.phead>.wrap{min-width:0}.phead__row>:not(:first-child):has(>.btn)>*{flex:none}.hbct__row>.hbct__c:is([data-label=\"Источник\"],[data-label=\"Этап и страна\"],[data-label=\"Партнёр\"],[data-label^=\"Тип,\"],[data-label=\"Email\"],[data-label=\"Телефон\"],[data-label=\"Режим связи\"]){order:2}.hbct__row>.hbct__acts{order:3}}";
+  css.textContent = "#unc-list [data-label=\"Дата\"] .hbct__l1{white-space:nowrap}@media (max-width:767px){.zl-phone-seg{display:none!important}}.zk-page [data-stage],.hbct__row [data-stage]:empty{display:none!important}#sorting-list [data-stage],#b2c-list [data-stage],#b2b-list [data-stage],#media-list [data-stage],#sorting-list [data-zl-late],#b2c-list [data-zl-late],#b2b-list [data-zl-late],#media-list [data-zl-late],#cold-list [data-zl-late],#unc-list [data-zl-late],#closer-list [data-zl-late],#closer-list [data-stage],body[data-section=zayavki] [data-cols-order]{display:none!important}.zl-pick-wait>.hblbar,.zl-pick-wait>.hblbar~*,.zl-pick-wait>.admapp__bar{display:none!important}.hbct__acts>.zl-no{display:none!important}#b2b-list:not(.zl-cold-on)>.hbct__row.zl-cold,.is-zl-off,.is-zl-pick,.hbct.is-zl-void,#b2b-list>.hbct__row.is-live-dim,#b2c-list>.hbct__row.is-live-dim,#media-list>.hbct__row.is-live-dim{display:none!important}.zl-late{color:var(--hb-danger,#b3261e)}[data-zl-tiles] .stat small{display:block!important}@media (max-width:600px){.mockbar{flex-wrap:nowrap!important;overflow-x:auto}.mockbar>*{flex:none;white-space:nowrap}.phead__row>:not(:first-child):has(>.btn){flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;max-width:100%;width:100%;min-width:0}.phead__row{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.phead__row>*{min-width:0;max-width:100%}.kab__page>*,.phead,.phead>.wrap{min-width:0}.phead__row>:not(:first-child):has(>.btn)>*{flex:none}.hbct__row>.hbct__c:is([data-label=\"Источник\"],[data-label=\"Этап и страна\"],[data-label=\"Партнёр\"],[data-label^=\"Тип,\"],[data-label=\"Email\"],[data-label=\"Телефон\"],[data-label=\"Режим связи\"]){order:2}.hbct__row>.hbct__acts{order:3}}";
   document.head.appendChild(css);
   document.addEventListener("hb-live-ready", function () {
     soon(); setTimeout(paint, 700);
@@ -741,6 +778,53 @@
     if (which.querySelector('[aria-label="Лента"]')) { feed = v; lastSig = ""; paint(); }
     else if (which.querySelector('[aria-label="Качество обработки"]')) { quality = v; lastSig = ""; paint(); } else choose(v);
   }, true);
+  /* С1: порядок в «Иерархии» и «Доске» выбирается фильтром «Сортировка»; в «Списке» сортируют щелчком по шапке */
+  var orderBox = null;
+  function orderKids(box, sel, key, dir) {
+    var list = all(":scope > " + sel, box);
+    list.forEach(function (x, i) { if (x.__at === undefined) x.__at = i; });
+    var want = list.slice().sort(function (a, b) {
+      if (!key) return a.__at - b.__at;
+      var x = key(a), y = key(b);
+      return (typeof x === "number" ? x - y : x.localeCompare(y, "ru")) * dir || a.__at - b.__at;
+    });
+    if (want.some(function (x, i) { return x !== list[i]; })) want.forEach(function (x) { box.appendChild(x); });
+  }
+  function ownEnt(el) { var x = el.matches("[data-ent],[data-card-row]") ? el : el.querySelector("[data-ent],[data-card-row]"); return x ? x.getAttribute("data-ent") || x.getAttribute("data-card-row") : ""; }
+  function orderViews() {
+    if (!orderBox || !orderBox.isConnected) orderBox = document.querySelector(".cs[data-zl-order]");
+    if (!orderBox) return;
+    var list = document.querySelector('[data-view-key="list"]'), off = !!list && !list.hidden;
+    if (orderBox.hidden !== off) orderBox.hidden = off;
+    /* колонки есть только в «Списке»: в «Иерархии» и «Доске» выбирать нечего */
+    var cols = document.querySelectorAll("[data-cols-for]");
+    Array.prototype.forEach.call(cols, function (c) {
+      var t = document.getElementById(c.getAttribute("data-cols-for"));
+      if (t && list && list.contains(t)) c.classList.toggle("zl-nocols", !off);
+    });
+    var o = orderBox.querySelector('.cs__opt[aria-selected="true"]'), v = ((o && o.getAttribute("data-value")) || "").split(":");
+    var by = v[0], dir = v[1] === "desc" ? -1 : 1;
+    var date = function (el) {
+      var d = g(ownEnt(el), "created") || (/\d\d\.\d\d(\.\d{4})?\D+\d\d:\d\d/.exec(el.textContent) || [""])[0];
+      var m = /(\d\d)\.(\d\d)(?:\.(\d{4}))?\D+(\d\d):(\d\d)/.exec(d);
+      return m ? (m[3] || "2026") + m[2] + m[1] + m[4] + m[5] : "";
+    };
+    var name = function (el) { var n = el.querySelector(".zk-hn, b"); return n ? n.textContent.trim().toLowerCase() : "яя"; };
+    var status = function (el) {
+      var b = el.querySelector(".zk-hh .badge:not([data-live-mode])"), i = ORDER.indexOf(b ? b.textContent.trim() : "");
+      return i < 0 ? ORDER.length : i;
+    };
+    var key = by === "date" ? date : by === "name" ? name : null;
+    all('[data-view-key="tree"] .zk-page > .stack').forEach(function (box) { orderKids(box, ".zk-tree", by === "status" ? status : key, dir); });
+    all('[data-view-key="board"] .board').forEach(function (board) {
+      /* на доске статус - это колонка: по статусу переставляются колонки, по дате и имени - карточки внутри них */
+      orderKids(board, ".board__col", by === "status" ? function (c) { return c.__at; } : null, dir);
+      all(":scope > .board__col", board).forEach(function (col) { orderKids(col, "article", key, dir); });
+    });
+  }
+  function orderSoon() { setTimeout(orderViews, 0); }
+  ["hb-change", "click", "hb-live-ready", "hb-live-applied"].forEach(function (n) { document.addEventListener(n, orderSoon); });
+  window.addEventListener("load", orderSoon);
   /* «Сбросить» виден при любом отборе, даже когда ряд фильтров свёрнут (A27) */
   window.addEventListener("load", function () {
     all(".hblbar__row > .hblbar__reset").forEach(function (b) { b.classList.add("a501-more"); b.closest(".hblbar").appendChild(b); });

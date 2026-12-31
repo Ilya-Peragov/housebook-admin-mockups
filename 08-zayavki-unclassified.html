@@ -134,9 +134,9 @@
         <hb-cell><span class="hbct__l1">Даурен Ахметов</span><span class="hbct__l2">+7 701 000 00 15</span></hb-cell>
         <hb-cell><span class="hbct__l1">d.akhmetov@example.com</span></hb-cell>
         <hb-cell><span class="hbct__l1">Live Manager</span></hb-cell>
-        <hb-cell><span class="hbct__l1">Instagram: история</span><span class="hbct__l2">Source: ig_direct_story</span></hb-cell>
-        <hb-cell><span class="hbct__l1">instagram / story</span></hb-cell>
-        <hb-cell><span class="hbct__l1">uae_story_dec</span></hb-cell>
+        <hb-cell><span class="hbct__l1">Из Bitrix24, без источника</span><span class="hbct__l2">завёл оператор обзвона</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
+        <hb-cell><span class="hbct__l1">-</span></hb-cell>
         <hb-cell><span class="hbct__l1" data-f="$.owner" data-f-as="label">-</span></hb-cell>
         <hb-cell><hb-badge data-f="$.card.status" status="new"></hb-badge></hb-cell>
         <hb-cell><span class="hbct__l1">-</span></hb-cell>
@@ -257,6 +257,13 @@
   <hb-list-foot data-foot-auto="unc-list" slot="foot" cursor pager text="Показано 2 из 2" page="1" page-size="50" data-show-if="page:unc-list.tab=work"></hb-list-foot>
   <hb-list-foot slot="foot" cursor pager text="Показано 2 из 2" page="1" page-size="50" data-cnt="req.r10=1 & req.tstat=done & req.status!=spam,deleted" data-show-if="page:unc-list.tab=done"></hb-list-foot>
 </hb-list-screen>
+
+<hb-modal id="unc-del" title="Удалить заявку?" size="m" stack data-roles="admin rpo mi" data-act="need:#unc-del-why; $.status=deleted; $.card.status=deleted; $.card.exists=0; close; log:$|status|trash-2|bad|Заявка удалена|Причина: {#unc-del-why}; toast:Заявка удалена, из списка ушла">
+  <p>Заявка <b data-f="$.name" data-f-as="text">клиента</b> удалится из списка и из Bitrix24 без возврата.</p>
+  <hb-textarea id="unc-del-why" label="Причина удаления" rows="2" required></hb-textarea>
+  <button slot="foot" type="button" class="btn" data-hb-close>Отмена</button>
+  <button slot="foot" type="submit" class="btn btn--danger">Удалить</button>
+</hb-modal>
 
 <hb-drawer id="triage" title="Разбор: Белла Соколова" eyebrow="Неразобранная заявка" width="960" data-f-title="Разбор: {$.name}">
   <div class="admapp__triage">
@@ -397,16 +404,13 @@
         <hb-fact label="Способ связи">Live Manager</hb-fact>
         <hb-fact label="Принята">10.12.2026 19:48</hb-fact>
         <hb-fact label="Причина">Нужно определить тип обращения вручную</hb-fact>
-        <hb-fact label="Source">ig_direct_story</hb-fact>
-        <hb-fact label="utm_source">instagram</hb-fact>
-        <hb-fact label="utm_medium">story</hb-fact>
-        <hb-fact label="utm_campaign">uae_story_dec</hb-fact>
-        <hb-fact label="utm_content">-</hb-fact>
+        <hb-fact label="Source">Из Bitrix24, без источника</hb-fact>
+        <hb-fact label="Откуда">Завёл оператор обзвона, метки не пришли</hb-fact>
       </hb-kv>
     </section>
     <section class="stack stack--s" aria-label="Куда направить">
       <p class="eyebrow">Куда направить</p>
-      <hb-notice tone="warn" icon="circle-alert" title="Тип обращения неясен">Категория известна (Соцсети), но два правила дают разный тип: Заявка клиента или Подбор страны. Тип нужно выбрать вручную. <hb-info-tip text="Вторая причина попадания в Неразобранные: правило нашлось, но однозначно тип обращения не определяет. Первая причина: нет подходящего правила."></hb-info-tip></hb-notice>
+      <hb-notice tone="warn" icon="circle-alert" title="Тип обращения неясен">Оператор обзвона не указал, клиент это или подбор страны. Тип нужно выбрать вручную. <hb-info-tip text="Сюда попадают и заявки, где подходящего правила нет, и заявки, где тип обращения не определяется однозначно."></hb-info-tip></hb-notice>
       <hb-notice icon="info">Форма разбора откроется после «Взять в работу».</hb-notice>
     </section>
   </div>
@@ -659,7 +663,10 @@
     if (!current) return;
     ["qk-country", "qk-src", "qk-type"].forEach(reset);
     var add = function (label, text) { var p = document.createElement("p"), b = document.createElement("b"); b.textContent = label + ": "; p.appendChild(b); p.appendChild(document.createTextNode(text)); card.appendChild(p); };
-    var cell = function (name) { var c = q[0].querySelector('[data-label="' + name + '"]'); return c ? c.innerText.replace(/\s*\n\s*/g, ", ").trim() : ""; };
+    var cell = function (name) { var c = q[0].querySelector('[data-label="' + name + '"]'); if (!c) return "";
+      /* строки ячейки по отдельности: у скрытой таблицы innerText склеивает их без пробела */
+      var parts = [].filter.call(c.querySelectorAll(".hbct__l1, .hbct__l2, .badge"), function (x) { return !x.parentElement.closest(".hbct__l1, .hbct__l2, .badge"); }).map(function (x) { return x.textContent.trim(); }).filter(Boolean);
+      return parts.length ? parts.join(", ") : c.textContent.trim(); };
     var own = get(current, "owner");
     add("Клиент", cell("Клиент")); add("Источник обращения", cell("Источник")); add("Срок", cell("Срок")); add("Ведёт", own && own !== "-" ? own : "никто");
   }

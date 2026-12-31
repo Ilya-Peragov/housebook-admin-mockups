@@ -97,7 +97,7 @@ HBLiveDefine({
     "unc:ld_e1f44": { who: "Максим Соколов, +971 55 000 01 16", phone: "+971 55 000 01 16", email: "m.sokolov@example.com", modeIn: "Сотрудник",
       src: "Источник не распознан", utmLine: "метки нет", utmCont: "-", reason: "Нет правила", createdShort: "11.12 09:31", view: "take", bitrix: "none", pendType: "-" },
     "unc:PO-20898": { who: "Даурен Ахметов, +7 701 000 00 15, d.akhmetov@example.com", phone: "+7 701 000 00 15", email: "d.akhmetov@example.com", modeIn: "Сотрудник",
-      src: "Instagram: история", utmLine: "instagram / story / uae_story_dec", utmCont: "-", reason: "Тип обращения неясен", createdShort: "10.12 19:48", view: "take", bitrix: "none", pendType: "-" },
+      src: "Из Bitrix24, без источника", utmLine: "метки не пришли", utmCont: "-", reason: "Тип обращения неясен", createdShort: "10.12 19:48", view: "take", bitrix: "none", pendType: "-" },
     "unc:PO-20902": { who: "Герман Ким, +66 80 000 00 14, g.kim@example.com", phone: "+66 80 000 00 14", email: "g.kim@example.com", modeIn: "Сотрудник",
       src: "Лендинг: /invest-thailand", utmLine: "google / cpc / th_invest_dec", utmCont: "text_ad_2", reason: "Нет правила", createdShort: "11.12 11:30", view: "ro", bitrix: "ok", pendType: "-",
       category: "landing", typeSource: "b2c", leadSource: "Homepage", formName: "Homepage Form", rMode: "live_manager", apptype: "country", country: "Таиланд", project: "-", partner: "Siam Estate Co.",

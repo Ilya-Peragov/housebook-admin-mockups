@@ -272,11 +272,13 @@ dialog.drawer .row--gap:has([data-card-act], [data-card-act-box]):not(:has(> :no
 /* ДОБАВКА В КИТ: строка правила с бейджем статуса (источники заявок, 81-84).
    Блок действий строки имеет фиксированную ширину: стрелки, бейдж и «Повторить» стоят на одних местах,
    карандаш, корзина и переключатель прижаты вправо и не смещаются от ширины бейджа. */
-:where(.hb) .sy-brow__a:has(> .badge) { flex: none; width: 672px; justify-content: flex-start; }
+:where(.hb) .sy-brow__a:has(> .badge) { flex: 0 1 672px; min-width: 0; justify-content: flex-start; }
+:where(.hb) .sy-brow:has(> .sy-brow__a > .badge) { flex-wrap: wrap; }
+:where(.hb) .sy-brow:has(> .sy-brow__a > .badge) > .sy-brow__t { flex: 1 1 240px; min-width: 240px; }
 :where(.hb) .sy-brow__a:has(> .badge) > .badge { flex: none; min-width: 186px; justify-content: center; }
 :where(.hb) .sy-brow__a:has(> .badge) > .badge ~ .badge { min-width: 0; }
 :where(.hb) .sy-brow__a:has(> .badge) > .btn--icon[aria-label^="Изменить"] { margin-left: auto; }
-@media (max-width: 767px) {
+@media (max-width: 1100px) {
   :where(.hb) .sy-brow:has(> .sy-brow__a > .badge) { flex-wrap: wrap; }
   :where(.hb) .sy-brow__a:has(> .badge) { width: 100%; flex-wrap: wrap; }
   :where(.hb) .sy-brow__a:has(> .badge) > .badge { min-width: 0; }
@@ -353,6 +355,8 @@ body[data-tab="card-request"] .zk-page .zk-hg { padding-left: 32px; }
   .hb .hblbar.is-all .hblbar__q { max-width: none; flex-basis: 100%; }
   .hb .hblbar__row { flex: 999 1 0; min-width: min-content; }
 }
+@media (min-width: 768px) and (max-width: 1279px) { .hb .hblbar > .hblbar__q { flex: 1 1 100%; max-width: none; } .hb .hblbar > .hblbar__row { flex-basis: 100%; } }
+.hb .hblbar__row > [data-cols-for] { margin-inline-start: auto; }
 .hb section.stack:has(.hblbar) { gap: 12px; }
 .hb section.stack:has(.hblbar) .stat--filter { padding-block: 8px; }
 .hb section.stack:has(.hblbar) .kpi { padding-block: 8px; gap: 4px; }
@@ -593,7 +597,7 @@ html[data-head-moved][data-card-embed] body.hb .zk-page:has(> [data-card-head]) 
 .hb .panel[data-card-group] > .disclose { position: relative; }
 .hb .panel[data-card-group] > .disclose > .stack > [slot="actions"]:is(.hbmenu, :has(> .hbmenu)):not(:has(.btn:not(.btn--icon))) { position: absolute; top: 2px; right: 32px; margin: 0; }
 /* правка на месте: пока открыто поле, прежнее значение и карандаш не дублируются рядом */
-.hb .kv dd:has(> .cardedit) { flex: 1 0 100%; font-size: 0; line-height: 0; }
+.hb .kv dd:has(> .cardedit) { flex: 1 0 100%; max-width: none; font-size: 0; line-height: 0; }
 .hb .kv dd:has(> .cardedit) > :not(.cardedit) { display: none; }
 .hb .kv dd > .cardedit { font-size: var(--hb-fs-small); line-height: 20px; justify-content: flex-start; text-align: start; }
 
@@ -908,7 +912,7 @@ html .hb .btn > .badge[data-a501-over][hidden] { display: none; }
   .hb .kab__side .kab__foot .knav ul { gap: 0; }
 }
 .hb .kab__side li.shell-sep { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--hb-line); }
-.hb .kab__side .shell-acc { align-items: center; padding: 0; gap: 4px; }
+.hb .kab__side .shell-acc { align-items: center; padding: 0; gap: 4px; min-width: 0; }
 .hb .kab__side .shell-acc .note { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hb .kab--rail .shell-acc .note { display: none; }
 .hb .shell-kbd { margin-inline-start: auto; font: 500 12px/16px var(--font-ui); color: var(--hb-ink-3); border: 1px solid var(--hb-line); border-radius: var(--hb-r-s); padding: 0 4px; }
@@ -1094,6 +1098,8 @@ html body.hb[data-tab] .zk-card .zk-page .zk-hr > .zk-hb { display: flex; flex-d
   .hb .zk-acts { position: fixed; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 30; justify-content: center; padding: 8px 12px; background: var(--hb-paper); border-top: 1px solid var(--hb-line); }
   html[data-card-embed] body.hb .zk-acts { bottom: var(--cf-bot, 0px); }
   .hb .zk-acts > [data-open] { display: none; }
+  /* панель действий закреплена внизу: конец карточки не должен уходить под неё */
+  .hb .zk-card { padding-bottom: 72px; }
 }
 /* у карточки заявки своя нижняя панель «Написать» и «Действия», общая кнопка страницы не нужна */
 .hb[data-tab^="card-"] .shell-cta { display: none; }
@@ -1164,3 +1170,57 @@ html body.hb[data-tab] .zk-card .zk-page .zk-hr > .zk-hb { display: flex; flex-d
   .hb .ppc__h { flex-wrap: wrap; }
   .hb .ppc__a { width: 100%; }
 }
+
+/* ДОБАВКА В КИТ: таблица не помещается по ширине даже без второстепенных колонок (columns.js, .is-cards): строки карточками, как на телефоне */
+.hb .hbct.is-cards .hbct__head { display: none; }
+.hb .hbct.is-cards .hbct__row { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); row-gap: 8px; column-gap: 16px; min-width: 0; }
+.hb .hbct.is-cards .hbct__c[data-label]:not(.hbct__c--client)::before { content: attr(data-label); color: var(--hb-ink-3); font-size: var(--hb-fs-cap); line-height: var(--hb-lh-cap); }
+.hb .hbct.is-cards .hbct__c--client { grid-column: 1 / -1; }
+.hb .hbct.is-cards .hbct__acts { grid-column: 1 / -1; justify-content: flex-start; }
+.hb .hbct.is-cards .hbct__c--num { text-align: left; align-items: flex-start; }
+.hb .hbct.is-cards :is(.hbct__l1, .hbct__l2) { white-space: normal; }
+/* кнопка и плашка всегда в одну строку */
+.hb .kab__page :is(.btn:not(.btn--link), .badge) { white-space: nowrap; }
+/* ДОБАВКА В КИТ: правка по карандашу занимает всю ширину строки: поле нормальной ширины, кнопки в ряд внутри панели */
+html .hb .kv > div:has(.cardedit) { grid-column: 1 / -1; }
+html .hb .kv > div:has(.cardedit) > dd { grid-column: 1 / -1; flex: 1 0 100%; margin-inline-start: 0; text-align: left; }
+.hb .cardedit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; min-width: 0; margin-top: 4px; }
+.hb .cardedit > :first-child { flex: 1 0 100%; width: 100%; min-width: 0; }
+/* таблица с большим числом столбцов на узком экране: строки карточками с подписями, без прокрутки */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .hb .kab__page table.tbl--stack:has(thead th:nth-child(7)) { display: block; min-width: 0; }
+  .hb .kab__page table.tbl--stack:has(thead th:nth-child(7)) thead { display: none; }
+  .hb .kab__page table.tbl--stack:has(thead th:nth-child(7)) tbody { display: block; }
+  .hb .kab__page table.tbl--stack:has(thead th:nth-child(7)) tbody tr:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 16px; padding: 12px 16px; border-bottom: 1px solid var(--hb-line); }
+  .hb .kab__page table.tbl--stack:has(thead th:nth-child(7)) tbody td { display: block; padding: 0; border: 0; text-align: left; }
+  .hb .kab__page table.tbl--stack:has(thead th:nth-child(7)) tbody td:empty { display: none; }
+  .hb .kab__page table.tbl--stack:has(thead th:nth-child(7)) tbody td[colspan] { grid-column: 1 / -1; }
+  .hb .kab__page table.tbl--stack:has(thead th:nth-child(7)) td[data-label]::before { content: attr(data-label); display: block; color: var(--hb-ink-3); font-size: var(--hb-fs-cap); }
+}
+
+/* ДОБАВКА В КИТ: заголовок раздела формы во всю ширину сетки, поля идут под ним */
+.hb dialog :is(h3, h4, h5).h4, .hb dialog :is(h3, h4, h5).h5 { grid-column: 1 / -1; }
+/* один факт на строку (typeset.js): разделитель «·» в ячейке стал переносом */
+.hb .hbct__c .is-lines { white-space: pre-line !important; }
+/* телефон: виды одной прокручиваемой строкой, плитки ровной сеткой по три, чтобы список начинался выше */
+@media (max-width: 599px) {
+  .hb section.stack:has(.hblbar) .admapp__bar > .fpills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .hb section.stack:has(.hblbar) .admapp__bar > .fpills > .pill { flex: none; }
+  .hb .stats.admapp__tiles:has(> :nth-child(3):last-child) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}
+/* цель нажатия флажка в таблице не меньше 24px */
+.hb .kab__page :is(.hbct__c, .hbct__head) label:has(> input[type="checkbox"]) { min-width: 24px; min-height: 24px; }
+/* узкая левая колонка карточки: длинные подписи переключателя переносятся внутри своей половины, а не наезжают */
+.hb .zk-card .seg > button { min-width: 0; white-space: normal; line-height: 1.25; }
+/* широкий экран: поиск уступает место фильтрам, чтобы те стояли одной строкой */
+@media (min-width: 1280px) { html .hb .hblbar > .hblbar__q { flex: 0 1 260px; min-width: 260px; max-width: 260px; } }
+
+/* «Колонки» без таблицы на экране не нужны */
+.hb .zl-nocols { display: none !important; }
+/* перенесённая строка данных заявки начинается от того же края */
+.hb .zk-page .zk-hm > span + span { padding-left: 0; }
+.hb .zk-page .zk-hm > span:not(:last-child) { margin-right: 12px; }
+/* значок копирования стоит по середине строки */
+.hb [aria-label^="Скопировать"].btn--icon { vertical-align: middle; }
+/* сквозь нижнее меню телефона не просвечивает текст страницы */
+.hb .kab__bar { background: var(--surface, #fff); backdrop-filter: none; -webkit-backdrop-filter: none; }

@@ -410,14 +410,14 @@
   }, true);
   /* колокольчик и личные пункты меню (HBR-501 №35) */
   var NEWS = {
-    admin: [["09:41", "Марат Алиев просит человека", "Ответить", "26-perepiski-all.html?dlg=d2"], ["09:20", "Партнёр не принял заявку в срок: HB-30161", "Передать", "23-zayavki-card-cs.html?card=app:HB-30161"], ["08:55", "Вам назначена заявка HB-30141", "Открыть", "23-zayavki-card-cs.html?card=app:HB-30141"]],
+    admin: [["09:31", "Неопознанный источник: заявка HB-31006, Максим Соколов", "Открыть заявку", "22-zayavki-card-request.html?card=req:ld_e1f44"], ["09:41", "Марат Алиев просит человека", "Ответить", "26-perepiski-all.html?dlg=d2"], ["09:20", "Партнёр не принял заявку в срок: HB-30161", "Передать", "23-zayavki-card-cs.html?card=app:HB-30161"], ["08:55", "Вам назначена заявка HB-30141", "Открыть", "23-zayavki-card-cs.html?card=app:HB-30141"]],
     rpo: [["08:20", "Партнёру закрыт вход, его заявки ждут другого партнёра", "Открыть", "30-partnery-list.html"], ["09:20", "Партнёр не принял заявку в срок: HB-30161", "Передать", "23-zayavki-card-cs.html?card=app:HB-30161"], ["08:40", "Запрос на переоткрытие ждёт решения", "Открыть", "18-zayavki-reopen.html"]],
     mpo: [["08:20", "Партнёру закрыт вход, его заявки ждут другого партнёра", "Открыть", "30-partnery-list.html"], ["09:05", "Андрей Морозов ждёт ответа по показу", "Ответить", "23-zayavki-card-cs.html?card=app:HB-30141&write=1"], ["08:55", "Вам назначена заявка HB-30160", "Открыть", "23-zayavki-card-cs.html?card=app:HB-30160"]],
     fin: [["09:30", "Заявки на выплату ждут проверки", "Открыть", "57-dengi-payouts-approval.html"], ["08:10", "Комиссия не оплачена в срок", "Открыть", "53-dengi-receipts.html"]],
     rk: [["09:00", "Проекты ждут проверки", "Открыть", "47-katalog-projects.html"]], mk: [["09:00", "Вам вернули проект на правку", "Открыть", "47-katalog-projects.html"]],
     rm: [["09:10", "Материалы на согласовании", "Открыть", "61-marketing-content.html"], ["08:30", "Медиапартнёр просит допуск", "Открыть", "68-marketing-media.html"]],
     mar: [["09:10", "Ошибка в рекламной связке", "Открыть", "61-marketing-content.html"]],
-    mi: [["08:45", "Источник заявок не отвечает", "Открыть", "08-zayavki-unclassified.html"]],
+    mi: [["09:31", "Неопознанный источник: заявка HB-31006, Максим Соколов", "Открыть заявку", "22-zayavki-card-request.html?card=req:ld_e1f44"], ["08:45", "Источник заявок не отвечает", "Открыть", "08-zayavki-unclassified.html"]],
     compl: [["09:15", "Реквизиты получателя на проверке", "Открыть", "58-dengi-payees.html"]],
     utv: [["09:30", "Партия выплат ждёт утверждения", "Открыть", "57-dengi-payouts-approval.html"]],
     okk: [["09:00", "Новые разборы переписок с замечаниями", "Открыть", "06-obzor-otchety-convo.html"]], smm: []
@@ -425,7 +425,7 @@
   var MAIL = { admin: "anna.petrova", fin: "darya.lebedeva", rpo: "ilya.volkov", mpo: "sergey.kim", compl: "vera.nesterova", utv: "oleg.karpov", rk: "maria.sedova", mk: "pavel.zimin", rm: "elena.orlova", mar: "timur.bekov", smm: "alina.gromova", mi: "roman.isaev", okk: "okk" };
   function seen() { try { return JSON.parse(localStorage.getItem("hbmock-seen") || "[]"); } catch (e) { return []; } }
   /* дело сделано - строка гаснет сама: кто-то уже изменил записи, о которых она говорит */
-  var DONE = { "Марат Алиев": "dlg:", "HB-30161": "app:HB-30161", "Андрей Морозов ждёт": "app:HB-30141", "выплат": "preq:", "Комиссия": "rexp:", "Реквизиты": "payee:", "Проекты": "cat:", "вернули проект": "cat:", "Материалы": "mat:", "Медиапартнёр": "mpapp:", "связке": "mat:", "Источник заявок": "unc:", "разборы": "cvd:", "переоткрытие": "reopen:", "Партнёру закрыт вход": "puser:" };
+  var DONE = { "Неопознанный": "unc:ld_e1f44", "Марат Алиев": "dlg:", "HB-30161": "app:HB-30161", "Андрей Морозов ждёт": "app:HB-30141", "выплат": "preq:", "Комиссия": "rexp:", "Реквизиты": "payee:", "Проекты": "cat:", "вернули проект": "cat:", "Материалы": "mat:", "Медиапартнёр": "mpapp:", "связке": "mat:", "Источник заявок": "unc:", "разборы": "cvd:", "переоткрытие": "reopen:", "Партнёру закрыт вход": "puser:" };
   function handled(text) {
     var st = window.HBLive && HBLive._t && HBLive._t.store();
     if (!st) return false;
@@ -438,7 +438,7 @@
     ["просит человека", "Клиент просит человека", "срочное: человек ждёт"], ["не принял", "Партнёр не принял заявку в срок", "срочное: идёт срок"],
     ["закрыт вход", "Заявки партнёра без входа", "срочное: заявки без хозяина"], ["ждёт ответа", "Клиент ждёт ответа", "срочное: человек ждёт"],
     ["выплат", "Выплаты ждут вас", "обязательное: деньги"], ["Комиссия", "Комиссия не оплачена", "обязательное: деньги"],
-    ["Реквизиты", "Реквизиты на проверке", "обязательное: деньги"], ["не отвечает", "Источник заявок не отвечает", "срочное: теряются заявки"],
+    ["Реквизиты", "Реквизиты на проверке", "обязательное: деньги"], ["не отвечает", "Источник заявок не отвечает", "срочное: теряются заявки"], ["Неопознанный", "Неопознанный источник", ""],
     ["ждут проверки", "Проекты на проверке", ""], ["вернули проект", "Проект вернули на правку", ""], ["на согласовании", "Материалы на согласовании", ""],
     ["допуск", "Медиапартнёр просит допуск", ""], ["рекламной связке", "Ошибки рекламы", ""], ["разборы", "Новые разборы переписок", ""]
   ];
@@ -620,7 +620,7 @@
     if (bind) {
       var box = bind.parentNode;
       if (!box.querySelector("[data-a501-phone]")) {
-        box.insertAdjacentHTML("beforeend", '<span class="row--gap" data-a501-phonebox><input class="input" type="tel" aria-label="Второй номер клиента" placeholder="+7 700 000 00 00" data-a501-phone><button type="button" class="btn btn--s btn--acc" data-hb-proxy data-a501-bind2>Привязать</button></span><span class="note" data-a501-bound></span>');
+        box.insertAdjacentHTML("beforeend", '<span class="row--gap" data-a501-phonebox><input class="input" type="tel" aria-label="Второй номер клиента" placeholder="+7 700 000 00 00" data-a501-phone><button type="button" class="btn btn--s btn--acc" data-hb-proxy data-a501-bind2>Привязать</button></span>');
         box.querySelector("[data-a501-phone]").focus();
       }
       return;
@@ -629,9 +629,10 @@
     if (go) {
       var wrap = go.closest("[data-a501-phonebox]").parentNode, inp = wrap.querySelector("[data-a501-phone]"), num = inp.value.trim();
       if (num.replace(/\D/g, "").length < 10) { if (window.HBLive) HBLive.toast("Введите номер целиком"); inp.focus(); return; }
-      wrap.querySelector("[data-a501-bound]").textContent = "Привязана переписка по номеру " + num;
+      /* в данные и в «Историю» заявки; пузырь в переписке рисует card-zayavka.js по полю phone2 */
+      num = num.replace(/[^\d+ ()-]/g, "");
       wrap.querySelector("[data-a501-phonebox]").remove();
-      if (window.HBLive) HBLive.toast("Переписка по номеру " + num + " привязана к заявке");
+      if (window.HBLive) HBLive.run("$.phone2=" + num + "; log:$|msg|link|in|Привязана переписка по номеру " + num + "|Сообщения с этого номера идут в эту заявку; log:$|msg|message-circle|wa|Сообщение со второго номера " + num + "|Это мой второй номер, пишите и сюда.; toast:Переписка по номеру " + num + " привязана к заявке", wrap);
       return;
     }
     var jump = t.closest("[data-a501-jump]");

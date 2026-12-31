@@ -583,7 +583,8 @@
   ["pointerdown", "keydown", "input"].forEach((type) => document.addEventListener(type, (e) => {
     const d = e.isTrusted && e.target.closest && e.target.closest("dialog");
     if (!d || d.id === "hb-keep") return;
-    if (!d.__was) dlgSnap(d);
+    /* до первого действия человека значения могла проставить сама страница: сравниваем с тем, что он увидел */
+    if (!d.__was || !d.__touched && type !== "input") dlgSnap(d);
     d.__touched = true;
   }, true));
   /* действие окна выполнено: введённое уже сохранено */

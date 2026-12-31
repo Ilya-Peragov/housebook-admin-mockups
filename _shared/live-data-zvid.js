@@ -19,6 +19,10 @@
   /* Д30: вымышленные нарушения качества обработки, только у стран с назначенным клоузером */
   var Q = { "app:HB-30150": "idle", "app:HB-30119": "nocontact", "app:HB-30141": "idle", "app:HB-30160": "fewtries" };
   Object.keys(Q).forEach(function (k) { if (add[k]) add[k].qflags = Q[k]; });
+  /* проект заявки для отбора в «B2B агентов»: берётся из узла «Project», родители находят его через дочерние */
+  Object.keys(seed).forEach(function (k) {
+    if (/^prj:/.test(k) && seed[k].country) (add[k] = add[k] || {}).project = seed[k].country.split(/,| · /)[0];
+  });
   /* заявка из Bitrix24 без источника, заведённая оператором обзвона, видна в «Неразобранных» */
   add["req:PO-20898"] = { bitrix: "61907" };
   window.HBLiveDefine({ seed: add });

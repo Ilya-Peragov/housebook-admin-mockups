@@ -721,7 +721,8 @@
       if (!ent) return;
       var f = el.getAttribute("data-q-field"), v = window.HBLive.get(ent, f);
       v = !v || v === "-" ? "" : (f === "backDate" ? "Вернуться " + v : v);
-      if (el.textContent !== v) el.textContent = v;
+      /* сравнивается с тем, что писали сами: typeset.js переписывает дату по-своему, и сравнение с текстом зацикливало страницу */
+      if (el.__src !== v) { el.__src = v; el.textContent = v; }
     });
     all("[data-q-text]").forEach(function (el) {
       var ent = entOf(el);

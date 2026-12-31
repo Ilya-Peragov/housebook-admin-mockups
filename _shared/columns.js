@@ -19,7 +19,18 @@
   function defaults(t) { return headCells(t).filter(function (h) { return h.hasAttribute("data-off") || innerWidth >= 768 && innerWidth < 1400 && h.hasAttribute("data-narrow-off"); }).map(function (h) { return colName(h) || h.textContent.trim(); }); }
   function hiddenCols(id) {
     var t = document.getElementById(id);
-    return saved(id) || (t ? defaults(t) : []);
+    return saved(id) || (t ? defaults(t).concat(t.__auto || []) : []);
+  }
+  /* что прятать, когда колонки не помещаются: сначала справочные, потом остальные справа налево. Колонки из KEEP не прячутся никогда:
+     без них список теряет смысл, и строки тогда встают карточками */
+  var LOW = /^(Родитель|Тип|Код|Изменен|Обновлен|Канал|Язык|Комментарий|Примечание)/i, KEEP = /(Статус|Этап|Срок|Следующий|Сумма|Заявка|Клиент|Название|Имя|Номер|Партн[её]р|Агент|Источник|заметк|Шаблон|Причин)/i;
+  function victim(t) {
+    var vis = headCells(t).filter(function (h) { return colName(h) && h.getClientRects().length; }).slice(1);
+    if (vis.length < 3) return null;
+    vis = vis.filter(function (h) { return !KEEP.test(colName(h)); });
+    if (!vis.length) return null;
+    var rank = function (h) { return LOW.test(colName(h)) ? 0 : 1; };
+    return vis.map(function (h, i) { return { h: h, i: i }; }).sort(function (a, b) { return rank(a.h) - rank(b.h) || b.i - a.i; })[0].h;
   }
   function headCells(t) { return all(":scope > .hbct__head > [role=columnheader]", t); }
   function colName(h) { return h.getAttribute("data-col-name") || ""; }
@@ -80,7 +91,7 @@
     window.HB.open(d, document.activeElement);
   }
 
-  function picker(t) {
+  function picker(t, auto) {
     var heads = headCells(t);
     heads.forEach(function (h) {
       if (h.hasAttribute("data-col-name") || !h.hasAttribute("data-hb-w")) return;
@@ -89,6 +100,7 @@
       if (TIPS[name]) h.insertAdjacentHTML("beforeend", window.HB.tip(TIPS[name], "Подробнее: " + name));
     });
     if (document.getElementById("cols-" + t.id)) { sync(t); return; }
+    if (!heads.some(colName)) return;
     var off = hiddenCols(t.id), m = document.createElement("hb-multi-select");
     m.id = "cols-" + t.id;
     m.setAttribute("aria-label", "Колонки");
@@ -103,8 +115,9 @@
     var box = document.createElement("div");
     box.className = "row--gap";
     box.setAttribute("data-cols-for", t.id);
+    if (auto && !t.hasAttribute("data-cols") && TABLES.indexOf(t.id) < 0) box.setAttribute("data-auto", "");
     box.appendChild(m);
-    box.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn--s btn--quiet" data-cols-order data-hb-proxy>Порядок</button>');
+    box.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn--s btn--quiet btn--icon" data-cols-order data-hb-proxy aria-label="Порядок колонок" title="Порядок колонок">' + window.HB.ic("arrow-up-down") + "</button>");
     box.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn--s btn--quiet" data-cols-reset data-hb-proxy hidden>Вернуть как было</button>');
     var bar = t.previousElementSibling;
     if (bar && bar.classList.contains("tbar")) bar.appendChild(box); else t.parentElement.insertBefore(box, t);
@@ -113,8 +126,13 @@
   /* «Вернуть как было» видна, только когда набор отличается от набора по умолчанию */
   function sync(t) {
     var b = document.querySelector('[data-cols-for="' + t.id + '"] [data-cols-reset]');
+    var cs = document.querySelector('[data-cols-for="' + t.id + '"] .cs'), off = hiddenCols(t.id);
+    if (cs) {
+      var on = all(".cs__opt", cs).map(function (o) { return o.getAttribute("data-value"); }).filter(function (v) { return off.indexOf(v) < 0; });
+      if (all('.cs__opt[aria-selected="true"]', cs).map(function (o) { return o.getAttribute("data-value"); }).join("|") !== on.join("|")) window.HB.selectSet(cs, on);
+    }
     if (!b) return;
-    var same = !order(t.id) && hiddenCols(t.id).slice().sort().join("|") === defaults(t).sort().join("|");
+    var same = !order(t.id) && !saved(t.id);
     if (b.hidden !== same) b.hidden = same;
   }
   /* выбрать набор скрытых колонок (null - по умолчанию): отметки списка, видимость, «Вернуть как было» */
@@ -133,7 +151,25 @@
     if (o) orderDialog(document.getElementById(o.closest("[data-cols-for]").getAttribute("data-cols-for")));
   });
 
+  /* колонки не помещаются без прокрутки и узких столбиков: второстепенные уходят в «Колонки» (пока набор не выбран руками);
+     не помогло и это: строки встают карточками, как на телефоне */
   function layout(t) {
+    t.__auto = [];
+    t.classList.remove("is-cards");
+    for (var fits = paint(t); !fits && !saved(t.id); fits = paint(t)) {
+      var h = victim(t);
+      if (!h) break;
+      t.__auto.push(colName(h));
+    }
+    if (!fits) {
+      if (!saved(t.id)) { t.__auto = []; paint(t); }
+      t.classList.add("is-cards"); t.classList.remove("is-fit", "is-tight"); t.removeAttribute("data-pin");
+      t.style.removeProperty("--hbct-min");
+    }
+    if (t.__auto.length) picker(t, true);
+    else sync(t);
+  }
+  function paint(t) {
     arrange(t);
     var off = hiddenCols(t.id), heads = headCells(t);
     var rows = all(":scope > .hbct__row", t);
@@ -159,9 +195,10 @@
       cell.toggleAttribute("data-two", show && !!who && who !== "-");
     });
     var head = t.querySelector(":scope > .hbct__head");
-    if (!t.offsetWidth || !head.offsetWidth || getComputedStyle(head).display === "none") return;
+    if (!t.offsetWidth || !head.offsetWidth || getComputedStyle(head).display === "none") return true;
     hideEmptyActs(head, rows);
-    fit(t, head, rows);
+    /* карточки на телефоне и так без прокрутки */
+    return fit(t, head, rows) || innerWidth < 768;
   }
 
   /* столбец действий, в котором ни в одной строке ничего не видно, не рисуется (и не закрепляется) */
@@ -179,7 +216,7 @@
     var idx = [];
     Array.prototype.forEach.call(head.children, function (h, i) { if (h.getClientRects().length) idx.push(i); });
     var n = idx.length;
-    if (!n) return;
+    if (!n) return true;
     var pin = t.hasAttribute("data-pin");
     /* первый видимый столбец после закреплённого (скрытые между ними не в счёт) получает отступ слева */
     var after = idx[head.children[idx[0]].querySelector("[data-hb-all]") ? 2 : 1];
@@ -221,8 +258,10 @@
     mc = mc.map(function (m, k) { return data[k] ? m : fixed[k]; });
     var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
     var avail = t.clientWidth - side, w;
-    /* столбец с длинным текстом не уже 200px, пока это не стоит прокрутки: иначе текст встаёт узким столбиком */
-    var floor = mc.map(function (m, k) { return data[k] && mx[k] > 400 ? Math.max(m, 200) : m; });
+    /* столбец с текстом не уже 150px (с длинным 200), пока это не стоит прокрутки: иначе текст встаёт узким столбиком */
+    var floor = mc.map(function (m, k) { return data[k] ? Math.max(m, Math.min(mx[k], mx[k] > 400 ? 200 : 150)) : m; });
+    /* на широком экране состав списка тот же, что на сайте: колонки уходят, только если иначе прокрутка; уже - ещё и ради ширины текста */
+    var ok = sum(innerWidth >= 1400 ? mc : floor) <= avail + 1;
     if (sum(floor) <= avail) { mc = floor; pref = pref.map(function (x, k) { return Math.max(x, floor[k]); }); }
     /* не хватает нескольких пикселей: сначала узкие промежутки и поля кнопок, прокрутка только потом */
     if (!tight && sum(mc.map(function (m, k) { return data[k] ? m : fixed[k]; })) > avail) { if (pin) t.setAttribute("data-pin", ""); return fit(t, head, rows, true); }
@@ -253,6 +292,7 @@
     w = w.map(Math.floor);
     t.style.setProperty("--hbct-cols", w.map(function (x) { return x + "px"; }).join(" "));
     t.style.setProperty("--hbct-min", Math.ceil(sum(w) + side) + "px");
+    return ok;
   }
 
   /* значения пункта «Страна»: все значения поля country, в которых названа эта страна (у запроса их может быть несколько) */
@@ -340,14 +380,18 @@
     layout(t); sync(t);
   });
 
-  var timer = 0, watch = new MutationObserver(soon);
+  /* запись в атрибут того же значения (hidden = true у уже скрытого) ничего не меняет: без этой проверки соседние скрипты,
+     отвечающие на hb-layout, и этот наблюдатель будили друг друга без конца */
+  var timer = 0, watch = new MutationObserver(function (ms) {
+    if (ms.some(function (m) { return m.type !== "attributes" || m.oldValue !== m.target.getAttribute(m.attributeName); })) soon();
+  });
   function run() {
     watch.disconnect();
     /* замер ширин на миг меняет высоту таблиц: страница не должна уезжать (иначе только что открытый список сразу закрывается) */
     var y = window.scrollY, root = document.documentElement;
     root.style.overflowAnchor = "none";
-    countries();
-    counts();
+    /* до готовности данных (первый resize на телефоне) читать их нечем */
+    if (window.HBLive) { countries(); counts(); }
     all(".hbct").forEach(function (t) {
       if (t.hasAttribute("data-cols") || TABLES.indexOf(t.id) >= 0) picker(t);
       if (t.id) layout(t);
@@ -357,7 +401,7 @@
     document.dispatchEvent(new Event("hb-layout"));
     if (window.scrollY !== y) window.scrollTo({ top: y, behavior: "instant" });
     root.style.overflowAnchor = "";
-    watch.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "data-mock-role", "open"] });
+    watch.observe(document.body, { childList: true, subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["hidden", "class", "data-mock-role", "open"] });
   }
   function soon() { clearTimeout(timer); timer = setTimeout(run, 60); }
   window.HBCols = { get: function (id) { return saved(id); }, set: setCols };
